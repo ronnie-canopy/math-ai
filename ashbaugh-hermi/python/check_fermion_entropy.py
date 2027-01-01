@@ -21,7 +21,8 @@ def constants():
 
 
 def line():
-    """Lowest N modes on the line, oscillator and Dirichlet interval. Value of (K/N) exp(2 (H - log N)) with H the entropy of rho/N."""
+    """Lowest N modes on the line, oscillator and Dirichlet interval.
+    Value of (K/N) exp(2 (H - log N)) with H the entropy of rho/N."""
     out = []
     for N in (1, 2, 5, 20, 80):
         top = np.sqrt(2 * N + 1) + 8

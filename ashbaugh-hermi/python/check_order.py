@@ -36,10 +36,10 @@ def interval_trials():
     t = m.findroot(stationarity, (m.mpf('.2'), m.mpf('.22')))
     c, _, var = heat(t)
     coef = (p-t*t*var)/(2*t)
-    print('time, shift, predicted coefficient', *(m.nstr(v, 14) for v in (t,c,coef)))
+    print('time, shift, predicted coefficient', *(m.nstr(v, 14) for v in (t, c, coef)))
     assert coef > 0 and abs(stationarity(t)) < m.mpf('1e-45')
     for g in (20, 50, 100, 500, 1000, 5000, 10000):
-        scaled = g*trial(g,t,c)
+        scaled = g*trial(g, t, c)
         print(g, m.nstr(scaled, 13), 'scaled error', m.nstr(g*(scaled-coef), 8))
         assert abs(scaled-coef) < 2/g
 
@@ -53,7 +53,7 @@ def certify_interval():
     def evaluate(time):
         # x_n = pi^2 t (n^2 - 1). Moments of x_n, before normalization.
         assert time > arb("0.2") and 120*pi**2*time > 200
-        xs = [pi**2*time*(n*n-1) for n in range(1,11)]
+        xs = [pi**2*time*(n*n-1) for n in range(1, 11)]
         # For n >= 11 and j <= 2, x^j exp(-x) <= exp(-x/2).
         # First omitted x/2 > 100, successive x/2 gaps exceed 1.
         assert 23*pi**2*time/2 > 1

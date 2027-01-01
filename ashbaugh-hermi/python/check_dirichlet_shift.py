@@ -6,14 +6,18 @@ D(z) = 2d/(d+sqrt(d^2+48z/(d+2))) for sets with the volume of the unit ball.
 The left side increases with z, so one index settles all larger ones.
 """
 import sys
-from flint import arb, fmpq, ctx
+
+from flint import arb, ctx, fmpq
+
 ctx.prec = int(sys.argv[1]) if len(sys.argv) > 1 else 160
 
 
 def j2(d):
     """Enclose the square of the first positive zero of J_{d/2-1} by bisection with certified signs."""
     nu = arb(d)/2-1
-    J = lambda x: arb(x).bessel_j(nu)
+
+    def J(x):
+        return arb(x).bessel_j(nu)
     n = 1
     while not J(fmpq(n, 4)) < 0:   # steps of 1/4 are below the distance of zeros, which exceeds 2
         assert J(fmpq(n, 4)) > 0
@@ -22,9 +26,12 @@ def j2(d):
     for _ in range(80):
         mid = (lo+hi)/2
         s = J(mid)
-        if s > 0: lo = mid
-        elif s < 0: hi = mid
-        else: break
+        if s > 0:
+            lo = mid
+        elif s < 0:
+            hi = mid
+        else:
+            break
     return arb(lo).union(arb(hi))**2
 
 
@@ -45,8 +52,10 @@ for d in range(2, 11):
         lo, hi = hi, 2*hi
     while hi-lo > 1:
         m = (lo+hi)//2
-        if holds(d, m, lam)[0]: hi = m
-        else: lo = m
+        if holds(d, m, lam)[0]:
+            hi = m
+        else:
+            lo = m
     assert holds(d, hi, lam)[0] and holds(d, hi-1, lam)[1]
     print("d=%d: sharp shift for all k >= %d" % (d, hi))
 print("PASS")

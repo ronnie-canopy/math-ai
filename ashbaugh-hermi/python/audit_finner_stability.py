@@ -9,7 +9,10 @@ import numpy as np
 from scipy.optimize import linprog
 
 rng = np.random.default_rng(1)
-size = lambda S: bin(S).count("1")
+
+
+def size(S):
+    return bin(S).count("1")
 
 
 def cover(d, k):
@@ -21,7 +24,8 @@ def cover(d, k):
 
 
 def constant(d, E, c):
-    meet = lambda A: sum(x for x, e in zip(c, E) if e & A)
+    def meet(A):
+        return sum(x for x, e in zip(c, E) if e & A)
     q = [(size(A) - 1, meet(A) - 1) for A in range(2**d) if size(A) > 1]
     return None if min(b for _, b in q) < 1e-6 else max(a / b for a, b in q)
 
@@ -33,12 +37,17 @@ def program(d, E, c):
             for S in range(N):
                 if not (S >> i & 1 or S >> j & 1):
                     r = np.zeros(N)
-                    r[S | 1 << i] += 1; r[S | 1 << j] += 1; r[S] -= 1; r[S | 1 << i | 1 << j] -= 1
+                    r[S | 1 << i] += 1
+                    r[S | 1 << j] += 1
+                    r[S] -= 1
+                    r[S | 1 << i | 1 << j] -= 1
                     rows.append(r)
-    last = np.zeros(N); last[N - 1] = 1
+    last = np.zeros(N)
+    last[N - 1] = 1
     for e, x in zip(E, c):
         last[e] -= x
-    cost = np.zeros(N); cost[N - 1] = -1
+    cost = np.zeros(N)
+    cost[N - 1] = -1
     s = linprog(cost, A_ub=np.array(rows + [last]), b_ub=[0] * len(rows) + [1],
                 bounds=[(0, 0) if size(S) < 2 else (0, None) for S in range(N)])
     return -s.fun
@@ -46,7 +55,8 @@ def program(d, E, c):
 
 count = 0
 while count < 150:
-    d = int(rng.integers(2, 6)); h = cover(d, int(rng.integers(2, 9)))
+    d = int(rng.integers(2, 6))
+    h = cover(d, int(rng.integers(2, 9)))
     K = h and constant(d, *h)
     if K:
         assert abs(program(d, *h) / K - 1) < 1e-6, (d, h)
@@ -59,23 +69,37 @@ for d in range(2, 8):                       # Loomis-Whitney: K = (d-1)^2
 
 count, worst, tight = 0, 9, 9
 while count < 3000:
-    d = int(rng.integers(2, 5)); h = cover(d, int(rng.integers(2, 7)))
+    d = int(rng.integers(2, 5))
+    h = cover(d, int(rng.integers(2, 7)))
     K = h and constant(d, *h)
     if not K:
         continue
-    E, c = h; q = rng.integers(2, 4, d)
+    E, c = h
+    q = rng.integers(2, 4, d)
     mu = np.ones(q)
     for i in range(d):
         mu = mu * rng.dirichlet(np.ones(q[i])).reshape([-1 if j == i else 1 for j in range(d)])
-    marg = lambda a, S: a.sum(tuple(i for i in range(d) if not S >> i & 1), keepdims=True)
-    div = lambda p, r: float((p * np.log(p / r)).sum())
+
+    def marg(a, S):
+        return a.sum(tuple(i for i in range(d) if not S >> i & 1), keepdims=True)
+
+    def div(p, r):
+        return float((p * np.log(p / r)).sum())
     base = rng.gamma(1, size=q) if rng.random() < .5 else np.ones(q)
     Q, P = [], np.ones(q)
     for e, x in zip(E, c):                  # laws near a common product, or arbitrary
         g = marg(mu, e) * (1 + rng.random() * (rng.gamma(rng.choice([.2, 1, 9]), size=marg(mu, e).shape) + 1e-9))
-        g = g * marg(base, e); g /= g.sum(); Q.append(g); P = P * (g / marg(mu, e)) ** x
-    P = P * mu; Z = P.sum(); P /= Z; L = -np.log(Z)
-    prod = lambda S: np.prod(np.broadcast_arrays(*[marg(P, 1 << i) for i in range(d) if S >> i & 1]), axis=0)
+        g = g * marg(base, e)
+        g /= g.sum()
+        Q.append(g)
+        P = P * (g / marg(mu, e)) ** x
+    P = P * mu
+    Z = P.sum()
+    P /= Z
+    L = -np.log(Z)
+
+    def prod(S):
+        return np.prod(np.broadcast_arrays(*[marg(P, 1 << i) for i in range(d) if S >> i & 1]), axis=0)
     V = 2**d - 1
     TC = {S: div(marg(P, S), prod(S)) for S in E + [V]}
     delta = TC[V] - sum(x * TC[e] for e, x in zip(E, c))

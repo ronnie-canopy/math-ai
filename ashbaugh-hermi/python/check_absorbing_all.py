@@ -68,7 +68,8 @@ def signs():
     for j in range(2, 16):
         _, up, down, _, n = coefficients(j)
         kp, km = mode(j + 1), mode(j - 1)
-        initial = (kp[1] + km[1]) / 16 + up**2 * kp[3] + down**2 * km[3] - (up * kp[2] + down * km[2]) / 2 - n * spread / (16 * LAM)
+        initial = (kp[1] + km[1]) / 16 + up**2 * kp[3] + down**2 * km[3] - (up * kp[2] + down
+                                                                            * km[2]) / 2 - n * spread / (16 * LAM)
         assert initial > 0
     j = arb(16)
     assert arb(1) / 16 - spread / 8 - j / (2 * (j * j - 1 - LAM)) > 0
@@ -151,13 +152,18 @@ def compare():
         _, up, down, a1, n = (float(v.mid()) for v in coefficients(j))
         for t in (0.003, 0.02, 0.1, 0.4):
             u = t * sine
-            slope = lambda y: total(gap * big**2 / d1**2 - 2 * big * h * (d1 - gap) / d1, d1 - gap, y) \
-                - y * total(big**2 * (d1 - gap) / d1, d1 - gap, y)
-            b = lambda y: total(big / d1 * (d1 - gap), d1 - gap, y)
+
+            def slope(y):
+                return total(gap * big**2 / d1**2 - 2 * big * h * (d1 - gap) / d1, d1 - gap, y) \
+                            - y * total(big**2 * (d1 - gap) / d1, d1 - gap, y)
+
+            def b(y):
+                return total(big / d1 * (d1 - gap), d1 - gap, y)
             rest = total(big / d1 * (1 - gap / d1), d1 - gap, t)[0]
             # tau' = G tau - sigma with tau = e^{Gt} times the tail integral of S
             dbl, sgl = big**2 / d1, big**2 / d1**2 + 2 * big * h / d1
-            tail_slope = total(gap * (sgl / d1 + dbl / d1**2) - sgl, d1 - gap, t)[0] + t * total((gap / d1 - 1) * dbl, d1 - gap, t)[0]
+            tail_slope = total(gap * (sgl / d1 + dbl / d1**2) - sgl, d1 - gap,
+                               t)[0] + t * total((gap / d1 - 1) * dbl, d1 - gap, t)[0]
             # c'' = 4 lambda P(X > t), so the weights of c are 4 lambda big/Delta^3.
             value = n / 4 * total(big / d1**3 * (d1 - gap), d1 - gap, t)[0]
             value += a1 / 2 * rest + a1 / 4 * tail_slope
@@ -171,7 +177,8 @@ def compare():
                 # Roots left out decay at once. Restore their mass.
                 drift += (float(mode(m)[1].mid()) - (weight / r).sum()) * slope(t)[0]
                 value += a / 2 * (mix - gap * e2) - a * a * (e2 - gap * e3) + (gap * e1 + drift) / 16
-            true = mp.exp(G * t) * invert(lambda s, k=k, c0=c0: (s + G) * (second(s, k) / s**2 + c0 / s) - c0, mp.mpf(t))
+            true = mp.exp(G * t) * invert(lambda s, k=k, c0=c0: (s + G) * (second(s, k) / s**2 + c0 / s) - c0,
+                                          mp.mpf(t))
             ratio = 8 * lam * value / float(true)
             print(f"  k={k:2d} t={t:<5}: identity / inversion = {ratio:.6f}")
             worst = max(worst, abs(ratio - 1))

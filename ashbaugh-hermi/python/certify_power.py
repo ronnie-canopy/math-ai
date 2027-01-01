@@ -1,4 +1,5 @@
-"""Certificate for the theorem in polya-low-eigenvalues.tex on all k <= d^{d/2} and all d >= 9. Needs python-flint, numpy and scipy.
+"""Certificate for the theorem in polya-low-eigenvalues.tex on all k <= d^{d/2} and all d >= 9. Needs python-flint,
+numpy and scipy.
 
 One check per dimension suffices, since t^{d/2} Z_B(t) is nonincreasing. With k = d^{d/2} (a real number),
 w = om d/2 and t = w/P_k the claim is T = (4 pi t)^{d/2} Z_B(t) < psi_d(w). Put b = t/R_d^2 and beta = b d^2,
@@ -11,8 +12,9 @@ Every comparison is decided in ball arithmetic. Floating point only proposes t a
 import math
 import time
 from concurrent.futures import ProcessPoolExecutor
-from flint import arb, ctx, fmpq
+
 from certify_polya import half, lower, one_trace, psi, upper, zeros_from_below
+from flint import arb, ctx, fmpq
 
 if not __debug__:
     raise RuntimeError("Run this certificate without -O or PYTHONOPTIMIZE")

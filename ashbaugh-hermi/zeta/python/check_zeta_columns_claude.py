@@ -6,9 +6,12 @@ compared with the exact table of check_zeta_whole.py (small n) and with the
 proposed asymptotics (large n). About 25 seconds.
 """
 import sys
-from math import comb, factorial
+from math import factorial
+
 import mpmath as mp
-from flint import arb, arb_series as S, ctx, fmpq as Q
+from flint import arb, ctx
+from flint import arb_series as S
+from flint import fmpq as Q
 
 N = int(sys.argv[1]) if len(sys.argv) > 1 else 1200
 ctx.prec = 3000
@@ -71,7 +74,10 @@ for n in range(1, J+1):
 T = mul(W, mul(W, W, J), J)
 
 # multiplicity product as polynomials in d, through h^3
-Poly = lambda *c: list(c)
+
+
+def Poly(*c):
+    return list(c)
 
 
 def pm(a, b):
@@ -124,17 +130,24 @@ for i in range(J+1):
     cols.append(tot)
 P = []
 for i in range(J+1):                   # undo the triangular factor in (2)
-    P.append([2*cols[i][n]/factorial(3*i+2)-sum(((-1)**(i-rr)*P[rr][n]/factorial(i-rr) for rr in range(i)), arb(0)) for n in range(N+1)])
+    P.append([2*cols[i][n]/factorial(3*i+2)-sum(((-1)**(i-rr)*P[rr][n]/factorial(i-rr) for rr in range(i)), arb(0))
+              for n in range(N+1)])
 
 sys.path.insert(0, __file__.rsplit("/", 1)[0])
 from check_zeta_whole import logzeros, rows
+
 for n, row in enumerate(rows(18, Q(1, 2), logzeros(18)), 1):
     for i in range(min(n, J)+1):
         assert abs(P[i][n]-arb(row[i])) < arb(10)**-100, (n, i)
 print("columns 0..3 agree with the exact table through order 18")
 
 Dn = [1, 4, Q(32, 21), Q(-1024, 1001)]
-cosq = lambda n, i: mp.cos((2*n+1)*mp.pi/4-i*mp.pi/2)/mp.cos((2*n+1)*mp.pi/4)
+
+
+def cosq(n, i):
+    return mp.cos((2*n+1)*mp.pi/4-i*mp.pi/2)/mp.cos((2*n+1)*mp.pi/4)
+
+
 for i in range(1, J+1):
     vals = []
     for n in (N//8, N//4, N//2, N*3//4, N-14):
@@ -142,7 +155,8 @@ for i in range(1, J+1):
         pred = 2*mp.mpf(1)/factorial(3*i+2)*(9*mp.mpf(n)**3/(8*mp.pi))**i*cosq(n, i)*float(Dn[i])/factorial(i)
         vals.append((n, mp.mpf(str((P[i][n]/P[0][n]).mid().str(30, radius=False)))/pred))
     # polynomial extrapolation in 1/n through all five points
-    lim = sum(v*mp.fprod(mp.mpf(1)/n2_/(mp.mpf(1)/n2_-mp.mpf(1)/n1_) for n2_, _ in vals if n2_ != n1_) for n1_, v in vals)
+    lim = sum(v*mp.fprod(mp.mpf(1)/n2_/(mp.mpf(1)/n2_-mp.mpf(1)/n1_) for n2_, _ in vals if n2_ != n1_)
+              for n1_, v in vals)
     print("shift", i, "ratio to prediction", [(n, mp.nstr(v, 7)) for n, v in vals], "extrapolated", mp.nstr(lim, 6))
     assert abs(lim-1) < .01
 n = N-14
@@ -159,7 +173,6 @@ vs = mp.sinh(rs)**2/2
 def critical(eta):
     """Solve both phase equations with dV/dr = 0 at given eta."""
     def F(rr, s, V):
-        rt = mp.sqrt(2*vs)*mp.sqrt(V/vs)
         e1 = ((s-mp.tanh(s))*mp.coth(rr))**2-4*V*V*(1-eta/(3*V))**3
         e2 = 1-rr*mp.coth(rr)+mp.log(mp.cosh(rr)/mp.cosh(s))+2*V-eta
         return e1, e2
@@ -169,7 +182,7 @@ def critical(eta):
         a = [(F(rr+h, s, V)[i]-F(rr-h, s, V)[i])/(2*h) for i in (0, 1)]
         b = [(F(rr, s+h, V)[i]-F(rr, s-h, V)[i])/(2*h) for i in (0, 1)]
         return (*F(rr, s, V), a[0]*b[1]-a[1]*b[0])
-    sg = mp.sinh(rs)/mp.sqrt(3)       # sinh r* / sqrt(6 v*) = -1/sqrt3 on the branch: sqrt(6v*) = -sqrt3 sinh r*
+    # sinh r* / sqrt(6 v*) = -1/sqrt3 on the branch: sqrt(6v*) = -sqrt3 sinh r*
     s0 = rs+mp.cosh(rs)*eta/(mp.sqrt(3)*mp.sinh(rs))
     return mp.findroot(G, (rs, s0, vs+eta*(1+1/mp.sqrt(3))/2), tol=1e-20)[2]
 

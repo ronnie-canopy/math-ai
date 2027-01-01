@@ -3,10 +3,9 @@
 This is a diagnostic without certified tails. Run beside ball.py with SciPy.
 """
 import numpy as np
+from ball import zeros
 from scipy.optimize import brentq
 from scipy.special import ai_zeros, gammaln, logsumexp
-
-from ball import zeros
 
 
 def direct(d, tau, width, modes):
@@ -26,7 +25,7 @@ def direct(d, tau, width, modes):
     target = d*log_h+.5*np.log(8*np.pi*tau)+logsumexp(airy*(2*tau)**(1/3))
     saddle = u/b
     refined = (np.log(2*np.sinh(2*u))-d*np.log(2*np.sinh(u))+u*saddle
-               -.5*np.log(2)+logsumexp(airy*b*(2*saddle**2)**(2/3)))
+               - .5*np.log(2)+logsumexp(airy*b*(2*saddle**2)**(2/3)))
     return np.array([actual-target, actual-refined])
 
 

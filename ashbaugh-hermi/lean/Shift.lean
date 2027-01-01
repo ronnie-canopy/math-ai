@@ -21,7 +21,7 @@ The theorems `Bessel.two`, `Bessel.three`, `Bessel.four` and `Bessel.five` prove
 M_k ≥ λ₁(B) + p/(p+1) P₁ (k^{1/p}-1) for every k ≥ 1 in dimensions two to five. Here p = d/2 and
 P₁ is the Weyl constant at the volume of the unit ball. The structures `Domain` and `Known` list
 everything assumed about the domain. These are the theorems of Luttinger, Harrell-Hermi,
-Faber-Krahn and Hong-Krahn-Szegő, and inequality (1) of the paper. Dimension five also assumes
+Faber-Krahn and Hong-Krahn-Szegő, and inequality (2.1) of tex/eigenvalue-mean-shifts.tex. Dimension five also assumes
 the cone inequality at k = 5. The Dirichlet Laplacian is not defined here.
 
 The ball is represented by its known spectrum. In dimension d the angular order l contributes the
@@ -29,14 +29,14 @@ squares of the zeros of J_{l+d/2-1}, with the multiplicity of the spherical harm
 are defined from the power series and every bracket is checked by the kernel in rational
 arithmetic. The number lists below only propose brackets.
 
-The last part of `Shift` belongs to the Riesz paper, Section 10(c). Compiling takes about two minutes.
+The last part of `Shift` belongs to Proposition 2.1 of tex/berezin-volume-shift.tex. Compiling takes about two minutes.
 -/
 
 section
 open Real Finset
 namespace Shift
 
-/-- The relative deficit in inequality (1). -/
+/-- The relative deficit in inequality (2.1). -/
 noncomputable def D (d z : ℝ) : ℝ := 2*d/(d+√(d^2+48*z/(d+2)))
 
 theorem mul_D {d z : ℝ} (hd : 0 < d) (hz : 0 ≤ z) :
@@ -55,7 +55,7 @@ theorem mul_D_mono {d z w : ℝ} (hd : 0 < d) (hz : 0 ≤ z) (h : z ≤ w) : z*D
   have : √(d^2+48*z/(d+2)) ≤ √(d^2+48*w/(d+2)) := by gcongr
   gcongr
 
-/-- The Proposition of Section 1. One energy z₀ settles every index k with P_k ≥ z₀ - A. -/
+/-- Proposition 2.1. One energy z₀ settles every index k with P_k ≥ z₀ - A. -/
 theorem sharp_shift {ι : Type*} (eig : ι → ℝ) {d A P₁ z₀ : ℝ} (hd : 0 < d) (hA : 0 < A)
     (hP : 0 < P₁) (hz₀ : A < z₀) (test : (d/2+1)*A ≤ z₀*D d z₀)
     (berezin : ∀ z : ℝ, 0 < z → ∀ s : Finset ι, ∑ i ∈ s, max (z-eig i) 0 ≤
@@ -157,7 +157,7 @@ theorem five_five {M R lB P₁ : ℝ} (hB : 20.19 < lB)
   have : 1.741*lB ≤ lB*4^((2:ℝ)/5) := by nlinarith [four_rpow_lower]
   nlinarith
 
-/-- Riesz paper, Section 10(c). The positive root β₀ gives the stated bound. -/
+/-- Part (c) of the proof in the Riesz paper. The positive root β₀ gives the stated bound. -/
 theorem root {d R s b : ℝ} (hd : 0 < d) (hs : 0 < s) (hb : 0 < b)
     (h : R^2*b^2+d*√s*b = 1) : d*√s*b = 2*d/(d+√(d^2+4*R^2/s)) := by
   have hq := sq_sqrt hs.le
@@ -176,7 +176,7 @@ theorem root {d R s b : ℝ} (hd : 0 < d) (hs : 0 < s) (hb : 0 < b)
   field_simp
   ring
 
-/-- The new deficit is larger than the one used before in Theorem 10. -/
+/-- This deficit is larger than d/√((d+1)²+X), which an earlier version used. -/
 theorem improves {d X : ℝ} (hd : 0 < d) (hX : 0 ≤ X) :
     d/√((d+1)^2+X) < 2*d/(d+√(d^2+X)) := by
   have a : √(d^2+X) < √((d+1)^2+X) := sqrt_lt_sqrt (by positivity) (by nlinarith)
@@ -2394,7 +2394,7 @@ structure Known (c : ℕ) (m : ℕ → ℕ) (P₁ : ℝ) (eig : ℕ → ℝ) : P
   fk : (j c)^2 ≤ eig 0
   /-- Hong, Krahn and Szegő. -/
   hks : 2^((2:ℝ)/(c+1))*(j c)^2 ≤ eig 1
-  /-- Inequality (1). -/
+  /-- Inequality (2.1). -/
   berezin : ∀ z : ℝ, 0 < z → ∀ s : Finset ℕ, ∑ i ∈ s, max (z-eig i) 0 ≤
     z/(((c:ℝ)+1)/2+1)*(z/P₁)^(((c:ℝ)+1)/2)*(1-Shift.D (c+1) z)
 

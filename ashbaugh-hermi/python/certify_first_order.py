@@ -4,7 +4,8 @@ The argument uses the first Riesz mean in place of the second. Polynomials are e
 Real numbers are enclosed in ball arithmetic (Arb). Run without -O so that assertions are active.
 """
 from flint import acb, arb, ctx
-from sympy import Poly, Rational as R, cancel, diff, expand, integrate, symbols
+from sympy import Poly, cancel, diff, expand, integrate, symbols
+from sympy import Rational as R
 
 ctx.prec = 120
 t, v, z = symbols('t v z')
@@ -79,7 +80,9 @@ def theta():
     assert 18*x < arb(2).exp()
     even = [Q(1), Q(5, 6), Q(221, 1512), Q(16565, 1297296), Q(51281261, 70396470144)]
     odd = [Q(1, 2), Q(5, 32), Q(113, 6144), Q(3935, 3096576)]
-    val = lambda a: sum((arb(c.numerator)/c.denominator*x**i for i, c in enumerate(a)), arb(0))
+
+    def val(a):
+        return sum((arb(c.numerator)/c.denominator*x**i for i, c in enumerate(a)), arb(0))
     th = (-x/6).exp()*(val(even)-(2*arb.pi()*x).sqrt()*val(odd))
     print('Theta <', th.str(8))
     assert th < ball(R(42631, 100000))

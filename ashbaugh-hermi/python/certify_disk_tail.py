@@ -21,7 +21,7 @@ def check(K=400):
     C = (arb.const_euler() - arb(2).log()) / 2 - arb(1) / 4
     last = 0
     for i, (k, m) in enumerate(modes):
-        x, y = levels[i : i + 2]
+        x, y = levels[i: i + 2]
         b = (
             x * x / 2 - x
             if m == 0

@@ -1,6 +1,7 @@
 """Codex. Rational finite checks for Box and Ball, plus ripple diagnostics."""
 from fractions import Fraction as F
 from math import prod
+
 import mpmath as mp
 from check_memory_near_ball import second
 
@@ -38,6 +39,7 @@ def check_row(d, g, r, a, levels, rates, weights, ceilings):
 
 def ripple():
     mp.mp.dps = 45
+
     def response(m):
         return mp.besseli(m, x)/(m*mp.besseli(m, x)+x*mp.besseli(m+1, x))
     for s in [mp.mpf('.25'), mp.mpf(6), mp.mpc(-3, 4), mp.mpc(-32, -40)]:

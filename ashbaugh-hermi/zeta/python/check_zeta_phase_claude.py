@@ -9,18 +9,30 @@ term has relative order n^(-3/2), from the error |delta|^(3/2) in the local expa
 """
 import sys
 from math import factorial
-import mpmath as mp
-from flint import arb, arb_series as S, ctx, fmpq as Q
 
-N = int(sys.argv[1]) if len(sys.argv) > 1 else 500
+import mpmath as mp
+from flint import arb, ctx
+from flint import arb_series as S
+from flint import fmpq as Q
+
+N = int(sys.argv[1]) if len(sys.argv) > 1 else 1000
 AS = [Q(*map(int, v.split("/"))) for v in (sys.argv[2:] or ["1/2", "1", "1/3", "3/4"])]
 C = N+24
 ctx.prec, ctx.cap = 2400, C
 J = 3
 t = S([0, 1])
-drop = lambda s, k: S([s[i+k] for i in range(C-k)])
-D = lambda s: S([(i+1)*s[i+1] for i in range(C-1)])
-real = lambda v: mp.mpf(v.mid().str(40, radius=False))
+
+
+def drop(s, k):
+    return S([s[i+k] for i in range(C-k)])
+
+
+def D(s):
+    return S([(i+1)*s[i+1] for i in range(C-1)])
+
+
+def real(v):
+    return mp.mpf(v.mid().str(40, radius=False))
 
 
 def mul(A, B, n=J):
@@ -100,6 +112,7 @@ assert all(sum(c*Q(31)**i for i, c in enumerate(MM[l])) == [
 Dm = [Q(1), Q(4), Q(32, 21), Q(-1024, 1001)]
 sys.path.insert(0, __file__.rsplit("/", 1)[0])
 from check_zeta_whole import logzeros, rows
+
 LZ = logzeros(12)
 mp.mp.dps = 40
 
@@ -108,7 +121,9 @@ def columns(a):
     r = a+Q(1, 2)
     b = 3*r
     # log of the gamma ratio, from Bernoulli polynomials
-    ber = lambda x: (2*arb(x)*t).exp()/drop((2*t).exp()-1, 1)*2
+
+    def ber(x):
+        return (2*arb(x)*t).exp()/drop((2*t).exp()-1, 1)*2
     hh = ber(a)-ber(Q(-1, 2))          # sum (B_n(a)-B_n(-1/2)) (2t)^n/n!
     lg = [arb(0)]+[(-1)**(n+1)*arb(n).gamma()*hh[n+1]/2 for n in range(1, C-1)]
     G = S(lg).exp()
@@ -125,7 +140,7 @@ def columns(a):
             for k, c in enumerate(MM[m-j]):
                 if c == 0:
                     continue
-                ga = (arb(b)+k).gamma()
+                g = None
                 for n in range(-k, N+1):
                     g = (arb(b)+n+k).gamma() if n == -k else g*(arb(b)+n+k-1)
                     if n >= 0:
@@ -138,35 +153,42 @@ def columns(a):
     return P
 
 
-worst, hard = mp.mpf(0), []
-for a in AS:
-    P = columns(a)
-    for n, row in enumerate(rows(12, a, LZ), 1):
-        for m in range(min(n, J)+1):
-            assert abs(P[m][n]-arb(row[m])) < arb(10)**-60, (a, n, m, P[m][n], row[m])
-    A = mp.mpf(int(a.p))/int(a.q)
-    r, b = A+mp.mpf(1)/2, 3*A+mp.mpf(3)/2
-    U = 9*mp.pi**2/8
-    dm = [mp.mpf(int(v.p))/int(v.q) for v in Dm]
-    print("a =", a, " exact table matched through order 12")
-    for m in range(J+1):
-        NN = b+3*m
-        H = A*A-4*A-mp.mpf(9*m*(m+4))/5+(m*(6*A+mp.mpf(24+18*m)/5)*(1+dm[m-1]/dm[m]) if m else 0)
-        for par in (0, 1):
-            pts = []
-            for n in [int(N*f)//4*4+par for f in (.3, .38, .47, .57, .68, .8, .92)]:
-                amp = 3*mp.sqrt(2)/4*mp.pi**(2-b)*U**(r-1+m)*dm[m]/factorial(m)
-                amp *= mp.gamma(n+NN)/mp.gamma(NN)/mp.pi**(n+3*m)/mp.mpf(n)**1.5
-                y = real(P[m][n])
-                if m == 0:
-                    y -= mp.gamma(n)*mp.pi**(-n-1)*mp.re(-1j*mp.mpc(0, 1)**n*(1+mp.exp(2j*mp.pi*A)))
-                phi = mp.pi*(mp.mpf(1)/4-(NN+n)/2)
-                pts.append((n, n*(y/amp-mp.cos(phi))))
-            phi0 = phi
-            want = (mp.mpf(15)/8-3*NN/2)*mp.cos(phi0)-mp.pi*H*mp.sin(phi0)
-            lim = sum(v*mp.fprod(mp.sqrt(n)/(mp.sqrt(n)-mp.sqrt(k)) for k, _ in pts if k != n) for n, v in pts)
-            print("  shift %d parity %d: second-order term %s, claimed %s" % (m, par, mp.nstr(lim, 9), mp.nstr(want, 9)), flush=True)
-            worst = max(worst, abs(lim-want)/(1+abs(want))) if m < 2 else worst; hard.append(abs(lim-want)/(1+abs(want))) if m > 1 else None
-print("largest relative error: shifts 0,1 %.1e, shifts 2,3 %.1e" % (worst, max(hard)))
-assert worst < 1e-4 and max(hard) < 1e-2
-print("PASS")
+def main():
+    worst, hard = mp.mpf(0), []
+    for a in AS:
+        P = columns(a)
+        for n, row in enumerate(rows(12, a, LZ), 1):
+            for m in range(min(n, J)+1):
+                assert abs(P[m][n]-arb(row[m])) < arb(10)**-60, (a, n, m, P[m][n], row[m])
+        A = mp.mpf(int(a.p))/int(a.q)
+        r, b = A+mp.mpf(1)/2, 3*A+mp.mpf(3)/2
+        U = 9*mp.pi**2/8
+        dm = [mp.mpf(int(v.p))/int(v.q) for v in Dm]
+        print("a =", a, " exact table matched through order 12")
+        for m in range(J+1):
+            NN = b+3*m
+            H = A*A-4*A-mp.mpf(9*m*(m+4))/5+(m*(6*A+mp.mpf(24+18*m)/5)*(1+dm[m-1]/dm[m]) if m else 0)
+            for par in (0, 1):
+                pts = []
+                for n in [int(N*f)//4*4+par for f in (.3, .38, .47, .57, .68, .8, .92)]:
+                    amp = 3*mp.sqrt(2)/4*mp.pi**(2-b)*U**(r-1+m)*dm[m]/factorial(m)
+                    amp *= mp.gamma(n+NN)/mp.gamma(NN)/mp.pi**(n+3*m)/mp.mpf(n)**1.5
+                    y = real(P[m][n])
+                    if m == 0:
+                        y -= mp.gamma(n)*mp.pi**(-n-1)*mp.re(-1j*mp.mpc(0, 1)**n*(1+mp.exp(2j*mp.pi*A)))
+                    phi = mp.pi*(mp.mpf(1)/4-(NN+n)/2)
+                    pts.append((n, n*(y/amp-mp.cos(phi))))
+                phi0 = phi
+                want = (mp.mpf(15)/8-3*NN/2)*mp.cos(phi0)-mp.pi*H*mp.sin(phi0)
+                lim = sum(v*mp.fprod(mp.sqrt(n)/(mp.sqrt(n)-mp.sqrt(k)) for k, _ in pts if k != n) for n, v in pts)
+                print("  shift %d parity %d: second-order term %s, claimed %s" % (m, par, mp.nstr(lim, 9),
+                                                                                  mp.nstr(want, 9)), flush=True)
+                worst = max(worst, abs(lim-want)/(1+abs(want))) if m < 2 else worst
+                hard.append(abs(lim-want)/(1+abs(want))) if m > 1 else None
+    print("largest relative error: shifts 0,1 %.1e, shifts 2,3 %.1e" % (worst, max(hard)))
+    assert worst < 1e-4 and max(hard) < 1e-2
+    print("PASS")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,5 +1,6 @@
 """Codex. Floating-point comparisons on (0, pi), with energies n^2."""
 from math import exp, fsum, pi
+
 from scipy.integrate import quad
 
 
@@ -33,7 +34,7 @@ def check(t, k):
     loop = 1-nu**2*integral
     # Direct edge sum with a substantially longer tail.
     edge = fsum((rho[i]-(rho[j] if j <= 50 else 0))*(j*j-i*i)
-                *position(i, j)**2*response(j*j-i*i)
+                * position(i, j)**2*response(j*j-i*i)
                 for i in states if rho[i] > 1e-17
                 for j in range(i+1, 5001, 2))
     assert abs(loop-edge) < 2e-9, (t, k, loop, edge)

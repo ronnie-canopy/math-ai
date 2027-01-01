@@ -1,8 +1,8 @@
 """Single-block certificates for the moving endpoint note.
 Run with assertions enabled. Uses Proposition 10 and the existing Airy scan.
 """
-from flint import arb, ctx
 import certify_power as power
+from flint import arb, ctx
 
 ROWS = [
     ('2.01', 6, 6), ('2.02', 7, 6), ('2.025', 8, 6),
@@ -22,7 +22,7 @@ def verify(c, exponent, m):
     # Use w*q as an upper bound on the gamma cutoff for every d' >= d.
     delta = (-q*(w-1-w.log())).exp()/((2*power.PI*q).sqrt()*(1-w-1/q))
     lower = 2*arb(-2).exp()*(1-delta)
-    upper = power.bound(d,beta)
+    upper = power.bound(d, beta)
     assert upper > 0 and lower > upper
     print(c, d, 'ratio', lower/upper)
 

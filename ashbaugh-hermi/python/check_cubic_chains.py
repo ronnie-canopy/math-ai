@@ -171,7 +171,6 @@ def second_chain(k):
     return lower
 
 
-
 def path_count(k, d):
     return sum((h+d-1-r)//d for r in range(d) for h in range(1, (k-r)//d+1))
 

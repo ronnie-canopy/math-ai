@@ -1,10 +1,9 @@
 """Numerical checks only. Compare Bessel shifts, a circle integral and its limiting profile."""
 
 import numpy as np
-from scipy.special import jn_zeros, beta
-from scipy.integrate import quad
-from scipy.special import roots_legendre
 from check_alexa import second
+from scipy.integrate import quad
+from scipy.special import beta, jn_zeros, roots_legendre
 
 
 def direct(R, n, t):

@@ -2,10 +2,11 @@
 1. The two bounds for the normalized heat trace of the ball against its spectrum from Bessel zeros.
 2. The shifted inequality on balls and cubes."""
 from math import exp, log, pi, sqrt
+
+import certify_shift as C
 import numpy as np
 from scipy.optimize import brentq
-from scipy.special import comb, gammaln, jv, logsumexp
-import certify_shift as C
+from scipy.special import gammaln, jv, logsumexp
 
 
 def ball(d, top):

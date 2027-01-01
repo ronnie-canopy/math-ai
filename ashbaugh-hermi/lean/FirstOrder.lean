@@ -2,7 +2,7 @@ import Mathlib.Tactic
 import Mathlib.Data.Real.Basic
 
 /-!
-Research notes for Lotfi Hermi. Pólya paper, end of Section 8, the range k ≤ (9d/2)^(d/2).
+Research notes for Lotfi Hermi. Theorem 1.7 of tex/polya-low-eigenvalues.tex, the range k ≤ (9d/2)^(d/2).
 
 `pair` is the pair inequality for the functions F, D, S. It holds for all real x < y. `J_right`,
 `J_left` and `count` compare J with the majorant M. Nothing is assumed. The spectral estimates,

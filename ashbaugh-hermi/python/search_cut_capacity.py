@@ -1,4 +1,5 @@
-"""Claude. Adversarial search for a violation of G >= gamma_n sigma M, notes/cut-capacity.md. Floating point, not a proof.
+"""Claude. Adversarial search for a violation of G >= gamma_n sigma M, notes/cut-capacity.md. Floating point,
+not a proof.
 
 Alternates two linear programs until the ratio stops falling.
   Fixed cover c: least G over supermodular f and graphs y of total weight one below every cut of f.
@@ -6,6 +7,7 @@ Alternates two linear programs until the ratio stops falling.
 Usage: search_cut_capacity.py n starts seed
 """
 import sys
+
 import numpy as np
 from scipy.optimize import linprog
 from scipy.sparse import lil_matrix
@@ -36,11 +38,14 @@ norm = np.r_[np.zeros(N), np.ones(len(pairs))][None]
 box = [(0, 0) if bin(S).count("1") < 2 else (0, None) for S in range(N)] + [(0, None)] * len(pairs)
 
 inc = np.array([[e >> i & 1 for e in edges] + [0] for i in range(n)], float)
-sep = np.array([[-(e >> i & 1 and not e >> j & 1) for e in edges] + [1] for i in range(n) for j in range(n) if i != j], float)
+sep = np.array([[-(e >> i & 1 and not e >> j & 1) for e in edges] + [1] for i in range(n) for j in range(n) if i != j],
+               float)
 
 
 def best_f(c):
-    obj = np.zeros(N + len(pairs)); obj[V] = 1; obj[edges] -= c
+    obj = np.zeros(N + len(pairs))
+    obj[V] = 1
+    obj[edges] -= c
     r = linprog(obj, A_ub=F, b_ub=np.zeros(F.shape[0]), A_eq=norm, b_eq=[1], bounds=box)
     return r.x, r.fun
 
@@ -55,7 +60,8 @@ for s in range(starts):
     f = np.r_[-rng.random(len(edges))**rng.integers(1, 6), -rng.random() * 2]
     c = linprog(f, A_ub=sep, b_ub=np.zeros(len(sep)), A_eq=inc, b_eq=np.ones(n)).x
     if s % 2:
-        c = (c + linprog(np.r_[rng.random(len(edges)), -1], A_ub=sep, b_ub=np.zeros(len(sep)), A_eq=inc, b_eq=np.ones(n)).x) / 2
+        c = (c + linprog(np.r_[rng.random(len(edges)), -1], A_ub=sep, b_ub=np.zeros(len(sep)), A_eq=inc,
+                         b_eq=np.ones(n)).x) / 2
     c, sig, last = c[:-1], c[-1], 9
     if sig < 1e-7:
         continue
@@ -69,7 +75,8 @@ for s in range(starts):
         if sig2 < 1e-7:
             break
         c, sig = c2, sig2
-    key = round(last, 5); found[key] = found.get(key, 0) + 1
+    key = round(last, 5)
+    found[key] = found.get(key, 0) + 1
     if last < low:
         low, keep = last, (c, sig, x)
 print("n=%d starts=%d conjectured %.6f least %.6f" % (n, starts, gamma, low), sorted(found.items())[:6], flush=True)

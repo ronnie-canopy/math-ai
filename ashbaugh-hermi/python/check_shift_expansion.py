@@ -5,6 +5,7 @@ trace of the ball of volume one. The trace is summed over Bessel zeros from
 Olver's uniform expansion (DLMF 10.21.41-43). This is not a certificate.
 """
 from concurrent.futures import ProcessPoolExecutor
+
 import numpy as np
 from scipy.optimize import minimize_scalar
 from scipy.special import ai_zeros, gammaln, jn_zeros

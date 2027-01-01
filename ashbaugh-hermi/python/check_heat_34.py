@@ -1,6 +1,6 @@
 """Heat comparison H4 > H3. Only Arb inequalities certify the result."""
-from flint import arb, arb_series, ctx
 from check_heat_23 import spectrum
+from flint import arb, arb_series, ctx
 from scipy.optimize import brentq
 from scipy.special import jv
 
@@ -42,9 +42,9 @@ def run():
         assert base*(-h).exp() < end
         end = base*h.exp()
         t = base*arb_series([0, 1]).exp()
-        gap = 18*t*t*sum(m*(t*v).exp() for m,v in b) - c3*t*t.sqrt()*sum(m*(t*v).exp() for m,v in a)
+        gap = 18*t*t*sum(m*(t*v).exp() for m, v in b) - c3*t*t.sqrt()*sum(m*(t*v).exp() for m, v in a)
         assert gap.prec >= 25
-        margin = gap[0]-sum(abs(gap[j])*h**j for j in range(1,25))
+        margin = gap[0]-sum(abs(gap[j])*h**j for j in range(1, 25))
         print(center, margin, flush=True)
         assert margin > arb("0.0001")
     assert end > arb(".31")

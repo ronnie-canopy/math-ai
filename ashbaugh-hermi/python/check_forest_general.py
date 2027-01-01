@@ -1,8 +1,9 @@
 """Exact forest checks and floating-point oscillator loop diagnostics for heat-trace-bound.tex."""
 from itertools import combinations, product
 from math import cosh, pi, tanh
-import sympy as sp
+
 import numpy as np
+import sympy as sp
 
 
 def forest_counts(n, edges, masses):

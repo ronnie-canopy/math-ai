@@ -6,14 +6,16 @@ the solver need not be trusted. Requires python-flint, numpy, scipy.
 Usage: certify_planar_combined.py [kmin kmax]
 """
 import os
+
 os.environ.setdefault("OMP_NUM_THREADS", "1")
 import sys
 from concurrent.futures import ProcessPoolExecutor
-from math import exp, pi, sqrt
+from math import exp, sqrt
+
 import numpy as np
 import scipy.sparse as sp
-from scipy.optimize import linprog
 from flint import arb, arb_mat, ctx, fmpq
+from scipy.optimize import linprog
 
 if not __debug__:
     raise RuntimeError("Enable assertions")
@@ -328,7 +330,8 @@ def run(kmin=22, kmax=33):
         res = list(pool.map(one, jobs, chunksize=2))
     for k in range(kmin, kmax+1):
         r = [(m, a) for kk, m, a in res if kk == k]
-        print("k=%d: %2d bins, least margin %.4f at y_1=%.2f" % ((k, len(r))+min(r)) if r else "k=%d: heat trace alone" % k)
+        print("k=%d: %2d bins, least margin %.4f at y_1=%.2f" % ((k, len(r))+min(r)) if r
+              else "k=%d: heat trace alone" % k)
     print("%d bins by heat alone, %d by multipliers" % (heat, len(res)))
     print("PASS: mean > 2k + 3.7832 for %d <= k <= %d (area pi)" % (kmin, kmax))
 

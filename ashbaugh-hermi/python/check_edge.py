@@ -2,11 +2,12 @@
 Airy profile, so this tests the gamma calculation and the scaling, not the
 O(1/d) error for the actual ball trace. Requires SciPy and NumPy.
 """
-from math import e, pi, sqrt, exp, log, log1p
+from math import exp, log, log1p, pi, sqrt
+
 import numpy as np
+from scipy.integrate import quad
 from scipy.optimize import brentq, minimize_scalar
 from scipy.special import ai_zeros, ndtr
-from scipy.integrate import quad
 
 roots = -ai_zeros(200)[0]
 H = 2*exp(-2)
@@ -21,7 +22,7 @@ v = (2*xstar)**(1/3)*roots
 B = xstar/6-.5 + np.average(v, weights=np.exp(-v))/3
 
 
-def psi(p,a):
+def psi(p, a):
     w = 1-a/sqrt(p)
     # Stable Stirling form for the short integral prefactor.
     s = 1/(12*p)-1/(360*p**3)+1/(1260*p**5)
@@ -31,10 +32,11 @@ def psi(p,a):
     # Integrate the standardized density directly. This avoids loss of
     # precision in incomplete gamma routines at very large shapes.
     q = p+3
+
     def density(y):
         u = y/sqrt(q)
         return exp(q*(log1p(u)-u)-log1p(u)-1/(12*q)+1/(360*q**3))/sqrt(2*pi)
-    tail = quad(density,-14,(-1-a*(p+2)/sqrt(p))/sqrt(q),epsabs=1e-16)[0]
+    tail = quad(density, -14, (-1-a*(p+2)/sqrt(p))/sqrt(q), epsabs=1e-16)[0]
     return short+A*(1-tail)
 
 
@@ -46,13 +48,13 @@ def trial(p):
     G2 = exp(log(2*pi*p)/p+1/(6*p**2))
 
     def deficit(a):
-        target = psi(p,a)
-        x = brentq(lambda y: theta(y)-target,.6,2.0,xtol=1e-15)
+        target = psi(p, a)
+        x = brentq(lambda y: theta(y)-target, .6, 2.0, xtol=1e-15)
         return 1-(1-a/sqrt(p))*xstar/(G2*x)
 
-    result = minimize_scalar(deficit, bounds=(L-.5,L+.5), method="bounded",
-                             options={"xatol":1e-8})
-    assert result.success and abs(result.x-L)<.45
+    result = minimize_scalar(deficit, bounds=(L-.5, L+.5), method="bounded",
+                             options={"xatol": 1e-8})
+    assert result.success and abs(result.x-L) < .45
     opt = 1-result.fun
     print(f"{p:10}  {L:.6f}  {result.x:.6f}  {p*(opt-main)/log(p): .6f}  {p*(opt-corrected): .6f}")
     return p*(opt-corrected)
@@ -61,7 +63,7 @@ def trial(p):
 if __name__ == '__main__':
     print('X*, B', xstar, B)
     print('         p  L         a_opt     raw/log p  corrected (scaled by p)')
-    for n in range(4,10):
+    for n in range(4, 10):
         error = trial(10**n)
         assert abs(error) < 5
 
@@ -82,8 +84,8 @@ def ball_test(d, beta, count):
     ell = np.arange(int(center-radius), int(center+radius)+1)
     lm = np.log(2*ell+d-2)+gammaln(ell+d-2)-gammaln(ell+1)-gammaln(d-1)
     b = beta/d**2
-    levels = zeros(ell[:,None]+p-1,count)**2
-    logT = logsumexp(lm[:,None]-b*levels)+p*log(4*b)+gammaln(p+1)
+    levels = zeros(ell[:, None]+p-1, count)**2
+    logT = logsumexp(lm[:, None]-b*levels)+p*log(4*b)+gammaln(p+1)
     return d*(exp(logT)/theta(beta/2)-1)
 
 
@@ -92,7 +94,7 @@ if __name__ == '__main__':
     J = correction(beta)
     const = 1+1/B+2/3+(1-5*exp(-2))/H-log(2*pi)-2/3*log(B*sqrt(2*pi))-J/(2*B)
     print('predicted relative trace correction, threshold constant', J, const)
-    for d in (240,400,800):
-        result = ball_test(d,beta,20)
-        print('ball',d,result,flush=True)
+    for d in (240, 400, 800):
+        result = ball_test(d, beta, 20)
+        print('ball', d, result, flush=True)
         assert abs(result-J) < 1/d

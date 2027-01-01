@@ -1,6 +1,7 @@
 """Numerical checks for spectral-powers.tex. Uses SciPy. Normalize a=C=1."""
 from itertools import product
 from math import exp, isclose
+
 from scipy.integrate import quad
 from scipy.optimize import brentq
 
@@ -8,9 +9,15 @@ from scipy.optimize import brentq
 def check(d, m, delta):
     p = d / 2
     t = (m - 1) / m
-    f = lambda x: exp(-t * x**m)
-    slope = lambda x: -t * m * x**(m - 1) * f(x)
-    mean = lambda x: delta + p / (p + 1) * (x - delta)
+
+    def f(x):
+        return exp(-t * x**m)
+
+    def slope(x):
+        return -t * m * x**(m - 1) * f(x)
+
+    def mean(x):
+        return delta + p / (p + 1) * (x - delta)
 
     def residual(x):
         q = mean(x)
@@ -19,11 +26,14 @@ def check(d, m, delta):
     end = 1 + (1 - delta) / p
     b = brentq(residual, 1, end, xtol=1e-14)
     q = mean(b)
-    tangent = lambda x: f(q) + slope(q) * (x - q)
+
+    def tangent(x):
+        return f(q) + slope(q) * (x - q)
     assert q < 1 < b and abs(residual(b)) < 1e-12 and slope(q) < slope(b)
     assert min(tangent(x) - f(x) for x in
                (delta + (b - delta) * i / 500 for i in range(501))) > -1e-12
     # Substitute x=delta+(b-delta)*u^2 to remove the endpoint singularity.
+
     def initial(g):
         return (b-delta)**p * quad(
             lambda u: d*u**(d-1)*g(delta+(b-delta)*u*u), 0, 1,

@@ -1,6 +1,7 @@
 """Codex audit of check_ball_heat_peak.py. Only the proposed intervals come from Arb."""
 from fractions import Fraction as F
 from math import factorial, isqrt
+
 from check_ball_heat_peak import Ball
 
 if not __debug__:
@@ -62,7 +63,7 @@ def planar(k):
                if k == 3 else k*exp_bound(x))
     lower = leading+k*exp_bound(3*x)*(F(1, 3)+4/(9*x))
     upper = (1/(4*t)-root(F(314159, 100000)/t)/4+F(1, 6)
-             +3*root(F(314160, 100000)*t, True)/64+t/40)
+             + 3*root(F(314160, 100000)*t, True)/64+t/40)
     gap = lower-upper
     print(k, "planar gap >", int(10**6*gap), "millionths")
     assert gap > F({3: 40, 4: 15, 11: 60}[k], 1000)

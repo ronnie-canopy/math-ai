@@ -128,9 +128,9 @@ def main():
         return status()
     if args.cmd == "check":
         return check()
-    if any(c in args.model + getattr(args,"task","") for c in "|\r\n"):
+    if any(c in args.model + getattr(args, "task", "") for c in "|\r\n"):
         parser.error("Model and task must fit on one line without pipes.")
-    if args.cmd in ("review","handoff"):
+    if args.cmd in ("review", "handoff"):
         message = (sys.stdin.read() if args.message == "-" else args.message).strip()
         if not message or any(s.startswith("## ") for s in message.splitlines()):
             parser.error("Supply an entry without second-level headings.")

@@ -19,7 +19,9 @@ mp.mp.dps = 50
 
 def ball_traces(d, N):
     nu0 = mp.mpf(d) / 2 - 1
-    mult = lambda l: comb(l + d - 1, d - 1) - (comb(l + d - 3, d - 1) if l >= 2 else 0)
+
+    def mult(l):
+        return comb(l + d - 1, d - 1) - (comb(l + d - 3, d - 1) if l >= 2 else 0)
     cache = {}
 
     def sig(l):

@@ -5,9 +5,9 @@ the floating-point SDP. The sweep counts coordinate choices only. No solver
 output is used in the hand proofs, and these tests do not settle index eight.
 """
 import argparse
-from pathlib import Path
 import subprocess
 import tempfile
+from pathlib import Path
 
 import numpy as np
 
@@ -18,9 +18,9 @@ def generators():
     left[0] = eye
     for i in range(1, 8):
         left[i, i, 0], left[i, 0, i] = 1, -1
-    for a, b, c in [(1,2,3), (1,4,5), (1,7,6), (2,4,6),
-                    (2,5,7), (3,4,7), (3,6,5)]:
-        for i, j, k in [(a,b,c), (b,c,a), (c,a,b)]:
+    for a, b, c in [(1, 2, 3), (1, 4, 5), (1, 7, 6), (2, 4, 6),
+                    (2, 5, 7), (3, 4, 7), (3, 6, 5)]:
+        for i, j, k in [(a, b, c), (b, c, a), (c, a, b)]:
             left[i, k, j], left[j, k, i] = 1, -1
     zero = 0*eye
     maps = [np.kron(np.block([[zero, x], [-x.T, zero]]), eye) for x in left]
@@ -93,7 +93,7 @@ def sweep(edges):
                        input=CPP, text=True, check=True)
         output = subprocess.check_output([exe], input=data, text=True)
     counts = dict(tuple(map(int, row.split())) for row in output.splitlines())
-    assert counts == {8:11120, 9:19712, 10:9408, 11:31360, 12:31360}
+    assert counts == {8: 11120, 9: 19712, 10: 9408, 11: 31360, 12: 31360}
     print('Coordinate choices by largest block', counts, 'total', sum(counts.values()))
 
 
@@ -104,8 +104,9 @@ def matrix_controls(gamma):
     columns have rational entries. Use Python integers before squaring
     commutators and FLINT determinants for the final strict inequalities.
     """
-    from flint import fmpz_mat
     import random
+
+    from flint import fmpz_mat
 
     def positive(mat):
         for r in range(1, 17):
@@ -179,7 +180,7 @@ def plane_controls(edges, exact):
                 k = len(diagonal)
                 p = cp.Variable((k, k), symmetric=True)
                 prob = cp.Problem(cp.Maximize((diagonal/n) @ cp.diag(p)),
-                                  [p >> 0, np.eye(k)-p >> 0, cp.trace(p)==7])
+                                  [p >> 0, np.eye(k)-p >> 0, cp.trace(p) == 7])
                 val = prob.solve(solver='CLARABEL')
                 assert prob.status == 'optimal' and abs(n*val-target) < .001
                 print('  Clarabel', n*val)

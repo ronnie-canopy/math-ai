@@ -1,4 +1,5 @@
-"""Checks for the ellipsoid comparison in tex/berezin-volume-shift.tex. Needs numpy, scipy and python-flint, a few seconds.
+"""Checks for the ellipsoid comparison in tex/berezin-volume-shift.tex. Needs numpy, scipy and python-flint,
+a few seconds.
 
 1. Certified: 2 d^2 b^2 > (d+2)(b-a) a (a-d) for 2 <= d <= 15, where a and b are the squares of the first zeros of
    J_{d/2-1} and J_{d/2}. Arb decides signs at the ends of short brackets. That these are first zeros is classical.
@@ -61,7 +62,9 @@ def galerkin(n=12):
 if __name__ == '__main__':
     inequality()
     K1, K2, M = galerkin()
-    levels = lambda e: eigh(np.exp(-2*e)*K1+np.exp(2*e)*K2, M, eigvals_only=True)[:12]
+
+    def levels(e):
+        return eigh(np.exp(-2*e)*K1+np.exp(2*e)*K2, M, eigvals_only=True)[:12]
     a, b = jn_zeros(0, 1)[0]**2, jn_zeros(1, 1)[0]**2
     e, disc = 1e-3, levels(0)
     v = levels(e)
@@ -70,7 +73,9 @@ if __name__ == '__main__':
     es = np.concatenate([[.003, .01], np.arange(.02, .5, .02)])
     spectra = [levels(x) for x in es]
     zs = np.linspace(b*.9, disc[5]*1.05, 1200)
-    mean = lambda ev, s: (np.clip(zs[:, None]-ev, 0, None)**s).sum(1)
+
+    def mean(ev, s):
+        return (np.clip(zs[:, None]-ev, 0, None)**s).sum(1)
     best = {}
     for s in np.arange(1, 4.01, .05):
         base = mean(disc, s)

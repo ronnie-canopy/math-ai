@@ -1,34 +1,44 @@
 """Codex. Exact cycle-code obstruction in PG(2,4)."""
-from audit_design_uniform import mask, pop
+from collections import Counter
 from fractions import Fraction as Q
 from itertools import combinations, product
-from collections import Counter
 
-from itertools import product
+from audit_design_uniform import mask, pop
+
+
 def mul(a, b):
     return 0 if not a*b else (a+b-2) % 3+1
-pts = [v for v in product(range(4), repeat=3) if any(v) and next(x for x in v if x)==1]
-blocks = [mask(i for i, (x,y,z) in enumerate(pts)
-               if (mul(x,a) ^ mul(y,b) ^ mul(z,c)) == 0) for a,b,c in pts]
-assert len(set(blocks)) == 21 and all(pop(L)==5 for L in blocks)
-assert all(pop(B & C)==1 for B,C in combinations(blocks, 2))
+
+
+pts = [v for v in product(range(4), repeat=3) if any(v) and next(x for x in v if x) == 1]
+blocks = [mask(i for i, (x, y, z) in enumerate(pts)
+               if (mul(x, a) ^ mul(y, b) ^ mul(z, c)) == 0) for a, b, c in pts]
+assert len(set(blocks)) == 21 and all(pop(L) == 5 for L in blocks)
+assert all(pop(B & C) == 1 for B, C in combinations(blocks, 2))
 full = (1 << 21)-1
-hyp=[mask(I) for I in combinations(range(21),6) if all(pop(L & mask(I))<=2 for L in blocks)]
-H=hyp[0]
-L=[B for B in blocks if not B&H]
-E=[(i,j,L[i]&L[j]) for i,j in combinations(range(6),2)]
+hyp = [mask(I) for I in combinations(range(21), 6) if all(pop(L & mask(I)) <= 2 for L in blocks)]
+H = hyp[0]
+L = [B for B in blocks if not B&H]
+E = [(i, j, L[i]&L[j]) for i, j in combinations(range(6), 2)]
+
+
 def components(S):
-    groups=[]
-    for i,j,b in E:
+    groups = []
+    for i, j, b in E:
         if b&S:
-            C={i,j}
-            other=[]
+            C = {i, j}
+            other = []
             for G in groups:
-                if C&G:C.update(G)
-                else:other.append(G)
-            groups=other+[C]
+                if C&G:
+                    C.update(G)
+                else:
+                    other.append(G)
+            groups = other+[C]
     return len(groups)
-tri=[full^(A|B|C) for A,B,C in combinations(blocks,3) if not A&B&C]
+
+
+tri = [full^(A|B|C) for A, B, C in combinations(blocks, 3) if not A&B&C]
+
 
 def info(S):
     active = sum(0 < (B & S) < B for B in L)

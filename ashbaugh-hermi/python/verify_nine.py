@@ -2,7 +2,7 @@
 Run python3 python/verify_nine.py with python-flint and assertions enabled.
 """
 from flint import arb, ctx, fmpq
-from verify_low import levels, cut
+from verify_low import cut, levels
 
 ctx.prec = 192
 pi = arb.pi()
@@ -10,16 +10,16 @@ pi = arb.pi()
 
 def check_nine():
     p = arb(9)/2
-    r2 = (1+p).gamma()**arb(fmpq(2,9))/pi
+    r2 = (1+p).gamma()**arb(fmpq(2, 9))/pi
     K = arb(9)**p
     w = p*19/20
     t = w/(4*pi**2*r2*9)
-    trace = sum(mult*(-t*z/r2).exp() for mult,z in levels(9))
+    trace = sum(mult*(-t*z/r2).exp() for mult, z in levels(9))
     trace += (-(t/2)*cut**2/r2).exp()/(2*pi*t)**p
     u = 2*w/p
     phi = ((-w).exp()*u.gamma_lower(3) + u**2*(w+u).gamma_upper(3+p)/(w+u)**(2+p))/2
     print('d=9 ratio bound', K*phi/trace)
-    assert K*phi > trace*arb(fmpq(10027,10000))
+    assert K*phi > trace*arb(fmpq(10027, 10000))
 
 
 def uniform():
@@ -39,7 +39,7 @@ def uniform():
             m += 1
         assert s >= 0 and 2*m < d-2
         result = arb(1)
-        for j in range(1,m+1):
+        for j in range(1, m+1):
             result *= arb(d)/(d-1-2*j)
         a = d-2-2*m
         return result*(1+(2*B*(a+1)/(pi*a)).sqrt()/d)
@@ -49,7 +49,7 @@ def uniform():
         return ((3*pi*(4*j-1)/8)**2).root(3)
 
     J = 6
-    head = sum((-lo*alpha(j)).exp()*g(2*hi*alpha(j)/3) for j in range(1,J+1))
+    head = sum((-lo*alpha(j)).exp()*g(2*hi*alpha(j)/3) for j in range(1, J+1))
     h = hi*alpha(J+1)/2
     sigma = lo/4
     theta = 1/(2*(pi*sigma).sqrt())

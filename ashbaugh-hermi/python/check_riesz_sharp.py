@@ -1,5 +1,6 @@
 """Diagnostics for Theorem 4. No finite sample proves the asymptotics."""
-from math import e, pi, log, log1p, sqrt, exp, erfc
+from math import e, erfc, exp, log, log1p, pi, sqrt
+
 from scipy.special import ai_zeros, gammaincc
 
 k = pi*e
@@ -13,13 +14,13 @@ count = 0
 for d in (3, 10, 51, 100, 1000, 10000, 100000, 1000000):
     n = d/2+1
     m = n+1
-    assert gammaincc(m+1,m) > 0.5
-    for a in (0, 1e-5, .001, .01, .05, .1, .25, .49, min(.49,x*d**(-.4)/3)):
+    assert gammaincc(m+1, m) > 0.5
+    for a in (0, 1e-5, .001, .01, .05, .1, .25, .49, min(.49, x*d**(-.4)/3)):
         rho = 1/(1-a)
         I = rho-1-log(rho)
         if m*I > 650:
             continue  # avoid underflow of the reference tail
-        tail = gammaincc(m+1,rho*m)
+        tail = gammaincc(m+1, rho*m)
         scaled = log(tail)+m*I+log1p(a*sqrt(m))
         assert scaled > -1.5-1/(12*m)-log(2*pi)/2
         # Log loss after factoring out exp(-cdt), with cdt=n*(rho-1).

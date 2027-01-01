@@ -47,7 +47,8 @@ def smoothing(item):
     worst = np.inf
     for T in (0.03, 0.3, 1, 3):
         rho = np.exp(-T)
-        kernel = np.exp(-(X[None, :] - rho * X[:, None])**2 / (2 * (1 - rho**2))) / np.sqrt(2 * np.pi * (1 - rho**2)) * DX
+        kernel = np.exp(-(X[None, :] - rho * X[:, None])**2
+                        / (2 * (1 - rho**2))) / np.sqrt(2 * np.pi * (1 - rho**2)) * DX
         for p in (1.0001, 1.01, 1.3, 2, 6, 40):
             r = 1 + (p - 1) / rho**2
             if r > 60:

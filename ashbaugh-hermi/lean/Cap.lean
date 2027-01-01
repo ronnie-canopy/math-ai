@@ -3,7 +3,7 @@ import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Tactic
 
 /-!
-Research notes for Lotfi Hermi. Sharp shifts, dimension five, k = 5.
+Research notes for Lotfi Hermi. Lemma 4.3 of tex/eigenvalue-mean-shifts.tex.
 
 `geometric_cap` bounds the weighted intersection of two caps on S⁴ of height 3/5 by 1/40 + 9t²/8, where t is
 the inner product of the centers. It is Codex's rational certificate with 39 × 30 cells, together

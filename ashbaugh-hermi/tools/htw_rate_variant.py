@@ -4,11 +4,10 @@ Usage: python3 tools/htw_rate_variant.py ORIGINAL NEW_DIRECTORY
 Use the source snapshot cited in notes/codex-htw-validation.md. This script
 does not install dependencies, build Lean or write to the original checkout.
 """
-from hashlib import sha256
-from pathlib import Path
 import argparse
 import re
-
+from hashlib import sha256
+from pathlib import Path
 
 MANIFEST = "fb2f72db6fb750d902b8041249fb2b1fa27ead9ed3e16fbb9bbb4d53115a47da"
 NOTICE = "-- Modified by Codex for Lotfi Hermi, 29 December 2026. Test rate 1/864.\n"

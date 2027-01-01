@@ -2,7 +2,8 @@
 Only integer and rational inputs. Run with assertions enabled.
 """
 from math import factorial
-from flint import arb, fmpq, ctx
+
+from flint import arb, ctx, fmpq
 
 if not __debug__:
     raise RuntimeError("Run this certificate without -O or PYTHONOPTIMIZE")
@@ -39,14 +40,14 @@ def levels(d):
 
 def verify(d, goal):
     p = arb(d)/2
-    r2 = (p+1).gamma()**arb(fmpq(2,d))/arb.pi()
+    r2 = (p+1).gamma()**arb(fmpq(2, d))/arb.pi()
     roots = list(levels(d))
     # For omitted levels lambda >= cut^2/R^2 use Kac at t/2.
-    waiting = set(range(1,goal+1))
-    P = {k:4*arb.pi()*(k*(p+1).gamma())**arb(fmpq(2,d)) for k in waiting}
-    for j in range(15,301):
+    waiting = set(range(1, goal+1))
+    P = {k: 4*arb.pi()*(k*(p+1).gamma())**arb(fmpq(2, d)) for k in waiting}
+    for j in range(15, 301):
         t = arb(j)/2500
-        trace = sum(m*(-t*v/r2).exp() for m,v in roots)
+        trace = sum(m*(-t*v/r2).exp() for m, v in roots)
         trace += (-t*cut**2/(2*r2)).exp()/(2*arb.pi()*t)**p
         for k in sorted(waiting):
             w = t*P[k]
@@ -57,11 +58,11 @@ def verify(d, goal):
             if k*phi > trace:
                 waiting.remove(k)
         if not waiting:
-            print(d,goal,'verified up to grid index',j)
+            print(d, goal, 'verified up to grid index', j)
             return
     raise ArithmeticError(sorted(waiting))
 
 
 if __name__ == '__main__':
-    for pair in [(4,14),(5,50),(6,196)]:
+    for pair in [(4, 14), (5, 50), (6, 196)]:
         verify(*pair)

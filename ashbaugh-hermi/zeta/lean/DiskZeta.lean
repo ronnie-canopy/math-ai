@@ -1,6 +1,11 @@
 import Mathlib.Tactic
 import Mathlib.Analysis.SpecificLimits.Basic
 
+/-!
+Prepared for Lotfi Hermi by Codex. The disk formula for ζ(3) in tex/ball-zeta-integer-values.tex, from the
+recurrences for the Rayleigh sums. The first sum, the recurrences and convergence are hypotheses.
+-/
+
 open Filter Finset Topology
 namespace DiskZeta
 noncomputable section

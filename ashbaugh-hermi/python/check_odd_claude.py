@@ -1,11 +1,16 @@
 """Separate floating point tests of notes/odd-multiplier.md.
 Prepared for Lotfi Hermi · Claude. No code shared with Codex's checker."""
-import numpy as np
-from math import pi, sqrt, exp, lgamma, log
-from scipy.special import jv, gammaincc, gamma
-from scipy.integrate import quad
+from math import exp, lgamma, log, pi, sqrt
 
-om = lambda n: exp(n/2*log(pi)-lgamma(n/2+1))
+import numpy as np
+from scipy.integrate import quad
+from scipy.special import gamma, jv
+
+
+def om(n):
+    return exp(n/2*log(pi)-lgamma(n/2+1))
+
+
 rng = np.random.default_rng(5)
 
 
@@ -23,7 +28,8 @@ def g_direct(d, y):
         a, b = 1-v*v-r*r, c2-r*r
         f = np.where(b > 0, a, a*a/np.where(b > 0, 1, a-b))
         ww = r**(d-2)*wv*wm*(hi-lo)/2
-        num += (f*ww).sum(); den += (a*ww).sum()
+        num += (f*ww).sum()
+        den += (a*ww).sum()
     return num/den
 
 
@@ -39,7 +45,9 @@ for d, w, h in ((3, .94, .44), (5, .93, .625)):
 # 2. ball spectrum and heat function
 def spectrum(d, R):
     lam, mu = [], []
-    dim = lambda l: gamma(l+d-1)/gamma(l+1)/gamma(d-1)*(2*l+d-2)/(l+d-2) if l else 1.
+
+    def dim(l):
+        return gamma(l+d-1)/gamma(l+1)/gamma(d-1)*(2*l+d-2)/(l+d-2) if l else 1.
     for l in range(int(R)):
         nu = l+d/2-1
         x = np.arange(max(nu, .4), R, .4)
@@ -50,13 +58,16 @@ def spectrum(d, R):
             c = (a+b)/2
             t = jv(nu, c)*s > 0
             a, b = np.where(t, c, a), np.where(t, b, c)
-        lam.append(a*a); mu.append(np.full(len(a), dim(l)))
+        lam.append(a*a)
+        mu.append(np.full(len(a), dim(l)))
     return np.concatenate(lam), np.concatenate(mu)
 
 
 def F(x, p):
     s, u = 1+2/p, 2/p
-    f = lambda v: x**3/2*exp(-x*v)*((v-1)**2 if v < s else u*u*(v/s)**(p+2))
+
+    def f(v):
+        return x**3/2*exp(-x*v)*((v-1)**2 if v < s else u*u*(v/s)**(p+2))
     return quad(f, 1, s)[0]+quad(f, s, s+60/x, limit=200)[0]        # from the definition
 
 
@@ -64,8 +75,16 @@ d, p = 5, 2.5
 lam, mu = spectrum(5, 112)
 lB = lam.min()
 P1 = (2*pi)**2/om(5)**(2/p)
-tar = lambda k: lB+p/(p+1)*P1*(k**(1/p)-1)
-Z = lambda t: mu@np.exp(-t*lam)
+
+
+def tar(k):
+    return lB+p/(p+1)*P1*(k**(1/p)-1)
+
+
+def Z(t):
+    return mu@np.exp(-t*lam)
+
+
 least = (9, 0)
 for lo, hi, x in ((6, 40, 4), (40, 200, 2.5), (200, 10100, 1.65)):
     Fx = F(x, p)
@@ -80,7 +99,9 @@ for d_, w, h, k0 in ((3, .94, .44, 218), (5, .93, .625, 10100)):
     P1_ = (2*pi)**2/om(d_)**(2/q)
     A = (pi**2 if d_ == 3 else lB)-q/(q+1)*P1_
     vol = om(d_-1)/om(d_)
-    loss = lambda s: vol*quad(lambda v: (1-v*v/4)**((d_-1)/2), 0, min(s, 2))[0]
+
+    def loss(s):
+        return vol*quad(lambda v: (1-v*v/4)**((d_-1)/2), 0, min(s, 2))[0]
     c = 2*pi**(d_/2)/gamma(d_/2)
 
     def exact(z):               # overlap loss of the Gaussian mixture, from the definition
@@ -119,6 +140,8 @@ for k, a, b in ((4, .016, 1.154), (5, .009, 1.113)):
     assert gap > 0 and slack.min() > -1e-3 and fin > 0
 
 # 5. the cone inequality itself on eigenfunctions of cubes, d = 2 to keep sampling honest
+
+
 def box_test(k, sides, n=400_000):
     from itertools import product
     m = sorted(product(range(1, 8), repeat=2), key=lambda q: sum((pi*i/s)**2 for i, s in zip(q, sides)))[:k]
@@ -134,6 +157,8 @@ def box_test(k, sides, n=400_000):
     lhs = R+{4: 10.50108, 5: 15.21107}[k]/(k-1)*(M-R)
     a, b = {4: (.016, 1.154), 5: (.009, 1.113)}[k]
     return R, M, lhs, 5.7831859629*pi/V/(a+b/k)
+
+
 for k, sd in ((4, (1, 1.01)), (5, (1, 3.9)), (5, (2, 2.2))):
     R, M, l, r = box_test(k, sd)
     print("cone inequality on a %s x %s box, k=%d: %.1f >= %.1f" % (*sd, k, l, r))

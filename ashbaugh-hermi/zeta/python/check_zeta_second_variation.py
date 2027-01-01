@@ -16,11 +16,10 @@ Checks (about 20 s):
  3. High-mode law: (c2_s(40) - c2_s(20)) / 20 = -s T_s(B) to within 0.5 percent, s=3..8,
     T_s(B) summed independently from the Rayleigh recurrence."""
 import numpy as np
-from numpy.polynomial.legendre import leggauss
-from scipy.special import jn_zeros, jv
-
 from check_zeta_inverse import pole, table
 from check_zeta_two_balls import ball_traces
+from numpy.polynomial.legendre import leggauss
+from scipy.special import jn_zeros, jv
 
 
 def zeros_upto(v, X):

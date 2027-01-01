@@ -7,10 +7,11 @@ Usage: python python/check_threshold.py [dimensions]
 """
 import sys
 from math import e, exp, log, log1p, pi, sqrt
+
 import numpy as np
+from ball import zeros
 from scipy.optimize import brentq, minimize_scalar
 from scipy.special import ai_zeros, gammaincc, gammaln, logsumexp, ndtr
-from ball import zeros
 
 airy = -ai_zeros(200)[0]
 H = 2*exp(-2)

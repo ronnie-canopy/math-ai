@@ -8,9 +8,9 @@ ground level counts, and the fourth-order cost has the sign of B_1(w). Checks:
   3. at that zero the sixth coefficient is positive and the eighth negative.
 Needs python-flint. Takes a few seconds.
 """
-from flint import arb
-from certify_cosine_range import PI, ball, errors, join, taylor
 from certify_cosine_directions import branch
+from certify_cosine_range import PI, ball, errors, join, taylor
+from flint import arb
 
 
 def B1(lo, hi, N):
@@ -56,7 +56,8 @@ if __name__ == '__main__':
     bracket = arb((11.086+11.087)/2, .00051)
     slope = taylor(1, 256, bracket)[1][1]+ball(3*errors(1, 256)[1]/11)
     assert slope < 0
-    print("B_1' on the bracket lies between", slope.lower().str(4, radius=False), 'and', slope.upper().str(4, radius=False), flush=True)
+    print("B_1' on the bracket lies between", slope.lower().str(4, radius=False), 'and',
+          slope.upper().str(4, radius=False), flush=True)
 
     lo, hi = arb('11.0861342'), arb('11.0861344')
     left, right = higher(lo), higher(hi)

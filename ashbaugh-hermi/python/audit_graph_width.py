@@ -1,5 +1,6 @@
 """Floating point cross-checks for notes/graph-width-referee.md. Run with numpy and scipy."""
 from itertools import product
+
 import numpy as np
 from scipy.integrate import solve_ivp
 from scipy.special import logsumexp

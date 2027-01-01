@@ -1,5 +1,6 @@
 """Codex. All uniform rank atoms on the 13-point ternary plane."""
 from itertools import combinations
+
 from audit_projective_parity import lines
 
 

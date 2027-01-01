@@ -67,7 +67,8 @@ def growth(k):
     mp.mp.dps = 36
     mu = mp.findroot(lambda y: mp.besselj(0, mp.sqrt(y)) - mp.besselj(1, mp.sqrt(y)) / mp.sqrt(y), 3.39)
     times = [mp.mpf(10)**(mp.mpf(j) / 3) / k**2 for j in range(-6, 24)]
-    values = [mp.exp(mu * t) * invert(lambda s: (s + mu) * (s + 2 * closed(s, k)) / s**2 - 1, t) for t in times if t < 4]
+    values = [mp.exp(mu * t) * invert(lambda s: (s + mu) * (s + 2 * closed(s, k)) / s**2 - 1, t) for t in times if t
+              < 4]
     return k, min(values), mu
 
 
@@ -151,13 +152,16 @@ if __name__ == "__main__":
         assert all(b > a for a, b in pairwise(limit))
         rate = [invert(lambda s: 2 * (1 - boundary(s)) / s, t) / disk_memory(t) for t in TIMES]
         rest = [mp.re(h - 400 * v - r / 2) for h, v, r in zip(table[400], limit, rate)]
-        print("  400 (h_400 - 400 limit - rate/2)/(1 + t): largest", mp.nstr(max(400 * abs(v) / (1 + t) for v, t in zip(rest, TIMES)), 4))
+        print("  400 (h_400 - 400 limit - rate/2)/(1 + t): largest",
+              mp.nstr(max(400 * abs(v) / (1 + t) for v, t in zip(rest, TIMES)), 4))
         assert all(400 * abs(v) / (1 + t) < 20 for v, t in zip(rest, TIMES))
         share = 2 / (ball(2, "N")[0][0] - 1)
         print(f"  share of the first mode in -c'(0): {share:.5f}, share^3/(1 - share) = {share**3 / (1 - share):.3f} > {2 / np.e:.3f}")
         assert share**3 / (1 - share) > 2 / np.e
         t = np.array([float(v) for v in TIMES]) / np.pi
-        memory = lambda modes: np.exp(-np.outer(t, modes[0])) @ modes[1]
+
+        def memory(modes):
+            return np.exp(-np.outer(t, modes[0])) @ modes[1]
         for k in (3, 5, 8):
             eps = 0.01
             direct = (memory(disk_modes(((k, eps),), "N")) / memory(disk_modes((), "N")) - 1) / eps**2

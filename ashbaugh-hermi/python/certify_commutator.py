@@ -5,9 +5,10 @@ Polynomials are exact (SymPy). Real numbers are enclosed in ball arithmetic (Arb
 Run without -O so that assertions are active.
 """
 from fractions import Fraction
-from math import factorial
+
 from flint import arb, ctx
-from sympy import Poly, Rational as R, cancel, diff, expand, integrate, symbols
+from sympy import Poly, cancel, diff, expand, integrate, symbols
+from sympy import Rational as R
 
 ctx.prec = 120
 t, v = symbols('t v')
@@ -100,7 +101,9 @@ def heat():
     even = [Fraction(1), Fraction(5, 6), Fraction(221, 1512), Fraction(16565, 1297296),
             Fraction(51281261, 70396470144)]
     odd = [Fraction(1, 2), Fraction(5, 32), Fraction(113, 6144), Fraction(3935, 3096576)]
-    val = lambda a: sum((arb(z.numerator)/z.denominator*x**i for i, z in enumerate(a)), arb(0))
+
+    def val(a):
+        return sum((arb(z.numerator)/z.denominator*x**i for i, z in enumerate(a)), arb(0))
     poly = val(even)-(2*pi*x).sqrt()*val(odd)
     assert poly.overlaps(direct) and abs(float((poly-direct).mid())) < 1e-25
     assert 15*x < arb(2).exp()

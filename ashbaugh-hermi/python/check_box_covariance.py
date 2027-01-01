@@ -1,9 +1,10 @@
 """Codex. Rational checks for Memory and independent spectral diagnostics."""
 from fractions import Fraction as F
-from math import pi, gamma
+from math import gamma, pi
+
 import numpy as np
-from scipy.special import jn_zeros, jnp_zeros
 from check_reflected_diffusion import closed_form, insulated_ball
+from scipy.special import jn_zeros, jnp_zeros
 
 
 def bessel_bounds(order, x):

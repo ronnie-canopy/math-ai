@@ -10,6 +10,7 @@ python certify_gw.py 2 100 633  selected dimensions
 """
 import sys
 from concurrent.futures import ProcessPoolExecutor
+
 from flint import arb, ctx
 
 if not __debug__:
@@ -34,7 +35,9 @@ def first_zero(nu):
     from 1 - x^2/4, and zeros beyond 2 differ by more than 3 by Sturm comparison.
     """
     ctx.prec = 200 + 4 * int(float(nu.mid()))     # the series for J loses digits at large order
-    f = lambda x: x.bessel_j(nu)
+
+    def f(x):
+        return x.bessel_j(nu)
     if bool(nu > 0):
         low = nu + arb("1.8557") * nu ** (arb(1) / 3)
         second = low + PI
@@ -74,7 +77,9 @@ def constants(d):
 def certify(d):
     al, lam, c1, c2 = constants(d)
     half = arb(1) / 2
-    r = lambda x: (4 * PI * x / lam).sqrt()
+
+    def r(x):
+        return (4 * PI * x / lam).sqrt()
     # 1. 0 < x <= x0: Q <= 1, 1 - exp(-t) <= t, and R >= r (c1 Q(x0) - c2 r^2)
     x0 = arb(1) / 64
     while not bool(c1 * Q(al - half, x0) - c2 * r(x0) ** 2 > r(x0) / (4 * PI)):
@@ -114,7 +119,10 @@ def certify(d):
 def fails(d, t):
     """Certify that (42) exceeds (6) at one time."""
     al, lam, c1, c2 = constants(d)
-    t = arb(t); x = lam * t; r = (4 * PI * t).sqrt(); h = arb(1) / 2
+    t = arb(t)
+    x = lam * t
+    r = (4 * PI * t).sqrt()
+    h = arb(1) / 2
     R = c1 * r * Q(al - h, x) - c2 * r ** 3 * Q(al - 3 * h, x)
     assert bool(R > 0)
     return bool(Q(al, x) - R > (-t).exp())

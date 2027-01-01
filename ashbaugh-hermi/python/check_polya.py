@@ -1,6 +1,8 @@
-"""Numerical checks for polya-low-eigenvalues.tex. Run with Python, mpmath, numpy and scipy. These do not replace the proofs."""
+"""Numerical checks for polya-low-eigenvalues.tex. Run with Python, mpmath, numpy and scipy.
+These do not replace the proofs."""
 import math
 from concurrent.futures import ProcessPoolExecutor
+
 import mpmath as m
 import numpy as np
 from scipy.optimize import brentq
@@ -10,10 +12,20 @@ m.mp.dps = 50
 pi, e = m.pi, m.e
 
 
-def h(a): return (1+a)*m.log1p(a)-a*m.log(a)
-def E(a): return 2*pi*e*(a+m.mpf(1)/2)**2
-def G(d): return 2*e/d*m.exp(m.loggamma(1+m.mpf(d)/2)*2/d)
-def q(a): return (a+m.mpf(1)/2)**2*m.exp(2-2*h(a))
+def h(a):
+    return (1+a)*m.log1p(a)-a*m.log(a)
+
+
+def E(a):
+    return 2*pi*e*(a+m.mpf(1)/2)**2
+
+
+def G(d):
+    return 2*e/d*m.exp(m.loggamma(1+m.mpf(d)/2)*2/d)
+
+
+def q(a):
+    return (a+m.mpf(1)/2)**2*m.exp(2-2*h(a))
 
 
 def first_zero(nu):
@@ -65,7 +77,8 @@ def log_psi(w, d):
     return np.logaddexp(first, second)-math.log(2)+d/2*np.log(w)-gammaln(1+d/2)
 
 
-def weyl(d): return 4*math.pi*math.exp(2/d*gammaln(1+d/2))
+def weyl(d):
+    return 4*math.pi*math.exp(2/d*gammaln(1+d/2))
 
 
 def rate_range(d):

@@ -53,13 +53,16 @@ def moving(cases=40, n=160, length=16.0, steps=48):
         P = heat(n, h, t / steps)
         # different potentials at different times, some with hard walls
         c = rng.normal(size=(3, 3))
-        W = [2 * np.cos(x + c[0, 0] + 3 * np.sin(2 * np.pi * u)) * c[0, 1] + 0.1 * x**2 * (1 + 0.8 * np.sin(2 * np.pi * u + c[1, 0]))
+        W = [2 * np.cos(x + c[0, 0] + 3 * np.sin(2 * np.pi * u)) * c[0, 1]
+             + 0.1 * x**2 * (1 + 0.8 * np.sin(2 * np.pi * u + c[1, 0]))
              for u in s]
         w = [np.exp(-t / steps * v) for v in W]
         if case % 2:
-            w = [np.where(abs(x - 1.5 * np.sin(2 * np.pi * u)) < 2 + np.cos(4 * np.pi * u + c[2, 0]), q, 0) for q, u in zip(w, s)]
+            w = [np.where(abs(x - 1.5 * np.sin(2 * np.pi * u)) < 2 + np.cos(4 * np.pi * u + c[2, 0]), q, 0)
+                 for q, u in zip(w, s)]
         slack_holder = min(slack_holder, np.mean([static(P, q, steps) for q in w]) - log_trace(P, w))
-        # one shape, translated by whole grid steps along a loop; the discrete free action is exact for the grid kernel at small steps
+        # one shape, translated by whole grid steps along a loop;
+        # the discrete free action is exact for the grid kernel at small steps
         base = 0.3 * (x**2 - 2)**2 / (1 + case % 4) + c[1, 1] * np.sin(2 * x)
         shift = np.rint(rng.uniform(0.3, 1.8) * np.sin(2 * np.pi * s + c[1, 2]) / h).astype(int)
         q = np.exp(-t / steps * base)
@@ -170,7 +173,8 @@ def convex(cases=60, steps=160):
 
 
 def box_cost(c, t, size, steps):
-    """Unit interval shaken by b. In the frame of the walls: factor exp(-int b'^2/4), potential -b'' y / 2, sine basis."""
+    """Unit interval shaken by b. In the frame of the walls: factor exp(-int b'^2/4), potential -b'' y / 2,
+    sine basis."""
     k = np.arange(1, size + 1)
     E = (np.pi * k)**2
     diff, add = k[:, None] - k[None, :], k[:, None] + k[None, :]
@@ -194,7 +198,8 @@ def box_cost(c, t, size, steps):
 
 
 def slow_shakes(cases=60):
-    """Unit interval, one period, spectral radius of the period map. Returns the smallest slack relative to the free cost."""
+    """Unit interval, one period, spectral radius of the period map.
+    Returns the smallest slack relative to the free cost."""
     k = np.arange(1, 41)
     E = (np.pi * k)**2
     diff, add = k[:, None] - k[None, :], k[:, None] + k[None, :]
@@ -293,12 +298,18 @@ def born_oppenheimer(cases=12, n=28, levels=5):
 
 
 if __name__ == "__main__":
-    print("moving: smallest slacks (Hoelder, never gains, cost bound) = {:.2e} {:.2e} {:.2e}".format(*np.atleast_1d(np.array(moving(), dtype=object))))
-    print("oscillator: largest relative error at the finer mesh = {:.1e}".format(*np.atleast_1d(np.array(oscillator(), dtype=object))))
-    print("small shakes: largest relative error {:.1e}, share of the free cost {}".format(*np.atleast_1d(np.array(response(), dtype=object))))
-    print("convex traps: cost / lower oscillator >= {:.4f}, upper oscillator / cost >= {:.4f}".format(*np.atleast_1d(np.array(convex(), dtype=object))))
-    print("moving box: smallest cost / oscillator = {:.4f} in {} accurate cases (a question, not a theorem)".format(*box()))
+    print("moving: smallest slacks (Hoelder, never gains, cost bound) = {:.2e} {:.2e} {:.2e}".format(
+        *np.atleast_1d(np.array(moving(), dtype=object))))
+    print("oscillator: largest relative error at the finer mesh = {:.1e}".format(
+        *np.atleast_1d(np.array(oscillator(), dtype=object))))
+    print("small shakes: largest relative error {:.1e}, share of the free cost {}".format(
+        *np.atleast_1d(np.array(response(), dtype=object))))
+    print("convex traps: cost / lower oscillator >= {:.4f}, upper oscillator / cost >= {:.4f}".format(
+        *np.atleast_1d(np.array(convex(), dtype=object))))
+    print("moving box: smallest cost / oscillator = {:.4f} in {} accurate cases (a question, not a theorem)".format(
+        *box()))
     print("slow shakes of a box: smallest slack / free cost {:.2e}, bound positive in {} cases, largest such shake {:.2f}".format(*slow_shakes()))
     print("triangle: mass {:.5f}, mean transition {:.3f}, extrapolated {:.3f} (exact 4 lambda_1/d = 10, smallest transition 5)".format(*triangle()))
-    print("Born-Oppenheimer: smallest slack in log Z {:.2e}, in ground energy {:.2e}".format(*np.atleast_1d(np.array(born_oppenheimer(), dtype=object))))
+    print("Born-Oppenheimer: smallest slack in log Z {:.2e}, in ground energy {:.2e}".format(
+        *np.atleast_1d(np.array(born_oppenheimer(), dtype=object))))
     print("PASS")

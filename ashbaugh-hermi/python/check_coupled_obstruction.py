@@ -87,6 +87,7 @@ def side_test(d, side, tip, a, b, rows):
     count = 3 if side == 1 else 2
     step = (1-tip)/count
     require(len(rows) == 4*count and side*step > 0, 'partition')
+    previous = None
     for i in range(count):
         group = rows[4*i:4*i+4]
         require(all(len(row) == 21 for row in group), 'degree')

@@ -2,8 +2,8 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Tactic
 
-/-! For Lotfi Hermi. The product identity for the cost is an input from independent
-bridge coordinates. The scalar response limits are the interval instances of (R). -/
+/-! Prepared for Lotfi Hermi. Section 2.3 of tex/moving-domains.tex. The product identity for the cost is an input from independent
+bridge coordinates. The scalar response limits are the interval instances of (1.1). -/
 open Filter Topology Finset Real
 namespace BoxResponse
 variable {ι : Type*} [Fintype ι]

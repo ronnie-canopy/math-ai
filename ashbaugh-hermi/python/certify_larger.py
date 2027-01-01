@@ -1,5 +1,6 @@
-"""Certificate for the pairs (C, D) in polya-low-eigenvalues.tex: Polya's inequality for all k <= (C d)^{d/2} and all d >= D.
-Needs python-flint, numpy and scipy. It uses U_d from certify_power.py.
+"""Certificate for the pairs (C, D) in polya-low-eigenvalues.tex:
+Polya's inequality for all k <= (C d)^{d/2} and all d >= D. Needs python-flint, numpy and scipy.
+It uses U_d from certify_power.py.
 
 With K = (C d)^{d/2}, w = om d/2 and t = w/P_K one has beta = om e^2/(2 C G_d^2). For a block d1 <= d <= d2 the trace is
 at most U_{d1}(beta) with eta = 1-(d1-2)^{-2}, and beta lies between the values given by
@@ -10,9 +11,10 @@ A block of one dimension uses G_d and psi_d themselves. Floating point only prop
 """
 import math
 import time
-from flint import arb, fmpq
-from certify_power import EE, PI, bound, geometry
+
 from certify_polya import half, lower, psi
+from certify_power import EE, PI, bound, geometry
+from flint import arb, fmpq
 
 if not __debug__:
     raise RuntimeError("Run this certificate without -O or PYTHONOPTIMIZE")

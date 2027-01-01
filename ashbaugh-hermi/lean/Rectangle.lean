@@ -3,7 +3,7 @@ import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Tactic
 
 /-!
-Research notes for Lotfi Hermi. Rectangles and boxes, Theorem 1.
+Research notes for Lotfi Hermi. Theorem 1.1 of tex/polya-boxes.tex.
 
 Scale the rectangle to sides 1 and 1/t with t ≥ 1. Its eigenvalues are π²(i²+t²j²) with i, j ≥ 1.
 If at least k pairs satisfy i²+t²j² ≤ r², then r² ≥ 4kt/π + c_k(1+t²). This is
@@ -206,7 +206,7 @@ theorem card_row (S : Finset (ℕ×ℕ)) (j : ℕ) :
   exact Prod.ext h (hp.2.trans hq.2.symm)
 
 set_option maxHeartbeats 1600000 in
-/-- Theorem 1 of the paper, as a statement on lattice points. -/
+/-- Theorem 1.1 of the paper, as a statement on lattice points. -/
 theorem rect {k : ℕ} (hk : 1 ≤ k) {t r : ℝ} (ht : 1 ≤ t) (hr : 0 < r) (S : Finset (ℕ×ℕ))
     (hS : ∀ p ∈ S, 1 ≤ p.1 ∧ 1 ≤ p.2 ∧ (p.1:ℝ)^2+t^2*(p.2:ℝ)^2 ≤ r^2) (hcard : k ≤ S.card) :
     4*k*t/π+c k*(1+t^2) ≤ r^2 := by

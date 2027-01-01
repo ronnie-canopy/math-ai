@@ -4,6 +4,7 @@ No proof depends on this. s is the resolvent time, R the radius of the unit-volu
 loss(s) = 1 - <1,(1+sA)^{-1}1> for the Dirichlet Laplacian A of that ball. Needs mpmath.
 """
 import mpmath as mp
+
 mp.mp.dps = 25
 
 
@@ -34,6 +35,7 @@ print("2. Multiplier: T(k)(1+(d+2)k^2/12) <= 1, d=1 by the closed chord formula"
 for i in range(1, 200):
     k = mp.mpf(i)/20
     t0 = max(-1, -k/2)
+
     def T1(t):
         c = k*k+2*k*t
         a = 1-t*t
@@ -46,7 +48,8 @@ print("3. Riesz deficits of real spectra: unit interval, against the loss of the
 for z in [mp.mpf(x) for x in (12, 30, 100, 400, 2000)]:
     R1 = mp.fsum(max(z-(mp.pi*j)**2, 0) for j in range(1, 40))
     D = 1-R1/(z**1.5*2/(3*mp.pi))
-    s = 3/(12*z); q = 1/(2*mp.sqrt(s))
+    s = 3/(12*z)
+    q = 1/(2*mp.sqrt(s))
     assert D >= mp.tanh(q)/q
     print("   interval z=%s deficit %s loss %s" % (z, mp.nstr(D, 6), mp.nstr(mp.tanh(q)/q, 6)))
 
@@ -56,7 +59,8 @@ for d in (2, 3):
     R = radius(d)
     sph = 2*mp.pi**(mp.mpf(d)/2)/mp.gamma(mp.mpf(d)/2)
     for t in (mp.mpf('0.0005'), mp.mpf('0.005'), mp.mpf('0.05'), mp.e/(4*mp.pi), mp.mpf(1), mp.mpf(4)):
-        f = lambda k: sph*k**(d-1)*(2*mp.pi*R/k)**d*mp.besselj(mp.mpf(d)/2, R*k)**2*mp.e**(-t*k*k/4)/(2*mp.pi)**d
+        def f(k):
+            return sph*k**(d-1)*(2*mp.pi*R/k)**d*mp.besselj(mp.mpf(d)/2, R*k)**2*mp.e**(-t*k*k/4)/(2*mp.pi)**d
         top = 12/mp.sqrt(t)
         mid = mp.quad(f, mp.linspace(0, top, 4*(int(top*R/mp.pi)+2)+1))
         true1 = d/R*mp.sqrt(mp.pi*t)/2

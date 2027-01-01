@@ -2,9 +2,9 @@ import Mathlib.Tactic
 import Mathlib.Data.Real.Basic
 
 /-!
-Research notes for Lotfi Hermi. Pólya paper, Section 8.
+Research notes for Lotfi Hermi. Section 7 of tex/polya-low-eigenvalues.tex.
 
-`pair` is the Lemma with the functions F, D, S. It holds for all real x < y. `J_middle`, `J_left`
+`pair` is Lemma 7.1 with the functions F, D, S. It holds for all real x < y. `J_middle`, `J_left`
 and `count` are the bounds on J that give r > 1.643. Nothing is assumed.
 -/
 set_option maxHeartbeats 1000000
@@ -163,7 +163,7 @@ theorem cross {t z : ℝ} (h0 : 0 ≤ t) (h1 : t < 1) (hz : 0 ≤ z) :
   have := nonneg_of_mul_nonneg_left (by rw [id]; positivity) y0
   linarith
 
-/-- The Lemma of Section 8, for all real x < y. -/
+/-- Lemma 7.1, for all real x < y. -/
 theorem pair {x y : ℝ} (h : x < y) :
     2/(y-x)*(F x-F y-(y-x)*(F x+F y))^2 ≤ D x-D y+(y-x)*(S x+S y) := by
   have g0 : 0 < y-x := by linarith

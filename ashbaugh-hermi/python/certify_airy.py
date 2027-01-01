@@ -21,9 +21,9 @@ def brackets():
     assert end.airy_ai() > 0
     for guess in -ai_zeros(72)[0]:
         n = round(float(guess)*10**10)
-        lo, hi = (arb(fmpq(n+j, 10**10)) for j in (-4,4))
+        lo, hi = (arb(fmpq(n+j, 10**10)) for j in (-4, 4))
         assert lo > end and hi > lo
-        assert sign*(-lo).airy_ai()>0 and sign*(-hi).airy_ai()<0
+        assert sign*(-lo).airy_ai() > 0 and sign*(-hi).airy_ai() < 0
         # Same signs in the gap exclude one zero. Spacing excludes two.
         mid = (end+lo)/2
         assert sign*(-mid).airy_ai() > 0
@@ -38,8 +38,8 @@ def brackets():
 def residual(c, roots):
     x = arb(2).exp()/(4*c)
     t = (2*x).root(3)
-    low = sum((-t*b).exp() for a,b in roots)
-    high = sum((-t*a).exp() for a,b in roots)
+    low = sum((-t*b).exp() for a, b in roots)
+    high = sum((-t*a).exp() for a, b in roots)
     # Neumann unit intervals with potential replaced by its left endpoint.
     # For s=t/4 this bounds the Airy trace by a product of geometric
     # and Gaussian sums, using an integral after the zero Neumann mode.
@@ -52,10 +52,10 @@ def residual(c, roots):
 
 if __name__ == "__main__":
     roots = list(brackets())
-    for n in (20288589,20288590):
-        c = arb(fmpq(n,10**7))
-        low, high = residual(c,roots)
-        print(c,low,high)
-        assert high<0 if n==20288589 else low>0
+    for n in (20288589, 20288590):
+        c = arb(fmpq(n, 10**7))
+        low, high = residual(c, roots)
+        print(c, low, high)
+        assert high < 0 if n == 20288589 else low > 0
     print("2.0288589 < C_* < 2.0288590")
     print("ALL PASS")

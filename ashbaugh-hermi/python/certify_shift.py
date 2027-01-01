@@ -1,20 +1,25 @@
-"""Ball arithmetic check of the sharp uniform shift (pi e/6) d V^(-2/d), Section 4 of berezin-volume-shift.tex. Needs python-flint, scipy.
+"""Ball arithmetic check of the sharp uniform shift (pi e/6) d V^(-2/d), Section 4 of berezin-volume-shift.tex.
+Needs python-flint, scipy.
 
-Put V = 1, p = d/2, n = p+1, m = p+2, beta = pi e/6, S(z) = R_1(z)/(L_1 z^n). Claim: S(z) <= (1 - beta d/z)^n for z > lambda_1.
-  High: S(z) <= 1 - d/sqrt((d+1)^2 + 48 z R^2/(d+2)), R the radius of the unit-volume ball      (Goel, Theorem 1.1, d >= 2)
+Put V = 1, p = d/2, n = p+1, m = p+2, beta = pi e/6, S(z) = R_1(z)/(L_1 z^n). Claim:
+  S(z) <= (1 - beta d/z)^n for z > lambda_1.
+  High: S(z) <= 1 - d/sqrt((d+1)^2 + 48 z R^2/(d+2)), R the radius of the unit-volume ball      (Goel, Theorem 1.1, d >=
+  2)
   Low:  S(z) <= (1+1/n)^n T(t) / (2 P(Y >= t z m/n)) for every t > 0, Y gamma of shape m+1, T(t) = (4 pi t)^p Z_ball(t).
 Three bounds for T, with tau = t/R^2, y = pi e t, nu = l+p-1, alpha_k the zeros of Ai(-x):
   O: (sqrt(4 pi t) exp(v^2/(2y)) / (2 sinh v))^d for every v > 0                                        (heat paper)
   D: the sum over l, k with j_(nu,k) >= nu + alpha_k (nu/2)^(1/3) (Qu-Wong, nu > 0) and
      j_(nu,k)^2 >= nu^2 + pi^2 (k-1/4)^2 (McCann, nu >= 0). Used for d < SUM. For d <= 12 the first zeros are
      enclosed by sign changes instead.
-  E: the closed form in Lemma "explicit" of berezin-volume-shift.tex, with 1.3 for w >= 1.9. For x0 = 3/(2c) <= w < 1.9 the same
-     lemma holds with alpha_1 replaced by its certified lower bound c and 1.3 by C = e^(3/2)/(2 sqrt(pi) x0^(3/2)). Proof: let
-     A(x) = sum_k exp(-alpha_k x). Then e^(cx) A(x) is nonincreasing and at most C at x0 (Golden-Thompson). For x >= x0 use
-     x >= w(1+log(x/w)). For x <= x0 use A(x) <= 1/(2 sqrt(pi) x^(3/2)), which equals C e^(-cw) (x/w)^(-cw) at w = x0, and the
-     logarithm of the latter has derivative c log(w/x) >= 0 in w. Used for d >= SUM.
-For fixed t both right sides increase with z, and so does (1 - beta d/z)^n. On [z0, z1] it suffices to compare the bound at
-z1 with the target at z0. Beyond the last cell z D(z) >= beta d n finishes by Bernoulli's inequality.
+  E: the closed form in Lemma "explicit" of berezin-volume-shift.tex, with 1.3 for w >= 1.9.
+     For x0 = 3/(2c) <= w < 1.9 the same lemma holds with alpha_1 replaced by its certified lower bound c and 1.3 by C =
+     e^(3/2)/(2 sqrt(pi) x0^(3/2)). Proof: let A(x) = sum_k exp(-alpha_k x).
+     Then e^(cx) A(x) is nonincreasing and at most C at x0 (Golden-Thompson). For x >= x0 use
+     x >= w(1+log(x/w)). For x <= x0 use A(x) <= 1/(2 sqrt(pi) x^(3/2)), which equals C e^(-cw) (x/w)^(-cw) at w = x0,
+     and the logarithm of the latter has derivative c log(w/x) >= 0 in w. Used for d >= SUM.
+For fixed t both right sides increase with z, and so does (1 - beta d/z)^n. On [z0,
+z1] it suffices to compare the bound at z1 with the target at z0.
+Beyond the last cell z D(z) >= beta d n finishes by Bernoulli's inequality.
 Start: lambda_1 >= max(pi e d/2, 4 p sqrt(p+1)/R^2), from the heat paper and from sum j^(-4) = 1/(16 p^2 (p+1)).
 Floating point only proposes z1, t, v, f. Every inequality that is used is decided by arb.
 The proof in the paper uses certify_shift_endpoints.py. This program is an independent check by intervals in z.
@@ -24,7 +29,8 @@ import sys
 import time
 from concurrent.futures import ProcessPoolExecutor
 from functools import lru_cache
-from math import ceil, e, exp, inf, lgamma, log, log1p, pi, sinh, sqrt, tanh
+from math import e, exp, inf, lgamma, log, log1p, pi, sinh, sqrt, tanh
+
 import numpy as np
 from flint import arb, ctx, fmpq
 from scipy.optimize import brentq
@@ -138,7 +144,8 @@ def fE(t, d, R2, f):
         return inf
     I = -log(2) - (a + 1) / 2 * log(tau) + lgamma((a + 1) / 2)
     J = a / 2 * (log(a / (2 * tau)) - 1)
-    return d / 2 * log(4 * pi * t) + log(2) - lgamma(d - 1) + big - aw - r + (s - r) * log(X) + max(I, J) + log1p(exp(-abs(I - J)))
+    return d / 2 * log(4 * pi * t) + log(2) - lgamma(d - 1) + big - aw - r + (s - r) * log(X) + max(I, J) + log1p(
+        exp(-abs(I - J)))
 
 
 def fO(t, d):
@@ -220,7 +227,9 @@ def dimension(d):
     slack = inf
     while not arb(z0) * d / (arb((d + 1)**2) + 48 * arb(z0) * R2 / (d + 2)).sqrt() > BETA * d * arb(n):
         f0 = float(z0.p) / float(z0.q)
-        aim = lambda z: (d / 2 + 1) * log1p(-beta * d / z)
+
+        def aim(z):
+            return (d / 2 + 1) * log1p(-beta * d / z)
         goal = aim(f0)
         slack = min(slack, (goal - propose(d, f0, fR2)[0]) * 1.)
         a, b = 0., .5
@@ -263,7 +272,8 @@ def airy_sum():
     assert total < fmpq(13, 10)
     power = al * fmpq(19, 10)
     assert power > fmpq(3, 2)
-    assert 1 / (2 * PI.sqrt() * w**arb(fmpq(3, 2))) < arb(fmpq(13, 10)) * (-power + power * (fmpq(19, 10) / w).log()).exp()
+    assert 1 / (2 * PI.sqrt() * w**arb(fmpq(3, 2))) < arb(fmpq(13, 10)) * (-power + power
+                                                                           * (fmpq(19, 10) / w).log()).exp()
 
 
 if __name__ == "__main__":

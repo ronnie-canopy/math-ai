@@ -7,7 +7,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Tactic
 
 /-!
-Research notes for Lotfi Hermi. Rectangles and boxes, Section 6. In every dimension d ≥ 213 the cube
+Research notes for Lotfi Hermi. Theorem 1.3(ii) of tex/polya-boxes.tex. In every dimension d ≥ 213 the cube
 violates the shifted Pólya inequality at k = d+1.
 
 The two Stirling bounds for B_d are hypotheses. Here d may be any real number.
@@ -235,7 +235,7 @@ theorem gain {d b B : ℝ} (hd : 213 ≤ d) (hB : 0 < B) (hB1 : B ≤ B₀ d*exp
     _ ≤ exp (log B+-(1.42/(d-1))) := exp_le_exp.mpr this
     _ = _ := by rw [exp_add, exp_log hB]
 
-/-- Inequality (8). The cube violates the shifted bound at k = d+1 for every d ≥ 213. -/
+/-- Inequality (6.1). The cube violates the shifted bound at k = d+1 for every d ≥ 213. -/
 theorem cube {d b B : ℝ} (hd : 213 ≤ d) (hB0 : B₀ d ≤ B) (hB1 : B ≤ B₀ d*exp (1/(3*d^2)))
     (hb0 : 0 < b) (hb : b^(d-1)*(1-(1-b)/(d+1)^2) = B^d) :
     (3/d+b)^d < B^d*(d+1)^2 := by

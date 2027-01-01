@@ -1,10 +1,10 @@
 """Codex. Integer certificate for the PG(2,4) line cover.
 Uses Claude's plane generator for exact permutations only. No optimizer calls.
 """
-from itertools import combinations
 from fractions import Fraction
-from search_cut_orbits import plane
+from itertools import combinations
 
+from search_cut_orbits import plane
 
 reps = [
     0, 1, 3, 7, 35, 15, 39, 1059, 31, 47, 103, 2087, 66595, 63, 111, 4143, 615, 2151,
@@ -144,7 +144,7 @@ def check():
         kernel = rank(S)+rank(full ^ S)-18
         parity = sum(0 < (S & L) < L for L in lines)
         assert min(6*parity, 6*kernel+18) >= a*(21-a)
-    for x, y, z in [(1,0,0), (0,1,0), (0,0,1)]:
+    for x, y, z in [(1, 0, 0), (0, 1, 0), (0, 0, 1)]:
         assert 2*(12*x+y+15*z)+3*(15*x+y+18*z) == 69*x+5*y+84*z
     assert 30**60 * 5**30 > 16**30 * 20**20 * 10**10 * 23**23 * 7**7
     rows = set()

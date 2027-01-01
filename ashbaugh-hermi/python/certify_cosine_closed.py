@@ -9,10 +9,10 @@ Level n has E = (pi n/D)^2 and fourth-order energy coefficient (4E/D) T_n(D).
   small : for all k >= 4, K > 0 up to w = 10.7 and then w-derivative < 0 to 11.12
 With certify_cosine_range.py three (k = 1,2,3) this gives one zero for each k.
 """
-import sys
 from concurrent.futures import ProcessPoolExecutor
-from flint import arb, acb
+
 from certify_cosine_range import PI, ball, errors, join, taylor
+from flint import acb, arb
 
 OM = 2*PI
 ONE = acb(1)
@@ -117,6 +117,7 @@ def near(job):
 def far():
     """D >= 12. Signs from boxes in E and u = 1/D."""
     D = arb(12)
+
     def scan(lo, hi, steps, uppers=4):
         worst = None
         for i in range(steps):
@@ -179,9 +180,17 @@ def rest(data, w, derivative):
             # all remaining levels: |A|<=1/3, |B|<=1/10, w d/dw <= 3 times that
             q *= 2
             d, b, Dd, Db = arb(2)/3, arb(1)/5, arb(2), arb(1)
-        sq += q; sb += q*b; sd += q*d; sdd += q*d*d
-        sy += q*y; syb += q*y*b; syd += q*y*d; sydd += q*y*d*d
-        sDb += q*Db; sDd += q*Dd; sdDd += q*d*Dd
+        sq += q
+        sb += q*b
+        sd += q*d
+        sdd += q*d*d
+        sy += q*y
+        syb += q*y*b
+        syd += q*y*d
+        sydd += q*y*d*d
+        sDb += q*Db
+        sDd += q*Dd
+        sdDd += q*d*Dd
     if not derivative:
         return up(sb+al/2*sdd)
     return up(sDb+syb+sb*sy+al/2*(sdd+2*sdDd+sydd+sdd*sy+sd**2+2*sd*(sDd+syd)+2*sd**2*sy))

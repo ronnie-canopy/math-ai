@@ -4,8 +4,9 @@ Period one, piecewise constant q=b''/2 with mean zero. There is a unique
 periodic H² profile up to additive constants. Symmetric matrix exponentials
 on each piece avoid discretizing time. Differentiate in log length.
 """
-import numpy as np
 from math import pi
+
+import numpy as np
 from scipy.linalg import eigh
 
 

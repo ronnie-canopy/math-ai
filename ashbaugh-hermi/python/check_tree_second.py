@@ -4,13 +4,12 @@ from itertools import combinations, product
 from math import comb, factorial
 
 import numpy as np
-from scipy.special import ai_zeros
-from scipy.integrate import quad
-from scipy.optimize import brentq
 import sympy as sp
-
 from check_graph_rate import transform
 from check_heat_graph import queue_polynomial
+from scipy.integrate import quad
+from scipy.optimize import brentq
+from scipy.special import ai_zeros
 
 if not __debug__:
     raise SystemExit("Enable assertions")
@@ -28,7 +27,9 @@ def algebra():
     assert sp.simplify(at_zero + 23*x**2/120) == 0
     shift = 5*x**2/72-at_zero
     assert sp.simplify(2*shift-x**2/2-x**2/45) == 0
-    D = lambda f: x*sp.diff(f, x)/(1-x)
+
+    def D(f):
+        return x*sp.diff(f, x)/(1-x)
     du = x**3/(2*(1-x)**2)
     b = x**4*(6-x)/(24*(1-x)**3)
     assert sp.factor((1-x)*D(b)+b-(D(du)-3*du+du**2)/2) == 0
@@ -59,7 +60,7 @@ def directed():
                 if not live:
                     total += v**(len(edges)-orientation.count(0))
             counts.append(total*q**comb(n, 2)/factorial(n))
-            trees = sum(c*q**j for j,c in queue_polynomial(n).items())
+            trees = sum(c*q**j for j, c in queue_polynomial(n).items())
             traces.append(trees*(1-q)**(n-1)/factorial(n-1))
             assert n*counts[n] == sum(traces[k]*counts[n-k] for k in range(1, n+1))
 

@@ -3,9 +3,10 @@
 2. The sphere and Gaussian averages of the overlap: |f(t) - exp(-t^2/2)| <= sqrt(2/((d-1)(d+2))).
 3. The norm bound N_+ and the lower value r_-, from scratch by quadrature."""
 from math import e, erfc, exp, log, pi, sqrt
+
 import numpy as np
 from scipy.integrate import quad
-from scipy.special import gammaln, hyp0f1
+from scipy.special import hyp0f1
 from scipy.stats import chi2
 
 s, T, w = 5 / 9, 2.6, 2.8
@@ -67,20 +68,24 @@ for d in (3, 10, 160):
     print(f"d={d}: largest gap {gap:.5f} <= {sqrt(2 / ((d - 1) * (d + 2))):.5f}")
     assert gap <= sqrt(2 / ((d - 1) * (d + 2)))
 
-rows = [(1.5, 160, 1.3158), (1.75, 200, 1.3973), (2, 250, 1.4549), (2.5, 420, 1.5445), (3, 850, 1.6109), (3.5, 3700, 1.6526),
+rows = [(1.5, 160, 1.3158), (1.75, 200, 1.3973), (2, 250, 1.4549), (2.5, 420, 1.5445), (3, 850, 1.6109),
+        (3.5, 3700, 1.6526),
         (3.75, 67000, 1.65625), (3.8, 5200000, 1.652817)]
 rplus = [1.3048, 1.3762, 1.4390, 1.5371, 1.6092, 1.6517, 1.65611, 1.652809]
 for (C, D, printed), up in zip(rows, rplus):
     p = D / 2
     g = e / (4 * sqrt(2 * C)) * exp(-(log(pi * D) / D + 1 / (3 * D * D)))
-    ang = lambda v: np.cos(v)**2 * (4 + 5 * np.cos(v)**2) / (1 + 8 * np.cos(v)**2) * erfc(g / max(np.cos(v), 1e-12))
+
+    def ang(v):
+        return np.cos(v)**2 * (4 + 5 * np.cos(v)**2) / (1 + 8 * np.cos(v)**2) * erfc(g / max(np.cos(v), 1e-12))
     N = 32 * exp(T) / (81 * pi) * quad(ang, 0, pi / 2)[0]
     grid = np.linspace(2.05 * g, 8, 40)
     best = 9
     for b0 in (2, 3, 4, 5, 6, 7):
         th = np.arcsin(2 * g / b0)
         best = min(best, N + 2 * th / pi * (M0 * exp(-b0**2 / 4) + eps(b0, p))
-                   + 2 / pi * quad(lambda v: eps(2 * g / np.sin(v), p), th, pi / 2, limit=30, epsabs=1e-9)[0] + 3 * M0 / D)
+                   + 2 / pi * quad(lambda v: eps(2 * g / np.sin(v), p), th, pi / 2, limit=30, epsabs=1e-9)[0]
+                   + 3 * M0 / D)
     W = np.where(yy <= 0, np.exp(yy - yy / p), np.exp(yy))
     E = trap(W * np.maximum(-yy * (1 - s * yy - chi(yy)), 0))
     r = 1 - (J0 + a * a * best / 4 + 2 * a * E / p + 43 * up / (5 * p)) / K

@@ -15,7 +15,7 @@
 \date{Draft of 31 December 2026, prepared for Lotfi Hermi}
 \begin{document}
 \begin{abstract}
-Let $\lambda_1<\lambda_2\le\cdots$ be the Laplacian eigenvalues of a compact metric tree with Dirichlet conditions at the leaves and Kirchhoff conditions inside. We prove $\sqrt{\lambda_{j+k}}\le\sqrt{\lambda_j}+\sqrt{\lambda_k}$ for all $j,k\ge1$, also with a nonnegative potential and repulsive point interactions. It follows that $\lambda_k/\lambda_j\le\cl{k/j}^2$ for $k\ge j$, and this is the supremum over trees for every pair. For trees with a given number of Neumann leaves we find the supremum of $\lambda_k/\lambda_j$ for every pair as well. It is governed by one explicit family of stars, and we determine when it is attained. Cutting cycles then gives bounds for all ratios on compact graphs in terms of the numbers of Neumann leaves and independent cycles. For one cycle and no Neumann leaf we find the maximum of $\lambda_k/\lambda_1$. This addresses most of an open problem of Harrell, Kennedy and Ramos.
+Let $\lambda_1<\lambda_2\le\cdots$ be the Laplacian eigenvalues of a compact metric tree with Dirichlet conditions at the leaves and Kirchhoff conditions inside. We prove $\sqrt{\lambda_{j+k}}\le\sqrt{\lambda_j}+\sqrt{\lambda_k}$ for all $j,k\ge1$, also with a nonnegative potential and repulsive point interactions. It follows that $\lambda_k/\lambda_j\le\cl{k/j}^2$ for $k\ge j$, and this is the supremum over trees for every pair. For trees with a given number of Neumann leaves we find the supremum of $\lambda_k/\lambda_j$ for every pair as well. It is governed by one explicit family of stars, and we determine when it is attained. Cutting cycles then gives bounds for all ratios on compact graphs in terms of the numbers of Neumann leaves and independent cycles. For one cycle and no Neumann leaf we find the maximum of $\lambda_k/\lambda_1$, and for many Neumann leaves its growth up to a bounded error. This addresses most of an open problem of Harrell, Kennedy and Ramos.
 \end{abstract}
 \maketitle
 
@@ -86,7 +86,16 @@ For fixed $\beta$ and $k\ge2$ the two bounds for $j=1$ differ by a factor that t
 \begin{theorem}\label{cycle}
 Let $k\ge2$ and let $x$ be the least positive root of $\cot((k-1)x)=2\tan x$. On graphs with one cycle, no Neumann leaf and at least one Dirichlet leaf the maximum of $\lambda_k/\lambda_1$ is $(\pi/x-1)^2$. Up to scaling it is attained only by a Dirichlet arm of length $k-1$ that ends at a loop of length $2$.
 \end{theorem}
-For $k=2$ the maximum is $16.85$, between $\rho_2(2)^2=13.95$ and $\rho_2(3)^2=34.51$. A loop is better than two Neumann arms because odd functions on it cost more. With more cycles or with Neumann leaves other graphs can do better, see Remark~\ref{tadpole}.
+For $k=2$ the maximum is $16.85$, between $\rho_2(2)^2=13.95$ and $\rho_2(3)^2=34.51$. A loop is better than two Neumann arms because odd functions on it cost more. With more cycles or with Neumann leaves other graphs can do better, see Remark~\ref{tadpole}. For many Neumann leaves this can matter only in a bounded term.
+
+\begin{theorem}\label{many}
+Let $k\ge2$. On graphs with $N$ Neumann leaves, $\beta$ independent cycles and at least one Dirichlet leaf
+\[
+ \frac{\lambda_k}{\lambda_1}\le\pi^2(k-1)\Bigl(\frac N2+k-1+2\beta\Bigr)+40\pi^2k\log2+1 .
+\]
+Hence for fixed $k$ and $\beta$ the supremum of $\lambda_k/\lambda_1$ is $\frac{\pi^2}2(k-1)N+O(1)$ as $N\to\infty$.
+\end{theorem}
+So each further Neumann leaf is worth $\pi^2(k-1)/2$, whatever the shape of the graph. The proof does not cut the cycles. It measures the graph by the level sets of the first eigenfunction.
 
 
 \emph{Method.} Follow a solution of $-u''=t^2u$ from the leaves towards a root and record its phase. Along an edge phases add. At a vertex their cotangents add. The eigenvalues up to $t^2$ are counted by the phase at the root, and superadditivity of this phase in $t$ gives \eqref{sub}. The only step that is not immediate is the one at a vertex, and it reduces to Cauchy's inequality. For Theorem~\ref{sharp} we follow the phases at two frequencies together and cut the tree at zeros of eigenfunctions.
@@ -355,8 +364,59 @@ Finally let the long term be a tree. We do not use its coupling. If there are tw
 For other $N$ and $\beta$ the star with $\beta$ loops need not be best. Let $N=\beta=1$. Join the end of a Dirichlet arm and the end of a Neumann arm by two edges of lengths $c$ and $1+c$. At the frequency $\pi$ their effects on each other's ends cancel, so the two ends decouple. If $0<c,s<\frac12$, the Neumann arm has length $s$ with $\tan\pi s=2\cot\pi c$ and the Dirichlet arm has length $k-\frac32+s$, then $\lambda_k=\pi^2$. The best $c$ gives $\lambda_2/\lambda_1=20.16$, while $\rho_3(2)^2=18.89$. For $N=0$ and $\beta=2$ let a cycle consist of two equal edges from the end of a Dirichlet arm to the ends of a pair of parallel edges of length $1$. Here one reaches $26.40$, while $\rho_4(2)^2=23.83$. These are the largest values we found numerically. For $2\le N\le4$ and $(k,\beta)=(2,1),(2,2),(3,1)$ we found nothing above $\rho_{N+2\beta}(k)^2$. This may be the maximum whenever $N$ is large enough for given $k$ and $\beta$, but large must depend on $k$. Shorten the Dirichlet arm of the star by $1$, and attach one loop, now of length $2h$ with $\frac12<h<1$, by an edge of length $p=\frac32-\phi(\pi h)/\pi$, where $\phi$ is as in the proof above. Again $\lambda_k=\pi^2$. For $k=4$, $N=2$, $\beta=1$ this reaches $91.88$, while $\rho_4(4)^2=91.48$. For $k=8$, $N=6$, $\beta=1$ it reaches $455.6$, while $\rho_8(8)^2=450.9$.
 \end{remark}
 
+\section{Many Neumann leaves}
+\begin{proof}[Proof of Theorem~\ref{many}]
+Let $\lambda_k=1$, let $u>0$ be the first eigenfunction and $R=(k-1)\pi$. On the edges $u''=-\lambda_1u<0$, so $u$ consists of finitely many strictly monotone pieces. In what follows finitely many exceptional levels are ignored.
+
+\emph{The level coordinate.} Let $f$ be a truncation of $u$ on a connected part $K$ of the graph, with range $[0,b]$. Put
+\[
+ F(s)=\sum_{f(x)=s}|f'(x)|,\qquad y(s)=\int_0^s\frac{dr}{F(r)} .
+\]
+Since $1/F(s)\le\sum_{f(x)=s}1/|f'(x)|$, the substitution $s=f(x)$ on the monotone pieces shows that $y(b)<\infty$ and that
+\[
+ \int_K|(g\circ y\circ f)'|^2=\int_0^{y(b)}|g'|^2,\qquad \int_K|g\circ y\circ f|^2\ge\int_0^{y(b)}|g|^2
+\]
+for piecewise smooth $g$. Suppose that $f$ has the value $0$ or $b$ at each Dirichlet leaf in $K$ and at each point where $K$ meets the rest of the graph. If $y(b)>k\pi$, take for $g$ half waves $\sin$ on $k$ disjoint intervals longer than $\pi$. Extended by zero, the functions $g\circ y\circ f$ span a space of dimension $k$ on which $\int|\psi'|^2<\int|\psi|^2$. This contradicts $\lambda_k=1$. So $y(b)\le k\pi$, and by Cauchy's inequality
+\begin{equation}\label{level}
+ b^2\le y(b)\int_0^bF(s)\,ds\le k\pi\int_K|f'|^2 .
+\end{equation}
+
+\emph{A cutoff.} Now take $f=u$ on the whole graph. If $y(\max u)\le R$ let $a=\max u$, otherwise let $y(a)=R$. Put $v=\min(u,a)$ and $z=u-v$. Then
+\begin{equation}\label{cutoff}
+ a^2\le R\int|v'|^2,\qquad \int z^2\le\int|z'|^2 .
+\end{equation}
+The first part follows as in \eqref{level}. If the second failed, it would also fail for $(u-a-\epsilon)_+$ with some $\epsilon>0$. There is room for $k-1$ half waves longer than $\pi$ below the level $a+\epsilon$. Together these $k$ functions contradict $\lambda_k=1$.
+
+\emph{The length above a level.} Let $0<t<a/2$. Consider the components of $\{u>t\}$ on which $u$ exceeds $2t$ somewhere. Let $h\ge1$ be their number, $\ell$ their total length, $q$ the number of their boundary points and $\gamma$ the number of their independent cycles. Let $p$ be the number of components of the rest that have only one boundary point. We claim
+\begin{equation}\label{length}
+ \ell\le\pi\bigl(N/2+k-1+2\beta+h+p\bigr).
+\end{equation}
+Impose Dirichlet conditions at the $q$ points and cut the $\gamma$ cycles, leaving free ends. This gives $h$ trees with at most $k-1+\gamma$ eigenvalues below $1$. Consider one of them, with $s$ eigenvalues below $1$, $d\ge1$ Dirichlet ends and $n$ free ends, and root it at a Dirichlet end. At frequencies below $1$ its phase is less than $(s+1)\pi$. Free ends start with $\pi/2$, edges add their lengths, and each of the $d+n-2$ binary joins loses at most $\pi$ by \eqref{B}. So its length is at most $\pi(s+d-1+n/2)$. Summation gives
+\[
+ \ell\le\pi\bigl(N/2+k-1+2\gamma+q-h\bigr).
+\]
+Let the rest have $l$ components. The $q$ boundary points join them to the $h$ components above. This gives a connected graph with $h+l$ vertices, $q$ edges and at most $\beta-\gamma$ independent cycles, so $q\le h+l-1+\beta-\gamma$. Also $q\ge2l-p$. Hence $q-h\le h+p+2(\beta-\gamma)-2$, and \eqref{length} follows.
+
+The numbers $h$ and $p$ are controlled by the energy near the level $t$. On each of the $h$ components apply \eqref{level} to $\min(u-t,t)$. A component of the rest with only one boundary point contains a Dirichlet leaf. Otherwise $\int u''$ over it would equal the derivative of $u$ at that point in the direction out of it, which is positive, while $u''<0$. So \eqref{level} applies on it to $\min((u-t/2)_+,t/2)$, which takes its largest value at the boundary point. We get
+\begin{equation}\label{bands}
+ t^2h\le k\pi\int_{t<u<2t}|u'|^2,\qquad t^2p\le4k\pi\int_{t/2<u<t}|u'|^2 .
+\end{equation}
+
+\emph{Conclusion.} The set $\{u>2t\}$ lies in the components above, so $\int v^2=\int_0^{a/2}8t\,|\{u>2t\}|\,dt\le\int_0^{a/2}8t\,\ell\,dt$. Insert \eqref{length} and \eqref{bands}. Each point lies in the two bands for $t$ in sets with $\int dt/t\le\log2$. With \eqref{cutoff}
+\[
+ \int v^2\le\pi\Bigl(\frac N2+k-1+2\beta\Bigr)a^2+40\pi^2k\log2\int|v'|^2\le C\int|v'|^2,
+\]
+where $C+1$ is the right side of the theorem. By Cauchy's inequality
+\[
+ \int u^2\le\Bigl(\sqrt{C\textstyle\int|v'|^2}+\sqrt{\textstyle\int|z'|^2}\Bigr)^2\le(C+1)\int|u'|^2 ,
+\]
+which is $1/\lambda_1\le C+1$.
+
+For the last assertion put $n=N+2\beta$. By Theorem~\ref{all} the supremum is at least $\rho_n(k)^2$, and expanding \eqref{rho} gives $\rho_n(k)^2=\pi^2\bigl(\frac{(k-1)n}2+\frac{(k-1)^2}3+\frac1{12}\bigr)+O(1/n)$.
+\end{proof}
+
 \section*{Checks and acknowledgment}
-The proofs were found and checked by the AI models Claude and Codex. They have not been reviewed by a person. The inequality \eqref{sub} was tested on several thousand random trees with potentials and point interactions, Theorem~\ref{mixed} on random graphs with up to two cycles, Theorem~\ref{all} with up to three, Theorem~\ref{cycle} on graphs with one cycle, and Theorem~\ref{sharp} and the bounds of Lemma~\ref{two} on random trees. The proofs do not use these tests. Lean also verifies the recursion for free edges and the resulting tree bounds, assuming the spectral count \eqref{counting}. For Lemma~\ref{two} it verifies the tangent and cotangent inequalities used at joins and the identity used along edges. The count, potentials, sharpness, cycles and the rest of Section~\ref{sec:sharp} remain outside the formal proof.
+The proofs were found and checked by the AI models Claude and Codex. They have not been reviewed by a person. The inequality \eqref{sub} was tested on several thousand random trees with potentials and point interactions, Theorem~\ref{mixed} on random graphs with up to two cycles, Theorem~\ref{all} with up to three, Theorem~\ref{cycle} on graphs with one cycle, the cutoff and the expansion in the proof of Theorem~\ref{many} on examples, and Theorem~\ref{sharp} and the bounds of Lemma~\ref{two} on random trees. The proofs do not use these tests. Lean also verifies the recursion for free edges and the resulting tree bounds, assuming the spectral count \eqref{counting}. For Lemma~\ref{two} it verifies the tangent and cotangent inequalities used at joins and the identity used along edges. It verifies \eqref{loop}, and for Theorem~\ref{many} the step from the counts to \eqref{length} and the final arithmetic from \eqref{cutoff} and the integrated bounds. The count, potentials, sharpness, the level coordinate, the rest of the proof of Theorem~\ref{cycle} and the rest of Section~\ref{sec:sharp} remain outside the formal proof.
 
 \begin{thebibliography}{9}
 \bibitem{AB89} M. S. Ashbaugh and R. D. Benguria, \emph{Optimal bounds for ratios of eigenvalues of one-dimensional Schr\"odinger operators with Dirichlet boundary conditions and positive potentials}, Comm. Math. Phys. 124 (1989), 403--415.

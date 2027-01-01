@@ -5,9 +5,10 @@ The transfer product for piecewise constant acceleration uses exact time steps
 in a finite sine basis. There is no certified spatial truncation error.
 """
 from math import exp
+
 import numpy as np
-from scipy.linalg import eigh
 from check_finite_motion import matrices
+from scipy.linalg import eigh
 
 
 def scaled(data, width, lam, profile, log_ratio=0.):

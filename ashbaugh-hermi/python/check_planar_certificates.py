@@ -8,11 +8,14 @@ for x^p y^q times the (i,j) derivative of u. Integrate the derivatives of the
 first factor onto the other factors to obtain a symmetric differential operator.
 """
 
-from pathlib import Path
-import gzip, json, hashlib, sys
+import gzip
+import hashlib
+import json
+import sys
+from collections import defaultdict
 from fractions import Fraction as Q
 from math import comb, factorial
-from collections import defaultdict
+from pathlib import Path
 
 
 def powers(n):
@@ -118,12 +121,12 @@ def check_cell(buck, L, t, cell):
     # Only the equation, centering, normalization and overlap inequalities
     # are needed. Ignore the divergence and null-Lagrangian multipliers.
     mon = powers(2 * n)
-    co = list(map(Q, cell["mu"][-len(mon) - min(4, len(P) + 1) :]))
+    co = list(map(Q, cell["mu"][-len(mon) - min(4, len(P) + 1):]))
     for c, ab in zip(co, mon):
         V = [(1, ab + (0, 0))]
         energy(c, u, V)
         denom(-L * c, u, V)
-    for c, V in zip(co[len(mon) : -1], P[:3]):
+    for c, V in zip(co[len(mon): -1], P[:3]):
         denom(c, u, V)
     denom(co[-1], u, u)
     const -= co[-1]

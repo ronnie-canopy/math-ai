@@ -3,6 +3,7 @@ For Lotfi Hermi. Requires NumPy. Tensor product cutoffs preserve the identity
 but a finite truncation need not satisfy the infinite vertex sum rule.
 """
 from math import pi
+
 import numpy as np
 
 

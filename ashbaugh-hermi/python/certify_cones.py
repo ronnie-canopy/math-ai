@@ -1,4 +1,5 @@
-"""Ball arithmetic check of the cone average criterion in Section 9 of polya-low-eigenvalues.tex. Needs python-flint, numpy and scipy.
+"""Ball arithmetic check of the cone average criterion in Section 9 of polya-low-eigenvalues.tex. Needs python-flint,
+numpy and scipy.
 
 For each (d, k) this proves that no open set of volume one in R^d has lambda_k < P_k.
   A. If lambda_k < P_k then lambda_1 > rho. Otherwise the monotone second Riesz mean puts the heat trace
@@ -14,8 +15,9 @@ import math
 import sys
 import time
 from concurrent.futures import ProcessPoolExecutor
-from flint import arb, acb, ctx, fmpq
+
 from certify_polya import half, lower, upper, zeros_from_below
+from flint import acb, arb, ctx, fmpq
 
 if not __debug__:
     raise RuntimeError("Run this certificate without -O or PYTHONOPTIMIZE")
@@ -79,7 +81,9 @@ def cap(q, s0, h, nth, nps):
     """Lam, and upper bounds for kappa at psi_i = i pi / (2 nps), i = 0..nps."""
     al = s0.acos()
     # masses of g^2 on the cells, as differences of tails and hence with a certified total
-    g2 = lambda z: ((z.cos() + h) * (z.cos() - s0)) ** 2 * z.sin() ** (q - 2)
+
+    def g2(z):
+        return ((z.cos() + h) * (z.cos() - s0)) ** 2 * z.sin() ** (q - 2)
     cuts = [al * j / nth for j in range(nth + 1)]
     mass = [integral(g2, cuts[j], cuts[j + 1]) for j in range(nth)]
     G = sum(mass, arb(0))

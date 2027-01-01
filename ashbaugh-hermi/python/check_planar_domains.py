@@ -6,7 +6,7 @@ Theorem 4.5 predicts at least 10/3 for m = 2 and Theorem 4.7 at least 1 for m = 
 Floating point only. This is a test and not part of any proof.
 """
 import numpy as np
-from scipy.special import gammaincc, gammainccinv, gamma, jn_zeros
+from scipy.special import gamma, gammainccinv, jn_zeros
 
 CUT = 90.0                      # keep frequencies below CUT, so eigenvalues below CUT^2
 

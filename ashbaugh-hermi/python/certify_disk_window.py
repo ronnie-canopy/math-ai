@@ -1,8 +1,8 @@
 """Disk Riesz second variation. SciPy supplies guesses only. All tests use Arb."""
 
+from check_riesz_threshold import verify
 from flint import arb, ctx
 from scipy.special import jn_zeros
-from check_riesz_threshold import verify
 
 ctx.prec = 160
 if not __debug__:

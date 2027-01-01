@@ -11,7 +11,6 @@ Asserts
  4. plane n=113: second variation negative at l=2 and l=10 (the disc is not a local maximum)
  5. space n=67: dilation sum negative (a tiny detached ball wins); space n=75 dilation positive"""
 import mpmath as mp
-
 from check_zeta_inverse import pole, table
 from check_zeta_second_variation import c2x
 from check_zeta_two_balls import ball_traces

@@ -1,11 +1,15 @@
 """Codex. Recheck the rational arithmetic in the curved ball comparisons.
 
-See tex/every-index.tex, tex/hemisphere-comparison.tex, tex/sign-domains.tex and the hand proofs for H2 and H3 in notes/ashbaugh-ratios.md.
-The S3 deformation uses an exterior cubic and a separate interior quintic. The separate radial residual calculation uses up to degree 96 for the approximate solution.
+See tex/every-index.tex, tex/hemisphere-comparison.tex,
+tex/sign-domains.tex and the hand proofs for H2 and H3 in notes/ashbaugh-ratios.md.
+The S3 deformation uses an exterior cubic and a separate interior quintic.
+The separate radial residual calculation uses up to degree 96 for the approximate solution.
 Run with python-flint and assertions enabled.
 """
 from math import comb, factorial
-from flint import fmpq as Q, fmpq_poly as Poly
+
+from flint import fmpq as Q
+from flint import fmpq_poly as Poly
 
 if not __debug__:
     raise RuntimeError("Run the check with assertions enabled.")
@@ -63,6 +67,7 @@ def verify_hyperbolic():
     d = decimal
     pi0, pi1 = d('3.1415926'), d('3.1415927')
     assert pi0/d('4.4935') > d('.698')
+
     def term(y):
         return 2/(y*y*(y*y-1)**3)
 
@@ -102,8 +107,8 @@ def verify_hyperbolic():
         W = (1-x)*T
         z0 = a*a*x
         V = 1+z0/3+2*z0*z0/45+z0**3/315
-        B = (divided(c*W**2-2*W+2-c)+2*max(Q(0),Ca-e-1)*W
-             +8*T+8*(d('.644')+d('.082')*x)*W-Da-f)
+        B = (divided(c*W**2-2*W+2-c)+2*max(Q(0), Ca-e-1)*W
+             + 8*T+8*(d('.644')+d('.082')*x)*W-Da-f)
         P = B*V+(c-2)*(divided(V-1) if a else 0)
         assert min(bernstein(T, 0, 1)) > 0
         assert min(bernstein(c*W-1+4*x, 0, 1)) > 0
@@ -191,6 +196,7 @@ def verify_plane():
     j = t/3+2*t**3/45+t**5/210
     assert 4725*(j.derivative()**2-j*j.derivative().derivative()) == 525-47*t**4+4*t**6+15*t**8/28
     assert 47*16-4*64 < 525 and 4*525*15 > 31**2*28
+
     def J(x):
         v = (L-Q(1, 4))*x**2
         return x*(Q(1, 3)+2*v/45+v**2/210)
@@ -243,7 +249,7 @@ def verify():
             assert Q(1, 3)-b*b/15 > d('.30')
         H = (1-x)*h
         Y = (divided(2-H-H*H)+4*h+4*H*upper-2*H.derivative()
-             -d('10.32')+error*x)
+             - d('10.32')+error*x)
         for a, b in [('.43', '.6'), ('.6', '.8'), ('.8', '1')]:
             assert max(bernstein(Y, d(a), d(b))) < -d('.0003')
         assert max(bernstein(Y.derivative(), 0, d('.43'))) < -d('.033')
@@ -259,7 +265,7 @@ def verify():
     assert D > theta*(d('9.87')+Q(49, 16))
     for r in (Q(0), b):
         assert d('10.32')-2*r*r/3 > (theta*(d('9.87')+(1+r*r/3)**2)
-            +(1+j/2-1/j)*(1-d('.30')*r*r))
+            + (1+j/2-1/j)*(1-d('.30')*r*r))
     # One interior estimate from angular degree four on.
     theta = d('.73')
     assert theta*pi1**2 < d('7.21')
@@ -276,6 +282,7 @@ def verify():
     k_edge = 2/(2+d('.91')*d('.91')**2)-theta
     assert k_edge < 0 < d('.24')*k_edge+d('.016')
     # Maximize y(.27-.73y)^j to bound h^2 kappa^j for positive kappa.
+
     def hk(j):
         return d('.27')**(j+1)*j**j/(d('.455')*d('.73')*(j+1)**(j+1))
     assert hk(1)/6 < d('.10')**2
@@ -362,7 +369,7 @@ def verify_level_table():
                     c.append(-value/(j+1)**2)
                 P = Poly(c)
                 L = (z*(1-z)**2*(1+z)*P.derivative().derivative()
-                     +(1+z-3*z*z+z**3)*P.derivative()+4*lam*(1+z)*P)
+                     + (1+z-3*z*z+z**3)*P.derivative()+4*lam*(1+z)*P)
                 assert L.degree() <= N+2 and all(L[j] == 0 for j in range(N))
                 B = Tplus/(8*N)*sum(abs(L[j])*hi**j for j in range(N, N+3))
                 A = P if n == 0 else -P.derivative()
@@ -516,6 +523,7 @@ def verify_four_layer():
     d = decimal
     eta, k = d('.63'), d('.92')
     u = Poly([0, 1])
+
     def p(v):
         return 1-k/(eta+k*v*v/3)
 
@@ -581,9 +589,9 @@ def verify_four_tail():
     L = z*(Q(1, 3)+d('.438')*z**2+d('.617')*z**4)
     for R, D in [(5, d('16.36')), (6, Q(12))]:
         end = sh(R-d('.65'))[0]
-        assert D*end/R**3 > 5 and 5*d('.65')/3-Q(3,2)/end > 1
+        assert D*end/R**3 > 5 and 5*d('.65')/3-Q(3, 2)/end > 1
         start = sh(R*Q(5, 8))[0]
-        assert D*start*L/R**2-Q(3,2)/start > 1
+        assert D*start*L/R**2-Q(3, 2)/start > 1
     assert d('16.36')*sh(Q(25, 8))[0]*L/25 > d('1.134')
     assert 1+Q(3, 2)/sh(Q(25, 8))[0] < d('1.133')
     # Using only 12 from R=5 would not prove the endpoint bound.
@@ -593,13 +601,13 @@ def verify_four_tail():
     r = d('2.2')
     low, high = sh(r)
     assert high/r < 1+d('.212')*r**2
-    assert Q(1,60)+r**2/1260 > d('.01')*(1+d('.212')*r**2)
+    assert Q(1, 60)+r**2/1260 > d('.01')*(1+d('.212')*r**2)
     assert d('7.34')+d('.4')*r**2+d('.01')*r**4 > d('4.693')*(1+d('.212')*r**2)
-    assert Q(3,2)/low < d('.337')
+    assert Q(3, 2)/low < d('.337')
     assert r*((exp_bounds(r)[0]+1/exp_bounds(r)[1])/2+2) > d('3.24')*high
     assert 4*d('.24')*d('7.34') > d('2.65')**2
-    assert Q(3,8)+1/(4*pi1) > d('.45') and d('2.65')*d('.45') > d('.837')
-    assert 2/exp_bounds(Q(5,2))[1] > d('.164') and 10/exp_bounds(Q(5))[1] > d('.067')
+    assert Q(3, 8)+1/(4*pi1) > d('.45') and d('2.65')*d('.45') > d('.837')
+    assert 2/exp_bounds(Q(5, 2))[1] > d('.164') and 10/exp_bounds(Q(5))[1] > d('.067')
     assert pi0**2/3-pi1**4/15/64 > d('3.18') and pi1**2/3 < d('3.29')
     assert pi0**2 > d('9.86') and pi1**4/3 < d('32.5')
     t = Poly([0, 1])
@@ -634,15 +642,15 @@ def verify_five_small():
     assert d('13.026') < l0*l0-j1*j1 < l1*l1-j0*j0 < d('13.027')
     assert j0*j0/10-1 > d('1.019') and j1*j1/10-1 < d('1.0191')
     assert j0**4/350-1 > d('.1647') and j1**4/350-1 < d('.1648')
-    assert Q(5,4)-d('1.019')-d('.1647') == d('.0663')
+    assert Q(5, 4)-d('1.019')-d('.1647') == d('.0663')
     assert (j0+d('3.14'))**2-j0*j0-d('.4') > 36
     for i, lo, hi, coeff, lower, upper in [
-            (2, j0, j1, Q(5,6), '.041', '.05'), (6, l0, l1, Q(7,2), '.143', '.176')]:
-        assert i*d('.055')*(Q(1,3)+coeff/hi**2)-Q(i,15)**2/144 > d(lower)
-        assert Q(i,15)*(Q(1,3)+coeff/lo**2) < d(upper)
-    assert Q(2,189)-Q(1,675) > d('.009') and Q(1,15)-Q(2,189) > d('.055')
-    assert Q(1,3)-Q(1,15)+d('.009') > d('.275')
-    assert (exp_bounds(Q(1))[1]-1/exp_bounds(Q(1))[1])**2/4 < 1+Q(1,3)+d('.048')
+            (2, j0, j1, Q(5, 6), '.041', '.05'), (6, l0, l1, Q(7, 2), '.143', '.176')]:
+        assert i*d('.055')*(Q(1, 3)+coeff/hi**2)-Q(i, 15)**2/144 > d(lower)
+        assert Q(i, 15)*(Q(1, 3)+coeff/lo**2) < d(upper)
+    assert Q(2, 189)-Q(1, 675) > d('.009') and Q(1, 15)-Q(2, 189) > d('.055')
+    assert Q(1, 3)-Q(1, 15)+d('.009') > d('.275')
+    assert (exp_bounds(Q(1))[1]-1/exp_bounds(Q(1))[1])**2/4 < 1+Q(1, 3)+d('.048')
     assert d('.92')*d('9.027')/3 < d('2.769')
     assert d('20.19')*3/20-4 > -1
     # A, exterior at both endpoints, then the two hypotheses for the angular chord.
@@ -653,22 +661,23 @@ def verify_five_small():
     A = d('4.51')+d('1.2')*y
     c = A*d('.63')
     xi = (5+3*y)/4
-    for P in [(d('13.026')-Q(29,20)*y)*(1+y/3)-4-2*A,
+    for P in [(d('13.026')-Q(29, 20)*y)*(1+y/3)-4-2*A,
               k0*A**2+2-(k0*A-3)**2/4-(a+xi**2-d('1.6'))*B,
               k0*A*(A+2)-(a+(xi+d('.8'))**2+d('.8'))*B,
               d('1.15')*c*(c+3)+2-a*B, c*(c+3)-4*(1+y*B)]:
         assert min(bernstein(P, 0, 1)) > d('.005')
     # Endpoint polynomials for the Riccati square in degree one.
-    for y, coeffs in [(0, ['2.888','1.059','-.700','.977']),
-                      (1, ['3.276','-.418','3.877','-4.227','2.426'])]:
+    for y, coeffs in [(0, ['2.888', '1.059', '-.700', '.977']),
+                      (1, ['3.276', '-.418', '3.877', '-4.227', '2.426'])]:
         M = Poly(list(map(d, coeffs)))
         T = 7*M+2*x*M.derivative()-x*M*M-d('20.191')-d('1.45')*y
         T += (d('4.14')+d('1.1')*y)*d('.4')*(1+x)*x*(1-x*y/3)
-        assert M(1) < 3+Q(5+3*y,4)
+        assert M(1) < 3+Q(5+3*y, 4)
         for j in range(2):
-            assert min(bernstein(T, Q(j,2), Q(j+1,2))) > d('.011')
+            assert min(bernstein(T, Q(j, 2), Q(j+1, 2))) > d('.011')
     # Exact coefficient conversion in y followed by x.  The degree in y is at
     # most eight by inspection (c upper bound times the squared barrier).
+
     def convert_y(fn):
         weights = []
         for j in range(9):
@@ -691,15 +700,15 @@ def verify_five_small():
             scale = x if right else Poly([1])
             e = d('1.019')+d('.1647')*x
             D = d('13.027')+d('.136')*y*y
-            S = Q(1,3)-z/15+d('.009')*z*z
+            S = Q(1, 3)-z/15+d('.009')*z*z
             c = d('.315')*((D-4*y/3)*(1+y/3+d('.048')*y*y)-4)
-            B = 8*h+(8*e+2*y*(Q(1,3)-z/45))*H
+            B = 8*h+(8*e+2*y*(Q(1, 3)-z/45))*H
             X = g*(4-2*H)+scale*(B-D+(d('.266')-d('.043')*z)*x*y*y)
             X -= c*(g*(1+H)-scale*y*S)
             if right:
                 U = d('1.0191')+d('.1648')*x+d('.0663')*x*x
                 Y = -g*(4+H)-x*(4*h+(4*U+d('.02')*y*y)*H-2*H.derivative()
-                                   -d('13.026')+(d('.267')*x-d('.036')*x*x*y-d('.092'))*y*y)
+                                   - d('13.026')+(d('.267')*x-d('.036')*x*x*y-d('.092'))*y*y)
             else:
                 Y = g*(4+H)+4*h+4*e*H-2*H.derivative()-D+d('.22')*x*y*y
             k = d('.4')*(1+x)
@@ -711,7 +720,7 @@ def verify_five_small():
 
         Y, X = convert_y(polynomials)
         _, _, G, S = polynomials(Q(1))
-        l, r = (Q(3,8), Q(1)) if right else (Q(0), Q(3,8))
+        l, r = (Q(3, 8), Q(1)) if right else (Q(0), Q(3, 8))
         assert min(min(bernstein(p, l, r)) for p in X) > d('.004')
         assert min(bernstein(G, l, r)) > d('.15')
         a, b = (d('.61'), Q(1)) if right else (Q(0), d('.62'))
@@ -737,8 +746,8 @@ def verify_five_tail():
     assert 1+1/sh(Q(10))**2 < d('1.001')**2
     assert (s+err)/(c-err) < pi0/(20*d('1.001')) and 2*pi0*d('1.55') > d('9.7')
     assert d('2.7')*(4+(pi1/9)**2)/d('9.7') < d('1.16')
-    assert Q(7,27)*d('9.7')*(sh(d('9.85'))/1000)**2 > 4*d('1.16')+Q(40,1000)
-    assert 2*100/sh(d('9.85'))**2 < pi0**2 and (pi1/9)**2*d('.15') < Q(1,2)
+    assert Q(7, 27)*d('9.7')*(sh(d('9.85'))/1000)**2 > 4*d('1.16')+Q(40, 1000)
+    assert 2*100/sh(d('9.85'))**2 < pi0**2 and (pi1/9)**2*d('.15') < Q(1, 2)
     # T >= beta*tau + .04*tau^3
     assert d('1.6')**2-d('1.5')*d('1.6')-d('3.5')*d('.04') > 0
     assert d('.8')*pi0**2 > d('7.89')
@@ -752,9 +761,9 @@ def verify_five_tail():
     s, c, err = sine_cosine((1-2*t)*pi0)
     assert (1-t)/2+(s-err)/(4*pi1) > d('.327')
     assert d('.94')*d('3.489')*d('.327') > d('.94')+2/sh(d('3.5'))
-    for x,I in [(d('4.21'),d('.327')), (Q(5),Q(1,4))]:
+    for x, I in [(d('4.21'), d('.327')), (Q(5), Q(1, 4))]:
         assert d('9.7')*sh(x)*I/100 > 1+2/sh(x)
-    for x,h in [(Q(5), Q(5)), (d('9.85'), d('.15'))]:
+    for x, h in [(Q(5), Q(5)), (d('9.85'), d('.15'))]:
         assert (d('.0097')*sh(x)-4/sh(x))*h/3 > 1
     print('PASS H5 from radius ten, cubic subsolution and two integrated estimates.')
 
@@ -762,96 +771,98 @@ def verify_five_tail():
 def verify_transverse_obstruction(al, ah, bl, bh):
     """Proposition 6.6 of tex/every-index.tex. Degrees one and thirty in dimension seventeen."""
     d = decimal
-    x = Poly([0,1])
-    eps = Q(1,10**6)
+    x = Poly([0, 1])
+    eps = Q(1, 10**6)
 
     def barrier(R, S, a, b, sign, step, count, degree, force):
         # Target f''+(S/R)f = sign*force. Only the residual signs matter.
         for j in range(count):
             t = x+j*step
             r, s = R(t), S(t)
-            assert r[0]>0
-            f = Poly([a,b])
+            assert r[0] > 0
+            f = Poly([a, b])
             for i in range(degree-1):
                 z = (sign*force*r-s*f-r*f.derivative().derivative())[i]
                 z /= r[0]*(i+1)*(i+2)
-                f += x**(i+2)*Q(round(z*10**18),10**18)
+                f += x**(i+2)*Q(round(z*10**18), 10**18)
             residual = sign*(r*f.derivative().derivative()+s*f)
-            assert min(bernstein(residual,0,step))>=0
-            if sign<0:  # lower interior solution or exterior square
-                assert min(bernstein(f,0,step))>=0
+            assert min(bernstein(residual, 0, step)) >= 0
+            if sign < 0:  # lower interior solution or exterior square
+                assert min(bernstein(f, 0, step)) >= 0
             a, b = f(step), f.derivative()(step)
             yield a
 
     # On t<=1.4, R^4 |1-t^2|/10 < eps. On the chord interval w is concave.
-    assert Q(1,20)**4/10<eps and d('1.4')**2<2
-    assert bl-90/d('.775')**2-90*eps>0
-    assert 30*(30+15)-16==1334 and 1334+2*29==1392
+    assert Q(1, 20)**4/10 < eps and d('1.4')**2 < 2
+    assert bl-90/d('.775')**2-90*eps > 0
+    assert 30*(30+15)-16 == 1334 and 1334+2*29 == 1392
     L, G = x**5+d('.215')**5, 2*x**5
     U = L**2+G**2
     V = (L*G.derivative()-G*L.derivative())**2
     T = (1+x)**2
     sigma = bh-al-16+56*eps
-    assert 0<bl-ah-16-72*eps<sigma<24*(1-Q(1,1200))
+    assert 0 < bl-ah-16-72*eps < sigma < 24*(1-Q(1, 1200))
     for i in range(8):
-        lo, hi = Q(i,9600), Q(i+1,9600)
+        lo, hi = Q(i, 9600), Q(i+1, 9600)
         p = d('1.09850')+d('4.12')*lo
         q = d('2.46378')+d('5.27')*hi
 
         # Q1 lower and Q2 upper. The shifts include the error in U_R.
-        for sign,a,m,l,k,b,h in [(1,al-112*eps,72,16,1334,p,lo-eps),
-                                 (-1,bh+72*eps,90,18,1392,q,hi+eps)]:
+        for sign, a, m, l, k, b, h in [(1, al-112*eps, 72, 16, 1334, p, lo-eps),
+                                 (-1, bh+72*eps, 90, 18, 1392, q, hi+eps)]:
             R = T*U**2
             S = (a*T-m)*U**2+((l*U+k*G**2)*h*T-k*G**2)*U-T*V
-            f = list(barrier(R,S,1,b,sign,Q(1,50),20,14,d('.00005')))
-            if sign==1:
-                assert f[-1]<0
+            f = list(barrier(R, S, 1, b, sign, Q(1, 50), 20, 14, d('.00005')))
+            if sign == 1:
+                assert f[-1] < 0
             else:
-                assert min(f)>0
+                assert min(f) > 0
 
         # Interior, in x=1-t. Higher frequency and smaller initial slope
         # give the lower solution. The ground modes start at zero.
         lmin, lmax = 1+lo-eps, 1/(1-hi)
-        assert lmin*(1-lo)<=1-eps and lmin>0
-        def pair(m,l,a,b):
-            R = (1-x)**2
-            def side(sign):
-                h = hi if sign==1 else lo
-                c = lmin if sign==1 else lmax
-                S = ((b if sign==1 else a)+l*h+sign*m*eps)*R-m
-                z = list(barrier(R,S,int(l>0),c*Q(l,2) if l else 1,
-                                 -sign,Q(1,40),9,10,d('.00001')))
-                assert min(z)>0
-                return z
-            return side(1),side(-1)
+        assert lmin*(1-lo) <= 1-eps and lmin > 0
 
-        a,A = pair(56,0,al,ah)
-        b,B = pair(72,0,bl,bh)
-        v,V0 = pair(72,16,al,ah)
-        w,W = pair(90,18,bl,bh)
+        def pair(m, l, a, b):
+            R = (1-x)**2
+
+            def side(sign):
+                h = hi if sign == 1 else lo
+                c = lmin if sign == 1 else lmax
+                S = ((b if sign == 1 else a)+l*h+sign*m*eps)*R-m
+                z = list(barrier(R, S, int(l > 0), c*Q(l, 2) if l else 1,
+                                 -sign, Q(1, 40), 9, 10, d('.00001')))
+                assert min(z) > 0
+                return z
+            return side(1), side(-1)
+
+        a, A = pair(56, 0, al, ah)
+        b, B = pair(72, 0, bl, bh)
+        v, V0 = pair(72, 16, al, ah)
+        w, W = pair(90, 18, bl, bh)
         loss = Q(0)
         prev = last = Q(1)
         for u in range(9):
             low = b[u]*v[u]/(A[u]*W[u])
             high = B[u]*V0[u]/(a[u]*w[u])
-            assert low<=high
-            loss += 40*last*w[u]*max(0,prev-high)**2
-            last,prev = w[u],low
-        assert loss>d('.038')
+            assert low <= high
+            loss += 40*last*w[u]*max(0, prev-high)**2
+            last, prev = w[u], low
+        assert loss > d('.038')
         gap = lmin-d('.038')+q-p-3*(1-hi)*(8*lmin+p)/sigma
         assert gap < -d('.0003')
-        assert gap+d('.038')>0  # dropping the interior loss would fail
+        assert gap+d('.038') > 0  # dropping the interior loss would fail
     print('PASS rank-three obstruction at d=17, degrees 1 and 30, eight curvature cells.')
 
 
 def verify_flat_obstruction():
     """Corollary on small balls. The independent flat inequalities are rational."""
     d = decimal
-    pi_upper = Q(22,7)
+    pi_upper = Q(22, 7)
 
     # Scale the radius to one and subtract the boundary value.
-    R = Q(1,20)
-    eps = Q(1,10**6)
+    R = Q(1, 20)
+    eps = Q(1, 10**6)
     gamma, j, l = 1-eps, d('.999'), d('1.001')
     low, high = exp_bounds(R)
     sh_upper = (high-1/high)/2
@@ -859,13 +870,13 @@ def verify_flat_obstruction():
     assert (R/sh_upper)**2 > j and R*(high+1/low)/(2*sh_lower) < l
     # In (sinh u/u)^3 - cosh u the fourth coefficient is 1/15.
     # Majorize the sixth and later terms by twice the initial one at u=.1.
-    assert (3**7-3)*Q(1,4*factorial(7))-Q(1,24) == Q(1,15)
-    assert Q(1,15)+2*Q(3**9,4*factorial(9)*100) < Q(1,10)
+    assert (3**7-3)*Q(1, 4*factorial(7))-Q(1, 24) == Q(1, 15)
+    assert Q(1, 15)+2*Q(3**9, 4*factorial(9)*100) < Q(1, 10)
     assert R**4/10 < eps and R*d('1.232') < d('.1') and d('1.232')**2-1 < 1
 
     def partial(order, u, degree):
         term = total = Q(1)
-        for i in range(1,degree+1):
+        for i in range(1, degree+1):
             term *= -u/(4*i*(order+i))
             total += term
         assert u < 4*(degree+1)*(order+degree+1)
@@ -876,7 +887,7 @@ def verify_flat_obstruction():
         L = (2*rho+2)*(pi_upper**2-4)/8
         H = (gap-2*j)+(2*rho+2)*pi_upper/freq
         discount = 1-H/(3*freq**2)
-        assert discount>0
+        assert discount > 0
         return gap*(l+(L/freq**2+pi_upper*(gap-2*j)/(4*freq))/discount) < 3*gamma*rho
 
     rows = [(17, '135.884', '163.61', '11.727', None),
@@ -886,25 +897,25 @@ def verify_flat_obstruction():
             (21, '193.65', '226.01', '12.361', '9.14'),
             (22, '209.54', '243.05', '12.511', '9.42')]
     for dim, lo, hi, cap, freq in rows:
-        rho, nu = Q(dim-1,2), Q(dim-2,2)
+        rho, nu = Q(dim-1, 2), Q(dim-2, 2)
         # The second zero exceeds the square root of the Barta bound plus pi.
-        for n, u in [(dim,d(lo)),(dim+2,d(hi))]:
-            m = Q(n+3,2)
-            assert m*m < 2*n+Q(n*n,4) and (m+3)**2 > u
-        assert partial(nu,d(lo),21) > Q(1,10**10)
-        assert partial(nu+1,d(hi),22) < -Q(1,10**10)
+        for n, u in [(dim, d(lo)), (dim+2, d(hi))]:
+            m = Q(n+3, 2)
+            assert m*m < 2*n+Q(n*n, 4) and (m+3)**2 > u
+        assert partial(nu, d(lo), 21) > Q(1, 10**10)
+        assert partial(nu+1, d(hi), 22) < -Q(1, 10**10)
         loss = eps*rho*(rho-1)
         assert d(hi)-d(lo)-2*rho+loss < d(cap)
         if freq:
             assert d(lo)-rho*(rho+1)-loss >= d(freq)**2
-            assert cosine_test(rho,d(cap),d(freq))
-    assert partial(Q(15,2),Q(136),16) < -Q(2,10**7)
+            assert cosine_test(rho, d(cap), d(freq))
+    assert partial(Q(15, 2), Q(136), 16) < -Q(2, 10**7)
     # c < 4/3 follows already at m=56.
-    c = Q(4,3)
+    c = Q(4, 3)
     assert d('3.82')**3 < 56 and (d('3.82')+c)**3 > 136
     c = d('1.33334')
-    assert c**3*gamma > Q(4,3)**3
-    assert gamma-Q(1,2)*eps > d('.999')**2
+    assert c**3*gamma > Q(4, 3)**3
+    assert gamma-Q(1, 2)*eps > d('.999')**2
     assert d('4.32') > 3*c
     # At rho = 11 the upper model has k > 9.8 and M < 13.5.
     rho, X, Y = Q(11), d('4.7914'), d('5.0917')
@@ -912,42 +923,43 @@ def verify_flat_obstruction():
     assert 3*c*(Y-X)*(Y+X+c) < d('13.5')
     assert (X+c)**3-rho*(rho+1) > d('9.8')**2
     assert 3*4**2 > 3*c*4+3*c*c
-    assert Q(2,3)*(1+Q(3,4)+Q(9,16))/3 > Q(1,2)
+    assert Q(2, 3)*(1+Q(3, 4)+Q(9, 16))/3 > Q(1, 2)
     assert gamma*rho*(rho-1) > 56
     assert (2+2/rho)*(pi_upper**2-4)/8 < 2
-    f0=d('.999')*d('9.8')
-    assert (d('.999')*2)**2*rho>d('6.62')**2
+    f0 = d('.999')*d('9.8')
+    assert (d('.999')*2)**2*rho > d('6.62')**2
     assert (d('13.5')-2*j+24*pi_upper/d('6.62')) < 3*d('.18')*d('6.62')**2
-    L=24*(pi_upper**2-4)/8
+    L = 24*(pi_upper**2-4)/8
     assert d('13.5')*(l+(L/f0**2+pi_upper*(d('13.5')-2*j)/(4*f0))/d('.82')) < 3*gamma*rho
     # Dimension eighteen. Separated zeros of two auxiliary equations.
-    x, end = Poly([0,1]),d('.192')
-    S=(1+x)**2
-    assert d('149.45')-64*eps>d('149.44')
-    assert d('178.34')+19*(1-j)+d('99.75')*eps<d('178.37')
-    assert 3*j*d('9.5')/d('11.891')>l+d('1.39')
-    def residual(f,b,m):
+    x, end = Poly([0, 1]), d('.192')
+    S = (1+x)**2
+    assert d('149.45')-64*eps > d('149.44')
+    assert d('178.34')+19*(1-j)+d('99.75')*eps < d('178.37')
+    assert 3*j*d('9.5')/d('11.891') > l+d('1.39')
+
+    def residual(f, b, m):
         return S*f.derivative().derivative()+(b*S-m)*f
-    for k,b,m,p0 in [(10,d('149.44'),d('80.75'),Q(1)),
-                     (8,d('178.37'),d('99.75'),d('2.39'))]:
-        f=Poly([1,p0])
+    for k, b, m, p0 in [(10, d('149.44'), d('80.75'), Q(1)),
+                     (8, d('178.37'), d('99.75'), d('2.39'))]:
+        f = Poly([1, p0])
         for a in range(k-1):
-            f-=x**(a+2)*residual(f,b,m)[a]/((a+1)*(a+2))
-        T=residual(f,b,m)
-        if k==10:
-            assert f(end)<-d('.002') and min(bernstein(T,0,end))>=0
+            f -= x**(a+2)*residual(f, b, m)[a]/((a+1)*(a+2))
+        T = residual(f, b, m)
+        if k == 10:
+            assert f(end) < -d('.002') and min(bernstein(T, 0, end)) >= 0
         else:
-            assert min(bernstein(f,0,end))>d('.0006') and max(bernstein(T,0,end))<=0
+            assert min(bernstein(f, 0, end)) > d('.0006') and max(bernstein(T, 0, end)) <= 0
     # Bessel brackets used by the transverse test in Proposition 6.6 of every-index.tex.
     al, ah = d('135.8863995'), d('135.8863996')
     bl, bh = d('163.6040968'), d('163.6040969')
-    for order, lo, hi in [(Q(15,2),al,ah),(Q(17,2),bl,bh)]:
-        assert partial(order,lo,31)>0 and partial(order,hi,32)<0
-        assert (order+Q(5,2)+3)**2>hi
-    verify_transverse_obstruction(al,ah,bl,bh)
+    for order, lo, hi in [(Q(15, 2), al, ah), (Q(17, 2), bl, bh)]:
+        assert partial(order, lo, 31) > 0 and partial(order, hi, 32) < 0
+        assert (order+Q(5, 2)+3)**2 > hi
+    verify_transverse_obstruction(al, ah, bl, bh)
     # Dimension seventeen. The comparison holds up to the first zero only.
-    x, end = Poly([0,1]), d('.23')
-    U = Poly([1,2,-d('31.94'),-d('45.29'),d('164.1'),397])
+    x, end = Poly([0, 1]), d('.23')
+    U = Poly([1, 2, -d('31.94'), -d('45.29'), d('164.1'), 397])
     assert d('135.884')-72-(56+72)*eps > d('63.88')
     assert d('11.727')-2*j < d('9.73')
     V = d('63.88')+144*x-216*x**2
@@ -961,10 +973,10 @@ def verify_flat_obstruction():
     assert ((1+x)**2*(1-low)-1) == 4*x**3+3*x**4
     assert (1-(1+x)**2*(1-high)) == 5*x**4+4*x**5
     integrand = (d('9.73')+18*high)*U**2
-    upper = sum(a*end**(i+1)/(i+1) for i,a in enumerate(integrand.coeffs()))
+    upper = sum(a*end**(i+1)/(i+1) for i, a in enumerate(integrand.coeffs()))
     assert upper < d('1.55') < 30*j/d('11.727')-l
     # Negative control. The same cosine estimate fails at d=17.
-    assert not cosine_test(Q(8),d('11.727'),Q(8))
+    assert not cosine_test(Q(8), d('11.727'), Q(8))
     print('PASS flat and hyperbolic obstruction up to R=1/20, quintic at 17, free exterior from 18, moment bound from 23.')
 
 
@@ -977,31 +989,33 @@ def verify_explicit_range():
         return sum(x**j/factorial(j) for j in range(1, 26, 2))
 
     # The derivative comparison in the all-radius arctangent bound (9.5).
-    x = Poly([0,1])
+    x = Poly([0, 1])
     assert (1+3*x)**2*(1+9*x**2)**2-(1+2*x+3*x**2)**3 == Poly(
-        [0,0,6,64,180,432,702])
+        [0, 0, 6, 64, 180, 432, 702])
     # Last order in each chain, finite shifts, table of lower bounds.
+
     def ell(v):
-        return (Q(0) if v == 1 else Q(2,3) if v == Q(3,2)
+        return (Q(0) if v == 1 else Q(2, 3) if v == Q(3, 2)
                 else ell(v-1)+1/(v-1))
 
     def delay(v):
         j = int(v)
+
         def step(i):
-            return tanh_min*(Q(1,i)-u/(3*i**3))
-        return sum((step(i) for i in range(1,j)), Q(0)) + (
-            0 if v == j else (Q(1,2)-Q(1,8*j))*step(j))
+            return tanh_min*(Q(1, i)-u/(3*i**3))
+        return sum((step(i) for i in range(1, j)), Q(0)) + (
+            0 if v == j else (Q(1, 2)-Q(1, 8*j))*step(j))
 
     radii = '5 6.5 6.4 6.6 6.6 6.9 7.1 7.5 7.7 8.1'.split()
     floors = '4.9 6 5 4.1 3.7 3.29 3.30 3.21 3.31 3.35'.split()
-    p = Q(9,2)
+    p = Q(9, 2)
     assert pi1/p < d('.7')
     assert 1-1/(2*sh(p)**2) > d('.999')
     for n, (radius, floor) in enumerate(zip(radii, floors), 5):
-        p, u, tanh_min = ((d('3.5'),d('.81'),d('.998')) if n == 5 else
-                          (d('4.5'),d('.49'),d('.999')))
+        p, u, tanh_min = ((d('3.5'), d('.81'), d('.998')) if n == 5 else
+                          (d('4.5'), d('.49'), d('.999')))
         assert (pi1/p)**2 < u and 1-1/(2*sh(p)**2) > tanh_min
-        rho, R = Q(n-1,2), d(radius)
+        rho, R = Q(n-1, 2), d(radius)
         assert R-ell(rho+1) >= p
         assert R-ell(Q((n+2)//2)) >= p
         assert rho*ell(rho)/sh(p)**2 < d('.01')
@@ -1009,7 +1023,7 @@ def verify_explicit_range():
         while v >= 1:
             G += v/(v*v+u)
             v -= 1
-        assert max(G,delay(rho),delay(rho+1)) <= R-p
+        assert max(G, delay(rho), delay(rho+1)) <= R-p
         A, B = pi0/(R-delay(rho)), pi0/(R-delay(rho+1))
         gain = d('.92') if n == 5 else d('.96')
         assert tanh_min-u/(3*rho**2)-d('.005') > gain
@@ -1035,8 +1049,8 @@ def verify_explicit_range():
         assert exp_bounds(G+d('.25'))[0] > rho
     # Each increment is at least 1/j - .4/j^3, above the cubic
     # upper bound for log(1+1/j) when j >= 7.
-    assert u+Q(1,3) < rho0/2
-    H = sum(Q(1,i)-u/(3*i**3) for i in range(1,7))
+    assert u+Q(1, 3) < rho0/2
+    H = sum(Q(1, i)-u/(3*i**3) for i in range(1, 7))
     assert exp_bounds(H-d('.345'))[0] > rho0
     assert d('.345')-1/(4*rho0**2)-d('.001') > d('.33')
     inv = 1/exp_bounds(P)[0]**2
@@ -1052,19 +1066,19 @@ def verify_explicit_range():
     # Exterior, forcing polynomial and chord endpoints.
     u = d('2.7')
     assert (pi1/4)**2 < d('.618')
-    assert pi1**2*(Q(1,4)+Q(2,7))/14 < d('.38')
-    assert (2+Q(1,7))*Q(2,7) < d('.62')
+    assert pi1**2*(Q(1, 4)+Q(2, 7))/14 < d('.38')
+    assert (2+Q(1, 7))*Q(2, 7) < d('.62')
     assert 1+4*d('.618')-4*u+u**2 < 0 and 5*d('.62') < 4
     assert (1-1/exp_bounds(d('8.4'))[0]) > d('.999')
-    for rho, K, ratio, factor in [(Q(2),d('4.9'),d('.448'),Q(2)),
-                                  (d('2.5'),d('3.65'),d('.448'),d('1.6')),
-                                  (d('3.5'),d('3.2'),d('.56'),d('1.2')),
-                                  (Q(7),d('2.8'),d('.56'),d('1.03'))]:
-        a2,gap,xmin = ((d('.618'),d('.38'),d('1.28')) if rho==2 else
-                       (d('.49'),d('.22'),d('1.21')))
-        mass, target = ((d('1.155'),d('8.86')) if rho == 2 else
-                        (d('1.01'),d('7.59')) if rho >= 7 else (d('1.08'),d('8.18')))
-        h = min(d('.8'),2/rho)
+    for rho, K, ratio, factor in [(Q(2), d('4.9'), d('.448'), Q(2)),
+                                  (d('2.5'), d('3.65'), d('.448'), d('1.6')),
+                                  (d('3.5'), d('3.2'), d('.56'), d('1.2')),
+                                  (Q(7), d('2.8'), d('.56'), d('1.03'))]:
+        a2, gap, xmin = ((d('.618'), d('.38'), d('1.28')) if rho == 2 else
+                       (d('.49'), d('.22'), d('1.21')))
+        mass, target = ((d('1.155'), d('8.86')) if rho == 2 else
+                        (d('1.01'), d('7.59')) if rho >= 7 else (d('1.08'), d('8.18')))
+        h = min(d('.8'), 2/rho)
         assert K**2 > 5*mass+2*gap/rho**2
         assert K**2/5 > d('1.25')*mass+(2*gap+d('3.2')*(gap/rho)**2)/rho**2
         assert u*rho/gap > 14 and K*rho/u > exp_bounds(xmin+d('.002'))[1]
@@ -1073,7 +1087,7 @@ def verify_explicit_range():
         assert 2*gap < d('.04')*(ratio*K*rho)**2
         assert h*rho*ratio*K*d('.96') > 3
         # Last strip and quadratic discriminant.
-        assert a2*h < Q(1,2) and d('2.5')*d('.96')**2/3 > d('.76')
+        assert a2*h < Q(1, 2) and d('2.5')*d('.96')**2/3 > d('.76')
         assert 1+a2/rho**2 <= mass
         assert d('7.5')*mass+2*gap/rho**2 < target
         assert (factor-1)*(factor*d('.76')*rho**2-d('3.7')) > 1
@@ -1087,69 +1101,70 @@ def verify_gap_moments():
     from flint import arb, ctx
 
     def bracket(dim, digits):
-        nu = Q(dim-2,2)
+        nu = Q(dim-2, 2)
         a = decimal(digits)
-        b = a+Q(1,10**30)
-        assert len(digits.split('.')[1])==30
+        b = a+Q(1, 10**30)
+        assert len(digits.split('.')[1]) == 30
         # Independent special-function check of both endpoints.
         with ctx.workprec(220):
             assert arb(a).sqrt().bessel_j(arb(nu)) > 0
             assert arb(b).sqrt().bessel_j(arb(nu)) < 0
         # Second zero is more than pi above the first. Use the Barta
         # lower bound from Corollary 6.3 of every-index.tex and pi>3.
-        r = Q(dim+3,2)
-        assert r*r<2*dim+Q(dim*dim,4) and b<(r+3)**2
-        for x,degree in [(a,51),(b,52)]:
+        r = Q(dim+3, 2)
+        assert r*r < 2*dim+Q(dim*dim, 4) and b < (r+3)**2
+        for x, degree in [(a, 51), (b, 52)]:
             term = total = Q(1)
-            for i in range(1,degree+1):
+            for i in range(1, degree+1):
                 term *= -x/(4*i*(nu+i))
                 total += term
-            assert x<4*(degree+1)*(nu+degree+1)
-            assert total>0 if x==a else total<0
-        return a,b
+            assert x < 4*(degree+1)*(nu+degree+1)
+            assert total > 0 if x == a else total < 0
+        return a, b
 
     def positive(matrix):
         # Symmetric elimination with exact rational pivots.
         for k in range(8):
             pivot = matrix[k][k]
-            if pivot<=0:
+            if pivot <= 0:
                 return False
-            for i in range(k+1,8):
-                for j in range(k+1,8):
+            for i in range(k+1, 8):
+                for j in range(k+1, 8):
                     matrix[i][j] -= matrix[i][k]*matrix[k][j]/pivot
         return True
 
-    for dim,sa,sb,left,right in [
-        (16,'122.907600203616240760671129749561','149.452880863426465598743343754974',16,18),
-        (17,'135.886399537363045535459014057848','163.604096803320429508482830415545',20,22)]:
-        a,A = bracket(dim,sa)
-        b,B = bracket(dim+2,sb)
-        nu = Q(dim-2,2)
-        moments = [(Q(1),Q(1))]
-        for i in range(1,15):
+    for dim, sa, sb, left, right in [
+        (16, '122.907600203616240760671129749561', '149.452880863426465598743343754974', 16, 18),
+        (17, '135.886399537363045535459014057848', '163.604096803320429508482830415545', 20, 22)]:
+        a, A = bracket(dim, sa)
+        b, B = bracket(dim+2, sb)
+        nu = Q(dim-2, 2)
+        moments = [(Q(1), Q(1))]
+        for i in range(1, 15):
             z = 2*i*(nu**2-i**2)
-            vals = [(1+z*m/k)/(2*i+1) for m in moments[-1] for k in (a,A)]
-            moments.append((min(vals),max(vals)))
-        def entry(i,j,error):
+            vals = [(1+z*m/k)/(2*i+1) for m in moments[-1] for k in (a, A)]
+            moments.append((min(vals), max(vals)))
+
+        def entry(i, j, error):
             p = i+j
-            u,v = 2*i+1,2*j+1
-            g,h = 2*i*(2*i+dim),2*j*(2*j+dim)
+            u, v = 2*i+1, 2*j+1
+            g, h = 2*i*(2*i+dim), 2*j*(2*j+dim)
             t = g*h+(4*p*u*v-u*h-v*g)*(2*p+dim-2)
             vals = [((4*u*v*x-(y-x+error*x)*(u*v+dim-1))*m+t*l)/x
-                    for x in (a,A) for y in (b,B) for m in moments[p]
+                    for x in (a, A) for y in (b, B) for m in moments[p]
                     for l in (moments[p-1] if p else [0])]
-            return min(vals),max(vals)
-        for n,sign in [(left,-1),(right,1)]:
+            return min(vals), max(vals)
+        for n, sign in [(left, -1), (right, 1)]:
             # Enclose in quadratic form order by adding/subtracting
             # the diagonal of absolute row sums of the entry radii.
             mat = []
             for i in range(8):
-                row = [entry(i,j,Q(n,10**13)) for j in range(8)]
-                mid = [(l+h)/2 for l,h in row]
-                mid[i] += sign*sum((h-l)/2 for l,h in row)
+                row = [entry(i, j, Q(n, 10**13)) for j in range(8)]
+                mid = [(l+h)/2 for l, h in row]
+                mid[i] += sign*sum((h-l)/2 for l, h in row)
                 mat.append(mid)
-            assert positive(mat)==(sign<0)
-        print('PASS ball d=%d, eight radial tests, excess in [%d,%d] x 10^-13.'%(dim,left,right))
+            assert positive(mat) == (sign < 0)
+        print('PASS ball d=%d, eight radial tests, excess in [%d,%d] x 10^-13.' % (dim, left, right))
 
 
 def verify_angular_tent():
@@ -1158,77 +1173,78 @@ def verify_angular_tent():
     h = decimal('.05')**5/a
     assert h < decimal('.0007')
     assert 40/(1+2*h+5*h*h)-50*h*(2+10*h) > 39
-    assert 39-2*Q(330,83)*10/20-Q(2668,400) > 27
-    assert 27*decimal('.035')**3/a > Q(5,2)
+    assert 39-2*Q(330, 83)*10/20-Q(2668, 400) > 27
+    assert 27*decimal('.035')**3/a > Q(5, 2)
     moment = [Q(1)]
-    for i in range(1,60):
-        moment.append(moment[-1]*Q(2*i,2*i+15))
-    assert 4*decimal('.00030')**2 < moment[30]/moment[1] < Q(4,10**7)
-    assert moment[59]/moment[30] < Q(1,50)
+    for i in range(1, 60):
+        moment.append(moment[-1]*Q(2*i, 2*i+15))
+    assert 4*decimal('.00030')**2 < moment[30]/moment[1] < Q(4, 10**7)
+    assert moment[59]/moment[30] < Q(1, 50)
     angular = (moment[30]/moment[1]+decimal('.0014')**2*moment[59]/moment[30])/2
-    assert angular < Q(22,10**8)
-    gain = Q(83,100)**2*Q(99,100)*Q(5,2)*Q(3,10000)*Q(75,10000)
-    cost = Q(137,4)*Q(106,100)**2*(Q(2,3*10**7)+Q(22,200*10**8))
-    assert gain-cost > Q(1,10**6)
+    assert angular < Q(22, 10**8)
+    gain = Q(83, 100)**2*Q(99, 100)*Q(5, 2)*Q(3, 10000)*Q(75, 10000)
+    cost = Q(137, 4)*Q(106, 100)**2*(Q(2, 3*10**7)+Q(22, 200*10**8))
+    assert gain-cost > Q(1, 10**6)
     print('PASS d=17 angular tent. Scaled margin exceeds 10^-6.')
 
 
 def verify_cubic_pencils():
     """Theorem 2.1 of tex/hemisphere-comparison.tex. Recover the restrictions on H directly from symmetry."""
     from itertools import combinations_with_replacement, product
+
     from flint import fmpz_mat
 
     axes = range(3)
     triples = list(combinations_with_replacement(axes, 3))
     # Pack symmetric matrices by 11,12,13,22,23,33.
-    cases = [((1,0,0,1,0,1), (0,0,0,1,0,2)),
-             ((1,0,0,1,0,1), (0,0,0,0,0,1)),
-             ((0,1,0,0,0,1), (0,0,0,1,0,1)),
-             ((0,1,0,0,0,1), (0,0,0,1,0,0)),
-             ((0,0,1,1,0,0), (0,0,0,0,1,0)),
-             ((0,1,0,0,0,0), (0,0,1,0,0,0))]
+    cases = [((1, 0, 0, 1, 0, 1), (0, 0, 0, 1, 0, 2)),
+             ((1, 0, 0, 1, 0, 1), (0, 0, 0, 0, 0, 1)),
+             ((0, 1, 0, 0, 0, 1), (0, 0, 0, 1, 0, 1)),
+             ((0, 1, 0, 0, 0, 1), (0, 0, 0, 1, 0, 0)),
+             ((0, 0, 1, 1, 0, 0), (0, 0, 0, 0, 1, 0)),
+             ((0, 1, 0, 0, 0, 0), (0, 0, 1, 0, 0, 0))]
     pairs = list(combinations_with_replacement(axes, 2))
     for case, pencil in enumerate(cases, 1):
         def component(i, s, j, k):
             row = [0]*20
             for offset, matrix in enumerate(pencil):
                 for sign in (-1, 1):
-                    a, b = (i+sign)%3, (i-sign)%3
-                    col = 10*offset+triples.index(tuple(sorted((b,j,k))))
-                    row[col] += sign*matrix[pairs.index(tuple(sorted((a,s))))]
+                    a, b = (i+sign) % 3, (i-sign) % 3
+                    col = 10*offset+triples.index(tuple(sorted((b, j, k))))
+                    row[col] += sign*matrix[pairs.index(tuple(sorted((a, s))))]
             return row
 
         equations = []
-        for i,s,j,k in product(axes, repeat=4):
+        for i, s, j, k in product(axes, repeat=4):
             if s < j:
-                equations.append([x-y for x,y in zip(component(i,s,j,k), component(i,j,s,k))])
+                equations.append([x-y for x, y in zip(component(i, s, j, k), component(i, j, s, k))])
         matrix = fmpz_mat(equations)
         assert matrix.rank() == (12 if case == 6 else 14)
         basis, dim = matrix.nullspace()
         assert dim == 20-matrix.rank()
-        values = fmpz_mat([component(i,*t) for i in axes for t in triples])*basis
+        values = fmpz_mat([component(i, *t) for i in axes for t in triples])*basis
         for col in range(dim):
-            x,y,z = [[values[10*i+j,col] for j in range(10)] for i in axes]
+            x, y, z = [[values[10*i+j, col] for j in range(10)] for i in axes]
             if case == 1:
-                assert x == [0]*6+[x[6],x[7],-2*x[6],-2*x[7]]
-                assert y == [y[0],0,y[2],0,0,y[0],0,0,0,y[2]]
-                assert z == [-2*z[3],-2*z[6],0,z[3],0,0,z[6],0,0,0]
+                assert x == [0]*6+[x[6], x[7], -2*x[6], -2*x[7]]
+                assert y == [y[0], 0, y[2], 0, 0, y[0], 0, 0, 0, y[2]]
+                assert z == [-2*z[3], -2*z[6], 0, z[3], 0, 0, z[6], 0, 0, 0]
             elif case == 2:
                 assert x[:8] == [0]*8
-                assert y == [0]*5+[-x[8],0,0,0,y[9]]
+                assert y == [0]*5+[-x[8], 0, 0, 0, y[9]]
             elif case == 3:
-                a,b,c = y[6],y[9],z[3]
-                assert x[:6] == [0,0,0,-a,b,a]
-                assert y == [0]*6+[a,-b,-a,b]
-                assert z == [4*c,-2*c,0,c,0,0,z[6],0,0,0]
+                a, b, c = y[6], y[9], z[3]
+                assert x[:6] == [0, 0, 0, -a, b, a]
+                assert y == [0]*6+[a, -b, -a, b]
+                assert z == [4*c, -2*c, 0, c, 0, 0, z[6], 0, 0, 0]
             elif case == 4:
-                assert y == [0]*6+[y[6],-z[3],0,0]
-                assert z == [0,0,0,z[3],0,0,z[6],0,0,0]
+                assert y == [0]*6+[y[6], -z[3], 0, 0]
+                assert z == [0, 0, 0, z[3], 0, 0, z[6], 0, 0, 0]
             elif case == 5:
-                a,b,c,d = y[3],y[6],x[7],y[9]
-                assert x == [0,-a,0,-b,0,-2*c,x[6],c,x[8],x[9]] and 2*x[8] == -d
-                assert y == [0,0,0,a,0,0,b,0,-2*c,d]
-                assert z == [0]*6+[-a,0,0,4*c]
+                a, b, c, d = y[3], y[6], x[7], y[9]
+                assert x == [0, -a, 0, -b, 0, -2*c, x[6], c, x[8], x[9]] and 2*x[8] == -d
+                assert y == [0, 0, 0, a, 0, 0, b, 0, -2*c, d]
+                assert z == [0]*6+[-a, 0, 0, 4*c]
             else:
                 assert x[1:] == [0]*9
                 assert y[2:6] == [0]*4 and z[3:6] == [0]*3
@@ -1266,7 +1282,7 @@ def verify_normal_data():
     diff = H-S**2
 
     def coeff(i):
-        return sum(v*a**j*b**k*c**l*d**m for (n,j,k,l,m), v in diff.to_dict().items() if n == i)
+        return sum(v*a**j*b**k*c**l*d**m for (n, j, k, l, m), v in diff.to_dict().items() if n == i)
 
     assert coeff(5) == 2*d*(1-c)
     assert coeff(4) == 9*d*d-4*b*d-(c-1)**2
@@ -1276,15 +1292,16 @@ def verify_normal_data():
 
 def verify_null_hyperplanes():
     """Regression for ae71773d8f0e5e45 and the current higher-dimensional pole lists."""
-    from flint import fmpq_mpoly_ctx
     from math import prod
+
+    from flint import fmpq_mpoly_ctx
 
     # Chain rule on the transverse plane. Multiplying the displacement by p
     # removes the denominator in the integrated fourth-order correction.
-    dx, dy, fx, fy, p, g = fmpq_mpoly_ctx.get(('dx','dy','fx','fy','p','g')).gens()
+    dx, dy, fx, fy, p, g = fmpq_mpoly_ctx.get(('dx', 'dy', 'fx', 'fy', 'p', 'g')).gens()
     linear = dx*fx+dy*fy
     displacement = -linear
-    correction = sum(Q(comb(3,j), j+1)*linear**(3-j)*displacement**(j+1)
+    correction = sum(Q(comb(3, j), j+1)*linear**(3-j)*displacement**(j+1)
                      for j in range(4))
 
     def lap(F):
@@ -1293,12 +1310,12 @@ def verify_null_hyperplanes():
     M = fx**2+fy**2
     assert lap(lap(correction))-24*p*g*(M+p*g) == -6*(M+2*p*g)**2
 
-    expected = ((1,3,5,7,9,11,13,14), (1,3,6,8,10,11,13,14))
-    for e, bound in enumerate((18,22,27,33,40,48,57,68),1):
-        for case, simple in enumerate((True,False)):
+    expected = ((1, 3, 5, 7, 9, 11, 13, 14), (1, 3, 6, 8, 10, 11, 13, 14))
+    for e, bound in enumerate((18, 22, 27, 33, 40, 48, 57, 68), 1):
+        for case, simple in enumerate((True, False)):
             orders = set()
-            for i,j in pole_pairs(e, case)+([(2,5)] if case and e >= 7 else []):
-                integral = sum(Q((-1)**(3-l)*comb(3,l),
+            for i, j in pole_pairs(e, case)+([(2, 5)] if case and e >= 7 else []):
+                integral = sum(Q((-1)**(3-l)*comb(3, l),
                                  i+1+(3+l if simple else 2*l)) for l in range(4))
                 u = Q(i+4) if simple else Q(i+1, 2)
                 scale = 6 if simple else 3
@@ -1311,11 +1328,11 @@ def verify_null_hyperplanes():
         n = k-3
         for simple in (True, False):
             orders, lifts = set(), set()
-            for i,j in [(i,1) for i in range(n)]+([(0,2),(0,3)] if simple else [(1,2),(2,3)]):
+            for i, j in [(i, 1) for i in range(n)]+([(0, 2), (0, 3)] if simple else [(1, 2), (2, 3)]):
                 u = Q(i+2) if simple else Q(i+1, 2)
-                integral = Q(1,i+3)-Q(1,i+2) if simple else Q(1,i+3)-Q(1,i+1)
+                integral = Q(1, i+3)-Q(1, i+2) if simple else Q(1, i+3)-Q(1, i+1)
                 # H Q0/p has coefficient 1 or 1/2, and D multiplies x^-m by m(m+1).
-                assert (1 if simple else Q(1,2))+integral*(u-j)*(u-j+1) != 0
+                assert (1 if simple else Q(1, 2))+integral*(u-j)*(u-j+1) != 0
                 order = u-j+2
                 assert order > 0 and order not in orders
                 orders.add(order)
@@ -1325,222 +1342,227 @@ def verify_null_hyperplanes():
                     while m > -2:
                         if m*(m+1) != 0:
                             lifts.add(m)
-                        m -= 1 if simple else Q(1,2)
+                        m -= 1 if simple else Q(1, 2)
             assert (len(orders), len(lifts)) == (n+2, n)
         assert 3*(k-3)-2+comb(e+2, 2)-min(row[e-1] for row in expected) == bound
         if k >= 13:
-            assert comb(k-3,2)-comb(k-8,2)+6+comb(k-12,2) == (41,47,54,62)[k-13]
-            assert comb(k-5,2) <= bound
+            assert comb(k-3, 2)-comb(k-8, 2)+6+comb(k-12, 2) == (41, 47, 54, 62)[k-13]
+            assert comb(k-5, 2) <= bound
     print('PASS boundary square, pole counts and archived first-order and quintic bounds.')
 
 
 def pole_pairs(e, case):
-    extra = ([(0,j) for j in range(2,8)], [(0,2),(1,2),(0,3),(1,3),(1,4)])
-    return [(i,j) for i,j in [(i,1) for i in range(e)]+extra[case] if i+j <= e]
+    extra = ([(0, j) for j in range(2, 8)], [(0, 2), (1, 2), (0, 3), (1, 3), (1, 4)])
+    return [(i, j) for i, j in [(i, 1) for i in range(e)]+extra[case] if i+j <= e]
 
 
 def verify_successive_primitives():
     """Archived c7f8b0e537b4b74d. Include terms regular at both roots."""
-    from flint import fmpq_mpoly_ctx
     from math import prod
 
-    def size(n):
-        return comb(n+2,2) if n >= 0 else 0
+    from flint import fmpq_mpoly_ctx
 
-    s,x,y = fmpq_mpoly_ctx.get(('s','x','y')).gens()
+    def size(n):
+        return comb(n+2, 2) if n >= 0 else 0
+
+    s, x, y = fmpq_mpoly_ctx.get(('s', 'x', 'y')).gens()
     g = s*s+x*y
 
-    def direct(r,n,a,tests):
+    def direct(r, n, a, tests):
         # Differentiate at fixed s, then impose the root equation. Models have
         # roots (y^2/x,0) and (+/-sqrt(y^3/x)). Key exponents by twice the order.
         f = x*s**2-(s*y**2 if a == 1 else y**3)
         p = f.derivative(0)
         M = f.derivative(1)**2+f.derivative(2)**2
         # Terms from all earlier Taylor coefficients evaluated at the shifted root.
-        shift = sum(comb(r,l)*(2*g)**l*p**(l-1)*M**(r-l) for l in range(1,r+1))
+        shift = sum(comb(r, l)*(2*g)**l*p**(l-1)*M**(r-l) for l in range(1, r+1))
         base = f**(2*r-1)
-        for i,j in tests:
+        for i, j in tests:
             R = s**i*x**j*y**(n-i-j)
-            pol = sum(c*s**(b+1)*x**h*y**t/(b+1) for (b,h,t),c in (base*R).to_dict().items())
+            pol = sum(c*s**(b+1)*x**h*y**t/(b+1) for (b, h, t), c in (base*R).to_dict().items())
             for _ in range(r):
-                pol = sum(pol.derivative(d).derivative(d) for d in (1,2))
+                pol = sum(pol.derivative(d).derivative(d) for d in (1, 2))
             at_root = pol+factorial(2*r-1)*shift*R
             terms = {}
-            for (b,h,t),c in at_root.to_dict().items():
+            for (b, h, t), c in at_root.to_dict().items():
                 order = 2*b//a-2*h
                 # At nonpositive orders compare the two roots.
                 if order <= 0:
                     c *= int(b > 0) if a == 1 else 1-(-1)**b
-                terms[order] = terms.get(order,0)+c
-            top = max(o for o,c in terms.items() if c)
-            u = Q(2*r+i) if a == 1 else Q(i+1,2)
+                terms[order] = terms.get(order, 0)+c
+            top = max(o for o, c in terms.items() if c)
+            u = Q(2*r+i) if a == 1 else Q(i+1, 2)
             expected = (u-j+2*r)*2
-            coeff = Q(factorial(2*r-1),a)*(1-prod((u-j+h)/(u+h) for h in range(2*r)))
+            coeff = Q(factorial(2*r-1), a)*(1-prod((u-j+h)/(u+h) for h in range(2*r)))
             if a == 2 and expected <= 0:
-                assert i == 0 and int(expected)%2 == 1
+                assert i == 0 and int(expected) % 2 == 1
                 coeff *= 2
-            assert top == expected and terms[top] == coeff != 0, (r,n,a,i,j)
+            assert top == expected and terms[top] == coeff != 0, (r, n, a, i, j)
 
-    cubic = (17,20,25,31,38,45,52,60,69,79,90,100,110,122,135,148)
-    higher = (9,11,14,18,23,29,36,44,53,63,74,86,99,113,128,144)
+    cubic = (17, 20, 25, 31, 38, 45, 52, 60, 69, 79, 90, 100, 110, 122, 135, 148)
+    higher = (9, 11, 14, 18, 23, 29, 36, 44, 53, 63, 74, 86, 99, 113, 128, 144)
     count = 0
-    for k in range(9,25):
+    for k in range(9, 25):
         costs = []
-        for r in range(1,(k+2)//5+1):
+        for r in range(1, (k+2)//5+1):
             n = k+2-5*r
-            bound = max(0,2*n-1)-int(n in (6*r-1,6*r))
-            for a in (1,2):
-                tests = [(i,1) for i in range(n)]+[(0,j) for j in range(2,n+1)]
-                if a == 1 and (0,6*r-1) in tests:
-                    tests.remove((0,6*r-1))
+            bound = max(0, 2*n-1)-int(n in (6*r-1, 6*r))
+            for a in (1, 2):
+                tests = [(i, 1) for i in range(n)]+[(0, j) for j in range(2, n+1)]
+                if a == 1 and (0, 6*r-1) in tests:
+                    tests.remove((0, 6*r-1))
                     if n >= 6*r+1:
-                        tests.append((1,6*r))
-                if a == 2 and (0,2*r) in tests:
-                    tests.remove((0,2*r))
-                    tests.append((1,2))
+                        tests.append((1, 6*r))
+                if a == 2 and (0, 2*r) in tests:
+                    tests.remove((0, 2*r))
+                    tests.append((1, 2))
                 assert len(tests) >= bound
                 orders = set()
-                for i,j in tests:
+                for i, j in tests:
                     assert i+j <= n
-                    u = Q(2*r+i) if a == 1 else Q(i+1,2)
+                    u = Q(2*r+i) if a == 1 else Q(i+1, 2)
                     order = 2*r+u-j
                     assert order not in orders
                     orders.add(order)
-                    integral = sum(Q((-1)**(2*r-1-l)*comb(2*r-1,l),
+                    integral = sum(Q((-1)**(2*r-1-l)*comb(2*r-1, l),
                                      i+1+(2*r-1+l if a == 1 else 2*l)) for l in range(2*r))
-                    assert integral*prod(u+t for t in range(2*r)) == -Q(factorial(2*r-1),a)
-                direct(r,n,a,tests)
+                    assert integral*prod(u+t for t in range(2*r)) == -Q(factorial(2*r-1), a)
+                direct(r, n, a, tests)
                 count += len(tests)
             costs.append(size(n)-bound-size(n-5))
         assert sum(costs) == cubic[k-9]
         if k == 15:
-            assert costs == [32,17,3]
+            assert costs == [32, 17, 3]
         # Count by the s degree first instead of by the vanishing order j.
+
         def divisor(m):
             n = k-m
-            return size(n)-sum(max(n-i-1,0) for i in range(m-1))
-        assert max(divisor(5),divisor(7),size(k-9)) == higher[k-9]
+            return size(n)-sum(max(n-i-1, 0) for i in range(m-1))
+        assert max(divisor(5), divisor(7), size(k-9)) == higher[k-9]
         slit = sum(k-1-2*i for i in range(k//2))
         assert slit == k*k//4
-        assert max(slit,cubic[k-9],higher[k-9]) == (slit if k<=21 else (122,135,148)[k-22])
-    assert comb(23,3)+122 == 1893
+        assert max(slit, cubic[k-9], higher[k-9]) == (slit if k <= 21 else (122, 135, 148)[k-22])
+    assert comb(23, 3)+122 == 1893
     print(f'PASS successive primitives, {count} direct root tests and three-sphere cutoffs through degree 24.')
 
 
 def verify_uniform_hemisphere():
     """Archived c7f8b0e537b4b74d. Direct counts and certificate for k <= 3d+3."""
-    from flint import fmpz_mpoly_ctx
     from math import prod
+
+    from flint import fmpz_mpoly_ctx
 
     def size(d, j):
         return comb(j+d-1, j) if j >= 0 else 0
 
     def slit(d, k):
-        return sum(size(d-1,j) for j in range(k-2,-1,-2))
+        return sum(size(d-1, j) for j in range(k-2, -1, -2))
 
     # Compute the three differences independently, including their generating series.
-    polys = ({0:1,1:-1,2:-1,4:1,5:1,6:-1,8:1,9:-1,10:-1,14:-1,16:1},
-             {0:1,1:-1,2:-1,4:1,5:1,6:-1,8:1,10:-2,11:-1,14:1},
-             {0:1,3:-1,4:-1})
-    a, b = fmpz_mpoly_ctx.get(('a','b')).gens()
-    for h, total in zip(polys,(153,120,15)):
+    polys = ({0: 1, 1: -1, 2: -1, 4: 1, 5: 1, 6: -1, 8: 1, 9: -1, 10: -1, 14: -1, 16: 1},
+             {0: 1, 1: -1, 2: -1, 4: 1, 5: 1, 6: -1, 8: 1, 10: -2, 11: -1, 14: 1},
+             {0: 1, 3: -1, 4: -1})
+    a, b = fmpz_mpoly_ctx.get(('a', 'b')).gens()
+    for h, total in zip(polys, (153, 120, 15)):
         D = max(h)
         polynomial = sum(c*prod(3*a+162-3*j for j in range(i))
-                         *prod(4*a+b+209-3*j for j in range(i,D)) for i,c in h.items())
+                         * prod(4*a+b+209-3*j for j in range(i, D)) for i, c in h.items())
         coeffs = polynomial.to_dict()
-        assert len(coeffs) == total == comb(D+2,2) and min(coeffs.values()) == 1
-        for n,d in [(54,18),(55,18),(79,26),(114,62)]:
-            value = sum(c*size(d-1,n-i) for i,c in h.items())
+        assert len(coeffs) == total == comb(D+2, 2) and min(coeffs.values()) == 1
+        for n, d in [(54, 18), (55, 18), (79, 26), (114, 62)]:
+            value = sum(c*size(d-1, n-i) for i, c in h.items())
             scale = 3**D*prod(n+d-2-j for j in range(D))
-            assert polynomial(n-54,3*d+1-n)*size(d-1,n) == scale*value
+            assert polynomial(n-54, 3*d+1-n)*size(d-1, n) == scale*value
 
     rows = 0
     for d in range(4, 26):
         for k in range(2, 3*d+4):
             e = k-8
-            base = slit(d,k)-size(d,k-3)+size(d,k-6)-size(d,e)
-            gaps = [base+sum(size(d-2,e-i-j) for i,j in pole_pairs(e,case)) for case in (0,1)]
-            gaps.append(slit(d,k)-size(d,k-5))
+            base = slit(d, k)-size(d, k-3)+size(d, k-6)-size(d, e)
+            gaps = [base+sum(size(d-2, e-i-j) for i, j in pole_pairs(e, case)) for case in (0, 1)]
+            gaps.append(slit(d, k)-size(d, k-5))
             assert min(gaps) >= 0
-            for h,gap in zip(polys,gaps):
-                assert sum(c*slit(d,k-i) for i,c in h.items()) == gap
+            for h, gap in zip(polys, gaps):
+                assert sum(c*slit(d, k-i) for i, c in h.items()) == gap
             rows += 1
-    assert comb(15,4)+203+1 == 1569 and comb(16,3)+57 == 617
+    assert comb(15, 4)+203+1 == 1569 and comb(16, 3)+57 == 617
     print(f'PASS uniform range, {rows} rows and 153,120,15 positive polynomial coefficients.')
 
     # Count weights from the product of the coordinate series, one variable at
     # a time. This avoids the triple summation order of the manuscript.
-    assert [m for m in range(2,12) if (m-1) % (2**((m-2)//2)) == 0] == [2,3,5,9]
-    for m, percent in ((2,100),(3,72),(5,84),(9,94)):
+    assert [m for m in range(2, 12) if (m-1) % (2**((m-2)//2)) == 0] == [2, 3, 5, 9]
+    for m, percent in ((2, 100), (3, 72), (5, 84), (9, 94)):
         d, l = 3*m-2, m-1
-        weights = [2]+[-1,0,1]*l
+        weights = [2]+[-1, 0, 1]*l
         limit = 3*d
-        counts = [{0:1}]+[{} for _ in range(limit)]
+        counts = [{0: 1}]+[{} for _ in range(limit)]
         for weight in weights:
             for i in range(1, limit+1):
                 for w, value in counts[i-1].items():
-                    counts[i][w+weight] = counts[i].get(w+weight,0)+value
-        for n in range(6,limit+1):
-            assert sum(counts[n].values()) == size(d,n)
-            upper = sum((1+(w<0))*value for w,value in counts[n].items() if w<=0)
-            assert 100*upper <= percent*slit(d,n+3)
+                    counts[i][w+weight] = counts[i].get(w+weight, 0)+value
+        for n in range(6, limit+1):
+            assert sum(counts[n].values()) == size(d, n)
+            upper = sum((1+(w < 0))*value for w, value in counts[n].items() if w <= 0)
+            assert 100*upper <= percent*slit(d, n+3)
             if m == 2:
-                assert upper == sum(size(3,n-3*i) for i in range(n//3+1))
+                assert upper == sum(size(3, n-3*i) for i in range(n//3+1))
                 if n == 10:
                     assert upper == 120
     print('PASS exceptional rotation weights in dimensions 4,7,13,25.')
 
 
 def verify_projected_counts():
-    """Theorem 2.1 of tex/hemisphere-comparison.tex. Projected gradient and higher-divisor bounds, including the infinite tail."""
-    from flint import fmpz_mpoly_ctx, fmpz_poly
+    """Theorem 2.1 of tex/hemisphere-comparison.tex. Projected gradient and higher-divisor bounds,
+    including the infinite tail."""
     from math import prod
 
-    def S(d,n):
-        return comb(n+d-1,n) if n >= 0 else 0
+    from flint import fmpz_mpoly_ctx, fmpz_poly
 
-    def slit(d,k):
-        return sum(S(d-1,n) for n in range(k-2,-1,-2))
+    def S(d, n):
+        return comb(n+d-1, n) if n >= 0 else 0
 
-    def cubic(d,k,D):
-        return S(d,k-3)-sum(S(d,k-5*r)-S(d,k-5*r-3)-S(d-1,k-(D+1)*r)
-                             for r in range(1,k//5+1))
+    def slit(d, k):
+        return sum(S(d-1, n) for n in range(k-2, -1, -2))
 
-    def higher(d,k,m):
-        return S(d,k-m)-sum(S(d-1,k+m-1-(2*m-1)*r-min(2*r,m)-i)
-                            for r in range(1,(k+m-1)//(2*m-1)+1) for i in range(m-1))
+    def cubic(d, k, D):
+        return S(d, k-3)-sum(S(d, k-5*r)-S(d, k-5*r-3)-S(d-1, k-(D+1)*r)
+                             for r in range(1, k//5+1))
 
-    samples = {15:(52,36), 21:(105,89), 22:(115,99), 24:(138,122), 32:(249,240),
-               38:(354,354), 39:(374,374), 44:(477,484), 45:(500,509)}
-    for k in range(5,46):
-        pair = cubic(3,k,8), max(higher(3,k,m) for m in range(5,k+1,2))
+    def higher(d, k, m):
+        return S(d, k-m)-sum(S(d-1, k+m-1-(2*m-1)*r-min(2*r, m)-i)
+                            for r in range(1, (k+m-1)//(2*m-1)+1) for i in range(m-1))
+
+    samples = {15: (52, 36), 21: (105, 89), 22: (115, 99), 24: (138, 122), 32: (249, 240),
+               38: (354, 354), 39: (374, 374), 44: (477, 484), 45: (500, 509)}
+    for k in range(5, 46):
+        pair = cubic(3, k, 8), max(higher(3, k, m) for m in range(5, k+1, 2))
         if k in samples:
-            assert pair == samples[k], (k,pair)
-        assert slit(3,k) == k*k//4
-        assert (max(pair) <= slit(3,k)) == (k <= 44)
-    assert comb(46,3)+507 == 15687 and comb(46,3)+509 == 15689
+            assert pair == samples[k], (k, pair)
+        assert slit(3, k) == k*k//4
+        assert (max(pair) <= slit(3, k)) == (k <= 44)
+    assert comb(46, 3)+507 == 15687 and comb(46, 3)+509 == 15689
     print("PASS three-sphere through degree 44 and degree 45 gap.")
 
     # Verify both numerators by clearing denominators before any truncation.
-    x = fmpz_poly([0,1])
+    x = fmpz_poly([0, 1])
     h1 = (1-x-x*x)*(1-x**5)*(1-x**7)+(1+x)*(x**3*(1-x**3)*(1-x**7)-x**5*(1-x)*(1-x**5))
     h2 = 1-(1+x)*(x**3-x**5+x**9)
-    assert h1 == fmpz_poly([1,-1,-1,1,1,-2,0,0,1,1,0,-1])
-    assert h2 == fmpz_poly([1,0,0,-1,-1,1,1,0,0,-1,-1])
-    a,b = fmpz_mpoly_ctx.get(('a','b')).gens()
-    for h,steps,total in ((h1,(2,5,7),78),(h2,(2,),66)):
+    assert h1 == fmpz_poly([1, -1, -1, 1, 1, -2, 0, 0, 1, 1, 0, -1])
+    assert h2 == fmpz_poly([1, 0, 0, -1, -1, 1, 1, 0, 0, -1, -1])
+    a, b = fmpz_mpoly_ctx.get(('a', 'b')).gens()
+    for h, steps, total in ((h1, (2, 5, 7), 78), (h2, (2,), 66)):
         D = h.degree()
         poly = sum(int(h[i])*prod(8*a+16384-8*j for j in range(i))
-                   *prod(9*a+b+18425-8*j for j in range(i,D)) for i in range(D+1))
+                   * prod(9*a+b+18425-8*j for j in range(i, D)) for i in range(D+1))
         coeffs = poly.to_dict()
-        assert len(coeffs) == total == comb(D+2,2) and min(coeffs.values()) == 1
-        for n,d in [(2048,258),(2055,258),(3000,400)]:
-            raw = sum(int(h[i])*S(d-1,n-i) for i in range(D+1))
-            assert poly(n-2048,8*d-9-n)*S(d-1,n) == raw*8**D*prod(n+d-2-j for j in range(D))
+        assert len(coeffs) == total == comb(D+2, 2) and min(coeffs.values()) == 1
+        for n, d in [(2048, 258), (2055, 258), (3000, 400)]:
+            raw = sum(int(h[i])*S(d-1, n-i) for i in range(D+1))
+            assert poly(n-2048, 8*d-9-n)*S(d-1, n) == raw*8**D*prod(n+d-2-j for j in range(D))
         arr = [int(h[j]) for j in range(2048)]
         rows = 0
-        for d in range(2,258):
-            for j in range(1,2048):
+        for d in range(2, 258):
+            for j in range(1, 2048):
                 arr[j] += arr[j-1]
             if d < 4:
                 continue
@@ -1549,60 +1571,61 @@ def verify_projected_counts():
                 break
             vals = arr[:8*d-8]
             for step in steps:
-                for j in range(step,len(vals)):
+                for j in range(step, len(vals)):
                     vals[j] += vals[j-step]
             assert min(vals) >= 0
             rows += len(vals)
             # Cross-check both edges by direct dimension sums.
-            for k in (5,8*d-8,8*d-7):
-                compare = cubic(d,k,6) if total == 78 else S(d,k-5)-S(d,k-7)+S(d,k-11)
-                assert vals[k-2] == slit(d,k)-compare
+            for k in (5, 8*d-8, 8*d-7):
+                compare = cubic(d, k, 6) if total == 78 else S(d, k-5)-S(d, k-7)+S(d, k-11)
+                assert vals[k-2] == slit(d, k)-compare
         print(f'PASS projected counts, {rows} finite coefficients and {total} positive tail coefficients.')
 
     # Count transverse monomials by adding a variable at a time, tracking weight.
-    for l,percent in ((2,81),(4,98),(8,97)):
+    for l, percent in ((2, 81), (4, 98), (8, 97)):
         d = 3*l+1
         limit = 8*d-10
-        counts = [{0:1}]+[{} for _ in range(limit)]
-        for weight in [-1,0,1]*l:
-            for j in range(1,limit+1):
-                for w,v in counts[j-1].items():
-                    counts[j][w+weight] = counts[j].get(w+weight,0)+v
+        counts = [{0: 1}]+[{} for _ in range(limit)]
+        for weight in [-1, 0, 1]*l:
+            for j in range(1, limit+1):
+                for w, v in counts[j-1].items():
+                    counts[j][w+weight] = counts[j].get(w+weight, 0)+v
 
-        def A(j,h):
+        def A(j, h):
             if j < h:
                 return 0
-            return counts[j][-h]+2*sum(counts[j][w] for w in range(-j,-h))
+            return counts[j][-h]+2*sum(counts[j][w] for w in range(-j, -h))
 
-        for n in range(2,limit+1):
-            assert sum(counts[n].values()) == S(3*l,n)
-            bound = sum(A(n-i,2*i) for i in range(n+1))
+        for n in range(2, limit+1):
+            assert sum(counts[n].values()) == S(3*l, n)
+            bound = sum(A(n-i, 2*i) for i in range(n+1))
             if l == 8:
-                gain = [A(n-i,2*i+2)-A(n-i-2,2*i) for i in range(n+1)]
+                gain = [A(n-i, 2*i+2)-A(n-i-2, 2*i) for i in range(n+1)]
                 assert min(gain) >= 0
                 if n == limit:
-                    assert bound > slit(d,n+3)  # The extra condition is necessary for this estimate.
+                    assert bound > slit(d, n+3)  # The extra condition is necessary for this estimate.
                 bound -= sum(gain)
-            assert 100*bound <= percent*slit(d,n+3), (d,n,bound)
+            assert 100*bound <= percent*slit(d, n+3), (d, n, bound)
     print('PASS rotation counts including the extra pole condition in dimension 25.')
 
 
 def verify_four_sphere_rank():
     """Archived 908b89c3ca06f52c. Check the exceptional cubic and the degree-six minor."""
-    from flint import fmpz_mpoly_ctx, nmod_mat
     from itertools import combinations_with_replacement
     from math import prod
+
+    from flint import fmpz_mpoly_ctx, nmod_mat
 
     x, y, a, b, z = fmpz_mpoly_ctx.get(('x', 'y', 'a', 'b', 'z')).gens()
     q = x*x+y*y+3*(a*a+b*b)+z*z
     # Twice the normalized cubic. The last two transverse coordinates
     # have squared scale three, including in the normal derivative.
     G = 2*z**3+3*z*(x*x+y*y)-18*z*(a*a+b*b)+9*(a*(x*x-y*y)+2*b*x*y)
-    assert sum(w*G.derivative(i)**2 for i,w in enumerate((3,3,1,1,3))) == 108*q*q
+    assert sum(w*G.derivative(i)**2 for i, w in enumerate((3, 3, 1, 1, 3))) == 108*q*q
 
     def restrict(poly):
         return sum(v*x**i*y**j*a**(k+m)*b**l
-                   for (i,j,k,l,m), v in poly.to_dict().items())
+                   for (i, j, k, l, m), v in poly.to_dict().items())
 
     g = y*y-3*b*b
     f = -8*a**3-18*a*b*b+6*a*x*x+9*b*x*y
@@ -1614,21 +1637,21 @@ def verify_four_sphere_rank():
     assert restrict(x*G.derivative(1)-y*G.derivative(0)) == 18*(V-b*g)
 
     def monomials(degree):
-        return [prod(t) for t in combinations_with_replacement((x,y,a,b), degree)]
+        return [prod(t) for t in combinations_with_replacement((x, y, a, b), degree)]
 
     cols = [next(iter(m.to_dict())) for m in monomials(6)]
-    rows = [(p*m).to_dict() for p,r in ((g,4),(f,3),(h,2),(V,3)) for m in monomials(r)]
+    rows = [(p*m).to_dict() for p, r in ((g, 4), (f, 3), (h, 2), (V, 3)) for m in monomials(r)]
 
     def block(c):
-        return (c[0]+c[1])%2+2*((c[0]+c[2])%2)
+        return (c[0]+c[1]) % 2+2*((c[0]+c[2]) % 2)
 
     assert len(cols) == 84 and len(rows) == 85
     assert all(len({block(c) for c in row}) == 1 for row in rows)
     for index in range(4):
         group = [c for c in cols if block(c) == index]
         assert len(group) == (24 if index == 0 else 20)
-        for length, expected in ((65, (18,14,14,14)), (85, (21,17,17,17))):
-            matrix = [[int(row.get(c, 0))%5 for c in group] for row in rows[:length]
+        for length, expected in ((65, (18, 14, 14, 14)), (85, (21, 17, 17, 17))):
+            matrix = [[int(row.get(c, 0)) % 5 for c in group] for row in rows[:length]
                       if block(next(iter(row))) == index]
             assert nmod_mat(matrix, 5).rank() == expected[index]
     print('PASS four-sphere cubic, normal restriction and modular ranks 60 and 72.')
@@ -1701,8 +1724,8 @@ def verify_hemisphere_blocks():
             normal = sum(size(d, i)-size(d, i-3) for i in range(n, -1, -5))
             assert slit-max(size(d, n-2), normal) == expected
             if d == 3 and k >= 9:
-                assert (20,24,29,35,42)[k-9] <= slit
-                assert (41 if k == 13 else size(d,n-2)) <= slit
+                assert (20, 24, 29, 35, 42)[k-9] <= slit
+                assert (41 if k == 13 else size(d, n-2)) <= slit
             elif k <= 8:
                 assert expected >= 0
             else:

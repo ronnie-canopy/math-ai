@@ -1,4 +1,5 @@
-"""Certified ranges for Section 6 via the heat trace criterion of polya-low-eigenvalues.tex, in ball arithmetic. Needs python-flint, numpy and scipy.
+"""Certified ranges for Section 6 via the heat trace criterion of polya-low-eigenvalues.tex, in ball arithmetic.
+Needs python-flint, numpy and scipy.
 
 For each dimension this proves (4 pi t)^{d/2} Z_B(t) < psi_d(t P_k) for a suitable t and every integer k in the range.
 Floating point only suggests t and approximate zeros. Every inequality that is used is decided by arb.
@@ -7,12 +8,14 @@ Bessel zeros. For order nu >= 1 the function J_nu has no zero in (0,nu] and cons
 Certified signs on a grid from nu with steps below pi therefore count the zeros exactly, one per change of sign.
 Tail. Kac's inequality gives sum over levels above L of exp(-t x) <= exp(-(t-s)L) (4 pi s)^{-d/2} for 0 < s < t.
 The default checks just the upper endpoint in each dimension. Section 7 transfers this to all smaller indices.
-Optional --scan reproduces the earlier block search. In that search phi_d is nonincreasing, so k1 phi_d(t P_{k2}) > Z_B(t) excludes a violation at every k with k1 <= k <= k2.
+Optional --scan reproduces the earlier block search. In that search phi_d is nonincreasing,
+so k1 phi_d(t P_{k2}) > Z_B(t) excludes a violation at every k with k1 <= k <= k2.
 """
 import math
 import sys
 import time
 from concurrent.futures import ProcessPoolExecutor
+
 import numpy as np
 from flint import arb, ctx, fmpq
 from scipy.optimize import brentq
@@ -24,9 +27,16 @@ if not __debug__:
 ctx.prec = 90
 
 
-def half(n): return arb(fmpq(n, 2))
-def upper(x): return x.mid()+x.rad()
-def lower(x): return x.mid()-x.rad()
+def half(n):
+    return arb(fmpq(n, 2))
+
+
+def upper(x):
+    return x.mid()+x.rad()
+
+
+def lower(x):
+    return x.mid()-x.rad()
 
 
 def sign(nu2, x):
@@ -127,7 +137,9 @@ def certify(d, goal, pool):
     start = time.time()
     base = 4*math.pi*math.exp(2/d*gammaln(1+d/2))
     weyl = 4*arb.pi()*(1+half(d)).gamma()**arb(fmpq(2, d))
-    pk = lambda k: base*math.exp(2/d*math.log(k))
+
+    def pk(k):
+        return base*math.exp(2/d*math.log(k))
     small = .72*d/2/pk(goal)
     ts = np.unique(np.concatenate([np.geomspace(small, 2.2*small, 90), np.geomspace(2.2*small, 2*(d/2+2)/base, 40)]))
     top = (d/2+45+3*math.sqrt(d))/small
@@ -180,7 +192,7 @@ def endpoint(d, pool):
     k, t = EXPECTED.get(d, GOALS[d]), TIMES[d]
     top = (d/2 + 45 + 3*math.sqrt(d))/t
     (bound,), nz = trace_bounds(d, [t], top, pool)
-    weyl = 4*arb.pi() * ((1+half(d)).gamma()*k)**arb(fmpq(2,d))
+    weyl = 4*arb.pi() * ((1+half(d)).gamma()*k)**arb(fmpq(2, d))
     rhs = psi(arb(t)*weyl, d)
     assert rhs > arb(bound), (d, k, rhs, bound)
     print(f"d={d} K={k}: {nz} zeros, relative margin {float(rhs/arb(bound)-1):.2g}", flush=True)

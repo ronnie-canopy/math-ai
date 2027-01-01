@@ -44,7 +44,9 @@ def zeros(eps, count, digits):
     while n < 20 or terms[-1] * top**n > mp.mpf(10)**(-digits):
         n += 1
         terms.append(terms[-1] * q**(n - 1) / n)
-    f = lambda r: mp.polyval(terms[::-1], -r)
+
+    def f(r):
+        return mp.polyval(terms[::-1], -r)
     out, r, step = [], unit / 2, 1 + eps**(mp.mpf(2) / 3) / 4
     last = f(r)
     while len(out) < count:

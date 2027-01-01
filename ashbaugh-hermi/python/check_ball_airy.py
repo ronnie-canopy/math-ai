@@ -65,7 +65,8 @@ def log_count(d, energy):
 
 def eigenvalue(d, kappa):
     """Smallest energy where the count reaches kappa^d, by bisection."""
-    h = lambda a: (1 + a) * np.log1p(a) - a * np.log(a)
+    def h(a):
+        return (1 + a) * np.log1p(a) - a * np.log(a)
     a = brentq(lambda a: h(a) - np.log(kappa), 1e-12, 1e6, xtol=1e-15)
     c = 2 * a + 1
     lead = K / 2 * d * c**2

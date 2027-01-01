@@ -7,8 +7,9 @@ Two certified values of K therefore fix the line, and with it the sign for all
 larger D and the limit of D*K(D). Values of K come from certify_cosine_range.py.
 """
 from concurrent.futures import ProcessPoolExecutor
+
+from certify_cosine_range import PI, F, ball, cover
 from flint import arb
-from certify_cosine_range import F, PI, ball, cover
 
 ROOT = PI.sqrt()
 

@@ -5,6 +5,7 @@ berezin-volume-shift.tex is evaluated at finitely many points, in ball arithmeti
 u = kappa d t, U = u / sqrt(d). Usage: python audit_berezin_threshold.py [d0]
 """
 import sys
+
 from flint import arb, ctx
 
 ctx.prec = 120
@@ -72,8 +73,10 @@ if __name__ == "__main__":
             elif u > left:
                 break
         if best is None:
-            print("Step 4 stops at u =", float(left)); sys.exit("NOT PROVED at this d0")
-        table.append((float(left / root),) + tuple(round(float(v), 3) for v in best)); left = best[0] * root
+            print("Step 4 stops at u =", float(left))
+            sys.exit("NOT PROVED at this d0")
+        table.append((float(left / root),) + tuple(round(float(v), 3) for v in best))
+        left = best[0] * root
     for row in table:
         print("U from %.3f to %.2f: first part %.3f, losses %.3f, needed %.3f" % row)
     print("PASS")

@@ -1,8 +1,8 @@
 """Exact rational certificate for the third eigenvalue of an annular sector."""
 
+from collections import Counter
 from fractions import Fraction as F
 from math import ceil
-from collections import Counter
 
 
 def below(a, b, x, m, T, N):

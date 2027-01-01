@@ -6,10 +6,12 @@
 """
 from itertools import product
 from math import comb, factorial, isqrt
+
 import numpy as np
-from sympy import Poly, Rational as R, cancel, expand, symbols
 from check_commutator import sine
 from check_moments import Q, atan_inv, exp_sum, polynomials
+from sympy import Poly, cancel, expand, symbols
+from sympy import Rational as R
 
 t = symbols('t')
 w, B, s, kappa = R(14, 5), R(6, 5), R(1, 2), R(677, 1000)

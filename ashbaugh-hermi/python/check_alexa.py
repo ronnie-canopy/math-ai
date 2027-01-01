@@ -6,12 +6,11 @@
 3. Floating point: the same variation from a general Bessel formula and from Galerkin spectra of ellipses.
 4. Floating point: terms of the series (26) for the ground state do not tend to zero.
 """
-from math import pi, sqrt
 import numpy as np
+from check_ellipsoids import galerkin
 from flint import arb, ctx
 from scipy.linalg import eigh
 from scipy.special import jn_zeros, jv, jvp
-from check_ellipsoids import galerkin
 
 if not __debug__:
     raise RuntimeError('Run without -O or PYTHONOPTIMIZE')
@@ -64,10 +63,14 @@ if __name__ == '__main__':
     assert max(abs(second(z, m, 1)) for m in range(9) for z in jn_zeros(m, 5)) < 1e-8
 
     K1, K2, M = galerkin(14)
-    levels = lambda e: eigh(np.exp(-2*e)*K1+np.exp(2*e)*K2, M, eigvals_only=True)[:8]
+
+    def levels(e):
+        return eigh(np.exp(-2*e)*K1+np.exp(2*e)*K2, M, eigvals_only=True)[:8]
     base, z = levels(0), 28.
     assert abs(base[4]-k2**2) < 1e-6 and base[4] < z < base[5]
-    riesz = lambda ev: np.clip(z-ev, 0, None).sum()
+
+    def riesz(ev):
+        return np.clip(z-ev, 0, None).sum()
     for e in (.003, .01, .02, .04):
         v = levels(e)
         print('ellipse', e, 'gain at energy 28:', riesz(v)-riesz(base), ' divided by e^2', (riesz(v)-riesz(base))/e**2)

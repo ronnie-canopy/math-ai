@@ -355,7 +355,8 @@ def cycles(samples):
         f = np.sqrt(free_graph_spectrum([(0, 1), (1, 2), (1, 2), (2, 3)], 4, np.array([k-1.5+s, c, 1+c, s]), [3], k))
         assert abs(f[-1]-PI) < 1e-8 and abs((f[-1]/f[0])**2-one) < 1e-3 and f[-1]/f[0] > rho(3, k)
         a = k-1-np.arctan(np.tan(PI*p)/2)/PI
-        f = np.sqrt(free_graph_spectrum([(0, 1), (1, 2), (1, 3), (2, 3), (2, 3)], 4, np.array([a, p, p, 1.0, 1.0]), [], k))
+        f = np.sqrt(free_graph_spectrum([(0, 1), (1, 2), (1, 3), (2, 3), (2, 3)], 4, np.array([a, p, p, 1.0, 1.0]), [],
+                                        k))
         assert abs(f[-1]-PI) < 1e-8 and abs((f[-1]/f[0])**2-two) < 1e-3 and f[-1]/f[0] > rho(4, k)
     # Remark 7.1: one loop of length 2h on a stem beats the star when N+2 beta is small compared with k.
     for k, n, h, value in ((4, 2, .9, 91.875), (5, 3, .92, 156.655), (8, 6, .96, 455.586)):

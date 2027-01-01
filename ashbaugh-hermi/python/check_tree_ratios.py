@@ -815,6 +815,55 @@ def attached_loop_checks():
     print(f"48 loop graphs ({long_cases} with a long loop), 12 equality models")
 
 
+def separator_checks():
+    """Test the pin count in (L12) on a chain of triangles with parallel edges and leaves."""
+    rng = np.random.default_rng(12013)
+    multiple = zero = 0
+    for trial in range(80):
+        size = 5+trial % 9
+        edges = [(i, i+j) for j in (1, 2) for i in range(size-j)]
+        edges += [(0, 1)]*(trial % 4)
+        beta = len(edges)-size+1
+        lengths = rng.uniform(.01, (.04 if trial % 5 == 0 else .86)*pi, len(edges))
+        form = np.zeros((size, size))
+        for (i, j), x in zip(edges, lengths, strict=True):
+            form[i, i] += 1/tan(x)
+            form[j, j] += 1/tan(x)
+            form[i, j] -= 1/sin(x)
+            form[j, i] -= 1/sin(x)
+        # Eliminate the short free arms. Their pinned eigenvalues all exceed 1.
+        fixed = 1+trial % 3
+        free = trial % 5
+        arms = rng.uniform(.05, .45, fixed+free)
+        for j, x in enumerate(arms):
+            form[j % size, j % size] += 1/tan(x) if j < fixed else -tan(x)
+        values = np.linalg.eigvalsh(form)
+        assert min(abs(values)) > 1e-8
+        index = np.count_nonzero(values < 0)
+        zero += index == 0
+        # For the first negative suffix starting at i, pin i and its two
+        # predecessors. This separates its witness from the next witness.
+        pins = []
+        stop = size
+        for i in reversed(range(size)):
+            if i < stop and np.linalg.eigvalsh(form[i:stop, i:stop])[0] < -1e-10:
+                pins.extend(range(max(0, i-2), i+1))
+                stop = max(0, i-2)
+        keep = sorted(set(range(size))-set(pins))
+        if keep:
+            assert np.linalg.eigvalsh(form[np.ix_(keep, keep)])[0] >= -1e-9
+        assert len(pins) <= 3*index
+        multiple += len(pins) > 3
+        assert sum(lengths)+sum(arms) <= pi*(beta+fixed-1+free/2+len(pins))+1e-9
+    assert multiple and zero
+    # A Dirichlet stem of length pi/2 and a loop of length 2 pi have
+    # second frequency 1. Using the tree cost of one pin per mode fails.
+    lengths = np.array([pi/2, 2*pi])
+    freq = sqrt(free_graph_spectrum([(0, 1), (1, 1)], 2, lengths, [], 2)[-1])
+    assert abs(freq-1) < 1e-8 and freq*sum(lengths) > 2*pi
+    print(f"Separator: 80 graphs, {zero} nonnegative, {multiple} with multiple bags, lasso control")
+
+
 def many_leaf_checks():
     """Test (L1) and the level cutoff (L3) by independent vertex interpolation."""
     rng = np.random.default_rng(514)
@@ -916,6 +965,7 @@ def main():
     loop_checks()
     distributed_checks()
     neumann_star_checks()
+    separator_checks()
     many_leaf_checks()
     cluster_checks()
     distinct_cut_checks()

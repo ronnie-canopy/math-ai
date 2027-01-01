@@ -1,6 +1,6 @@
 """Codex. Integer audits for the Boolean rank cut argument."""
-from math import comb
 from functools import lru_cache
+from math import comb
 
 
 @lru_cache(None)
@@ -19,7 +19,7 @@ def check_covariance(m):
     n = 1 << m
     for s in range(m):
         cutoff = sum(1 << i for i in range(n) if count(i) <= s)
-        c, k = comb(m-1,s), count(cutoff)
+        c, k = comb(m-1, s), count(cutoff)
         for D in ideals(m):
             a, r = count(D), count(D & cutoff)
             assert (n*r-k*a)*(n-1) >= c*a*(n-a)
@@ -28,7 +28,7 @@ def check_covariance(m):
 
 def check_restrictions(m):
     n = 1 << m
-    order = sorted(range(n), key=lambda x:(count(x),x))
+    order = sorted(range(n), key=lambda x: (count(x), x))
     evaluations = [sum(1 << x for x in range(n) if x & u == u) for u in range(n)]
     for S in range(1 << n):
         pivots = {}
@@ -47,32 +47,32 @@ def check_restrictions(m):
 
 def check_grid(q, m):
     n = q**m
-    deg = [sum((i//q**j)%q for j in range(m)) for i in range(n)]
+    deg = [sum((i//q**j) % q for j in range(m)) for i in range(n)]
     ideals_on_grid = [0]
     for i in range(n):
-        need = sum(1<<(i-q**j) for j in range(m) if (i//q**j)%q)
+        need = sum(1<<(i-q**j) for j in range(m) if (i//q**j) % q)
         ideals_on_grid += [a | (1<<i) for a in ideals_on_grid if a & need == need]
     for s in range(m*(q-1)):
         L = sum(1<<i for i in range(n) if deg[i] <= s)
         k = count(L)
         C = sum(s-q+1 < deg[i] <= s for i in range(n//q))
-        W = sum(min(max(s-deg[i]+1,0),max(q-1-s+deg[i],0))
+        W = sum(min(max(s-deg[i]+1, 0), max(q-1-s+deg[i], 0))
                 for i in range(n//q))
         for D in ideals_on_grid:
             a = count(D)
             assert n*(n*count(D & L)-k*a) >= C*a*(n-a)
             assert (n-1)*(n*count(D & L)-k*a) >= W*a*(n-a)
-    print('alphabet',q,'variables',m,'down-sets',len(ideals_on_grid))
+    print('alphabet', q, 'variables', m, 'down-sets', len(ideals_on_grid))
 
 
 if __name__ == '__main__':
     if not __debug__:
         raise RuntimeError('Assertions required')
-    for m in range(1,6):
+    for m in range(1, 6):
         check_covariance(m)
-    valid = {m:set(ideals(m)) for m in range(1,5)}
+    valid = {m: set(ideals(m)) for m in range(1, 5)}
     for m in valid:
         check_restrictions(m)
-    for q,m in [(3,3),(4,3),(5,2),(7,2)]:
-        check_grid(q,m)
+    for q, m in [(3, 3), (4, 3), (5, 2), (7, 2)]:
+        check_grid(q, m)
     print('PASS')

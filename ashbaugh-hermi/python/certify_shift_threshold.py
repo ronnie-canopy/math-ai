@@ -5,13 +5,17 @@ minus p/(p+1) P_k, p = d/2. Decides the sign of e_{d+1} - e_1 in ball arithmetic
 2 <= d <= 150 and checks the inequality used by hand for d >= 150. It says nothing
 about other k or other domains.
 """
-import sys
 from flint import arb, ctx, fmpq
 
 if not __debug__:
     raise RuntimeError("Enable assertions")
 ctx.prec = 160
-half = lambda n: arb(fmpq(n, 2))
+
+
+def half(n):
+    return arb(fmpq(n, 2))
+
+
 pi = arb.pi()
 
 

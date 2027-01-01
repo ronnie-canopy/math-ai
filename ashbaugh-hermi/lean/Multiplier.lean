@@ -4,7 +4,8 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Topology.Order.Compact
 import Mathlib.Tactic
 
-/-! Prepared for Lotfi Hermi. The scalar comparison in Riesz §10(b).
+/-! Prepared for Lotfi Hermi. The comparison g ≤ h in part (b) of the
+proof of Proposition 2.1 of tex/berezin-volume-shift.tex.
 The Fourier reduction, ODE and boundary data for g remain analytic inputs.
 A positive maximum of g-h would contradict the ODE even at the singular point 1. -/
 open Set Filter Topology

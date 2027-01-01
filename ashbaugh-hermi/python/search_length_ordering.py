@@ -10,6 +10,7 @@ d log C / d log D. A positive value with C >= 0.02 would be a counterexample.
 import sys
 import time
 from math import pi
+
 import numpy as np
 
 MODES = int(sys.argv[1]) if len(sys.argv) > 1 else 44

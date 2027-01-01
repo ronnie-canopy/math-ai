@@ -1,7 +1,7 @@
 """Zeta pole correction. Optional numerical test: 1000 1/2 1 1/3."""
 
 from fractions import Fraction as F
-from math import factorial, comb
+from math import comb, factorial
 
 
 def calc(n):
@@ -16,8 +16,9 @@ def calc(n):
 
 
 def arithmetic(limit=100):
-    from check_zeta_congruence import constants
     from math import isqrt
+
+    from check_zeta_congruence import constants
 
     prev = F(1)
     roots = []

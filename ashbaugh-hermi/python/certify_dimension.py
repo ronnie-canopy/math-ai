@@ -5,7 +5,8 @@ covers all d >= D. The check is  r_up < r_low  in the notation of Section 8.
 """
 from fractions import Fraction as Q
 from math import comb
-from flint import arb, acb, ctx
+
+from flint import acb, arb, ctx
 
 ctx.prec = 120
 if not __debug__:
@@ -43,13 +44,13 @@ def integral(f, lo, hi):
 M1 = a(Q(43, 20))
 # Exact degree-nine Bernstein coefficients for 5000 (M1 - x S(x) / t^2).
 s_poly = [361, 2800, -1450, 0, 0, 0, 0, 0, 4000]
-poly = [10750 - 14*s_poly[0]] + [14*(u-v) for u,v in zip(s_poly, s_poly[1:]+[0])]
+poly = [10750 - 14*s_poly[0]] + [14*(u-v) for u, v in zip(s_poly, s_poly[1:]+[0])]
 for index, threshold in enumerate([167, 116, 2633]):
-    left = Q(index,3)
+    left = Q(index, 3)
     for j in range(10):
-        coefficient = sum(poly[k]*comb(k,i)*left**(k-i)*Q(1,3)**i*
-                          Q(comb(j,i),comb(9,i))
-                          for k in range(10) for i in range(min(j,k)+1))
+        coefficient = sum(poly[k]*comb(k, i)*left**(k-i)*Q(1, 3)**i *
+                          Q(comb(j, i), comb(9, i))
+                          for k in range(10) for i in range(min(j, k)+1))
         assert coefficient > threshold
 
 

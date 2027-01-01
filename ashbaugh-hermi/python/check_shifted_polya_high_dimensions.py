@@ -7,6 +7,7 @@
 5. The constants used at tau = 32/25 in the draft. This part alone is certified.
 """
 import math
+
 import numpy as np
 from scipy.integrate import quad
 from scipy.optimize import brentq
@@ -49,12 +50,15 @@ def kept(d, tau):
     z = KAPPA * d * d / (2 * tau)
     s = math.sqrt(2 * d / (8 * z))
     mid = math.sqrt(d - 0.5)
-    f = lambda u: betainc((d + 1) / 2, 0.5, max(0.0, 1 - s * s * u * u / (4 * r2))) * chi.pdf(u, d)
+
+    def f(u):
+        return betainc((d + 1) / 2, 0.5, max(0.0, 1 - s * s * u * u / (4 * r2))) * chi.pdf(u, d)
     return quad(f, max(0, mid - 9), mid + 9, limit=400, epsabs=1e-11)[0]
 
 
 errs = [max(abs(kept(d, t) - erfc(math.sqrt(t / 8))) for t in (.1, .5, 1, 2)) for d in (100, 1000, 10000)]
-report("ball heat", errs[2] < 3e-4 and errs[0] > errs[1] > errs[2], "largest errors " + ", ".join(f"{e:.1e}" for e in errs))
+report("ball heat", errs[2] < 3e-4 and errs[0] > errs[1] > errs[2],
+       "largest errors " + ", ".join(f"{e:.1e}" for e in errs))
 
 
 # 3
@@ -118,7 +122,8 @@ for d, k in ((3, 60), (4, 40), (6, 20), (10, 15), (20, 12), (40, 8), (100, 4)):
         zs = zeros(nu, d * math.sqrt(k * r2))
         if not zs:
             break
-        lm = 0.0 if l == 0 else math.log((2 * l + d - 2) / (l + d - 2)) + gammaln(l + d - 1) - gammaln(l + 1) - gammaln(d - 1)
+        lm = 0.0 if l == 0 else math.log((2 * l + d - 2)
+                                         / (l + d - 2)) + gammaln(l + d - 1) - gammaln(l + 1) - gammaln(d - 1)
         ev += [x * x / r2 for x in zs]
         mult += [lm] * len(zs)
         l += 1
@@ -127,9 +132,11 @@ for d, k in ((3, 60), (4, 40), (6, 20), (10, 15), (20, 12), (40, 8), (100, 4)):
     count = np.logaddexp.accumulate(mult)
     weyl = d / 2 * np.log((ev - KAPPA * d / 6) / (4 * math.pi)) - gammaln(1 + d / 2)
     worst[d] = float((count - weyl).max())
-report("balls", max(worst.values()) < 0, "largest log N/W(z-shift) " + ", ".join(f"d={d}: {v:.3f}" for d, v in worst.items()))
+report("balls", max(worst.values()) < 0,
+       "largest log N/W(z-shift) " + ", ".join(f"d={d}: {v:.3f}" for d, v in worst.items()))
 # 5, the two constants at tau = 32/25 in tex/shifted-polya-high-dimensions.tex, in ball arithmetic
 from flint import arb
+
 T, half = arb(32) / 25, arb(1) / 2
 left, right = T.sqrt() / 6, half * (1 - T / 24) / (2 * arb.pi()).sqrt()
 mean, variance = (arb.pi() * T / 2).sqrt(), T * (arb(5) / 3 - arb.pi() / 2)

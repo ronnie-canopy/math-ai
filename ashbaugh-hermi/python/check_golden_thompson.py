@@ -26,7 +26,8 @@ def log_c(b, t):
 def log_trace(w, half, t, n):
     """Second-order finite differences with zero ends."""
     x, dx = np.linspace(-half, half, n + 2)[1:-1], 2 * half / (n + 1)
-    e = eigh_tridiagonal(2 / dx**2 + w(x), -np.ones(n - 1) / dx**2, eigvals_only=True, select="i", select_range=(0, 150))
+    e = eigh_tridiagonal(2 / dx**2 + w(x), -np.ones(n - 1) / dx**2, eigvals_only=True, select="i",
+                         select_range=(0, 150))
     return logsumexp(-t * e)
 
 
@@ -95,7 +96,9 @@ if __name__ == "__main__":
             coarse, fine = log_trace(w, half, t, 3000), log_trace(w, half, t, 6000)
             exact = fine + (fine - coarse) / 3
             assert abs(fine - coarse) < 2e-3
-            bound = lambda b, w=w, half=half, t=t: log_c(b, t) + b * log_integral(w, half, t / b)
+
+            def bound(b, w=w, half=half, t=t):
+                return log_c(b, t) + b * log_integral(w, half, t / b)
             for b in np.concatenate([[1], np.geomspace(1.001, 60, 60)]):
                 assert exact <= bound(b) + 1e-6, (name, t, b)
             best = minimize_scalar(lambda z, bound=bound: bound(1 + np.exp(z)), bounds=(-7, 4), method="bounded")
@@ -105,7 +108,8 @@ if __name__ == "__main__":
         y = np.pi * np.e * s
         u = brentq(lambda v, y=y: v * np.tanh(v) - y, 1e-9, y + 2)
         target = u / np.tanh(u) / 2 - np.log(2 * np.sinh(u))
-        best = minimize_scalar(lambda z, s=s: log_c(1 + np.exp(z), s), bounds=(-8, 6), method="bounded", options={"xatol": 1e-10})
+        best = minimize_scalar(lambda z, s=s: log_c(1 + np.exp(z), s), bounds=(-8, 6), method="bounded",
+                               options={"xatol": 1e-10})
         assert abs(best.fun - target) < 1e-8 and abs(1 + np.exp(best.x) - u / np.tanh(u)) < 1e-3
         k = np.arange(1, 200)
         assert logsumexp(-s * (np.pi * k)**2) < target
@@ -133,7 +137,8 @@ if __name__ == "__main__":
     for name, (m, edges) in GRAPHS.items():
         for r, x in ((0.3, 0.5), (1, 2.0)):
             equal = graph_ratio(m, edges, r, x, np.ones(1), np.array([x / (4 * r)]), np.zeros(1))
-            worst = max(graph_ratio(m, edges, r, x, rng.uniform(0.2, 1, 2), rng.uniform(0.1, 2, 2), rng.uniform(-1, 1, 2))
+            worst = max(graph_ratio(m, edges, r, x, rng.uniform(0.2, 1, 2), rng.uniform(0.1, 2, 2),
+                                    rng.uniform(-1, 1, 2))
                         for _ in range(25))
             assert abs(equal - 1) < 1e-8 and worst <= 1 + 1e-8
             print(f"graph {name}: equality case {equal:.10f}, largest random ratio {worst:.4f}")

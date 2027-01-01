@@ -6,12 +6,13 @@ side D is the sum of C_D(a e_k). Uses the positive kernels of check_cosine_map.
 """
 from concurrent.futures import ThreadPoolExecutor
 from math import pi
+
 import numpy as np
-from scipy.linalg import eigh
-from scipy.optimize import brentq
 from check_cosine_map import STEPS, log_mass
 from check_finite_motion import matrices
 from check_scaled_motion import scaled
+from scipy.linalg import eigh
+from scipy.optimize import brentq
 
 
 def costs(D, amplitudes, n):

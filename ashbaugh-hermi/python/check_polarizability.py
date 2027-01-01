@@ -1,7 +1,7 @@
 """Tests for notes/polarizability.md. Floating point diagnostics, not proofs, apart from the two symbolic identities.
 
-F(s) = sum over directions and excited states of |<m|x|1>|^2 / (lambda_m - lambda_1 + s), so F(0) is the polarizability P.
-Everything is printed in units of lambda_1: sigma = s / lambda_1 and lambda_1^2 F.
+F(s) = sum over directions and excited states of |<m|x|1>|^2 / (lambda_m - lambda_1 + s),
+so F(0) is the polarizability P. Everything is printed in units of lambda_1: sigma = s / lambda_1 and lambda_1^2 F.
 1. The two identities behind the proof, by computer algebra.
 2. The ball: signs of k', g', V and the derivative of the comparison function for s above minus the gap.
 3. Boxes, triangles and lattice domains against the disk, over a range of s.
@@ -28,7 +28,9 @@ def identities():
     V = 2 * m * slope + s * k - 1
     second = V - (d + 1) * D(k, r) / r
     third = D(second, r).subs(D(k, r, 2), second)
-    reduce = lambda e: e.subs(D(k, r, 3), third).subs(D(k, r, 2), second)
+
+    def reduce(e):
+        return e.subs(D(k, r, 3), third).subs(D(k, r, 2), second)
     left = reduce(D(V, r, 2) + (d + 1) * D(V, r) / r)
     right = (2 * q * reduce(D(V, r)) + (2 * m + s + 4 * D(q, r)) * V
              + 2 * slope * (D(m, r, 2) + (3 - d) * D(m, r) / r) + 4 * (d - 1) * k * D(m, r) / r)
@@ -131,7 +133,8 @@ def lattice(shape, n, sigmas):
             F.append(np.inf)
             continue
         A = H + (sigma - 1) * lam * one
-        if sigma == 0:                            # v is orthogonal to psi, so pinning a site only fixes a multiple of psi
+        # v is orthogonal to psi, so pinning a site only fixes a multiple of psi
+        if sigma == 0:
             A = A + sp.csc_matrix(([n * n], ([peak], [peak])), (size, size))
         F.append(lam**2 * (v * spsolve(A, v)).sum())
     return F, lam * (v * v).sum(), gap
@@ -147,7 +150,8 @@ SHAPES = {
     "annulus": lambda x, y: abs(np.hypot(x - 0.5, y - 0.5) - 0.3) < 0.2,
     "half disk": lambda x, y: (x - 0.5)**2 + y**2 < 0.25,
     "plus sign": lambda x, y: (abs(x - 0.5) < 0.17) | (abs(y - 0.5) < 0.17),
-    "disk with spikes": lambda x, y: ((x - 0.5)**2 + (y - 0.5)**2 < 0.09) | (abs(x - 0.5) < 0.03) | (abs(y - 0.5) < 0.03),
+    "disk with spikes": lambda x, y: ((x - 0.5)**2 + (y - 0.5)**2 < 0.09) | (abs(x - 0.5) < 0.03)
+          | (abs(y - 0.5) < 0.03),
 }
 GAP = (first_zero(1) / first_zero(0))**2 - 1
 SIGMAS = (-0.9 * GAP, -0.5 * GAP, 0, 1, 10, 100)

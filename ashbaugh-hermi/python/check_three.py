@@ -1,7 +1,10 @@
 """Separate floating point test of the d = 3 certificate. Prepared for Lotfi Hermi.
 Reads three_witnesses.json.gz only; imports nothing from certify_three.py."""
-import gzip, json, os
-from math import pi, sqrt, exp
+import gzip
+import json
+import os
+from math import exp, pi, sqrt
+
 import numpy as np
 from scipy.integrate import quad
 from scipy.special import spherical_jn
@@ -21,7 +24,11 @@ CS = [None, 5, 2.5, 1.4, .8, .4, .15, 0]
 GAU = np.array([2, 5, 10, 15, 20, 25, 30, 40, 60, 100])/100
 YUK = np.array([1, 2, 4, 6, 10, 15, 22, 30.])
 BAL = np.arange(2, 41)*.15
-hat = lambda z: np.where(z < 1e-3, 1-z*z/10, 3*(np.sin(z)-z*np.cos(z))/np.maximum(z, 1e-9)**3)
+
+
+def hat(z):
+    return np.where(z < 1e-3, 1-z*z/10, 3*(np.sin(z)-z*np.cos(z))/np.maximum(z, 1e-9)**3)
+
 
 # ---- the ball spectrum, frequencies below 60
 lam, mult = [], []
@@ -34,21 +41,35 @@ for l in range(60):
         c = (a+b)/2
         t = spherical_jn(l, c)*sg > 0
         a, b = np.where(t, c, a), np.where(t, b, c)
-    lam.append(a*a); mult.append(np.full(len(a), 2*l+1.))
+    lam.append(a*a)
+    mult.append(np.full(len(a), 2*l+1.))
 lam, mult = np.concatenate(lam), np.concatenate(mult)
-ZB = lambda t: mult@np.exp(-t*lam)
-target = lambda k: .6*((4.5*pi*k)**(2/3)-(4.5*pi)**(2/3))+pi**2
+
+
+def ZB(t):
+    return mult@np.exp(-t*lam)
+
+
+def target(k):
+    return .6*((4.5*pi*k)**(2/3)-(4.5*pi)**(2/3))+pi**2
+
 
 # ---- 1. W >= psi by direct sampling of the integral
 u = (np.arange(400)+.5)/200-1
 rr = (np.arange(900)+.5)/900*sqrt(Z)
+
+
 def W(l, K):
     al = np.interp(rr*rr, s[:16], AL[l][:16])[:, None]
     be = np.maximum(rr[:, None]**2+K*K+2*K*rr[:, None]*u-Z, 0)
     return ((al*be/(al+be+1e-300)).mean(1)*3*rr**2).sum()*sqrt(Z)/900
+
+
 def psi(l, K):
     p = data["psi"][l]
     return (p["C0"]-np.dot(p["g"], np.exp(-GAU*K*K))-np.dot(p["y"], 1/(1+K*K/YUK**2))-np.dot(p["b"], hat(BAL*K)))/1e6
+
+
 for l in range(3):
     Ks = np.r_[np.linspace(0, 8, 161), np.geomspace(8.1, 200, 60)]
     gap = [W(l, K)-psi(l, K) for K in Ks]
@@ -56,7 +77,12 @@ for l in range(3):
     assert min(gap) > -2e-5
 
 # ---- 2. mean of psi for the ball, by quadrature over the displacement
-ov = lambda d: 1-.75*d+d**3/16 if d < 2 else 0.
+
+
+def ov(d):
+    return 1-.75*d+d**3/16 if d < 2 else 0.
+
+
 def mean_psi(l, M):
     p = data["psi"][l]
     tot = p["C0"]
@@ -74,6 +100,7 @@ def mean_psi(l, M):
             tot -= c*quad(lambda r: 3*r*r/D**3*ov(r), 0, D)[0]
     return tot/1e6
 
+
 sig0 = 7/3
 G = quad(lambda v: x**3/2*exp(-x*v)*(v/sig0)**3.5, sig0, 40)[0]
 kap = G-x*x/2*exp(-x*sig0)
@@ -81,10 +108,12 @@ P = quad(lambda v: x**3/2*exp(-x*v)*(v-1)**2, 1, sig0)[0]+(4/3)**2*G
 dens = np.concatenate([np.linspace(a, b, 400, endpoint=False)+(b-a)/800 for a, b in zip(s[:-1], s[1:])])
 wd = np.repeat(np.diff(s)/400, 400)*1.5*np.sqrt(dens)
 
+
 def mesh(a, w, tb):
     q = np.r_[-1+np.arange(28)/40, -.3+np.arange(57)/80, .4+14*np.arange(11)/150, a-1, min(a+w, 1)-1, tb]
     q = np.unique(np.round(q[q >= a-1-1e-12], 12))
     return q
+
 
 def ratios(y):
     out = [R*y-1, 2.985*y-1, 3.662*y-1]
@@ -93,8 +122,10 @@ def ratios(y):
         c = (int(26/15*(j-1)**(2/3)*1000)+2)/1000
         if c*y-1 > .2 or j > 40:
             break
-        out.append(c*y-1); j += 1
+        out.append(c*y-1)
+        j += 1
     return [min(v, 4/3) for v in out]
+
 
 def dual(w_):
     a, wd_ = w_["a"][0]/w_["a"][1], w_["w"][0]/w_["w"][1]
@@ -106,6 +137,7 @@ def dual(w_):
     q = np.array([0 if c is None else (1+c/b)/(1+2*b*c+c*c) for c in CS])
     N = np.array(w_["N"])/1e6
     L, sg, nu = np.array(w_["lam"])/1e6, w_["sig"]/1e6, w_["nu"]/1e6
+
     def H(T):
         T = np.asarray(T, float)[:, None]
         h = .985+.02*T
@@ -120,8 +152,12 @@ def dual(w_):
         F = 1 if c is None else A/(np.sqrt(dens)+c)**2
         cap += (np.interp(dens, s, N[j])*F*wd).sum()
     area = [(np.interp(dens, s, v)*wd).sum() for v in AL]
-    Rp = lambda M, k: ZB(x/M)-k*P+2*M**1.5/(9*pi)*(cap+sum(l_*(ar-mean_psi(i, M)) for i, (l_, ar) in enumerate(zip(L, area)) if l_ > 0))
+
+    def Rp(M, k):
+        return ZB(x/M)-k*P+2*M**1.5/(9*pi)*(cap+sum(l_*(ar-mean_psi(i, M)) for i, (l_, ar) in enumerate(zip(L, area))
+                                                    if l_ > 0))
     return a, wd_, tb, nu, H, Rp
+
 
 # ---- 3. inequality (1) recomputed on dense grids: all tight bins and a random sample
 Rm = []
@@ -146,10 +182,14 @@ assert min(res)[0] > 0
 
 # ---- 4. the dual inequality on true spectra, where it must hold: sum H(T_i) <= R'(M)
 worst = (9e9,)
+
+
 def box(sd, n):
     j = np.arange(1, 60)
     e = np.sort((j[:, None, None]**2/sd[0]**2+j[None, :, None]**2/sd[1]**2+j[None, None, :]**2/sd[2]**2).ravel())
     return pi**2*e[:n]
+
+
 V = 4*pi/3
 spectra = [("ball", np.sort(np.repeat(lam, mult.astype(int))))]
 for sd in ((1, 1, 1), (1, 1.3, 1.7), (1, 3, 5), (1, 8, 9), (1, 1, 14)):

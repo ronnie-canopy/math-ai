@@ -1,11 +1,12 @@
 """Codex. Disk spectral truncations and ellipse checks for (Circle) and (Disk)."""
 import numpy as np
+from check_large_shakes import AIRY, disk
 from scipy.integrate import quad
-from check_large_shakes import disk, AIRY
 
 
 def disk_tests(top, radial):
     E, spin, X = disk(top, radial)
+
     def frozen(q):
         return np.linalg.eigvalsh(np.diag(E)-q*X)[0]
 
@@ -63,10 +64,13 @@ def cycle(n):
     c = np.linspace(.4, 1.5, n)
     gradient = np.eye(n)-np.roll(np.eye(n), -1, axis=0)
     L = gradient.T @ (c[:, None]*gradient)
+
     def potential(t):
         return .8*np.sin(2*np.pi*(t-np.arange(n)/n))
+
     def H(t):
         return L+np.diag(potential(t))
+
     def flow(rhs, times, start):
         out = solve_ivp(rhs, times, start, dense_output=True, method="DOP853",
                         rtol=1e-12, atol=1e-14)
@@ -74,6 +78,7 @@ def cycle(n):
         return out.sol
     M = flow(lambda t, x: (-H(t)@x.reshape(n, n)).ravel(),
              (0, 1), np.eye(n).ravel())(1).reshape(n, n)
+
     def perron(A):
         w, v = np.linalg.eig(A)
         k = np.argmax(w.real)
@@ -84,6 +89,7 @@ def cycle(n):
     rate = -np.log(r)
     f = flow(lambda t, x: rate*x-H(t)@x, (0, 1), u)
     g = flow(lambda t, x: H(t)@x-rate*x, (1, 0), w)
+
     def energy(t):
         a, b = f(t), g(t)
         p = a*b
@@ -93,7 +99,7 @@ def cycle(n):
         assert abs(p.sum()-1) < 1e-10
         m = 2*c*np.sqrt(p*np.roll(p, -1))
         return (p@potential(t)+c@(gradient@np.sqrt(p))**2
-                +sum(j*np.arcsinh(j/m)-np.hypot(j, m)+m))
+                + sum(j*np.arcsinh(j/m)-np.hypot(j, m)+m))
     error = abs(quad(energy, 0, 1, epsabs=1e-11)[0]-rate)
     assert error < 1e-10
     return error

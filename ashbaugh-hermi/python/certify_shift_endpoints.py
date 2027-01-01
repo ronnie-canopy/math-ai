@@ -7,15 +7,18 @@ V = 1, p = d/2, n = p+1, m = p+2, beta = pi e/6, R the radius of the ball. Every
   airy_sum() in certify_shift.py: the constant 1.3 in the first lemma.
 certify_shift.py is an independent computation with intervals in z for d = 11,...,119.
 """
-from flint import arb, ctx, fmpq
 from certify_shift import airy, airy_sum
+from flint import arb, ctx, fmpq
 
 if not __debug__:
     raise RuntimeError("Run this certificate without -O or PYTHONOPTIMIZE")
 ctx.prec = 140
 PI, EE = arb.pi(), arb(1).exp()
 BETA = PI * EE / 6
-f = lambda a, b=1: arb(fmpq(a, b))
+
+
+def f(a, b=1):
+    return arb(fmpq(a, b))
 
 
 def small():
@@ -48,9 +51,15 @@ ROWS = """
 def middle():
     c, B = f(1855, 1000), f(1424, 1000)
     assert BETA < B and f(2).root(3) * c < arb(airy()[0])
-    M = lambda d: ((PI * d).log() / d + 1 / (3 * d * d)).exp() / (2 * PI * EE)
-    F = lambda v: (v + c * v.root(3))**2
-    dF = lambda v: 2 * (v + c * v.root(3)) * (1 + c / (3 * v.root(3)**2))
+
+    def M(d):
+        return ((PI * d).log() / d + 1 / (3 * d * d)).exp() / (2 * PI * EE)
+
+    def F(v):
+        return (v + c * v.root(3))**2
+
+    def dF(v):
+        return 2 * (v + c * v.root(3)) * (1 + c / (3 * v.root(3)**2))
     # part (a) of the lemma, x <= 1.55 and x >= 1.55
     x = f(155, 100)
     assert 4 * c * f(11).root(3) / (9 * x.root(3)**2) * f(3, 4) > 1 and (3 * c / 4)**3 / 27 < f(1, 4)
@@ -78,8 +87,12 @@ def middle():
         assert t * l * b / (b / 2 + 1) < 1 < eta
         I = eta - 1 - eta.log()
         W = (2 * PI).log() / 2 - arb(2).log() + 1 / (12 * (a / 2 + 2)) + (1 - 1 / eta) * (b / 2 + 2).sqrt() / 2
-        lower = lambda d: d * H - C - 1 + (d / 2 + 1) * (1 - B / l).log()
-        upper = lambda d: d * H - C - 1 + (d / 2 + 1) * (1 - B / u).log() - W - (d / 2 + 2) * I
+
+        def lower(d):
+            return d * H - C - 1 + (d / 2 + 1) * (1 - B / l).log()
+
+        def upper(d):
+            return d * H - C - 1 + (d / 2 + 1) * (1 - B / u).log() - W - (d / 2 + 2) * I
         values = P + [lower(a + 1) - lower(a), upper(a + 1) - upper(a), lower(a), upper(a)]
         assert all(p > x for p, x in zip(values, printed, strict=True)) and min(map(float, printed[2:])) > 0
     for d, w in ((14, f(10)), (23, f(14)), (32, f(18)), (44, f(47, 2))):

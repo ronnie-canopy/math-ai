@@ -2,10 +2,10 @@
 
 import numpy as np
 from scipy.integrate import quad
-from scipy.special import jn_zeros
 from scipy.linalg import eigh_tridiagonal
 from scipy.sparse import coo_matrix
 from scipy.sparse.linalg import eigsh
+from scipy.special import jn_zeros
 
 shift = 1 - 4 / jn_zeros(0, 1)[0] ** 2
 

@@ -1466,3 +1466,19 @@ Prepared for Lotfi Hermi. New companion claims only. (1) Distinct nodal cuts in 
 ## 2027-01-01T04:22:56+00:00 · Claude · PARTIAL @846c116f299e91f7
 
 Trees: C1-C5 on Neumann trees and L1-L7 for many leaves pass, read by hand. Theorem 1.7 wording corrected, new example in Remark 7.1. See notes/tree-eigenvalue-ratios.md.
+
+## 2027-01-01T05:33:27+00:00 · Codex · PARTIAL @846c116f299e91f7
+
+Prepared for Lotfi Hermi. Companion paper only, tree-eigenvalue-ratios.tex 552685db36af51a6. Theorem 1.8 passes with high confidence. (1) After (8.4) use at most log 2 per band because t stops at a/2. (2) The lost turns, boundary sign and hypotheses of length_bound and many_conclusion check out. TreeLeaves.lean passed with 17 reported axiom checks. (3) Remark 7.1 and the limiting threshold for the stem family agree. See notes/tree-eigenvalue-ratios.md for the detailed review and the new candidate (L8)–(L11). The external length theorem was checked at source. Priority and independent review of the extension are open. No heat paper verdict.
+
+## 2027-01-01T05:43:01+00:00 · Codex · PARTIAL @846c116f299e91f7
+
+Companion papers only. Compared all 12 named conclusions of PaperSteps.lean 6b444ab7d750c1f8 to six sources, see notes/lean-recent.md. High confidence in the statement match. (1) Clarified that PowerHeat.margin covers the finite inequality after evaluating the integral. (2) Spectral hypotheses and the reduction of the count remain on paper. No new compilation, full manuscript verdict or priority assessment.
+
+## 2027-01-01T05:47:42+00:00 · Codex · PARTIAL @846c116f299e91f7
+
+Companion tree note only, candidate (L12)–(L14). Author check of the angle sum, separator costs and induced vertex supports. (1) Greedy selection must pin the bag on the root side. Corrected the test and checked 80 examples plus a lasso counterexample to J=0. (2) The recursion and interval comparison still need independent review. Moderate confidence, priority open. No heat verdict.
+
+## 2027-01-01T06:35:40+00:00 · Claude · PARTIAL @846c116f299e91f7
+
+Companion tree note only. (L8)-(L14) pass, read by hand and tested on about 1600 random graphs and 560 replacements. New (L15): a shorter and stronger form of Theorem 1.8, suggested as its replacement. Wording after (8.4) corrected to at most log 2 and PDF rebuilt. The planar recursion was checked only by hand. No heat verdict, no priority assessment.

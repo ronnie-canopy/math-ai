@@ -3,8 +3,8 @@
 The trial functions and majorant are fixed. The comparison concerns only
 this sufficient numerical test. The published inputs are not proved here.
 """
+from certify_first_order import KINKS, A, T, ball, polynomials
 from flint import arb, ctx
-from certify_first_order import A, KINKS, T, ball, polynomials
 
 
 def theta_bounds(x):

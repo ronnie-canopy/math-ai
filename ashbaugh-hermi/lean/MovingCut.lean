@@ -6,6 +6,14 @@ import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Topology.Algebra.InfiniteSum.NatInt
 import Mathlib.Tactic
 
+/-!
+Prepared for Lotfi Hermi, mostly by Codex. Responses of moving domains, tex/moving-domains.tex.
+
+`graph` is the cut bound (2.2), from the unit sums at the vertices. The second part takes the sine modes of an
+interval, computes the position integrals and the vertex sums, and proves the bounds of Section 2.2 and the box
+bound of Section 2.3 for the edge sum in (1.1). That (1.1) is the response of the loops is not proved here.
+-/
+
 namespace MovingCut
 noncomputable def f (ν v : ℝ) := v^2/(v^2 + ν^2)
 
@@ -118,7 +126,7 @@ lemma telescope (ρ : ℕ → ℝ) (order : ∀ e, L e ≤ R e) (e : ι) :
   convert h using 1
   exact sum_congr rfl fun m hm => by rw [across, if_pos (mem_Ico.mp hm), neg_sub]
 
-/-- The entire discrete implication from unit divergence to (Cut).
+/-- The entire discrete implication from unit divergence to (2.2).
 Indices start at zero. Equal energies and parallel edges are allowed. -/
 theorem graph {ν : ℝ} (hn : 0 < ν) {E ρ : ℕ → ℝ}
     (energy : Monotone E) (dec : Antitone ρ) (prob : HasSum ρ 1)
@@ -276,7 +284,6 @@ theorem step : HasSum (fun k : ℤ => 1/(2*(k:ℝ)+1)-1/(2*((k:ℝ)+1)+1)) 0 := 
     simp only [Finset.sum_range_one]
     norm_num
     refine p.congr_fun fun n => ?_
-    push_cast
     rw [show 2*((n:ℝ)+1)-1 = 2*n+1 by ring]; norm_num
   have := HasSum.of_nat_of_neg_add_one (f := fun k : ℤ => 1/(2*(k:ℝ)+1)-1/(2*((k:ℝ)+1)+1))
     (p.congr_fun fun n => by push_cast; rfl) (q.congr_fun fun n => by
@@ -290,7 +297,7 @@ theorem shift_sum {f : ℤ → ℝ} {S : ℝ} (h : HasSum f S) (a : ℤ) : HasSu
 
 theorem steps (a : ℕ) : HasSum (fun k : ℤ => 1/(2*(k:ℝ)+1)-1/(2*((k:ℝ)+a)+1)) 0 := by
   induction a with
-  | zero => simpa using hasSum_zero
+  | zero => simp
   | succ a ih =>
     have := ih.add (shift_sum step a)
     rw [add_zero] at this
@@ -400,7 +407,7 @@ theorem weight_eq {D : ℝ} (hD : 0 < D) (e : ℕ × ℕ) :
 theorem weight_nonneg {D : ℝ} (e : ℕ × ℕ) : 0 ≤ weight D e := by
   refine mul_nonneg (sub_nonneg.mpr ?_) (sq_nonneg _)
   unfold level low high
-  gcongr; push_cast; linarith [(Nat.cast_nonneg e.2 : (0:ℝ) ≤ (e.2:ℝ))]
+  gcongr; linarith [(Nat.cast_nonneg e.2 : (0:ℝ) ≤ (e.2:ℝ))]
 
 theorem vertex {D : ℝ} (hD : 0 < D) (i : ℕ) : HasSum (flux low high (weight D) i) 1 := by
   let φ : {j : ℕ // Odd (i+j)} → ℕ × ℕ := fun j =>

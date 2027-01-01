@@ -23,7 +23,9 @@ def closed_form():
     g = r * k
     assert sympy.simplify(sympy.diff(k, r, 2) + (d + 1) * sympy.diff(k, r) / r + 1) == 0
     assert sympy.simplify(sympy.diff(g, r).subs(r, 1)) == 0
-    moment = lambda power: d / (d + power)
+
+    def moment(power):
+        return d / (d + power)
     mean = (3 * moment(2) - moment(4)) / (2 * (d + 2))
     assert sympy.simplify(mean - d * (d + 5) / ((d + 2)**2 * (d + 4))) == 0
 
@@ -153,8 +155,12 @@ def study(job):
         gaps, squares = disk_modes(value, wall)
     G = disk[0].min()
     t = np.geomspace(3e-3, 12, 60) / G
-    cov = lambda modes: np.exp(-np.outer(t, modes[0])) @ modes[1]
-    F = lambda modes, s: (modes[1] / (modes[0] + s)).sum() if s > -modes[0].min() else np.inf
+
+    def cov(modes):
+        return np.exp(-np.outer(t, modes[0])) @ modes[1]
+
+    def F(modes, s):
+        return (modes[1] / (modes[0] + s)).sum() if s > -modes[0].min() else np.inf
     ratio = cov((gaps, squares)) / cov(disk)
     family = [F((gaps, squares), s) / F(disk, s) for s in (-0.9 * G, 0, 10 * G)]
     spread, threshold = squares.sum() / disk[1].sum(), 2 / (G * disk[1].sum())
@@ -175,7 +181,9 @@ if __name__ == "__main__":
         for (kind, value, wall), family, spread, threshold, ratio, shake in pool.map(study, jobs):
             rise = np.diff(np.log(ratio)).min()
             print(f"{wall} {kind:9} {value!s:36}", *(f"{v:8.4f}" for v in family), f"{spread:8.5f}",
-                  "yes" if spread >= threshold else "no ", f"{ratio[0]:8.5f} {ratio[-1]:9.3g}  {rise:9.2e}  shake {shake:.4f}")
+                  "yes" if spread >= threshold
+                  else "no ", f"{ratio[0]:8.5f} {ratio[-1]:9.3g}  {rise:9.2e}  shake {shake:.4f}")
             assert min(family) > 1 and rise > 0
-    print("least spread ratio needed in Theorem 2:", {w: round(2 / (disk_modes([], w)[0].min() * disk_modes([], w)[1].sum()), 4) for w in "ND"})
+    print("least spread ratio needed in Theorem 2:",
+          {w: round(2 / (disk_modes([], w)[0].min() * disk_modes([], w)[1].sum()), 4) for w in "ND"})
     print("PASS")

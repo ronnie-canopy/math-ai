@@ -2,6 +2,7 @@
 Check the two-time density and the folded-loop comparisons in moving-domains.
 """
 from math import pi
+
 import numpy as np
 from numpy.polynomial.legendre import leggauss
 
@@ -10,6 +11,7 @@ def triangle(D, s, n):
     # Integrate out the midpoint using the two killed kernels directly.
     x, w = leggauss(n)
     m = np.arange(1, 70)
+
     def density(r):
         a = (D-r)*(x+1)/2
         v = np.sin(np.outer(a, m)*pi/D)*np.sin(np.outer(a+r, m)*pi/D)
@@ -42,6 +44,7 @@ def moment(D, h, steps, n):
     x, w = leggauss(n)
     x *= D/2
     field = np.r_[0., h, 0., -h[::-1]]
+
     def trace(a):
         product = np.eye(n)
         for delta, force in zip(np.r_[steps, steps[::-1]], field):

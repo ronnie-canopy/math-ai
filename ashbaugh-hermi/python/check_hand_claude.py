@@ -27,7 +27,9 @@ def disc_and_ball():
     assert j > F(3, 1000) and -1 + z / 2 + z**3 / 144 < 0
     # spectra
     assert 5 * PI[0]**2 / 4 > 12 and 4 * PI[1]**2 / 3 < F("13.16")
-    m = lambda n: F(1, n + 1)                       # integral of r^n on (0, 1)
+
+    def m(n):
+        return F(1, n + 1)                       # integral of r^n on (0, 1)
     assert 4 * m(3) / (m(1) - 2 * m(3) + m(5)) == 6
     assert 10 * (m(4) - m(6)) / (m(4) - 2 * m(6) + m(8)) == F(45, 2)
     # bridge bound at u = 1/20 and the first mode
@@ -64,7 +66,9 @@ def polynomial():
             c.append(1000 * sum(F(comb(j, i), comb(9, i)) * q[i] for i in range(j + 1)))
         assert all(x <= y for x, y in zip(c, bounds))
         assert all(y - x <= 1 for x, y in zip(c, bounds)), [float(x) for x in c]
-    value = lambda x: sum(z * x**i for i, z in enumerate(p))
+
+    def value(x):
+        return sum(z * x**i for i, z in enumerate(p))
     top = max(value(F(i, 2000)) for i in range(2001))
     assert top < F("2.134") < F(43, 20)
     print("polynomial: sampled maximum", float(top), "bound 2.134")

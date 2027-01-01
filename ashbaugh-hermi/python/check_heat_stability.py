@@ -1,7 +1,8 @@
 """Diagnostics for Gaussian loop stability in heat-trace-bound.tex. Not a proof."""
 import math
+
 import numpy as np
-from scipy.special import roots_hermitenorm, logsumexp
+from scipy.special import logsumexp, roots_hermitenorm
 
 if not __debug__:
     raise SystemExit("Enable assertions")
@@ -59,30 +60,33 @@ def overlap_transfer(p, s):
     w /= math.sqrt(2*math.pi)
     rho = math.exp(-s)
     r = 1+(p-1)/rho**2
-    h = lambda x: 1.1+.35*np.cos(2*x)+.25*np.sin(x)
-    v = h(rho*z[:,None]+math.sqrt(1-rho**2)*z[None,:])@w
+
+    def h(x):
+        return 1.1+.35*np.cos(2*x)+.25*np.sin(x)
+    v = h(rho*z[:, None]+math.sqrt(1-rho**2)*z[None, :])@w
     for b in (-1., 0., .45, 1.):
-        tilt = lambda c: c*z-.5*c*c
+        def tilt(c):
+            return c*z-.5*c*c
         logw = np.log(w)
         lhs = logsumexp(logw+np.log(v)+(1-1/r)*tilt(b))
         rhs = logsumexp(logw+np.log(h(z))+(1-1/p)*tilt(b*rho*(1-1/r)/(1-1/p)))
-        assert abs(lhs-rhs)<2e-10
+        assert abs(lhs-rhs) < 2e-10
 
 
 def graph(m, kind):
     i, j = np.triu_indices(m, 1)
     mask = {'path': j == i+1, 'star': i == 0, 'complete': j > i}[kind]
-    w = np.zeros((m,m))
+    w = np.zeros((m, m))
     w[i[mask], j[mask]] = (1+i[mask]+2*j[mask])/m
     w += w.T
     L = np.diag(w.sum(axis=1))-w
     x = np.linspace(.25, 2., m)
     lam = x/x.sum()
     inv = np.linalg.inv(L+np.diag(x))
-    A = inv*np.sqrt(np.outer(x,x))
+    A = inv*np.sqrt(np.outer(x, x))
     theta = A.diagonal()
     y = .5*(1-np.linalg.eigvalsh(A)[-2])
-    residual = np.linalg.eigvalsh(A-y*np.sqrt(np.outer(lam,lam)))
+    residual = np.linalg.eigvalsh(A-y*np.sqrt(np.outer(lam, lam)))
     assert residual[0] > 0 and abs(residual[-1]-(1-y)) < 1e-11
     # Units with 2r = 1
     sigma = np.sqrt(inv.diagonal())
@@ -95,7 +99,7 @@ def graph(m, kind):
     np.testing.assert_allclose(sigma*np.sqrt(a)*(1-1/R)/(1-q), math.sqrt(tau)/y)
     # Compare the small-mass determinant with the pinned Laplacian.
     eps = 1e-6
-    tree = np.linalg.det(L[1:,1:])
+    tree = np.linalg.det(L[1:, 1:])
     assert math.isclose(np.linalg.det(L+eps*np.diag(lam))/eps, tree, rel_tol=1e-5)
 
 
@@ -107,7 +111,7 @@ if __name__ == '__main__':
             width(u, variance)
     for p in (1.15, 1.5, 2, 4):
         for s in (.05, .2, .7):
-            overlap_transfer(p,s)
+            overlap_transfer(p, s)
     for m in (2, 3, 5, 11):
         for kind in ('path', 'star', 'complete'):
             graph(m, kind)

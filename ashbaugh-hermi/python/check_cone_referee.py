@@ -2,8 +2,8 @@
 
 import numpy as np
 from scipy.integrate import quad
-from scipy.special import spherical_jn
 from scipy.optimize import brentq, minimize_scalar
+from scipy.special import spherical_jn
 
 t, z1, rho = 0.0438, 110.36, 37.768
 mu = (36 * np.pi**2) ** (2 / 3)

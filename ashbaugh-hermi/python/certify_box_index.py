@@ -1,8 +1,8 @@
 """Exact checks for the sharp box shift. Only the Python standard library."""
 
 from fractions import Fraction as Q
-from math import factorial, isqrt
 from functools import lru_cache
+from math import factorial, isqrt
 
 if not __debug__:
     raise RuntimeError("Run without -O")

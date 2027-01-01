@@ -1,6 +1,6 @@
 """Numerical diagnostics for (F), the loop limit and the fermion shell bounds."""
 from itertools import product
-from math import comb, exp, gamma, log, pi, sqrt, tanh, sinh
+from math import comb, exp, gamma, log, pi, sinh, tanh
 
 import numpy as np
 
@@ -41,7 +41,7 @@ def spectra():
         yield np.r_[0., np.full(m-1, m)]  # complete graph
         yield np.r_[0., np.full(2*m-2, m), 2*m]  # complete bipartite
     for d in (2, 4, 7):
-        yield np.sort([2.*sum(bits) for bits in product((0,1), repeat=d)])
+        yield np.sort([2.*sum(bits) for bits in product((0, 1), repeat=d)])
 
 
 def fermions():

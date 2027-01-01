@@ -77,6 +77,7 @@ def check_density():
 def kernel_maximum(xs, weights):
     """Maximize the first-mean and inclusive count kernels between knots."""
     from math import exp
+
     import numpy as np
     # At y+1 = x_i+s the active contribution is exp(1-s)*(B+sA).
     A = B = best = best_count = 0.0
@@ -106,10 +107,11 @@ def kernel_maximum(xs, weights):
 
 def ball_row(d, width, radial):
     from math import e, exp, pi, sqrt
+
     import numpy as np
+    from check_shift_expansion import AIRY, KAPPA, XS, bessel_zero
     from scipy.optimize import brentq
     from scipy.special import gammaln
-    from check_shift_expansion import AIRY, KAPPA, XS, bessel_zero
 
     p = d/2
     y = XS*d**(-0.4)
@@ -148,9 +150,9 @@ def optimize_ball_count(d, width, radial):
     truncated, so this does not bound the global optimum.
     """
     import numpy as np
+    from check_shift_expansion import AIRY, KAPPA, bessel_zero, log_trace
     from scipy.optimize import brentq, minimize_scalar
     from scipy.special import gammaln
-    from check_shift_expansion import KAPPA, AIRY, log_trace, bessel_zero
 
     p = d/2
     scale = KAPPA*d**0.4
@@ -180,8 +182,8 @@ def optimize_ball_count(d, width, radial):
 def check_count_and_fractional():
     """Diagnostics for the count and fractional means in Section 9."""
     import numpy as np
-    from scipy.special import gammaln, logsumexp
     from check_shift_expansion import KAPPA, XS
+    from scipy.special import gammaln, logsumexp
 
     print("Limit for count at the critical scale", KAPPA/np.sqrt(XS))
     print("d, scaled gap from direct search over count jumps near the heat minimum")
@@ -269,10 +271,10 @@ def check_ball_deformation():
 def check_radial_comparison():
     """Section 11 of the Riesz draft. Test the endpoint variation and tails."""
     import numpy as np
+    from check_shifted_sectors_shells import frequencies
     from scipy.integrate import quad
     from scipy.optimize import brentq
     from scipy.special import jv, yv
-    from check_shifted_sectors_shells import frequencies
 
     errors = []
     for nu, h in ((0.5, 0.2), (4, 0.17), (11.5, 0.28)):
@@ -321,6 +323,7 @@ def check_ball():
     approximate Bessel zeros from check_shift_expansion.py, not certificates.
     """
     from math import e, exp
+
     import numpy as np
     from scipy.integrate import quad
     integral = quad(lambda x: exp(x)*(1-x), -np.inf, 1)[0]
@@ -337,8 +340,8 @@ def check_ball():
     # Test the transition separately on the exact arithmetic progression.
     # Work at very large d using Fourier coefficients. Also compare the
     # Fourier sum directly with a spatial sum at the coarsest mesh.
+    from check_shift_expansion import KAPPA, XS
     from scipy.special import gamma
-    from check_shift_expansion import XS, KAPPA
     k = np.arange(1, 100001)
     print("Mesh correction / t at phase 1/2, with (sigma-1) log d = 0, 1, 5")
     for log_d in (14, 50, 200, 1000):

@@ -7,10 +7,14 @@ arithmetic without any solver.
   certify_three.py --generate  recompute the witnesses first (needs scipy)
 """
 import os
+
 os.environ.setdefault("OMP_NUM_THREADS", "1")
-import gzip, json, sys
+import gzip
+import json
+import sys
 from concurrent.futures import ProcessPoolExecutor
 from functools import lru_cache
+
 from flint import arb, arb_mat, ctx, fmpq
 
 if not __debug__:
@@ -174,12 +178,16 @@ def cell_ok(job):
     assert all(v >= 0 for v in cg+cy+cb)
     V = lower_cell(l, c)
     K0, K1 = f(*c[0]), f(*c[1])
-    mono = lambda K: sum((v*(-t*K*K).exp() for v, t in zip(cg, map(arb, GAU))), arb(0))+sum((v/(1+K*K/arb(m)**2) for v, m in zip(cy, YUK)), arb(0))
+
+    def mono(K):
+        return sum((v*(-t*K*K).exp() for v, t in zip(cg, map(arb, GAU))),
+                   arb(0))+sum((v/(1+K*K/arb(m)**2) for v, m in zip(cy, YUK)), arb(0))
     if near:
         bend = sum((v*2*arb(t) for v, t in zip(cg, GAU)), arb(0))+sum((2*v/arb(m)**2 for v, m in zip(cy, YUK)), arb(0))
         bend += sum((v*arb(p)**2/5 for v, p in zip(cb, BAL)), arb(0))
         bend *= (K1-K0)**2/8
-        gaps = [V[e]-bend-C0+mono(K)+sum((v*ball_hat(arb(p)*K) for v, p in zip(cb, BAL)), arb(0)) for e, K in enumerate((K0, K1))]
+        gaps = [V[e]-bend-C0+mono(K)+sum((v*ball_hat(arb(p)*K) for v, p in zip(cb, BAL)), arb(0))
+                for e, K in enumerate((K0, K1))]
     else:
         def low(p, Ka, Kb):         # lower bound of the transform on [Ka,Kb], Kb None = infinity
             if Kb is not None and arb(p)*Kb < f(22, 5):
@@ -231,7 +239,10 @@ def check_ratios():
     assert (1+a2/3)*arb(3)**f(2, 3) < arb(RATIO[2])
 
 
-def bounds(y, limit=fmpq(1, 5)):
+FIFTH = fmpq(1, 5)
+
+
+def bounds(y, limit=FIFTH):
     """Upper bounds of T_2, T_3, ... when y_1 <= y (Ashbaugh-Benguria, Cheng-Yang)."""
     out = [c*y-1 for c in RATIO]
     i = 5
@@ -410,7 +421,9 @@ def small_k(ev):
     """2 <= k < KMIN, and the start of Goel's range."""
     ks = (arb(2)**f(2, 3))*pi**2                 # Krahn-Szego
     assert (pi**2+ks)/2 > target(2) and (pi**2+2*ks)/3 > target(3)
-    xs = lambda k: fmpq(max(107, round(100*(1.06+1.9/k**.75))), 100)
+
+    def xs(k):
+        return fmpq(max(107, round(100*(1.06+1.9/k**.75))), 100)
     worst = None
     for k in range(4, KMIN):
         best = None
@@ -449,7 +462,8 @@ def main():
     data = json.load(gzip.open(FILE))
     psis = data["psi"]
     near, far = kcells()
-    jobs = [(l, c, i < len(near), i == len(near+far)-1, psis[l]) for l in range(len(SHAPES)) for i, c in enumerate(near+far)]
+    jobs = [(l, c, i < len(near), i == len(near+far)-1, psis[l]) for l in range(len(SHAPES))
+            for i, c in enumerate(near+far)]
     index = {(tuple(w["k"]), tuple(w["a"])): w for w in data["bins"]}
     todo, heat = [], 0
     for g in GROUPS:
@@ -468,7 +482,8 @@ def main():
     print("multipliers: %d cells, least slack %.1e" % (len(sl), min(sl)))
     for g in GROUPS:
         r = [v for v in res if v[1] == g[0]]
-        print("k=%d..%d: %d bins, least margin %.4f at y_1=%.2f" % (*g, len(r), *[(min(r)[0]), min(r)[2]]) if r else "k=%d..%d: heat" % g)
+        print("k=%d..%d: %d bins, least margin %.4f at y_1=%.2f" % (*g, len(r), *[(min(r)[0]), min(r)[2]]) if r
+              else "k=%d..%d: heat" % g)
     print("%d bins by heat alone, %d by multipliers" % (heat, len(res)))
     print("PASS: sharp shift for d = 3 and every k (Goel's theorem from %d on)" % (KMAX+1))
 

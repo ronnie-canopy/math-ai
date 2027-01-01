@@ -130,7 +130,8 @@ if __name__ == "__main__":
         gap = max(abs(mixed / (single[3, wall] + 0.49 * single[5, wall]) - 1))
         print(f"ripples 3 and 5 together, wall {wall}: largest relative departure from the sum {gap:.4f}")
         assert gap < 0.03
-    slopes = [invert(lambda s, k=k: (s + GAP) * (second(s, k) / s**2 + start(k) / s) - start(k), mp.mpf(10)**(-n)) for k in (3, 6, 30)
+    slopes = [invert(lambda s, k=k: (s + GAP) * (second(s, k) / s**2 + start(k) / s) - start(k), mp.mpf(10)**(-n))
+              for k in (3, 6, 30)
               for n in (1, 2, 3, 4)]
     print("least exp(-G t) d/dt [exp(G t) delta c] sampled:", mp.nstr(min(slopes), 5))
     assert min(slopes) > 0

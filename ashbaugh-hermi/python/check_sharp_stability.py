@@ -83,7 +83,9 @@ def trap(item):
     log_c = b / 2 * np.log(u**2 / (np.pi * b)) - u - np.log1p(-np.exp(-2 * u))
     gap = log_c + b * np.log(mass) - log_trace
     var = 1 / np.tanh(u) / (2 * u)
-    overlap = lambda c: -np.sqrt(weight / mass * np.exp(-(x - c)**2 / (2 * var)) / np.sqrt(2 * np.pi * var)).sum() * h
+
+    def overlap(c):
+        return -np.sqrt(weight / mass * np.exp(-(x - c)**2 / (2 * var)) / np.sqrt(2 * np.pi * var)).sum() * h
     best = min(minimize_scalar(overlap, bounds=(c - 1, c + 1), method="bounded").fun for c in np.arange(-3, 3.5, 0.5))
     dist = 2 + 2 * best
     assert gap > 0
@@ -95,6 +97,7 @@ if __name__ == "__main__":
     print(gaussian())
     print("other traps in dimension one, t = 1")
     with ProcessPoolExecutor(6) as pool:
-        for line in pool.map(trap, [(n, u) for n in ("quartic", "modulus", "double well", "tilted") for u in (0.3, 1, 4, 20)]):
+        for line in pool.map(trap, [(n, u) for n in ("quartic", "modulus", "double well", "tilted")
+                                    for u in (0.3, 1, 4, 20)]):
             print(line)
     print("PASS")

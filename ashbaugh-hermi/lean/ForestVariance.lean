@@ -1,5 +1,11 @@
 import Mathlib.Tactic
 
+/-!
+Prepared for Lotfi Hermi by Codex. The variance of a linear statistic of the roots of a random spanning forest,
+and the comparison of Hermite degrees, for Section 8 of tex/gaussian-graphs-and-forests.tex.
+The covariance of two sites is a hypothesis.
+-/
+
 namespace ForestVariance
 open Finset
 variable {ι Ω : Type*} [Fintype ι] [Fintype Ω] [DecidableEq ι]

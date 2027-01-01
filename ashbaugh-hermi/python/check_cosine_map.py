@@ -14,6 +14,7 @@ period. The folding argument in tex/moving-domains.tex orders their costs.
 """
 from concurrent.futures import ThreadPoolExecutor
 from math import pi
+
 import numpy as np
 
 STEPS = 32

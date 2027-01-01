@@ -4,11 +4,17 @@ Shares no formula code with certify_planar_combined.py. Tests the inequalities
 on real eigenfunctions and domains. It supports the proof, it is not part of it.
 """
 from math import pi, sqrt
+
 import numpy as np
 from scipy.special import ive, jn_zeros
 
 Z, S1, TH = 2.12, .9, .4
-psi = lambda K: 1.7508-1.4940*np.exp(-K*K/10)-.2575*np.exp(-K*K/5)
+
+
+def psi(K):
+    return 1.7508-1.4940*np.exp(-K*K/10)-.2575*np.exp(-K*K/5)
+
+
 rng = np.random.default_rng(5)
 
 
@@ -50,10 +56,13 @@ def rectangles():
         y = lam/M
         X = 16
         g = (np.arange(1500)+.5)*X/1500
+
         def ft(n, L):
             z = g*sqrt(M)
             o = n*pi/L
-            h = lambda c: L/2*np.sinc(c*L/2/pi)*np.exp(1j*c*L/2)
+
+            def h(c):
+                return L/2*np.sinc(c*L/2/pi)*np.exp(1j*c*L/2)
             return 2/L*np.abs(h(o+z)-h(z-o))**2/1.
         fx, fy = {n: ft(n+1, A) for n in set(p)}, {n: ft(n+1, B) for n in set(q)}
         s = g[:, None]**2+g[None]**2

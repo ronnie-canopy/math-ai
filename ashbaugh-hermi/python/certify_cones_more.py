@@ -1,4 +1,5 @@
-"""Ball arithmetic check of the cone average criterion, Section 9 of polya-low-eigenvalues.tex, for d = 5,...,10. Needs python-flint, numpy and scipy.
+"""Ball arithmetic check of the cone average criterion, Section 9 of polya-low-eigenvalues.tex, for d = 5,...,10.
+Needs python-flint, numpy and scipy.
 
 Profile g(s) = (s - s0)_+ (s + h + B(s - s0)^2), with -s0 < h < 0.
 B is 129 for (8, 3974), 510 for (9, 20023) and zero elsewhere. The function g is
@@ -11,21 +12,26 @@ import math
 import sys
 import time
 from concurrent.futures import ProcessPoolExecutor
+
 import numpy as np
+from certify_cones import ball_levels, ball_trace, half, integral, lower, omega_trace, rat, upper
 from flint import arb, ctx, fmpq
 from scipy.optimize import linprog
-from certify_cones import ball_levels, ball_trace, half, integral, lower, omega_trace, rat, upper
 
 if not __debug__:
     raise RuntimeError("Run this certificate without -O or PYTHONOPTIMIZE")
 ctx.prec = 90
 TIME = {5: 2.8969, 6: 3.2424, 7: 3.6029, 8: 3.9639, 9: 4.3250, 10: 4.6871}      # proposal for t P_k
 CONE = {(5, 53): (.33282, -.25806),                                             # s0 and h
-        (6, 197): (.24311, -.20563), (6, 198): (.21930, -.19196), (6, 199): (.21134, -.18516), (6, 200): (.20957, -.18482),
-        (7, 848): (.12930, -.11928), (7, 849): (.12203, -.11332), (7, 850): (.11888, -.11024), (7, 851): (.11696, -.10843),
-        (8, 3970): (.06630, -.06290), (8, 3971): (.06329, -.06038), (8, 3972): (.06195, -.05907), (8, 3973): (.06117, -.05830),
+        (6, 197): (.24311, -.20563), (6, 198): (.21930, -.19196), (6, 199): (.21134, -.18516),
+        (6, 200): (.20957, -.18482),
+        (7, 848): (.12930, -.11928), (7, 849): (.12203, -.11332), (7, 850): (.11888, -.11024),
+        (7, 851): (.11696, -.10843),
+        (8, 3970): (.06630, -.06290), (8, 3971): (.06329, -.06038), (8, 3972): (.06195, -.05907),
+        (8, 3973): (.06117, -.05830),
         (8, 3974): (.06087, -.04501),
-        (9, 20018): (.03377, -.03208), (9, 20019): (.03134, -.03035), (9, 20020): (.03062, -.02967), (9, 20021): (.03023, -.02925),
+        (9, 20018): (.03377, -.03208), (9, 20019): (.03134, -.03035), (9, 20020): (.03062, -.02967),
+        (9, 20021): (.03023, -.02925),
         (9, 20022): (.02997, -.02904), (9, 20023): (.02989, -.02107),
         (10, 107837): (.01584, -.01535), (10, 107838): (.01584, -.01535), (10, 107839): (.01584, -.01535),
         (10, 107840): (.01584, -.01535), (10, 107841): (.01456, -.01422), (10, 107842): (.01434, -.01398),
@@ -38,7 +44,8 @@ def majorant(kap, k):
     x = np.array([math.cos(math.pi * min(i + 1, n) / (2 * n)) ** 2 for i in range(n + 1)])
     x[n] = 0
     v = np.array([float(u.mid()) for u in kap])
-    r = linprog([k, 1], A_ub=-np.c_[np.ones(n + 1), x], b_ub=-v, bounds=[(0, None)] * 2, method="highs-ds")   # value of k a + c
+    # value of k a + c
+    r = linprog([k, 1], A_ub=-np.c_[np.ones(n + 1), x], b_ub=-v, bounds=[(0, None)] * 2, method="highs-ds")
     c = r.x[1] + 1e-4
     a = max(0.0, float((v - c * x).max())) + 1e-5 / k
     return rat(a, 10**14), rat(c)
@@ -52,8 +59,12 @@ def cap(q, s0, h, nth, nps, nc=6000, B=0):
     # cells in s = cos(theta), from the largest s down to s0. The first cell holds everything above the grid.
     width = min(9 / root, .999 * (1 - float(s0.mid())))
     cuts = [arb(0)] + [(s0 + rat(width, 10**9) * (nth - j) / nth).acos() for j in range(nth)] + [al]
-    g2 = lambda z: ((z.cos() + h + B * (z.cos() - s0)**2) * (z.cos() - s0)) ** 2 * (z.sin() / norm) ** (q - 2)
-    dg = lambda z: (2 * z.cos() + h - s0 + 3 * B * (z.cos() - s0)**2) ** 2 * z.sin() ** 2 * (z.sin() / norm) ** (q - 2)
+
+    def g2(z):
+        return ((z.cos() + h + B * (z.cos() - s0)**2) * (z.cos() - s0)) ** 2 * (z.sin() / norm) ** (q - 2)
+
+    def dg(z):
+        return (2 * z.cos() + h - s0 + 3 * B * (z.cos() - s0)**2) ** 2 * z.sin() ** 2 * (z.sin() / norm) ** (q - 2)
     mass = [integral(g2, cuts[j], cuts[j + 1]) for j in range(nth + 1)]
     G = sum(mass, arb(0))
     assert G > 0
@@ -104,7 +115,8 @@ def run(case):
     t0 = TIME[d] / m
     top = round((d / 2 + 45 + 3 * math.sqrt(d)) / t0)
     r2, rows = ball_levels(d, top)
-    c0 = arb(lower(arb(min(x for _, z in rows for x in z)) ** 2 / r2))   # certified lower bound for the first level of the ball
+    # certified lower bound for the first level of the ball
+    c0 = arb(lower(arb(min(x for _, z in rows for x in z)) ** 2 / r2))
     # A. scan t and z1, bisect for rho, then decide once more
     best = None
     for i in range(-3, 4):

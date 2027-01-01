@@ -2,6 +2,7 @@
 Run with python-flint and a precision in bits, default 96.
 """
 import sys
+
 from flint import arb, ctx
 
 if not __debug__:

@@ -10,10 +10,11 @@ import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Tactic
 
 /-!
-Research notes for Lotfi Hermi. Moments of the Brownian excursion area A in the Pólya paper.
+Research notes for Lotfi Hermi. Moments of the Brownian excursion area A in
+tex/polya-low-eigenvalues.tex.
 
-* `four` is Proposition "C_* > 2.028" by the quartic that touches exp(-u) at 0, 1 and 5/3.
-* `eighth` is the bound 1.641 of Section 8, from eight moments.
+* `four` is Proposition 4.3, C_* > 2.028, by the quartic that touches exp(-u) at 0, 1 and 5/3.
+* `eighth` is the bound 1.641 in (7.2), from eight moments.
 
 The moments enter through Takács' recurrence, which is a hypothesis.
 -/
@@ -419,7 +420,7 @@ theorem quartic_integral {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {A 
   have m2 := mul_le_mul_of_nonneg_left k2.le (exp_pos (-(5/3))).le
   linarith
 
-/-- Proposition "C_* > 2.028" of the Pólya paper, from the first four moments. -/
+/-- Proposition 4.3, C_* > 2.028, from the first four moments. -/
 theorem four {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {A : Ω → ℝ}
     (ha : ∀ᵐ w ∂μ, 0 ≤ A w) (hi : ∀ j < 9, Integrable (term A j) μ)
     (K : ℕ → ℝ) (k0 : K 0 = -1/2)
@@ -451,7 +452,7 @@ theorem four {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {A : Ω → ℝ
   rw [show (2 : ℝ) = 1+1 by norm_num, exp_add]
   nlinarith [exp_one_gt_d9]
 
-/-- The bound 1.641 in Section 8. Here Θ(x) = exp(-x/6) E exp(-2√x A) and w = 14/5. -/
+/-- The bound 1.641 in (7.2). Here Θ(x) = exp(-x/6) E exp(-2√x A) and w = 14/5. -/
 theorem eighth {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {A : Ω → ℝ}
     (ha : ∀ᵐ w ∂μ, 0 ≤ A w) (hi : ∀ j < 9, Integrable (term A j) μ)
     (hm : ∀ j < 9, (∫ w, term A j w ∂μ) = coeff j) :

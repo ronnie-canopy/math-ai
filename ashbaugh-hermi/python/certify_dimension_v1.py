@@ -4,7 +4,8 @@ For each pair (C, D) every quantity below is monotone in d, so one evaluation at
 covers all d >= D. The check is  r_up < r_low  in the notation of Section 8.
 """
 from fractions import Fraction as Q
-from flint import arb, acb, ctx
+
+from flint import acb, arb, ctx
 
 ctx.prec = 120
 if not __debug__:

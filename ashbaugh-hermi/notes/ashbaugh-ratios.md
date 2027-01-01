@@ -3397,6 +3397,6 @@ At $z$, (C4) gives $y\ge f(-S_b)$ on each branch with pins. Subtract at most $mT
 
 ### Verification and scope
 
-* [TreeLeaves.lean](../lean/TreeLeaves.lean) verifies the algebra of the join inequality, $pt^2\ge qg^2$ and the differential supersolution under the indicated scalar hypotheses. It does not formalize the pruning, oscillation or spectral argument.
+* [TreeLeaves.lean](../lean/TreeLeaves.lean) verifies the algebra of the join inequality, $pt^2\ge qg^2$ and the differential supersolution under the indicated scalar hypotheses. It also proves the strict concavity and the balancing step in (C2). It does not formalize the pruning, oscillation or spectral argument.
 * [distinct_cut_checks](../python/check_tree_ratios.py) reconstructs both eigenfunctions from the vertex matrices for 72 perturbed trees, $2\le j\le7$. It checks the location of the high zero and (C3) in all 324 low domains, including 60 with multiple pins. The model tests in cluster_checks are separate. These are floating-point controls.
 * [Harrell, Kennedy and Ramos, Theorem 1.8, p. 6](https://arxiv.org/pdf/2603.26172#page=6) treats the range $j\ge N+\beta+1$. [Harrell, Maltsev and Osman, Theorem 1.1, p. 3](https://arxiv.org/pdf/2612.07681#page=3) gives the first positive pair under an edge budget. Searches on metric tree ratios and nodal interlacing left priority open. Please check especially the boundary signs in (C3), preservation of (C4) and scalar comparison before either pole.

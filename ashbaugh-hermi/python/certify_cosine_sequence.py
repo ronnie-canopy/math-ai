@@ -6,10 +6,11 @@ negative. This is checked one k at a time for 4 <= k < K, by the program for
 k = 1,2,3, and then for all k >= K at once. Unit w = 2 k D^2/pi at unit time.
 """
 from concurrent.futures import ProcessPoolExecutor
-from flint import arb
-from certify_cosine_range import PI, F, ball
+
 from certify_cosine_directions import cost
 from certify_cosine_fast import higher
+from certify_cosine_range import PI, F, ball
+from flint import arb
 
 K = 20
 RAD = arb('3e-8')

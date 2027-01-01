@@ -8,7 +8,7 @@ def check(n, c, p, remove):
     # Integer weights before division by common incidence p.
     v = (1 << n) - 1
     sites = [1 << i for i in range(n)]
-    assert sum(remove.values()) <= p and all(0 <= t <= c[e] for e,t in remove.items())
+    assert sum(remove.values()) <= p and all(0 <= t <= c[e] for e, t in remove.items())
     assert all(sum(t for e, t in c.items() if e & i) == p for i in sites)
     w = c - remove
     sigma = min(sum(t for e, t in c.items() if e & i and not e & j)
@@ -41,22 +41,22 @@ def run():
             for k in range(2*n):
                 edge = sum(rng.sample(sites, 2))
                 c[edge if k % 3 else v ^ edge] += rng.randrange(1, 6)
-            degrees = [sum(t for e,t in c.items() if e & i) for i in sites]
+            degrees = [sum(t for e, t in c.items() if e & i) for i in sites]
             p = max(degrees) + 1
             for i, d in zip(sites, degrees):
                 c[i] += p-d
-            large = Counter({e:t for e,t in c.items() if bin(e).count("1") > 2})
+            large = Counter({e: t for e, t in c.items() if bin(e).count("1") > 2})
             assert check(n, c, p, large) <= 2
             assert check(n, c, p, Counter()) < n-2
-            dual = Counter({v ^ e:t for e,t in c.items()})
+            dual = Counter({v ^ e: t for e, t in c.items()})
             q = sum(c.values()) - p
-            assert sum(t for e,t in dual.items() if bin(e).count("1") > 2) > q
-            assert Counter({v ^ e:t for e,t in dual.items()}) == c
+            assert sum(t for e, t in dual.items() if bin(e).count("1") > 2) > q
+            assert Counter({v ^ e: t for e, t in dual.items()}) == c
             assert sum(dual.values()) - q == p
             total += 1
     for n in range(5, 10):
         v = (1 << n) - 1
-        small = Counter(e for e in range(1,v) if bin(e).count("1") == 2)
+        small = Counter(e for e in range(1, v) if bin(e).count("1") == 2)
         large = Counter(v ^ e for e in small)
         assert check(n, small+large, len(small), large) == 2
     print(total, "irregular covers and duals, 5 symmetric covers: PASS")

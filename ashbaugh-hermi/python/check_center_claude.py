@@ -115,16 +115,21 @@ def edge_exponents():
         for k, (i, j) in enumerate(edges):
             B[k, i], B[k, j] = 1, -1
         B = B[:, 1:]
-        weights = np.array([np.prod(w[list(T)]) * round(np.linalg.det(B[list(T)])**2) for T in combinations(range(len(edges)), n - 1)])
+        weights = np.array([np.prod(w[list(T)]) * round(np.linalg.det(B[list(T)])**2)
+                            for T in combinations(range(len(edges)), n - 1)])
         prob = weights / weights.sum()
-        p = np.array([sum(q for q, T in zip(prob, combinations(range(len(edges)), n - 1)) if k in T) for k in range(len(edges))])
+        p = np.array([sum(q for q, T in zip(prob, combinations(range(len(edges)), n - 1)) if k in T)
+                      for k in range(len(edges))])
         M = B.T @ (w[:, None] * B)
         assert np.allclose(p, w * np.einsum("ij,jk,ik->i", B, np.linalg.inv(M), B))
         entropy = -sum(q * np.log(q) for q in prob if q > 0)
-        gauss = lambda a, p=p, B=B: p @ np.log(a / p) - np.linalg.slogdet(B.T @ (a[:, None] * B))[1]
+
+        def gauss(a, p=p, B=B):
+            return p @ np.log(a / p) - np.linalg.slogdet(B.T @ (a[:, None] * B))[1]
         best = -(p @ np.log(p)) - entropy
         assert abs(gauss(w) - best) < 1e-10
-        assert all(gauss(w * np.exp(s * RNG.normal(size=len(w)))) <= best + 1e-10 for s in (0.01, 0.3, 2) for _ in range(300))
+        assert all(gauss(w * np.exp(s * RNG.normal(size=len(w)))) <= best + 1e-10 for s in (0.01, 0.3, 2)
+                   for _ in range(300))
     return "edge exponents are tree probabilities, log constant is (d/2)(sum of -p log p minus tree entropy)"
 
 
@@ -137,7 +142,9 @@ def mixing():
     h, dx = np.array(h), x[1] - x[0]
     low = np.diag(np.sqrt(np.arange(1, 12)), 1)
     kinetic = -(low - low.T) @ (low - low.T) / 2      # truncation affects only the last modes, kept empty below
-    xlogx = lambda v: np.where(v > 1e-15, v * np.log(np.maximum(v, 1e-300)), 0)
+
+    def xlogx(v):
+        return np.where(v > 1e-15, v * np.log(np.maximum(v, 1e-300)), 0)
     u, t = 0.8, 0.9
     beta = u / np.tanh(u)
     log_c = beta / 2 * np.log(u**2 / (np.pi * beta * t)) - np.log(2 * np.sinh(u))

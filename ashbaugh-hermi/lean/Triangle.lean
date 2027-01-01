@@ -6,7 +6,7 @@ import Mathlib.Topology.Algebra.InfiniteSum.Order
 import Mathlib.Tactic
 
 /-!
-Research notes for Lotfi Hermi. Heat paper, Section 1, "Three steps on a triangle".
+Research notes for Lotfi Hermi. Theorem 1.2 of tex/heat-trace-bound.tex.
 
 The estimate from the sharp Young inequality is the hypothesis `young`. The file proves the choice
 of the exponent, the convexity step and the extension to all times. The rate is 4πe/27 = 1.265...

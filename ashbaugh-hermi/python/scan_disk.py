@@ -1,8 +1,8 @@
 """Screen disk shape Hessians at regular energies. Floating point only."""
 
-from scipy.special import jn_zeros
 import numpy as np
 from check_alexa import second
+from scipy.special import jn_zeros
 
 
 def scan(kmax=60, nmax=30, subdivisions=15):

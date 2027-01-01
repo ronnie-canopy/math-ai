@@ -6,10 +6,11 @@ Use --phase for shooting tests of the crossings and parity terms in Section 7.
 Use --triangle for a restricted Rayleigh-Ritz check of Section 8.
 """
 import argparse
+
 import numpy as np
 from scipy.linalg import eigh_tridiagonal
-from scipy.special import beta, digamma
 from scipy.optimize import brentq
+from scipy.special import beta, digamma
 
 
 def levels(r, n, count=96):

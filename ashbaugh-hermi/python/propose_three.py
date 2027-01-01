@@ -2,16 +2,23 @@
 
 Nothing computed here is trusted. It writes three_witnesses.json.gz.
 """
-import gzip, json, sys, time
+import gzip
+import json
+import time
 from concurrent.futures import ProcessPoolExecutor
-from math import exp, pi, sqrt
+from math import pi, sqrt
+
+import certify_three as C
 import numpy as np
 import scipy.sparse as sp
-from scipy.optimize import linprog
 from flint import arb
-import certify_three as C
+from scipy.optimize import linprog
 
-fl = lambda q: float(q.p)/float(q.q)
+
+def fl(q):
+    return float(q.p)/float(q.q)
+
+
 SLACK = 1e-5
 G, Y, B = (np.array([fl(v) for v in s]) for s in (C.GAU, C.YUK, C.BAL))
 
@@ -28,7 +35,9 @@ def fit_psi(l, near, far, V, M):
     n = len(G)+len(Y)+len(B)
     rows, rhs = [], []
     bend = np.r_[2*G, 2/Y**2, B**2/5]
-    phi = lambda K: np.r_[np.exp(-G*K*K), 1/(1+K*K/Y**2), [hat(p*K) for p in B]]
+
+    def phi(K):
+        return np.r_[np.exp(-G*K*K), 1/(1+K*K/Y**2), [hat(p*K) for p in B]]
     for c, v in zip(near+far, V):
         K0, K1 = c[0][0]/c[0][1], c[1][0]/c[1][1]
         if c in near:
@@ -126,15 +135,19 @@ def bin_lp(job):
     up[0] = 3
     c = np.zeros(nv)
     c[0] = -1
-    o = linprog(c, A_ub=sp.vstack(blocks+[sp.csr_matrix(A)]).tocsr(), b_ub=np.r_[np.concatenate(rhs), bb], bounds=np.c_[lo, up], method="highs-ipm")
+    o = linprog(c, A_ub=sp.vstack(blocks+[sp.csr_matrix(A)]).tocsr(), b_ub=np.r_[np.concatenate(rhs), bb],
+                bounds=np.c_[lo, up], method="highs-ipm")
     if o.x is None:
         return None, (g, fl(a), o.message)
     v = o.x
-    r6 = lambda u: np.round(np.asarray(u)*1e6).astype(int).tolist()
+
+    def r6(u):
+        return np.round(np.asarray(u)*1e6).astype(int).tolist()
     N = np.clip(v[o_N:o_1].reshape(J, nS), 0, NN)
     N[N < 2e-6] = 0
     lam = np.maximum(v[o_l:o_s], 0)
-    wit = dict(k=list(g), a=[int(a.p), int(a.q)], w=[int(w.p), int(w.q)], lam=r6(lam), sig=r6(v[o_s]), nu=r6(max(v[o_n], 0)), mu=r6(v[o_m:o_N]), N=r6(N))
+    wit = dict(k=list(g), a=[int(a.p), int(a.q)], w=[int(w.p), int(w.q)], lam=r6(lam), sig=r6(v[o_s]),
+               nu=r6(max(v[o_n], 0)), mu=r6(v[o_m:o_N]), N=r6(N))
     return wit, (g, fl(a), v[0])
 
 

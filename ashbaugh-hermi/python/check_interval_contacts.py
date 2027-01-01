@@ -3,7 +3,8 @@
 Uses python-flint for ball arithmetic. The analytic proof gives the shape
 on each time interval and the ordering in the power independently.
 """
-from flint import arb as A, ctx
+from flint import arb as A
+from flint import ctx
 
 
 def bounds(j, m, y):

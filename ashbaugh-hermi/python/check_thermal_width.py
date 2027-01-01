@@ -1,7 +1,7 @@
 """Codex. Unit interval tests for the static force and partial translation."""
 import numpy as np
-from scipy.special import logsumexp
 from check_moving_traps import box_cost
+from scipy.special import logsumexp
 
 g = 3*np.pi**2
 

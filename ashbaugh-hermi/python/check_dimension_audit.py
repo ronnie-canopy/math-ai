@@ -1,30 +1,31 @@
 """Independent quadrature of Section 8 and an Arb test of the improved kernel error."""
 
-from math import exp, sqrt, pi, sin, tan, asin, erfc, erf, inf, log
-from scipy.integrate import quad
-from scipy.optimize import brentq
-from flint import arb
-import certify_dimension_v1 as cd
+from math import asin, erf, erfc, exp, inf, log, pi, sin, sqrt, tan
+
 import certify_commutator as co
-from sympy import Poly, Rational as R
+import certify_dimension_v1 as cd
 from certify_dimension_v1 import (
-    S,
-    W,
+    J0,
     M0,
-    M,
     M1,
     K,
-    J0,
+    M,
     Q,
+    S,
+    W,
     a,
     e,
-    low,
-    up,
     limit_norm,
-    riesz_bound,
+    low,
     moments,
+    riesz_bound,
+    up,
 )
-
+from flint import arb
+from scipy.integrate import quad
+from scipy.optimize import brentq
+from sympy import Poly
+from sympy import Rational as R
 
 T, s = 2.6, 5 / 9
 
@@ -32,7 +33,9 @@ T, s = 2.6, 5 / 9
 def recompute(C, d):
     p = d / 2
     gamma = exp(1) / (4 * sqrt(2 * C) * exp((1 / 3 / d + log(pi * d)) / d))
-    chi = lambda y: 1 - exp(y - T) - s * (T - y)
+
+    def chi(y):
+        return 1 - exp(y - T) - s * (T - y)
     breaks = [
         -inf,
         0,

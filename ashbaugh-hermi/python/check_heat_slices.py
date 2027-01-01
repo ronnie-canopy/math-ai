@@ -4,6 +4,7 @@ certify_table checks the reflection rates for d = 2,...,14 with fractions.
 check_slices supplies floating-point diagnostics only."""
 import math
 from fractions import Fraction
+
 import mpmath as mp
 
 
@@ -61,10 +62,10 @@ def check_slices():
         a = mp.mpf(2)*t/(5*T)
         p, q = 2/(1+a), 1/(1-a)
         value = 2*log_B(p)+log_B(q)-(a*mp.log(mp.pi*t)+mp.log(q)/q)/2
-        assert abs(value-young(a,t)/2) < mp.mpf('1e-43')
-        assert young(optimal(t),t)/2 <= value + mp.mpf('1e-43')
+        assert abs(value-young(a, t)/2) < mp.mpf('1e-43')
+        assert young(optimal(t), t)/2 <= value + mp.mpf('1e-43')
         assert value <= -C*t + mp.mpf('1e-43')
-    print("Young coefficient, chord and optimized cutoff", float(C), float(-young(optimal(T),T)/(2*T)))
+    print("Young coefficient, chord and optimized cutoff", float(C), float(-young(optimal(T), T)/(2*T)))
     # Three equal time steps. Compare the expanded logarithm in Section 3
     # with the sharp Young constants and the free kernel norm directly.
     for i in range(1, 501):

@@ -6,11 +6,11 @@ import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Tactic
 
-/-! Finite and one-variable steps of the Gaussian forests draft. -/
+/-! Prepared for Lotfi Hermi. Finite and one-variable steps of tex/gaussian-graphs-and-forests.tex. -/
 namespace Forest
 open Real Finset
 
-/-! The entropy identity (E). -/
+/-! The entropy identity at the start of Section 2. -/
 
 /-- Entropy of an oscillator level with mean occupation a. -/
 noncomputable def h (a : ℝ) := (1+a)*log (1+a)-a*log a
@@ -50,7 +50,7 @@ theorem entropy_eq {a : ℝ} (ha : 0 < a) : 0 < log (1+1/a)/2 ∧
   rw [e, log_mul (exp_pos _).ne' (by positivity), log_exp, one_div, log_inv, h]
   linear_combination a*tw
 
-/-- (E). The minimum over s of sE(a)+log H(s), where log H(s) is itself the minimum of
+/-- The minimum over s of sE(a)+log H(s), where log H(s) is itself the minimum of
 v²/(2πes)-log(2 sinh v), is the oscillator entropy h(a). It is attained. -/
 theorem E {a : ℝ} (ha : 0 < a) :
     IsLeast {y | ∃ s > 0, ∃ v > 0, y = s*(2*π*exp 1*(a+1/2)^2)+

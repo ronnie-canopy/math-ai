@@ -1,7 +1,8 @@
 """Finite graph checks of the cyclic shift identity and transform diagnostics."""
 from collections import Counter
 from itertools import product
-from math import exp, sqrt, perm
+from math import exp, perm, sqrt
+
 from check_heat_graph import queue_polynomial
 
 
@@ -34,8 +35,9 @@ def transform(n, tau):
 
 
 if __name__ == "__main__":
-    from scipy.special import ai_zeros
     from math import pi
+
+    from scipy.special import ai_zeros
     if not __debug__:
         raise SystemExit("Enable assertions")
     for n in range(2, 8):

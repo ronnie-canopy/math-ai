@@ -5,7 +5,8 @@ Requires python-flint and mpmath. About 30 s.
 """
 
 import mpmath as mp
-from check_zeta_inverse import pole as exact_pole, table
+from check_zeta_inverse import pole as exact_pole
+from check_zeta_inverse import table
 from flint import arb, ctx
 from flint import arb_series as S
 
@@ -70,7 +71,8 @@ def Fv(v, w):
 
 def rhs(d, q, z):
     """Right side of m(z-1)Q(z) = X^{s-1}X' - sum_{k>=2} e_k' m(e_k-k) Q(e_k) on the real axis."""
-    Qf = lambda x: mp.fsum(c * x**n for n, c in enumerate(q))
+    def Qf(x):
+        return mp.fsum(c * x**n for n, c in enumerate(q))
     w = mp.findroot(lambda x: F(z - 1, x), (mp.besseljzero(0, 1) / 2) ** 2 * z)
     Xp = Fv(z - 1, w) / F(z, w)  # X' = -F_v/F_w and F_w(v, w) = -F(v+1, w)
     tot = w ** (FIRST[d] - 1) * Xp
@@ -111,7 +113,8 @@ def main():
     jump_box = {2: (0.15, 0.17), 3: (-0.23, -0.17), 4: (0.23, 0.37)}
     amp = {}
     for d in (2, 3, 4):
-        Qf = lambda x: mp.fsum(c * x**n for n, c in enumerate(qs[d]))
+        def Qf(x):
+            return mp.fsum(c * x**n for n, c in enumerate(qs[d]))
         J = Qf(a + 2) - Qf(a + 3)
         lo, hi = jump_box[d]
         assert lo < J.imag < hi, (d, J)
@@ -125,25 +128,42 @@ def main():
         R = rhs(d, q, mp.mpf(1))
         h = mp.mpf("1e-6")
         Rp = (rhs(d, q, 1 + h) - rhs(d, q, 1 - h)) / (2 * h)
-        c = lambda n: mp.binomial(2 * n, n) / 4**n
-        pair = lambda n: 2 * (amp[d] * u**-n).real * c(n)
+
+        def c(n):
+            return mp.binomial(2 * n, n) / 4**n
+
+        def pair(n):
+            return 2 * (amp[d] * u**-n).real * c(n)
         if d == 2:
-            at1 = lambda n: 0
-            atm1 = lambda n: -R / 2 / mp.sqrt(2) * (-1) ** n * c(n)
+            def at1(n):
+                return 0
+
+            def atm1(n):
+                return -R / 2 / mp.sqrt(2) * (-1) ** n * c(n)
         elif d == 3:
-            at1 = lambda n: -R / 2
-            atm1 = lambda n: R / 8 * (-1) ** n
+            def at1(n):
+                return -R / 2
+
+            def atm1(n):
+                return R / 8 * (-1) ** n
         else:
-            at1 = lambda n: R * (n + 1) - (R + Rp)
-            atm1 = lambda n: -R / 2 ** mp.mpf(3.5) * (-1) ** n * mp.binomial(n + mp.mpf(1) / 2, n)
-        model = lambda n: pair(n) + at1(n) + atm1(n)
+            def at1(n):
+                return R * (n + 1) - (R + Rp)
+
+            def atm1(n):
+                return -R / 2 ** mp.mpf(3.5) * (-1) ** n * mp.binomial(n + mp.mpf(1) / 2, n)
+
+        def model(n):
+            return pair(n) + at1(n) + atm1(n)
         # Fit the pair amplitude from the last two coefficients with the z = 1, -1 terms removed.
         n = N - 1
         M = mp.matrix([[u**-n, mp.conj(u) ** -n], [u ** -(n + 1), mp.conj(u) ** -(n + 1)]])
         y = [(q[m - 1] - at1(m) - atm1(m)) / c(m) for m in (n, n + 1)]
         fit = mp.lu_solve(M, mp.matrix(y))[0]
         assert abs(fit - amp[d]) < (0.03 if d < 4 else 0.1) * abs(amp[d]), (d, fit)
-        env = lambda n: 2 * abs(amp[d]) * abs(u) ** -n * c(n)
+
+        def env(n):
+            return 2 * abs(amp[d]) * abs(u) ** -n * c(n)
         err = max(abs(q[n - 1] - model(n)) / env(n) for n in range(100, N))
         lead = mp.sign(q[s - 1])
         actual = tuple(next(n for n in range(s, N) if n % 2 == p and mp.sign(q[n - 1]) != lead) for p in (1, 0))

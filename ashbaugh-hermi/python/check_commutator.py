@@ -5,6 +5,7 @@ point, so this is a diagnostic and not a certificate. It tests the inequalities 
 """
 from itertools import product
 from math import gamma, pi, sqrt
+
 import numpy as np
 
 

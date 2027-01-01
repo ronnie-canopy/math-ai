@@ -7,7 +7,12 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 
-/- Research notes for Lotfi Hermi. Scalar estimates in the Riesz paper. -/
+/-!
+Research notes for Lotfi Hermi. Four times h times the first Riesz mean at z is at most the second at z + h, and
+three bounds for x²/(x²+5). The first step occurs in Section 3 of tex/berezin-volume-shift.tex. The three bounds
+belong to an earlier version of that paper, which no longer needs them.
+-/
+
 namespace Riesz
 theorem shortChord (x : ℝ) (h : x ≤ 2) :
     x^2 / (x^2+5) ≤ x^2*(4-x)/16 := by

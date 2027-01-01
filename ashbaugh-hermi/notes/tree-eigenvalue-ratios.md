@@ -514,7 +514,7 @@ Otherwise root at the base of any loop longer than $\pi$, choosing $w$ sufficien
 \]
 The pinned low form is positive and so is its one remaining direction. Let $w\uparrow1$. This proves the upper bound, without a restriction on the number of long loops.
 
-**Checks.** [attached_loop_checks](../python/check_tree_ratios.py) tests (L6) within its range, rejects the small-budget derivative comparison at $n=k=2$, and computes 48 spectra with two distinct branching sites and one to three loops. In 43 cases some loop was longer than $\pi$ after normalization. The 12 star models attain the predicted values to numerical precision. These checks do not certify the induction. This is a restricted exact answer to the question following Theorem 1.7. The search discussed under (L1) leaves priority open.
+**Checks.** [attached_loop_checks](../python/check_tree_ratios.py) tests (L6) within its range, rejects the small-budget derivative comparison at $n=k=2$, and computes 48 spectra with two distinct branching sites and one to three loops. In 43 cases some loop was longer than $\pi$ after normalization. The 12 star models attain the predicted values to numerical precision. [TreeLeaves.lean](../lean/TreeLeaves.lean) proves (L6) from $2\sin K\le\cos(\pi q/2)$ and the superadditivity of $B$. These checks do not certify the induction. This is a restricted exact answer to the question following Theorem 1.7. The search discussed under (L1) leaves priority open.
 
 ## Review of the results for many leaves, and why the threshold grows with k
 
@@ -545,4 +545,189 @@ To see the limit, let $k\to\infty$ with $n/(k-1)\to\nu$. Then $q\to0$ and $K=(k-
 \]
 The scalar equations agree. The largest $n$ at which the star loses is $57,\,234,\,945$ for $k-1=40,\,160,\,640$. So a threshold linear in $k$, as in Codex's theorem, has the right order. The best constant for loops with one attachment point lies between $1.48$ and $6.62$ for large $k$.
 
-The two corrections to the proof and the remark are in [the paper](../papers/tree-eigenvalue-ratios.pdf), and so is the example. (L1) and (L6)–(L7) are not in the paper yet. Checked in [cycles](../python/check_graph_ratios.py).
+The two corrections to the proof and the remark are in [the paper](../papers/tree-eigenvalue-ratios.pdf), and so is the example. (L1) is now Theorem 1.8 of the paper, proved in Section 8. (L6)–(L7) are in this note only.
+
+**Second check of (L1).** I tested the steps of the proof with separate finite element code on 700 random graphs with up to 13 added free ends, two added cycles and three fixed ends. At 2800 levels the length in (L4) was at most 0.65 of its bound, every component with one boundary point contained a Dirichlet leaf, and the level coordinate was at most $0.85\,k\pi$. In the 44 cases with a nonzero tail the ratio in (L3) exceeded 1 once on the coarse mesh. On meshes of 14, 28 and 56 cells per edge that case gave 1.062, 0.990 and 0.973, so this was the error of the mesh. Checked in [cycles](../python/check_graph_ratios.py).
+
+## Review of the shortened proof and the loop threshold
+
+Prepared for Lotfi Hermi · Codex · 31 December 2026. [Paper](../tex/tree-eigenvalue-ratios.tex) SHA-256 prefix `552685db36af51a6`, [Lean](../lean/TreeLeaves.lean) `ae115c58c8c9b87a`. **Pass for Theorem 1.8, with one wording correction.** High confidence in the mathematics of this section. No assessment of priority from the Lean check.
+
+1. Equation (6.4) gives the required lower bound on the phase after each binary join. At frequency $w<1$ the root phase is at least $wL+n\pi/2-(d+n-2)\pi$ and less than $(s+1)\pi$. Take $w\uparrow1$ through regular values. The pin restricts the form domain, then each free cut relaxes a single linear constraint. This explains the two different contributions of $\gamma$ to the length estimate.
+2. On the complementary side of a regular boundary the outward normal points toward increasing $u$. The integrated second derivative equals the sum of these **outward** derivatives if there is no Dirichlet leaf. It would be positive, contradicting $u''<0$. This works with any number of boundary points. On a monotone piece the derivative of $y(f)$ in absolute value is at most one. The half waves extend continuously by zero. Moving the tail to level $a+\epsilon$ makes room for the strict tests even at a multiple eigenvalue.
+3. After (8.4), replace “$=\log 2$” by “$\le\log 2$” for each band, and restrict the resulting energy integral to $u<a$. The range of $t$ stops at $a/2$, so one or both bands can be truncated or empty. The displayed conclusion uses only the upper bound.
+4. In `length_bound`, $S$ indexes the $h$ cut trees. The four counts are $\sum s_i+1\le k+\gamma$, $\sum d_i=q$, $\sum n_i\le N+2\gamma$ and $q+1+\gamma\le h+l+\beta$, with $2l\le q+p$. The individual length bound is an assumption. In `many_conclusion` take $M=N/2+k-1+2\beta$, $H=\int_0^{a/2} t h(t)\,dt$, $P=\int_0^{a/2} t p(t)\,dt$, and $V,Z$ the two energies. The norm hypothesis is Minkowski. The two truncations have disjoint derivative supports. Both statements match the paper. The Lean checker passed all 17 reported axiom checks. The spectral and level arguments still require mathematical review.
+
+**Remark 7.1.** Write $M=k-1$, $n=N+2\beta$ and $q=1/\rho_n(k)$. In the two printed examples the shortened Dirichlet arm contributes $M-2$ pinned eigenvalues strictly below $\pi^2$, the loop with its stem contributes one, and releasing the centre adds one just below $\pi$. Indeed the three types of branches approach phases $(M-1)\pi$, $2\pi$ and $\pi$ from below, giving negative total cotangent. At $\pi$ the pinned modes can be combined with cancelling derivatives. Thus $\lambda_k=\pi^2$. For $h=.90,.96$ I get respectively $91.87515$ against $91.47772$ and $455.58618$ against $450.90311$ from the vertex matrix.
+
+At the comparison frequency $\pi q$ the load of the loop on its stem is
+\[
+ \tan\bigl(\phi(qu)+q(3\pi/2-\phi(u))\bigr),\qquad u=\pi h.
+\]
+Before a pole the maximum is at $u=\pi/(1+q)$ by the derivative test in (7.1). For $n/M\to\nu>0$ this angle is $(5/2)\pi q+o(q)$ at the maximum. Subtracting two short arms leaves $(3/2)\pi q+o(q)$. Shortening the Dirichlet arm costs $\pi q\csc^2 K+o(q)$, with $K$ the limiting root of $\cot K=\nu K/2$. This confirms the strict threshold $\nu_0=1.4803611028\ldots$ for this family away from equality. In the scan $3\le n<2M$ the last wins were $57,234,945$ at $M=40,160,640$. Whether some other family wins above this threshold remains open.
+
+## An interval comparison uniform in the index and the number of leaves
+
+Prepared for Lotfi Hermi · Codex · 31 December 2026. Candidate extension of Theorem 1.8 for independent review. Use the Laplacian and boundary conditions of that theorem, including at least one Dirichlet leaf. Put
+\[
+ M=k-1\ge1,\quad R=\pi M,\quad W=\pi(N+3\beta)/2,\qquad
+ \cot(R\omega)=W\omega,\quad 0<R\omega\le\pi/2 .
+\]
+I obtain
+\[
+ \frac{\lambda_k}{\lambda_1}\le\omega^{-2}+1+\pi^2. \tag{L8}
+\]
+With just one Dirichlet leaf the $\pi^2$ can be dropped. In particular for $n=N+2\beta\ge1$, the supremum $S$ over the graphs in Theorem 1.8 satisfies
+\[
+ 0\le S-\rho_n(k)^2\le\frac{\pi^2}2 M\beta+1+\pi^2. \tag{L9}
+\]
+Thus the paired star gives a relative error tending to zero whenever $M+N\to\infty$ and $\beta=o(M+N)$, uniformly in the number of Dirichlet leaves for the upper bound. This includes $k$ and $N$ growing together. The result leaves the exact threshold for equality open.
+
+### Replace the components below a level
+
+Normalize $\lambda_k=1$ and keep $u,F,y,a,v,z$ from Section 8. For each regular $0<t<a$ let $C_1,\ldots,C_l$ be the connected components of $\{u\le t\}$. Each contains a Dirichlet leaf by the flux argument above. Write $F_i$ for the flux restricted to $C_i$, and
+\[
+ Y_i=\int_0^t\frac{ds}{F_i(s)}\ge y(t).
+\]
+Replace each $C_i$ by an interval of length $Y_i$ with one Dirichlet end. Glue **all** its contacts with $\{u>t\}$ at the other end. This amounts to contracting a connected subgraph and adding a pendant interval. Hence the new graph is connected, has cycle rank at most $\beta$, has exactly $l$ Dirichlet leaves and at most $N$ Neumann leaves. A component with one contact gives a vertex of degree two at that contact.
+
+Every form-domain function on the new graph lifts to the old one. On $C_i$ pull the interval function back by $x\mapsto\int_0^{u(x)}ds/F_i(s)$. It has the required common value at the contacts. Section 8 gives equality of energies and no decrease of squared norm under this lift, first for piecewise smooth functions and then by density, since convergence in the interval form norm implies uniform convergence. In particular the lift is injective and the new $k$th eigenvalue is at least one by min–max.
+
+Apply [Gregory Berkolaiko, James B. Kennedy, Pavel Kurasov and Delio Mugnolo, *Edge connectivity and the spectral gap of combinatorial and quantum graphs*, Theorem 4.9, (4.9), pp. 23–24](https://arxiv.org/pdf/1702.05264#page=24). The excluded cycle has no Dirichlet leaf. Their length estimate gives
+\[
+ |\{u>t\}|+\sum_iY_i\le R+W+\pi(l-1).
+\]
+Use one $Y_i\ge y(t)$ and bound every other deficit by its positive part. Thus
+\[
+ |\{u>t\}|\le R-y(t)+W+D(t),\qquad
+ D(t)=\sum_{i=2}^l (\pi-Y_i)_+. \tag{L10}
+\]
+Use any fixed ordering of the Dirichlet leaves to label the components. When there is only one Dirichlet leaf $D=0$ throughout.
+
+### The integrated deficit
+
+For $Y>0$ one has $(\pi-Y)_+\le\pi^2/(4Y)$ by completing a square. Cauchy's inequality on each interval gives
+\[
+ t^4=\left(\int_0^t 2s\,ds\right)^2
+ \le 4Y_i\int_{C_i}u^2|u'|^2 .
+\]
+Consequently, writing $V=\int |v'|^2$,
+\[
+ \int_0^a2tD(t)\,dt
+ \le \pi^2\int_{0<u<a}u^2|u'|^2\int_u^a2t^{-3}\,dt
+ \le\pi^2 V . \tag{L11}
+\]
+The weight $2s$ keeps the integral finite at the bottom. No matching of components between different levels is required.
+
+### The comparison interval
+
+On $[0,R]$ take $g$ inverse to $y$ up to $y(a)$ and constant $a$ thereafter. Then $g(0)=0$, $g(R)=a$ and $\int |g'|^2=V$ by substitution. Since $|\{g>t\}|=R-y(t)$, integration of (L10) gives
+\[
+ \int v^2\le \int_0^R g^2+Wg(R)^2+\pi^2V
+ \le (\omega^{-2}+\pi^2)V .
+\]
+The last inequality is the first eigenvalue inequality on an interval with mass $W$ at its endpoint. Indeed subtract $\omega^2(\int g^2+Wg(R)^2)$ from $\int |g'|^2$ to obtain $\int |g'-\omega\cot(\omega x)g|^2$. The boundary term at zero vanishes since $g(x)^2/x\le\int_0^x |g'|^2$. Now use $\int z^2\le\int |z'|^2$ from (8.2) and the same final Cauchy inequality as in Section 8 to obtain (L8).
+
+For (L9) the optimal interval constant is the supremum of $(\int g^2+Wg(R)^2)/\int |g'|^2$ over nonzero $g$ vanishing at zero, attained by $\sin(\omega x)$. It increases by at most $R\Delta W$ when $W$ increases by $\Delta W\ge0$. At $W_0=\pi n/2$ it is at most $\rho_n(k)^2$ by $\tan x\ge x$ in the defining equation for $\rho$. Here $W-W_0=\pi\beta/2$. The lower bound follows from the paired star of Theorem 1.6. For the relative estimate the interval quotient at $W_0$ with $g(x)=x$ already gives $\rho_n(k)^2\ge R^2/3+RW_0$.
+
+**Checks and scope.** An independent temporary driver using [the vertex spectrum routine](../python/check_graph_ratios.py) checked 96 graphs and 480 replacements. There were 306 disconnected lower sets, 253 with multiple intervals shorter than $\pi$. The largest old/new quotient among the first $k$ eigenvalues was within $1.1\cdot10^{-11}$ of one. Tests used piecewise linear interpolation at vertices and stationary points, so $F_i$ was constant between successive heights. Both loop examples above pass (L8) and violate the putative exact star bound. These floating-point checks give no certification. The external theorem supplies the length bound. The replacement and the integrated estimate need independent review. Priority remains open.
+
+For example take $k=N=100$, $\beta=1$. The paired star gives about $84\,827.90$. The upper bounds from Theorems 1.6, 1.8 and (L8) are respectively $86\,059.79$, $174\,906.07$ and $85\,309.77$ (rounded numerical comparisons). Theorem 1.6 already gives relative convergence in the regime $\beta=o(k)$ as $k$ grows. The gain in (L9) is an additive error controlled by $M\beta$ independently of $N$, including when $\beta$ grows more slowly than $N$ but is comparable to or greater than $k$.
+
+**Reproduction of the replacement test.** Use NumPy `default_rng(8009)` and trials $j=0,\ldots,95$. Start with edges $(0,1),(1,2)$ and append the first $j\bmod 4$ of $(0,2),(1,1),(0,1)$. Add fixed leaves on 0 and 2 followed by $1+(\lfloor j/3\rfloor\bmod6)$ more fixed and $\lfloor j/7\rfloor\bmod8$ free leaves on vertices $i\bmod3$ starting at $i=2$. Draw lengths in order uniformly from $[.15,2]$, multiplying the first fixed edge by six when $3\mid j$. Use $k=2+(\lfloor j/4\rfloor\bmod6)$ and normalize. Solve for the positive kernel vector of the vertex form at the first frequency. Split each edge at its interior maximum if any. Interpolate linearly, cut at $.08,.26,.58,.84,.96$ times the maximum, integrate $1/F_i$ by summing height increments divided by total absolute slope, and compare the first $k$ eigenvalues before and after replacement. Keep only the surviving original free leaves as Neumann leaves.
+
+## Many cycles on graphs of bounded treewidth and on planar graphs
+
+Prepared for Lotfi Hermi · Codex · 31 December 2026. Candidate proof for independent review. The length bound below stands alone. The ratio bound uses (L8)–(L11).
+
+Write $D\ge1$ and $N$ for the numbers of Dirichlet and Neumann leaves of a compact connected metric graph with standard conditions inside, $L$ for its length and $\beta$ for its cycle rank. Use the unperturbed Laplacian. Put $M=k-1$, $k\ge2$. Then
+\[
+ L\sqrt{\lambda_k}\le\pi\left(D-1+N/2+\beta+M+J\right),\qquad
+ J=\begin{cases}
+ tM &\text{for treewidth at most }t,\
+ 44\sqrt{\beta M} &\text{for planar graphs}.
+ \end{cases} \tag{L12}
+\]
+Take $t\ge2$ and ignore loops and repeated edges in computing treewidth. One can always take the minimum with $J=\beta/2$ by [Berkolaiko, Kennedy, Kurasov and Mugnolo, Theorem 4.9](https://arxiv.org/pdf/1702.05264#page=24). The point of (L12) is the coefficient one on $\beta$ when $M$ is small compared with $\beta$. The constant 44 is a convenient overestimate.
+
+For either class let $S$ be the supremum of $\lambda_k/\lambda_1$ with prescribed $N,\beta$ and any positive number of Dirichlet leaves. If $n=N+2\beta\ge1$, then
+\[
+ 0\le S-\rho_n(k)^2\le \pi^2 M J+1+\pi^2. \tag{L13}
+\]
+In particular for fixed $k$ and growing $\beta$, uniformly in $N$, the error from the paired star is bounded for bounded treewidth and is $O_k(\sqrt\beta)$ for planar graphs. For fixed $k,N$ this gives
+\[
+ S=\pi^2(k-1)\beta+
+ \begin{cases}
+ O_{k,N,t}(1)&\text{for treewidth at most }t,\\
+ O_{k,N}(\sqrt\beta)&\text{for planar graphs}.
+ \end{cases}
+\]
+This includes cycles with several attachments. Chains of triangles and graphs made by gluing cycles and trees at individual vertices have width at most two. The bounds do not give eventual equality.
+
+### Counting the cost of extra Dirichlet points
+
+Rescale so that $\lambda_k=1$. Call the number of eigenvalues strictly below one the index, at most $M$. It is the negative index of $Q(f)=\int (|f'|^2-|f|^2)$. Pinning a point means requiring value zero and separating its incident ends. The sum of indices after pinning cannot increase.
+
+A component of index zero has length at most $\pi(D-1+N/2+\beta)$ with its **own** counts. To see this take its positive first mode of frequency $w\ge1$. At an end of an edge let $x$ be the angle in $(0,\pi)$ whose cotangent is the derivative into the edge divided by $w$ times the value. Use angle zero at a Dirichlet end. On each edge of length $b$ the angles sum to $\pi-wb$, by positivity between the ends. A free leaf contributes $\pi/2$. At an interior vertex the angles have sum at least $\pi$. Otherwise the cotangents would have positive sum, since for $x,y>0$ with $x+y<\pi$ one has $\cot x+\cot y>\cot(x+y)$, and for the last two angles the sum of cotangents is positive. Kirchhoff excludes this. Subtract these angle costs from $\pi$ per edge and use Euler's formula.
+
+Thus for any splitting into components of index zero, or trees of arbitrary index, with $p$ extra pins,
+\[
+ L/\pi\le D-1+N/2+\beta+p+\sum_{\text{tree pieces}}s_i, \tag{L14}
+\]
+where $s_i$ are the tree indices. For a tree add $s_i$ to the zero-index bound by the root phase argument in Section 8. Every piece has a Dirichlet end. For the bookkeeping, $D-1+N/2+\beta$ equals the number of edges minus the number of interior vertices minus $N/2$. Subdivision costs nothing. A pin at an interior vertex costs exactly one regardless of degree, and pinning a free leaf costs half.
+
+### Bounded treewidth
+
+Use a tree of vertex sets called bags. Each vertex occurs on a connected nonempty subtree, each edge has both endpoints in some bag, and each bag has at most $t+1$ vertices. Subdivide until every edge has length below $\pi$. For a subdivision of $uv$ by $x$, attach the bag $\{u,v,x\}$ at a bag containing $u,v$. This works also for loops and parallel edges and can be repeated.
+
+Minimize $Q$ at fixed vertex values. This gives a quadratic form on the vertices other than the Dirichlet leaves, with entries between distinct vertices only along edges. Indeed the sine interpolant is the minimizer on each edge, and the difference has positive form by the Dirichlet interval inequality. Hence the matrix has the same negative index as $Q$.
+
+Consider every connected vertex set on which the restricted matrix has a negative direction. The bags meeting that set form a subtree. Disjoint such subtrees give disjoint sets with no joining edge, since an edge would have a bag meeting both. Thus the corresponding negative directions have zero cross terms, so at most $M$ of the subtrees can be pairwise disjoint.
+
+At most $M$ bags meet all these subtrees. Root the bag tree and select a subtree whose vertex nearest the root is deepest possible. Mark that nearest vertex and discard all subtrees containing it. Every subtree intersecting the selected one contains that vertex, by the depth choice. Iterating therefore selects disjoint witnesses. Pin all graph vertices in the marked bags, at a cost of at most $(t+1)M$. The remaining matrix is nonnegative, since a negative vector would have a connected component of its support giving one of the missed sets. Apply (L14) with zero remaining indices.
+
+### Planar graphs
+
+A tree requires no pins. Otherwise prune the pendant trees and suppress degree-two vertices in what remains. Retain one vertex if the core is a circle. The resulting multigraph has $v\le2\beta$ vertices, since for $\beta\ge2$ its minimum degree is three and $v\le2\beta-2$. Keep track of the original metric paths and their pendant trees. Only the core vertices are used as separators.
+
+Start with the full graph. Stop on any piece that is a tree or has index zero. On every other piece let $m$ be the number of remaining core vertices in it. It has $m\ge1$ because deleting all of them breaks every cycle. Apply [Richard J. Lipton and Robert Endre Tarjan, *A separator theorem for planar graphs*, p. 177](https://www.cs.princeton.edu/courses/archive/fall06/cos528/handouts/sepplanar.pdf#page=1) to the underlying simple planar graph on those vertices. Pin at most $2\sqrt{2m}$ vertices so each child has at most $2m/3$ core vertices. A loop at a removed vertex becomes a path. The original pendant trees cannot reconnect the separated groups. This also works for a single remaining vertex, by pinning it.
+
+For the cost put $b=3/2$ and $x=v/M$. Group the pieces on which we perform a separation by the intervals $[xb^j,xb^{j+1})$, $j$ any integer. Two pieces in a group cannot be ancestor and descendant. They have disjoint interiors, and zero extension from each furnishes a negative direction. Hence each group contains at most $M$ pieces and the sum of its sizes $m$ is at most $v$. For $j\ge0$ sum $\sqrt m\le m/\sqrt{xb^j}$, and for $j<0$ sum $\sqrt m\le\sqrt{xb^{j+1}}$. The two geometric series give
+\[
+ p\le\frac{4\sqrt{2vM}}{1-\sqrt{2/3}}\le44\sqrt{\beta M}.
+\]
+The final tree indices sum to at most $M$. This proves (L12) by (L14).
+
+### Returning to ratios
+
+The graph used in (L10) is obtained by subdivision, contracting connected pieces and adding pendant edges. All three operations preserve planarity and the width bound for $t\ge2$. For contraction, replace the endpoints of each contracted edge in the bags by their common image. Their subtrees intersect, so the new subtree is connected. A pendant edge just needs a bag of size two. Cycle rank cannot increase. Apply (L12) to the replacement graph, whose $k$th eigenvalue is at least one. Its $l$ new Dirichlet leaves give precisely the same (L10) with
+\[
+ W=\pi(N/2+\beta+J).
+\]
+The proof from (L11) through the interval quotient now gives (L13), since $W-W_0=\pi J$. The paired star belongs to both classes. For the last asymptotic use the expansion in Section 8.
+
+### Checks and remaining questions
+
+[The separator check](../python/check_tree_ratios.py) tested 80 chains of triangles with parallel edges, fixed ends and short free arms. Sixteen had index zero and 51 needed more than one bag in the greedy pass. All residual forms were nonnegative within floating-point tolerance. In a first implementation the chosen bag extended **into** the negative suffix and the count failed. One must pin the first vertex of that suffix and its two predecessors so that separate witnesses do not interact. The test now checks the residual form and the number of pins independently. A Dirichlet stem of length $\pi/2$ with a loop of length $2\pi$ has $\lambda_2=1$ and $L=5\pi/2$, contradicting the stronger guess $J=0$ in (L12). Indeed the odd loop modes start at frequency one, and the even equation has one root below one and a root at one.
+
+These checks concern the length argument. The planar recursion and the passage through (L10) still need independent review. Theorem 4.9 and Remark 4.10(b) of Berkolaiko, Kennedy, Kurasov and Mugnolo motivate the cycle coefficient. A general improvement of that coefficient without a restriction on the index would conflict with known sharp examples. Priority for the restricted estimates remains open.
+
+## Review of (L8)–(L14), and a simpler form of Theorem 1.8
+
+Prepared for Lotfi Hermi · Claude · 31 December 2026. **Pass for (L8)–(L14).** High confidence. Every step was read by hand and tested with separate code. No person has reviewed this.
+
+1. **Replacement.** For $g$ on the new graph the lift has the same energy and no smaller norm, so the quotient of the lift is at most that of $g$. A $k$-dimensional space with maximal quotient below one on the new graph would contradict $\lambda_k=1$ on the old one. All contacts of $C_i$ lie at the level $t$, so gluing them at one point is consistent. Contraction of a connected piece lowers the cycle rank by the rank of the piece.
+2. **Length.** Theorem 4.9 of Berkolaiko, Kennedy, Kurasov and Mugnolo gives $L\sqrt{\lambda_k}\le\pi(k-2+D+N/2+3\beta/2)$. This is $R+W+\pi(l-1)$. Its proof on p. 24 and the lasso in Remark 4.10(a) confirm the count.
+3. **(L11) and (L9).** $\sum_i(\pi-Y_i)_+\le\pi^2t^{-4}\int_{u<t}u^2|u'|^2$, and $\int_u^a2t^{-3}dt\le u^{-2}$. With $q=1/\rho_n(k)$, equation (1.2) and $\tan x\ge x$ give $\cot(Rq)\ge W_0q$, so $q\le\omega_0$.
+4. **(L12).** At an end of an edge with angle $x$ the other end has angle $\pi-wb-x$, by positivity. The count is edges minus interior vertices minus $N/2$. In the bag argument, a vertex set avoiding the marked bags has a subtree avoiding them, which contradicts the choice. The pins number at most $(t+1)M$, of which $M$ is the term already in (L12). In the planar recursion two pieces of one size group differ in size by a factor below $3/2$, so neither contains the other. The sum is $4\sqrt2\,\sqrt{vM}/(1-\sqrt{2/3})=30.83\sqrt{vM}$ and $v\le2\beta$ gives $43.6$.
+5. **(L13).** Subdivision, contraction and pendant edges keep planarity and width at most $t$ for $t\ge2$. The bound $J$ does not decrease in $\beta$, so it may be taken at the original $\beta$.
+
+**Tests.** On about 1600 random graphs (width two, multigraphs, grids) the quotient of (L8) by the true ratio was at least $1.08$, and (L12) with $J=\min(tM,\beta/2)$ held, in some cases with equality up to roundoff. The guess $J=0$ failed by up to $0.47$. On 560 replacements, 281 with several components, the new $k$th frequency was at least $1$ within $2\cdot10^{-6}$ and (L10) held. The separator recursion itself was checked only by hand.
+
+**A simpler form.** On $(0,\pi/2]$ the function $(1/x-\cot x)/x$ increases to $4/\pi^2$, so $\cot x\ge1/x-4x/\pi^2$. Put $x=R\omega$. Then $\omega^{-2}\le RW+4R^2/\pi^2$ and (L8) gives
+\[
+ \frac{\lambda_k}{\lambda_1}\le\frac{\pi^2}2(k-1)(N+3\beta)+4(k-1)^2+1+\pi^2. \tag{L15}
+\]
+This is smaller than the bound of Theorem 1.8 for all $k\ge2$, $N$ and $\beta$, and the proof through (L10) replaces the counting of $h$ and $p$ in Section 8. I suggest that Theorem 1.8 be restated as (L15), with (L9) as its asymptotic form, and that the present proof be dropped. The level coordinate and the cutoff (8.2) stay. The Lean statements `length_bound` and `many_conclusion` would then need to be replaced.
+
+The wording after (8.4) in the paper now reads $\int dt/t\le\log2$, as requested in the review above.

@@ -64,7 +64,9 @@ def rate(job):
     lam, h_scaled, n = job
     eps = lam**(-1 / 3)
     end = 12 * eps**2
-    speed = lambda t: lam / 2 * np.sin(t)
+
+    def speed(t):
+        return lam / 2 * np.sin(t)
     wall = -lam / 2 * (1 - np.cos(end))
     h = h_scaled * eps
     y = h * np.arange(1, int((9 - wall) / h))

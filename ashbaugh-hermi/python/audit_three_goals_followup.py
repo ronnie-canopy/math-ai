@@ -62,21 +62,29 @@ for _ in range(1500):
     m, s = rng.integers(1, 5), rng.integers(1, 4)
     U, _ = np.linalg.qr(rng.normal(size=(m, m)))
     A = (U * rng.choice([0, 1, rng.uniform()], size=m)) @ U.T
-    H = rng.normal(size=(m, s, s)) * rng.choice([0.2, 1, 3]); H = (H + H.transpose(0, 2, 1)) / 2
-    C = np.kron(A, np.eye(s)); G = np.zeros((m * s, m * s)); E = G.copy()
+    H = rng.normal(size=(m, s, s)) * rng.choice([0.2, 1, 3])
+    H = (H + H.transpose(0, 2, 1)) / 2
+    C = np.kron(A, np.eye(s))
+    G = np.zeros((m * s, m * s))
+    E = G.copy()
     ev = [0.0]
     for i in range(m):
-        w, Q = np.linalg.eigh(H[i]); ev += list(w)
-        G[i*s:i*s+s, i*s:i*s+s] = H[i]; E[i*s:i*s+s, i*s:i*s+s] = (Q * np.exp(w)) @ Q.T
+        w, Q = np.linalg.eigh(H[i])
+        ev += list(w)
+        G[i*s:i*s+s, i*s:i*s+s] = H[i]
+        E[i*s:i*s+s, i*s:i*s+s] = (Q * np.exp(w)) @ Q.T
     loss = (np.linalg.slogdet(np.eye(m * s) + C @ (E - np.eye(m * s)))[1] - np.trace(C @ G)) / 2
-    V = np.trace(C @ G @ G - C @ G @ C @ G); r = max(ev) - min(ev)
+    V = np.trace(C @ G @ G - C @ G @ C @ G)
+    r = max(ev) - min(ev)
     if V > 1e-6:
         a, c = (np.expm1(-r) + r) / r**2 * V / 2, (np.expm1(r) - r) / r**2 * V / 2
-        lo = min(lo, loss / a) if lo else loss / a; hi = max(hi, loss / c) if hi else loss / c
+        lo = min(lo, loss / a) if lo else loss / a
+        hi = max(hi, loss / c) if hi else loss / c
 assert lo >= 1 - 1e-7 and hi <= 1 + 1e-7
 print("Goal 3 on 1500 samples: loss/lower >=", round(lo, 5), " loss/upper <=", round(hi, 5))
 
 from fractions import Fraction as Q
+
 x, w = (Q(1), Q(2)), Q(1)                                # vertex rates and one edge weight
 det = (x[0] + w) * (x[1] + w) - w * w
 theta = (x[0] * (x[1] + w) / det, x[1] * (x[0] + w) / det)

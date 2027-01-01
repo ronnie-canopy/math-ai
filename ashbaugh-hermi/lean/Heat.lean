@@ -8,7 +8,7 @@ import Mathlib.Tactic
 /-!
 # The dimension-uniform heat trace bound
 
-Prepared for Lotfi Hermi by Claude, 27 December 2026. Formalizes Theorem 1 of `tex/heat-trace-bound.tex`
+Prepared for Lotfi Hermi by Claude. Formalizes Theorem 1.1 of `tex/heat-trace-bound.tex`
 apart from three analytic inputs, which appear as hypotheses and not as axioms.
 
 * Luttinger's inequality for product domains (`Comparison`, first clause).
@@ -347,7 +347,7 @@ theorem logH_eq {u s : ℝ} (hu : 0 < u) (h : u * sinh u / cosh u = π * exp 1 *
   field_simp
   ring
 
-/-- Theorem 1, first inequality, at volume one. -/
+/-- Theorem 1.1, first inequality, at volume one. -/
 theorem envelope {ι : Type*} {eig : ι → ℝ} {d : ℕ} (hd : 0 < d) {s u : ℝ} (hs : 0 < s)
     (hu : 0 < u) (hus : u * sinh u / cosh u = π * exp 1 * s)
     (hZ : Summable fun i => exp (-(s * eig i))) (h : Comparison eig d s) :
@@ -364,7 +364,7 @@ theorem envelope {ι : Type*} {eig : ι → ℝ} {d : ℕ} (hd : 0 < d) {s u : �
   rw [← log_le_iff_le_exp h0, logH]
   linarith
 
-/-- Theorem 1 at volume one: Kac's bound with the extra factor `exp (-(π e / 6) d s)`. -/
+/-- Theorem 1.1 at volume one: Kac's bound with the extra factor `exp (-(π e / 6) d s)`. -/
 theorem heat_bound {ι : Type*} {eig : ι → ℝ} {d : ℕ} (hd : 0 < d) {s : ℝ} (hs : 0 < s)
     (hZ : Summable fun i => exp (-(s * eig i))) (h : Comparison eig d s) :
     ∑' i, exp (-(s * eig i)) <
@@ -377,7 +377,7 @@ theorem heat_bound {ι : Type*} {eig : ι → ℝ} {d : ℕ} (hd : 0 < d) {s : �
   have := mul_pos hd' (gap_pos hu)
   nlinarith
 
-/-- Theorem 1 for volume `V`. The assumption concerns the domain rescaled to volume one. -/
+/-- Theorem 1.1 for volume `V`. The assumption concerns the domain rescaled to volume one. -/
 theorem heat_bound_volume {ι : Type*} {eig : ι → ℝ} {d : ℕ} (hd : 0 < d) {t V : ℝ}
     (ht : 0 < t) (hV : 0 < V) (hZ : Summable fun i => exp (-(t * eig i)))
     (h : Comparison (fun i => V ^ (2 / (d : ℝ)) * eig i) d (t * V ^ (-(2 / (d : ℝ))))) :

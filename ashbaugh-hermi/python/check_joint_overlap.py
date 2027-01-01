@@ -5,11 +5,13 @@ Floating point: the pair inequality on a grid, the limiting law of the Fourier k
 integral.
 """
 from math import cos, e, erfc, factorial, isqrt, pi, sqrt
+
 import numpy as np
-from scipy.integrate import quad
-from sympy import Rational as R, cancel, expand
 from check_joint import bernstein, t
 from check_moments import Q, atan_inv, exp_sum, polynomials
+from scipy.integrate import quad
+from sympy import Rational as R
+from sympy import cancel, expand
 
 w, B, s, kappa = R(3), R(7, 4), R(5, 9), R(141, 50)
 al, be, K, q, c0, J = R(6, 5), R(11, 5), R(11, 4), R(13, 10), R(29, 10), R(8, 5)

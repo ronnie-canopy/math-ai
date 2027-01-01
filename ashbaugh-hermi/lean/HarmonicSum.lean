@@ -3,7 +3,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 import Mathlib.Tactic
 
 /-! The responses of a moving domain, summed over all allowed harmonics.
-Prepared for Lotfi Hermi. Formula (Sum) of tex/moving-domains.tex. -/
+Prepared for Lotfi Hermi. Formula (1.2) of tex/moving-domains.tex. -/
 
 namespace HarmonicSum
 open Real
@@ -103,7 +103,7 @@ theorem pair {t v r s : ℝ} (ht : 0 < t) (gibbs : s = r*exp (-(t*v))) (m : ℝ)
 
 /-- **The sum rule.** Levels `E`, squared position elements `m i j`, Gibbs weights
 `ρ`. Each unordered pair is counted twice, whence the factors one half and two.
-`unit` is the total probability in (R) and `comm` the commutator identity. -/
+`unit` is the total probability in (1.1) and `comm` the commutator identity. -/
 theorem sum_rule {t K : ℝ} (ht : 0 < t) (E ρ κ : ι → ℝ) (m : ι → ι → ℝ)
     (hm : ∀ i j, 0 ≤ m i j) (sym : ∀ i j, m i j = m j i) (hρ : ∀ i, 0 ≤ ρ i)
     (gibbs : ∀ i j, ρ j = ρ i*exp (-(t*(E j-E i))))

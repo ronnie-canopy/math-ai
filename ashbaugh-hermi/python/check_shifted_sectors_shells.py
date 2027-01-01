@@ -1,5 +1,6 @@
 """Floating-point search for small shifted Weyl gaps. No proof of the conjecture."""
 from math import e, gamma, pi
+
 import numpy as np
 from scipy.optimize import brentq
 from scipy.special import jv, yv

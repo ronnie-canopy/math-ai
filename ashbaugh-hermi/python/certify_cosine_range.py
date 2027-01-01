@@ -10,6 +10,7 @@ The three option covers k=1,2,3 outside the switch brackets up to D=4.
 """
 import sys
 from functools import lru_cache
+
 from flint import arb, arb_mat, arb_series, ctx
 
 if not __debug__:
@@ -62,12 +63,14 @@ def taylor(n, N, w):
         base = (m/q, w/q)
         cur, r, s = base, [], []
         for _ in range(P):
-            r.append(cur[0]); s.append(cur[1])
+            r.append(cur[0])
+            s.append(cur[1])
             z = (cur[0]*base[0]-cur[1]*base[1], cur[0]*base[1]+cur[1]*base[0])
             cur = (-z[1], z[0])
         for l in range(P):
             a[l] += 2*x*x*r[l]
-        re.append([x*t for t in r]); im.append([x*t for t in s])
+        re.append([x*t for t in r])
+        im.append([x*t for t in s])
         R, S = arb_series(r), arb_series(s)
         sq = R*R-S*S
         inv = 1/arb_series([q, 2*w, 1])
@@ -115,6 +118,7 @@ def F(lo, hi, N, M, slope=False, harmonic=1):
     # Widen the radius a little to cover rounding of the endpoints.
     mid, rad = arb((lo+hi)/2), (hi-lo)/2*(1+1e-9)+1e-14
     box = arb((lo+hi)/2, rad)
+
     def body(w):
         al, z, a, b, aa = full(w, N, M, harmonic)
         return b/z-al*(aa/z-(a/z)**2)/2
@@ -156,7 +160,8 @@ def cover(name, lo, hi, sign, N, M, step, harmonic=1):
     x = lo
     while x < hi:
         y = min(x+step, hi)
-        todo.append((x, y)); x = y
+        todo.append((x, y))
+        x = y
     todo.reverse()
     while todo:
         u, v = todo.pop()
@@ -197,9 +202,9 @@ if __name__ == '__main__':
     if part == 'three':
         # Codex extension. w = 2*k*D^2/pi. The low test uses the worst k=1.
         low()
-        for k,left,right,u,v in [(1,'3.2973','3.2974',W1,W2),
-                                (2,'2.690','2.691',9.214,9.219),
-                                (3,'2.330','2.335',10.370,10.411)]:
+        for k, left, right, u, v in [(1, '3.2973', '3.2974', W1, W2),
+                                (2, '2.690', '2.691', 9.214, 9.219),
+                                (3, '2.330', '2.335', 10.370, 10.411)]:
             assert 2*k*arb(left)**2/PI < arb(u) < arb(v) < 2*k*arb(right)**2/PI
             assert arb(10.19*k) > 32*k/PI
             cover(f'k={k}', 1.05, u-.12, 1, 96, 6, .3, k)

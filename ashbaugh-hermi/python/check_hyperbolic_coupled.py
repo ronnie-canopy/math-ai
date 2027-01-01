@@ -4,8 +4,9 @@
 The inequalities (R0), (R1), (R2), (Rp) and (A) are stated in Theorem 4.5 of
 tex/every-index.tex. The weights are the rows of TABLE. In dimensions 15 to 17 at small radii
 the multiplier g also varies outside the ball. That case has its own section, FREE and WEIGHTS below,
-and is proved in Theorem 4.5. The rank7 option uses the smaller angular coupling in the same paper. Coordinate s=log(r/R), X=-s
-inside the ball. Arrays have shape (mesh cells, radius cells). Interval endpoints are rounded outward. Mesh and trial slopes may be proposed in floating point.
+and is proved in Theorem 4.5. The rank7 option uses the smaller angular coupling in the same paper.
+Coordinate s=log(r/R), X=-s inside the ball. Arrays have shape (mesh cells, radius cells).
+Interval endpoints are rounded outward. Mesh and trial slopes may be proposed in floating point.
 Special functions are evaluated with Arb. Needs numpy and python-flint.
 
   python check_hyperbolic_coupled.py              all rows
@@ -15,339 +16,684 @@ Special functions are evaluated with Arb. Needs numpy and python-flint.
   python check_hyperbolic_coupled.py rank7        Euclidean dimension 16, at most seven low modes
   python check_hyperbolic_coupled.py quick        one radius cell from each row and the controls
 """
-import sys,json,time
+import sys
+import time
+
 import numpy as np
-from flint import arb,acb,ctx
-ctx.prec=100
-UP=lambda a:np.nextafter(a,np.inf)
-DN=lambda a:np.nextafter(a,-np.inf)
+from flint import acb, arb, ctx
+
+ctx.prec = 100
+
+
+def UP(a):
+    return np.nextafter(a, np.inf)
+
+
+def DN(a):
+    return np.nextafter(a, -np.inf)
+
+
 class I:
-    __array_priority__=1000
-    __slots__=('l','h')
-    def __init__(s,l,h=None):
-        s.l=np.asarray(l,float);s.h=s.l if h is None else np.asarray(h,float)
-    def __getitem__(s,k):return I(s.l[k],s.h[k])
-    def __neg__(s):return I(-s.h,-s.l)
-    def __add__(s,o):o=iv(o);return I(DN(s.l+o.l),UP(s.h+o.h))
-    __radd__=__add__
-    def __sub__(s,o):o=iv(o);return I(DN(s.l-o.h),UP(s.h-o.l))
-    def __rsub__(s,o):return iv(o)-s
-    def __mul__(s,o):
-        o=iv(o);a,b,c,d=s.l*o.l,s.l*o.h,s.h*o.l,s.h*o.h
-        return I(DN(np.minimum(np.minimum(a,b),np.minimum(c,d))),UP(np.maximum(np.maximum(a,b),np.maximum(c,d))))
-    __rmul__=__mul__
+    __array_priority__ = 1000
+    __slots__ = ('l', 'h')
+
+    def __init__(s, l, h=None):
+        s.l = np.asarray(l, float)
+        s.h = s.l if h is None else np.asarray(h, float)
+
+    def __getitem__(s, k):
+        return I(s.l[k], s.h[k])
+
+    def __neg__(s):
+        return I(-s.h, -s.l)
+
+    def __add__(s, o):
+        o = iv(o)
+        return I(DN(s.l+o.l), UP(s.h+o.h))
+    __radd__ = __add__
+
+    def __sub__(s, o):
+        o = iv(o)
+        return I(DN(s.l-o.h), UP(s.h-o.l))
+
+    def __rsub__(s, o):
+        return iv(o)-s
+
+    def __mul__(s, o):
+        o = iv(o)
+        a, b, c, d = s.l*o.l, s.l*o.h, s.h*o.l, s.h*o.h
+        return I(DN(np.minimum(np.minimum(a, b), np.minimum(c, d))), UP(np.maximum(np.maximum(a, b), np.maximum(c, d))))
+    __rmul__ = __mul__
+
     def inv(s):
-        ok=(s.l>0)|(s.h<0)
-        with np.errstate(all='ignore'):return I(np.where(ok,DN(1/s.h),-np.inf),np.where(ok,UP(1/s.l),np.inf))
-    def __truediv__(s,o):return s*iv(o).inv()
-    def __rtruediv__(s,o):return iv(o)*s.inv()
+        ok = (s.l > 0)|(s.h < 0)
+        with np.errstate(all='ignore'):
+            return I(np.where(ok, DN(1/s.h), -np.inf), np.where(ok, UP(1/s.l), np.inf))
+
+    def __truediv__(s, o):
+        return s*iv(o).inv()
+
+    def __rtruediv__(s, o):
+        return iv(o)*s.inv()
+
     def sq(s):
-        a,b=s.l*s.l,s.h*s.h;m=np.where((s.l<=0)&(s.h>=0),0.,DN(np.minimum(a,b)))
-        return I(np.maximum(m,0),UP(np.maximum(a,b)))
+        a, b = s.l*s.l, s.h*s.h
+        m = np.where((s.l <= 0)&(s.h >= 0), 0., DN(np.minimum(a, b)))
+        return I(np.maximum(m, 0), UP(np.maximum(a, b)))
+
     def sqrt(s):
-        with np.errstate(all='ignore'):return I(np.where(s.l>=-1e-300,np.maximum(DN(np.sqrt(np.maximum(s.l,0))),0),np.nan),UP(np.sqrt(s.h)))
-    def cut(s,o):return I(np.maximum(s.l,o.l),np.minimum(s.h,o.h))
-def iv(x):return x if isinstance(x,I) else I(x)
-def hull(a,b):return I(np.minimum(a.l,b.l),np.maximum(a.h,b.h))
-def lo(x):return np.nextafter(float(x.lower()),-np.inf)
-def hi(x):return np.nextafter(float(x.upper()),np.inf)
-def mapa(f,A):
+        with np.errstate(all='ignore'):
+            return I(np.where(s.l >= -1e-300, np.maximum(DN(np.sqrt(np.maximum(s.l, 0))), 0), np.nan), UP(np.sqrt(s.h)))
+
+    def cut(s, o):
+        return I(np.maximum(s.l, o.l), np.minimum(s.h, o.h))
+
+
+def iv(x):
+    return x if isinstance(x, I) else I(x)
+
+
+def hull(a, b):
+    return I(np.minimum(a.l, b.l), np.maximum(a.h, b.h))
+
+
+def lo(x):
+    return np.nextafter(float(x.lower()), -np.inf)
+
+
+def hi(x):
+    return np.nextafter(float(x.upper()), np.inf)
+
+
+def mapa(f, A):
     """monotone function f of exact floats, enclosure at each point"""
-    v=[f(arb(float(a))) for a in np.ravel(A)];sh=np.shape(A)
-    return I(np.array([lo(x) for x in v]).reshape(sh),np.array([hi(x) for x in v]).reshape(sh))
+    v = [f(arb(float(a))) for a in np.ravel(A)]
+    sh = np.shape(A)
+    return I(np.array([lo(x) for x in v]).reshape(sh), np.array([hi(x) for x in v]).reshape(sh))
+
+
 def expi(z):  # exp of interval array
-    return I(mapa(lambda a:a.exp(),z.l).l,mapa(lambda a:a.exp(),z.h).h)
-Q=lambda s:arb(s)                         # decimal string to ball
-def q(s):x=arb(s);return I(lo(x),hi(x))
+    return I(mapa(lambda a: a.exp(), z.l).l, mapa(lambda a: a.exp(), z.h).h)
+
+
+def Q(s):
+    return arb(s)                         # decimal string to ball
+
+
+def q(s):
+    x = arb(s)
+    return I(lo(x), hi(x))
 # --- eigenvalues -----------------------------------------------------------------
-def freq(d,n,R,guess=None):
+
+
+def freq(d, n, R, guess=None):
     """enclosure of the scaled frequency kR of angular order n, by a certified change of sign"""
-    N=d-1
-    if R==0:
-        nu=arb(d)/2-1+n;f=lambda A:(arb(A)**2/-4).hypgeom_0f1(nu+1)
+    N = d-1
+    if R == 0:
+        nu = arb(d)/2-1+n
+
+        def f(A):
+            return (arb(A)**2/-4).hypgeom_0f1(nu+1)
     else:
-        R=arb(R);z=acb(-((R/2).sinh())**2);u=arb(N)/2+n;w=acb(arb(d)/2+n)
-        f=lambda A:z.hypgeom_2f1(acb(u,arb(A)/R),acb(u,-arb(A)/R),w).real
-    a=b=None;e=1e-9
-    while guess is not None and e<.02:
-        if f(guess-e)>0 and f(guess+e)<0:a,b=guess-e,guess+e;break
-        e*=30
+        R = arb(R)
+        z = acb(-((R/2).sinh())**2)
+        u = arb(N)/2+n
+        w = acb(arb(d)/2+n)
+
+        def f(A):
+            return z.hypgeom_2f1(acb(u, arb(A)/R), acb(u, -arb(A)/R), w).real
+    a = b = None
+    e = 1e-9
+    while guess is not None and e < .02:
+        if f(guess-e) > 0 and f(guess+e) < 0:
+            a, b = guess-e, guess+e
+            break
+        e *= 30
     if a is None:
-        a=3.0
-        if not f(a)>0:raise ValueError('start')
+        a = 3.0
+        if not f(a) > 0:
+            raise ValueError('start')
         while True:
-            b=a+.0625;v=f(b)
-            if v<0:break
-            if not v>0 or a>16:raise ValueError('sign')
-            a=b
-    while b-a>1e-8:
-        m=(a+b)/2;v=f(m)
-        if v>0:a=m
-        elif v<0:b=m
-        else:break
+            b = a+.0625
+            v = f(b)
+            if v < 0:
+                break
+            if not v > 0 or a > 16:
+                raise ValueError('sign')
+            a = b
+    while b-a > 1e-8:
+        m = (a+b)/2
+        v = f(m)
+        if v > 0:
+            a = m
+        elif v < 0:
+            b = m
+        else:
+            break
     # Opposite signs, positive first. At the third scaled frequency k the first zero is at least
     # sqrt(pi^2+u*(u-1)*sigma(R))/k and consecutive zeros differ by at least pi/k, since the
     # potential u*(u-1)*sigma/t^2 is nonnegative. So k >= 2*pi+sqrt(pi^2+u*(u-1)*sigma(R)).
-    u=arb(N)/2+n
-    if not (0<a<b and arb(b) < 2*arb.pi()+(arb.pi()**2+u*(u-1)*(sig(R) if R else 1)).sqrt()):
+    u = arb(N)/2+n
+    if not (0 < a < b and arb(b) < 2*arb.pi()+(arb.pi()**2+u*(u-1)*(sig(R) if R else 1)).sqrt()):
         raise Fail('third zero bound')
-    return a,b
-def levels(d,Re,sub=16):
+    return a, b
+
+
+def levels(d, Re, sub=16):
     """on each radius cell: enclosures of (aR)^2 and of (b^2-a^2)R^2. The scaled frequencies decrease in R"""
-    if len(Re)==2 and Re[0]==Re[1]==0:
-        a,b=[I(*([z] for z in freq(d,n,0))).sq() for n in (0,1)]
-        return a,b-a
-    r=[];A=[[],[]]
-    for i in range(len(Re)-1):r+=[Re[i]+(Re[i+1]-Re[i])*k/sub for k in range(sub)]
-    r=np.array(r+[Re[-1]])
-    if not (np.diff(r)>0).all():raise Fail("grid")
-    for n in(0,1):
-        for i,x in enumerate(r):
-            g=None
-            if i>1:g=sum(A[n][-1])/2+(sum(A[n][-1])-sum(A[n][-2]))/2*(r[i]-r[i-1])/(r[i-1]-r[i-2])
-            elif i:g=sum(A[n][-1])/2
-            A[n].append(freq(d,n,float(x),g))
-    q2=[I([v[0] for v in A[n][1:]],[v[1] for v in A[n][:-1]]).sq() for n in(0,1)]
-    D=q2[1]-q2[0];K=len(Re)-1;c=lambda v:I(v.l.reshape(K,sub).min(1),v.h.reshape(K,sub).max(1))
-    return c(q2[0]),c(D)
+    if len(Re) == 2 and Re[0] == Re[1] == 0:
+        a, b = [I(*([z] for z in freq(d, n, 0))).sq() for n in (0, 1)]
+        return a, b-a
+    r = []
+    A = [[], []]
+    for i in range(len(Re)-1):
+        r += [Re[i]+(Re[i+1]-Re[i])*k/sub for k in range(sub)]
+    r = np.array(r+[Re[-1]])
+    if not (np.diff(r) > 0).all():
+        raise Fail("grid")
+    for n in (0, 1):
+        for i, x in enumerate(r):
+            g = None
+            if i > 1:
+                g = sum(A[n][-1])/2+(sum(A[n][-1])-sum(A[n][-2]))/2*(r[i]-r[i-1])/(r[i-1]-r[i-2])
+            elif i:
+                g = sum(A[n][-1])/2
+            A[n].append(freq(d, n, float(x), g))
+    q2 = [I([v[0] for v in A[n][1:]], [v[1] for v in A[n][:-1]]).sq() for n in (0, 1)]
+    D = q2[1]-q2[0]
+    K = len(Re)-1
+
+    def c(v):
+        return I(v.l.reshape(K, sub).min(1), v.h.reshape(K, sub).max(1))
+    return c(q2[0]), c(D)
 # --- scalar comparison sweeps -------------------------------------------------------
-class Fail(Exception):pass
-def sing(F,m,X,K,name):
+
+
+class Fail(Exception):
+    pass
+
+
+def sing(F, m, X, K, name):
     """X y'+m y=F(i,y) from X=0, lower and upper solutions; returns enclosure on cells and at nodes"""
-    n=len(X)-1;out=[]
-    for sgn in(1,-1):
-        y=np.zeros(K);C=np.empty((2,n,K));f=None
+    n = len(X)-1
+    out = []
+    for sgn in (1, -1):
+        y = np.zeros(K)
+        C = np.empty((2, n, K))
+        f = None
         for i in range(n):
-            rho=I(X[i])/I(X[i+1]) if i else I(0.);r=rho
-            for _ in range(m-1):r=r*rho
-            g=y if i else (F(0,I(np.zeros(K))).l if sgn>0 else F(0,I(np.zeros(K))).h)/m
-            e=1e-9+1e-3*abs(g)
+            rho = I(X[i])/I(X[i+1]) if i else I(0.)
+            r = rho
+            for _ in range(m-1):
+                r = r*rho
+            g = y if i else (F(0, I(np.zeros(K))).l if sgn > 0 else F(0, I(np.zeros(K))).h)/m
+            e = 1e-9+1e-3*abs(g)
             for tr in range(40):
-                Y=I(g-e,g+e);v=F(i,Y);f=v.l if sgn>0 else v.h
-                w=(I(1.)-r)*I(f)/float(m)
-                z=(r*I(y)+w) if i else I(f)/float(m)
-                z1=z.l if sgn>0 else z.h;y0=y if i else z1
-                a,b=np.minimum(y0,z1),np.maximum(y0,z1);ok=(a>=Y.l)&(b<=Y.h)
-                if ok.all():break
-                c=(a+b)/2;g=np.where(ok,g,c);e=np.where(ok,e,np.maximum((b-a)*.55*(1.1**tr)+1e-9+1e-6*abs(c),e*.5))
-            else:raise Fail(name+' %d'%i)
-            C[0,i],C[1,i]=a,b;y=z1
+                Y = I(g-e, g+e)
+                v = F(i, Y)
+                f = v.l if sgn > 0 else v.h
+                w = (I(1.)-r)*I(f)/float(m)
+                z = (r*I(y)+w) if i else I(f)/float(m)
+                z1 = z.l if sgn > 0 else z.h
+                y0 = y if i else z1
+                a, b = np.minimum(y0, z1), np.maximum(y0, z1)
+                ok = (a >= Y.l)&(b <= Y.h)
+                if ok.all():
+                    break
+                c = (a+b)/2
+                g = np.where(ok, g, c)
+                e = np.where(ok, e, np.maximum((b-a)*.55*(1.1**tr)+1e-9+1e-6*abs(c), e*.5))
+            else:
+                raise Fail(name+' %d' % i)
+            C[0, i], C[1, i] = a, b
+            y = z1
         out.append(C)
-    return I(out[0][0],out[1][1])
-def reg(F,h,y0,name):
+    return I(out[0][0], out[1][1])
+
+
+def reg(F, h, y0, name):
     """y'=F(i,y) over cells of length h[i] (float upper/lower handled in F scaling), from enclosure y0"""
-    n=len(h);out=[];K=len(y0.l)
-    for sgn in(1,-1):
-        y=(y0.l if sgn>0 else y0.h)+0.;C=np.empty((2,n,K))
+    n = len(h)
+    out = []
+    K = len(y0.l)
+    for sgn in (1, -1):
+        y = (y0.l if sgn > 0 else y0.h)+0.
+        C = np.empty((2, n, K))
         for i in range(n):
-            g=y;e=1e-9+1e-3*abs(y)
+            g = y
+            e = 1e-9+1e-3*abs(y)
             for tr in range(40):
-                Y=I(g-e,g+e);v=F(i,Y);f=v.l if sgn>0 else v.h
-                z=I(y)+h[i]*I(f);z1=z.l if sgn>0 else z.h
-                a,b=np.minimum(y,z1),np.maximum(y,z1);ok=(a>=Y.l)&(b<=Y.h)
-                if ok.all():break
-                c=(a+b)/2;g=np.where(ok,g,c);e=np.where(ok,e,np.maximum((b-a)*.55*(1.1**tr)+1e-9+1e-6*abs(c),e*.5))
-            else:raise Fail(name+' %d'%i)
-            C[0,i],C[1,i]=a,b;y=z1
+                Y = I(g-e, g+e)
+                v = F(i, Y)
+                f = v.l if sgn > 0 else v.h
+                z = I(y)+h[i]*I(f)
+                z1 = z.l if sgn > 0 else z.h
+                a, b = np.minimum(y, z1), np.maximum(y, z1)
+                ok = (a >= Y.l)&(b <= Y.h)
+                if ok.all():
+                    break
+                c = (a+b)/2
+                g = np.where(ok, g, c)
+                e = np.where(ok, e, np.maximum((b-a)*.55*(1.1**tr)+1e-9+1e-6*abs(c), e*.5))
+            else:
+                raise Fail(name+' %d' % i)
+            C[0, i], C[1, i] = a, b
+            y = z1
         out.append(C)
-    return I(out[0][0],out[1][1])
-def barrier(q0,e,F,h,ph,name,stop=None):
+    return I(out[0][0], out[1][1])
+
+
+def barrier(q0, e, F, h, ph, name, stop=None):
     """lower barrier along the direction of travel. For the form q V'^2+2JC VV'+(F-C^2)V^2, q=1-J^2, it requires
     phi'<=F-phi^2-(C-J phi)^2/q. Here e=(J,C), or None for J=C=0."""
-    K=len(ph);alive=np.ones(K,bool)
+    K = len(ph)
+    alive = np.ones(K, bool)
     for i in range(len(h.l)):
-        qi,Fi=q0[i],F[i]
-        if e is None:G=lambda p:(Fi-I(p).sq()).l
+        qi, Fi = q0[i], F[i]
+        if e is None:
+            def G(p):
+                return (Fi-I(p).sq()).l
         else:
-            Ji,Ci=e[0][i],e[1][i];G=lambda p:(Fi-I(p).sq()-(Ci-Ji*I(p)).sq()/qi).l
-        f=G(ph)
+            Ji, Ci = e[0][i], e[1][i]
+
+            def G(p):
+                return (Fi-I(p).sq()-(Ci-Ji*I(p)).sq()/qi).l
+        f = G(ph)
         for _ in range(12):
             # Each product and the subsequent addition need separate rounding.
-            p1=DN(ph+DN(np.minimum(h.l[i]*f,h.h[i]*f)))
-            f1=np.minimum(G(ph),G(p1))
-            if (f1>=f).all():break
-            f=np.where(f1>=f,f,f1-1e-9*abs(f1)-.02*abs(f1-f))
+            p1 = DN(ph+DN(np.minimum(h.l[i]*f, h.h[i]*f)))
+            f1 = np.minimum(G(ph), G(p1))
+            if (f1 >= f).all():
+                break
+            f = np.where(f1 >= f, f, f1-1e-9*abs(f1)-.02*abs(f1-f))
         # Validate the actual affine segment, also after the last retry.
-        cap=np.minimum(G(ph),G(p1))
-        limit=DN(ph+DN(np.minimum(h.l[i]*cap,h.h[i]*cap)))
-        good=(p1<=limit)&np.isfinite(p1)&(p1>-1e7)&(qi.l>0)
-        alive&=good;ph=np.where(good,p1,-1e7)
-    return ph,alive
+        cap = np.minimum(G(ph), G(p1))
+        limit = DN(ph+DN(np.minimum(h.l[i]*cap, h.h[i]*cap)))
+        good = (p1 <= limit)&np.isfinite(p1)&(p1 > -1e7)&(qi.l > 0)
+        alive &= good
+        ph = np.where(good, p1, -1e7)
+    return ph, alive
 # --- special functions at products R*t ------------------------------------------------
-def kap(z):return z*z.coth()
-def sig(z):return (z/z.sinh())**2
-def kk(z):return (1-sig(z))/z**2   # decreasing
-def table(f,at0,Re,t,dec):
+
+
+def kap(z):
+    return z*z.coth()
+
+
+def sig(z):
+    return (z/z.sinh())**2
+
+
+def kk(z):
+    return (1-sig(z))/z**2   # decreasing
+
+
+def table(f, at0, Re, t, dec):
     """monotone f(R t): enclosure on cells; t: list of balls at mesh nodes, increasing or decreasing"""
-    V=np.empty((2,len(t),len(Re)))
-    for j,R in enumerate(Re):
-        for i,x in enumerate(t):
-            if R==0:V[0,i,j],V[1,i,j]=at0
+    V = np.empty((2, len(t), len(Re)))
+    for j, R in enumerate(Re):
+        for i, x in enumerate(t):
+            if R == 0:
+                V[0, i, j], V[1, i, j] = at0
             else:
-                v=f(arb(float(R))*x);V[0,i,j],V[1,i,j]=lo(v),hi(v)
-    L,H=V;c=lambda A,op:op(op(A[:-1,:-1],A[1:,:-1]),op(A[:-1,1:],A[1:,1:]))
-    return I(c(L,np.minimum),c(H,np.maximum))
-def mesh(k,xm,h):
-    x=[0.];
-    while x[-1]<xm:x.append(round((x[-1]+h*(k/2+x[-1]))*2**30)/2**30)
+                v = f(arb(float(R))*x)
+                V[0, i, j], V[1, i, j] = lo(v), hi(v)
+    L, H = V
+
+    def c(A, op):
+        return op(op(A[:-1, :-1], A[1:, :-1]), op(A[:-1, 1:], A[1:, 1:]))
+    return I(c(L, np.minimum), c(H, np.maximum))
+
+
+def mesh(k, xm, h):
+    x = [0.]
+    while x[-1] < xm:
+        x.append(round((x[-1]+h*(k/2+x[-1]))*2**30)/2**30)
     return np.array(x)
-def E1(a):return arb(1) if a==0 else (1-(-a).exp())/a
-def E2(a):return arb(1)/2 if a==0 else ((1-E1(a))/a if a>1e-12 else arb(0.5,1e-12))
-def dec(f,z):  # decreasing f on interval array z>=0
-    a=mapa(f,np.maximum(z.l,0));b=mapa(f,z.h);return I(b.l,a.h)
-def shape(X,v,m,qq,w):
+
+
+def E1(a):
+    return arb(1) if a == 0 else (1-(-a).exp())/a
+
+
+def E2(a):
+    return arb(1)/2 if a == 0 else ((1-E1(a))/a if a > 1e-12 else arb(0.5, 1e-12))
+
+
+def dec(f, z):  # decreasing f on interval array z>=0
+    a = mapa(f, np.maximum(z.l, 0))
+    b = mapa(f, z.h)
+    return I(b.l, a.h)
+
+
+def shape(X, v, m, qq, w):
     """Y=v+(1-v+m x+q x^2)exp(-x^2/w^2): (Y,(Y-1)/x,Y') on cells"""
-    x=I(X[:-1],X[1:]);z=x.sq()/w.sq();E=I(mapa(lambda a:(-a).exp(),z.h).l,mapa(lambda a:(-a).exp(),z.l).h)
-    A=1-v+x*(m+qq*x);Y=v+A*E;Y1=(m+qq*x)*E-(1-v)*x/w.sq()*dec(E1,z)
-    return Y,Y1,(m+2*qq*x-2*x/w.sq()*A)*E
-def shapetail(xm,v,m,qq,w):
-    xm=I(xm);ab=lambda a:I(np.maximum(abs(a.l),abs(a.h)));E=expi(-(xm.sq()/w.sq()))
-    if not (xm.sq()-1.5*w.sq()).l>0:raise Fail('tail width')
-    A=ab(1-v)+ab(m)*xm+ab(qq)*xm.sq();e=(A*E).h;f=((ab(m)+2*ab(qq)*xm+2*xm/w.sq()*A)*E).h
-    return v+I(-e,e),I(-f,f)
-col=lambda a:I(a.l[:,None],a.h[:,None])
-mul=lambda X,a,b:a+b+X*a*b
-def isq(X,u):
-    r=(1+X*u).sqrt();return -u/(r*(1+r))
-def ball(d,Re,X,m_):
+    x = I(X[:-1], X[1:])
+    z = x.sq()/w.sq()
+    E = I(mapa(lambda a: (-a).exp(), z.h).l, mapa(lambda a: (-a).exp(), z.l).h)
+    A = 1-v+x*(m+qq*x)
+    Y = v+A*E
+    Y1 = (m+qq*x)*E-(1-v)*x/w.sq()*dec(E1, z)
+    return Y, Y1, (m+2*qq*x-2*x/w.sq()*A)*E
+
+
+def shapetail(xm, v, m, qq, w):
+    xm = I(xm)
+
+    def ab(a):
+        return I(np.maximum(abs(a.l), abs(a.h)))
+    E = expi(-(xm.sq()/w.sq()))
+    if not (xm.sq()-1.5*w.sq()).l > 0:
+        raise Fail('tail width')
+    A = ab(1-v)+ab(m)*xm+ab(qq)*xm.sq()
+    e = (A*E).h
+    f = ((ab(m)+2*ab(qq)*xm+2*xm/w.sq()*A)*E).h
+    return v+I(-e, e), I(-f, f)
+
+
+def col(a):
+    return I(a.l[:, None], a.h[:, None])
+
+
+def mul(X, a, b):
+    return a+b+X*a*b
+
+
+def isq(X, u):
+    r = (1+X*u).sqrt()
+    return -u/(r*(1+r))
+
+
+def ball(d, Re, X, m_):
     """enclosures inside the ball on the mesh X for the radius cells Re; boundary expansions on the first m_ cells"""
-    N=d-1;rho=N/2.;P=rho*(rho-1);K=len(Re)-1;R2=I(Re[:-1],Re[1:]).sq();n=len(X)-1
-    a2,dR=levels(d,[float(v) for v in Re])
-    tn=[(-arb(float(x))).exp() for x in X];t2n=[(-2*arb(float(x))).exp() for x in X]
-    t2=col(I([lo(v) for v in t2n[1:]],[hi(v) for v in t2n[:-1]]));x=col(I(X[:-1],X[1:]));dX=[I(X[i+1])-I(X[i]) for i in range(n)]
-    ka=table(kap,(1.,1.),Re,tn,0);si=table(sig,(1.,1.),Re,tn,1);Kh=table(kk,(DN(1/3),UP(1/3)),Re,tn,1)*R2
-    z1=[sig(arb(float(r))) if r else arb(1) for r in Re];sR=I([lo(v) for v in z1[1:]],[hi(v) for v in z1[:-1]])
-    D0=dR-N*sR;H0=D0/3.
-    if not (D0.l>0).all():raise Fail('D0')
-    e2=np.array([[lo(v),hi(v)] for v in [2*E1(arb(2*float(y))) for y in X]]);e2=col(I(e2[1:,0],e2[:-1,1]))
+    N = d-1
+    rho = N/2.
+    P = rho*(rho-1)
+    K = len(Re)-1
+    R2 = I(Re[:-1], Re[1:]).sq()
+    n = len(X)-1
+    a2, dR = levels(d, [float(v) for v in Re])
+    tn = [(-arb(float(x))).exp() for x in X]
+    t2n = [(-2*arb(float(x))).exp() for x in X]
+    t2 = col(I([lo(v) for v in t2n[1:]], [hi(v) for v in t2n[:-1]]))
+    x = col(I(X[:-1], X[1:]))
+    dX = [I(X[i+1])-I(X[i]) for i in range(n)]
+    ka = table(kap, (1., 1.), Re, tn, 0)
+    si = table(sig, (1., 1.), Re, tn, 1)
+    Kh = table(kk, (DN(1/3), UP(1/3)), Re, tn, 1)*R2
+    z1 = [sig(arb(float(r))) if r else arb(1) for r in Re]
+    sR = I([lo(v) for v in z1[1:]], [hi(v) for v in z1[:-1]])
+    D0 = dR-N*sR
+    H0 = D0/3.
+    if not (D0.l > 0).all():
+        raise Fail('D0')
+    e2 = np.array([[lo(v), hi(v)] for v in [2*E1(arb(2*float(y))) for y in X]])
+    e2 = col(I(e2[1:, 0], e2[:-1, 1]))
     # boundary region
-    xb=x[:m_];kb=ka[:m_];sb=si[:m_];tb=t2[:m_];Xb=X[:m_+1]
-    S1=sing(lambda i,y:2*sb[i]*(kb[i]-1),1,Xb,K,'sigma')
-    s1=sing(lambda i,y:(kb[i]-1)*(1+xb[i]*y),1,Xb,K,'rootsigma')
-    tau=sing(lambda i,y:-1-xb[i]*(y+y.sq()+a2*tb[i]-P*sb[i]),2,Xb,K,'tau')
-    eD=-(dR*e2[:m_]+N*S1)/D0
-    eta=sing(lambda i,y:3*eD[i]+(-1-2*tau[i])*(1+xb[i]*y)+H0*xb[i]*(1+xb[i]*y).sq(),4,Xb,K,'eta')
-    gam=sing(lambda i,y:2*eta[i],3,Xb,K,'gamma')
+    xb = x[:m_]
+    kb = ka[:m_]
+    sb = si[:m_]
+    tb = t2[:m_]
+    Xb = X[:m_+1]
+    S1 = sing(lambda i, y: 2*sb[i]*(kb[i]-1), 1, Xb, K, 'sigma')
+    s1 = sing(lambda i, y: (kb[i]-1)*(1+xb[i]*y), 1, Xb, K, 'rootsigma')
+    tau = sing(lambda i, y: -1-xb[i]*(y+y.sq()+a2*tb[i]-P*sb[i]), 2, Xb, K, 'tau')
+    eD = -(dR*e2[:m_]+N*S1)/D0
+    eta = sing(lambda i, y: 3*eD[i]+(-1-2*tau[i])*(1+xb[i]*y)+H0*xb[i]*(1+xb[i]*y).sq(), 4, Xb, K, 'eta')
+    gam = sing(lambda i, y: 2*eta[i], 3, Xb, K, 'gamma')
     # centre region
-    rv=slice(None,m_-1 if m_ else None,-1);kc=ka[m_:][::-1];tc=t2[m_:][::-1];Kc=Kh[m_:][::-1];hc=dX[m_:][::-1]
-    tm=I(0.,t2.h[-1]);km=I(1.,ka.h[-1])
-    Km=hull(Kh[-1],I((R2*(I(1.)/3.)).l,(R2*(I(1.)/3.)).h));ch=(P*Km+a2)/(N+1);y_h=1.05*ch.h+.01
-    if not ((P*Km+a2+tm*I(y_h).sq()).h<(I(y_h)*(N+1)).l).all():raise Fail('centre ground')
-    th0=I(ch.l,y_h)
-    th=reg(lambda i,y:tc[i]*y.sq()-(N+1)*y+P*Kc[i]+a2,hc,th0,'ground')
-    zz=(N*Km+dR-2*th0)/(3.+N);y0=I(zz.l-.05*abs(zz.l)-.05,zz.h+.05*abs(zz.h)+.05);zst=y0
-    rr=(N*Km+dR-2*th0+tm*(y0.sq()+2*th0*y0))/(3.+N)
-    if not ((rr.l>y0.l)&(rr.h<y0.h)).all():raise Fail('centre second')
-    ze=reg(lambda i,y:tc[i]*(y.sq()+2*th[i]*y)-(N+3)*y-2*th[i]+N*Kc[i]+dR,hc,y0,'second')
-    th=th[::-1];ze=ze[::-1];omc=1-t2[m_:]*ze;omc=I(np.maximum(omc.l,0),omc.h)   # g increases
+    tc = t2[m_:][::-1]
+    Kc = Kh[m_:][::-1]
+    hc = dX[m_:][::-1]
+    tm = I(0., t2.h[-1])
+    km = I(1., ka.h[-1])
+    Km = hull(Kh[-1], I((R2*(I(1.)/3.)).l, (R2*(I(1.)/3.)).h))
+    ch = (P*Km+a2)/(N+1)
+    y_h = 1.05*ch.h+.01
+    if not ((P*Km+a2+tm*I(y_h).sq()).h < (I(y_h)*(N+1)).l).all():
+        raise Fail('centre ground')
+    th0 = I(ch.l, y_h)
+    th = reg(lambda i, y: tc[i]*y.sq()-(N+1)*y+P*Kc[i]+a2, hc, th0, 'ground')
+    zz = (N*Km+dR-2*th0)/(3.+N)
+    y0 = I(zz.l-.05*abs(zz.l)-.05, zz.h+.05*abs(zz.h)+.05)
+    zst = y0
+    rr = (N*Km+dR-2*th0+tm*(y0.sq()+2*th0*y0))/(3.+N)
+    if not ((rr.l > y0.l)&(rr.h < y0.h)).all():
+        raise Fail('centre second')
+    ze = reg(lambda i, y: tc[i]*(y.sq()+2*th[i]*y)-(N+3)*y-2*th[i]+N*Kc[i]+dR, hc, y0, 'second')
+    th = th[::-1]
+    ze = ze[::-1]
+    omc = 1-t2[m_:]*ze
+    omc = I(np.maximum(omc.l, 0), omc.h)   # g increases
     # g
-    z=H0*xb.sq()*(1+xb*gam);e_1=dec(E1,z);e_2=dec(E2,z);alp=gam*e_1-H0*xb*(1+xb*gam)*e_2
-    Pb=1+xb*alp;pb=H0*xb.sq()*Pb;W1=-(xb*H0*Pb);Wb=(1-pb).cut(I(0.,1.));omb=H0*xb*(1+xb*eta)
-    if not ((Pb.l>0).all() and (1+xb*gam).l.min()>0 and (Wb.l<=Wb.h).all()):
+    z = H0*xb.sq()*(1+xb*gam)
+    e_1 = dec(E1, z)
+    e_2 = dec(E2, z)
+    alp = gam*e_1-H0*xb*(1+xb*gam)*e_2
+    Pb = 1+xb*alp
+    pb = H0*xb.sq()*Pb
+    W1 = -(xb*H0*Pb)
+    Wb = (1-pb).cut(I(0., 1.))
+    omb = H0*xb*(1+xb*eta)
+    if not ((Pb.l > 0).all() and (1+xb*gam).l.min() > 0 and (Wb.l <= Wb.h).all()):
         raise Fail('boundary factors')
-    XM=I(X[m_]);g_=H0*XM.sq()*(1+XM*gam[-1])/2.;Gl=[g_.l];Gh=[g_.h];o_=omc
+    XM = I(X[m_])
+    g_ = H0*XM.sq()*(1+XM*gam[-1])/2.
+    Gl = [g_.l]
+    Gh = [g_.h]
     for i in range(n-m_):
-        w=dX[m_+i]*omc[i];Gl.append(DN(Gl[-1]+w.l));Gh.append(UP(Gh[-1]+w.h))
-    Gl=np.array(Gl);Gh=np.array(Gh)
-    Wc=I(expi(-2*I(Gh[1:])).l,expi(-2*I(Gl[:-1])).h);pc=1-Wc
-    Wm=expi(-2*I(Gl[-1])).h
-    cat=lambda a,b:I(np.concatenate([a.l,b.l]),np.concatenate([a.h,b.h]))
-    if not ((pc.l>0).all() and (omc.l<=omc.h).all()):raise Fail("centre factors")
-    W=cat(Wb,Wc);p=cat(pb,pc);om=cat(omb,omc)
-    return dict(x=x,t2=t2,dX=dX,ka=ka,si=si,sR=sR,D0=D0,H0=H0,xb=xb,kb=kb,sb=sb,tau=tau,eta=eta,alp=alp,s1=s1,W1=W1,Pb=Pb,pb=pb,Wb=Wb,omb=omb,th=th,omc=omc,Wc=Wc,pc=pc,Wm=Wm,W=W,p=p,om=om,tm=tm,km=km,zst=zst,th0=th0,a2=a2,dR=dR,P=P,rho=rho,N=N,K=K,n=n,cat=cat)
-def run(d,Re,par,node,h=1/300,xs=.5,full=False):
-    b,c,a0,M,vm,vp,c0,wm,wp,mm,mp,qm,qp,aj=[q(x) for x in par]
-    N=d-1;rho=N/2.;P=rho*(rho-1);K=len(Re)-1;cs=c-.5
-    if not (b.l>0 and cs.l>0 and a0.l>0 and M.l>3 and c0.l>0 and wm.l>0 and wp.l>0):
+        w = dX[m_+i]*omc[i]
+        Gl.append(DN(Gl[-1]+w.l))
+        Gh.append(UP(Gh[-1]+w.h))
+    Gl = np.array(Gl)
+    Gh = np.array(Gh)
+    Wc = I(expi(-2*I(Gh[1:])).l, expi(-2*I(Gl[:-1])).h)
+    pc = 1-Wc
+    Wm = expi(-2*I(Gl[-1])).h
+
+    def cat(a, b):
+        return I(np.concatenate([a.l, b.l]), np.concatenate([a.h, b.h]))
+    if not ((pc.l > 0).all() and (omc.l <= omc.h).all()):
+        raise Fail("centre factors")
+    W = cat(Wb, Wc)
+    p = cat(pb, pc)
+    om = cat(omb, omc)
+    return dict(x=x, t2=t2, dX=dX, ka=ka, si=si, sR=sR, D0=D0, H0=H0, xb=xb, kb=kb, sb=sb, tau=tau, eta=eta, alp=alp,
+                s1=s1, W1=W1, Pb=Pb, pb=pb, Wb=Wb, omb=omb, th=th, omc=omc, Wc=Wc, pc=pc, Wm=Wm, W=W, p=p, om=om,
+                tm=tm, km=km, zst=zst, th0=th0, a2=a2, dR=dR, P=P, rho=rho, N=N, K=K, n=n, cat=cat)
+
+
+def run(d, Re, par, node, h=1/300, xs=.5, full=False):
+    b, c, a0, M, vm, vp, c0, wm, wp, mm, mp, qm, qp, aj = [q(x) for x in par]
+    N = d-1
+    rho = N/2.
+    P = rho*(rho-1)
+    K = len(Re)-1
+    cs = c-.5
+    if not (b.l > 0 and cs.l > 0 and a0.l > 0 and M.l > 3 and c0.l > 0 and wm.l > 0 and wp.l > 0):
         raise Fail('weight parameters')
-    R=I(Re[:-1],Re[1:]);R2=R.sq()
-    k=2/(2+Re[-1]);xmax=max(4.,3.2*float(wm.h));xsw=xs
-    X=mesh(k,xmax,h);n=len(X)-1;m_=int(np.searchsorted(X,xsw))
-    B=ball(d,Re,X,m_);x,t2,dX,ka,si,sR,D0,H0,xb,kb,sb,tau,eta,alp,s1,W1,Pb,pb,Wb,omb,th,omc,Wc,pc,Wm,W,p,om,tm,km,zst,th0,a2,dR,P,rho,N,K,n,cat=[B[v] for v in 'x,t2,dX,ka,si,sR,D0,H0,xb,kb,sb,tau,eta,alp,s1,W1,Pb,pb,Wb,omb,th,omc,Wc,pc,Wm,W,p,om,tm,km,zst,th0,a2,dR,P,rho,N,K,n,cat'.split(',')]
+    R = I(Re[:-1], Re[1:])
+    R2 = R.sq()
+    k = 2/(2+Re[-1])
+    xmax = max(4., 3.2*float(wm.h))
+    xsw = xs
+    X = mesh(k, xmax, h)
+    n = len(X)-1
+    m_ = int(np.searchsorted(X, xsw))
+    B = ball(d, Re, X, m_)
+    x, t2, dX, ka, si, sR, D0, H0, xb, kb, sb, tau, eta, alp, s1, W1, Pb, pb, Wb, omb, th, omc, Wc, pc, Wm, W, p, om, tm, km, zst, th0, a2, dR, P, rho, N, K, n, cat = [B[v] for v in 'x,t2,dX,ka,si,sR,D0,H0,xb,kb,sb,tau,eta,alp,s1,W1,Pb,pb,Wb,omb,th,omc,Wc,pc,Wm,W,p,om,tm,km,zst,th0,a2,dR,P,rho,N,K,n,cat'.split(',')]
     # weights inside
-    Y,Y1,Yx=[col(v) for v in shape(X,vm,mm,qm,wm)];k0=(3/M).sqrt();y0=M*sR/D0;C0=c0*y0
-    den=1+a0*x.sq();jj=(1+aj*x)/den;j1=(aj-a0*x)/den;jx=(aj*(1-a0*x.sq())-2*a0*x)/den.sq()
-    y=y0*Y;T=p+y
-    if not (T.l>0).all():raise Fail('t')
-    De=dR*t2-N*si;Dy=-(y0*Yx)
-    base=P*si-a2*t2+.25
-    V0=base+(De*W-W*om.sq()-a2*t2*(y-C0).sq()/(4*(1+C0)))/T-((Dy-2*W*om)/(2*T)).sq()
+    Y, Y1, Yx = [col(v) for v in shape(X, vm, mm, qm, wm)]
+    k0 = (3/M).sqrt()
+    y0 = M*sR/D0
+    C0 = c0*y0
+    den = 1+a0*x.sq()
+    jj = (1+aj*x)/den
+    j1 = (aj-a0*x)/den
+    jx = (aj*(1-a0*x.sq())-2*a0*x)/den.sq()
+    y = y0*Y
+    T = p+y
+    if not (T.l > 0).all():
+        raise Fail('t')
+    De = dR*t2-N*si
+    Dy = -(y0*Yx)
+    base = P*si-a2*t2+.25
+    V0 = base+(De*W-W*om.sq()-a2*t2*(y-C0).sq()/(4*(1+C0)))/T-((Dy-2*W*om)/(2*T)).sq()
     # coupling
-    Yh1=Y1[:m_]+xb*Pb*H0/y0;u=mul(xb,alp,Yh1);an=mul(xb,mul(xb,s1,W1),isq(xb,u))
-    bb=mul(xb,mul(xb,W1,eta),-alp/(1+xb*alp));jb,j1b,jxb=jj[:m_],j1[:m_],jx[:m_]
-    Cb=k0*(2*an-bb-2*j1b-xb*j1b*bb-jb*(tau+kb-.5)-jxb)
-    kc=ka[m_:];sc=si[m_:];Tc=T[m_:]
-    with np.errstate(all='ignore'):Cd=2*sb.sqrt()*Wb/(pb*T[:m_]).sqrt()-k0*(jb*(Wb*omb/pb+1/xb+tau+kb-.5)+jxb)
-    ok_=np.isfinite(Cd.l)&np.isfinite(Cd.h);Cb=I(np.where(ok_,np.maximum(Cb.l,Cd.l),Cb.l),np.where(ok_,np.minimum(Cb.h,Cd.h),Cb.h))
-    Cc=2*sc.sqrt()*Wc/(pc*Tc).sqrt()-k0*(jj[m_:]*(Wc*omc/pc+t2[m_:]*th-rho+kc-.5)+jx[m_:])
-    if not (Cb.l<=Cb.h).all():raise Fail("coupling intersection")
-    C=cat(Cb,Cc);J=-(k0*jj);Qq=1-3/M*jj.sq()
-    def four(V,rat,s,Q_,J_,C_):
-        ex=I(np.maximum((rat-(d/2.+1)).l,0),np.maximum((rat-(d/2.+1)).h,0))
-        o=I(np.ones_like(V.l));zr=I(np.zeros_like(V.l))
-        return dict(R0=(o,None,V),R1=(o,None,V+s*(N-2*rat)),R2=(o,None,V+s*(2*d-4*rat-ex.sq())),Rp=(I(Q_.l+0*V.l,Q_.h+0*V.l),(I(J_.l+0*V.l,J_.h+0*V.l),C_),V+2*(d-2)*rat*s+N*s*Q_))
-    FL=four(V0,W/T,si,Qq,J,C)
+    Yh1 = Y1[:m_]+xb*Pb*H0/y0
+    u = mul(xb, alp, Yh1)
+    an = mul(xb, mul(xb, s1, W1), isq(xb, u))
+    bb = mul(xb, mul(xb, W1, eta), -alp/(1+xb*alp))
+    jb, j1b, jxb = jj[:m_], j1[:m_], jx[:m_]
+    Cb = k0*(2*an-bb-2*j1b-xb*j1b*bb-jb*(tau+kb-.5)-jxb)
+    kc = ka[m_:]
+    sc = si[m_:]
+    Tc = T[m_:]
+    with np.errstate(all='ignore'):
+        Cd = 2*sb.sqrt()*Wb/(pb*T[:m_]).sqrt()-k0*(jb*(Wb*omb/pb+1/xb+tau+kb-.5)+jxb)
+    ok_ = np.isfinite(Cd.l)&np.isfinite(Cd.h)
+    Cb = I(np.where(ok_, np.maximum(Cb.l, Cd.l), Cb.l), np.where(ok_, np.minimum(Cb.h, Cd.h), Cb.h))
+    Cc = 2*sc.sqrt()*Wc/(pc*Tc).sqrt()-k0*(jj[m_:]*(Wc*omc/pc+t2[m_:]*th-rho+kc-.5)+jx[m_:])
+    if not (Cb.l <= Cb.h).all():
+        raise Fail("coupling intersection")
+    C = cat(Cb, Cc)
+    J = -(k0*jj)
+    Qq = 1-3/M*jj.sq()
+
+    def four(V, rat, s, Q_, J_, C_):
+        ex = I(np.maximum((rat-(d/2.+1)).l, 0), np.maximum((rat-(d/2.+1)).h, 0))
+        o = I(np.ones_like(V.l))
+        return dict(R0=(o, None, V), R1=(o, None, V+s*(N-2*rat)), R2=(o, None, V+s*(2*d-4*rat-ex.sq())),
+                    Rp=(I(Q_.l+0*V.l, Q_.h+0*V.l), (I(J_.l+0*V.l, J_.h+0*V.l), C_), V+2*(d-2)*rat*s+N*s*Q_))
+    FL = four(V0, W/T, si, Qq, J, C)
     # left tail
-    Yt,Yxt=shapetail(X[-1],vm,mm,qm,wm);yt=y0*Yt;Wt=I(0*Wm,Wm);pt=I(DN(1-Wm),1+0*Wm);omt=1-tm*zst
-    Tt=pt+yt;st=I(si.l[-1],1.);X_=I(X[-1])
-    aA=I(np.maximum(abs(aj.l),abs(aj.h)));jt=((1+aA*X_)/(a0*X_.sq())).h;jt=I(-jt,jt);jxt=(aA/(a0*X_.sq())+2*(1+aA*X_)/(a0*X_.sq()*X_)).h;jxt=I(-jxt,jxt)
-    if not ((pt.l>0).all() and (Tt.l>0).all() and ((1-3/M*jt.sq()).l>0).all()):raise Fail("centre tail")
-    Vt=P*st-a2*tm+.25+((dR*tm-N*st)*Wt-Wt*omt.sq()-a2*tm*(yt-C0).sq()/(4*(1+C0)))/Tt-((I(0.)-y0*Yxt-2*Wt*omt)/(2*Tt)).sq()
-    Ct=2*st.sqrt()*Wt/(pt*Tt).sqrt()-k0*(jt*(Wt*omt/pt+tm*th0-rho+km-.5)+jxt)
-    FT=four(Vt,Wt/Tt,st,1-3/M*jt.sq(),k0*jt,Ct)
-    okt={nm:((f-(e[1].sq()/qq if e else 0.)).l>=0) for nm,(qq,e,f) in FT.items()}
-    okl={k:v.copy() for k,v in okt.items()}
+    Yt, Yxt = shapetail(X[-1], vm, mm, qm, wm)
+    yt = y0*Yt
+    Wt = I(0*Wm, Wm)
+    pt = I(DN(1-Wm), 1+0*Wm)
+    omt = 1-tm*zst
+    Tt = pt+yt
+    st = I(si.l[-1], 1.)
+    X_ = I(X[-1])
+    aA = I(np.maximum(abs(aj.l), abs(aj.h)))
+    jt = ((1+aA*X_)/(a0*X_.sq())).h
+    jt = I(-jt, jt)
+    jxt = (aA/(a0*X_.sq())+2*(1+aA*X_)/(a0*X_.sq()*X_)).h
+    jxt = I(-jxt, jxt)
+    if not ((pt.l > 0).all() and (Tt.l > 0).all() and ((1-3/M*jt.sq()).l > 0).all()):
+        raise Fail("centre tail")
+    Vt = P*st-a2*tm+.25+((dR*tm-N*st)*Wt-Wt*omt.sq()
+                         - a2*tm*(yt-C0).sq()/(4*(1+C0)))/Tt-((I(0.)-y0*Yxt-2*Wt*omt)/(2*Tt)).sq()
+    Ct = 2*st.sqrt()*Wt/(pt*Tt).sqrt()-k0*(jt*(Wt*omt/pt+tm*th0-rho+km-.5)+jxt)
+    FT = four(Vt, Wt/Tt, st, 1-3/M*jt.sq(), k0*jt, Ct)
+    okt = {nm: ((f-(e[1].sq()/qq if e else 0.)).l >= 0) for nm, (qq, e, f) in FT.items()}
+    okl = {k: v.copy() for k, v in okt.items()}
     # outside
+
     def tail(sm):
         # s>=sm: t^2>=T2, the coefficient of t^2 dominates. Uses 0<=kappa-1<=r and sigma decreasing
-        e=arb(sm).exp();T2=I(lo(e*e));sg=I(0*sR.l,table(sig,(1.,1.),Re,[e,e],1).h[0]);yt,ys=shapetail(sm,vp,mp,qp,wp);sl=ys/(2*yt);yt=y0*yt
-        if not (yt.l>0).all():raise Fail('y tail')
-        Bt=dR/yt-a2-a2*(yt-C0).sq()/(4*(1+C0)*yt);rt=1/yt;ex=I(np.maximum((rt-(d/2.+1)).l,0),np.maximum((rt-(d/2.+1)).h,0))
-        Q0=1-3/M;c2=2*((sg/sR).sqrt()*(b+I(0.,(1/I(sm)).h))/(yt/y0).sqrt()-I(0.,(1/I(sm)).h))-cs;com=N*sg*rt+sl.sq();out={}
-        for nm,u1 in dict(R0=I(0.),R1=2*rt*sg,R2=(4*rt+ex.sq())*sg).items():out[nm]=(Bt.l>0)&((Bt*T2-com-u1).l>0)
-        out['Rp']=np.zeros(K,bool)
-        for ep in(2.,1.,.5,.25,.12,.06):
-            co=Bt-(1+1/I(ep))*(3/M)*R2/Q0;out['Rp']|=(co.l>0)&((co*T2-com-(1+I(ep))*(3/M)*c2.sq()/Q0).l>0)
+        e = arb(sm).exp()
+        T2 = I(lo(e*e))
+        sg = I(0*sR.l, table(sig, (1., 1.), Re, [e, e], 1).h[0])
+        yt, ys = shapetail(sm, vp, mp, qp, wp)
+        sl = ys/(2*yt)
+        yt = y0*yt
+        if not (yt.l > 0).all():
+            raise Fail('y tail')
+        Bt = dR/yt-a2-a2*(yt-C0).sq()/(4*(1+C0)*yt)
+        rt = 1/yt
+        ex = I(np.maximum((rt-(d/2.+1)).l, 0), np.maximum((rt-(d/2.+1)).h, 0))
+        Q0 = 1-3/M
+        c2 = 2*((sg/sR).sqrt()*(b+I(0., (1/I(sm)).h))/(yt/y0).sqrt()-I(0., (1/I(sm)).h))-cs
+        com = N*sg*rt+sl.sq()
+        out = {}
+        for nm, u1 in dict(R0=I(0.), R1=2*rt*sg, R2=(4*rt+ex.sq())*sg).items():
+            out[nm] = (Bt.l > 0)&((Bt*T2-com-u1).l > 0)
+        out['Rp'] = np.zeros(K, bool)
+        for ep in (2., 1., .5, .25, .12, .06):
+            co = Bt-(1+1/I(ep))*(3/M)*R2/Q0
+            out['Rp'] |= (co.l > 0)&((co*T2-com-(1+I(ep))*(3/M)*c2.sq()/Q0).l > 0)
         return out
-    sm=1.
-    while not (I(sm).sq()-1.5*wp.sq()).l>0:sm+=.125
+    sm = 1.
+    while not (I(sm).sq()-1.5*wp.sq()).l > 0:
+        sm += .125
     while True:
-        tl=tail(sm)
-        if all(v.all() for v in tl.values()) or sm>=3:break
-        sm+=.125
-    okt={k:okt[k]&tl[k] for k in okt};Xo=mesh(k,sm,h);no=len(Xo)-1;so=col(I(Xo[:-1],Xo[1:]));dO=[I(Xo[i+1])-I(Xo[i]) for i in range(no)]
-    to=[arb(float(v)).exp() for v in Xo];t2o=[v*v for v in to];tt=col(I([lo(v) for v in t2o[:-1]],[hi(v) for v in t2o[1:]]))
-    ko=table(kap,(1.,1.),Re,to,0);sO=table(sig,(1.,1.),Re,to,1);mo=int(np.searchsorted(Xo,min(.3,.8/Re[-1])))
-    r1=sing(lambda i,y:-((ko[i]-1)*(1+so[i]*y)),1,Xo[:mo+1],K,'outer')
-    Yo,Yo1,Yox=[col(v) for v in shape(Xo,vp,mp,qp,wp)];hh=1+b*so;yo=y0*Yo
-    if not (yo.l>0).all():raise Fail('y outside')
-    ao=mul(so[:mo],mul(so[:mo],r1,b+0*so[:mo]),isq(so[:mo],Yo1[:mo]))
-    a_2=((sO[mo:]/sR).sqrt()*hh[mo:]/Yo[mo:].sqrt()-1)/so[mo:]
-    Co=k0*(2*cat(ao,a_2)-cs+ko-1)
-    Do=dR*tt-N*sO;Vo=P*sO-a2*tt+.25+(Do-a2*tt*(yo-C0).sq()/(4*(1+C0)))/yo-(Yox/(2*Yo)).sq()
-    FR=four(Vo,1/yo,sO,1-3/M,k0,Co)
-    Xa=mesh(k,4.6,h);sa=col(I(Xa[:-1],Xa[1:]));ta=[arb(float(v)).exp() for v in Xa];sA=table(sig,(1.,1.),Re,ta,1);ha=1+b*sa
-    tA=col(I([lo(v*v) for v in ta[:-1]],[hi(v*v) for v in ta[1:]]));TA=lo(ta[-1]*ta[-1])
-    et=[((v*v-1)/arb(float(s_)) if s_ else arb(2)) for v,s_ in zip(ta,Xa)];et=col(I([lo(v) for v in et[:-1]],[hi(v) for v in et[1:]]))
-    dS=(sR-sA)/sa;dS=I(np.maximum(dS.l,0),np.maximum(dS.h,0))
-    AA=3*ha.sq()*(dR*et+N*dS)/D0+(2*b+b.sq()*sa)*(3+1/ha.sq())-4*cs-sa*(cs.sq()+a2*tA*(1+D0/12.*(sa/ha).sq())-P*sA-.25)
-    okA=(AA.l>0).all(0)
-    At=3*b.sq()*dR/D0-a2*(1+D0/(12*b.sq()))   # coefficient of t^2 s^2 in s^2 A + ...
-    okA&=(At.l>0)&((At*TA-3*b.sq()*dR/D0-(cs.sq()+4*cs/float(Xa[-1]))).l>0)
+        tl = tail(sm)
+        if all(v.all() for v in tl.values()) or sm >= 3:
+            break
+        sm += .125
+    okt = {k: okt[k]&tl[k] for k in okt}
+    Xo = mesh(k, sm, h)
+    no = len(Xo)-1
+    so = col(I(Xo[:-1], Xo[1:]))
+    dO = [I(Xo[i+1])-I(Xo[i]) for i in range(no)]
+    to = [arb(float(v)).exp() for v in Xo]
+    t2o = [v*v for v in to]
+    tt = col(I([lo(v) for v in t2o[:-1]], [hi(v) for v in t2o[1:]]))
+    ko = table(kap, (1., 1.), Re, to, 0)
+    sO = table(sig, (1., 1.), Re, to, 1)
+    mo = int(np.searchsorted(Xo, min(.3, .8/Re[-1])))
+    r1 = sing(lambda i, y: -((ko[i]-1)*(1+so[i]*y)), 1, Xo[:mo+1], K, 'outer')
+    Yo, Yo1, Yox = [col(v) for v in shape(Xo, vp, mp, qp, wp)]
+    hh = 1+b*so
+    yo = y0*Yo
+    if not (yo.l > 0).all():
+        raise Fail('y outside')
+    ao = mul(so[:mo], mul(so[:mo], r1, b+0*so[:mo]), isq(so[:mo], Yo1[:mo]))
+    a_2 = ((sO[mo:]/sR).sqrt()*hh[mo:]/Yo[mo:].sqrt()-1)/so[mo:]
+    Co = k0*(2*cat(ao, a_2)-cs+ko-1)
+    Do = dR*tt-N*sO
+    Vo = P*sO-a2*tt+.25+(Do-a2*tt*(yo-C0).sq()/(4*(1+C0)))/yo-(Yox/(2*Yo)).sq()
+    FR = four(Vo, 1/yo, sO, 1-3/M, k0, Co)
+    Xa = mesh(k, 4.6, h)
+    sa = col(I(Xa[:-1], Xa[1:]))
+    ta = [arb(float(v)).exp() for v in Xa]
+    sA = table(sig, (1., 1.), Re, ta, 1)
+    ha = 1+b*sa
+    tA = col(I([lo(v*v) for v in ta[:-1]], [hi(v*v) for v in ta[1:]]))
+    TA = lo(ta[-1]*ta[-1])
+    et = [((v*v-1)/arb(float(s_)) if s_ else arb(2)) for v, s_ in zip(ta, Xa)]
+    et = col(I([lo(v) for v in et[:-1]], [hi(v) for v in et[1:]]))
+    dS = (sR-sA)/sa
+    dS = I(np.maximum(dS.l, 0), np.maximum(dS.h, 0))
+    AA = 3*ha.sq()*(dR*et+N*dS)/D0+(2*b+b.sq()*sa)*(3+1/ha.sq())-4*cs-sa*(cs.sq()+a2*tA*(1+D0/12.*(sa/ha).sq())-P*sA
+                                                                          - .25)
+    okA = (AA.l > 0).all(0)
+    At = 3*b.sq()*dR/D0-a2*(1+D0/(12*b.sq()))   # coefficient of t^2 s^2 in s^2 A + ...
+    okA &= (At.l > 0)&((At*TA-3*b.sq()*dR/D0-(cs.sq()+4*cs/float(Xa[-1]))).l > 0)
     # sweeps
-    res={};mar={};dbg={}
-    for nm in('R1','R2','Rp'):
-        qq,e,f=FL[nm];pl,g1=barrier(qq[::-1],e and (e[0][::-1],e[1][::-1]),f[::-1],I(np.array([v.l for v in dX[::-1]]),np.array([v.h for v in dX[::-1]])),np.zeros(K),nm)
-        qq,e,f=FR[nm];pr,g2=barrier(qq[::-1],e and ((-e[0])[::-1],e[1][::-1]),f[::-1],I(np.array([v.l for v in dO[::-1]]),np.array([v.h for v in dO[::-1]])),np.zeros(K),nm)
-        res[nm]=g1&g2&(DN(pl+pr)>0)&okt[nm];mar[nm]=(pl+pr);dbg[nm]=(pl,pr)
-    ns=int(np.searchsorted(X,node));f=FL['R0'][2];o=FL['R0'][0]
-    hl=lambda v:I(np.array([w.l for w in v]),np.array([w.h for w in v]))
-    pl,g1=barrier(o[ns:][::-1],None,f[ns:][::-1],hl(dX[ns:][::-1]),np.zeros(K),'R0')
-    qq,e,fo=FR['R0'];pr,g2=barrier(qq[::-1],None,fo[::-1],hl(dO[::-1]),np.zeros(K),'R0')
-    pr,g3=barrier(o[:ns],None,f[:ns],hl(dX[:ns]),pr,'R0')
-    res['R0']=g1&g2&g3&okt['R0'];mar['R0']=np.minimum(pl,pr);res['A']=okA;mar['A']=AA.l.min(0)
-    if full:return res,mar,dict(X=X,W=W,om=om,p=p,V0=V0,C=C,FL=FL,FR=FR,Xo=Xo,Co=Co,AA=AA,m=m_,ns=ns,okt=okt,a2=a2,dR=dR,FT=FT,okl=okl,dbg=dbg,sm=sm)
-    return res,mar
+    res = {}
+    mar = {}
+    dbg = {}
+    for nm in ('R1', 'R2', 'Rp'):
+        qq, e, f = FL[nm]
+        pl, g1 = barrier(qq[::-1], e and (e[0][::-1], e[1][::-1]), f[::-1],
+                         I(np.array([v.l for v in dX[::-1]]), np.array([v.h for v in dX[::-1]])), np.zeros(K), nm)
+        qq, e, f = FR[nm]
+        pr, g2 = barrier(qq[::-1], e and ((-e[0])[::-1], e[1][::-1]), f[::-1],
+                         I(np.array([v.l for v in dO[::-1]]), np.array([v.h for v in dO[::-1]])), np.zeros(K), nm)
+        res[nm] = g1&g2&(DN(pl+pr) > 0)&okt[nm]
+        mar[nm] = (pl+pr)
+        dbg[nm] = (pl, pr)
+    ns = int(np.searchsorted(X, node))
+    f = FL['R0'][2]
+    o = FL['R0'][0]
+
+    def hl(v):
+        return I(np.array([w.l for w in v]), np.array([w.h for w in v]))
+    pl, g1 = barrier(o[ns:][::-1], None, f[ns:][::-1], hl(dX[ns:][::-1]), np.zeros(K), 'R0')
+    qq, e, fo = FR['R0']
+    pr, g2 = barrier(qq[::-1], None, fo[::-1], hl(dO[::-1]), np.zeros(K), 'R0')
+    pr, g3 = barrier(o[:ns], None, f[:ns], hl(dX[:ns]), pr, 'R0')
+    res['R0'] = g1&g2&g3&okt['R0']
+    mar['R0'] = np.minimum(pl, pr)
+    res['A'] = okA
+    mar['A'] = AA.l.min(0)
+    if full:
+        return res, mar, dict(X=X, W=W, om=om, p=p, V0=V0, C=C, FL=FL, FR=FR, Xo=Xo, Co=Co, AA=AA, m=m_, ns=ns,
+                              okt=okt, a2=a2, dR=dR, FT=FT, okl=okl, dbg=dbg, sm=sm)
+    return res, mar
+
 
 # === A multiplier that also varies outside the ball ==================================
 # Here g=1+u^2 g2(u) for u=s>0. The axial weight is eta-W+1=H0 u^2 p(u) outside, constant beyond the last knot, and
@@ -355,188 +701,436 @@ def run(d,Re,par,node,h=1/300,xs=.5,full=False):
 # The pairs are tested in every degree by an outward sweep of a symmetric matrix Psi with d Psi/du+M-Psi^2>=0, where
 #   Psi_xx=-f+gam inside, -2/u+a0+gam outside,  Psi_xz=sqrt(L sigma) k0 J,  Psi_zz=c,
 # gam(0)=0, J(0)=1 and the two values c(0) add up to zero. gam, J and c are linear on each mesh cell.
-KI=np.array([0,.025,.07,.14,.3,.6,.82,.95,1.1]);KP=np.array([0,.02,.05,.09,.13,.17,.21,.25,.29,.34])
-KY=np.array([0,.025,.05,.08,.12,.16,.2,.25,.3]);KG=np.array([0,.03,.07,.12,.17,.22,.28,.36,.5])
-def slopes(U,v):
+KI = np.array([0, .025, .07, .14, .3, .6, .82, .95, 1.1])
+KP = np.array([0, .02, .05, .09, .13, .17, .21, .25, .29, .34])
+KY = np.array([0, .025, .05, .08, .12, .16, .2, .25, .3])
+KG = np.array([0, .03, .07, .12, .17, .22, .28, .36, .5])
+
+
+def slopes(U, v):
     """floating-point slopes at the knots. Any values are allowed"""
-    h=np.diff(U);d=np.diff(v)/h;s=np.zeros(len(U));w1,w2=2*h[1:]+h[:-1],h[1:]+2*h[:-1]
-    with np.errstate(all='ignore'):s[1:-1]=np.where(d[1:]*d[:-1]>0,(w1+w2)/(w1/d[:-1]+w2/d[1:]),0)
-    for a,h0,h1,d0,d1 in((0,h[0],h[1],d[0],d[1]),(-1,h[-1],h[-2],d[-1],d[-2])):
-        t=((2*h0+h1)*d0-h0*d1)/(h0+h1);s[a]=0 if t*d0<=0 else 3*d0 if d0*d1<=0 and abs(t)>3*abs(d0) else t
+    h = np.diff(U)
+    d = np.diff(v)/h
+    s = np.zeros(len(U))
+    w1, w2 = 2*h[1:]+h[:-1], h[1:]+2*h[:-1]
+    with np.errstate(all='ignore'):
+        s[1:-1] = np.where(d[1:]*d[:-1] > 0, (w1+w2)/(w1/d[:-1]+w2/d[1:]), 0)
+    for a, h0, h1, d0, d1 in ((0, h[0], h[1], d[0], d[1]), (-1, h[-1], h[-2], d[-1], d[-2])):
+        t = ((2*h0+h1)*d0-h0*d1)/(h0+h1)
+        s[a] = 0 if t*d0 <= 0 else 3*d0 if d0*d1 <= 0 and abs(t) > 3*abs(d0) else t
     return s
-def spline(U,v,X):
+
+
+def spline(U, v, X):
     """value, (f-f(0))/x and derivative on the cells of X. The knots belong to X"""
-    s=slopes(U,v);n=len(X)-1;x=I(X[:-1],X[1:]);A=[np.zeros(n) for _ in range(6)]
+    s = slopes(U, v)
+    n = len(X)-1
+    x = I(X[:-1], X[1:])
+    A = [np.zeros(n) for _ in range(6)]
     for k in range(len(U)):
-        i,j=int(np.searchsorted(X,U[k])),int(np.searchsorted(X,U[k+1])) if k+1<len(U) else n
-        if X[i]!=U[k]:raise Fail('knot')
-        w=x[i:j]
-        if k+1<len(U):
-            H=I(U[k+1])-I(U[k]);S=(I(v[k+1])-I(v[k]))/H;c1,c2,c3=I(s[k]),(3*S-2*I(s[k])-I(s[k+1]))/H,(I(s[k])+I(s[k+1])-2*S)/H.sq()
-            t=w-I(U[k]);t=I(np.maximum(t.l,0),t.h);m=I((t.l+t.h)/2);r=t-m
-            g=c1+t*(2*c2+t*(3*c3));f=(I(v[k])+t*(c1+t*(c2+t*c3))).cut(I(v[k])+m*(c1+m*(c2+m*c3))+r*g);g=g.cut(c1+m*(2*c2+m*(3*c3))+r*(2*c2+6*t*c3))
-            q_=c1+t*(c2+t*c3) if k==0 else (f-v[0])/w
-        else:f=I(np.full(j-i,v[-1]));g=I(np.zeros(j-i));q_=(f-v[0])/w
-        for a,b in zip(A,(f.l,f.h,q_.l,q_.h,g.l,g.h)):a[i:j]=b
-    return [col(I(A[k],A[k+1])) for k in(0,2,4)]
-def coarse(S,m):
+        i, j = int(np.searchsorted(X, U[k])), int(np.searchsorted(X, U[k+1])) if k+1 < len(U) else n
+        if X[i] != U[k]:
+            raise Fail('knot')
+        w = x[i:j]
+        if k+1 < len(U):
+            H = I(U[k+1])-I(U[k])
+            S = (I(v[k+1])-I(v[k]))/H
+            c1, c2, c3 = I(s[k]), (3*S-2*I(s[k])-I(s[k+1]))/H, (I(s[k])+I(s[k+1])-2*S)/H.sq()
+            t = w-I(U[k])
+            t = I(np.maximum(t.l, 0), t.h)
+            m = I((t.l+t.h)/2)
+            r = t-m
+            g = c1+t*(2*c2+t*(3*c3))
+            f = (I(v[k])+t*(c1+t*(c2+t*c3))).cut(I(v[k])+m*(c1+m*(c2+m*c3))+r*g)
+            g = g.cut(c1+m*(2*c2+m*(3*c3))+r*(2*c2+6*t*c3))
+            q_ = c1+t*(c2+t*c3) if k == 0 else (f-v[0])/w
+        else:
+            f = I(np.full(j-i, v[-1]))
+            g = I(np.zeros(j-i))
+            q_ = (f-v[0])/w
+        for a, b in zip(A, (f.l, f.h, q_.l, q_.h, g.l, g.h)):
+            a[i:j] = b
+    return [col(I(A[k], A[k+1])) for k in (0, 2, 4)]
+
+
+def coarse(S, m):
     """coefficients on unions of m cells"""
-    n=len(S['X'])-1;i=np.arange(0,n,m);X=np.r_[S['X'][i],S['X'][-1]];T=dict(S,X=X,h=[I(X[j+1])-I(X[j]) for j in range(len(X)-1)])
-    for k in('ap','F1','X0','V','s','rt','k1'):T[k]=I(np.minimum.reduceat(S[k].l,i,0),np.maximum.reduceat(S[k].h,i,0))
+    n = len(S['X'])-1
+    i = np.arange(0, n, m)
+    X = np.r_[S['X'][i], S['X'][-1]]
+    T = dict(S, X=X, h=[I(X[j+1])-I(X[j]) for j in range(len(X)-1)])
+    for k in ('ap', 'F1', 'X0', 'V', 's', 'rt', 'k1'):
+        T[k] = I(np.minimum.reduceat(S[k].l, i, 0), np.maximum.reduceat(S[k].h, i, 0))
     return T
-def coefficients(d,Re,par,h,sub,xs=.42,sm=1.):
-    Z=[float(v) for v in par];M=q(par[0]);b0=q(par[-1]);vI,vP,vY,vG=np.r_[1.,Z[1:9]],np.r_[1.,Z[9:18]],np.r_[1.,Z[18:26]],np.r_[Z[26:34],0.]
-    if not (M.l>3 and b0.l>0 and len(par)==35):raise Fail('weights')
-    R=I(Re[:-1],Re[1:]);k=2/(2+Re[-1]);X=np.unique(np.r_[mesh(k,4.,h/sub),KI]);m_=int(np.searchsorted(X,xs));B=ball(d,Re,X,m_)
-    x,t2,dX,ka,si,sR,D0,H0,xb,sb,tau,eta,alp,s1,W1,Pb,pb,Wb,omb,th,omc,Wc,pc,Wm,W,p,om,tm,km,zst,th0,a2,dR,P,rho,N,K,cat=[B[v] for v in 'x,t2,dX,ka,si,sR,D0,H0,xb,sb,tau,eta,alp,s1,W1,Pb,pb,Wb,omb,th,omc,Wc,pc,Wm,W,p,om,tm,km,zst,th0,a2,dR,P,rho,N,K,cat'.split(',')]
-    k0=(3/M).sqrt();y0=M*sR/D0;be=1+b0*y0;cl=lambda a,b:I(np.where(np.isfinite(b.l),np.maximum(a.l,b.l),a.l),np.where(np.isfinite(b.h),np.minimum(a.h,b.h),a.h))
+
+
+def coefficients(d, Re, par, h, sub, xs=.42, sm=1.):
+    Z = [float(v) for v in par]
+    M = q(par[0])
+    b0 = q(par[-1])
+    vI, vP, vY, vG = np.r_[1., Z[1:9]], np.r_[1., Z[9:18]], np.r_[1., Z[18:26]], np.r_[Z[26:34], 0.]
+    if not (M.l > 3 and b0.l > 0 and len(par) == 35):
+        raise Fail('weights')
+    R = I(Re[:-1], Re[1:])
+    k = 2/(2+Re[-1])
+    X = np.unique(np.r_[mesh(k, 4., h/sub), KI])
+    m_ = int(np.searchsorted(X, xs))
+    B = ball(d, Re, X, m_)
+    x, t2, dX, ka, si, sR, D0, H0, xb, sb, tau, eta, alp, s1, W1, Pb, pb, Wb, omb, th, omc, Wc, pc, Wm, W, p, om, tm, km, zst, th0, a2, dR, P, rho, N, K, cat = [B[v] for v in 'x,t2,dX,ka,si,sR,D0,H0,xb,sb,tau,eta,alp,s1,W1,Pb,pb,Wb,omb,th,omc,Wc,pc,Wm,W,p,om,tm,km,zst,th0,a2,dR,P,rho,N,K,cat'.split(',')]
+    k0 = (3/M).sqrt()
+    y0 = M*sR/D0
+    be = 1+b0*y0
+
+    def cl(a, b):
+        return I(np.where(np.isfinite(b.l), np.maximum(a.l, b.l), a.l),
+                 np.where(np.isfinite(b.h), np.minimum(a.h, b.h), a.h))
     # inside. ap=(sqrt(sigma)W/(k0 sqrt(pT))-1/x), F1=f-2/x
-    Y,Y1,Yx=spline(KI,vI,X);y=y0*Y;T=p+y
-    if not (T.l>0).all():raise Fail('t')
-    V=P*si-a2*t2+.25+((dR*t2-N*si)*W-W*om.sq()-a2*t2*(y+1-be).sq()/(4*be))/T-((y0*Yx+2*W*om)/(2*T)).sq()
-    u=mul(xb,alp,Y1[:m_]+xb*Pb*H0/y0);an=mul(xb,mul(xb,s1,W1),isq(xb,u));bb=mul(xb,mul(xb,W1,eta),-alp/(1+xb*alp))
-    with np.errstate(all='ignore'):ad=sb.sqrt()*Wb/(pb*T[:m_]).sqrt()/k0-1/xb;bd=Wb*omb/pb-1/xb
-    ap=cat(cl(an,ad),si[m_:].sqrt()*Wc/(pc*T[m_:]).sqrt()/k0-1/x[m_:]);F1=cat(cl(bb,bd)+tau+.5,Wc*omc/pc+t2[m_:]*th-rho+.5-2/x[m_:])
-    if not ((ap.l<=ap.h).all() and (F1.l<=F1.h).all()):raise Fail('intersection')
-    In=dict(X=X,h=dX,ap=ap,F1=F1,X0=I(0*F1.l),V=V,s=si,rt=W/T,k1=ka-1,e=1)
-    Wt=I(0*Wm,Wm);pt=I(DN(1-Wm),1+0*Wm);ot=1-tm*zst;yt=y0*I(vI[-1]);Tt=pt+yt;st=I(si.l[-1],1.)
-    if not ((pt.l>0).all() and (Tt.l>0).all()):raise Fail('inner tail weights')
-    In['tail']=dict(f=Wt*ot/pt+tm*th0-rho+.5,s=st,rt=Wt/Tt,cp=(st.sqrt()*Wt/(pt*Tt).sqrt()/k0).h,k1=km-1,
+    Y, Y1, Yx = spline(KI, vI, X)
+    y = y0*Y
+    T = p+y
+    if not (T.l > 0).all():
+        raise Fail('t')
+    V = P*si-a2*t2+.25+((dR*t2-N*si)*W-W*om.sq()-a2*t2*(y+1-be).sq()/(4*be))/T-((y0*Yx+2*W*om)/(2*T)).sq()
+    u = mul(xb, alp, Y1[:m_]+xb*Pb*H0/y0)
+    an = mul(xb, mul(xb, s1, W1), isq(xb, u))
+    bb = mul(xb, mul(xb, W1, eta), -alp/(1+xb*alp))
+    with np.errstate(all='ignore'):
+        ad = sb.sqrt()*Wb/(pb*T[:m_]).sqrt()/k0-1/xb
+        bd = Wb*omb/pb-1/xb
+    ap = cat(cl(an, ad), si[m_:].sqrt()*Wc/(pc*T[m_:]).sqrt()/k0-1/x[m_:])
+    F1 = cat(cl(bb, bd)+tau+.5, Wc*omc/pc+t2[m_:]*th-rho+.5-2/x[m_:])
+    if not ((ap.l <= ap.h).all() and (F1.l <= F1.h).all()):
+        raise Fail('intersection')
+    In = dict(X=X, h=dX, ap=ap, F1=F1, X0=I(0*F1.l), V=V, s=si, rt=W/T, k1=ka-1, e=1)
+    Wt = I(0*Wm, Wm)
+    pt = I(DN(1-Wm), 1+0*Wm)
+    ot = 1-tm*zst
+    yt = y0*I(vI[-1])
+    Tt = pt+yt
+    st = I(si.l[-1], 1.)
+    if not ((pt.l > 0).all() and (Tt.l > 0).all()):
+        raise Fail('inner tail weights')
+    In['tail'] = dict(f=Wt*ot/pt+tm*th0-rho+.5, s=st, rt=Wt/Tt, cp=(st.sqrt()*Wt/(pt*Tt).sqrt()/k0).h, k1=km-1,
         V=P*st-a2*tm+.25+((dR*tm-N*st)*Wt-Wt*ot.sq()-a2*tm*(yt+1-be).sq()/(4*be))/Tt-(Wt*ot/Tt).sq())
     # outside
-    X=np.unique(np.r_[mesh(k,sm,h/sub),KP,KY,KG]);n=len(X)-1;x=col(I(X[:-1],X[1:]));to=[arb(float(v)).exp() for v in X]
-    pr=lambda f:(lambda v:(np.array([lo(a) for a in v]),np.array([hi(a) for a in v])))([f(t,float(v)) for t,v in zip(to,X)])
-    a,b=pr(lambda t,v:t*t);t2=col(I(a[:-1],b[1:]));a,b=pr(lambda t,v:(t*t-1)/arb(v) if v else arb(2));et=col(I(a[:-1],b[1:]))
-    ka=table(kap,(1.,1.),Re,to,0);si=table(sig,(1.,1.),Re,to,1);mo=int(np.searchsorted(X,.3));mp=int(np.searchsorted(X,KP[-1]))
-    r1=sing(lambda i,y:-((ka[i]-1)*(1+x[i]*y)),1,X[:mo+1],K,'outer');S2=sing(lambda i,y:-2*si[i]*(ka[i]-1),1,X[:mo+1],K,'outer sigma')
-    Y,Y1,Yx=spline(KY,vY,X);g2,_,gx=spline(KG,vG,X);pp,p1,px=spline(KP,vP,X)
-    w2=2*g2+(x*g2).sq();W=1+x.sq()*w2;gg=1+x.sq()*g2;o1=(2*g2+x*gx)/gg       # W=1+x^2 w2, omega=x o1
-    pe=I(vP[-1])*I(KP[-1]).sq();z=x[mp:].sq();pp=cat(pp[:mp],pe/z);p1=cat(p1[:mp],(pe/z-1)/x[mp:]);px=cat(px[:mp],-2*pe/(z*x[mp:]))
-    if not ((gg.l>0).all() and (Y.l>0).all() and (pp.l>0).all()):raise Fail('outer weights')
+    X = np.unique(np.r_[mesh(k, sm, h/sub), KP, KY, KG])
+    n = len(X)-1
+    x = col(I(X[:-1], X[1:]))
+    to = [arb(float(v)).exp() for v in X]
+
+    def pr(f):
+        return (lambda v: (np.array([lo(a) for a in v]),
+                           np.array([hi(a) for a in v])))([f(t, float(v)) for t, v in zip(to, X)])
+    a, b = pr(lambda t, v: t*t)
+    t2 = col(I(a[:-1], b[1:]))
+    a, b = pr(lambda t, v: (t*t-1)/arb(v) if v else arb(2))
+    et = col(I(a[:-1], b[1:]))
+    ka = table(kap, (1., 1.), Re, to, 0)
+    si = table(sig, (1., 1.), Re, to, 1)
+    mo = int(np.searchsorted(X, .3))
+    mp = int(np.searchsorted(X, KP[-1]))
+    r1 = sing(lambda i, y: -((ka[i]-1)*(1+x[i]*y)), 1, X[:mo+1], K, 'outer')
+    S2 = sing(lambda i, y: -2*si[i]*(ka[i]-1), 1, X[:mo+1], K, 'outer sigma')
+    Y, Y1, Yx = spline(KY, vY, X)
+    g2, _, gx = spline(KG, vG, X)
+    pp, p1, px = spline(KP, vP, X)
+    w2 = 2*g2+(x*g2).sq()
+    W = 1+x.sq()*w2
+    gg = 1+x.sq()*g2
+    o1 = (2*g2+x*gx)/gg       # W=1+x^2 w2, omega=x o1
+    pe = I(vP[-1])*I(KP[-1]).sq()
+    z = x[mp:].sq()
+    pp = cat(pp[:mp], pe/z)
+    p1 = cat(p1[:mp], (pe/z-1)/x[mp:])
+    px = cat(px[:mp], -2*pe/(z*x[mp:]))
+    if not ((gg.l > 0).all() and (Y.l > 0).all() and (pp.l > 0).all()):
+        raise Fail('outer weights')
     # A0-2/x^2=mm/x+rest
-    d1=(dR*et+N*cat(-S2,(sR-si[mo:])/x[mo:]))/D0;mm=3*(d1*W+x*w2-p1)/pp-px/pp
-    rest=P*si-a2*t2+.25-(px/(2*pp)).sq()-(W*o1.sq()+a2*t2*x.sq()*(H0*pp+w2).sq()/4)/(H0*pp)
-    m0=(3*d1[0]-4*px[0]).l;a0=-m0/4+.02+8*h/sub*np.maximum(abs(m0),20.);ms=(mm+4*I(a0)).l
+    d1 = (dR*et+N*cat(-S2, (sR-si[mo:])/x[mo:]))/D0
+    mm = 3*(d1*W+x*w2-p1)/pp-px/pp
+    rest = P*si-a2*t2+.25-(px/(2*pp)).sq()-(W*o1.sq()+a2*t2*x.sq()*(H0*pp+w2).sq()/4)/(H0*pp)
+    m0 = (3*d1[0]-4*px[0]).l
+    a0 = -m0/4+.02+8*h/sub*np.maximum(abs(m0), 20.)
+    ms = (mm+4*I(a0)).l
     # On the first cell a negative residual pole cannot be bounded below.
-    if not (ms[0]>0).all():raise Fail('exterior pole')
-    X0=(I(DN(ms/np.where(ms>0,x.h,x.l)))+rest-I(a0).sq()).l
-    t=y0*Y;V=P*si-a2*t2+.25+((dR*t2-N*si)*W-W*(x*o1).sq()-a2*t2*(t+W-be).sq()/(4*be))/t-(Yx/(2*Y)).sq()
-    ao=mul(x[:mo],mul(x[:mo],r1,x[:mo]*w2[:mo]),isq(x[:mo],mul(x[:mo],Y1[:mo],p1[:mo])));aq=((si[mo:]/sR).sqrt()*W[mo:]/(Y[mo:]*pp[mo:]).sqrt()-1)/x[mo:]
-    Out=dict(X=X,h=[I(X[i+1])-I(X[i]) for i in range(n)],ap=cat(ao,aq),F1=I(-a0)+I(0*x.l),X0=I(X0),V=V,s=si,rt=W/t,k1=ka-1,e=-1,a0=a0)
-    Pt=H0*pe;tt=y0*I(vY[-1]);BA=dR/Pt-a2-a2*Pt/4;BV=dR/tt-a2-a2*(tt+1-be).sq()/(4*be*tt)
-    Out['tail']=dict(P=Pt,t=tt,s=I(0*sR.l,si.h[-1]),E=I(lo(to[-1]*to[-1])),BA=BA,BV=BV,R=R)
-    o=dict(d=d,N=N,K=K,k0=k0,k2=3/M);return o,In,Out
-mid=lambda a:(a.l+a.h)/2
-big=lambda a:np.maximum(abs(a.l),abs(a.h))
-def starts(o,sides,L):
+    if not (ms[0] > 0).all():
+        raise Fail('exterior pole')
+    X0 = (I(DN(ms/np.where(ms > 0, x.h, x.l)))+rest-I(a0).sq()).l
+    t = y0*Y
+    V = P*si-a2*t2+.25+((dR*t2-N*si)*W-W*(x*o1).sq()-a2*t2*(t+W-be).sq()/(4*be))/t-(Yx/(2*Y)).sq()
+    ao = mul(x[:mo], mul(x[:mo], r1, x[:mo]*w2[:mo]), isq(x[:mo], mul(x[:mo], Y1[:mo], p1[:mo])))
+    aq = ((si[mo:]/sR).sqrt()*W[mo:]/(Y[mo:]*pp[mo:]).sqrt()-1)/x[mo:]
+    Out = dict(X=X, h=[I(X[i+1])-I(X[i]) for i in range(n)], ap=cat(ao, aq), F1=I(-a0)+I(0*x.l), X0=I(X0), V=V, s=si,
+               rt=W/t, k1=ka-1, e=-1, a0=a0)
+    Pt = H0*pe
+    tt = y0*I(vY[-1])
+    BA = dR/Pt-a2-a2*Pt/4
+    BV = dR/tt-a2-a2*(tt+1-be).sq()/(4*be*tt)
+    Out['tail'] = dict(P=Pt, t=tt, s=I(0*sR.l, si.h[-1]), E=I(lo(to[-1]*to[-1])), BA=BA, BV=BV, R=R)
+    o = dict(d=d, N=N, K=K, k0=k0, k2=3/M)
+    return o, In, Out
+
+
+def mid(a):
+    return (a.l+a.h)/2
+
+
+def big(a):
+    return np.maximum(abs(a.l), abs(a.h))
+
+
+def starts(o, sides, L):
     """floating search for the largest starting value c(0) of a sweep that survives, middle radius cell"""
-    j=o['K']//2;k0=float(mid(o['k0']));out=[]
+    j = o['K']//2
+    k0 = float(mid(o['k0']))
+    out = []
     for S in sides:
-        F1,V,s,rt,k1,ap=[mid(S[k])[:,j if S[k].l.shape[1]>1 else 0] for k in('F1','V','s','rt','k1','ap')];X0=S['X0'].l[:,j if S['X0'].l.shape[1]>1 else 0];V=V+2*o.get('shift',o['d']-2)*s*rt;x=S['X']
-        a,b=np.full((len(L),1),-200.),np.full((len(L),1),200.)
+        F1, V, s, rt, k1, ap = [mid(S[k])[:, j if S[k].l.shape[1] > 1 else 0]
+                                for k in ('F1', 'V', 's', 'rt', 'k1', 'ap')]
+        X0 = S['X0'].l[:, j if S['X0'].l.shape[1] > 1 else 0]
+        V = V+2*o.get('shift', o['d']-2)*s*rt
+        x = S['X']
+        a, b = np.full((len(L), 1), -200.), np.full((len(L), 1), 200.)
         for _ in range(4):
-            c0=a+(b-a)*np.linspace(0,1,25);c=c0+0.;g=0*c;J=0*c+1;bad=c>1e9
+            c0 = a+(b-a)*np.linspace(0, 1, 25)
+            c = c0+0.
+            g = 0*c
+            J = 0*c+1
+            bad = c > 1e9
             for i in range(len(x)-1):
-                h=x[i+1]-x[i];u=x[i+1];q_=L*(s[i]*(1-(k0*J)**2))+o.get("extra",0)*s[i];w=F1[i]-g
-                g,J,c=(g-h*(X0[i]+(F1[i]+w)*g+q_))/(1+4*h/u),1+(J-1+h*(2*ap[i]-J*(w-c+S['e']*k1[i])))/(1+2*h/u),c-h*(V[i]+q_-c*c)
-                if i%8==0 or i<50:bad|=~((abs(c)<1e4)&(abs(g)<1e4)&(abs(J)<1e3));g,J,c=[np.where(bad,0,v) for v in(g,J,c)]
-            i=np.maximum((~bad&(c<0))*np.arange(25),0).max(1);r=np.arange(len(L));a,b=c0[r,i][:,None],c0[r,np.minimum(i+1,24)][:,None]
+                h = x[i+1]-x[i]
+                u = x[i+1]
+                q_ = L*(s[i]*(1-(k0*J)**2))+o.get("extra", 0)*s[i]
+                w = F1[i]-g
+                g, J, c = (g-h*(X0[i]+(F1[i]+w)*g
+                                + q_))/(1+4*h/u), 1+(J-1+h*(2*ap[i]-J*(w-c+S['e']*k1[i])))/(1+2*h/u), c-h*(V[i]+q_-c*c)
+                if i % 8 == 0 or i < 50:
+                    bad |= ~((abs(c) < 1e4)&(abs(g) < 1e4)&(abs(J) < 1e3))
+                    g, J, c = [np.where(bad, 0, v) for v in (g, J, c)]
+            i = np.maximum((~bad&(c < 0))*np.arange(25), 0).max(1)
+            r = np.arange(len(L))
+            a, b = c0[r, i][:, None], c0[r, np.minimum(i+1, 24)][:, None]
         out.append((a+b)/2)
     return out
-def positive(r1,r2,q_,ee,L,un):
+
+
+def positive(r1, r2, q_, ee, L, un):
     """(r1+Lq)(r2+Lq)>=L*ee with positive factors. Where un is set, also for every larger L"""
-    A=DN(r1+DN(L*q_));C=DN(r2+DN(L*q_));ok=(~un|(q_>0))&(A>0)&(C>0)&(DN(A*C)>UP(L*ee));Lq=DN(L*q_)
+    A = DN(r1+DN(L*q_))
+    C = DN(r2+DN(L*q_))
+    ok = (~un|(q_ > 0))&(A > 0)&(C > 0)&(DN(A*C) > UP(L*ee))
+    Lq = DN(L*q_)
     # The quotient by L is q^2 L+q(r1+r2)+r1 r2/L. It increases from L on if (Lq)^2>=r1 r2. Otherwise use its minimum.
-    rt=lambda v:np.maximum(DN(np.sqrt(np.maximum(v,0))),0);w=DN(rt(r1)+rt(r2));mn=(r1>0)&(r2>0)&(DN(q_*DN(w*w))>ee)
-    return ok&(~un|(DN(Lq*Lq)>=UP(r1*r2))|mn)
-def sweep(o,S,L,un,c):
+
+    def rt(v):
+        return np.maximum(DN(np.sqrt(np.maximum(v, 0))), 0)
+    w = DN(rt(r1)+rt(r2))
+    mn = (r1 > 0)&(r2 > 0)&(DN(q_*DN(w*w)) > ee)
+    return ok&(~un|(DN(Lq*Lq) >= UP(r1*r2))|mn)
+
+
+def sweep(o, S, L, un, c):
     """outward sweep. Returns validity and the last values of gam,J,c"""
-    k0,k2,X,e=o['k0'],o['k2'],S['X'],S['e'];sh=(len(L),o['K']);c=c+np.zeros(sh);g=np.zeros(sh);J=np.ones(sh);alive=np.ones(sh,bool);V=S['V']+2*o.get('shift',o['d']-2)*S['s']*S['rt'];ds=[np.zeros(sh)]*3
-    cap=1+.6*(float((1/k0).l)-1);rL=np.sqrt(L)*float(k0.h)
+    k0, k2, X, e = o['k0'], o['k2'], S['X'], S['e']
+    sh = (len(L), o['K'])
+    c = c+np.zeros(sh)
+    g = np.zeros(sh)
+    J = np.ones(sh)
+    alive = np.ones(sh, bool)
+    V = S['V']+2*o.get('shift', o['d']-2)*S['s']*S['rt']
+    ds = [np.zeros(sh)]*3
+    cap = 1+.6*(float((1/k0).l)-1)
+    rL = np.sqrt(L)*float(k0.h)
     for i in range(len(X)-1):
-        F1,X0,Vi,s,k1,ap=S['F1'][i],S['X0'][i],V[i],S['s'][i],S['k1'][i],S['ap'][i];h=S['h'][i];hf=float(h.h);u0,u1=X[i],X[i+1];f=1.02
-        g1,J1,c1=[a+hf*b for a,b in zip((g,J,c),ds)];la=np.minimum(1,.5*np.sqrt(L)*u1+.01);hu=lambda a,b:I(np.minimum(a,b),np.maximum(a,b))
-        def parts(g1,J1,c1):
-            G,JJ,C=hu(g,g1),hu(J,J1),hu(c,c1);q_=s*(1-k2*JJ.sq())
+        F1, X0, Vi, s, k1, ap = S['F1'][i], S['X0'][i], V[i], S['s'][i], S['k1'][i], S['ap'][i]
+        h = S['h'][i]
+        hf = float(h.h)
+        u0, u1 = X[i], X[i+1]
+        f = 1.02
+        g1, J1, c1 = [a+hf*b for a, b in zip((g, J, c), ds)]
+        la = np.minimum(1, .5*np.sqrt(L)*u1+.01)
+
+        def hu(a, b):
+            return I(np.minimum(a, b), np.maximum(a, b))
+
+        def parts(g1, J1, c1):
+            G, JJ, C = hu(g, g1), hu(J, J1), hu(c, c1)
+            q_ = s*(1-k2*JJ.sq())
             if 'extra' in o:
-                ex=s*o['extra']
-                return X0+ex+(2*F1-G)*G,Vi+ex-C.sq(),2*ap-JJ*(F1-G-C+e*k1),q_
-            return X0+(2*F1-G)*G,Vi-C.sq(),2*ap-JJ*(F1-G-C+e*k1),q_
-        def slope(T,J1):
-            D=(I(J1)-I(J))/h;return D+2*(hull((I(J)-1)/I(u0),(I(J1)-1)/I(u1)) if i else D)-T
+                ex = s*o['extra']
+                return X0+ex+(2*F1-G)*G, Vi+ex-C.sq(), 2*ap-JJ*(F1-G-C+e*k1), q_
+            return X0+(2*F1-G)*G, Vi-C.sq(), 2*ap-JJ*(F1-G-C+e*k1), q_
+
+        def slope(T, J1):
+            D = (I(J1)-I(J))/h
+            return D+2*(hull((I(J)-1)/I(u0), (I(J1)-1)/I(u1)) if i else D)-T
         for _ in range(9):
-            r1,r2,T,q_=parts(g1,J1,c1);A=(r1+I(L)*q_).l;C=(r2+I(L)*q_).l
-            Jn=1+(J-1+hf*mid(T))/(1+2*hf/u1);Jn=np.where(un,np.minimum(Jn,cap),Jn);w=(big(slope(T,Jn))+1e-12)*np.sqrt(s.h)*rL*f;e1,e2=w/la,w*la
-            if e>0 and u0>1.5:e1=e1+.3;e2=e2+.3
-            if e<0 and u0>.7:v=np.maximum(L*q_.l,0);e1=e1+v+.4*np.maximum(X0.l+S['a0']**2,0);e2=e2+v+.4*np.maximum(Vi.l,0)
-            B=e1-A;a=(B-4*g/u1)/(1+4*hf/u1);gn=g+hf*(np.maximum(a,B-4*g/u0) if i else B/5)+hf*1e-10;cn=c+hf*(e2-C+1e-10)
+            r1, r2, T, q_ = parts(g1, J1, c1)
+            A = (r1+I(L)*q_).l
+            C = (r2+I(L)*q_).l
+            Jn = 1+(J-1+hf*mid(T))/(1+2*hf/u1)
+            Jn = np.where(un, np.minimum(Jn, cap), Jn)
+            w = (big(slope(T, Jn))+1e-12)*np.sqrt(s.h)*rL*f
+            e1, e2 = w/la, w*la
+            if e > 0 and u0 > 1.5:
+                e1 = e1+.3
+                e2 = e2+.3
+            if e < 0 and u0 > .7:
+                v = np.maximum(L*q_.l, 0)
+                e1 = e1+v+.4*np.maximum(X0.l+S['a0']**2, 0)
+                e2 = e2+v+.4*np.maximum(Vi.l, 0)
+            B = e1-A
+            a = (B-4*g/u1)/(1+4*hf/u1)
+            gn = g+hf*(np.maximum(a, B-4*g/u0) if i else B/5)+hf*1e-10
+            cn = c+hf*(e2-C+1e-10)
             # The accepted end values must satisfy the matrix inequality on the whole cell.
-            r1,r2,T,q_=parts(gn,Jn,cn);D=(I(gn)-I(g))/h;r1=r1+D+4*(hull(I(g)/I(u0),I(gn)/I(u1)) if i else D);r2=r2+(I(cn)-I(c))/h
-            ok=positive(r1.l,r2.l,q_.l,(s*k2*I(big(slope(T,Jn))).sq()).h,L,un);g1,J1,c1=gn,Jn,cn
-            if (ok|~alive).all():break
-            f*=1.25
-        alive&=ok&(abs(c1)<1e4)&(abs(g1)<1e4);ds=[(a-b)/hf for a,b in zip((g1,J1,c1),(g,J,c))];g,J,c=[np.where(alive,v,0) for v in(g1,J1,c1)]
-        if not alive.any():break
-    return alive,g,J,c
-def ends(o,In,Out,L,un,vi,vo):
+            r1, r2, T, q_ = parts(gn, Jn, cn)
+            D = (I(gn)-I(g))/h
+            r1 = r1+D+4*(hull(I(g)/I(u0), I(gn)/I(u1)) if i else D)
+            r2 = r2+(I(cn)-I(c))/h
+            ok = positive(r1.l, r2.l, q_.l, (s*k2*I(big(slope(T, Jn))).sq()).h, L, un)
+            g1, J1, c1 = gn, Jn, cn
+            if (ok|~alive).all():
+                break
+            f *= 1.25
+        alive &= ok&(abs(c1) < 1e4)&(abs(g1) < 1e4)
+        ds = [(a-b)/hf for a, b in zip((g1, J1, c1), (g, J, c))]
+        g, J, c = [np.where(alive, v, 0) for v in (g1, J1, c1)]
+        if not alive.any():
+            break
+    return alive, g, J, c
+
+
+def ends(o, In, Out, L, un, vi, vo):
     """constant gam,J,c on the inner tail, constant gam,J,c on the outer one"""
-    t=In['tail'];g,J,c=vi;q_=t['s']*(1-o['k2']*I(J).sq());r=I(-2*t['cp'],0*t['cp'])+I(J)*(t['f']-I(g)-I(c)+t['k1'])
-    r1=(2*t['f']-I(g))*I(g)
-    r2=t['V']+2*o.get('shift',o['d']-2)*t['s']*t['rt']-I(c).sq()
+    t = In['tail']
+    g, J, c = vi
+    q_ = t['s']*(1-o['k2']*I(J).sq())
+    r = I(-2*t['cp'], 0*t['cp'])+I(J)*(t['f']-I(g)-I(c)+t['k1'])
+    r1 = (2*t['f']-I(g))*I(g)
+    r2 = t['V']+2*o.get('shift', o['d']-2)*t['s']*t['rt']-I(c).sq()
     if 'extra' in o:
-        r1=r1+t['s']*o['extra']
-        r2=r2+t['s']*o['extra']
-    a=positive(r1.l,r2.l,q_.l,(t['s']*o['k2']*I(big(r)).sq()).h,L,un)
-    # Outside A0>=BA*E-N*sigma/P and V>=BV*E-N*sigma/t. Both parts of the mixed term have opposite signs, so the larger one bounds it.
-    t=Out['tail'];g,J,c=vo;a_=I(Out['a0'])+I(g);px=I(big(a_))+2/I(Out['X'][-1]);E=t['E'];u=(t['BA']-(o['N']*t['s']/t['P']+px.sq())/E).l;v=(t['BV']-(o['N']*t['s']/t['t']+I(c).sq())/E).l
-    J_=I(np.maximum(J,0));z=E.sqrt();p1=(o['k0']*J_*(px+I(abs(c)))/z).h;p2=(2*t['s'].sqrt()/(t['P']*t['t']).sqrt()/z+t['R']*o['k0']*J_).h
+        r1 = r1+t['s']*o['extra']
+        r2 = r2+t['s']*o['extra']
+    a = positive(r1.l, r2.l, q_.l, (t['s']*o['k2']*I(big(r)).sq()).h, L, un)
+    # Outside A0>=BA*E-N*sigma/P and V>=BV*E-N*sigma/t. Both parts of the mixed term have opposite signs,
+    # so the larger one bounds it.
+    t = Out['tail']
+    g, J, c = vo
+    a_ = I(Out['a0'])+I(g)
+    px = I(big(a_))+2/I(Out['X'][-1])
+    E = t['E']
+    u = (t['BA']-(o['N']*t['s']/t['P']+px.sq())/E).l
+    v = (t['BV']-(o['N']*t['s']/t['t']+I(c).sq())/E).l
+    J_ = I(np.maximum(J, 0))
+    z = E.sqrt()
+    p1 = (o['k0']*J_*(px+I(abs(c)))/z).h
+    p2 = (2*t['s'].sqrt()/(t['P']*t['t']).sqrt()/z+t['R']*o['k0']*J_).h
     if 'extra' in o:
         # Flat only. Keep the surplus n(d-2-shift) in both diagonals.
-        if not (t['R'].l==0).all() or not (t['R'].h==0).all():raise Fail('flat tail')
-        base=I(((o['d']-2)/2)**2)+o['extra']
-        r1=t['BA']*E+base-o['N']/t['P']-px.sq()
-        r2=t['BV']*E+base+(2*o['shift']-o['N'])/t['t']-I(c).sq()
-        q_=1-o['k2']*I(J).sq()
+        if not (t['R'].l == 0).all() or not (t['R'].h == 0).all():
+            raise Fail('flat tail')
+        base = I(((o['d']-2)/2)**2)+o['extra']
+        r1 = t['BA']*E+base-o['N']/t['P']-px.sq()
+        r2 = t['BV']*E+base+(2*o['shift']-o['N'])/t['t']-I(c).sq()
+        q_ = 1-o['k2']*I(J).sq()
         # At sigma=k=1 the mixed entry is a difference of nonnegative terms.
-        signs=(J>=0)&(a_.h<0)&(c<0)&(t['BA'].l>0)&(t['BV'].l>0)
-        pos=o['k0']*I(J)*(px+I(abs(c)))
-        neg=2/(t['P']*t['t']).sqrt()
-        mix=I(np.maximum(pos.h,neg.h))
-        return a,signs&positive(r1.l,r2.l,q_.l,mix.sq().h,L,un)
-    m=(1-o['k2']*J_.sq())*(I(np.maximum(u,0)).sqrt()+I(np.maximum(v,0)).sqrt()).sq()
-    return a,(J>=0)&(a_.h<0)&(c<0)&(u>0)&(v>0)&(m.l>I(np.maximum(p1,p2)).sq().h)
-def axial(o,S):
+        signs = (J >= 0)&(a_.h < 0)&(c < 0)&(t['BA'].l > 0)&(t['BV'].l > 0)
+        pos = o['k0']*I(J)*(px+I(abs(c)))
+        neg = 2/(t['P']*t['t']).sqrt()
+        mix = I(np.maximum(pos.h, neg.h))
+        return a, signs&positive(r1.l, r2.l, q_.l, mix.sq().h, L, un)
+    m = (1-o['k2']*J_.sq())*(I(np.maximum(u, 0)).sqrt()+I(np.maximum(v, 0)).sqrt()).sq()
+    return a, (J >= 0)&(a_.h < 0)&(c < 0)&(u > 0)&(v > 0)&(m.l > I(np.maximum(p1, p2)).sq().h)
+
+
+def axial(o, S):
     """degree zero of u outside the ball: the first entry alone with L=0"""
-    X=S['X'];g=np.zeros(o['K']);al=np.ones(o['K'],bool);F1=S['F1'][0]
+    X = S['X']
+    g = np.zeros(o['K'])
+    al = np.ones(o['K'], bool)
+    F1 = S['F1'][0]
     for i in range(len(X)-1):
-        X0,h=S['X0'][i],S['h'][i];hf=float(h.h);u0,u1=X[i],X[i+1];g1=g+0.;f=1e-6;ex=.4*np.maximum(X0.l+S['a0']**2,0) if u0>.7 else 0
+        X0, h = S['X0'][i], S['h'][i]
+        hf = float(h.h)
+        u0, u1 = X[i], X[i+1]
+        g1 = g+0.
+        f = 1e-6
+        ex = .4*np.maximum(X0.l+S['a0']**2, 0) if u0 > .7 else 0
         for _ in range(9):
-            G=I(np.minimum(g,g1),np.maximum(g,g1));B=f+ex-(X0+(2*F1-G)*G).l;a=(B-4*g/u1)/(1+4*hf/u1);g1=g+hf*(np.maximum(a,B-4*g/u0) if i else B/5)
-            G=I(np.minimum(g,g1),np.maximum(g,g1));D=(I(g1)-I(g))/h;ok=(X0+(2*F1-G)*G+D+4*(hull(I(g)/I(u0),I(g1)/I(u1)) if i else D)).l>=0
-            if ok.all():break
-            f=f*4+1e-3
-        al&=ok&(abs(g1)<1e4);g=np.where(al,g1,0)
-    t=S['tail'];px=I(big(I(S['a0'])+I(g)))+2/I(X[-1]);return al&((t['BA']-(o['N']*t['s']/t['P']+px.sq())/t['E']).l>0)
-def singles(o,In,Out,node):
+            G = I(np.minimum(g, g1), np.maximum(g, g1))
+            B = f+ex-(X0+(2*F1-G)*G).l
+            a = (B-4*g/u1)/(1+4*hf/u1)
+            g1 = g+hf*(np.maximum(a, B-4*g/u0) if i else B/5)
+            G = I(np.minimum(g, g1), np.maximum(g, g1))
+            D = (I(g1)-I(g))/h
+            ok = (X0+(2*F1-G)*G+D+4*(hull(I(g)/I(u0), I(g1)/I(u1)) if i else D)).l >= 0
+            if ok.all():
+                break
+            f = f*4+1e-3
+        al &= ok&(abs(g1) < 1e4)
+        g = np.where(al, g1, 0)
+    t = S['tail']
+    px = I(big(I(S['a0'])+I(g)))+2/I(X[-1])
+    return al&((t['BA']-(o['N']*t['s']/t['P']+px.sq())/t['E']).l > 0)
+
+
+def singles(o, In, Out, node):
     """(R0), (R1), (R2) by inward barriers"""
-    d,N,K=o['d'],o['N'],o['K'];pos=lambda v:I(np.maximum(v.l,0),np.maximum(v.h,0));ex=lambda r:pos(r-(d/2.+1)).sq();hl=lambda v:I(np.array([w.l for w in v]),np.array([w.h for w in v]))
-    res={};mar={};one=lambda F:I(np.ones_like(F.l));ti,to=In['tail'],Out['tail'];rt=1/to['t']
-    for nm,f,u1 in(('R0',lambda s,r:0*s,0*rt),('R1',lambda s,r:s*(N-2*r),2*rt*to['s']),('R2',lambda s,r:s*(2*d-4*r-ex(r)),(4*rt+ex(rt))*to['s'])):
-        ok=((ti['V']+f(ti['s'],ti['rt'])).l>=0)&((to['BV']-(N*to['s']*rt+u1)/to['E']).l>0);F=Out['V']+f(Out['s'],Out['rt'])
-        pr,g1=barrier(one(F)[::-1],None,F[::-1],hl(Out['h'][::-1]),np.zeros(K),nm);F=In['V']+f(In['s'],In['rt']);ns=int(np.searchsorted(In['X'],node)) if nm=='R0' else 0
-        pl,g2=barrier(one(F)[ns:][::-1],None,F[ns:][::-1],hl(In['h'][ns:][::-1]),np.zeros(K),nm)
-        if ns:pr,g3=barrier(one(F)[:ns],None,F[:ns],hl(In['h'][:ns]),pr,nm);res[nm]=ok&g1&g2&g3
-        else:res[nm]=ok&g1&g2&(DN(pl+pr)>0);mar[nm]=pl+pr
-    return res,mar
-def run2(d,Re,par,node,h,sub,nmax):
-    o,In,Out=coefficients(d,Re,par,h,sub);res,mar=singles(o,In,Out,node);res['R0']&=axial(o,Out);In,Out=coarse(In,sub),coarse(Out,sub)
-    n=np.arange(1,nmax+1)[:,None];L=(n*(n+d-2)).astype(float);un=n==nmax;a,b=starts(o,(In,Out),L);c=a-.43*(a+b)
-    A,B=sweep(o,In,L,un,c),sweep(o,Out,L,un,-c);x,y=ends(o,In,Out,L,un,A[1:],B[1:])
-    res['pairs']=(A[0]&x&B[0]&y).all(0);bad=[(k,(n[~v.all(1),0]).tolist()) for k,v in(('in',A[0]),('in end',A[0]<=x),('out',B[0]),('out end',B[0]<=y)) if not v.all()]
-    return res,mar,bad
+    d, N, K = o['d'], o['N'], o['K']
+
+    def pos(v):
+        return I(np.maximum(v.l, 0), np.maximum(v.h, 0))
+
+    def ex(r):
+        return pos(r-(d/2.+1)).sq()
+
+    def hl(v):
+        return I(np.array([w.l for w in v]), np.array([w.h for w in v]))
+    res = {}
+    mar = {}
+
+    def one(F):
+        return I(np.ones_like(F.l))
+    ti, to = In['tail'], Out['tail']
+    rt = 1/to['t']
+    for nm, f, u1 in (('R0', lambda s, r: 0*s, 0*rt), ('R1', lambda s, r: s*(N-2*r), 2*rt*to['s']),
+                      ('R2', lambda s, r: s*(2*d-4*r-ex(r)), (4*rt+ex(rt))*to['s'])):
+        ok = ((ti['V']+f(ti['s'], ti['rt'])).l >= 0)&((to['BV']-(N*to['s']*rt+u1)/to['E']).l > 0)
+        F = Out['V']+f(Out['s'], Out['rt'])
+        pr, g1 = barrier(one(F)[::-1], None, F[::-1], hl(Out['h'][::-1]), np.zeros(K), nm)
+        F = In['V']+f(In['s'], In['rt'])
+        ns = int(np.searchsorted(In['X'], node)) if nm == 'R0' else 0
+        pl, g2 = barrier(one(F)[ns:][::-1], None, F[ns:][::-1], hl(In['h'][ns:][::-1]), np.zeros(K), nm)
+        if ns:
+            pr, g3 = barrier(one(F)[:ns], None, F[:ns], hl(In['h'][:ns]), pr, nm)
+            res[nm] = ok&g1&g2&g3
+        else:
+            res[nm] = ok&g1&g2&(DN(pl+pr) > 0)
+            mar[nm] = pl+pr
+    return res, mar
+
+
+def run2(d, Re, par, node, h, sub, nmax):
+    o, In, Out = coefficients(d, Re, par, h, sub)
+    res, mar = singles(o, In, Out, node)
+    res['R0'] &= axial(o, Out)
+    In, Out = coarse(In, sub), coarse(Out, sub)
+    n = np.arange(1, nmax+1)[:, None]
+    L = (n*(n+d-2)).astype(float)
+    un = n == nmax
+    a, b = starts(o, (In, Out), L)
+    c = a-.43*(a+b)
+    A, B = sweep(o, In, L, un, c), sweep(o, Out, L, un, -c)
+    x, y = ends(o, In, Out, L, un, A[1:], B[1:])
+    res['pairs'] = (A[0]&x&B[0]&y).all(0)
+    bad = [(k, (n[~v.all(1), 0]).tolist())
+           for k, v in (('in', A[0]), ('in end', A[0] <= x), ('out', B[0]), ('out end', B[0] <= y)) if not v.all()]
+    return res, mar, bad
+
 
 # d R0 R1 mesh step node | b c a0 M v- v+ c0 w- w+ m- m+ q- q+ a1. A negative step is a step in R^2.
-TABLE="""
+TABLE = """
 4 0 0.5 300 0.04 0.374 3.0351 5.9767 0.7499 3.8319 1.1245 0.1729 0.7417 0.083 0.2594 0 0.2294 1.2982 0.3498 0.052
 4 0.5 1 300 0.04 0.378 2.8999 6.1377 0.7313 3.8319 1.1908 0.1318 0.8828 0.0673 0.2413 0.8695 0.2239 1.7134 0.0906 0.052
 4 1 2 300 0.04 0.399 3.5 5.5 1 3.8 0.94 0.2 0.7 0.13 0.28 0 0.1 0 0 0
@@ -671,7 +1265,7 @@ TABLE="""
 """
 # The same columns up to the node, for the second method. Each dimension has one line of weights:
 # M, Yi at the other knots, p at the other knots, Yo at the other knots, g2 at all knots but the last, (beta-1)/y0.
-FREE="""
+FREE = """
 15 0 0.25 4800 -0.0004 0.3
 15 0.25 0.5 3600 -0.0012 0.3
 15 0.5 1 2400 -0.004 0.3
@@ -680,73 +1274,131 @@ FREE="""
 17 1.05 1.15 4800 -0.004 0.3
 17 1.15 1.4 3600 -0.007 0.3
 """
-WEIGHTS={15:"3.076 0.9867 0.8978 0.8125 0.7573 0.7700 0.7758 0.3906 0.4051 1.0846 1.3115 1.5682 1.8639 1.3072 1.8434 1.3473 0.7598 0.2690 0.8952 0.7283 0.5225 0.2931 0.1553 0.1144 0.1365 0.1439 6.0191 4.4820 6.0262 4.2822 2.8631 1.6049 0.9508 0.5763 0.8352",
-    16:"3.084 0.9700 0.8490 0.7433 0.6697 0.7084 0.7384 0.3264 0.4400 1.1633 1.2415 1.6166 1.9007 1.8698 1.6872 1.4048 0.7319 0.1938 0.8842 0.7012 0.4788 0.2528 0.1317 0.1161 0.1465 0.1096 4.7734 4.9757 4.8932 3.4417 2.6367 1.6554 0.7183 0.5405 0.7698",
-    17:"3.073 0.9577 0.8155 0.7003 0.6279 0.7057 0.8599 0.2798 0.2400 1.0457 1.2278 1.4799 2.0809 1.2833 1.6195 1.1539 0.6337 0.1801 0.8874 0.6996 0.4742 0.2409 0.1296 0.1133 0.1349 0.1475 5.9737 3.6734 5.0588 3.8655 2.1119 1.4994 1.0206 0.6514 0.7473"}
-SUB=4                          # coefficient cells per sweep cell
-NMAX={15:40,16:60,17:60}       # first degree of the uniform inequality
+WEIGHTS = {15: "3.076 0.9867 0.8978 0.8125 0.7573 0.7700 0.7758 0.3906 0.4051 1.0846 1.3115 1.5682 1.8639 1.3072 1.8434 1.3473 0.7598 0.2690 0.8952 0.7283 0.5225 0.2931 0.1553 0.1144 0.1365 0.1439 6.0191 4.4820 6.0262 4.2822 2.8631 1.6049 0.9508 0.5763 0.8352",
+    16: "3.084 0.9700 0.8490 0.7433 0.6697 0.7084 0.7384 0.3264 0.4400 1.1633 1.2415 1.6166 1.9007 1.8698 1.6872 1.4048 0.7319 0.1938 0.8842 0.7012 0.4788 0.2528 0.1317 0.1161 0.1465 0.1096 4.7734 4.9757 4.8932 3.4417 2.6367 1.6554 0.7183 0.5405 0.7698",
+    17: "3.073 0.9577 0.8155 0.7003 0.6279 0.7057 0.8599 0.2798 0.2400 1.0457 1.2278 1.4799 2.0809 1.2833 1.6195 1.1539 0.6337 0.1801 0.8874 0.6996 0.4742 0.2409 0.1296 0.1133 0.1349 0.1475 5.9737 3.6734 5.0588 3.8655 2.1119 1.4994 1.0206 0.6514 0.7473"}
+SUB = 4                          # coefficient cells per sweep cell
+NMAX = {15: 40, 16: 60, 17: 60}       # first degree of the uniform inequality
+
+
 def rows():
-    T=[w.split() for w in TABLE.strip().splitlines()];F=[w.split() for w in FREE.strip().splitlines()]
-    return sorted([w+WEIGHTS[int(w[0])].split() for w in F]+T,key=lambda w:int(w[0]))    # stable, so FREE comes first
+    T = [w.split() for w in TABLE.strip().splitlines()]
+    F = [w.split() for w in FREE.strip().splitlines()]
+    return sorted([w+WEIGHTS[int(w[0])].split() for w in F]+T, key=lambda w: int(w[0]))    # stable, so FREE comes first
+
+
 def grid(w):
-    A,B,s=float(w[1]),float(w[2]),float(w[4]);up=lambda x:np.ceil(x*2**20)/2**20
-    if s>0:n=int(np.ceil((B-A)/s-1e-9));g=A+(B-A)*np.arange(n+1)/n
-    else:n=int(np.ceil((B*B-A*A)/-s-1e-9));g=np.sqrt(A*A+(B*B-A*A)*np.arange(n+1)/n)
-    g=up(g);g[0]=up(A);g[-1]=up(B)
+    A, B, s = float(w[1]), float(w[2]), float(w[4])
+
+    def up(x):
+        return np.ceil(x*2**20)/2**20
+    if s > 0:
+        n = int(np.ceil((B-A)/s-1e-9))
+        g = A+(B-A)*np.arange(n+1)/n
+    else:
+        n = int(np.ceil((B*B-A*A)/-s-1e-9))
+        g = np.sqrt(A*A+(B*B-A*A)*np.arange(n+1)/n)
+    g = up(g)
+    g[0] = up(A)
+    g[-1] = up(B)
     # Interior joins use the same rounding on both sides. The leftmost
     # positive endpoint must be rounded down to cover the stated radius.
-    if w[1]=={16:'0.8',17:'1.05',18:'1.45',19:'1.6',20:'1.95'}.get(int(w[0])):
-        g[0]=np.floor(A*2**20)/2**20
+    if w[1] == {16: '0.8', 17: '1.05', 18: '1.45', 19: '1.6', 20: '1.95'}.get(int(w[0])):
+        g[0] = np.floor(A*2**20)/2**20
     return g
+
+
 def job(a):
-    i,d,g,h,w=a;np.seterr(all='ignore')
+    i, d, g, h, w = a
+    np.seterr(all='ignore')
     try:
-        if len(w)==41:r,m,_=run2(d,g,w[6:],float(w[5]),1/h,SUB,NMAX[int(w[0])])
-        else:r,m=run(d,g,w[6:],float(w[5]),1/h,min(.9,.42+.05*float(w[2])))
-        ok=np.logical_and.reduce([v for v in r.values()])
-        return i,g,h,ok,{k:float(np.min(np.where(r[k],m[k],np.inf))) for k in r if k in m}
-    except (Fail,ValueError) as e:return i,g,h,np.zeros(len(g)-1,bool),{}
+        if len(w) == 41:
+            r, m, _ = run2(d, g, w[6:], float(w[5]), 1/h, SUB, NMAX[int(w[0])])
+        else:
+            r, m = run(d, g, w[6:], float(w[5]), 1/h, min(.9, .42+.05*float(w[2])))
+        ok = np.logical_and.reduce([v for v in r.values()])
+        return i, g, h, ok, {k: float(np.min(np.where(r[k], m[k], np.inf))) for k in r if k in m}
+    except (Fail, ValueError):
+        return i, g, h, np.zeros(len(g)-1, bool), {}
+
+
 def main(arg):
     from multiprocessing import Pool
-    T=rows();quick='quick' in arg;arg=[a for a in arg if a not in ('quick','--progress')];J=[];t=time.time()
-    for i,w in enumerate(T):
-        k=sum(v[0]==w[0] for v in T[:i])
-        if arg and not any(a==w[0] or (':' in a and a.split(':')[0]==w[0] and int(a.split(':')[1].split('-')[0])<=k<int(a.split('-')[1])) for a in arg):continue
-        g=grid(w);h=int(w[3]);n=1 if quick else 8 if len(w)==41 else 16
-        if not (np.diff(g)>0).all():sys.exit('non-increasing radius mesh')
-        if k and grid(T[i-1])[-1]!=g[0]:sys.exit('gap in radius mesh')
-        J+=[(i,int(w[0]),g[j:j+n+1],h,w) for j in range(0,1 if quick else len(g)-1,n)]
-    J.sort(key=lambda a:-a[3]);done={};cells={};bad=[]
-    if not J:sys.exit('no such rows')
+    T = rows()
+    quick = 'quick' in arg
+    arg = [a for a in arg if a not in ('quick', '--progress')]
+    J = []
+    t = time.time()
+    for i, w in enumerate(T):
+        k = sum(v[0] == w[0] for v in T[:i])
+        if arg and not any(a == w[0] or (':' in a and a.split(':')[0] == w[0] and int(a.split(':')[1].split('-')[0])
+                                         <= k < int(a.split('-')[1])) for a in arg):
+            continue
+        g = grid(w)
+        h = int(w[3])
+        n = 1 if quick else 8 if len(w) == 41 else 16
+        if not (np.diff(g) > 0).all():
+            sys.exit('non-increasing radius mesh')
+        if k and grid(T[i-1])[-1] != g[0]:
+            sys.exit('gap in radius mesh')
+        J += [(i, int(w[0]), g[j:j+n+1], h, w) for j in range(0, 1 if quick else len(g)-1, n)]
+    J.sort(key=lambda a: -a[3])
+    done = {}
+    cells = {}
+    bad = []
+    if not J:
+        sys.exit('no such rows')
     with Pool() as P:
         for lev in range(3):
-            nxt=[]
-            for i,g,h,ok,m in P.imap_unordered(job,J,chunksize=1):
-                cells[i]=cells.get(i,0)+int(ok.sum())
-                if '--progress' in sys.argv and sum(cells.values())//500>(sum(cells.values())-int(ok.sum()))//500:
-                    print('accepted',sum(cells.values()),flush=True)
-                for k,v in m.items():done.setdefault(i,{})[k]=min(v,done.get(i,{}).get(k,np.inf))
-                for j in np.flatnonzero(~ok):nxt.append((i,int(T[i][0]),np.array([g[j],(g[j]+g[j+1])/2,g[j+1]]),int(h*1.6),T[i]))
-            J=nxt
-            if not J:break
-        bad=J
+            nxt = []
+            for i, g, h, ok, m in P.imap_unordered(job, J, chunksize=1):
+                cells[i] = cells.get(i, 0)+int(ok.sum())
+                if '--progress' in sys.argv and sum(cells.values())//500 > (sum(cells.values())-int(ok.sum()))//500:
+                    print('accepted', sum(cells.values()), flush=True)
+                for k, v in m.items():
+                    done.setdefault(i, {})[k] = min(v, done.get(i, {}).get(k, np.inf))
+                for j in np.flatnonzero(~ok):
+                    nxt.append((i, int(T[i][0]), np.array([g[j], (g[j]+g[j+1])/2, g[j+1]]), int(h*1.6), T[i]))
+            J = nxt
+            if not J:
+                break
+        bad = J
         for i in sorted(cells):
-            w=T[i];print('d=%s  %s<=R<=%s  cells %d  least margins '%(w[0],w[1],w[2],cells[i])+'  '.join('%s %.10g'%(k,v) for k,v in done.get(i,{}).items() if k!='R0')+('  OPEN %d'%sum(b[0]==i for b in bad) if any(b[0]==i for b in bad) else ''))
+            w = T[i]
+            print('d=%s  %s<=R<=%s  cells %d  least margins ' % (w[0], w[1], w[2], cells[i])
+                  + '  '.join('%s %.10g' % (k, v) for k, v in done.get(i, {}).items() if k != 'R0')
+                  + ('  OPEN %d' % sum(b[0] == i for b in bad) if any(b[0] == i for b in bad) else ''))
         if quick:
             # controls that must fail: a height above one, a doubled exterior constant, and a deformed transverse weight
-            w=next(v for v in T if v[0]=='6');z=next(v for v in T if v[0]=='14');g=np.array([.5,.505]);C=[]
-            u=list(w);u[9]='2.9';C.append((0,6,g,300,u));u=list(w);u[7]=repr(2*float(w[7]));C.append((1,6,g,300,u));u=list(z);u[10]='-50';C.append((2,14,np.array([0.,.01]),2400,u))
-            u=list(next(v for v in T if len(v)==41));u[0]='17';C.append((3,17,np.array([0.,.01]),2400,u))    # the weights of dimension 15 in dimension 17
-            for i,_,_,ok,_ in P.imap(job,C):
-                print('control',i+1,'fails as required' if not ok.any() else 'PASSED, ERROR');bad+=[i] if ok.any() else []
-    print('PASS' if not bad else 'FAIL','%.0f s'%(time.time()-t));sys.exit(bool(bad))
+            w = next(v for v in T if v[0] == '6')
+            z = next(v for v in T if v[0] == '14')
+            g = np.array([.5, .505])
+            C = []
+            u = list(w)
+            u[9] = '2.9'
+            C.append((0, 6, g, 300, u))
+            u = list(w)
+            u[7] = repr(2*float(w[7]))
+            C.append((1, 6, g, 300, u))
+            u = list(z)
+            u[10] = '-50'
+            C.append((2, 14, np.array([0., .01]), 2400, u))
+            u = list(next(v for v in T if len(v) == 41))
+            u[0] = '17'
+            C.append((3, 17, np.array([0., .01]), 2400, u))    # the weights of dimension 15 in dimension 17
+            for i, _, _, ok, _ in P.imap(job, C):
+                print('control', i+1, 'fails as required' if not ok.any() else 'PASSED, ERROR')
+                bad += [i] if ok.any() else []
+    print('PASS' if not bad else 'FAIL', '%.0f s' % (time.time()-t))
+    sys.exit(bool(bad))
 
 
 # M, the Hermite ordinates for Y_i, P_0, Y_o and G, then beta_0.
 # The original rank5 data also cover ranks six and seven by Lemma 6.4 of every-index.tex.
-RANK5="""
+RANK5 = """
 3.055000 0.900157 0.779922 0.691163 0.632125 0.616742 0.731926 0.335792 0.439844 1.173934 1.343775 1.622685 1.868642 1.800825 1.624156 1.352298 0.704712 0.186906 0.796610 0.607236 0.414498 0.226004 0.130828 0.119727 0.145165 0.168677 4.774184 5.008102 4.961959 3.601585 2.504088 1.581404 0.756926 0.519194 0.717881
 """.split()
+
 
 def rank5(mesh=4800, last=190, shift=10):
     """Single flat endpoint. Use L=n(n+shift) in the square and keep
@@ -754,30 +1406,31 @@ def rank5(mesh=4800, last=190, shift=10):
     nonnegative surplus at its lower endpoint, not L.
     """
     np.seterr(all='ignore')
-    start=time.time()
-    o,inner,outer=coefficients(16,np.array([0.,0.]),RANK5,1/mesh,SUB)
-    scalar,margin=singles(o,inner,outer,.3)
-    scalar['axial']=axial(o,outer)
-    print('scalar',scalar,'trace bounds',margin,flush=True)
-    inner,outer=coarse(inner,SUB),coarse(outer,SUB)
-    n=np.arange(1,last+1)[:,None]
-    uniform=n==last
-    L=(n*(n+shift)).astype(float)
-    o.update(shift=shift,extra=n*(14-shift))
-    a,b=starts(o,(inner,outer),L)
-    c=a-.43*(a+b)
-    vi=sweep(o,inner,L,uniform,c)
-    vo=sweep(o,outer,L,uniform,-c)
-    ti,to=ends(o,inner,outer,L,uniform,vi[1:],vo[1:])
-    tests={'inside':vi[0], 'outside':vo[0], 'inner tail':ti, 'outer tail':to}
-    for name,valid in tests.items():
-        print(name,'failed degrees',n[~valid].tolist(),flush=True)
-    passed=all(v.all() for v in [*scalar.values(),*tests.values()])
-    print('PASS' if passed else 'FAIL','flat d=16, mesh',mesh,'last',last,'shift',shift,
-          '%.0f s'%(time.time()-start))
+    start = time.time()
+    o, inner, outer = coefficients(16, np.array([0., 0.]), RANK5, 1/mesh, SUB)
+    scalar, margin = singles(o, inner, outer, .3)
+    scalar['axial'] = axial(o, outer)
+    print('scalar', scalar, 'trace bounds', margin, flush=True)
+    inner, outer = coarse(inner, SUB), coarse(outer, SUB)
+    n = np.arange(1, last+1)[:, None]
+    uniform = n == last
+    L = (n*(n+shift)).astype(float)
+    o.update(shift=shift, extra=n*(14-shift))
+    a, b = starts(o, (inner, outer), L)
+    c = a-.43*(a+b)
+    vi = sweep(o, inner, L, uniform, c)
+    vo = sweep(o, outer, L, uniform, -c)
+    ti, to = ends(o, inner, outer, L, uniform, vi[1:], vo[1:])
+    tests = {'inside': vi[0], 'outside': vo[0], 'inner tail': ti, 'outer tail': to}
+    for name, valid in tests.items():
+        print(name, 'failed degrees', n[~valid].tolist(), flush=True)
+    passed = all(v.all() for v in [*scalar.values(), *tests.values()])
+    print('PASS' if passed else 'FAIL', 'flat d=16, mesh', mesh, 'last', last, 'shift', shift,
+          '%.0f s' % (time.time()-start))
     return passed
 
-if __name__=='__main__':
+
+if __name__ == '__main__':
     # Keep rank5 as an alias for earlier verification records.
     if sys.argv[1:] in (['rank5'], ['rank7']):
         sys.exit(not rank5())

@@ -6,6 +6,7 @@ for Theorem 4.5, and the proposed 11/5 extension with shift pi/area and square w
 3*pi/area (Riesz input) and 10*pi/(3*area) (bridge input).
 """
 from math import factorial
+
 from flint import arb, ctx
 
 if not __debug__:
@@ -82,7 +83,7 @@ def certify_unconditional():
     n = p-1
     m = moment(arb(1))-moment(arb(0))
     loss = 2*n/arb('0.519')+m/arb('0.8')
-    print('P,N,M, P-loss:', p,n,m,p-loss)
+    print('P,N,M, P-loss:', p, n, m, p-loss)
     assert p-loss > arb('0.256')
     assert 3*p/2 - 12*m > arb('.5')
     assert (p-loss)*47/24 > arb('.5')
@@ -95,8 +96,9 @@ certify_unconditional()
 
 def rational_cross_check():
     """Second proof of the scalar estimates. Only exact rational operations."""
-    import sympy as sp
     from math import comb
+
+    import sympy as sp
 
     t = sp.Symbol('t')
     b, k, lam = map(sp.Rational, ['.6', '.519', '.57'])
@@ -201,37 +203,37 @@ def higher_planar_power(square=False):
     one = arb(1)
     if square:
         B = arb(94)/25
-        for s in (B,arb(24)):
+        for s in (B, arb(24)):
             gap = mass(one)*B*(2-r*B/s)-s*low_cost(one)
             print('Square Riesz range', s, gap)
             assert gap > arb('6.16')
         bridge_square()
         assert tail_cost(28, one)-28*low_cost(one) > arb('6.67')
         assert tail_cost(150, one)-150*low_cost(one) > arb('7.21')
-        ends = [24,150]
-        rows = [(150,250,25,245), (250,None,0,266)]
+        ends = [24, 150]
+        rows = [(150, 250, 25, 245), (250, None, 0, 266)]
     else:
         cutoff = arb(57)/10
         assert (m-1)*(cutoff/3)**m > 1
         cold = cutoff*(1-r*(cutoff/3)**m).exp()
-        rectangles = sum(f((1+arb(i)/10)/3)/10 for i in range(1,48))
+        rectangles = sum(f((1+arb(i)/10)/3)/10 for i in range(1, 48))
         assert cold < arb('1.66') and rectangles > arb('2.36')
         print('11/5 cold bounds', cold, rectangles)
-        ends = [3,100]
-        rows = [(100,800,30,247), (800,1600,20,273),
-                (1600,5600,14,291), (5600,None,0,322)]
+        ends = [3, 100]
+        rows = [(100, 800, 30, 247), (800, 1600, 20, 273),
+                (1600, 5600, 14, 291), (5600, None, 0, 322)]
     for s in ends:
         gap = tail_cost(s, one)-s*low_cost(one)
         print('Direct', m, s, gap)
         assert gap > arb('6.32' if square else '2.26')
-    for lo,hi,u,w in rows:
-        u,w = arb(u)/100,arb(w)/100
+    for lo, hi, u, w in rows:
+        u, w = arb(u)/100, arb(w)/100
         p = mass(one)-mass(w)
         mean = (reciprocal_moment(one)-reciprocal_moment(w))/p
         slack = p-2*(mass(one)-mass(u))/k-(low_cost(one)-low_cost(u))*mean/c
         assert slack > arb('.0006')
-        for s in ([lo,hi] if hi else [lo]):
-            gap = tail_cost(s,w)-s*low_cost(u)
+        for s in ([lo, hi] if hi else [lo]):
+            gap = tail_cost(s, w)-s*low_cost(u)
             print('Split', m, lo, s, slack, gap)
             assert gap > arb('7.31' if square else '2.09')
         if hi is None:

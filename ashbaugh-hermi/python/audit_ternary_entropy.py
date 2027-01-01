@@ -1,6 +1,7 @@
 """Codex. Construct the ternary linear code and compare all projected ranks."""
 from itertools import product
-from audit_projective_parity import points, lines
+
+from audit_projective_parity import lines, points
 
 
 def reduce_rows(rows):

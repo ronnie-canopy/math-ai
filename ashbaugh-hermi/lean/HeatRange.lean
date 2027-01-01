@@ -3,6 +3,11 @@ import Mathlib.Analysis.Convex.Deriv
 import Mathlib.Analysis.Convex.Jensen
 import Mathlib.Tactic
 
+/-!
+Prepared for Lotfi Hermi by Codex. Interpolation between two heat times, for the heat comparisons in Section 3 of
+tex/eigenvalue-mean-shifts.tex. Curvature bounds and positive gaps at both ends are hypotheses.
+-/
+
 namespace HeatRange
 open Set
 

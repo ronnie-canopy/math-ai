@@ -4,7 +4,7 @@ Python with python-flint and SciPy. SciPy only proposes brackets.
 The project check is separate from this proof.
 """
 from flint import arb, ctx
-from scipy.special import jnp_zeros, jn_zeros
+from scipy.special import jn_zeros, jnp_zeros
 
 if not __debug__:
     raise RuntimeError("Run with assertions enabled")
@@ -50,8 +50,8 @@ def verify():
     assert 1/(pi*T).sqrt() < arb('9.41')
     assert 1-c*13**2/(13**2-G) > arb('.31')
     assert 2*(-arb('.0324')*200).exp() < arb('.01')
-    for k in (15,16):
-        pair = sum((-arb('1.5')*j*j*T).exp() for j in (k-2,k))/2
+    for k in (15, 16):
+        pair = sum((-arb('1.5')*j*j*T).exp() for j in (k-2, k))/2
         assert (1-arb('.30')*pair)/(pi*T).sqrt() < c*(k-1)-arb('.91')
     assert 2*G*(1-theta)+arb('1.41')-c < target
     for j in range(1, 15):

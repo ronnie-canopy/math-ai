@@ -60,7 +60,8 @@ def disk(top=13, radial=20):
 
 
 def disk_saving(data, nu, a):
-    """Free action minus cost, per unit time, for the unit disk. In the rotating frame the problem does not depend on time."""
+    """Free action minus cost, per unit time, for the unit disk.
+    In the rotating frame the problem does not depend on time."""
     E, spins, X = data
     return E.min() - np.linalg.eigvals(np.diag(E + 1j * nu * spins) - a * nu**2 / 2 * X).real.min()
 
@@ -102,7 +103,8 @@ def circle():
 
 
 def taut(a, half):
-    """min of the mean of |h'|^2 / 4 over paths with |h - a sin s| <= half. The slope a cos s is clipped at a level m."""
+    """min of the mean of |h'|^2 / 4 over paths with |h - a sin s| <= half.
+    The slope a cos s is clipped at a level m."""
     if a <= half:
         return 0.0
     m = brentq(lambda v: np.sqrt(a * a - v * v) - v * np.arccos(v / a) - half, 0, a)
@@ -111,7 +113,8 @@ def taut(a, half):
 
 
 def positive_rate(a, nu, n):
-    """Growth rate of the killed heat flow in (b, b+1), b = a sin(nu s). Gaussian steps with exact crossing factors for each wall."""
+    """Growth rate of the killed heat flow in (b, b+1), b = a sin(nu s).
+    Gaussian steps with exact crossing factors for each wall."""
     h = 1 / n
     y = (np.arange(n) + 0.5) * h
     period = 2 * np.pi / nu
@@ -179,5 +182,6 @@ if __name__ == "__main__":
     print("interval shaken by a sin(nu s): a, nu, cost / nu^2, mesh change / nu^2, string / nu^2")
     for a, nu, cost, change, tight in string():
         print(f"  {a:g} {nu:4g}  {cost / nu**2:.5f}  {change / nu**2:.5f}  {tight / nu**2:.5f}")
-    print("rectangle saving / disk saving at equal area: smallest {:.4f} at nu {}, a {}, aspect {}".format(*isoperimetric()))
+    print("rectangle saving / disk saving at equal area: smallest {:.4f} at nu {}, a {}, aspect {}".format(
+        *isoperimetric()))
     print("PASS")

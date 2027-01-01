@@ -39,7 +39,9 @@ def bessel(nu, count):
 def lower(d, s, omega, radius, h):
     u = s * omega
     var = 1 / (2 * omega * np.tanh(u))
-    logp = lambda r: (np.log(2) + (d - 1) * np.log(r) - r * r / (2 * var) - d / 2 * np.log(2 * var) - gammaln(d / 2))
+
+    def logp(r):
+        return (np.log(2) + (d - 1) * np.log(r) - r * r / (2 * var) - d / 2 * np.log(2 * var) - gammaln(d / 2))
     q = np.pi / h
     a = quad(lambda r: np.sin(q * (radius - r))**2 * np.exp(logp(r)), radius - h, radius)[0]
     e = quad(lambda r: (q**2 * np.cos(q * (radius - r))**2

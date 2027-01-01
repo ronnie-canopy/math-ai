@@ -1,11 +1,12 @@
 """Codex. Gaussian half-line limit and moving interval diagnostics."""
 from math import log, pi, sqrt
+
 import numpy as np
-from scipy.special import roots_legendre
-from scipy.signal import fftconvolve
-from scipy.optimize import brentq
-from scipy.integrate import quad
 from check_large_shakes import positive_rate, taut
+from scipy.integrate import quad
+from scipy.optimize import brentq
+from scipy.signal import fftconvolve
+from scipy.special import roots_legendre
 
 
 def crossing(c, n, end):

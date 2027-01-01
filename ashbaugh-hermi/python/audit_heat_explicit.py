@@ -23,7 +23,7 @@ def bracket(y):
     ql, qu = 1/eu, 1/el
     a, b = log_bounds(Q(2))
     l, h = log_bounds(y/8)
-    base = y/3+Q(1,2)-y*y/45
+    base = y/3+Q(1, 2)-y*y/45
     # -q/(1-q) <= log(1-q) <= -q
     lo = base-(5*b+h)/2-qu/(1-qu)
     hi = base-(5*a+l)/2-ql+2*y/(el-1)**2
@@ -31,11 +31,11 @@ def bracket(y):
 
 
 def run():
-    y = Q(25,12)
+    y = Q(25, 12)
     assert 4*y**4+66*y**3+333*y**2+8208*y < 19440
-    assert Q(1,3)-1/(2*y)-2*y/45 == Q(1,1350)
-    assert log_bounds(Q(2))[1] < Q(694,1000)
-    for t, sign in [('8.1328170201',1),('8.1328170202',-1)]:
+    assert Q(1, 3)-1/(2*y)-2*y/45 == Q(1, 1350)
+    assert log_bounds(Q(2))[1] < Q(694, 1000)
+    for t, sign in [('8.1328170201', 1), ('8.1328170202', -1)]:
         lo, hi = bracket(Q(t))
         assert lo <= hi and (lo > 0 if sign == 1 else hi < 0)
         print(t, 'sign certified; approximate bounds', float(lo), float(hi))

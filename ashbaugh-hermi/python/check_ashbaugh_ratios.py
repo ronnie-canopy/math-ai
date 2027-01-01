@@ -6,7 +6,8 @@ summarize margins after certification. No data files or internet required.
 from fractions import Fraction as Q
 from math import ceil, floor
 
-from flint import arb as R, ctx
+from flint import arb as R
+from flint import ctx
 
 if not __debug__:
     raise RuntimeError("This certificate requires assertions.")
@@ -229,7 +230,9 @@ def buckling_threshold(stop=400):
 
 def exact_threshold():
     """Section 8. Four brackets and one polynomial in order and degree."""
-    from flint import fmpq as Rat, fmpq_poly as Poly, fmpq_mpoly_ctx
+    from flint import fmpq as Rat
+    from flint import fmpq_mpoly_ctx
+    from flint import fmpq_poly as Poly
 
     bound = Q(4)
     for j in (4, 3, 2):
@@ -295,7 +298,7 @@ def exact_threshold():
     a, b = Q(K[17], 100), Q(K[19]+1, 100)
     w = Q(25, 65)
     upper = (w*endpoint(25, b, 15)+(1-w)*endpoint(27, b, 15)
-             -endpoint(26, a, 0)-Q(30, 65))
+             - endpoint(26, a, 0)-Q(30, 65))
     assert upper < -Q(8, 1000)
     assert K[19]-K[17]-1 > 3000
     assert Q(K[19]+1-K[17], 1800) < Q(32, 19)
@@ -322,6 +325,7 @@ def long_domains():
     assert 504/h**4+1056/(h*length)**2+3960/length**4 < 2171
     assert R("4.32")*(R("500.5")+2*pi**4/diameter**2) > 2173
     # F_p(B) from sign changes of the clamped characteristic functions
+
     def sign(k, n, p):
         if p == 2:
             return R(k).bessel_j(n+1)
@@ -481,7 +485,8 @@ def sum_every_dimension():
 
 def vibration_sum():
     """Complete the two quartic squares for the d+120/13 vibration sum."""
-    from flint import fmpq as Rat, fmpq_poly as Poly
+    from flint import fmpq as Rat
+    from flint import fmpq_poly as Poly
 
     x = Poly([0, 1])
     p, q, h = Rat(2159, 2000), Rat(1201, 2500), Rat(719, 12500)

@@ -2,7 +2,8 @@ import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic
 
 /-!
-Prepared for Lotfi Hermi by Codex. Paper II, comparison after Corollary 2.5.
+Prepared for Lotfi Hermi by Codex. The comparison after Corollary 8.2
+of tex/berezin-volume-shift.tex.
 
 The interval has unit length and the energy is π² t². The order-two
 Riesz sum divided by π⁴ runs over j = 1,...,floor t. An integral endpoint

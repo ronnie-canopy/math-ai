@@ -1,8 +1,9 @@
 """Codex. Independent comparisons for Field and Layer in the heat draft."""
-from math import pi, log, sin
-from scipy.integrate import quad
-from check_polarizability import first_zero, identities, disk_series, ball
+from math import log, pi, sin
+
 from check_critical_layer import hankel
+from check_polarizability import ball, disk_series, first_zero, identities
+from scipy.integrate import quad
 
 
 def main():

@@ -10,13 +10,17 @@ Every asserted inequality uses Arb balls.
 """
 import sys
 from math import comb, exp, factorial
+
 from flint import arb, ctx
 
 if not __debug__:
     raise SystemExit("Run with assertions enabled")
 ctx.prec = 128
 PI = arb.pi()
-Q = lambda a, b=1: arb(a)/arb(b)
+
+
+def Q(a, b=1):
+    return arb(a)/arb(b)
 
 
 def gam(twice):
@@ -110,7 +114,9 @@ class Ball:
         if n == 0:
             return self.peak(t)
         assert t0 <= t
-        known = lambda s: sum(m*(-s*l).exp() for l, m in self.levels[:n])
+
+        def known(s):
+            return sum(m*(-s*l).exp() for l, m in self.levels[:n])
         return known(t)+(self.peak(t0)-known(t0))*(-(t-t0)*self.levels[n][0]).exp()
 
     def mstar(self, k):
@@ -146,7 +152,8 @@ class Ball:
             for n in range(1, min(9, len(lev))):
                 for t0 in (.035, .04, .045, .05, .055, .06, .065, .07, .075, .08, .09, .1):
                     if t0 < t:
-                        kn = lambda s: sum(m*exp(-s*l) for l, m in lev[:n])
+                        def kn(s):
+                            return sum(m*exp(-s*l) for l, m in lev[:n])
                         tries.append((n, t0, kn(t)+(self.peakf(t0)-kn(t0))*exp(-(t-t0)*lev[n][0])))
             for n, t0, z in tries:
                 score = f/z-1-1e-4*n    # prefer few levels
@@ -163,7 +170,8 @@ class Ball:
         lev, tf = [(float(l), m) for l, m in self.levels[:10]], float(t)
         tries = [(self.peakf(tf), 0, tf)]
         for n in range(1, min(9, len(lev))):
-            known = lambda s: sum(m*exp(-s*l) for l, m in lev[:n])
+            def known(s):
+                return sum(m*exp(-s*l) for l, m in lev[:n])
             for i in range(30, 101, 2):
                 t0 = i/1000
                 if t0 < tf:
@@ -214,12 +222,16 @@ class Ball:
 def plane():
     """Dimension two. One elementary function, no Bessel zeros beyond the first."""
     b = Ball(2, 0)
-    U = lambda t: 1/(4*t)-(PI/t).sqrt()/4+Q(1, 6)+3*(PI*t).sqrt()/64+t/40
+
+    def U(t):
+        return 1/(4*t)-(PI/t).sqrt()/4+Q(1, 6)+3*(PI*t).sqrt()/64+t/40
     for t in (Q(1, 50), Q(1, 10), Q(1, 5)):
         assert abs(U(t)-b.peak(t)) < 1e-25
     A = Q(379, 100)
     assert b.A < A and b.A+2 > Q(578, 100)
-    F = lambda x: (-x).exp()+(-3*x).exp()*(Q(1, 3)+4/(9*x))
+
+    def F(x):
+        return (-x).exp()+(-3*x).exp()*(Q(1, 3)+4/(9*x))
     assert abs(F(Q(11, 10))-b.F(Q(11, 10))) < 1e-25
     y, x = 2*Q(578, 100)/(6+A), Q(7, 5)
     g3 = 3*F(x)+(-x*(3-2*y)).exp()+2*(-x*y).exp()-3*(-x).exp()-U(x/(6+A))

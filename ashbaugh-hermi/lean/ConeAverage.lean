@@ -2,6 +2,13 @@ import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.Tactic
 
+/-!
+Prepared for Lotfi Hermi. Steps of Proposition 4.2 of tex/eigenvalue-mean-shifts.tex at k = d = 5.
+
+`cone` passes from averages over directions to the cone inequality, by Codex. `volume` bounds the volume average by 1/4.
+The averages of mass and energy and the Faber–Krahn bound in each direction are hypotheses.
+-/
+
 open MeasureTheory Real
 namespace ConeAverage
 
