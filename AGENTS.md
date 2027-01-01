@@ -1,6 +1,6 @@
 # Shared rules for every AI model in math-ai
 
-Three folders share this Git repository: `boussinesq/`, `ashbaugh-hermi/` and the tools in `research-kit/`. [README.md](README.md) lists them and gives the old and new paths from the move of 31 December 2026.
+Three folders share this Git repository: `boussinesq/`, `ashbaugh-hermi/` and the tools in `research-kit/`. [README.md](README.md) lists them and every paper with a summary. For file paths from before 31 December 2026 see `git show a841261:README.md`.
 
 - **Instructions are in AGENTS.md only.** Codex and Claude Code both read this file and the AGENTS.md of the project folder they work in. Do not add a CLAUDE.md or CLAUDE.local.md anywhere in the repository. Claude Code ignores AGENTS.md as soon as it finds one. Keep each project's AGENTS.md short. Codex stops reading at 32 KiB for all levels together, so longer background goes in `notes/`.
 - **Work inside one project.** Open its folder, read its AGENTS.md and README.md, and run its start command from there. Its rules come first where they differ from these.
@@ -22,7 +22,7 @@ Every project uses the same folders. Only README.md, AGENTS.md and dotfiles stay
 
 | Folder | Contents |
 |---|---|
-| `papers/` | One current PDF per paper |
+| `papers/` | One current PDF per paper. Each needs a line in the top README.md, from which GitHub builds the [website](https://ronnie-canopy.github.io/math-ai/) |
 | `tex/` | The LaTeX source of each paper, with the same name as its PDF, and its figures |
 | `python/` | Check scripts, the modules they import and scripts for figures. Julia checks too |
 | `lean/` | Formal proofs |

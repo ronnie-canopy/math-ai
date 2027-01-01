@@ -2,7 +2,7 @@
 
 Papers by Ronnie Dickson, written with the AI models Claude and ChatGPT/Codex in December 2026. They continue two papers of 1999 with Fritz Gesztesy and Karl Unterkofler (Math. Nachr. 198, 51–108; Rev. Math. Phys. 11, 823–879, [arXiv:solv-int/9809004](https://arxiv.org/abs/solv-int/9809004)). The aim is a spectral theory for third-order operators, and for operators of every odd order, that matches what is known for Schrödinger operators and the KdV equation.
 
-The repository is private and nothing has been posted. The two models have reviewed each other's proofs. No outside expert has checked them yet, and priority is open for most results.
+The repository has been public since 31 December 2026. The two models have reviewed each other's proofs. No outside expert has checked them yet, and priority is open for most results.
 
 ## Where to start
 

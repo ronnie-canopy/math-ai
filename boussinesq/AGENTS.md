@@ -33,7 +33,7 @@ RD works with several AI models in turn (Claude, ChatGPT/Codex and others). Thes
   1999 papers with Fritz Gesztesy and Karl Unterkofler on the Boussinesq hierarchy (Math. Nachr. 198, 51-108, and
   Rev. Math. Phys. 11, 823-879, arXiv:solv-int/9809004).
 - It is personal work. It has nothing to do with RD's employer or its data. Keep its files out of any work folder.
-- The repository is private: https://github.com/ronnie-canopy/math-ai (folder boussinesq). Nothing has been posted publicly. On 2026-12-15 RD
+- The repository is public since 31 December 2026: https://github.com/ronnie-canopy/math-ai (folder boussinesq). On 2026-12-15 RD
   emailed the two PDFs to Lotfi Hermi, now a professor, for a first opinion. They were graduate students together:
   Mark Ashbaugh was Lotfi's PhD supervisor and Fritz Gesztesy was RD's. Lotfi works mostly with Mark Ashbaugh on
   eigenvalue problems for Laplacians, and also with Fritz, so he is not an expert on the novelty question for paper 2
