@@ -1,5 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
+import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Tactic
 
 /-!
@@ -10,8 +11,9 @@ Two triples of angles in (0, π), each with cotangents summing to zero, describe
 with three arms whose first eigenvalue is one. The theorems say that the star with the arms
 added has at least two eigenvalues up to one. The recursion describes free edges.
 The floor agrees with interval elimination. Identifying that index with the spectral
-count remains a hypothesis. The last lemmas combine local bounds on pinned components.
-Point interactions, potentials and sharpness are outside this file.
+count remains a hypothesis. The final section includes scalar steps through rank four.
+They also cover inequalities for circles, reflection and terminal reduction.
+The operator arguments and sharp examples are outside this file.
 -/
 
 noncomputable section
@@ -549,6 +551,177 @@ theorem band_cost (n e d : ℕ) (hd : 1 ≤ d) (hz : n = 0 → 2 ≤ e)
 theorem five_cost (n e : ℕ) (hl : n ≤ 1 → 2 ≤ e) (hs : n ≤ 4 → 1 ≤ e) :
     5 ≤ n + 3*e := by omega
 
+/-- Symmetric lower bound for the rotation in a product of two real transfers. -/
+theorem circle_cos (x y z : ℝ) (hx : 0 < x) (hy : 0 < y) (hz : 0 < z) :
+    x+y+z ≤ x*y/z + y*z/x + z*x/y := by
+  have sumsq : 0 ≤ x^2*(y-z)^2 + y^2*(x-z)^2 + z^2*(x-y)^2 := by positivity
+  field_simp
+  nlinarith only [sumsq]
+
+/-- The loss correction is strictly below half the cosine for finite strengths. -/
+theorem circle_correction (x s : ℝ) (hx : 0 < x) (hs : s^2+x^2 = 1) :
+    x*s/(2-x^2) < x/2 := by
+  have hd : 0 < 2-x^2 := by nlinarith [sq_nonneg s]
+  have hn : s ≠ 1 := by intro e; nlinarith [sq_pos_of_pos hx]
+  have h : 2*s < 2-x^2 := by nlinarith [sq_pos_of_ne_zero (sub_ne_zero.mpr hn)]
+  rw [div_lt_div_iff₀ hd (by norm_num : (0:ℝ) < 2)]
+  nlinarith only [mul_lt_mul_of_pos_left h hx]
+
+/-- Odd parity in the two parallel edges. F, J and L are the quantities
+in the parallel transfer estimate of tex/graph-cycle-cost.tex. -/
+theorem parallel_odd (a d : ℝ) (ha : 0 ≤ a) (hd : 0 ≤ d) (hp : a+d ≤ 1) :
+    let F := 4*a+d
+    let J := F-2*a*d
+    let L := 4*a*(1-a-d)
+    L*F^2 ≤ J^2*(L+F^2) := by
+  intro F J L
+  have hF : 0 ≤ F := by unfold F; positivity
+  have hL : 0 ≤ L := by unfold L; exact mul_nonneg (by positivity) (by linarith)
+  have hj : 16*a^2*(1-a-d) ≤ J^2 := by
+    have hj' : 4*a*(1-d/2) ≤ J := by unfold J F; linarith
+    have h0 : 0 ≤ 4*a*(1-d/2) := mul_nonneg (by positivity) (by linarith)
+    nlinarith only [pow_le_pow_left₀ h0 hj' 2, sq_nonneg (a*d),
+      (show 0 ≤ a^3 by positivity)]
+  have h1 : 4*a*d*L ≤ J^2*F := by
+    calc
+      _ = 16*a^2*(1-a-d)*d := by unfold L; ring
+      _ ≤ J^2*d := mul_le_mul_of_nonneg_right hj hd
+      _ ≤ _ := mul_le_mul_of_nonneg_left (by unfold F; linarith) (sq_nonneg _)
+  have h2 : F^2-J^2 ≤ 4*a*d*F := by
+    unfold J
+    nlinarith only [sq_nonneg (a*d)]
+  nlinarith only [mul_le_mul_of_nonneg_right h1 hF, mul_le_mul_of_nonneg_right h2 hL]
+
+
+/-- Complementary indices for the two one-sided counts in the reflection. -/
+theorem reflect_indices (n m k J b D : ℤ) (count : m+n = 2*J+1-b-D)
+    (hk : k ≤ n) : m < 2*J+2-b-D-k := by omega
+
+/-- Tangency of the two-port transfer forces the matrix difference to be singular.
+Here x,y are the endpoint values and a,b,c are entries of the difference. -/
+theorem terminal_singular (a b c x y : ℝ) (hn : x ≠ 0 ∨ y ≠ 0)
+    (hx : a*x+b*y = 0) (hy : b*x+c*y = 0) : a*c = b^2 := by
+  rcases hn with h | h
+  · apply mul_right_cancel₀ h
+    linear_combination c*hx - b*hy
+  · apply mul_right_cancel₀ h
+    linear_combination a*hy - b*hx
+
+/-- The positive-phase case, on arbitrary boundary values u,v. -/
+theorem terminal_nonneg (a b c u v : ℝ) (ha : 0 ≤ a) (hc : 0 ≤ c)
+    (hd : a*c = b^2) : 0 ≤ a*u^2 + 2*b*u*v + c*v^2 := by
+  rcases ha.eq_or_lt with e | h
+  · have hb : b = 0 := by nlinarith [show a*c = 0 by rw [← e]; ring]
+    rw [← e, hb]
+    simpa only [zero_mul, mul_zero, zero_add] using mul_nonneg hc (sq_nonneg v)
+  · apply nonneg_of_mul_nonneg_right _ h
+    calc
+      0 ≤ (a*u + b*v)^2 := sq_nonneg _
+      _ = a*(a*u^2 + 2*b*u*v + c*v^2) := by
+        linear_combination -v^2 * hd
+
+/-- Add the removed piece's length estimate to the capped complement's. -/
+theorem terminal_add (L R A B d f m x y : ℝ)
+    (hl : L ≤ Real.pi*(f+A)+d-x) (hr : R+Real.pi*m+d ≤ Real.pi*(B-f+m)-y) :
+    L+R ≤ Real.pi*(A+B)-(x+y) := by linarith
+
+
+/-- Scalar bound at infinity in the two by two trace inequality. -/
+theorem arccot_pair (a b x : ℝ) (hx : 0 < x) (hs : -x ≤ a+b) :
+    π/2 - arctan a + (π/2 - arctan b) ≤ π + 2 * arctan (x/2) := by
+  let F := fun t : ℝ => arctan (x/2+t) + arctan (x/2-t)
+  have hF (t : ℝ) : HasDerivAt F
+      ((1+(x/2+t)^2)⁻¹ - (1+(x/2-t)^2)⁻¹) t := by
+    have hp := (hasDerivAt_id' t).const_add (x/2)
+    have hm := (hasDerivAt_id' t).const_sub (x/2)
+    simpa [F, sub_eq_add_neg, one_div] using! hp.arctan.add hm.arctan
+  have hanti : AntitoneOn F (Set.Ici 0) := by
+    apply antitoneOn_of_deriv_nonpos (convex_Ici _)
+      (fun t _ => (hF t).continuousAt.continuousWithinAt)
+      (fun t _ => (hF t).differentiableAt.differentiableWithinAt)
+    intro t ht
+    have ht' : 0 ≤ t := interior_subset ht
+    rw [(hF t).deriv, sub_nonpos]
+    exact inv_anti₀ (by positivity) (by nlinarith)
+  have hbound (t : ℝ) : F t ≤ F 0 := by
+    rcases le_total 0 t with h | h
+    · exact hanti Set.self_mem_Ici h h
+    · have hn : 0 ≤ -t := neg_nonneg.mpr h
+      have he : F t = F (-t) := by simp [F, sub_eq_add_neg, add_comm]
+      exact he.le.trans (hanti Set.self_mem_Ici hn hn)
+  have h := hbound (-a-x/2)
+  simp only [F, add_zero, sub_zero, show x/2+(-a-x/2) = -a by ring,
+    show x/2-(-a-x/2) = x+a by ring, arctan_neg] at h
+  have h' := arctan_mono (show -b ≤ x+a by linarith)
+  rw [arctan_neg] at h'
+  linarith
+
+/-- The same rank-one bound on the trace suffices for two marked paths. -/
+theorem two_mark_trace {x a b c d : ℝ} (hx : 0 ≤ x) (pair : a + b ≤ 2 * π + d)
+    (drop : d ≤ 2 * arctan (x / 2)) (bare : c = 3 * (π / 2) - 2 * arctan x) :
+    a + b + c ≤ 7 * (π / 2) := by
+  linarith [arctan_mono (show x / 2 ≤ x by linarith)]
+
+/-- Combining the three path estimates, conditional on the trace comparison. -/
+theorem three_paths (a b c u v w K f n : ℝ)
+    (ha : a ≤ u+K) (hb : b ≤ v+K) (hc : c = w-π/2)
+    (ht : u+v+w ≤ 7*(π/2)+π*(n-f)) :
+    π*(n+4) - (π*f+a+b+c) ≥ π-2*K := by linarith
+
+
+/-- Open Kirchhoff amplitude and the trivalent constant. -/
+theorem junction_reflection (m ρ : ℝ) (hm : 1 ≤ m)
+    (hj : -1 + ρ + m*(1+ρ) = 0) :
+    ρ = (1-m)/(1+m) ∧ (m = 2 → 1 - 2*ρ^2 = 7/9) := by
+  have he : ρ = (1-m)/(1+m) := by
+    rw [eq_div_iff (by linarith : 1+m ≠ 0)]
+    linarith
+  refine ⟨he, fun h => ?_⟩
+  rw [he, h]
+  norm_num
+
+/-- Change of a folded sinusoid on a rank-one line. -/
+theorem folded_sine (a b : ℝ) :
+    abs (|sin a| - |sin b|) ≤ |sin (a-b)| := by
+  rw [← sq_le_sq₀ (abs_nonneg _) (abs_nonneg _), sq_abs, sq_abs]
+  rcases le_total 0 (sin a * sin b) with h | h
+  · have aux : |sin a| * |sin b| = sin a * sin b := by
+      rw [← abs_mul, abs_of_nonneg h]
+    have id : sin (a-b)^2 - (|sin a|-|sin b|)^2 =
+        2*(sin a*sin b)*(1-cos (a-b)) := by
+      rw [sin_sub, cos_sub]
+      ring_nf
+      simp only [sq_abs]
+      nlinarith only [aux, congrArg (fun x : ℝ => x * sin b^2) (sin_sq_add_cos_sq a),
+        congrArg (fun x : ℝ => x * sin a^2) (sin_sq_add_cos_sq b)]
+    rw [← sub_nonneg, id]
+    exact mul_nonneg (mul_nonneg (by norm_num) h) (sub_nonneg.mpr (cos_le_one _))
+  · have aux : |sin a| * |sin b| = -(sin a * sin b) := by
+      rw [← abs_mul, abs_of_nonpos h]
+    have id : sin (a-b)^2 - (|sin a|-|sin b|)^2 =
+        2*(-(sin a*sin b))*(1+cos (a-b)) := by
+      rw [sin_sub, cos_sub]
+      ring_nf
+      simp only [sq_abs]
+      nlinarith only [aux, congrArg (fun x : ℝ => x * sin b^2) (sin_sq_add_cos_sq a),
+        congrArg (fun x : ℝ => x * sin a^2) (sin_sq_add_cos_sq b)]
+    rw [← sub_nonneg, id]
+    exact mul_nonneg (mul_nonneg (by norm_num) (neg_nonneg.mpr h))
+      (by linarith [neg_one_le_cos (a-b)])
+
+/-- Rational step in the bound for the drop in the modified trace. -/
+theorem rank_one_rational (t : ℝ) (ht : 0 ≤ t) :
+    let z := t/(t^2+2)
+    t/(t^2+4) ≤ z/(1+z^2) := by
+  dsimp
+  field_simp
+  nlinarith [show 0 ≤ t^3 by positivity]
+
+/-- Convert both matrix bounds to the same saving, given the analytic inputs. -/
+theorem fourth_saving (a b c f n : ℝ)
+    (h : a+b+c ≤ 4*π + π*(n-f)) :
+    π*(n+5) - (π*f+a+b+c) ≥ π := by linarith
+
 end TreePhase
 
 #print axioms TreePhase.not_all_lt
@@ -567,3 +740,17 @@ end TreePhase
 #print axioms TreePhase.supply
 #print axioms TreePhase.band_cost
 #print axioms TreePhase.five_cost
+#print axioms TreePhase.circle_cos
+#print axioms TreePhase.circle_correction
+#print axioms TreePhase.parallel_odd
+#print axioms TreePhase.reflect_indices
+#print axioms TreePhase.terminal_singular
+#print axioms TreePhase.terminal_nonneg
+#print axioms TreePhase.terminal_add
+#print axioms TreePhase.arccot_pair
+#print axioms TreePhase.two_mark_trace
+#print axioms TreePhase.three_paths
+#print axioms TreePhase.junction_reflection
+#print axioms TreePhase.folded_sine
+#print axioms TreePhase.rank_one_rational
+#print axioms TreePhase.fourth_saving

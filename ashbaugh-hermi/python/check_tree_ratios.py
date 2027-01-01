@@ -1,14 +1,16 @@
 """Prepared for Lotfi Hermi. Numerical controls for the lifted phase proof.
 
 Integer edge lengths allow an independent spectral computation by subdivision.
-The growth paper is tex/graph-ratio-growth.tex. The others are in tex/tree-eigenvalue-ratios.tex.
+The growth paper is tex/graph-ratio-growth.tex and the cycle paper is tex/graph-cycle-cost.tex.
+All other numbers are those of tex/tree-eigenvalue-ratios.tex.
 Run python/check_tree_ratios.py from ashbaugh-hermi. No finite grid is a proof.
 """
 from functools import cache
 from itertools import pairwise, permutations, product
-from math import atan, atan2, ceil, cos, floor, gcd, pi, sin, sqrt, tan
+from math import asin, atan, atan2, ceil, cos, floor, gcd, pi, sin, sqrt, tan
 from random import Random
 
+import mpmath as mp
 import numpy as np
 import sympy as sp
 from check_graph_ratios import along, elements, free_graph_spectrum, rho
@@ -1316,8 +1318,206 @@ def end_part(edges, t):
     return 2*modes+atan2(1, flux)*2/pi, total, rigidity
 
 
+def random_cubic(rng, inner, leaves):
+    """A connected multigraph. Inner vertices 0..inner-1 have degree three, the leaves follow."""
+    while True:
+        ends = [v for v in range(inner) for _ in range(3)]+list(range(inner, inner+leaves))
+        rng.shuffle(ends)
+        edges = [tuple(sorted(ends[i:i+2])) for i in range(0, len(ends), 2)]
+        if not any(a >= inner for a, _ in edges) and connected(edges):
+            return edges
+
+
+def connected(edges):
+    parent = {}
+
+    def find(v):
+        while parent.setdefault(v, v) != v:
+            v = parent[v]
+        return v
+    for a, b in edges:
+        parent[find(a)] = find(b)
+    return len({find(v) for v in list(parent)}) == 1
+
+
+def cut_trees(edges, inner, rank, cut=(), free=1000):
+    """Detach one end of a cycle edge at a vertex of degree three until no cycle is left."""
+    if len(cut) == rank:
+        yield edges
+        return
+    for i, ends in enumerate(edges):
+        for side, v in enumerate(ends):
+            if v < inner and (not cut or v > cut[-1]):
+                new = list(edges)
+                new[i] = (free, ends[1]) if side == 0 else (ends[0], free)
+                if connected(new):
+                    yield from cut_trees(new, inner, rank, (*cut, v), free+1)
+
+
+def join_loss(edges, length, inner, dirichlet):
+    """Sum of pi+B(a,b)-a-b over the joins, in units of pi. The root is the first Dirichlet leaf."""
+    near = {}
+    for i, (a, b) in enumerate(edges):
+        near.setdefault(a, []).append((b, i))
+        near.setdefault(b, []).append((a, i))
+    total = 0
+
+    def above(v, back):
+        nonlocal total
+        inputs = [above(u, i)+length[i] for u, i in near[v] if i != back]
+        if not inputs:
+            return 0 if inner <= v < inner+dirichlet else .5
+        value = inputs[0]
+        for other in inputs[1:]:
+            joined = merge(value, other)
+            total += 1+joined-value-other
+            value = joined
+        return value
+    above(*near[inner][0])
+    return total
+
+
+def count_below_one(edges, length, inner, dirichlet):
+    """Negative directions of the energy minus the norm, by eliminating the edges. Lengths in units of pi."""
+    form, count = np.zeros((inner, inner)), 0
+    for (a, b), e in zip(edges, length, strict=True):
+        x = pi*e
+        if b >= inner+dirichlet:
+            count += floor(e+.5)
+            form[a, a] -= tan(x)
+            continue
+        count += floor(e)
+        form[a, a] += cos(x)/sin(x)
+        if b < inner:
+            form[b, b] += cos(x)/sin(x)
+            form[a, b] -= 1/sin(x)
+            form[b, a] -= 1/sin(x)
+    return count+int((np.linalg.eigvalsh(form) < 0).sum())
+
+
+def cycle_cost_checks(graphs=500):
+    """Cycle paper, (2.4): the loss at the joins of every cut tree is at most the length deficit."""
+    rng, least, trees = Random(3105), {}, 0
+    for _ in range(graphs):
+        inner = rng.randint(2, 5)
+        leaves = rng.choice([n for n in range(1, inner+3) if (inner+n) % 2 == 0])
+        dirichlet = rng.randint(1, min(2, leaves))
+        edges = random_cubic(rng, inner, leaves)
+        rank = len(edges)-inner-leaves+1
+        other = rank-sum(a == b for a, b in edges)
+        if other == 0 or rank > 3:
+            continue
+        cuts = list(cut_trees(edges, inner, rank))
+        for _ in range(12):
+            length = [rng.randint(1, 4)/2+rng.gauss(0, rng.choice((.01, .1, .2))) for _ in edges]
+            if min(length) < .01:
+                continue
+            deficit = (count_below_one(edges, length, inner, dirichlet)-1+dirichlet
+                       + (leaves-dirichlet)/2+3*rank/2-sum(length))
+            loss = max(join_loss(tree, length, inner, dirichlet) for tree in cuts)
+            assert deficit > loss-1e-7 and loss > .1*other, (edges, length, deficit, loss)
+            least[other] = min(least.get(other, 9), 2*loss)
+            trees += len(cuts)
+    print(f"{trees} cut trees, least cost in quarter waves by number of cycles that are not loops",
+          {k: round(v, 3) for k, v in sorted(least.items())})
+
+
+def simple_core(rng, size):
+    """A random connected cubic graph without loops and parallel edges, as a list of edges."""
+    while True:
+        ends = [v for v in range(size) for _ in range(3)]
+        rng.shuffle(ends)
+        edges = [tuple(sorted(ends[i:i+2])) for i in range(0, 3*size, 2)]
+        if len(set(edges)) == len(edges) and all(a < b for a, b in edges) and connected(edges):
+            return edges
+
+
+def random_cut_checks(graphs=2000, samples=1500):
+    """Cycle paper, Proposition 5.1: cut outside a breadth-first tree at random phases.
+
+    Every sample must respect (5.1) with the true count, and the mean saving per cycle is at
+    least 3*pi/16. Attached trees are single arms of length below pi with a Dirichlet end.
+    """
+    grid = (np.arange(20000)+.5)*pi/20000
+    for psi in (.3, 1.2, 2.2, pi/2+np.arctan(2**.5)):
+        c = 1/np.tan(psi)
+        gain = pi+np.arctan2(1, 1/np.tan(grid)+c)-grid-psi
+        assert abs(gain.mean()-pi/2-np.arctan(c)+np.arctan(c/2)) < 1e-4
+    joined = np.arctan2(1, 2/np.tan(grid))
+    for x in np.linspace(0, pi, 41):
+        y = (joined+x) % pi
+        assert np.minimum(y, pi-y).mean() > pi/6
+
+    rng, draw, least = Random(811), np.random.default_rng(811), {}
+    for _ in range(graphs):
+        size = rng.choice((4, 4, 6, 6, 8, 10))
+        core = simple_core(rng, size)
+        marks = [rng.randrange(len(core)) for _ in range(1+rng.randrange(3))]
+        rank, inner = len(core)-size+1, size+len(marks)
+        root, a, b = size, *core[marks[0]]          # the first arm is the root
+        links = [(u, v, []) for i, (u, v) in enumerate(core) if i != marks[0]]+[(a, root, []), (root, b, [])]
+        for i, mark in enumerate(marks[1:], 1):     # further arms, possibly several on one edge
+            u, v = core[mark]
+            path = next(p for p in links if p[:2] == ((a, root) if mark == marks[0] else (u, v)))
+            path[2].append(size+i)
+        parent, queue = {root: None}, [root]
+        for v in queue:
+            for i, (p, q, _) in enumerate(links):
+                if v in (p, q) and p+q-v not in parent:
+                    parent[p+q-v] = (v, i)
+                    queue.append(p+q-v)
+        tree = {up[1] for up in parent.values() if up}
+
+        edges, length, loss = [], [], np.zeros(samples)
+        arm = {size+i: rng.choice((rng.uniform(.05, 3.1), 2.53)) for i in range(len(marks))}
+
+        def along(z, start, stop, contacts):
+            """Carry the variable exp(2i phase) from start to stop, joining the arms on the way."""
+            nonlocal loss
+            for v in [*contacts, stop]:
+                x = rng.choice((rng.uniform(.05, 6.2), rng.randint(1, 3)*pi/2+rng.gauss(0, .1)))
+                edges.append((start, v))
+                length.append(x/pi)
+                z, start = z*np.exp(2j*x), v
+                if v != stop:
+                    z, more = meet(z, np.exp(2j*arm[v]))
+                    loss = loss+more
+            return z
+
+        incoming = {v: [] for v in parent}
+        for i, (u, v, contacts) in enumerate(links):
+            if i not in tree:
+                tip = np.exp(2j*pi*draw.random(samples))
+                incoming[u].append(tip)
+                incoming[v].append(along(tip.conj(), u, v, contacts))
+        for v in reversed(queue):
+            z, more = meet(*incoming[v])
+            loss = loss+more
+            if parent[v]:
+                up, i = parent[v]
+                contacts = links[i][2] if links[i][0] == v else links[i][2][::-1]
+                incoming[up].append(along(z, v, up, contacts))
+        for i, v in enumerate(sorted(arm)):
+            edges.append((v, inner+i))
+            length.append(arm[v]/pi)
+        count = count_below_one(edges, length, inner, len(marks))
+        deficit = pi*(count-1+len(marks)+3*rank/2-sum(length))
+        saving = loss-rank*pi/2
+        assert deficit > saving.max()-1e-6, (edges, length, deficit, saving.max())
+        assert saving.mean() > 3*pi*rank/16
+        least[rank] = min(least.get(rank, 99), float(saving.mean())/rank)
+    print(f"{graphs} cores cut at random phases, least mean saving per cycle by rank",
+          {k: round(v, 3) for k, v in sorted(least.items())})
+
+
+def meet(first, second):
+    """Join two branches given by exp(2i phase). Returns the same for the result, and the loss."""
+    d = 3-first-second-first*second
+    return (1+first+second-3*first*second)/d, pi/2-np.angle(d)
+
+
 def fixed_count_checks():
-    """Growth paper, Theorem 1.3: the defect in the length bound and 3K over all end parts of a small size, and the lasso roots."""
+    """Growth paper, Remark 3.2 and Corollary 1.4: the defect in the length bound and 3K over all end parts of a small size, and the lasso roots."""
     graphs = sharp = 0
     for free, rank in ((2, 0), (3, 0), (4, 0), (0, 1), (1, 1), (2, 1), (0, 2)):
         kappa = (free+5*rank)**3-free-77*rank
@@ -1354,7 +1554,109 @@ def fixed_count_checks():
                 low, high = (middle, high) if residual(middle) > 0 else (low, middle)
             errors.append(abs(t*(t*t-1/low**2)*6/pi**2-kappa)/kappa)
         assert errors[1] < errors[0]/3 and errors[1] < 0.02
-    print(f"{graphs} end parts, {sharp} of them sharp, least torsional deficits and 12 lasso roots as in Theorem 1.3 of the growth paper")
+    print(f"{graphs} end parts, {sharp} of them sharp, least torsional deficits and 12 lasso roots as in Corollary 1.4 of the growth paper")
+
+
+def ring_checks(samples=40000):
+    """Cycle paper, Lemma 3.1 and Proposition 3.2, and growth paper, Remark 3.5: points on a circle, the sharp graph and the order of the threshold."""
+    rng, angle, worst = np.random.default_rng(79), atan(sqrt(2)), [-9, -9]
+    for _ in range(samples):
+        m = int(rng.integers(2, 6))
+        arcs, psi = rng.uniform(.01, 2.2*pi, m), rng.uniform(.01, pi-.01, m)
+        if rng.random() < .25:
+            arcs[:2], psi[:2] = (angle, pi+angle), pi/2+angle
+            arcs, psi = arcs+rng.normal(0, .02, m), np.clip(psi+rng.normal(0, .02, m), .01, pi-.01)
+            arcs[2:] = rng.uniform(.001, .1, m-2)
+        form = np.diag(1/np.tan(psi))
+        for i, x in enumerate(arcs):
+            j = (i+1) % m
+            form[i, i] += 1/tan(x)
+            form[j, j] += 1/tan(x)
+            form[i, j] -= 1/sin(x)
+            form[j, i] -= 1/sin(x)
+        count = int(np.floor(arcs/pi).sum()+(np.linalg.eigvalsh(form) < 0).sum())
+        excess = arcs.sum()+psi.sum()-pi*(m+count)
+        worst[count % 2] = max(worst[count % 2], excess)
+    limit = 2*asin(1/3)
+    assert worst[0] < 1e-9 and limit-.1 < worst[1] < limit+1e-9
+    for j in range(3):
+        length = np.array([j+.5+angle/pi, angle/pi, 1+angle/pi, angle/pi])
+        roots = np.sqrt(free_graph_spectrum([(0, 1), (1, 2), (1, 2), (2, 3)], 4, length, [3], j+4))/pi
+        assert roots[j] < .99 and abs(roots[j+1]-1) < 1e-8 and abs(roots[j+2]-1) < 1e-8
+        # k = j+2, D = N = beta = 1: the bound is pi*(k+1) minus the cost
+        assert abs(pi*(j+3-length.sum())-asin(7/9)) < 1e-12
+
+    def ratio(m, free, lasso):
+        def residual(q):
+            end = tan(pi*q/2+(1+q)*atan(2*tan(pi*q/(1+q)))) if lasso else 2*tan(pi*q/2)
+            return (m-lasso)*pi*q+atan(free*tan(pi*q/2)+end)-pi/2
+        low, high = 0., .9/(2*m)
+        for _ in range(80):
+            middle = (low+high)/2
+            low, high = (middle, high) if residual(middle) < 0 else (low, middle)
+        return low**-2
+
+    critical = angle/sqrt(2)
+    for shift in (-.02, .02):
+        m = round((critical+shift)*20000)
+        assert (ratio(m, 20000, 1)-ratio(m, 20000, 0))*shift > 0
+    print(f"{samples} circles with 2 to 5 points, largest excess {worst[1]:.4f} of {limit:.4f}, 3 sharp graphs, lasso crossover at M/N={critical:.4f}")
+
+
+def reflection_checks(samples=150):
+    """Cycle paper, Corollaries 7.1 and 4.1: reflected lengths, the lower bound with one costly cycle and small blocks."""
+    rng, angle, tested = np.random.default_rng(83), atan(sqrt(2))/pi, 0
+    roots = np.sqrt(free_graph_spectrum([(0, 1), (1, 2), (1, 2), (2, 3)], 4,
+                                        np.array([.5-angle, 1-angle, 2-angle, 1-angle]), [3], 5))/pi
+    assert roots[1] < .99 and abs(roots[2:4]-1).max() < 1e-8 and abs(pi*(4.5-4*angle)-(3*pi+asin(7/9))) < 1e-12
+    graphs = (([(0, 1), (1, 2), (1, 2), (2, 3)], 1, 1), ([(0, 1), (1, 2), (2, 3), (3, 1), (2, 4), (3, 5)], 1, 1),
+              ([(0, 1), (1, 2), (1, 3), (2, 3), (2, 3)], 2, 2), ([(0, 1), (1, 2), (1, 2), (2, 3), (3, 3)], 2, 1))
+    for _ in range(samples):
+        edges, rank, costly = graphs[rng.integers(len(graphs))]
+        vertices = max(max(e) for e in edges)+1
+        leaves = [v for v in range(vertices) if sum(v in e for e in edges) == 1]
+        fixed = int(rng.integers(1, len(leaves)+1))
+        free = leaves[fixed:]
+        length = 10**(-rng.random(len(edges))*rng.choice([.2, 2]))
+        roots = np.sqrt(free_graph_spectrum(edges, vertices, length, free, 8))
+        saving = asin(7/9) if costly == 1 else pi/2
+        assert (roots*length.sum()-pi*(np.arange(1, 9)-(len(free)+rank)/2) > saving-1e-7).all()
+        k = int(rng.integers(1, 8))
+        if roots[k]-roots[k-1] < .05*roots[k]:
+            continue
+        x = length*(roots[k]+roots[k-1])/2
+        turns = np.ceil((x+.2)/(2*pi))
+        mirror = np.sqrt(free_graph_spectrum(edges, vertices, 2*turns-x/pi, free, int(2*turns.sum())+5))/pi
+        assert (mirror < 1).sum()+k == 2*turns.sum()+1-rank-fixed
+        tested += 1
+    for rank, edges in ((2, [(0, 1), (1, 2), (1, 3), (2, 3), (2, 3)]), (3, [(0, 1), (1, 2), (1, 3), (2, 3), (2, 4), (3, 4), (4, 1)])):
+        length = np.r_[.5, np.full(len(edges)-1, 1e-4)]
+        root = sqrt(free_graph_spectrum(edges, 1+max(max(e) for e in edges), length, [], 1)[0])
+        assert abs(root*length.sum()-pi*(1-rank/2)-pi*(rank-1)/2) < 1e-2
+    print(f"{tested} reflected graphs, one sharp lower bound, small blocks of rank 2 and 3")
+
+
+def uniform_expansion_checks():
+    """Growth paper, Corollary 1.3: S - r_a^2 = O(a/T) and the two-term law, with up to 400 free ends or cycles."""
+    half, worst = mp.pi/2, [0, 0]
+    with mp.workdps(40):
+        for free, rank in ((40, 0), (0, 40), (30, 30), (400, 0), (0, 400), (200, 300)):
+            s, a = free+3*rank, free+5*rank
+            for m in (20*s, 100*s, 400*s):
+                t = mp.mpf(2*m+s)
+
+                def frequency(q, m=m, free=free, rank=rank):
+                    d = mp.pi*q/(1+q)
+                    angle = half*q+(1+q)*mp.atan(2*mp.tan(d))
+                    return (m-rank)*mp.pi*q+mp.atan(free*mp.tan(half*q)+rank*mp.tan(angle))-half
+
+                best = mp.findroot(frequency, 1/t)**-2
+                interval = mp.findroot(lambda q, t=t, a=a: (t-a)*half*q+mp.atan(half*a*q)-half, 1/t)**-2
+                law = mp.zeta(2)-mp.mpf(9)/4*mp.zeta(4)*(a/t)**2
+                errors = (abs(best-interval)*t/a, abs(t*(t*t-best)/mp.mpf(a)**3-law)/((a/t)**3+mp.mpf(a)**-2))
+                worst = [max(x, float(y)) for x, y in zip(worst, errors, strict=True)]
+    assert worst[0] < 30 and worst[1] < 60
+    print("18 uniform expansions, largest scaled errors", [round(x, 2) for x in worst])
 
 
 def many_leaf_checks():
@@ -1448,6 +1750,11 @@ def main():
     trace_checks()
     loop_density_checks()
     fixed_count_checks()
+    cycle_cost_checks()
+    random_cut_checks()
+    ring_checks()
+    reflection_checks()
+    uniform_expansion_checks()
     lasso_tests()
     many_leaf_checks()
     cluster_checks()

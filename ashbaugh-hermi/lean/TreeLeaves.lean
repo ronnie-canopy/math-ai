@@ -11,8 +11,9 @@ tex/tree-eigenvalue-ratios.tex, which compares the phases of one branch at two f
 Not covered: the phase count, the differential comparison along edges and the theorem itself.
 The last part has the estimate (7.1) for a cycle, the loop estimate (L6) and the balancing in (C2)
 from the notes. For tex/graph-ratio-growth.tex it has the envelope, interval extension and conclusion
-of Theorem 1.1 from their stated inputs, and the type Branch has the minimization in Lemma 4.1,
-given the least lengths.
+of Theorem 1.1 from their stated inputs, and the type Branch shows that the far end
+in Remark 3.2 has the least torsional deficit, given the least lengths. For Theorem 1.2 it has the last
+estimate. For tex/graph-cycle-cost.tex it has the loss at one join and scalar steps for the savings. Estimates marked as belonging to an earlier proof are not used in the paper now.
 -/
 
 noncomputable section
@@ -859,6 +860,8 @@ theorem trace_normalization {T a r y v trace : ℝ} (ha : 0 < a)
   rw [sq_sub_sq,phase,expansion]
   field_simp
 
+/-! Loops in the earlier proof of the growth law, now Corollary 1.3 of graph-ratio-growth. -/
+
 /-- Loss in the length bound when a selected loop has half-length π-d.
 Only the phase derivative is needed in addition to the chord bound. -/
 theorem loop_shortfall {d : ℝ} (hd : 0 ≤ d) (hp : d ≤ π) :
@@ -919,7 +922,7 @@ theorem loop_tradeoff {K c B x : ℝ} (hk : 0 ≤ K) (hc : 0 ≤ c) (hb : 0 ≤ 
     nlinarith [mul_le_mul_of_nonneg_right a hx, mul_nonneg hk hb]
 
 /-- The end of a sharp graph in units of a quarter wave, built by joining two branches at a time.
-An edge of length g may follow each join. Lemma 4.1 of tex/graph-ratio-growth.tex supplies the least lengths. -/
+An edge of length g may follow each join. The least lengths hold for the graphs that attain the length bound. -/
 inductive Branch
   | free (a : ℝ) (h : 1 ≤ a)
   | lasso (p a : ℝ) (hp : 1 ≤ p) (ha : 2 ≤ a)
@@ -958,7 +961,7 @@ theorem size_ge (u : Branch) : (u.ends:ℝ)+5*u.loops ≤ u.size := by
   | lasso p a hp ha => simp only [ends, loops, size]; push_cast; linarith
   | join g hg x y hx hy => simp only [ends, loops, size]; push_cast; linarith
 
-/-- The torsional deficit in Lemma 4.1 is least for the star of free arms and lassos. -/
+/-- The torsional deficit K of Remark 3.2 in tex/graph-ratio-growth.tex is least for the star of free arms and lassos. -/
 theorem torsional_deficit (u : Branch) :
     ((u.ends:ℝ)+5*u.loops)^3-u.ends-77*u.loops ≤ u.size^3-3*u.rigidity := by
   induction u with
@@ -977,6 +980,263 @@ theorem torsional_deficit (u : Branch) :
     linarith
 
 end Branch
+
+/-! Joins at the lower frequency in graph-ratio-growth. Theorem 1.2 uses the derivative and the strict
+slope at the end of the file. The estimates for slopes at least 3/5, effective lengths and half waves
+belong to the earlier proof for T ≥ 16 s^(3/2), recorded in notes/tree-eigenvalue-ratios.md.
+The last two statements take the two mean value slopes and high-phase ordering as inputs. -/
+theorem join_derivative {x y : ℝ} (c : cos x ≠ 0) :
+    HasDerivAt (fun z => arctan (tan z + tan y))
+      ((1 + tan x ^ 2) / (1 + (tan x + tan y) ^ 2)) x := by
+  have e : 1 / cos x ^ 2 = 1 + tan x ^ 2 :=
+    (div_eq_iff (pow_ne_zero 2 c)).mpr (one_add_tan_sq_mul_cos_sq_eq_one c).symm
+  have d := ((hasDerivAt_tan c).add_const (tan y)).arctan
+  rw [e, one_div, inv_mul_eq_div] at d
+  exact d
+
+theorem join_slope {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hs : a + b ≤ 2/3) :
+    3/5 ≤ (1+a^2)/(1+(a+b)^2) ∧ (1+a^2)/(1+(a+b)^2) ≤ 1 := by
+  have p : 0 < 1+(a+b)^2 := by positivity
+  rw [le_div_iff₀ p, div_le_iff₀ p]
+  constructor
+  · nlinarith [mul_nonneg (sub_nonneg.mpr hs) (show 0 ≤ 2/3 + (a+b) by positivity),
+      sq_nonneg a]
+  · nlinarith [mul_nonneg ha hb, sq_nonneg b]
+
+theorem join_negative {x y z a b q : ℝ} (hq : 0 ≤ q) (hx : x ≤ 0) (hy : y ≤ 0)
+    (xz : x ≤ z) (yz : y ≤ z) (ha : 3/5 ≤ a) (hb : 3/5 ≤ b) :
+    a*(q*x) + b*(q*y) ≤ q*z - q*(|x|+|y|)/10 := by
+  rw [abs_of_nonpos hx, abs_of_nonpos hy]
+  have h : a*x + b*y ≤ z + (x+y)/10 := by
+    linarith [mul_le_mul_of_nonpos_right ha hx, mul_le_mul_of_nonpos_right hb hy]
+  linarith [mul_le_mul_of_nonneg_left h hq]
+
+theorem join_mixed_slack {x y z a b q : ℝ} (hq : 0 ≤ q) (hx : 0 ≤ x) (hy : y ≤ 0)
+    (xz : x ≤ z) (ha : a ≤ 1) (hb : 3/5 ≤ b) :
+    a*(q*x) + b*(q*y) ≤ q*z - 3/5*q*|y| := by
+  rw [abs_of_nonpos hy]
+  have h : a*x + b*y ≤ z + 3/5*y := by
+    linarith [mul_le_mul_of_nonneg_right ha hx, mul_le_mul_of_nonpos_right hb hy]
+  linarith [mul_le_mul_of_nonneg_left h hq]
+
+/-! Effective length estimates of the earlier proof. The cut estimate
+takes the energy and integrated error estimates after multiplication by T². -/
+theorem cut_length {T S e : ℝ} (hT : 16 ≤ T) (hS : 8 ≤ S)
+    (hg : 256*S ≤ T^2) (he : (T^2-5*T)*e ≤ 32*S+9) : e < 1/6 := by
+  have ht : 45 ≤ T := by
+    by_contra! h
+    nlinarith
+  have gap : 6*(32*S+9) < T^2 - 5*T := by
+    nlinarith [mul_nonneg (show 0 ≤ T by linarith) (sub_nonneg.mpr ht)]
+  by_contra! h
+  linarith [mul_le_mul_of_nonneg_left h (show 0 ≤ T^2-5*T by linarith)]
+
+theorem cut_one {T e : ℝ} (hT : 16 ≤ T) (he : (T^2-5*T)*e ≤ 9) : e < 1/6 := by
+  have gap : 54 < T^2-5*T := by nlinarith
+  by_contra! h
+  linarith [mul_le_mul_of_nonneg_left h (show 0 ≤ T^2-5*T by linarith)]
+
+theorem fold_derivative {x y : ℝ} (hx : 0 ≤ x) (hs : 9*x/10 ≤ y) (h : y ≤ x)
+    (hb : x ≤ 2/3) : 2*x^2 ≤ 2 - 2/(1+3*y^2) := by
+  rw [le_sub_comm, div_le_iff₀ (by positivity : 0 < 1+3*y^2)]
+  have lo : 81*x^2/100 ≤ y^2 := by
+    nlinarith [mul_self_le_mul_self (by positivity : 0 ≤ 9*x/10) hs]
+  have hi : y^2 ≤ 4/9 := by nlinarith
+  nlinarith [mul_le_mul_of_nonneg_left hi (sq_nonneg x)]
+
+theorem wave_budget {K M L J m b : ℕ} (hk : K + J = M+1)
+    (hK : K = 1+L+m) (hl : L = b+J) : m+2*J+b = M := by omega
+
+theorem join_strict_slope {a b : ℝ} (ha : 0 ≤ a) (hb : 0 < b) :
+    (1+a^2)/(1+(a+b)^2) < 1 := by
+  rw [div_lt_iff₀ (by positivity : 0 < 1+(a+b)^2)]
+  nlinarith [mul_nonneg ha hb.le, sq_pos_of_pos hb]
+
+/-! The loss at one join (Lemma 2.1 of graph-cycle-cost) and the last estimate in the proof of
+Theorem 1.2 of graph-ratio-growth. The phase counts, the cuts and the capped comparison are inputs. -/
+theorem ct_lt {x y : ℝ} (hx : 0 < x) (h : x < y) (hy : y < π) : ct y < ct x := by
+  have sx := sin_pos_of_pos_of_lt_pi hx (h.trans hy)
+  have sy := sin_pos_of_pos_of_lt_pi (hx.trans h) hy
+  have d := sin_pos_of_pos_of_lt_pi (sub_pos.mpr h) (by linarith)
+  rw [sin_sub] at d
+  unfold ct
+  rw [div_lt_div_iff₀ sy sx]
+  linarith
+
+theorem le_of_ct_le {x y : ℝ} (hx : x < π) (hy : 0 < y) (h : ct y ≤ ct x) : x ≤ y := by
+  by_contra! k
+  linarith [ct_lt hy k hx]
+
+theorem ct_half {y : ℝ} (hy : 0 < y) (h : y < π / 2) : 2 * ct (2 * y) ≤ ct y := by
+  have s := sin_pos_of_pos_of_lt_pi hy (by linarith)
+  have c := cos_pos_of_mem_Ioo (x := y) ⟨by linarith, h⟩
+  unfold ct
+  rw [sin_two_mul, cos_two_mul', ← mul_div_assoc, div_le_div_iff₀ (by positivity) s]
+  nlinarith [mul_pos s (pow_pos s 2)]
+
+theorem ct_pi_sub (x : ℝ) : ct (π - x) = -ct x := by
+  unfold ct; rw [cos_pi_sub, sin_pi_sub, neg_div]
+
+/-- Every input and the output lie within σ of a multiple of π. -/
+theorem join_loss {a b B σ : ℝ} (ha : 0 < a) (hab : a ≤ b) (hb : b < π) (hB : 0 < B) (hB' : B < π)
+    (e : ct B = ct a + ct b) (hσ : σ = π + B - a - b) (hs : 0 ≤ σ) :
+    min a (π - a) ≤ σ ∧ min b (π - b) ≤ σ ∧ min B (π - B) ≤ σ := by
+  have sa := sin_pos_of_pos_of_lt_pi ha (hab.trans_lt hb)
+  have sb := sin_pos_of_pos_of_lt_pi (ha.trans_le hab) hb
+  have sB := sin_pos_of_pos_of_lt_pi hB hB'
+  have high : ∀ x : ℝ, π/2 ≤ x → x < π → cos x ≤ 0 := by
+    intro x hx hx'
+    have h := cos_nonneg_of_mem_Icc (x := π-x) ⟨by linarith [pi_pos], by linarith⟩
+    rw [cos_pi_sub] at h
+    linarith
+  by_cases h : π/2 ≤ σ
+  · have aux : ∀ x : ℝ, min x (π-x) ≤ σ := fun x => by
+      by_cases t : x ≤ σ
+      · exact min_le_of_left_le t
+      · exact min_le_of_right_le (by linarith)
+    exact ⟨aux a, aux b, aux B⟩
+  have pos := cos_pos_of_mem_Ioo (x := σ) ⟨by linarith [pi_pos], by linarith⟩
+  have eq : cos B * (sin a * sin b) = sin B * sin (a+b) := by
+    unfold ct at e
+    field_simp at e
+    rw [sin_add]
+    linarith
+  have sign : sin (a+b) * (cos a * cos b) < 0 := by
+    have iden : cos σ * (sin a * sin b) = -(sin B * (sin (a+b) * (cos a * cos b))) := by
+      rw [show σ = π + (B-(a+b)) by linarith, cos_add, cos_pi, sin_pi, cos_sub]
+      rw [cos_add a b]
+      linear_combination -(cos a * cos b - sin a * sin b) * eq
+    exact neg_of_mul_neg_right (by linarith [mul_pos pos (mul_pos sa sb)] :
+      sin B * (sin (a+b) * (cos a * cos b)) < 0) sB.le
+  have cb : cos b ≤ 0 := by
+    by_contra! k
+    have l : b < π/2 := lt_of_not_ge fun t => (high b t hb).not_gt k
+    have ca := cos_nonneg_of_mem_Icc (x := a) ⟨by linarith [pi_pos], by linarith⟩
+    exact sign.not_ge (mul_nonneg (sin_nonneg_of_nonneg_of_le_pi (by linarith) (by linarith))
+      (mul_nonneg ca k.le))
+  have rise : a ≤ B := le_of_ct_le (hab.trans_lt hb) hB (by
+    have : ct b ≤ 0 := div_nonpos_of_nonpos_of_nonneg cb sb.le
+    linarith)
+  rcases le_total (π/2) a with t | t
+  · have : ct a ≤ 0 := div_nonpos_of_nonpos_of_nonneg (high a t (hab.trans_lt hb)) sa.le
+    have := le_of_ct_le hb hB (show ct B ≤ ct b by linarith)
+    exact ⟨min_le_of_right_le (by linarith), min_le_of_right_le (by linarith), min_le_of_right_le (by linarith)⟩
+  · have ca := cos_nonneg_of_mem_Icc (x := a) ⟨by linarith [pi_pos], t⟩
+    have ab : a+b ≤ π := by
+      by_contra! k
+      have z := sin_nonneg_of_nonneg_of_le_pi (x := a+b-π) (by linarith) (by linarith)
+      rw [sin_sub_pi] at z
+      exact sign.not_ge (mul_nonneg_of_nonpos_of_nonpos (by linarith) (mul_nonpos_of_nonneg_of_nonpos ca cb))
+    exact ⟨min_le_of_left_le (by linarith), min_le_of_right_le (by linarith), min_le_of_left_le (by linarith)⟩
+/-- The largest mean gain at a join is less than an eighth of a turn of the phase. -/
+theorem gain_lt : arcsin (1 / 3) < π / 8 := by
+  have hp := pi_pos
+  rw [arcsin_lt_iff_lt_sin' ⟨by linarith, by linarith⟩]
+  have q : sin (π / 8) ^ 2 = (1 - √2 / 2) / 2 := by
+    have := cos_sq (π / 8)
+    rw [show 2 * (π / 8) = π / 4 by ring, cos_pi_div_four] at this
+    linarith [sin_sq_add_cos_sq (π / 8)]
+  have r : √2 < 3 / 2 := by rw [sqrt_lt' (by norm_num)]; norm_num
+  have p : 0 < sin (π / 8) := sin_pos_of_pos_of_lt_pi (by linarith) (by linarith)
+  nlinarith
+
+/-- Single tips: the surplus of the first and second vertex below a branch. -/
+theorem tip_surplus :
+    arcsin (1 / 9) < 0.112 ∧ arcsin (1 / 9) < π / 24 ∧
+    π / 12 < π / 4 - arcsin (1 / 3) - π / 24 := by
+  have j : arcsin (1 / 9) < 0.112 := by
+    rw [arcsin_lt_iff_lt_sin' ⟨by linarith [pi_pos], by linarith [pi_gt_d20]⟩]
+    linarith [sin_gt_sub_cube (show (0 : ℝ) < 0.112 by norm_num)]
+  exact ⟨j, by linarith [pi_gt_d20], by linarith [gain_lt, pi_gt_d20]⟩
+
+/-- The mean loss at a branch below one doubly cut vertex. -/
+theorem one_path :
+    π / 6 + arcsin (1 / 9) < π / 4 - 2 / π * (1 / 3 + 1 / 216) + 1 / (4 * π) := by
+  have j := tip_surplus.1
+  have e : 3.14 < π := by linarith [pi_gt_d20]
+  have p := pi_pos
+  field_simp
+  nlinarith [mul_lt_mul_of_pos_right j p, sq_nonneg (π - 3.14)]
+
+/-- The odd moments at a shared edge bound the mean argument at two doubly cut vertices. -/
+theorem shared_edge :
+    (1 / 4 + 31 / 256 / 6 + 3 / 40 * (1471 / 16384) + 5 / 112 * (78079 / 1048576)
+      + (11 / 7 - (1 + 1 / 6 + 3 / 40 + 5 / 112)) * (4361215 / 67108864) : ℝ) < 0.299 ∧
+    2 * arcsin (1 / 9) + 0.299 < π / 6 := by
+  constructor
+  · norm_num
+  · linarith [tip_surplus.1, pi_gt_d20]
+
+/-- Sum over the vertices of the random cut tree with x double tips and y single tips. -/
+theorem tip_count {b x y z total : ℝ} (tips : y + 2 * x = 2 * b)
+    (surplus : π / 6 * x + π / 12 * y ≤ total - b * (π / 2))
+    (saving : total - b * (π / 2) ≤ z) : π / 6 * b ≤ z := by
+  have : π / 6 * b = π / 6 * x + π / 12 * y := by
+    linear_combination (-π / 12) * tips
+  linarith
+
+theorem cycle_margin {u e : ℝ} (hu : u ≤ 1/400) (he : e ≤ 8.4 * u) :
+    62 * u < 3/10 * (π/6) ∧ 32 * e < 7/10 ∧ 11 * e < 1 := by
+  constructor
+  · linarith [pi_gt_d20]
+  constructor <;> linarith
+
+
+/-- The last estimate. Here v is the near phase, u the far angle, tF and t the angles of the
+terminals and of the best graph, n the bound for the short terminals, P the length 2π(β₀+b)
+and m the length of the long arm. -/
+theorem phase_closing {h q r v u x g tF t P m n R loss c e E : ℝ} (hq : 0 < q) (he : 0 ≤ e)
+    (near : v ≤ q * x + q * (r * h / 2)) (far : u ≤ tF + q * (g - (1 - e) * R + e * n))
+    (short : n ≤ 32 * loss + 10 * R) (one : x + g < m + P - loss) (two : x + g ≤ m + P - c)
+    (angle : q * (3 / 4 * (h * r) + P - E) ≤ t - tF) (root : t + q * m = h) :
+    v + u < h - q * (h * r / 4 + (7 / 10 - 32 * e) * loss + (1 - 11 * e) * R + 3 * c / 10 - E) := by
+  have a : x + g < m + P - (7*loss + 3*c) / 10 := by linarith
+  have b := mul_lt_mul_of_pos_left a hq
+  have d := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left short he) hq.le
+  nlinarith
+
+/-! Angles in Lemma 3.1 of graph-cycle-cost, on one cycle. The phase map, the counts and the
+means over a uniform phase are inputs. -/
+
+/-- The largest gain at two points is arcsin(1/3) for each. -/
+theorem phase_gain {t : ℝ} (_ht : 0 ≤ t) : arctan (2 * t) - arctan t ≤ arcsin (1 / 3) := by
+  have e : arctan (2 * t) - arctan t = arctan (t / (1 + 2 * t ^ 2)) := by
+    rw [sub_eq_add_neg, ← arctan_neg, arctan_add (by nlinarith [sq_nonneg t])]
+    congr 1
+    rw [show 1 - 2 * t * -t = 1 + 2 * t ^ 2 by ring]; ring
+  have r : arcsin (1 / 3) = arctan (1 / 3 / √(1 - (1 / 3) ^ 2)) := by
+    rw [arcsin_eq_arctan (by constructor <;> norm_num)]
+  rw [e, r]
+  apply arctan_strictMono.monotone
+  have s : 0 < √(1 - (1 / 3 : ℝ) ^ 2) := sqrt_pos.mpr (by norm_num)
+  have q := sq_sqrt (show (0 : ℝ) ≤ 1 - (1 / 3) ^ 2 by norm_num)
+  rw [div_le_div_iff₀ (by positivity) s]
+  nlinarith [sq_nonneg (√(1 - (1 / 3 : ℝ) ^ 2) * t - 2 / 3), sq_nonneg t, sq_nonneg (3 * √(1 - (1 / 3 : ℝ) ^ 2) * t - 2)]
+
+theorem half_tan {x : ℝ} (hx : 0 ≤ x) (h : x < π / 2) : x / 2 ≤ arctan (tan x / 2) := by
+  have c : 0 < cos (x / 2) := cos_pos_of_mem_Ioo ⟨by linarith [pi_pos], by linarith⟩
+  have c' : 0 < cos x := cos_pos_of_mem_Ioo ⟨by linarith [pi_pos], h⟩
+  have s : 0 ≤ sin (x / 2) := sin_nonneg_of_nonneg_of_le_pi (by linarith) (by linarith [pi_pos])
+  have k : tan (x / 2) ≤ tan x / 2 := by
+    have a : sin x = 2 * sin (x / 2) * cos (x / 2) := by rw [← sin_two_mul]; ring_nf
+    have b : cos x = 2 * cos (x / 2) ^ 2 - 1 := by rw [← cos_two_mul]; ring_nf
+    rw [tan_eq_sin_div_cos, tan_eq_sin_div_cos, div_div, div_le_div_iff₀ c (by positivity), a, b]
+    nlinarith [sin_sq_add_cos_sq (x / 2), mul_nonneg s (sq_nonneg (sin (x / 2)))]
+  calc x / 2 = arctan (tan (x / 2)) := (arctan_tan (by linarith [pi_pos]) (by linarith)).symm
+    _ ≤ _ := arctan_strictMono.monotone k
+
+/-- The mean losses of two neighbouring points of negative strength add to at least a right angle. -/
+theorem mean_loss {x y : ℝ} (hx : 0 ≤ x) (hx' : x < π / 2) (hy : 0 ≤ y) (hy' : y < π / 2) :
+    (x - arctan (tan x / 2)) + (y - arctan (tan y / 2)) ≤ arccos (cos x * cos y) := by
+  have cx : 0 ≤ cos x := cos_nonneg_of_mem_Icc ⟨by linarith [pi_pos], hx'.le⟩
+  have cy : 0 ≤ cos y := cos_nonneg_of_mem_Icc ⟨by linarith [pi_pos], hy'.le⟩
+  have a : x ≤ arccos (cos x * cos y) := by
+    conv_lhs => rw [← arccos_cos hx (by linarith [pi_pos])]
+    exact antitone_arccos (mul_le_of_le_one_right cx (cos_le_one y))
+  have b : y ≤ arccos (cos x * cos y) := by
+    conv_lhs => rw [← arccos_cos hy (by linarith [pi_pos])]
+    exact antitone_arccos (mul_le_of_le_one_left cy (cos_le_one x))
+  linarith [half_tan hx hx', half_tan hy hy']
 
 end TreeLeaves
 end
@@ -1005,3 +1265,22 @@ end
 #print axioms TreeLeaves.loop_tradeoff
 #print axioms TreeLeaves.Branch.size_ge
 #print axioms TreeLeaves.Branch.torsional_deficit
+#print axioms TreeLeaves.join_derivative
+#print axioms TreeLeaves.join_slope
+#print axioms TreeLeaves.join_negative
+#print axioms TreeLeaves.join_mixed_slack
+#print axioms TreeLeaves.cut_length
+#print axioms TreeLeaves.cut_one
+#print axioms TreeLeaves.fold_derivative
+#print axioms TreeLeaves.wave_budget
+#print axioms TreeLeaves.join_strict_slope
+#print axioms TreeLeaves.join_loss
+#print axioms TreeLeaves.gain_lt
+#print axioms TreeLeaves.tip_surplus
+#print axioms TreeLeaves.one_path
+#print axioms TreeLeaves.shared_edge
+#print axioms TreeLeaves.tip_count
+#print axioms TreeLeaves.cycle_margin
+#print axioms TreeLeaves.phase_closing
+#print axioms TreeLeaves.phase_gain
+#print axioms TreeLeaves.mean_loss

@@ -1,0 +1,623 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\arccot}{\operatorname{arccot}}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\title[The cost of cycles]{The cost of cycles in the length bound for eigenvalues of metric graphs}
+\date{Draft of 1 January 2027, prepared for Lotfi Hermi}
+\begin{document}
+\begin{abstract}
+A metric graph with $D\ge1$ Dirichlet leaves, $N$ Neumann leaves and $\beta$ independent cycles has total length at most $\pi(k-2+D+N/2+3\beta/2)/\sqrt{\lambda_k}$, by a theorem of Berkolaiko, Kennedy, Kurasov and Mugnolo. Loops, which meet the rest of the graph at a single point, can attain this bound. We show that other cycles cannot, and measure what they lose at $\lambda_k=1$. One, two, three and four of them lose at least $\arcsin(7/9)$, $\pi/2$, $\pi/2+\arcsin(7/9)$ and $\pi$, and these values are sharp. Any number $r$ of them loses at least $\pi r/6$. So on graphs without loops the best factor of $\beta$ in the bound is between $5/4$ and $4/3$ instead of $3/2$. Reflecting the edge lengths gives the same gains in the lower bound for $\lambda_k$. For the linear bound we cut the cycles at random phases.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Let $G$ be a compact connected metric graph with the Laplacian, Kirchhoff conditions at the inner vertices, $D\ge1$ Dirichlet leaves, $N$ Neumann leaves and $\beta$ independent cycles. Let $|G|$ be its total length. We count eigenvalues with multiplicity from $\lambda_1$. At the frequency $\sqrt{\lambda_k}=1$ a piece of string of length $\pi$ carries a half wave. So the length of $G$ cannot be too large if only $k-1$ modes lie below this frequency. Berkolaiko, Kennedy, Kurasov and Mugnolo~\cite[Theorem~4.9]{BKKM} make this precise and show that $E\ge0$, where
+\begin{equation}\label{E}
+ E=\pi\bigl(k-2+D+\tfrac N2+\tfrac{3\beta}2\bigr)-\sqrt{\lambda_k}\,|G| .
+\end{equation}
+Each free end allows one more quarter wave and each cycle three.
+
+Which cycles use all three? A \emph{loop}, a circle that meets the rest of the graph at just one point, can do so. The odd waves on it vanish at this point and do not notice the rest of the graph, while the even ones see only a folded string. Serio~\cite{Serio} builds graphs with loops that attain the bound. If a cycle meets the rest at two points or more, a wave on it has to fit at all of them at once, and this costs length. We ask how much. Let $b$ be the number of loops and $r=\beta-b$. We write $h=\pi/2$ and $\delta=\arcsin(7/9)$, which is $0.567$ quarter waves.
+
+\begin{theorem}\label{main}
+Let $D\ge1$ and $k\ge1$.
+\begin{enumerate}
+\item[(i)] $E\ge\delta$, $h$, $h+\delta$ and $\pi$ if $r=1$, $2$, $3$ and $r\ge4$ respectively. These bounds are sharp for $r=1,2,3,4$.
+\item[(ii)] $E\ge\pi r/6$ for every $r$.
+\end{enumerate}
+\end{theorem}
+The number $7/9$ comes from the reflection of waves. A wave that arrives at a Kirchhoff vertex of degree three is reflected with amplitude $-1/3$, and $\delta=\pi/2-2\arcsin(1/3)$ has one such term for each of the two contacts, see Section~\ref{sec:four}. Two cycles together lose less than twice as much as one. The sharp examples for two cycles have three parallel edges, and examples for more cycles hang several such pieces on a common vertex. This suggests the question whether
+\begin{equation}\label{quarter}
+ E\ge\tfrac h2\,r
+\end{equation}
+is always true. By Theorem~\ref{main} it holds for $r\le4$. Numerical searches with up to five linked cycles and on periodic chains found no counterexample.
+
+In \cite[Remark~4.10(b)]{BKKM} the authors discuss whether the factor $3/2$ of $\beta$ in their bound can approach $1$ for large $\beta$. On graphs without loops the best factor is between $5/4$ and $4/3$ by Corollary~\ref{coefficient}, and \eqref{quarter} would give $5/4$.
+
+There is a lower bound for $\lambda_k$ of the same kind, \cite[Theorem~4.7]{BKKM}. Replace each edge length $x$ by $2\pi j-x$ with an integer $j$. This exchanges the two bounds, and every saving in one of them is a saving in the other, see Corollary~\ref{reflect}.
+
+\emph{Method.} On a tree the eigenvalues are counted by a phase that runs from the leaves to a root, and length is lost only where two branches join. One or two cycles are treated by following the phase around a circle, once their attached trees are replaced by point interactions. Savings add when a graph is cut at a bridge or at two edges. This leaves cubic graphs that are still connected after the removal of any two edges. There is one of rank three and there are two of rank four. For these we delete an edge and estimate traces of two by two matrices. For (ii) we cut all cycles at random phases. Each cut makes two new ends and costs a quarter wave. At a join with one random incoming phase the mean loss is at least $h-\arcsin(1/3)$, more than the half of a quarter wave that one end has to pay.
+
+The companion paper~\cite{Ratios} uses (ii) to find the graph with the largest ratio $\lambda_k/\lambda_1$ for given $N$ and $\beta$ if $k$ is large. Serio~\cite[Theorem~3.7]{Serio} shows that in the presence of a leaf an eigenvalue for which the upper and lower bounds are both attained requires a lasso tree, that is, a tree with loops at some of its tips.
+
+\section{Phases and the loss at a join}\label{sec:joins}
+Eigenvalues on a tree are counted by phases. Root the tree at a leaf with a Dirichlet condition and fix a frequency $t>0$. A branch starts with phase $0$ at a Dirichlet leaf and $\pi/2$ at a Neumann leaf. Along an edge of length $\ell$ the phase grows by $t\ell$. Two branches with phases $a,b>0$ outside $\pi\mathbb Z$ join to the phase
+\begin{equation}\label{join}
+ B(a,b)=\pi\fl{a/\pi}+\pi\fl{b/\pi}+\arccot(\cot a+\cot b),\qquad 0<\arccot<\pi,
+\end{equation}
+extended by limits from the right. A point strength $\alpha\ge0$ adds $\alpha/t$ to the cotangent and keeps the phase in the same interval $(j\pi,(j+1)\pi)$. If $\Theta(t)$ is the phase at the root, then by \cite[Lemma~2.1 and (2.2)]{Trees}
+\begin{equation}\label{counting}
+ \#\{i:\lambda_i\le t^2\}=\fl{\Theta(t)/\pi}.
+\end{equation}
+Moreover
+\begin{equation}\label{B}
+ a+b-\pi\le B(a,b)\le a+b ,
+\end{equation}
+and the upper bound is strict unless $a,b\in\pi\mathbb Z$, see \cite[(6.4)]{Trees}.
+
+The loss of length can be read off at the joins. For $a,b>0$ outside $\pi\mathbb Z$ put
+\[
+ \sigma(a,b)=\pi+B(a,b)-a-b ,
+\]
+which is not negative by \eqref{B}. Write $\|x\|_\pi$ for distance to $\pi\mathbb Z$.
+\begin{lemma}\label{joins}
+For every join,
+\[
+ \max\{\|a\|_\pi,\|b\|_\pi,\|B(a,b)\|_\pi\}\le\sigma(a,b).
+\]
+\end{lemma}
+\begin{proof}
+Order the remainders so that $0<a\le b<\pi$, and write $B=B(a,b)$. We may suppose $\sigma<h$. The cotangent equation gives
+\[
+ \cos\sigma\,\sin a\sin b=-\sin B\sin(a+b)\cos a\cos b .
+\]
+Hence $b>h$, and $B\ge a$. If $a\ge h$, then $B\ge b$ and $\sigma\ge\pi-a$, as required. If $a<h$, the identity gives $a+b<\pi$. Now $\sigma\ge B$ and $\sigma\ge\pi-b$, proving the other case.
+\end{proof}
+
+Let $G$ have $D\ge1$ Dirichlet leaves, $N$ Neumann leaves, cycle rank $\beta$ and exactly $b$ loops. By scaling it is enough to prove Theorem~\ref{main} for $\lambda_k(G)=1$. It is convenient to allow $\lambda_k(G)\ge1$. So from now on
+\[
+ E=\pi\bigl(k-2+D+\tfrac N2+\tfrac{3\beta}2\bigr)-|G| ,
+\]
+which agrees with \eqref{E} if $\lambda_k(G)=1$.
+We call a lower bound on $E$ a \emph{saving}.
+
+\smallskip\noindent
+\emph{Trivalent graphs.}
+Suppress degree-two vertices. Resolve each vertex of higher degree than three into a tree with short edges and trivalent internal vertices, keeping the two ends of each loop together. This preserves all the counts. The eigenvalues converge as these edges shrink. Indeed extend functions constantly across each new tree for one direction of min--max. For the other, normalized functions of bounded energy are uniformly bounded by integration from a fixed leaf. Their oscillation on each new tree tends to zero by Cauchy's inequality, so limits of the first $k$ orthonormal modes on the old edges preserve the matching and orthonormality, with lower semicontinuous energy. Thus we can work on a trivalent resolution at any generic $w<1$ sufficiently close to one, multiply all lengths by $w$ and let $w\uparrow1$ at the end.
+
+\smallskip\noindent
+\emph{Cut trees.}
+Detach one end of a cycle edge at a vertex of degree three. The detached end becomes a free leaf and the vertex keeps degree two. After $\beta$ cuts we have a tree with $n=N+\beta$ free leaves. The $\beta$ matching conditions removed imply that at most $k+\beta-1$ eigenvalues are below $w^2$. Root the tree at a Dirichlet leaf. By \eqref{counting}, summing over the $n+D-2$ joins gives
+\begin{equation}\label{cuttree}
+ hn+w|G|-\pi(n+D-2)+\sum\sigma<(k+\beta)\pi .
+\end{equation}
+So $E\ge\sum\sigma$ up to an error that vanishes as $w\uparrow1$. In particular $E\ge0$, also for $k=1$.
+
+\section{One and two cycles}\label{sec:two}
+We first find the exact cost of one and of two cycles. For this we replace the trees attached to a cycle by point interactions.
+
+\begin{lemma}\label{ring}
+Let $m\ge2$ distinct points $v_i$ lie on a circle of length $\ell$, with $0<\psi_i<\pi$. Let $n$ count eigenvalues strictly below one for the form $\int|u'|^2+\sum_i\cot\psi_i\,|u(v_i)|^2$. Put $K=\arcsin(1/3)$. Then
+\[
+ P=\ell+\sum_i\psi_i-m\pi
+ \begin{cases}
+ \le n\pi+2K & (m=2),\\
+ < n\pi & (m\ge3).
+ \end{cases}
+\]
+For $m=2$ equality holds precisely when both $\psi_i=h+\vartheta$, where $\vartheta=\arctan\sqrt2$, and the arc lengths are $\vartheta$ modulo $\pi$ with an odd total number of full half waves.
+\end{lemma}
+\begin{proof}
+\emph{Cutting the circle.}
+At frequency one use the phase of $z=u'+iu$. It advances by length on each arc. At a point of strength $c=\cot\psi$ it goes from $a$ to $B(a,\psi)$, since $u'$ jumps by $cu$. Write $g$ for the lifted phase after one turn starting in an open arc. With $a_i$ the incoming phases,
+\begin{equation}\label{turn}
+ P+\sum_i\sigma(a_i,\psi_i)=g(a)-a\le(n+1)\pi .
+\end{equation}
+Indeed cut at the starting point and for $0<a<\pi$ add $\cot a\,(|u(0)|^2-|u(\ell)|^2)$ to the form. Its restriction to equal endpoint values is the circle form, so it has at most $n+1$ eigenvalues below one.
+
+Here and below count negative directions after subtracting the squared norm. With the right end pinned the count is $\fl{g(a)/\pi}$, and the remaining coefficient there, before the final $-\cot a$, is $\cot g(a)$. To see this, start with coefficient $\cot a$ and count zero. Traversing an arc of length $j\pi+e$, $0<e<\pi$, adds $j$ pinned modes. Eliminating its initial value with incoming phase $b$ adds one more exactly if $\cot b+\cot e<0$, and leaves
+\[
+ \cot e-\frac{\csc^2 e}{\cot b+\cot e}=\cot(b+e).
+\]
+A point simply adds its strength. Thus restoring the final term adds one more negative direction if the remainder of $g(a)$ exceeds $a$. This proves \eqref{turn}. We may split arcs into shorter pieces and take generic $a$ to avoid zero pivots, then use continuity. Every incoming angle before a chosen point is available by varying $a$.
+
+\smallskip\noindent
+\emph{Maximum loss of two transfers.}
+A real transfer of determinant one has the form $z\mapsto A z+B_0\bar z$, with $|A|^2-|B_0|^2=1$. Define $0\le u<h$ by $\cos u=1/|A|$. For a block of arcs and points the loss, namely the phase displacement minus the arc lengths plus $\sum(\pi-\psi_i)$, has the form
+\[
+ L+\arg(1+(B_0/A)e^{-2ia}).
+\]
+Here $L$ uses the lifted argument of $A$. The maximum is $L+u$ by tangency to the circle about one of radius $\sin u$. A free arc has $L=u=0$. A point has $A=1-ic/2$, $B_0=ic/2$, $u=|\arctan(c/2)|$ and
+\[
+ L=h+\arctan c-\arctan(c/2)\ge h-\kappa(u),\qquad
+ \kappa(u)=\arctan(2\tan u)-u .
+\]
+Equality holds for $c\le0$. Differentiation gives $|\kappa'|\le1$, and $\tan\kappa(u)=\tan u/(1+2\tan^2u)$ gives maximum $\kappa=K$ at $\tan u=1/\sqrt2$.
+
+For two blocks with angles $u,v$ the linear coefficient of their product is $A_2A_1(1+p e^{it})$, $p=\sin u\sin v$. An intervening arc changes $t$ and adds its length to the phase. Write $1+p e^{it}=r e^{i\omega}$, $|\omega|<h$. The new constant is $L_1+L_2+\omega$ and the new angle $w$ satisfies $r\cos w=\cos u\cos v$. The lift follows by continuity from rotations, since the factor has positive real part. Put $d=|u-v|$. Rotating the factor through $d$ with the sign of $\omega$ and taking real parts gives
+\[
+ r\cos(d+|\omega|)\ge\cos d-p=r\cos w,\qquad w\ge d+|\omega|.
+\]
+Thus the maximum combined loss is at least $L_1+L_2+d$. Two points give at least $\pi-2K$, proving the first bound by \eqref{turn}.
+
+Equality requires $c_1=c_2=-\sqrt2$ and $w=|\omega|$, hence $r\cos\omega=1-p$ and $e^{it}=-1$. For an intervening arc of length $e$ the factor is $1+p e^{-2i(e+u)}$. Starting on either side gives both arc lengths equal to $h-u=\vartheta$ modulo $\pi$. Pin the points. The count is then the total number of full half waves. The remaining matrix has zero diagonal and off-diagonal zero for odd parity or $\pm2\csc\vartheta$ for even parity. Only odd parity gives equality, since $2\vartheta-h=K$.
+
+\smallskip\noindent
+\emph{Three successive points.}
+Combine the first two as above and write $x=\cos u$, $y=\cos v$, $z_0=\cos w$. From $|r e^{i\omega}-1|=p$ we get
+\[
+ 2\cos\omega=xy/z_0+yz_0/x+z_0x/y-xyz_0\ge x+y+z_0-xyz_0 ,
+\]
+by pairing the fractions and using arithmetic-geometric mean. Put $t=(x+y+z_0)/2\le3/2<h$. Since $\kappa(u)\le\tan\kappa(u)=x\sqrt{1-x^2}/(2-x^2)<x/2$,
+\[
+ \sin(\kappa(u)+\kappa(v)+\kappa(w))<\sin t
+ \le t-4t^3/27\le t-xyz_0/2\le\cos\omega .
+\]
+Indeed $(t-\sin t)/t^3$ decreases up to $3/2$ by integrating $(1-\cos s)/s^2=\tfrac12(\sin(s/2)/(s/2))^2$ with weight $s^2$ and rescaling. Its value there is at least $4/27$ since $\sin(3/2)\le1$. The next step uses arithmetic-geometric mean again. Thus $|\omega|+\kappa(u)+\kappa(v)+\kappa(w)<h$. For third angle $b$ the maximum over the three points is at least
+\[
+ 3h-\kappa(u)-\kappa(v)-|\omega|-\kappa(b)+|w-b|
+ \ge 3h-\kappa(u)-\kappa(v)-|\omega|-\kappa(w)>\pi .
+\]
+All other losses are nonnegative, so \eqref{turn} gives the strict bound.
+\end{proof}
+
+\begin{proposition}\label{onecycle}
+If $b<\beta$ then $E\ge h-2K=\arcsin(7/9)$. If $\beta=1$ and the cycle has at least three contacts, then $E\ge h$. Both constants are sharp.
+\end{proposition}
+\begin{proof}
+Use phase lengths at generic $w<1$. First suppose there is just one cycle with $m\ge2$ contacts. Group the trees at each contact into a single rooted tree. Write $\ell_i$ for its length, $n_i$ for its leaves away from the root, $N_i$ for the free ones and $\Psi_i$ for its phase at the root. By \eqref{B},
+\[
+ \ell_i\le\Psi_i-hN_i+\pi(n_i-1).
+\]
+With the root pinned the count is $\fl{\Psi_i/\pi}$, and the tree contributes coefficient $\cot\Psi_i$ there. Thus for $\psi_i=\Psi_i-\pi\fl{\Psi_i/\pi}$ the circle count satisfies $n+\sum_i\fl{\Psi_i/\pi}\le k-1$. Adding the lengths and applying Lemma~\ref{ring} gives both bounds as $w\uparrow1$.
+
+For the general first bound take a trivalent resolution. Choose a simple cycle with at least two contacts and a path from a contact $A$ to a leaf disjoint from the rest of the cycle. Extend their union to a spanning graph without further cycles. The omitted edges form paths and cycles. At a second contact $B$ at most one omitted edge is incident. If present, orient its path towards $B$. Detach each omitted edge at its tail, keeping $A,B$ as contacts. Each detachment adds one free leaf, removes one cycle and increases the strict count by at most one by codimension. These changes cancel in the length bound. Apply the one-cycle result and pass to the limit.
+
+For two contacts take a Dirichlet arm of length $\pi j+h+\vartheta$ and a free arm of length $\vartheta$ joined by edges of lengths $\vartheta$ and $\pi+\vartheta$. Lemma~\ref{ring} and the zero residual matrix give $\lambda_{j+2}=\lambda_{j+3}=1$ and equality. For $m\ge3$ take all arcs of length $\pi$, one Dirichlet arm of length $\pi$ and $m-1$ free arms of length $h$, one arm per contact. Just below one the pinned count is zero. The arm coefficients tend to $-\infty$, while each arc matrix has largest eigenvalue $\cot(w\pi)+\csc(w\pi)\to0$. Thus the strict count is $m$. A mode at one is supported on one arc and its two end arms by matching derivatives. At $k=m+1$ the saving is exactly $h$.
+\end{proof}
+
+\begin{proposition}\label{twocycle}
+If $\beta-b\ge2$ in Proposition~\ref{onecycle}, then $E\ge h$. This is sharp for $\beta=2$, $b=0$.
+\end{proposition}
+\begin{proof}
+Use a trivalent resolution and phase lengths at generic frequencies as before. Write $n$ for the strict count at one in these lengths. Use $k=n+1$ in the length bound. This is allowed also for $k=1$.
+
+\smallskip\noindent
+\emph{A separating bridge.}
+Suppose a bridge of length $\ell$ separates two cycles with several contacts. The savings on its two sides add, a fact valid for any bridge separating cyclic pieces. Indeed, with the bridge removed let the pinned counts at its two ends be $n_1,n_2$ and the residual coefficients be $\cot a,\cot b'$, $0<a,b'<\pi$. Elimination as in \eqref{turn} gives
+\[
+ n=n_1+n_2+\fl{(a+\ell+b')/\pi}.
+\]
+Extend the two sides separately by Dirichlet arms of lengths $\pi-a,\pi-b'$. Each new graph has strict count $n_i$ since the last coefficient becomes zero. Each still has a cycle with several contacts. Apply Proposition~\ref{onecycle} at $n_i+1$ and add. The two new Dirichlet leaves contribute $2\pi$, and replacing the two arms by the bridge adds $a+b'+\ell-2\pi$ to the length. Thus the saving is at least $2\arcsin(7/9)>h$.
+
+\smallskip\noindent
+\emph{Three paths.}
+Otherwise the graph contains three internally disjoint paths between two vertices $U,V$, a theta graph. Indeed in the absence of such paths any two distinct simple cycles are disjoint, since at a trivalent vertex two cycles meeting there share an edge, and a detour off one cycle gives the third path. All edges outside the cycles are then bridges. Retain a theta graph and a path to a leaf meeting it only at one vertex $A$. Extend to a spanning graph with just these two independent cycles and detach the omitted edges as before. The contact $A$ is internal to one of the paths. If there are two or more contacts, take two paths containing at least two of them and detach the third path at $U$. This gives a cycle with those contacts and also $V$, so Proposition~\ref{onecycle} suffices.
+
+It remains to consider just one contact $A$. Replace its tree by a point of strength $\cot\psi$ as in Proposition~\ref{onecycle}. For this reduced graph of length $\ell$ and strict count $n_0$ we need
+\begin{equation}\label{thetaineq}
+ \ell+\psi\le n_0\pi+5h .
+\end{equation}
+Cut in an open arc of the path through $A$. The other two paths from $U$ to $V$ have lengths $j\pi+t$ and $l\pi+s$, $0<t,s<\pi$. Put
+\[
+ f=j+l,\quad C=\cot t+\cot s,\quad p=|\csc t+(-1)^f\csc s|.
+\]
+Assume $p>0$. Exceptional lengths can be approached by shortening an edge, which cannot increase the strict count since on a fixed parameter interval the energy increases and the squared norm decreases.
+
+\smallskip\noindent
+\emph{Transfer through the parallel edges.}
+Pinning both ends gives $f$ modes and a matrix with diagonal $C$ and off-diagonal $\pm p$. With incoming phase $a\in(0,\pi)$ the outgoing phase is
+\[
+ f\pi+\pi{\bf1}_{\cot a+C<0}+
+ \arccot\left(C-\frac{p^2}{\cot a+C}\right),
+\]
+extended by adding $\pi$ per half turn. This is elimination at $U$, so the same argument as for \eqref{turn} bounds the total displacement by $(n_0+1)\pi$. The phase map apart from $f\pi$ is induced on $(u',u)$ by
+\[
+ \frac1p\begin{pmatrix}C&C^2-p^2\\1&C\end{pmatrix},\qquad
+ A=\frac{-i((C+i)^2-p^2)}{2p}.
+\]
+Define the loss here by subtracting the two lengths from the displacement and adding $3h$. Its constant and angle are
+\[
+ L=\pi+\arccot(C+p)+\arccot(C-p)-t-s,\qquad
+ \tan u=\frac{|1+C^2-p^2|}{2p}.
+\]
+Indeed the argument of $A$ is the sum of the two arccotangents minus $h$, with the lift fixed by $C=0,p=1$ and continuity for $p>0$. We claim $L\ge h+\kappa(u)$. Then the point at $A$ with angle $v$ gives a combined maximum loss at least
+\[
+ h+\kappa(u)+h-\kappa(v)+|u-v|\ge\pi .
+\]
+The displacement is $\ell+\psi-5h$ plus this loss, proving \eqref{thetaineq}.
+
+\smallskip\noindent
+\emph{The constant of the transfer.}
+Write $r=(t+s)/2$, $d=\sin t\sin s$ and $F=d|1+C^2-p^2|$. The number
+\[
+ Z=i d((C+i)^2-p^2)e^{-2ir}
+\]
+has argument $L-h$ modulo $2\pi$ and modulus $\sqrt{F^2+4p^2d^2}$. Using $Cd=\sin(2r)$ gives
+\[
+\begin{array}{c|cc}
+ & F & J=\operatorname{Im}Z\\ \hline
+ f\ \text{even} &4\sin^2r-d&4\sin^2r-d\cos(2r)\\
+ f\ \text{odd} &4\cos^2r+d&4\cos^2r-d\cos(2r).
+\end{array}
+\]
+Both rows have $J>0$ since $d\le\sin^2r$. Thus $0<L-h<\pi$ by continuity on the whole square, evaluating at $t=s=h$ with the formula for $L$ even when $p=0$. For even $f$, $J\ge F$ gives $\sin(L-h)\ge\sin u\ge\sin\kappa(u)$.
+
+For odd $f$ set $a=\cos^2r$, so $a+d\le1$, $J=F-2ad$ and $H=p^2d^2=4a(1-a-d)$. Now
+\[
+ J\ge4a(1-d/2)\ge4a\sqrt{1-d},\qquad
+ J^2F\ge16a^2(1-d)d\ge4adH .
+\]
+Since $F^2-J^2\le4adF$, this gives $J^2(H+F^2)\ge HF^2$. Dividing by $(H+F^2)|Z|^2$ gives $\sin^2(L-h)\ge\sin^2\kappa(u)$ by the formula for $\tan\kappa$ with $\tan u=F/(2\sqrt H)$. This proves the claim in both cases.
+
+For sharpness let all three paths have length $\pi$ and attach a Dirichlet arm of length $h$ at the midpoint of one path. Just below frequency one the pinned count at $A,U,V$ is zero. The antisymmetric direction at $U,V$ has positive coefficient $\cot(wh)+2(\cot(w\pi)+\csc(w\pi))$. On the symmetric subspace the diagonal at $A$ is $3\cot(wh)>0$ and the other diagonal tends to $-\infty$. Thus exactly one eigenvalue lies below one. Opposite sine modes on the two parallel edges give $\lambda_2=1$, and $|G|=7h$ gives equality.
+\end{proof}
+
+\section{Cutting a graph into pieces}\label{sec:cuts}
+\begin{corollary}\label{blocks}
+Cut all bridges separating cyclic pieces, retaining a pendant stub at each end. Suppose each resulting piece has at most two independent cycles beyond its loops. If $p$ pieces have one such cycle and $q$ pieces have two, then
+\[
+ E\ge p\arcsin(7/9)+qh\ge \tfrac h2(\beta-b).
+\]
+The first bound is sharp for all $p+q>0$, the second for $p=0$.
+\end{corollary}
+\begin{proof}
+Use the bridge argument repeatedly, taking the stubs to be the Dirichlet extensions there. This preserves the contacts. Pieces with no cycles beyond loops use the original length bound. For sharpness take $p$ copies of the two-contact example with $j=0$ and $q$ copies of the theta example. Identify their Dirichlet tips at a common vertex, release the condition there and add an arm of length $\pi$ ending at a Dirichlet leaf. Pinning the vertex gives $p+q$ modes below one and at least $p+q+1$ modes at one. Hence $\lambda_{p+q+2}=1$ by interlacing. The total length is $\pi+p(3\pi-\arcsin(7/9))+7qh$, with $D=1$, $N=p$ and $\beta=p+2q$, giving equality.
+\end{proof}
+
+We can also add savings when a piece meets the rest at two vertices. There is a choice of which piece to replace by an edge. It matters for the count of loops.
+
+\begin{proposition}\label{twoterm}
+Suppose $G=H\cup R$ with connected pieces meeting just at distinct vertices $U,V$. Suppose $R$ contains a Dirichlet leaf of $G$. Let $H^+$ be $H$ with a Dirichlet arm at each of $U,V$, and $R^+$ be $R$ with a new edge between them. If the two graphs have savings $d_H,d_R$ respectively for all lengths and indices, then $G$ has saving $d_H+d_R$.
+\end{proposition}
+\begin{proof}
+Work at generic phase lengths as before. Pin $U,V$ on $H$, let $f$ be its strict count and write its remaining matrix as
+\[
+ M=\begin{pmatrix}A&-p\\-p&B\end{pmatrix},\qquad p>0,
+\]
+after a possible sign change of the second coordinate. We use this coordinate also on $R$. The off-diagonal is generically nonzero. Indeed the entries are meromorphic in frequency by interval elimination. At frequency zero the harmonic extension from values $1,0$ at $U,V$ has strictly positive values at all intermediate vertices of a simple path between them by the averaging property. Its outward normal derivative at $V$ is strictly negative in sum.
+
+\smallskip\noindent
+\emph{Finding the length.}
+For $0<a<\pi$ define
+\[
+ P(a)=\pi{\bf1}_{A+\cot a<0}+\arccot\left(B-\frac{p^2}{A+\cot a}\right).
+\]
+Extend continuously, with $P(a+\pi)=P(a)+\pi$. Put $e=\min_a(P(a)-a)$, so $-\pi<e<\pi$. Take the two new arms in $H^+$ to have lengths $a$ and $\pi(1+j)-P(a)$, $j=\fl{P(a)/\pi}$, avoiding zero pivots. The first elimination adds $j$ negative directions, the last coefficient is zero, and neither arm has a pinned mode below one. Apply the length bound at $f+j+1$ and take the minimum by continuity. Writing $D_H,N_H$ for the original leaves of $G$ in $H$ and $r$ for its rank, we get
+\begin{equation}\label{edgeprice}
+ |H|\le\pi(f+D_H+N_H/2+3r/2)+e-d_H .
+\end{equation}
+
+\smallskip\noindent
+\emph{Replacing the piece.}
+Use a new edge of length $m\pi+e$ in $R^+$, with $m$ large and parity chosen to undo the coordinate sign. If $e\ne0$ its residual matrix in our coordinates is
+\[
+ Q=\begin{pmatrix}\cot e&-\csc e\\-\csc e&\cot e\end{pmatrix}.
+\]
+We claim $Q-M$ has rank at most one, and is positive semidefinite if $e>0$. Indeed $P$ is the lifted argument of
+\[
+ \frac1p\begin{pmatrix} B&AB-p^2\\1&A\end{pmatrix}
+ \binom{\cos a}{\sin a}.
+\]
+This matrix has determinant one, so $P'$ is the reciprocal squared norm of the displayed vector. At a minimizer $P'=1$, and the output is exactly $(\cos(a+e),\sin(a+e))$. Consequently
+\[
+ M\binom{\sin a}{\sin(a+e)}=\binom{-\cos a}{\cos(a+e)}
+ =Q\binom{\sin a}{\sin(a+e)} .
+\]
+The input column here is nonzero. Also $e\le\arccot B$ by $a=0$ and $e\le\arccot A$ by $a=\pi-\arccot A$. For $e>0$ both diagonal entries of $Q-M$ are therefore nonnegative.
+
+For $e>0$ the new edge contributes $m$ pinned modes and no increase of the remaining negative index. For $e<0$ it contributes $m-1$ and the index increases by at most one. For $e=0$ use a length $m\pi-\epsilon$ and let $\epsilon\downarrow0$. Indeed $P(a)\ge a$ at $\cot a=p-A$ gives $A+B\le2p$. On the column $(1,1)$ the old matrix is therefore nonpositive and the new one is positive. Again the remaining index increases by at most one.
+
+Thus for original strict count $n$ the new count is at most $n-f+m$. Apply the bound on $R^+$ at $n-f+m+1$. Its rank is $\beta-r$, and its original leaf counts are $D-D_H,N-N_H$. Adding \eqref{edgeprice} cancels $m\pi+e$ and gives the assertion.
+\end{proof}
+
+\begin{corollary}\label{cubic}
+To prove \eqref{quarter} it suffices to treat a single bridgeless cubic core of rank at least three which stays connected on deletion of any two edges. Subdivisions with attached trees are allowed.
+\end{corollary}
+\begin{proof}
+Take a counterexample of least rank. Trivalent resolution preserves a strict violation. There can be no bridge separating cycles. Otherwise ranks and loop counts add across it and the bridge argument would give a smaller counterexample. Suppress degree-two vertices within the cyclic piece, ignoring attached trees. The resulting core is cubic and bridgeless, with rank at least three by Proposition~\ref{twocycle}. It has no loops.
+
+Suppose two edges disconnect it. There are two connected sides, each meeting the cut at distinct vertices, since otherwise the third edge at their common end would be a bridge. Each side has positive rank, since all its degrees are three except for the two ends of degree two. Keep both cut paths with their attached trees in $R$ and choose the other side $H$ so that $R$ retains a Dirichlet leaf. The two ends on $H$ are $U,V$. In $H^+$ the new arms keep both contacts. In $R^+$ the new edge restores a bridgeless cubic core after suppression, of rank at least two. Neither operation creates a loop. The two ranks are smaller and sum to the original rank, so Proposition~\ref{twoterm} contradicts minimality.
+\end{proof}
+
+For example, take $m\ge1$ disjoint pairs of parallel edges, joining the second endpoint of each pair to the first of the next, cyclically. Allow subdivisions and attached trees, with at least one Dirichlet leaf. The rank is $m+1$ and
+\[
+ E\ge h+(m-1)\arcsin(7/9).
+\]
+Indeed for $m\ge2$ remove one pair with its attached trees, retaining a Dirichlet leaf outside. Its two new arms give at least two contacts. Proposition~\ref{twoterm} saves $\arcsin(7/9)$ and leaves the same construction with one fewer pair after suppression. For $m=1$ use Proposition~\ref{twocycle}.
+
+The coefficient $\delta=\arcsin(7/9)$ is optimal as $m\to\infty$. In each pair take lengths $\vartheta$ and $\pi+\vartheta$ as in Lemma~\ref{ring}. Give every connecting edge length $2\vartheta$ and attach one Dirichlet arm of length $h$ at a vertex. Pin the $2m$ vertices. The strict count is $m$ and each pair contributes $\sqrt2$ on the diagonal and zero off the diagonal. The arm contributes zero. The remaining matrix splits into one block per connecting edge, with eigenvalues
+\[
+ \sqrt2-\tan\vartheta=0,\qquad\sqrt2+\cot\vartheta>0 .
+\]
+Thus $\lambda_{m+1}=\cdots=\lambda_{2m}=1$. The length $m(\pi+4\vartheta)+h$ gives $E=m\delta+\pi$ at $k=m+1$, so the infimum of $E/m$ tends to $\delta$.
+
+\section{A saving for every cycle}\label{sec:linear}
+Cutting a cycle gives two new tips and costs $h$. We pay this cost from the mean losses at the first joins of the tips. Where two tips meet immediately there is nothing left over, so we follow the outgoing phase to the next joins.
+
+\begin{proposition}\label{linear}
+We have $E\ge\frac\pi6(\beta-b)$.
+\end{proposition}
+\begin{proof}
+The proof of Corollary~\ref{cubic} applies unchanged to this weaker linear bound, since savings add and Propositions~\ref{onecycle} and~\ref{twocycle} cover ranks one and two. The remaining cubic core is simple, since a parallel pair would give a two-edge cut at rank at least three. Keep the tree containing a fixed Dirichlet leaf, with contact $c$. Remove each other attached tree by taking it with a short interval about its contact as $H$ in Proposition~\ref{twoterm}. Then $H^+$ saves at least zero and $R^+$ restores the same core with one fewer contact. Thus it suffices to treat the core subdivided just at $c$, with one attached tree.
+
+\smallskip\noindent
+\emph{Random cuts.}
+Take a breadth-first spanning tree of the core from $c$. The ends of a remaining edge have distances from $c$ that differ by at most one. Neither end can be a descendant of the other, since it would be its child and the edge parallel to a tree edge.
+
+Cut each of the $\beta$ remaining edges at a point close to one end. Attach Dirichlet arms of lengths $a$ and $\pi-a$ at this point, $0<a<\pi$. Their coefficients $\cot a$ and $\cot(\pi-a)$ cancel and they have no pinned mode below one, so the strict count does not change. Now separate the two sides, leaving one arm on each. The count increases by at most one. The result is a tree of length $|G|+\pi\beta$ with $N$ free and $D+2\beta$ Dirichlet leaves, and at most $k+\beta-1$ eigenvalues below one. As in \eqref{cuttree}, now with $N+D+2\beta-2$ joins, this gives
+\begin{equation}\label{randomcut}
+ E\ge\sum\sigma-\beta h .
+\end{equation}
+Choose the numbers $a$ independently and uniformly in $(0,\pi)$ and take the mean.
+
+\smallskip\noindent
+\emph{Averaging a join.}
+Represent phases $a,b$ by $z=e^{2ia},w=e^{2ib}$. With $P(z,w)=3-z-w-zw$ the cotangent rule gives
+\[
+ e^{2iB}=\frac{1+z+w-3zw}{P(z,w)},\qquad
+ \sigma=h-\arg P(z,w).
+\]
+The argument is principal, as one sees by continuity from $a=b=h$ on $(0,\pi)^2$. Say that a random point $z$ on the circle has centre $u$ if its moments are $\mathbb E z^j=u^j$ for $j\ge1$. For $|u|<1$ this is harmonic measure, with density $(1-|u|^2)/|z-u|^2$ relative to uniform measure, by Fourier expansion. Passing along an edge rotates the centre.
+
+For independent inputs with centres $u,v$ the two formulas give the output centre and the mean loss on substituting $u,v$ for $z,w$. Indeed the quotient is bounded by one on the bidisk and $\Re P>0$ there. Apply the mean value formula successively to powers of the quotient and to the bounded argument, taking radial limits. This works also with one fixed input, apart from the null event $z=w=1$. Thus with one uniform input the output centre and mean loss are
+\[
+ A(v)=\frac{1+v}{3-v},\qquad h-\arg(3-v)\ge h-K .
+\]
+
+\smallskip\noindent
+\emph{From tips to branches.}
+Root the cut tree at the fixed Dirichlet leaf. Each core vertex has zero, one or two cut tips. Call the vertices without tips branches, including $c$ since its two neighbours are in the spanning tree. At a vertex with one tip the other input is independent of it by the descendant property above. With two tips the inputs are independent too. Charge each tip $h/2$ for the cut and aim to save another $\pi/12$ per tip. A single tip gives a mean surplus after the charge of at least $\pi/4-K>\pi/8$, since $\sin^2(\pi/8)>1/9$. Two tips at the same vertex give mean loss $h$ and centre $1/3$, leaving $\pi/6$ to find.
+
+From each such vertex go up to the first branch. The $m$ intervening vertices have one tip each and are used by no other path. For $m\ge1$ the first of them receives a centre of modulus $1/3$, so its surplus is at least $\pi/4-J$ with $J=\arcsin(1/9)<0.112$. After its own $\pi/12$ this leaves only $J$ to find. If $m\ge2$ the second has more than $\pi/24>J$ to spare. Thus each branch need only supply $\pi/6$ for each path with $m=0$ and $J$ for each with $m=1$. There are at most two paths. We estimate the mean loss at this branch.
+
+\smallskip\noindent
+\emph{No path with $m=0$.}
+If a path with $m=1$ ends here its incoming centre has modulus at most $(1+1/3)/(3-1/3)=1/2$. Its density is at least $1/3$, so Lemma~\ref{joins} gives mean loss at least $\pi/12>2J$ regardless of the other input.
+
+\smallskip\noindent
+\emph{One path with $m=0$.}
+Its incoming phase $a$ has centre of modulus $1/3$. By the cosine series of distance to $\pi\mathbb Z$,
+\begin{equation}\label{meandistance}
+ \mathbb E\|a\|_\pi\ge\frac\pi4-\frac2\pi\sum_{n\ \mathrm{odd}}\frac1{n^23^n}
+ \ge\frac\pi4-\frac2\pi\left(\frac13+\frac1{216}\right).
+\end{equation}
+For $0<a<h$ we can add $2\kappa(a)$ to the bound $\sigma\ge\|a\|_\pi$. Indeed $\partial_b\sigma$ has the sign of $-\cot a(\cot a+2\cot b)$, so the minimum is $2\arctan(2\tan a)-a$. Since
+\[
+ \kappa(a)\ge\sin\kappa(a)=\frac{\sin a\cos a}{\sqrt{1+3\sin^2 a}}
+ \ge\tfrac12\sin a\cos a
+\]
+and the density is at least $1/2$, this adds at least $1/(4\pi)$ in the mean. Together these bounds exceed $\pi/6+J$.
+
+\smallskip\noindent
+\emph{Two paths with $m=0$.}
+We need mean loss at least $\pi/3$. If the two vertices share no cut edge, the inputs are independent with centres $u,v$ of modulus $1/3$. Then $\arg P(u,v)\le\arcsin(7/27)<\pi/6$. Otherwise they share just one edge. Condition on its uniform phase $z$ on the circle. The two other tips are independent, so the conditional centres have the form
+\[
+ u=\xi A(z),\qquad v=\eta A(\tau/z),\qquad |\xi|=|\eta|=|\tau|=1 .
+\]
+Here the reciprocal comes from the complementary arm lengths. Factor
+\[
+ P(u,v)=\tfrac13(3-u)(3-v)(1-H(u)H(v)),\qquad H(u)=\frac{2u}{3-u}.
+\]
+The arguments add by continuity from the origin. The first two have means at most $J$ each by the mean value formula, since $A(0)=1/3$. For the last we have
+\[
+ \mathbb E\arg(1-H(u)H(v))\le\mathbb E\arcsin|H(u)H(v)|
+ \le\mathbb E\arcsin Q,\qquad Q=|H(A(z))|^2 .
+\]
+Indeed for each positive integer $j$ the Taylor coefficients of $H(\xi A(z))^j$ are bounded in modulus by those for $\xi=1$, by positivity. Parseval gives $\mathbb E|H(u)|^{2j}\le\mathbb E Q^j$ and the same for $v$. Apply Cauchy--Schwarz termwise to the positive series for arcsine.
+
+For $z=e^{it}$ we have $Q=|(1+z)/(4-2z)|^2=1/(1+9\tan^2(t/2))$. Integrating with $x=\tan(t/2)$ and using partial fractions gives, for $0<s<1$,
+\[
+ \mathbb E(1-sQ)^{-1}=1+\frac{s}{\sqrt{1-s}(3+\sqrt{1-s})}.
+\]
+Thus the moments of orders $1,3,5,7,9$ are
+\[
+ \frac14,\quad\frac{31}{256},\quad\frac{1471}{16384},\quad
+ \frac{78079}{1048576},\quad\frac{4361215}{67108864}.
+\]
+With $p(x)=x+x^3/6+3x^5/40+5x^7/112$, positivity gives
+$\arcsin Q\le p(Q)+(11/7-p(1))Q^9$. The displayed moments give a mean below $0.299$. Hence $\mathbb E\arg P(u,v)<2(0.112)+0.299<\pi/6$, as required. Here $J<0.112$ follows from $\sin x\ge x-x^3/6$.
+
+All other losses are nonnegative. Summing over the $2\beta$ tips in \eqref{randomcut} gives $E\ge\pi\beta/6$ on this core.
+\end{proof}
+
+\begin{corollary}\label{coefficient}
+On graphs without loops and with a Dirichlet leaf let $C$ be the least number for which
+\[
+ \sqrt{\lambda_k}\,|G|\le\pi(k-2+D+N/2+C\beta)
+\]
+always holds. Then $5/4\le C\le4/3$. If \eqref{quarter} is true, then $C=5/4$.
+\end{corollary}
+\begin{proof}
+The upper bounds follow by rescaling from Proposition~\ref{linear} and \eqref{quarter}. For the lower bound put $p=0$ in Corollary~\ref{blocks}. Then $\beta=2q$, $k=q+2$ and $E=\pi\beta/4$ for every $q\ge1$. The same saving occurs at every $k\ge q+2$. Indeed lengthen the common Dirichlet arm from $\pi$ to $j\pi$, $j\ge1$ integral. Pinning the junction gives $q+j-1$ modes below one and at least $q+1$ at one. Hence $\lambda_{q+j+1}=1$ by interlacing, and the extra length cancels the increase in index.
+\end{proof}
+
+\section{Three and four cycles}\label{sec:four}
+The first cubic core left by Corollary~\ref{cubic} is the complete graph on four vertices. Removing one edge leaves three paths with common endpoints. We shall estimate their combined length by looking at the two endpoint values.
+
+For a real symmetric two by two matrix $M$ write
+\[
+ \Theta(M)=\operatorname{Tr}\arccot M,
+\]
+the sum of the two arccotangents in $(0,\pi)$. Write $\nu(M)$ for its negative index.
+
+\smallskip\noindent
+\emph{The junction reflection.}
+At frequency one a Kirchhoff junction with one input and $m$ outputs has reflection amplitude $\rho=(1-m)/(1+m)$, by the usual scattering law~\cite[(3.5)--(3.7)]{GS}. Indeed the outgoing amplitudes for unit incidence are $1+\rho$ on the other leads, and $-1+\rho+m(1+\rho)=0$. Terminate the outputs at a common length $u$ with Neumann tips. The reflected wave on the input now has amplitude $R$ satisfying
+\[
+ i(R-1)+m\tan u\,(1+R)=0 .
+\]
+Thus $R=e^{2i\phi}$ with $\tan\phi=m\tan u$, lifted from zero. For $m>1$,
+\[
+ \phi-u=\arg((\cos u+im\sin u)e^{-iu})=\arg(1+\rho e^{-2iu}).
+\]
+Its maximum on $[0,h]$ is $\arcsin|\rho|$, at $\tan u=1/\sqrt m$. For $m=2$ this difference is precisely $\kappa(u)$ of Lemma~\ref{ring}. Hence $K=\arcsin(1/3)$ and the sharp one-cycle saving $\delta=h-2K$ satisfies $\sin\delta=1-2|\rho|^2=7/9$. The open junction supplies the coefficient and the terminated junction realizes the phase correction.
+
+\smallskip\noindent
+\emph{The cost of a rank-one change.}
+For a real symmetric two by two matrix $M$ set
+\[
+ \gamma(M)=\frac{2|M_{12}|}{|\det(M+iI)|},\qquad
+ F_\pm(M)=\Theta(M)\pm\gamma(M)/2 .
+\]
+Here $\gamma$ is the modulus of the off-diagonal entry of $(M-iI)(M+iI)^{-1}$. For eigenangles $\theta_j=\arccot\lambda_j(M)$,
+\begin{equation}\label{transmission}
+ \gamma(M)\le|\sin(\theta_1-\theta_2)|\le1,
+\end{equation}
+since $2|M_{12}|\le|\lambda_1(M)-\lambda_2(M)|$.
+
+For a unit vector $v$ and $t\ge0$ let $Y=X+tvv^T$ and $d=\Theta(X)-\Theta(Y)$. Then
+\[
+ 0\le d\le2\arctan(t/2),\qquad |\gamma(X)-\gamma(Y)|\le\sin d .
+\]
+In fact the determinant quotient $1+t\,v^T(X+iI)^{-1}v$ belongs to the disk of centre $1-it/2$ and radius $t/2$, by diagonalizing $X$. The extreme arguments are zero and $-2\arctan(t/2)$, with lift fixed by continuity.
+
+For the second bound let $s$ range over all of $\mathbb R$. The signed numerator $2(X+svv^T)_{12}$ and $z(s)=\det(X+svv^T+iI)$ are affine in $s$. The complex line misses zero since the imaginary part of $v^T(X+iI)^{-1}v$ is negative. Hence the signed numerator is a real linear functional of $z(s)$. Dividing by $|z(s)|$ gives a sinusoid of the argument, of amplitude at most one by \eqref{transmission} since the directions sweep an open semicircle. For two arguments use
+\[
+ \big||\sin a|-|\sin b|\big|\le|\sin(a-b)|.
+\]
+Indeed on squaring it suffices that $|\sin a\sin b|+|\cos a\cos b|\le1$.
+
+Thus both $F_\pm$ decrease under positive additions and the drop in a rank-one step is at most
+\[
+ d+\tfrac12\sin d\le2\arctan(t/2)+\frac{2t}{t^2+4}\le2\arctan t<\pi .
+\]
+For the last comparison take $z=t/(t^2+2)$. Then $\arctan t-\arctan(t/2)=\arctan z\ge z/(1+z^2)\ge t/(t^2+4)$.
+
+\begin{lemma}\label{twopaths}
+On three internally disjoint paths between the same two vertices, attach Dirichlet arms at distinct interior points on at least two paths. With two arms $E\ge\pi-2K$, and with three $E\ge\pi$.
+\end{lemma}
+\begin{proof}
+Use generic phase lengths and pin the two common endpoints. On each path write $f$ for the strict pinned count and $M$ for the remaining matrix. Let $L$ include the arms on the path and write $w=\arccos\gamma(M)$. We shall use
+\begin{equation}\label{pathprices}
+ L-f\pi\le
+ \begin{cases}
+ \Theta(M)-h &\text{no arm},\\
+ \Theta(M)+\kappa(w)\le F_+(M)&\text{one arm},\\
+ F_-(M)+\pi&\text{two arms}.
+ \end{cases}
+\end{equation}
+For a bare path with length modulo $\pi$ equal to $t\in(0,\pi)$ the eigenvalues are $-\tan(t/2)$ and $\cot(t/2)$, giving the first line and $\det M=-1$.
+
+Remove full half waves from the arms, reducing $f$ accordingly. An arm of remaining length $y$ gives a point of strength $c=\cot y$. We compare the lifted argument of the linear coefficient of the transfer on $u'+iu$ with $\Theta(M)$. For
+\[
+ M=\begin{pmatrix}a&-p\\-p&b\end{pmatrix}
+\]
+the transfer on $(u',u)$ has rows $(b,ab-p^2)/p$ and $(1,a)/p$ as in Proposition~\ref{twoterm}, now with signed $p\ne0$. Its linear coefficient is $-i\det(M+iI)/(2p)$. Thus the lifted argument is $\Theta(M)-h$ modulo $\pi$.
+
+To fix the lift, input angle zero gives output $f\pi+\arccot b$ by interval elimination. Its distance from the lifted argument is less than $h$ by the circle formula in Lemma~\ref{ring}. Since $b$ lies between the eigenvalues of $M$, we have $0<\Theta(M)-\arccot b<\pi$.
+Hence the lift is $f\pi+\Theta(M)-h$ and the reciprocal modulus is $\gamma(M)$.
+
+For one arm on a path of length $\ell$, the linear coefficient is $e^{i\ell}(1-ic/2)$, with lifted argument $\ell-\arctan(c/2)$ by continuity from $c=0$. Use $y=h-\arctan c$, $\tan w=|c|/2$ and $\arctan(c/2)-\arctan c\le\kappa(w)\le\cos(w)/2$. For two arms, writing $u,v$ for the two angles and $\omega$ for the composition correction in Lemma~\ref{ring}, we get
+\[
+ L-f\pi\le\Theta(M)+h+\kappa(u)+\kappa(v)+|\omega|.
+\]
+The sine comparison for three points in that lemma still holds with $\kappa(w)$ replaced by $\cos(w)/2$, since the argument of the sine is still bounded by $(\cos u+\cos v+\cos w)/2$. Thus $\kappa(u)+\kappa(v)+|\omega|\le h-\cos(w)/2$, proving \eqref{pathprices}.
+
+Write $A,B,C$ for the three matrices and $\nu$ for the negative index of their sum. The strict count is $n=\sum f+\nu$. At index $n+1$ the length bound before savings is $(n+D+2)\pi$.
+
+\smallskip\noindent
+\emph{One bare path.}
+Let $C$ be its matrix. We claim
+\begin{align*}
+ \Theta(A)+\Theta(B)+\Theta(C)&\le7h+\pi\nu,\\
+ F_-(A)+F_+(B)+\Theta(C)&\le7h+\pi\nu .
+\end{align*}
+Write $A+B+C=P-Q$ for its positive and negative parts. Adding $Q$ to $A$ decreases either left side by at most $\pi\nu$ by the rank-one bounds. Subtracting $P$ next can only increase it. Thus take $A+B+C=0$. Let the eigenvalues of $C$ be $x,-1/x$, $x>0$, with unit eigenvector $v$ for $x$. Since $-B=A+C\le A+xvv^T$,
+\[
+ \Theta(A)+\Theta(B)=2\pi+\Theta(A)-\Theta(-B)\le2\pi+2\arctan(x/2),
+\]
+and $F_-(A)+F_+(B)=2\pi+F_-(A)-F_-(-B)\le2\pi+2\arctan x$. Add $\Theta(C)=3h-2\arctan x$.
+
+For two arms use $\kappa\le K$ twice in \eqref{pathprices} and the first bound. This gives $|G|\le n\pi+6h+2K$. For three arms let $A$ carry two and $B$ one. The second bound gives $|G|\le n\pi+8h$, as required.
+
+\smallskip\noindent
+\emph{One arm on each path.}
+Put
+\[
+ g(t)=\arccot t+\min\{\pi/8,\tfrac12\arccot|t|\}.
+\]
+Then $\Theta(M)+\kappa(w)\le\operatorname{Tr}g(M)$. Indeed either cap alone suffices since $K<\pi/8$. Otherwise use \eqref{transmission} and bound its sine by the sum of the distances of the eigenangles to $\pi\mathbb Z$.
+
+We prove $\sum_{M=A,B,C}\operatorname{Tr}g(M)\le4\pi+\pi\nu$. Since $g$ decreases from $\pi$ to zero, we may reduce to $A+B+C=0$ by the same interlacing argument. Write each matrix as
+\[
+ tI+\begin{pmatrix}p&q\\q&-p\end{pmatrix},\qquad s=\sqrt{p^2+q^2}.
+\]
+The three vectors $(p,q)$ sum to zero. Pick a matrix with $t\le0$. Its trace of $g$ is $g(t+s)+g(t-s)$, nonincreasing in $s\ge0$. Indeed $-g'(z)$ is $1/(1+z^2)$ times $1/2,1,3/2$ on the three intervals divided by $-1,1$. Both factors are at least as large at $t+s$ as at $t-s$. Use continuity at the corners. Keep the three traces and the other two radii fixed. Place the other two vectors in opposite directions, reducing the chosen radius to their absolute difference. The sum of traces of $g$ can only increase. The resulting matrices commute, so diagonalize them together.
+
+For $a+b+c=0$ we need $g(a)+g(b)+g(c)\le2\pi$. With $a,b\ge0$, $\arctan a+\arctan b\ge\arctan(a+b)$ gives at most $3h+3\pi/8$. For two nonpositive arguments, concavity on the negative half-line allows us to take $a=b=-x$, $c=2x$, $x\ge0$. Write $t=\arccot x$, $s=\arccot(2x)$. Since $g(2x)\le3s/2$ it suffices that
+\[
+ 3s/2\le2t-\min(\pi/4,t).
+\]
+Now $s=\arctan(\tan(t)/2)$ is convex on $[0,h]$ by the increasing derivative $2/(1+3\cos^2t)$, with the endpoint value taken by continuity. Compare at $0,\pi/4,h$ using $s(\pi/4)=\arctan(1/2)<\pi/6$ and interpolate on the two intervals.
+By \eqref{pathprices} this gives $|G|\le(n+4)\pi$ again. Pass to the limit in the phase lengths.
+\end{proof}
+
+\begin{theorem}\label{rankthree}
+Let $r=\beta-b$. For $r=3$ we have $E\ge h+\delta=\pi-2K$, and for $r\ge4$ we have $E\ge\pi$. Both bounds are sharp at the first rank stated.
+\end{theorem}
+\begin{proof}
+Use the savings $0,\delta,h,h+\delta,2h$ at $r=0,1,2,3,\ge4$. Since $2\delta>h$, the sum of the savings on two pieces is at least the proposed saving at the sum of their ranks. By the least-rank argument of Corollary~\ref{cubic} we may take a single cubic core of rank $r\ge3$ with no one- or two-edge cut. As in Proposition~\ref{linear} retain just one attached tree with a Dirichlet leaf.
+
+Choose a core edge whose subdivided path carries a tree with a Dirichlet leaf. Take that path with its attached trees for $R$ in Proposition~\ref{twoterm}, leaving all other edges and their trees in $H$. The graph $R^+$ has saving at least zero by the original length bound. In $H^+$ the two new arms preserve the contacts, and the rank is $r-1$ with no loops. Indeed the original cubic core is simple, since parallel edges would give a two-edge cut or exhaust a rank-two core. Deleting one edge leaves it bridgeless, and the ends of the deleted edge regain degree three through the new arms. Thus for $r>4$ minimality gives the required saving on $H^+$.
+
+For $r=3$ the core is $K_4$. Deleting the chosen edge puts the two new arms on different paths of a theta graph, so Lemma~\ref{twopaths} applies. At rank four the simple cubic core has six vertices. Its complement is a six-cycle or two triangles, so the core is a triangular prism or $K_{3,3}$.
+
+For the prism write the triangles as $abc,ABC$ with joining edges $aA,bB,cC$. If $aA$ was removed, apply Proposition~\ref{twoterm} to the triangle $abc$ with its arm. With two new arms it has three contacts and saves $h$ by Proposition~\ref{onecycle}. The other piece with the replacement edge is a theta graph with a fixed arm, saving $h$ by Proposition~\ref{twocycle}.
+
+If $ab$ was removed, the remainder is a subdivided $K_4$ with fixed arms on adjacent edges $cA,cB$. For $K_{3,3}$ the four untouched vertices form a square, with the two new arms on the two diagonals, giving a subdivided $K_4$ with arms on opposite edges. In either case remove a path carrying one of these arms and again use Proposition~\ref{twoterm}. Its two new arms lie on different paths of the remaining theta graph. The surviving arm gives a third mark, so Lemma~\ref{twopaths} finishes the proof.
+
+Corollary~\ref{blocks} gives equality at rank three with $p=q=1$ and at rank four with $p=0$, $q=2$. These examples have bridges.
+\end{proof}
+Together with Propositions~\ref{onecycle}, \ref{twocycle} and~\ref{linear} this proves Theorem~\ref{main}.
+
+If the bridge and two-edge reductions end in pieces of ranks at most four beyond their loops, then
+\[
+ E\ge h\fl{r/2}+\delta\bigl(r-2\fl{r/2}\bigr),\qquad r=\beta-b .
+\]
+Indeed this bound adds in the same direction since $2\delta>h$. The examples of Corollary~\ref{blocks} attain it for each positive $r$ by using $\fl{r/2}$ theta graphs and at most one two-contact cycle.
+
+\section{Lower bounds}\label{sec:lower}
+The length reflection $x\mapsto2\pi j-x$ on each edge uses the torus inversion of Alon, Band and Berkolaiko~\cite[Lemma~3.13, (34)]{ABB}. Their lemma concerns the nodal surplus on standard graphs. We give the index relation for mixed leaf conditions.
+
+\begin{corollary}\label{reflect}
+Let $G$ have $D\ge1$ Dirichlet leaves, $N$ Neumann leaves and cycle rank $\beta$, and let $b$ of its cycles be loops. If $E\ge E_0$ for all lengths on this graph and all indices, then
+\[
+ \sqrt{\lambda_k}\,|G|\ge\pi\Bigl(k-\frac{N+\beta}2\Bigr)+E_0,\qquad k\ge1 .
+\]
+In particular one may take $\arcsin(7/9)$, $h$, $h+\arcsin(7/9)$ and $\pi$ if $\beta-b$ is at least $1$, $2$, $3$ and $4$, sharp at these four ranks, or $\pi(\beta-b)/6$.
+\end{corollary}
+With $E_0=0$ this follows from \cite[Theorem~4.7, (4.8)]{BKKM}, which gives the stronger $k\pi/2$ for $k<N+\beta$. In that range take the larger of the two lower bounds.
+\begin{proof}
+Let $G^*$ have lengths $2\pi j_e-x_e>0$ for integers $j_e$, and put $J=\sum j_e$. At frequency one the strict and inclusive counts satisfy
+\begin{equation}\label{reflectcount}
+ n_{<}(G^*)+n_{\le}(G)=2J+1-\beta-D .
+\end{equation}
+First take generic lengths. For an interval this follows by counting the Dirichlet or mixed modes directly. Otherwise pin the inner vertices. On an edge between inner vertices, including a loop, or to a Dirichlet leaf the pinned counts add to $2j_e-1$. On an edge to a free leaf they add to $2j_e$. The residual matrices are nonsingular and negatives of each other, since both cotangent and cosecant change sign, as does the tangent at a free end. On a loop identify the two boundary values before adding its contribution. The negative indices therefore add to the number of inner vertices, giving \eqref{reflectcount}. For arbitrary lengths multiply the $x_e$ by a common factor tending to one from above. The reflected lengths increase to their limits from below. One can avoid poles and eigenvalues since all lengths on either graph vary strictly in the same direction. Indeed rescaling the edges in the Rayleigh quotient gives strict monotonicity and continuity by comparison with the extreme scale factors. This proves the stated endpoint conventions.
+
+Normalize $\lambda_k(G)=1$ and take $J$ large. Then $k^*=2J+2-\beta-D-k$ is positive and exceeds $n_<(G^*)$. Apply the upper bound at $k^*$ to $|G^*|=2\pi J-|G|$. Conversely, at the first index of a cluster at one on $G^*$ we obtain equality in the lower bound whenever the upper bound is sharp, using the last index at one on $G$. This follows by applying \eqref{reflectcount} in both directions.
+\end{proof}
+
+\section*{Checks and acknowledgment}
+This draft was prepared by the AI models Claude and Codex. Each model checked the proofs of the other. No person has reviewed the proofs. We tested \eqref{cuttree} on all cut trees of random graphs with up to five inner vertices. We cut $2000$ random cubic cores of rank three to six, with up to three attached arms, at random phases and compared \eqref{randomcut} with direct counts. We checked the five odd moments in Proposition~\ref{linear} symbolically and tested $512$ choices of rotations at a shared edge. Direct matrix counts tested Lemma~\ref{ring} and \eqref{thetaineq} on $16\,384$ circles, $4096$ theta graphs and the sharp examples, and the identity behind Corollary~\ref{reflect} on $141$ graphs. We tested $16\,384$ replacements with symmetric exterior matrices, $4096$ cyclic chains and $32$ examples of the limiting construction. For Lemma~\ref{twopaths} and Theorem~\ref{rankthree} we tested $8192$ matrix triples, $16\,384$ path phases, the junction phases, $8192$ rank-one changes, both matrix inequalities, and direct counts on $8192$ theta graphs, $8192$ subdivided $K_4$ graphs, $16\,384$ three-arm graphs and $24\,576$ graphs with a prism or $K_{3,3}$ core. The proofs do not use these tests.
+
+Lean verifies scalar steps, given their inputs: Lemma~\ref{joins}, the symmetric cosine bound and the estimate for $\tan\kappa$ in Lemma~\ref{ring}, the polynomial inequality for odd parity in Proposition~\ref{twocycle}, the singularity, positivity and length arithmetic in Proposition~\ref{twoterm}, the numerical margins from the stated moments and the final count in Proposition~\ref{linear}, the open junction coefficient, the folded sine estimate, the rational step in the rank-one comparison, the trace bound and the final arithmetic in Lemma~\ref{twopaths}, and the complementary index calculation in \eqref{reflectcount}. The cutting of cycles and the spectral comparisons remain outside the formal proof.
+
+\begin{thebibliography}{9}
+\bibitem{ABB} L. Alon, R. Band and G. Berkolaiko, \emph{Nodal statistics on quantum graphs}, Comm. Math. Phys. 362 (2018), 909--948, \href{https://arxiv.org/pdf/1709.10413}{arXiv:1709.10413}.
+\bibitem{BKKM} G. Berkolaiko, J. B. Kennedy, P. Kurasov and D. Mugnolo, \emph{Edge connectivity and the spectral gap of combinatorial and quantum graphs}, \href{https://arxiv.org/pdf/1702.05264\#page=24}{arXiv:1702.05264}, pp.~23--24.
+\bibitem{GS} S. Gnutzmann and U. Smilansky, \emph{Quantum graphs: applications to quantum chaos and universal spectral statistics}, \href{https://arxiv.org/abs/nlin/0605028}{arXiv:nlin/0605028}.
+\bibitem{Serio} A. Serio, \emph{On extremal eigenvalues of the graph Laplacian}, J. Phys. A 54 (2021), 015202, \href{https://doi.org/10.1088/1751-8121/abc59c}{doi:10.1088/1751-8121/abc59c}.
+\bibitem{Trees} \emph{Subadditivity of the frequencies of a metric tree and sharp eigenvalue ratios}, companion paper.
+\bibitem{Ratios} \emph{Eigenvalue ratios on metric graphs and a deficit of torsional rigidity}, companion paper.
+\end{thebibliography}
+\end{document}
