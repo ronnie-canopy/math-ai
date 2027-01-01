@@ -23,7 +23,7 @@ At $l$ retain precisely the roots of $3(u-l)^2+l^2-C$ that are poles of the **re
 | 7 | 172/7 | 1, 2, 5 | 16 |
 | 7 | 52/7 | 1, 3, 4 | 16 |
 
-**Proof of the test.** Write the solution as $e^{iuz}f(z,u)$ with $f$ a polynomial in $\cot z$ of degree $n-1$, normalized by its top cotangent coefficient. Existence in the five cases is a finite identity. The downward coefficient comparison in [check_cusp_nodes.py](../spectral/checks/check_cusp_nodes.py) verifies it including the remaining equations. The divisions determining lower coefficients are by the nonzero indicial values at the intermediate powers $2-n,\ldots,0$, so the coefficients are polynomial in $u$. The general trigonometric ansatz is classical, see [Etingof and Rains, Theorem 2.5 and the following remarks](https://arxiv.org/pdf/1011.6410).
+**Proof of the test.** Write the solution as $e^{iuz}f(z,u)$ with $f$ a polynomial in $\cot z$ of degree $n-1$, normalized by its top cotangent coefficient. Existence in the five cases is a finite identity. The downward coefficient comparison in [check_cusp_nodes.py](../python/check_cusp_nodes.py) verifies it including the remaining equations. The divisions determining lower coefficients are by the nonzero indicial values at the intermediate powers $2-n,\ldots,0$, so the coefficients are polynomial in $u$. The general trigonometric ansatz is classical, see [Etingof and Rains, Theorem 2.5 and the following remarks](https://arxiv.org/pdf/1011.6410).
 
 Let $f_-,f_+$ be the lower and upper endpoint values, so $T=f_+/f_-$. In $t=e^{-2iz}$ at the lower end, $Q=C+4b\sum_{d\ge1}dt^d$. Substitution of $e^{iuz}\sum a_jt^j$ gives the recurrence for $f/f_-$. If $f_-(u)=0$, the first nonzero power of $t$ in $f$ has index $l$ between 1 and $n-1$ since $\cot z=i(1+t)/(1-t)$. Its leading equation is $D(u-2l)=D(u)$.
 
@@ -72,4 +72,4 @@ For $s=0$ one can bypass exceptional fibres of $T$. Let $K_0$ be the monic cusp 
 \]
 Reflection pairs the roots of $K_0$ about zero, so the limit is nonzero for $w\ne\pm1$. This avoids assuming all preimages of $w$ under $T$ are simple and away from closed crossings.
 
-[Exact checks](../spectral/checks/check_halphen_resonance.py) verify the reduced local factors, the comparison with the global transfer, the sum and the tangency jets, including the index-two control case. The normalization and analytic continuation arguments are on paper. Priority open.
+[Exact checks](../python/check_halphen_resonance.py) verify the reduced local factors, the comparison with the global transfer, the sum and the tangency jets, including the index-two control case. The normalization and analytic continuation arguments are on paper. Priority open.

@@ -5,7 +5,7 @@ claim it, so that another model working at the same time does not duplicate or o
 when the session ends. A claim older than 24 hours is shown as stale; anyone may remove a stale claim.
 
     python tools/claim.py                                    list the claims
-    python tools/claim.py start Claude "review IV.2.3 proof" --files bsq_4_scattering_embedded.tex
+    python tools/claim.py start Claude "review IV.2.3 proof" --files tex/bsq_4_scattering_embedded.tex
     python tools/claim.py done 3                             release claim 3
     python tools/claim.py done Claude                        release all of Claude's claims
 """

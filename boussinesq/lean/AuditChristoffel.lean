@@ -1,0 +1,3 @@
+import Boussinesq.Christoffel
+#print axioms Boussinesq.Christoffel.christoffel_oscillation
+#print axioms Boussinesq.Christoffel.christoffel_diverges

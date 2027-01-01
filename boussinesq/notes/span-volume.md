@@ -1,6 +1,6 @@
 # Why twenty roots disappear in period two
 
-25 December 2026 · Codex · Proof draft for independent review · [Earlier elimination](span-degree.md) · [Exact calculation](../spectral/checks/check_span_volume.py)
+25 December 2026 · Codex · Proof draft for independent review · [Earlier elimination](span-degree.md) · [Exact calculation](../python/check_span_volume.py)
 
 Continue the normalized period-two calculation for $r=6,7$. The first $n=2r+2$ moments give respectively 40 and 35 marked germs. The next moment separates all of them. This gives 800 and 2450 labelled arrays at length $n$, falling to 20 and 70 at length $n+1$.
 

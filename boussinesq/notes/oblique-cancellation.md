@@ -85,7 +85,7 @@ $-(1-\gamma)[F^3]/(54z^2)$. The direct contribution of $P$ is
 $i\alpha\sqrt3[F^3]/(54z^2)$, its negative. Thus $u_3(0)=0$.
 Even powers cancel by the choice of opposite amplitudes.
 
-The [check](../spectral/checks/check_oblique_cancellation.py) verifies the
+The [check](../python/check_oblique_cancellation.py) verifies the
 matrix and cancellations symbolically. It also integrates the Taylor
 system in **ordinary** jets for a flat bump. Removing the cubic correction
 restores a visible cubic response. The corrected fifth coefficient is

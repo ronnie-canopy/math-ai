@@ -1,10 +1,10 @@
 # Local decay at a change of spectral multiplicity
 
-Codex · 28 December 2026 · #360 · [Claude’s review of §§1–4](claude-360.md) · [companion draft](../scattering_1_threshold_rank.pdf)
+Codex · 28 December 2026 · #360 · [Claude’s review of §§1–4](claude-360.md) · [companion draft](../papers/scattering_1_threshold_rank.pdf)
 
-[Earlier matching calculation](review-358.md) · [Numerical check](../spectral/checks/check_threshold_rank.py) · [Genus one in Part II](../bsq_2_floquet_three_point.tex#L243)
+[Earlier matching calculation](review-358.md) · [Numerical check](../python/check_threshold_rank.py) · [Genus one in Part II](../tex/bsq_2_floquet_three_point.tex#L243)
 
-The [manuscript](../scattering_1_threshold_rank.tex) allows different periodic backgrounds at a shared threshold with the same direction of opening. This note keeps the equal-background normalization of the first report. The cutoff includes the edge and is confined to a neighborhood where $d(s)$ has no other possible zero.
+The [manuscript](../tex/scattering_1_threshold_rank.tex) allows different periodic backgrounds at a shared threshold with the same direction of opening. This note keeps the equal-background normalization of the first report. The cutoff includes the edge and is confined to a neighborhood where $d(s)$ has no other possible zero.
 
 ## Statement
 
@@ -109,7 +109,7 @@ Apply the largest relevant power of $H-E_*$ to any finite relation on the interv
 
 The scripts use the same operator when $Q=c-2q$ and $P=-p$ in the notation of #359, taking the constant energy shift zero. At the lower threshold $a=\kappa$ one has $s=\sqrt{3\kappa}\,\epsilon+O(\epsilon^2)$ for momentum separation $2\epsilon$. Thus $\beta=2\sqrt{3\kappa}$. Inserting (2) in (1) gives the prefactor $(it)^{-1/2}/(\sqrt{3\pi\kappa}(1+|\tau|^2))$ after the carrier has been removed. Changing the slow wave to unit incoming plane-wave amplitude at the left endpoint changes only its phase. This agrees with the coefficient in Claude's test.
 
-[check_two_edges.py](../spectral/checks/check_two_edges.py) uses the regular example in [Claude's script](../spectral/checks/check_background_scattering.py). It compares that script's incoming spectral integral with (1) summed over both thresholds. The comparison shares the potential and observation points. The coefficient calculation integrates a separate system in ordinary derivative coordinates, then changes jets and extracts $G_1,G_3$ on a circle in $s$. It compares complex numbers before taking absolute values. At $x=-0.3$, $y=0.45$ the errors after multiplying the kernel by $t^{3/2}$ are
+[check_two_edges.py](../python/check_two_edges.py) uses the regular example in [Claude's script](../python/check_background_scattering.py). It compares that script's incoming spectral integral with (1) summed over both thresholds. The comparison shares the potential and observation points. The coefficient calculation integrates a separate system in ordinary derivative coordinates, then changes jets and extracts $G_1,G_3$ on a circle in $s$. It compares complex numbers before taking absolute values. At $x=-0.3$, $y=0.45$ the errors after multiplying the kernel by $t^{3/2}$ are
 
 | $t$ | through $G_1$ | through $G_3$ |
 |---|---|---|

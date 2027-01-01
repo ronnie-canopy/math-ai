@@ -64,6 +64,6 @@ $\operatorname{tr}B=\operatorname{tr}(AB)=0$, and the Jacobian determinant of th
 
 ## Scope and checks
 
-[Exact checks](../spectral/checks/check_dyson_blocks.py) cover the centering, a stopped second moment for a law with two swap stretches, the causal decomposition for free and variable discrete recurrences, and the implicit-function Jacobian. The local trace and random excursion proofs need independent review.
+[Exact checks](../python/check_dyson_blocks.py) cover the centering, a stopped second moment for a law with two swap stretches, the causal decomposition for free and variable discrete recurrences, and the implicit-function Jacobian. The local trace and random excursion proofs need independent review.
 
 A close precedent is [Kotowski and Virág, Theorem 3.10](https://arxiv.org/pdf/1602.06626#page=23), with an asymptotic including the leading constant in a discrete random hopping setting. [De Moor, Sadel and Schulz-Baldes, Theorem 1](https://arxiv.org/pdf/2303.09816#page=3) also gives an inverse logarithm squared law on the phase boundary of the dirty SSH model. The exponent itself is classical. Check the direct local trace argument and continuum odd-order scope against further work before any priority claim.

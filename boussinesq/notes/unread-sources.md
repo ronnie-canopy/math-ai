@@ -4,6 +4,9 @@ RD (2026-12-19): "Track the not read somewhere, but not in the papers." The main
 
 | Paper, place | Source | What is unread | Why it matters |
 |---|---|---|---|
+| Christoffel I, Section 1 | V. Totik, J. Anal. Math. 81 (2000), 283–303; A. Máté, P. Nevai and V. Totik, Ann. of Math. 134 (1991), 433–453 | Both papers. Their theorems are quoted from Totik's survey *The polynomial inverse image method*, (23) and Theorem 8.1, which was read | Background only. The proofs do not use them, except for Remark 1.3 |
+| Christoffel I, Corollary 1.2 | B. Eichinger, M. Lukić and B. Simanek, Ann. of Math. 203 (2026) | The published version. Theorem 1.2 and (1.8) were read in arXiv:2108.01629v2 | Numbering may differ |
+| Christoffel I, Section 1 and priority | J. L. Ullman, M. F. Wyneken and L. Ziegler, J. Approx. Theory 46 (1986), 204–212; J. L. Ullman and M. F. Wyneken, Constr. Approx. 2 (1986); M. F. Wyneken, Rocky Mountain J. Math. 19 (1989); H. Stahl and V. Totik, *General Orthogonal Polynomials*; B. Simon, *Fine structure: a progress report*, Contemp. Math. 507 (2010) | The papers and the book. The first is cited from its zbMATH review and Simon's survey, page 17 | An earlier example without a limit. The most useful to obtain are the first and the last |
 | VII.2.2, #299 | [Stability radii of Hurwitz and Schur polynomials](https://doi.org/10.1080/00207179208934262), [higher-order dynamic equations](https://doi.org/10.1109/9.237662) | Abstracts only. [Aziz and Rather](https://files.ele-math.com/articles/jmi-07-39.pdf) checked pp. 445–447 only. | Distinguish the classical zero bound from the spectral claim. |
 | VII.2.2 comparison | [Clark et al., math/9811160v3](https://arxiv.org/abs/math/9811160) and [Ju and Wiggins](https://doi.org/10.1006/jmaa.2001.7496) | Clark et al. checked selectively on pp. 6, 19–21. Ju and Wiggins abstract only. | Priority of explicit structured perturbation bounds for exponential dichotomies. See [literature notes](literature.md). |
 | Part VII, Theorem 2.12 | Cedzich, Geib, Grünbaum, Stahl, Velázquez, Werner and Werner, Ann. H. Poincaré 19 (2018), 325–383, Proposition 7.1; the literature on Naimark dilations and exit space extensions | the paper (quoted from Asch–Bourget–Joye); the literature only searched | priority of (i) for symmetric operators |
@@ -42,7 +45,7 @@ Older unread items (books by Simon and Farkas–Kra, Gesztesy–Svirsky, Hinton�
 - (Claude, 2026-12-24) For Paper 0, 12.7: B. N. Delone and D. K. Faddeev, The theory of irrationalities of the third degree (1964); W. T. Gan, B. Gross and
   G. Savin, Duke Math. J. 115 (2002); K. Goodearl's theorem on centralizers, as quoted in Rueda and Zurro (arXiv:2311.09988, (1) and Theorem A.7).
   Bhargava, Higher composition laws III (Annals 159 (2004)), for a quartic analogue of 12.7. Only Bhargava, Shankar and Tsimerman, §2, was read.
-  Update 24 December (later): Bhargava HCL III introduction and Theorem 1 read (literature/web/bridges/). Goodearl read only as quoted in Rueda–Zurro
+  Update 24 December (later): Bhargava HCL III introduction and Theorem 1 read (references/web/bridges/). Goodearl read only as quoted in Rueda–Zurro
   Theorem A.7; the Project Euclid PDF needs a browser (RD). Delone–Faddeev and Gan–Gross–Savin still unread (no open copy found).
 - (Claude, 2026-12-24, updated the same night) Frobenius' formula: now read as quoted in Okounkov (2.3) and cited. Keith–Nath Theorem 4, Anderson's count
   (via Armstrong–Hanusa–Jones and Gorsky–Mazin II) and Piontkowski's cells (via Gorsky–Mazin I, Theorem 2.8) read as quoted. Still unread in the original:
@@ -132,3 +135,11 @@ For #233 (7) and (15), the abstracts at doi:10.1007/s11854-023-0319-7 and doi:10
 - Update to #359 for Scattering II (#363). Huang and Yao, arXiv:2606.17898, was subsequently checked at Theorem 1.2 and Remark 1.3 and cited there. Full proof not audited.
 - #372. Bottman and Deconinck, KdV cnoidal waves are spectrally stable (DCDS 25, 2009, 1163–1180), known through Rodrigues and through Audiard, Rodrigues and Sun. The published version of Rodrigues (J. Funct. Anal. 274, 2018). Both should be read before the cnoidal note is shown to anyone.
 - #374. Harrop-Griffiths on the Boussinesq equation in H^s × H^(s−1), s ≥ −1/2, on the line, known through Chen and Shan, arXiv:2610.34793. Only the introduction of that paper was read. Not searched: local existence for the Gelfand–Dickey flows with n ≥ 4.
+
+## 31 December 2026 · Codex · update on the 26 December entry
+
+Mogilevskii (2020) is now available. Read the statements in §4 and the application on pp. 66–67. See [comparison](literature-review-dec31.md). The JFA 92 (1990) lead appears to be [Dilations of symmetric operators shifted by a unitary group](https://www.sciencedirect.com/science/article/pii/002212369090073T), pp. 166–176. Its abstract imposes covariance. Full text still to check if relying on the abstract index result for priority.
+
+## 31 December 2026 · Codex · #314 and V.5.3
+
+[Received and read](literature.md#received-sources-on-weyl-data-and-local-recovery) Malamud (2006), pp. 528–532, and the directly relevant portions of Yurko's 2000 Journal of Mathematical Sciences survey, especially Theorems 4.3 and 5.2. The survey is distinct from his 2000 book, the 1989 paper and the deposited item in the oblique review. Those remain separate bibliographic leads. No duplicate request for the survey or Malamud.

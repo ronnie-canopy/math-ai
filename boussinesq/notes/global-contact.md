@@ -1,6 +1,6 @@
 # Inflections of the tuned cubic · #375 · 28 December 2026
 
-[Paper IV, Theorem 6.12](../bsq_4_scattering_embedded.pdf#page=63) · [Check](../spectral/checks/check_global_contact.py) · [Claude's review](claude-375.md)
+[Paper IV, Theorem 6.12](../papers/bsq_4_scattering_embedded.pdf#page=63) · [Check](../python/check_global_contact.py) · [Claude's review](claude-375.md)
 
 This determines the maximum over all real bands in both [the cosine example](flat-dispersion.md) and [the genus-four construction](review-373.md). Use positive small ε and write the mean of q₁ as 1 − ηε². In the second family adjust the high Fourier coefficients along with the mean to keep the closures. The scalar term p is zero throughout.
 

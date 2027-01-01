@@ -1,6 +1,6 @@
 # V · Exact recovery of the hidden masses
 
-[Hidden family](../../bsq_5_recovery_nonuniqueness.tex#L3004) · [Green jets](../../bsq_5_recovery_nonuniqueness.tex#L1272) · [First review](../review-338/04.md)
+[Hidden family](../../tex/bsq_5_recovery_nonuniqueness.tex#L3004) · [Green jets](../../tex/bsq_5_recovery_nonuniqueness.tex#L1272) · [First review](../review-338/04.md)
 
 Within the constructed family with known original seeds, **two sites suffice**. Observe only the atomic parts of the spectral measures of second derivative evaluation. Use bounded spectral windows so evaluation on the projected space is continuous by the graph bound. At a site $a$ the weight of $\lambda_i\in S$ is
 \[

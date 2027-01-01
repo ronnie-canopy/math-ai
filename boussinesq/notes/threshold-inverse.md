@@ -110,7 +110,7 @@ These conditions are necessary and sufficient within the smooth finite-first-mom
 
 ## 4. Checks and limitations
 
-[Author checks](../spectral/checks/check_threshold_inverse.py) use unequal profiles $Q(\pm s)=(1+(s/c_\pm)^4)^{(a_\pm-3)/4}$ with $(a_-,c_-)=(0.45,0.75)$ and $(a_+,c_+)=(0.65,1.4)$. The beta integrals give $C=1.52205435$ with $T(0)=0$. Across four points straddling the zero, the maximum absolute kernel error fell from 0.166 to 0.00154 as energy fell from 0.01 to one millionth. The computation uses the flux identity for the small real part of the pairing.
+[Author checks](../python/check_threshold_inverse.py) use unequal profiles $Q(\pm s)=(1+(s/c_\pm)^4)^{(a_\pm-3)/4}$ with $(a_-,c_-)=(0.45,0.75)$ and $(a_+,c_+)=(0.65,1.4)$. The beta integrals give $C=1.52205435$ with $T(0)=0$. Across four points straddling the zero, the maximum absolute kernel error fell from 0.166 to 0.00154 as energy fell from 0.01 to one millionth. The computation uses the flux identity for the small real part of the pairing.
 
 For (3) the separate exact half-line model $Q=c(1+s)^{a-3}$ has solution proportional to the Meijer G with lower parameters $(0,A,2A)$ and argument $ch(1+s)^a/a^3$ by the Mellin formula. Differentiation replaces the zero parameter by one and contributes a factor $-a$ at the origin. With 85 decimal digits, $h=2^{-48}$ and an added constant, the filtered slopes recover the order and scaled coefficient to absolute and relative errors respectively below $10^{-9}$ for $A=1.5,2,3.25$. This tests the filter separately from extracting roots from diagonal data. Neither procedure gives a fixed precision stability theorem. Independent verification of the proofs and their prerequisites remains open.
 

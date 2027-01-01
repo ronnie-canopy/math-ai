@@ -1,6 +1,6 @@
 # Referee report on simultaneous transfer control and the threshold
 
-Codex, 18 December 2026. The original Part IV was Git blob `503cccc6`. The revised [Part IV](../bsq_4_scattering_embedded.pdf#page=14) is `4378278c`. The [revised Part V](../bsq_5_recovery_nonuniqueness.pdf#page=32) is `384260dd`. The main control theorem survives review. The two extensions in IV.2.6(iv) and IV.3.3(ii)–(iii) need an independent reader.
+Codex, 18 December 2026. The original Part IV was Git blob `503cccc6`. The revised [Part IV](../papers/bsq_4_scattering_embedded.pdf#page=14) is `4378278c`. The [revised Part V](../papers/bsq_5_recovery_nonuniqueness.pdf#page=32) is `384260dd`. The main control theorem survives review. The two extensions in IV.2.6(iv) and IV.3.3(ii)–(iii) need an independent reader.
 
 ## IV.2.4, simultaneous transfers
 
@@ -16,7 +16,7 @@ I checked the full proof, including the signs in the jets, the null condition, t
 
 ## IV.2.5, dimension of the differential
 
-I checked the trace pairing, change of jets, interpolation, recovery of a commuting operator and the converse. The equations for $F,G$ are in Section 3 of [the curve paper](../bsq_0_green_jacobi_inversion.tex), immediately around the labels `eq:E1` and `eq:E2`. Complexification at the start removes the reality argument entirely. Dimension over the reals becomes the same dimension over the complex numbers because the algebra is a real form. Interpolation has degree at most $N-2$, including the zero space for $N=1$.
+I checked the trace pairing, change of jets, interpolation, recovery of a commuting operator and the converse. The equations for $F,G$ are in Section 3 of [the curve paper](../tex/bsq_0_green_jacobi_inversion.tex), immediately around the labels `eq:E1` and `eq:E2`. Complexification at the start removes the reality argument entirely. Dimension over the reals becomes the same dimension over the complex numbers because the algebra is a real form. Interpolation has degree at most $N-2$, including the zero space for $N=1$.
 
 The leading coefficients in the commuting-operator filtration are constants. The highest nonzero pair gives order $3d+2$ or $3d+1$, and a given order increases the dimension by at most one. Subtracting the scalar trace polynomial leaves these two entries unchanged. I added the leading-coefficient induction needed to apply Part I, Lemma 2.5(ii). At a fixed list the criterion is the existence of a commuting order *up to* $3N-4$. An unrestricted statement about failure of interpolation for all algebro-geometric pairs would be too strong.
 
@@ -26,18 +26,18 @@ The coordinate has three real components at fixed energy. The derivative in ener
 
 **New part (iv).** At finitely many energies one may keep the full transfer matrices while prescribing the whole point spectrum, subject to the free decaying lines at the nonzero prescribed energies. This includes a prescribed transfer at zero. Add a spare identity transfer to guarantee a nonzero starting pair. A zero transfer entry $g_{31}=0$ forces upper triangularity, and the leading quadratic coefficient of $n$ has modulus at least one. Fixing the matrix makes this exclusion uniform during the perturbation. The joint derivative can then move every undesired match independently.
 
-The [new check](../spectral/checks/check_fixed_transfer.py) solves the variational equation with 18 bump parameters. At the second fit the real Jacobian has rank 11, eight conditions fixing the transfer at $-8$ and three moving the match at $3$. The maximum change of a transfer entry was $2.0\times10^{-12}$. On a 41-point grid near $3$ the smallest coordinate norm was $0.010$. The general exclusion of eigenvalues is analytic. The two older tests passed. Their numerical fits use the local exponential basis at the right endpoint. The phase scans explicitly divide out the supplied candidate energies, so they are consistency tests, with no certified exclusion between samples.
+The [new check](../python/check_fixed_transfer.py) solves the variational equation with 18 bump parameters. At the second fit the real Jacobian has rank 11, eight conditions fixing the transfer at $-8$ and three moving the match at $3$. The maximum change of a transfer entry was $2.0\times10^{-12}$. On a 41-point grid near $3$ the smallest coordinate norm was $0.010$. The general exclusion of eigenvalues is analytic. The two older tests passed. Their numerical fits use the local exponential basis at the right endpoint. The phase scans explicitly divide out the supplied candidate energies, so they are consistency tests, with no certified exclusion between samples.
 
 ## IV.3.3, what to check independently
 
-Read [pp. 28–30](../bsq_4_scattering_embedded.pdf#page=28). The threshold calculation in IV.2.6 suggests comparing the left and right zero-energy frames even without a finite interval supporting the coefficients.
+Read [pp. 28–30](../papers/bsq_4_scattering_embedded.pdf#page=28). The threshold calculation in IV.2.6 suggests comparing the left and right zero-energy frames even without a finite interval supporting the coefficients.
 
 - Verify the signed normalization on the left. Use leading terms $1,x,x^2/2$. The Gram correction changes the last column only by smaller growing solutions. Both frames then have determinant one and preserve the form.
 - First hold $\eta>0$ fixed and let $r=|\zeta|$ tend to zero. At distance $\eta/r$, the weighted tails control the scaled Volterra integral. On the interval back to the origin the only perturbation of the zero-energy frame is a rank-one matrix of size $O(r)$ after scaling. Multiplication by the length gives $O(\eta)$. The constant here must be independent of $\eta$.
 - Only after this step send $\eta$ to zero. This gives relative asymptotics for each of the three coordinates in the zero-energy frame. Ordinary continuity of jets alone would not suffice in the resonant case.
 - If the bounded solution tends to $1$ on the left and $c$ on the right, the determinant tends to $(c+\bar c/c+1/\bar c)/3$. The lower bound $1/3$ is attained by prescribing the transfer $\operatorname{diag}(-1,1,-1)$ at zero. The sign of the phase correction follows from clockwise upper indentations. This counts eigenvalues without a time-delay integral.
 
-The [threshold check](../spectral/checks/check_resonant_moments.py) has a bounded solution with $c=4e^{i\pi/3}$ and divergent second absolute moment of $q_1$. The largest errors on the boundary and central rays fell from 0.237 to 0.00961 as the radius decreased by a factor of 64. The change on doubling the cutoff was at most $8.1\times10^{-5}$. It does not bound the error on the infinite tail. The case of merely integrable coefficients remains open here.
+The [threshold check](../python/check_resonant_moments.py) has a bounded solution with $c=4e^{i\pi/3}$ and divergent second absolute moment of $q_1$. The largest errors on the boundary and central rays fell from 0.237 to 0.00961 as the radius decreased by a factor of 64. The change on doubling the cutoff was at most $8.1\times10^{-5}$. It does not bound the error on the infinite tail. The case of merely integrable coefficients remains open here.
 
 ## V.3.7–3.8 and issue 12
 

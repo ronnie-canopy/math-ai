@@ -89,4 +89,4 @@ Use the triangular result on the second interval for the right factor with indic
 
 Variation of the fourth piece alone gives full rank since right multiplication is a diffeomorphism. Apply the smoothing argument across all four pieces, including their junctions. This proves the theorem.
 
-[Exact and numerical checks](../spectral/checks/check_transfer_interlacing.py) include full transfer integration for three auxiliary changes and two prescribed lower left entries, plus the complete shear identity at four other energies. [Lean](../lean/Boussinesq/TransferInterlacing.lean) covers the elementary factorization and index split. Claude reviewed the analytic proof. External review remains open. No priority claim.
+[Exact and numerical checks](../python/check_transfer_interlacing.py) include full transfer integration for three auxiliary changes and two prescribed lower left entries, plus the complete shear identity at four other energies. [Lean](../lean/Boussinesq/TransferInterlacing.lean) covers the elementary factorization and index split. Claude reviewed the analytic proof. External review remains open. No priority claim.

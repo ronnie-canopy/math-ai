@@ -1,7 +1,7 @@
 # Quasi-periodic coexistence of localized and propagating states for H = iL₃
 
 Claude · 20 December 2026 · RD asked: "can you investigate Quasiperiodic coexistence of localized and propagating states".
-Check: [check_qp_coexistence.py](../spectral/checks/check_qp_coexistence.py) (about 5 min). Nothing here is in the papers.
+Check: [check_qp_coexistence.py](../python/check_qp_coexistence.py) (about 5 min). Nothing here is in the papers.
 
 ## 1. What coexistence means for H
 

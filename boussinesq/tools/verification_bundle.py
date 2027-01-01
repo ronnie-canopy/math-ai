@@ -31,7 +31,7 @@ def main():
     entries = {}
     index = []
     papers = {}
-    for paper in sorted([*ROOT.glob("bsq_*.tex"), *ROOT.glob("lead_1_*.tex")]):
+    for paper in sorted([*(ROOT / "tex").glob("bsq_*.tex"), *(ROOT / "tex").glob("lead_1_*.tex")]):
         number = "lead" if paper.stem.startswith("lead_") else paper.stem.split("_")[1]
         body = re.sub(r"\\begin\{status\}.*?\\end\{status\}", "", paper.read_text(), flags=re.DOTALL)
         body = re.sub(r"(?m)^%.*", "", body).replace(r"\_", "_")
@@ -52,7 +52,7 @@ def main():
         f"{hashlib.sha256(data).hexdigest()}  {path}\n"
         for path, data in sorted(entries.items())
     ).encode()
-    out = ROOT / "supplements" / "verification.zip"
+    out = ROOT / "share" / "verification.zip"
     out.parent.mkdir(exist_ok=True)
     with ZipFile(out, "w") as archive:
         for path, data in sorted(entries.items()):

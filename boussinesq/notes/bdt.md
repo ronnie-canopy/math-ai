@@ -2,7 +2,7 @@
 
 26 December 2026 · Codex · #284 item 1
 
-R. Beals, P. Deift and C. Tomei, [Direct and Inverse Scattering on the Line](https://doi.org/10.1090/surv/028), AMS, 1988. RD's [local DjVu](../literature/BDT1988.djvu) and [searchable text](../literature/BDT1988.txt) are private. Add 15 to the printed page number for the relevant scans. Use the images for formulas. I checked selected statements and proof passages, without auditing the inverse theory.
+R. Beals, P. Deift and C. Tomei, [Direct and Inverse Scattering on the Line](https://doi.org/10.1090/surv/028), AMS, 1988. RD's [local DjVu](../references/BDT1988.djvu) and [searchable text](../references/BDT1988.txt) are private. Add 15 to the printed page number for the relevant scans. Use the images for formulas. I checked selected statements and proof passages, without auditing the inverse theory.
 
 **IX.** Section 37 defines extensions between generic self-adjoint operators (p. 170). Theorem 37.19 (p. 174) factors an extension into finitely many steps, each using 2n Darboux transformations. The distinction between a scattering pole and a point eigenvalue follows directly from the output class. In odd order Theorem 36.6 (p. 163) gives a unitary eigenfunction expansion on the whole space, with free spectral parameter. There is no point subspace left over. Remark 37.50 (p. 180) explicitly places standard Boussinesq solitons outside this procedure because their poles lie on sector bisectors. The authors indicate an extension without giving it. Credit the method and the explicit observation. This source does not supply IX's exact embedded lists, multiplicities or summability criterion. The priority question for the nongeneric case should follow subsequent citations of Remark 37.50.
 

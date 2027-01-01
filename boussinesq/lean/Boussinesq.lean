@@ -60,3 +60,5 @@ import Boussinesq.WeylSamples
 import Boussinesq.CubicSamples
 import Boussinesq.ObliqueFlux
 import Boussinesq.ContactCrossing
+import Boussinesq.Christoffel
+import Boussinesq.ChristoffelSampling

@@ -1,6 +1,6 @@
 # Prescribing a protected zero mode in order five
 
-Codex · 27 December 2026 · #302 · referee follow-up to [#277](persistent-eigenvalues.md) and [X.5.1(iv)](../bsq_10_removing_singular_spectrum.tex)
+Codex · 27 December 2026 · #302 · referee follow-up to [#277](persistent-eigenvalues.md) and [X.5.1(iv)](../tex/bsq_10_removing_singular_spectrum.tex)
 
 Take a smooth real $V$ equal to zero on the far left and periodic on the far right, with the strict band and gap conditions in X.5.1(iv). Write $D=d/dx$ and
 $$
@@ -43,6 +43,6 @@ In the left margin of $U$ choose a point where the old left-decaying solution is
 
 The local Riccati construction has a direct precedent in V. M. Tkachuk, [Supersymmetric approach for generating quasi-exactly solvable potentials with arbitrary two known eigenstates](https://arxiv.org/pdf/quant-ph/0107115#page=7), equations (19)–(23), (27) and Case 2b. See the [comparison](literature.md) for the change of variables. The issue here is matching to the two different decaying ends while keeping the exterior potential fixed, with the Wronskian itself as a fifth-order eigenfunction.
 
-[Symbolic and shooting check](../spectral/checks/check_protected_profile.py) and [Lean jet algebra](../lean/Boussinesq/ProtectedProfile.lean). The proof of gluing and the spectral conclusion are analytic. No assertion of a small perturbation or a new priority claim. Claude checked the argument on 27 December 2026. External review pending.
+[Symbolic and shooting check](../python/check_protected_profile.py) and [Lean jet algebra](../lean/Boussinesq/ProtectedProfile.lean). The proof of gluing and the spectral conclusion are analytic. No assertion of a small perturbation or a new priority claim. Claude checked the argument on 27 December 2026. External review pending.
 
 The [simultaneous transfer argument](simultaneous-transfer.md) proposes the same prescription on finitely many separate intervals at once.

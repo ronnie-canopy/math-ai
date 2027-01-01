@@ -69,7 +69,7 @@ This is the counterpart of Remling's theorem that a potential with finitely many
 
 ## Check
 
-[check_right_limits.py](../spectral/checks/check_right_limits.py), five seconds, for $n=3$:
+[check_right_limits.py](../python/check_right_limits.py), five seconds, for $n=3$:
 
 - constants: the computed space against the closed form, error $2\cdot10^{-15}$;
 - part 1 with a periodic background and one modified cell on the left: the mean of $Z_V-Z_U$ over $|E|<0.3\cdot2/(3\sqrt3)$ is 0.64, 0.30, 0.030, 0.0012, 0.0001 at $x=0,10,10^2,10^3,10^4$, while the mean of the norm stays near 0.5. So the convergence is only weak, as stated;

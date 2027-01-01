@@ -1,6 +1,6 @@
 # What one Green branch remembers about the three sheets
 
-RD's question · Codex · 2026-12-19 · Draft for independent reading alongside [Paper 0](../bsq_0_green_jacobi_inversion.tex), Corollary 4.2, Theorem 4.4 and §6. The group classification is standard covering theory. The self-adjoint obstruction and finite expansion bound below are candidate corollaries. Priority has not been checked.
+RD's question · Codex · 2026-12-19 · Draft for independent reading alongside [Paper 0](../tex/bsq_0_green_jacobi_inversion.tex), Corollary 4.2, Theorem 4.4 and §6. The group classification is standard covering theory. The self-adjoint obstruction and finite expansion bound below are candidate corollaries. Priority has not been checked.
 
 ## Walking around a branch point
 
@@ -18,7 +18,7 @@ with $T$ monic of degree $m>1$, $3\nmid m$, $\deg S\le\lfloor 2m/3\rfloor$ and s
 
 At a finite double root $a\ne0$, $P_{yy}=6a\ne0$ and smoothness gives $P_z\ne0$. The map has local degree two and $\Delta'=54T P_z(z,a)\ne0$. At a triple root $S=T=0$, smoothness forces $T'\ne0$, the local degree is three and $\Delta$ vanishes to order two. Since $\deg\Delta=2m$, absence of double collisions would give $m$ distinct common zeros of $S,T$, forcing $S=0$. In that case $y^3=T$ and $y\mapsto\omega y$ with $\omega=e^{2\pi i/3}$ gives all conjugates in the same field. This proves the dichotomy directly. For the general discriminant criterion see [Keith Conrad, *Galois Groups of Cubics and Quartics*](https://mate.dm.uba.ar/~aldoc9/Clases/2014/Algebra3/Notas/Conrad.pdf).
 
-A global automorphism fixing $z$ on the **original curve** must commute with continuation. For $S_3$ its permutation is central, hence trivial. The rotation $\zeta\mapsto\omega\zeta$ used in the expansion at infinity still works locally. Also, for real coefficients the cyclic case has only one real component, since every point of the real projective $z$-line has precisely one real preimage, including infinity. Thus two or more real components already force $S_3$. The certified example in [the Conjecture 3 check](../checks/check_conjecture3_certified.py) has
+A global automorphism fixing $z$ on the **original curve** must commute with continuation. For $S_3$ its permutation is central, hence trivial. The rotation $\zeta\mapsto\omega\zeta$ used in the expansion at infinity still works locally. Also, for real coefficients the cyclic case has only one real component, since every point of the real projective $z$-line has precisely one real preimage, including infinity. Thus two or more real components already force $S_3$. The certified example in [the Conjecture 3 check](../python/check_conjecture3_certified.py) has
 
 $$
  \Delta=4(8z+238)^3-27(z^4-192z^2-836z+680)^2 .
@@ -28,7 +28,7 @@ It has eight distinct real zeros, each giving a transposition. Smoothness matter
 
 ## A restriction from the self-adjoint operator
 
-**Candidate corollary to II.2.6(i).** Under the commuting, formally symmetric hypotheses of [Part II](../bsq_2_floquet_three_point.tex), assume the affine spectral curve is smooth in the real spectral coordinates $(\lambda,\eta)$ and has the coprime degrees above with $m>1$. Then its geometric Galois group is **always** $S_3$. This includes the smooth normalized class of V.2.3. The conclusion concerns a symmetric commuting partner as well as a self-adjoint $H$.
+**Candidate corollary to II.2.6(i).** Under the commuting, formally symmetric hypotheses of [Part II](../tex/bsq_2_floquet_three_point.tex), assume the affine spectral curve is smooth in the real spectral coordinates $(\lambda,\eta)$ and has the coprime degrees above with $m>1$. Then its geometric Galois group is **always** $S_3$. This includes the smooth normalized class of V.2.3. The conclusion concerns a symmetric commuting partner as well as a self-adjoint $H$.
 
 Depress the cubic by a real polynomial translation of $\eta$, which preserves reality on the real axis. If it were cyclic the dichotomy gives
 
@@ -36,7 +36,7 @@ $$
  \eta^3=R(\lambda)
 $$
 
-with $R$ real of degree $m$ and all zeros simple. A nonzero real leading factor makes no difference to the dichotomy. Use the eigenvalue $\eta_-(\lambda)$ of the partner on the one-dimensional left Weyl space in the upper half plane. It is holomorphic there, including at collisions. Indeed the analytic nonvanishing local jet spanning that line gives the scalar by taking the ratio in a nonzero coordinate, as in the opening of the [proof of V.2.3(i)](../bsq_5_recovery_nonuniqueness.tex). A cube of a holomorphic function cannot have a simple zero there. Conjugation now puts **all** zeros of $R$ on the real axis.
+with $R$ real of degree $m$ and all zeros simple. A nonzero real leading factor makes no difference to the dichotomy. Use the eigenvalue $\eta_-(\lambda)$ of the partner on the one-dimensional left Weyl space in the upper half plane. It is holomorphic there, including at collisions. Indeed the analytic nonvanishing local jet spanning that line gives the scalar by taking the ratio in a nonzero coordinate, as in the opening of the [proof of V.2.3(i)](../tex/bsq_5_recovery_nonuniqueness.tex). A cube of a holomorphic function cannot have a simple zero there. Conjugation now puts **all** zeros of $R$ on the real axis.
 
 Off these zeros there is exactly one real root and a conjugate pair. By II.2.6(i) the boundary value of $\eta_-$ from above is one of the **nonreal** roots. The real eigenline has negative flux, whereas the upper half-plane Weyl line has positive flux and its limiting line has nonnegative flux. This argument concerns the partner eigenvalue, not the imaginary part of the diagonal Green function.
 
@@ -91,6 +91,6 @@ $$
 
 Multiply over the three pairs and square. The resultant is nonzero since the Green sheet generates the field. Thus the two discriminants have exactly the same zeros and poles **of odd order**, even if cancellation has changed which of these are zeros and which are poles. For example a simple branch value can be a pole of the Green discriminant. Over $\mathbb C(z)$ a rational function is a square precisely when every order is even. A single odd order forces $S_3$ and the absence of odd orders gives $C_3$ in this class. Triple ramification is invisible to this parity test.
 
-For computation, if brackets discard powers of $t$ not divisible by three, then $A=-3[f^2]/2$, $B=-[f^3]$. Rational interpolation can be done at $1/z=0$ with denominator normalized to constant one and degrees at most $2M$ (both functions vanish at infinity). The [exact check](../checks/check_green_field.py) compares rational reconstruction with the resultant and verifies the discriminant identity for seven cases, counts the eight real roots above and checks the phase condition on all 2,046 lists of multiplicities one or two of lengths one through ten. The test numerators are algebraic models satisfying the degree and leading conditions. No realization by a particular potential is used.
+For computation, if brackets discard powers of $t$ not divisible by three, then $A=-3[f^2]/2$, $B=-[f^3]$. Rational interpolation can be done at $1/z=0$ with denominator normalized to constant one and degrees at most $2M$ (both functions vanish at infinity). The [exact check](../python/check_green_field.py) compares rational reconstruction with the resultant and verifies the discriminant identity for seven cases, counts the eight real roots above and checks the phase condition on all 2,046 lists of multiplicities one or two of lengths one through ten. The test numerators are algebraic models satisfying the degree and leading conditions. No realization by a particular potential is used.
 
-The zeros of $f\,dz$ give the **sum** of the two divisors by Theorem 4.4. In [V.2.3](../bsq_5_recovery_nonuniqueness.tex) the self-adjoint data in general allow $2^g$ splittings, so this cannot imply unique recovery of the operator. The finite bound is sufficient and makes no stability claim for noisy data. A useful next test is to impose the actual divisor relations and look for the shortest sufficient jet for $m=4,5$.
+The zeros of $f\,dz$ give the **sum** of the two divisors by Theorem 4.4. In [V.2.3](../tex/bsq_5_recovery_nonuniqueness.tex) the self-adjoint data in general allow $2^g$ splittings, so this cannot imply unique recovery of the operator. The finite bound is sufficient and makes no stability claim for noisy data. A useful next test is to impose the actual divisor relations and look for the shortest sufficient jet for $m=4,5$.

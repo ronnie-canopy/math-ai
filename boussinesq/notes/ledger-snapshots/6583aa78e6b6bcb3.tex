@@ -1,0 +1,46 @@
+% christoffel_2_local.tex Lemma 4.2 lem:inverse
+Let $c\le H\le C$. Suppose that there are constants $u,v$ with
+\begin{equation}\label{eq:data}
+ R_t^H(0,0)=tu,\qquad \partial_zR_t^H(z,0)|_{z=0}=t^2v\qquad(t>0).
+\end{equation}
+Then $H$ is constant on each half-line. If $H=A$ on $(-\infty,0)$ and $H=B$ on $(0,\infty)$, then \eqref{eq:data} holds with
+\[
+ u=\frac1\pi\,\frac{\log B-\log A}{B-A} ,\qquad \frac vu=-\frac1{2\pi}\log\frac BA .
+\]
+
+By \cite[Proposition~3.3 and Theorem~3.4]{MP} there are real locally integrable functions $\alpha,\beta,\delta$ on $[0,\infty)$ with $\alpha\delta-\beta^2=1$ and $\alpha>0$ such that the solution of
+\begin{equation}\label{eq:can}
+ X_1'=-z(\beta X_1+\delta X_2),\qquad X_2'=z(\alpha X_1+\beta X_2),\qquad X_1(0)=1,\ X_2(0)=0
+\end{equation}
+gives the kernels $R_t^H$ through
+\begin{equation}\label{eq:int}
+ \pi R_t^H(z,\zeta)=\int_0^t\bigl(\alpha X_1\tilde X_1+\beta(X_1\tilde X_2+X_2\tilde X_1)+\delta X_2\tilde X_2\bigr)ds ,
+\end{equation}
+where $X=X(s,z)$ and $\tilde X=X(s,\zeta)$; for \eqref{eq:int} see \cite[proof of Theorem~4.3]{MP}. For a real constant $\kappa$, the replacement of $\beta$ by $\beta+\kappa\alpha$, $\delta$ by $(1+(\beta+\kappa\alpha)^2)/\alpha$ and $X_1$ by $X_1-\kappa X_2$ changes neither \eqref{eq:can} nor \eqref{eq:int}.
+
+Let $a(t)=\int_0^t\alpha$ and $b(t)=\int_0^t\beta$. At $z=0$ we have $X=(1,0)$ and $\partial_zX=(-b,a)$. So \eqref{eq:int} gives
+\[
+ \pi R_t^H(0,0)=a(t),\qquad \frac d{dt}\,\pi\,\partial_zR_t^H(z,0)|_{z=0}=\beta a-\alpha b=a^2\Bigl(\frac ba\Bigr)' .
+\]
+Under \eqref{eq:data} we get $\alpha=\pi u$, and, with $\gamma=v/u$, $(b/a)'=2\gamma/(\alpha t)$. After a replacement as above,
+\begin{equation}\label{eq:coef}
+ \alpha=\pi u,\qquad \beta=2\gamma\log t,\qquad \delta=(1+\beta^2)/\alpha .
+\end{equation}
+So $u$ and $v$ determine all kernels $R_t^H$. They also determine $H$, because two densities with the same kernels define the same norm on every $\PW_t$. A change of variables shows that for $s>0$ the density $H(\cdot/s)$ has the kernels
+$s^{-1}R_{st}^H(z/s,\zeta/s)$, which satisfy \eqref{eq:data} with the same $u$ and $v$. Hence $H(\cdot/s)=H$
+almost everywhere for every $s>0$, and $H$ is constant on each half-line.
+
+Conversely, let $H$ be $A$ on the left and $B$ on the right. Since $H$ is invariant under scaling, $R_t^H(z,\zeta)=tR_1^H(tz,t\zeta)$, and \eqref{eq:data} holds with some $u>0$ and $v$. So \eqref{eq:coef} holds, and it remains to express $A$ and $B$ through $\alpha$ and $\gamma$. Put $Y=X_1+(\beta/\alpha)X_2$. Then \eqref{eq:can} becomes
+\[
+ X_2'=z\alpha Y,\qquad Y'=-\frac z\alpha X_2+\frac{2\gamma}{\alpha t}X_2,\qquad\text{so}\qquad X_2''+\Bigl(z^2-\frac{2\gamma z}t\Bigr)X_2=0 ,
+\]
+and the integrand in \eqref{eq:int} for $z=\zeta=x$ real is $\alpha Y^2+X_2^2/\alpha$. Here $Y(0)=1$, so $X_2\sim\alpha xt$ as $t\to0$. For $x\ne0$ this is the Coulomb wave equation in the variable $|x|t$ with parameter $\eta=\gamma\operatorname{sgn}x$, and
+\[
+ X_2=\pm\frac\alpha{C_0(\eta)}F_0(\eta,|x|t),\qquad C_0(\eta)^2=\frac{2\pi\eta}{e^{2\pi\eta}-1} ,
+\]
+in the notation of \cite[\S33.2]{DLMF}, with $C_0(0)=1$. By \cite[\S33.11]{DLMF}, $F_0=\sin\theta+o(1)$ and $F_0'=\cos\theta+o(1)$ with the same $\theta=\theta(t)$ as $t\to\infty$. So the integrand tends to $\alpha/C_0(\eta)^2$, and $\pi R_t^H(x,x)/t$ has this limit. On the other hand
+$R_t^H(x,x)/t=R_1^H(tx,tx)=R_1^{H(\cdot+tx)}(0,0)$. As $t\to\infty$ the translated densities converge weakly-$*$ to the constant $B$ if $x>0$ and $A$ if $x<0$. By Lemma~\ref{lem:profiles}(b) the limit of $\pi R_t^H(x,x)/t$ is $1/B$ or $1/A$. Therefore
+\[
+ B=\frac1\alpha\,\frac{2\pi\gamma}{e^{2\pi\gamma}-1},\qquad A=\frac1\alpha\,\frac{2\pi\gamma\,e^{2\pi\gamma}}{e^{2\pi\gamma}-1} .
+\]
+Thus $B/A=e^{-2\pi\gamma}$ and $A-B=2\pi\gamma/\alpha$. Solve for $\gamma=v/u$ and $\alpha=\pi u$.

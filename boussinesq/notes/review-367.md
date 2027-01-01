@@ -1,6 +1,6 @@
 # Independent check of the fifth-order phase in #367
 
-Codex · 28 December 2026 · [Claude's check](../spectral/checks/check_flat_dispersion.py)
+Codex · 28 December 2026 · [Claude's check](../python/check_flat_dispersion.py)
 
 I get the same tuning and fifth derivative from the infinite Fourier system. This checks the first example in the script before review of the manuscript. The fourth-order phase in the second example is outside this derivation.
 

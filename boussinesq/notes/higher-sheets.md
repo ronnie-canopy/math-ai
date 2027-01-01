@@ -13,7 +13,7 @@ RD's follow-up to [Three sheets](three-sheets.md) · Codex · 19 December 2026 �
 
 ## 2. A finite inverse statement in every odd order
 
-Use [Paper 0](../bsq_0_green_jacobi_inversion.tex), Theorems 4.1 and 4.4. Work with monic scalar commuting operators of coprime orders $p,m>1$, smooth bounded coefficients with bounded derivatives, trace-free partner and smooth affine relation $P(z,y)=0$. Use $z=\zeta^p$, $y\sim\zeta^m$, $t=1/\zeta$ and $\omega=e^{2\pi i/p}$. In the algebraic proof we only need a monic degree-$p$ relation in $y$ with these asymptotics, a unique point over infinity, and
+Use [Paper 0](../tex/bsq_0_green_jacobi_inversion.tex), Theorems 4.1 and 4.4. Work with monic scalar commuting operators of coprime orders $p,m>1$, smooth bounded coefficients with bounded derivatives, trace-free partner and smooth affine relation $P(z,y)=0$. Use $z=\zeta^p$, $y\sim\zeta^m$, $t=1/\zeta$ and $\omega=e^{2\pi i/p}$. In the algebraic proof we only need a monic degree-$p$ relation in $y$ with these asymptotics, a unique point over infinity, and
 
 $$
  f=N(z,y)/P_y(z,y),\qquad
@@ -103,7 +103,7 @@ Map $a,b$ to $-1,1$ and differentiate to get $(v^2-1)U_{vv}+vU_v-25U=0$. The pol
 
 ![The quintic with unequal critical heights has ten reachable pairs. Equal maxima and equal minima give five reachable pairs.](quintic-orbits.png)
 
-The dots on each graph mark critical points. On the right the vertices label the sheets and each edge represents a possible pair under continuation, starting with one side of the pentagon. Regenerate with `python checks/check_higher_sheets.py --figure`.
+The dots on each graph mark critical points. On the right the vertices label the sheets and each edge represents a possible pair under continuation, starting with one side of the pentagon. Regenerate with `python python/check_higher_sheets.py --figure`.
 
 In both cases the five sheet values have distinct leading terms proportional to the five fifth roots of unity. Their ten pair sums have distinct leading terms too. For instance a rational relation between the roots is a multiple of $1+X+\cdots+X^4$, so two distinct pairs cannot have equal sums. The degree is therefore the orbit size of the selected pair, replacing a triple by its negative complementary pair. $S_5$ has one orbit of ten. $D_5$ has two orbits of five, the sides and diagonals of a pentagon. The local recovery in §2 uses just one such orbit. This distinction is independent of the observation site. The $S_5$ case is not solvable by radicals over $\mathbb C(\lambda)$, while the dihedral case is.
 
@@ -160,7 +160,7 @@ Take three successive reflection indices $b,b+1,b+2$ among $e,\ldots,e+m$ with $
 
 ## Verification and limits
 
-[Exact test](../checks/check_higher_sheets.py) · [Cubic test](../checks/check_green_field.py)
+[Exact test](../python/check_higher_sheets.py) · [Cubic test](../python/check_green_field.py)
 
 - Cyclic sum ranks and the reflection triangle through order 16. The free leading coefficients check distinctness of all ten quintic pair sums.
 - The swapped Paper 0 quartic has squarefree discriminant. A test quartet checks the two sign classes.

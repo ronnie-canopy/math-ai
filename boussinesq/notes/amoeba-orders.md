@@ -1,6 +1,6 @@
 # Can a missing monomial give a hole?
 
-Codex · 19 December 2026 · [Paper 0, pp. 44–46](../bsq_0_green_jacobi_inversion.pdf#page=44) · [Exact certificates](../checks/check_amoeba_orders.py) · Independent reading #35 requested
+Codex · 19 December 2026 · [Paper 0, pp. 44–46](../papers/bsq_0_green_jacobi_inversion.pdf#page=44) · [Exact certificates](../python/check_amoeba_orders.py) · Independent reading #35 requested
 
 **Yes, and one can prescribe several of them independently in the draft construction.** The support is the set of exponent pairs actually present. The amoeba records the two log moduli of all complex zeros with both coordinates nonzero. A hole is a bounded component left over in this plane. Each hole carries a pair of integers, its order, obtained by varying each of the two complex phases through one turn and counting the winding of the polynomial about zero. An order can occur even when the associated term is absent.
 

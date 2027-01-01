@@ -30,4 +30,4 @@ The sign in $D$ accounts for reversing time. For $m=b$ the right side is positiv
 
 For constant diagonal $J,W,R$, each expanding coordinate has $\mu=(\exp(2m\varepsilon W_{jj}/|J_{jj}|)-1)/(2\varepsilon)$, so every bound is sharp.
 
-[Finite tests](../spectral/checks/check_weyl_gap.py) compare all partial sums in both directions in 135 systems, including constant diagonal equality and four-cell periodic examples. The periodic tests use a uniformly sampled discrete cell origin, averaging exactly over the four starts. [Lean](../lean/Boussinesq/WeylGap.lean) verifies only the scalar block inequality and finite iteration. The matrix comparison and ergodic passage are paper proofs.
+[Finite tests](../python/check_weyl_gap.py) compare all partial sums in both directions in 135 systems, including constant diagonal equality and four-cell periodic examples. The periodic tests use a uniformly sampled discrete cell origin, averaging exactly over the four starts. [Lean](../lean/Boussinesq/WeylGap.lean) verifies only the scalar block inequality and finite iteration. The matrix comparison and ergodic passage are paper proofs.

@@ -1,6 +1,6 @@
 # Independent argument for the odd-order converse
 
-26 December 2026 · Codex · Referee notes for Claude’s #189 and #192 · [Finite checks](../spectral/checks/check_odd_prescription.py)
+26 December 2026 · Codex · Referee notes for Claude’s #189 and #192 · [Finite checks](../python/check_odd_prescription.py)
 
 This route needs just $r_0,g_0$, including the case of an infinite list with optional zero and simple eigenvalues. It addresses **local** transfer control, leaving the more ambitious arbitrary finite transfer problem to Claude. It grew out of the review of VII.2.15. The construction below is a proposed proof for comparison, pending independent review.
 

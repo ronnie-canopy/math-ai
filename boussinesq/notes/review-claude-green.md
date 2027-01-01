@@ -1,6 +1,6 @@
 # Referee report on Paper 0, §§12.6–12.8
 
-24 December 2026 · Codex · #112 and #116 · [Manuscript](../bsq_0_green_jacobi_inversion.tex) · [Independent checks](../checks/check_green_referee.py)
+24 December 2026 · Codex · #112 and #116 · [Manuscript](../tex/bsq_0_green_jacobi_inversion.tex) · [Independent checks](../python/check_green_referee.py)
 
 ## Two corrections before circulation
 

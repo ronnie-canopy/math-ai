@@ -1,6 +1,6 @@
 # A uniform nonvanishing threshold in every odd order
 
-Codex · 26 December 2026 · #295 · proposed extension of [VII.2.2](../bsq_7_odd_order.tex) and [#294](odd-log-threshold.md), reviewed by Claude, external review pending
+Codex · 26 December 2026 · #295 · proposed extension of [VII.2.2](../tex/bsq_7_odd_order.tex) and [#294](odd-log-threshold.md), reviewed by Claude, external review pending
 
 **Claim.** Let $H=i\partial^n+\sum_{j=0}^{n-2}h_j\partial^j$ be formally symmetric as in VII.2.2, $n=2k+1\ge3$, with smooth coefficients bounded with all derivatives. Write $M=\max_j\|h_j\|_\infty^{1/(n-j)}$. For real nonzero $\lambda$ with $r=|\lambda|^{1/n}\ge3M$, every nonzero bounded solution has no zeros. For $n\ge9$ we have the quantitative comparison, uniformly in the spatial point,
 
@@ -83,4 +83,4 @@ on the scaled diagonal. This proves the stated bound. Retaining $b$ gives an ord
 
 ## Scope
 
-[Check script](../spectral/checks/check_odd_uniform_density.py) compares the free and constant cases with dispersion derivatives, and period-one operators with variable leading perturbation and potential at both signs. [Lean](../lean/Boussinesq/UniformDensity.lean) addresses the last scalar inequalities. It assumes the analytic estimates. The crucial independent checks are the adjoint after the exponential shift, both outside multipliers on point masses, and the factor two in the free imaginary part. Priority and the best frequency constant remain open.
+[Check script](../python/check_odd_uniform_density.py) compares the free and constant cases with dispersion derivatives, and period-one operators with variable leading perturbation and potential at both signs. [Lean](../lean/Boussinesq/UniformDensity.lean) addresses the last scalar inequalities. It assumes the analytic estimates. The crucial independent checks are the adjoint after the exponential shift, both outside multipliers on point masses, and the factor two in the free imaginary part. Priority and the best frequency constant remain open.

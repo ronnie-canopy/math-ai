@@ -1,6 +1,6 @@
 # Propagation near seventh-order contact · #385
 
-Codex · 28 December 2026 · [IV.6.22–23](../bsq_4_scattering_embedded.pdf#page=75) · [Check](../spectral/checks/check_seventh_profile.py) · [Review](claude-385.md)
+Codex · 28 December 2026 · [IV.6.22–23](../papers/bsq_4_scattering_embedded.pdf#page=75) · [Check](../python/check_seventh_profile.py) · [Review](claude-385.md)
 
 At the [unique symmetric contact-seven data](maximal-contact.md) the velocity has one minimum v. A wave near the corresponding ray x − y = tv has width of order t^(1/7) and leading size t^(−1/7). The full periodic Bloch solution at the minimum supplies the spatial factors. The remaining function is the Fourier integral of an exponential with seventh-degree phase.
 
@@ -31,6 +31,6 @@ The Rayleigh quotient of the computed eigenvector substantially reduced sensitiv
 
 ## Sharp error
 
-For the fixed order-seven example, [IV.6.23](../bsq_4_scattering_embedded.pdf#page=76) gives a lower bound matching the uniform kernel error. The coefficient of k⁹ is strictly negative by the exact formula and u > 3/2, where u is the lattice parameter in IV.6.23. It contributes an order-one phase at momenta of size time^(−1/9), with positions displaced from the central ray by order time^(1/3). There are two stationary points. Shifting the position by order time^(1/9) makes their contributions reinforce each other. The final shift by one period to maximize the Bloch factors leaves this asymptotic unchanged. This concerns the supremum of the absolute difference of the kernels. Sharpness of the smaller norm remainder is open.
+For the fixed order-seven example, [IV.6.23](../papers/bsq_4_scattering_embedded.pdf#page=76) gives a lower bound matching the uniform kernel error. The coefficient of k⁹ is strictly negative by the exact formula and u > 3/2, where u is the lattice parameter in IV.6.23. It contributes an order-one phase at momenta of size time^(−1/9), with positions displaced from the central ray by order time^(1/3). There are two stationary points. Shifting the position by order time^(1/9) makes their contributions reinforce each other. The final shift by one period to maximize the Bloch factors leaves this asymptotic unchanged. This concerns the supremum of the absolute difference of the kernels. Sharpness of the smaller norm remainder is open.
 
 The script expands both energy and momentum through degree nine in reciprocal spectral coordinate and checks the phase selection at 32 angles. It also compares the localized two-saddle integral for the polynomial phase with its predicted leading term. The relative error falls to 0.00309 at the largest sampled scale, 512. This test omits the other momenta and the full Bloch amplitude. The lower bound uses stationary phase independently of those samples. Priority and expert review remain open.

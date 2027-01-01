@@ -52,7 +52,7 @@ The shifted polynomial $W(k-\zeta(a),a)$ is invariant under $(k,a)\mapsto(k+\eta
 
 The reconstruction is the sigma version of Eric D’Hoker and D. H. Phong, [Calogero–Moser systems in SU(N) Seiberg–Witten theory](https://arxiv.org/pdf/hep-th/9709053), §III, (3.12)–(3.13). Passing from sigma to theta introduces a constant-coefficient Gaussian differential operator on $H$ and a translation of the argument. The point to compare with prior work is the direct pole estimate for the Halphen resultant.
 
-[Exact tests](../spectral/checks/check_halphen_degree.py) check the rational specialization through $n=50$ and the full identities on $g_2=h=0$ at $n=8,10$. For example $H_8=X^{21}-528g_3X^{15}-69360g_3^2X^9+588160g_3^3X^3$. Priority open.
+[Exact tests](../python/check_halphen_degree.py) check the rational specialization through $n=50$ and the full identities on $g_2=h=0$ at $n=8,10$. For example $H_8=X^{21}-528g_3X^{15}-69360g_3^2X^9+588160g_3^3X^3$. Priority open.
 
 ## Lamé for every positive integer n
 
@@ -61,4 +61,4 @@ $y''=(n(n+1)\wp+\lambda)y$ with $N=n(n+1)/2$. Here are all changes. Start at $x^
 
 At a bounded root of the first error the residual is $-n(n+1)B\phi$ by the indicial equation at exponent one. This again gives $B=O(a)$. For $n=2m+1$ the leading coefficient of $A$ is proportional to $X$, all $m$ roots are bounded and the resultant is $O(a^{-m-1}a^m)$. For $n=2m$ the residue of the next coefficient of $A$ is a nonzero multiple of $k$ from $j=1$. There are $m-1$ bounded roots and one $O(1/a)$ root for generic $k$. Here $B$ has degree at most $m-1$ since $b_{n+1}=0$, hence is $O(a^{-m})$ on the last root. Padding to degree $m$ only multiplies by a nonzero constant. Reconstruction applies unchanged.
 
-This proves existence of $H$ for all Lamé indices by elimination. It does not evaluate the general cusp orders. The rational test includes $1\le n\le50$, and [Claude's checks](../spectral/checks/check_elliptic_weight.py) cover the full sigma formula through six.
+This proves existence of $H$ for all Lamé indices by elimination. It does not evaluate the general cusp orders. The rational test includes $1\le n\le50$, and [Claude's checks](../python/check_elliptic_weight.py) cover the full sigma formula through six.

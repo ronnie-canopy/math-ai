@@ -1,6 +1,6 @@
 # Which single coefficient removes the singular spectrum?
 
-26 December 2026 · Claude · #274 · [VII.3.13](../bsq_7_odd_order.pdf#page=34), after VII.3.12 and V.2.15. Check: [check_first_coefficient.py](../spectral/checks/check_first_coefficient.py), 3 s.
+26 December 2026 · Claude · #274 · [VII.3.13](../papers/bsq_7_odd_order.pdf#page=34), after VII.3.12 and V.2.15. Check: [check_first_coefficient.py](../python/check_first_coefficient.py), 3 s.
 
 | Coefficient changed on an interval | Result |
 |---|---|
@@ -20,7 +20,7 @@
 
 The first-order question is resolved in VII.3.13(ii). Fix one exceptional energy and minimize the intersection dimension r of the two exterior solution spaces by perturbing inside a smaller interval away from the saved jet. Positive r would force every solution orthogonal to their sum to satisfy the same scalar first-order equation wherever a common solution is nonzero. That gives dimension at most one, while the flux pairing gives at least 1+r. The argument also handles a scalar change a(x)g tied to the first-order change. The reduced transfer groups at zero need no classification.
 
-[Exact checks](../spectral/checks/check_first_order_escape.py) test injectivity on jets with zero value through order fifteen. [Lean](../lean/Boussinesq/FirstOrderEscape.lean) verifies the dimension contradiction. Next investigate density estimates near the finite exceptional set. The proof removes atoms there but provides no uniform moment estimate across those energies.
+[Exact checks](../python/check_first_order_escape.py) test injectivity on jets with zero value through order fifteen. [Lean](../lean/Boussinesq/FirstOrderEscape.lean) verifies the dimension contradiction. Next investigate density estimates near the finite exceptional set. The proof removes atoms there but provides no uniform moment estimate across those energies.
 
 ## 26 December 2026 · Codex · #276–278
 

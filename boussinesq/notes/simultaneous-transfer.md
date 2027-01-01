@@ -61,7 +61,7 @@ The [profile criterion](protected-profile.md) holds simultaneously on any finite
 
 ## Scope and checks
 
-The [Lean calculation](../lean/Boussinesq/ShortTransfer.lean) concerns the exact pulse entries only. The [test](../spectral/checks/check_simultaneous_transfer.py) checks the pulse algebra and joint first variations exactly and tests simultaneous shooting. The limiting argument and exact global matching require proof. The noncompactness of $G$ is why recurrence is used only after passing to rotations. No extension to odd order follows just by replacing the Lie algebra.
+The [Lean calculation](../lean/Boussinesq/ShortTransfer.lean) concerns the exact pulse entries only. The [test](../python/check_simultaneous_transfer.py) checks the pulse algebra and joint first variations exactly and tests simultaneous shooting. The limiting argument and exact global matching require proof. The noncompactness of $G$ is why recurrence is used only after passing to rotations. No extension to odd order follows just by replacing the Lie algebra.
 
 For the direct control-theory precedent see Andrei Agrachev, Bettina Kazandjian and Eugenio Pozzoli, [Good Lie Brackets for classical and quantum harmonic oscillators](https://people.sissa.it/~agrachev/agrachev_files/oscil.pdf#page=3), equation (3) and Theorem 1. They treat the single scalar-input group and all finite covers. The step requiring separate justification here is obtaining the energy-dependent rotations from one common potential.
 

@@ -26,4 +26,4 @@ At $t=6$ the two points over $e=-2$ have $w=\pm i\sqrt6$ and $dt/de=w-9\ne0$. Th
 \]
 the multiplicities are $1,3,5,3,1,3,3,1$. The two samples with three on either side of 6 lie in one interval. Thus the total variation is 12. A genus-zero degree-five map with a single pole has only four units of finite ramification, so cannot have these six changes.
 
-[The check](../spectral/checks/check_fifth_variation.py) verifies the operator algebra and isolates the six roots by rational counts. It integrates the full fifth-order jet over one period at the eight sample energies. The logarithms of the multiplier moduli have absolute value below $10^{-7}$ on the unit group and above $10^{-3}$ otherwise. The numerical tolerances are diagnostics. No priority claim.
+[The check](../python/check_fifth_variation.py) verifies the operator algebra and isolates the six roots by rational counts. It integrates the full fifth-order jet over one period at the eight sample energies. The logarithms of the multiplier moduli have absolute value below $10^{-7}$ on the unit group and above $10^{-3}$ otherwise. The numerical tolerances are diagnostics. No priority claim.

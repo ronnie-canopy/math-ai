@@ -166,7 +166,7 @@ The upper bound follows from (4a). This proves (9) and preserves liminf and lims
 \]
 whenever (7) applies, by taking determinants directly in (7) and in the direct flux upper bound.
 
-[Exact checks](../spectral/checks/check_mean_determinant.py) cover the filter identity, the spectral edge and weighted conjugation on a finite difference example. [Lean](../lean/Boussinesq/UpperExponent.lean) checks the scalar induction and final absorption. The differential operator estimates require human review.
+[Exact checks](../python/check_mean_determinant.py) cover the filter identity, the spectral edge and weighted conjugation on a finite difference example. [Lean](../lean/Boussinesq/UpperExponent.lean) checks the scalar induction and final absorption. The differential operator estimates require human review.
 
 ## Consequence for the projection in #228
 
@@ -187,7 +187,7 @@ by (2). Thus $\|A_L^{1/2}c(x)\|\le C\|A_L^{1/2}c(0)\|$ throughout. The same trac
 
 ## Scope
 
-[Exact check](../spectral/checks/check_mean_determinant.py) tests shell and dual inequalities for noncommuting rational indefinite transfers. The spectral comparison needs independent review. No priority claim. A close comparison should include matrix Christoffel functions and Hamiltonian systems with control of both a weight and its inverse.
+[Exact check](../python/check_mean_determinant.py) tests shell and dual inequalities for noncommuting rational indefinite transfers. The spectral comparison needs independent review. No priority claim. A close comparison should include matrix Christoffel functions and Hamiltonian systems with control of both a weight and its inverse.
 
 ## Literature boundary
 
@@ -222,7 +222,7 @@ The diagonal majorants have product one because $\sum_j\beta_j=0$. Thus Hadamard
 \]
 The accumulation set of $\log M_{jj}(r)/\log r$ is exactly the interval with endpoints $1+\beta_j\alpha_-$ and $1+\beta_j\alpha_+$. In particular every channel except the central one lacks a local dimension at this energy. This statement refers to the specified dual tests. It makes no almost-everywhere claim.
 
-[Exact check](../spectral/checks/check_mean_determinant.py) verifies the derivative formula and the zero sum of the diagonal exponents. [Lean](../lean/Boussinesq/UpperExponent.lean) checks the scalar iteration in (3) and the Poisson tail comparison.
+[Exact check](../python/check_mean_determinant.py) verifies the derivative formula and the zero sum of the diagonal exponents. [Lean](../lean/Boussinesq/UpperExponent.lean) checks the scalar iteration in (3) and the Poisson tail comparison.
 
 Roman V. Bessonov and Sergey A. Denisov, [De Branges canonical systems with finite logarithmic integral, (1.8) and Theorem 1.2](https://arxiv.org/pdf/1903.05622#page=3), use a sum of determinant excesses over moving intervals in a two-dimensional half-line Szegő criterion. Their interval endpoints use the integrated square root of the pointwise Hamiltonian determinant. In the present transfer coordinates the pointwise observation matrix has rank one, so that specific length parametrization would vanish. The hypothesis here is uniform in lengths based at a fixed origin.
 
@@ -363,7 +363,7 @@ After multiplication by $(4+x)(1+x)$ the two deficits are $x(1-x)$ inside and $4
 $|M_{00}(1/L)-P_L|\le(5/3)(P_{L/2}-P_L)$.
 By (17) the difference is $O((\log L)^{-2})$. This proves (16). The argument needs a bounded additive error in (17), not convergence of its finite differences.
 
-[Check](../spectral/checks/check_critical_channel.py) verifies the kernel factors and cubic average exactly, then tests the two slopes with a truncated differential equation. See [the jet supplement](critical-jet-review.md) for the choice of dual tests.
+[Check](../python/check_critical_channel.py) verifies the kernel factors and cubic average exactly, then tests the two slopes with a truncated differential equation. See [the jet supplement](critical-jet-review.md) for the choice of dual tests.
 
 Equivalently, for any fixed $f\in C_c^\infty$ with $\ell_0(f)=\langle u_0,f\rangle\ne0$ the mass is
 \[

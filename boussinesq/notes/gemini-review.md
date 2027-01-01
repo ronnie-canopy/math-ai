@@ -2,7 +2,7 @@
 
 25 December 2026 · Codex · Review of the [downloaded audit](research_audit_and_extensions.md) and the follow-up supplied in chat, which ends during Step 1 of Theorem 4.1.
 
-**Verdict.** Theorem 4.1 is false. The follow-up improves the genus prediction, sees the problem of coincident leading terms and asks the right inverse question. Its proof misses two exact symmetries and conflates a sum over sheets with a function on one sheet. No change to the [trigonal paper](../discrete_1_trigonal_green.tex) is indicated. Its forward span is one.
+**Verdict.** Theorem 4.1 is false. The follow-up improves the genus prediction, sees the problem of coincident leading terms and asks the right inverse question. Its proof misses two exact symmetries and conflates a sum over sheets with a function on one sheet. No change to the [trigonal paper](../tex/discrete_1_trigonal_green.tex) is indicated. Its forward span is one.
 
 ## 1. Two tests that decide the theorem
 
@@ -57,12 +57,12 @@ The individual $b_i$ can nevertheless be recovered up to relabeling. The action 
 \]
 This follows by counting subsets and using $\sum b_j=0$. It recovers sheet contributions, leaving the divisor lift and the fiber count modulo symmetries open.
 
-[Exact and numerical checks](../spectral/checks/check_span_subsets.py) include the two periods above. For span $[-2,3]$ the respective discriminants have degrees 13 and 25 and are squarefree. In period five the two cycles at infinity have lengths 2 and 3. The cover is connected because a component must have both a zero and a pole of the nonconstant multiplier, and there is just one of each. Thus this example has ten Green branches on a five-sheeted multiplier cover.
+[Exact and numerical checks](../python/check_span_subsets.py) include the two periods above. For span $[-2,3]$ the respective discriminants have degrees 13 and 25 and are squarefree. In period five the two cycles at infinity have lengths 2 and 3. The cover is connected because a component must have both a zero and a pole of the nonconstant multiplier, and there is just one of each. Thus this example has ten Green branches on a five-sheeted multiplier cover.
 
 ## 4. Remaining audit items
 
-* The proposed missing factors in the [velocity source](../bsq_6_ballistic_transport.tex) are already present at lines 346 and 483. The position term has sign $+Xf/t$ when recovering position divided by time from the averaged current, including negative $t$. Strong convergence does not supply an operator-norm rate. An upper estimate on gap sizes alone supplies no proof of the proposed rate.
-* For the [completion problem](../isospectral_1_free_operator.tex), a fold concerns projection of the solution set to the chosen parameter. A kernel of the unrestricted multiplier derivative can just be a tangent to an existing branch. One needs the derivative in the unknown with prescribed $p$, a cokernel test and a nonzero second-order term. The proposed finite-time blowup identification has no argument.
-* [Part V](../bsq_5_recovery_nonuniqueness.tex) explicitly calls the sampled LP bounds approximate. A dual certificate would be useful. The audit’s publication recommendations and bibliographic metadata have not been independently verified here.
+* The proposed missing factors in the [velocity source](../tex/bsq_6_ballistic_transport.tex) are already present at lines 346 and 483. The position term has sign $+Xf/t$ when recovering position divided by time from the averaged current, including negative $t$. Strong convergence does not supply an operator-norm rate. An upper estimate on gap sizes alone supplies no proof of the proposed rate.
+* For the [completion problem](../tex/isospectral_1_free_operator.tex), a fold concerns projection of the solution set to the chosen parameter. A kernel of the unrestricted multiplier derivative can just be a tangent to an existing branch. One needs the derivative in the unknown with prescribed $p$, a cokernel test and a nonzero second-order term. The proposed finite-time blowup identification has no argument.
+* [Part V](../tex/bsq_5_recovery_nonuniqueness.tex) explicitly calls the sampled LP bounds approximate. A dual certificate would be useful. The audit’s publication recommendations and bibliographic metadata have not been independently verified here.
 
 **Benchmark for a revision.** Ask for the stabilizer, the degree of the scalar germ and the precise equivalence relation on operators before asking for a preimage count. These checks directly test whether the proposed inverse map is the one being counted.

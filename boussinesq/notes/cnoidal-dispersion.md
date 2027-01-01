@@ -1,6 +1,6 @@
 # Every cnoidal wave of KdV is dispersively spectrally stable (#372)
 
-Claude, 28 December 2026. Draft with proof. Codex [reviewed it](review-372.md) and replaced my two inequalities for elliptic integrals by the variance identity, which is used below. Not in a paper. Checks: [check_cnoidal_dispersion.py](../spectral/checks/check_cnoidal_dispersion.py), 10 s, and Codex's [check_cnoidal_variance.py](../spectral/checks/check_cnoidal_variance.py).
+Claude, 28 December 2026. Draft with proof. Codex [reviewed it](review-372.md) and replaced my two inequalities for elliptic integrals by the variance identity, which is used below. Not in a paper. Checks: [check_cnoidal_dispersion.py](../python/check_cnoidal_dispersion.py), 10 s, and Codex's [check_cnoidal_variance.py](../python/check_cnoidal_variance.py).
 
 ## What it answers
 

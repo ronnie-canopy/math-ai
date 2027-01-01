@@ -1,6 +1,6 @@
 # Prescribing symmetric embedded spectra with one coefficient
 
-26 December 2026 · [Theorem IV.2.7 and Corollary IV.2.8](../bsq_4_scattering_embedded.pdf#page=18) · [Checks](../spectral/checks/check_positive_control.py) · #186, independent review requested.
+26 December 2026 · [Theorem IV.2.7 and Corollary IV.2.8](../papers/bsq_4_scattering_embedded.pdf#page=18) · [Checks](../python/check_positive_control.py) · #186, independent review requested.
 
 For $p=0$, conjugation reverses the sign of the operator. The proposed classification for nonnegative $q_1$ smooth and supported inside any given interval is all finite symmetric sets avoiding zero. This includes control of full transfers at finitely many positive energies. At zero the group is the identity component of the real form preserving the flux.
 
@@ -22,9 +22,9 @@ The exact algebra, finite pulse, free frequencies, derivative rank and compensat
 
 ## Integrable coefficients and the cost of a pair
 
-[IV.5.4](../bsq_4_scattering_embedded.pdf#page=43) allows infinite symmetric lists with finite cube-root sum. In the finite determinant take equal constants within each pair, $c_E=|E|^{2/3}$. Normalizing by their product gives a sum of positive principal minors. The logarithmic slope is minus a mean, and its derivative is a variance. This gives the sign and exact mass at once. The finite exhaustions converge in $L^1$ even for arbitrarily close energies. The right first moment excludes zero. The proof does not decide when zero can be added for general integrable $q_1$ with $p=0$.
+[IV.5.4](../papers/bsq_4_scattering_embedded.pdf#page=43) allows infinite symmetric lists with finite cube-root sum. In the finite determinant take equal constants within each pair, $c_E=|E|^{2/3}$. Normalizing by their product gives a sum of positive principal minors. The logarithmic slope is minus a mean, and its derivative is a variance. This gives the sign and exact mass at once. The finite exhaustions converge in $L^1$ even for arbitrarily close energies. The right first moment excludes zero. The proof does not decide when zero can be added for general integrable $q_1$ with $p=0$.
 
-For smooth even nonnegative compactly supported $q_1$ with point spectrum exactly $\{-1,1\}$, the infimum of its integral lies in $[\pi,7.445915)$. The [two-pulse certificate](../spectral/checks/check_two_pulses.py) uses the real matching equations at the symmetry point. A simple root in mass and spacing persists at small positive widths. The upper estimate does not require a uniform width bound. The optimal cost remains open.
+For smooth even nonnegative compactly supported $q_1$ with point spectrum exactly $\{-1,1\}$, the infimum of its integral lies in $[\pi,7.445915)$. The [two-pulse certificate](../python/check_two_pulses.py) uses the real matching equations at the symmetry point. A simple root in mass and spacing persists at small positive widths. The upper estimate does not require a uniform width bound. The optimal cost remains open.
 
 ## Exclusion of extra levels (#188)
 

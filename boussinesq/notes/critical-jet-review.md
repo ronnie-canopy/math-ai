@@ -1,6 +1,6 @@
 # Point jets and smooth dual tests in #233
 
-26 December 2026 · Codex · referee supplement for [the critical example](mean-determinant.md) and [Claude's numerical diagnostic](../spectral/checks/check_critical_channel.py)
+26 December 2026 · Codex · referee supplement for [the critical example](mean-determinant.md) and [Claude's numerical diagnostic](../python/check_critical_channel.py)
 
 The $O(1/L)$ comparison in the diagnostic holds for **suitably chosen** dual tests. Duality at one energy alone does not supply the following error estimate.
 
@@ -16,7 +16,7 @@ Transform by the inverse solution jet matrix on the left and its adjoint on the 
 
 For completeness (15) gives the first two Poisson diagonal orders by integrating the interval masses on doubling annuli. The last follows by (14). The lower bound by a fixed multiple of the diagonal follows because the Poisson form dominates $M(\eta)/(2\eta)$, controlling the first two normalized coordinates. If those coordinates are sufficiently small compared to the last, the reverse triangle inequality in the resolvent norm controls the last. The $O(\eta)$ matrix error is negligible even against the smallest diagonal, of order $\eta\log(1/\eta)$. This argument concerns the exact operator. The numerical truncation and mesh errors in the diagnostic are separate.
 
-[Exact check](../spectral/checks/check_mean_determinant.py) checks the flux expansion on a complex oblique projection and the scalar multiplier bounds.
+[Exact check](../python/check_mean_determinant.py) checks the flux expansion on a complex oblique projection and the scalar multiplier bounds.
 
 ## The other numerical slope
 

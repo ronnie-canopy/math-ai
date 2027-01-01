@@ -48,7 +48,7 @@
   * **Minor Typo (p. 6, Lemma 3.2 Proof):** *"The averages at $(\omega', \zeta)$ are times those at $(\omega', 1)$"* is missing $\zeta$ (*"are $\zeta$ times those"*).
   * **Minor Typo (p. 8, Proposition 5.1 Statement):** Missing $\delta$ before the first sum: $\sum_{n > K} |u_\delta(n) - i c_+ e^{-m\delta n}\varphi(n)|^2 \to 0$ should be $\delta \sum_{n > K} \dots \to 0$.
   * **Minor Sign Check (p. 22, last line before Section 9.3):** *"gives the current limit $\mathcal{V}_\omega f$. The position identity adds only $Xf/(\sigma T_j)$ on $D(X)$"* — check signs when $\sigma = -1$: $U_t^* X U_t f - X f = \int_0^t U_s^* A U_s f\,ds$, so dividing by $t = \sigma T_j$ adds $Xf/(\sigma T_j)$ to the left side (or subtracts it on the right).
-  * **Editorial Cleanup (p. 25, Section 10):** Replace the local repository path `spectral/checks/check_schrodinger_velocity.py` with a generic description or a permanent public repository link.
+  * **Editorial Cleanup (p. 25, Section 10):** Replace the local repository path `python/check_schrodinger_velocity.py` with a generic description or a permanent public repository link.
 
 ---
 

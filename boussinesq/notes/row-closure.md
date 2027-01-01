@@ -1,6 +1,6 @@
 # Paper 0, arbitrary order · 20 December 2026
 
-[Section 12](../bsq_0_green_jacobi_inversion.pdf#page=49) · [review #97](review-ledger.md) · [source](../bsq_0_green_jacobi_inversion.tex)
+[Section 12](../papers/bsq_0_green_jacobi_inversion.pdf#page=49) · [review #97](review-ledger.md) · [source](../tex/bsq_0_green_jacobi_inversion.tex)
 
 ## What I would show a referee first
 
@@ -27,8 +27,8 @@ The count is sharp for linear tests on minors of an arbitrary pair of rows over 
 
 - In the determinant, hold P fixed and vary Q. The poles of the normalized right eigenvector are bounded by D. The prime form ratio and translated theta must cancel monodromy in Q. With the convention E(P,Q) leading with P−Q, the factor T(P)/T(Q) is essential. The quotient by the diagonal product has limit one. In its log, the mixed first derivatives leave exactly the N-cycles. This fixes the sign for odd N without transferring conventions between papers.
 - For the two-point coefficient, write the corrected bidifferential as B−duᵀ S du. The a-periods are solely from the correction. The b-periods have the extra 2πi times normalized forms. In both cases extraction gives −s times the prescribed periods of dΩ_s. The negative sign on the projector side comes from dz(Q). At s divisible by p the derivative of the matrix polynomial reduces to a scalar matrix.
-- The [genus-six test](../checks/check_row_closure.py) uses the first regular coefficient of dΩ_s. In the notation of 7.4 it is e_(s+1)/s, since the residue of Ω_s dΩ₁ vanishes by isotropy. Subtract H_s1 and compare with the actual adjugate. The first row of the sigma Hessian and its spatial derivatives come from M₀ alone. This checks the higher combinations without assuming them in the computation.
-- [The elliptic test](../checks/check_row_kernel.py) uses a smooth square lattice and [the formal quintic test](../checks/check_row_five.py) uses arbitrary functions. The genus-six comparison shares the generator in check_higher_order.py. No independent higher-genus period calculation has been made.
+- The [genus-six test](../python/check_row_closure.py) uses the first regular coefficient of dΩ_s. In the notation of 7.4 it is e_(s+1)/s, since the residue of Ω_s dΩ₁ vanishes by isotropy. Subtract H_s1 and compare with the actual adjugate. The first row of the sigma Hessian and its spatial derivatives come from M₀ alone. This checks the higher combinations without assuming them in the computation.
+- [The elliptic test](../python/check_row_kernel.py) uses a smooth square lattice and [the formal quintic test](../python/check_row_five.py) uses arbitrary functions. The genus-six comparison shares the generator in check_higher_order.py. No independent higher-genus period calculation has been made.
 
 ## Where to stop
 
@@ -36,7 +36,7 @@ The determinant and triangularity are closely related to established theory. The
 
 ## Theorem 12.5
 
-[Statement and proof](../bsq_0_green_jacobi_inversion.pdf#page=53) · [Exact checks](../checks/check_row_defect.py)
+[Statement and proof](../papers/bsq_0_green_jacobi_inversion.pdf#page=53) · [Exact checks](../python/check_row_defect.py)
 
 First integrals from the characteristic polynomial cannot distinguish a projector from the same diagonal with a nontrivial Jordan block at zero. Even a continuous conjugation invariant misses the block, since diagonal rescaling shrinks the off-diagonal of a Jordan block to zero. This observation concerns invariants of the matrix alone. The companion basis supplies extra information.
 

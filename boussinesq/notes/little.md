@@ -97,6 +97,6 @@ For $N=4$ and positive time the monic polynomial is $w^{10}-45w^7-4725w$. The fo
 
 In physical coordinates use $x=-3t+L\Re r$, $y=L\Im r/2$. The rows are approximate, with distinct real parts even within a row.
 
-[Exact check](../checks/check_little.py) uses disjoint rational disks. In each disk the linear Taylor term dominates the sum of all others on its boundary by rational bounds on complex moduli. Rouché gives one root each. Separately the monomial determinant passes the full bilinear KP identity for $N=1,2,3,4$, the leading weighted terms and first cross correction through these orders, and [Little (12)](https://arxiv.org/pdf/2404.15200#page=9) at $N=2$ with phases $(8,-11,-8,11)$ in his base-point convention.
+[Exact check](../python/check_little.py) uses disjoint rational disks. In each disk the linear Taylor term dominates the sum of all others on its boundary by rational bounds on complex moduli. Rouché gives one root each. Separately the monomial determinant passes the full bilinear KP identity for $N=1,2,3,4$, the leading weighted terms and first cross correction through these orders, and [Little (12)](https://arxiv.org/pdf/2404.15200#page=9) at $N=2$ with phases $(8,-11,-8,11)$ in his base-point convention.
 
 **Review request.** Check the Abel sign, contour, Hermite column operation, mixed derivative at a moving multiple root and uniform exterior estimate independently. The all-order row question reduces to the geometry of these scaled Yablonskii–Vorob’ev roots. No claim of exact collinearity, a finite-time peak count, or priority.

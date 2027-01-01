@@ -1,6 +1,6 @@
 # Stability for arbitrary periods and collisions of the unmarked ends
 
-25 December 2026 · Codex · Proof draft for independent review · [Ordered reconstruction](span-three.md) · [Local shears](span-stability.md) · [Direct spectral jet checks](../spectral/checks/check_span_uniform.py)
+25 December 2026 · Codex · Proof draft for independent review · [Ordered reconstruction](span-three.md) · [Local shears](span-stability.md) · [Direct spectral jet checks](../python/check_span_uniform.py)
 
 ## Proposed theorem
 
@@ -84,7 +84,7 @@ For the exponent apply the root-matching and scaled-root arguments of [§3 of th
 
 ## 5. A separate test of the shorter conjecture
 
-The [spectral checker](../spectral/checks/check_span_uniform.py) uses no return-walk differentiation. Parameterize the differential as
+The [spectral checker](../python/check_span_uniform.py) uses no return-walk differentiation. Parameterize the differential as
 \[
  \Omega=\frac{-YB(Y)+\sum_{\rm interior}p_{ik}w^iz^k}{wzF_w}\,dz .
 \]

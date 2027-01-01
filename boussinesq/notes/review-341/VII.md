@@ -1,6 +1,6 @@
 # VII · A quantitative simple-root count
 
-[Evaluation determinant](../../bsq_7_odd_order.tex#L4112) · [Qualitative proof and commensurate cases](../review-338/05.md)
+[Evaluation determinant](../../tex/bsq_7_odd_order.tex#L4112) · [Qualitative proof and commensurate cases](../review-338/05.md)
 
 For distinct sites let $b\ge2$ be the number of split pairs, and suppose every ratio of distinct indexed frequencies is badly approximable, in the sense $\|m\beta_i/\beta_j\|_{\mathbb R/\mathbb Z}\ge c/m$ for $m\ge1$. In the count through $T$ at most $O(T^{1-1/b})$ roots, with multiplicity, fail to be certified simple by disjoint disks. The certified roots are within $O(r^{-1/b})$ of their grid sites. This strengthens the qualitative density assertion under an explicit hypothesis.
 

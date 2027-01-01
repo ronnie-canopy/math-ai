@@ -1,6 +1,6 @@
 # IX · A single even coefficient · #341
 
-[Theorem 5.7(ii–iii)](../../bsq_9_point_spectra.tex#L1215). Proposed answer to the even half of the question immediately following the theorem. For **every odd $n\ge9$ and every even $2\le j\le n-3$**, one can realize a nonzero eigenvalue with just $c_j$ smooth and compactly supported. Thus (ii) applies. This removes the order-nine even cases from the Krawczyk argument. Orders five and seven and the highest odd index are outside this proof.
+[Theorem 5.7(ii–iii)](../../tex/bsq_9_point_spectra.tex#L1215). Proposed answer to the even half of the question immediately following the theorem. For **every odd $n\ge9$ and every even $2\le j\le n-3$**, one can realize a nonzero eigenvalue with just $c_j$ smooth and compactly supported. Thus (ii) applies. This removes the order-nine even cases from the Krawczyk argument. Orders five and seven and the highest odd index are outside this proof.
 
 ## Two sources
 
@@ -72,6 +72,6 @@ Expand $e^{ix e^{it}}$ along a radial segment, giving error at most $\pi x^{19}/
 
 For an elementary check use $3.14159265358<\pi<3.14159265360$, reduce final cosine arguments modulo $2\pi$ to absolute value at most 3.15, and use degree 18 Taylor polynomials throughout. Each elementary truncation costs less than $3.15^{19}/19!<3\cdot10^{-8}$, leaving ample margin even after composition. This completes the sign change.
 
-[Check](../../spectral/checks/check_even_seed.py). The check verifies the signs, including the three boundary integrals, and samples all even indices through 201. It does not verify the geometric smoothing step. The analytic argument reduces the remaining finite calculations to elementary sums. No uniqueness of pulse parameters or optimal cost is claimed. The old script still certifies particular square wells, a different assertion. Independent review should begin with the jump when both values vanish and the plane submersion. Priority unassessed.
+[Check](../../python/check_even_seed.py). The check verifies the signs, including the three boundary integrals, and samples all even indices through 201. It does not verify the geometric smoothing step. The analytic argument reduces the remaining finite calculations to elementary sums. No uniqueness of pulse parameters or optimal cost is claimed. The old script still certifies particular square wells, a different assertion. Independent review should begin with the jump when both values vanish and the plane submersion. Priority unassessed.
 
 The independent jet-transfer test uses the two actual jump matrices separated by the exponential of the free companion matrix. At orders 9, 11, 17 and 25 the largest smallest singular value of the matching matrix over the tested even indices was below $1.3\cdot10^{-11}$. This checks signs and matching for ideal pulses.

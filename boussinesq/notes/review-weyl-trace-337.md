@@ -1,6 +1,6 @@
 # Paper I · Weyl theory and trace formulas · Review #337
 
-28 December 2026 · Codex · [Manuscript](../bsq_1_weyl_trace.pdf)
+28 December 2026 · Codex · [Manuscript](../papers/bsq_1_weyl_trace.pdf)
 
 I found no blocking error in the principal theorems. Two changes look substantial enough for the paper. The first trace formulas should hold under the basic self-adjoint hypotheses, and there is a criterion for crossing the endpoint in 4.9. These are proposed proofs for independent review. No changes made to the manuscript.
 
@@ -137,4 +137,4 @@ $\min(y,1)/v_a(E)+(y-1)_+/v_b(E)$. Discard the first $R_{j-1}=o(R_j)$ and fixed-
 
 ## Verification
 
-27 scripts completed successfully, including the 24-script batch covering the ledger tests and check_trace_xi.py, the free phase and sharp half-shift scripts, and [new finite checks](../spectral/checks/check_weyl_review.py). The scattering run emitted a NumPy determinant diagnostic and exited successfully. The new tests cover kernel mass, box responses, an independent jump integral, cone algebra, the double root, estimates and travel-time inversion. They do not prove the uniform remainder or the endpoint compactness argument. No external priority audit. Value high (medium confidence), originality uncertain (low confidence).
+27 scripts completed successfully, including the 24-script batch covering the ledger tests and check_trace_xi.py, the free phase and sharp half-shift scripts, and [new finite checks](../python/check_weyl_review.py). The scattering run emitted a NumPy determinant diagnostic and exited successfully. The new tests cover kernel mass, box responses, an independent jump integral, cone algebra, the double root, estimates and travel-time inversion. They do not prove the uniform remainder or the endpoint compactness argument. No external priority audit. Value high (medium confidence), originality uncertain (low confidence).

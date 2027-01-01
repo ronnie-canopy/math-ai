@@ -28,4 +28,4 @@ $$
 
 The kernel $1/(2+s+r)$ is the integral of $e^{u(2+s+r)}$ over $u\le0$. Thus the matrix is the positive definite Gram matrix of the functions $[s^d]g(s)e^{A(s)+u(1+s)}$, independent because their polynomial factors have distinct degrees. For $D=(1,2,5)$ the weight is five. This gives regularity for the two $\langle3,4\rangle$ cusps, with no new peak-count assertion.
 
-[Exact examples](../checks/check_little_semigroup.py) include five gap lists and negative controls reversing the even-degree sign. For the odd staircase, exchanging $A$ and $B$ transposes the matrix, proving the parity used in #106. For general gaps the conjugate phase condition alone need not give that same spatial parity.
+[Exact examples](../python/check_little_semigroup.py) include five gap lists and negative controls reversing the even-degree sign. For the odd staircase, exchanging $A$ and $B$ transposes the matrix, proving the parity used in #106. For general gaps the conjugate phase condition alone need not give that same spatial parity.

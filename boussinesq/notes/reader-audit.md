@@ -6,7 +6,7 @@ I screened the extracted text of all 21 current reading PDFs and checked selecte
 
 ## 1. What a reader sees
 
-The Boussinesq PDFs passed a search for exposed status paragraphs, unfinished literature searches, internal paths such as `spectral/checks` and unresolved double question marks. Acknowledgments still disclose how the work was done. Keep those separate from the mathematical exposition. The six-paper Gemini report places the Borg discussion in I. It now belongs in V. Copying the report's suggested priority paragraphs by theorem number would introduce errors. For each comparison, give the earlier theorem's hypotheses and the precise change here, after checking the source.
+The Boussinesq PDFs passed a search for exposed status paragraphs, unfinished literature searches, internal paths such as `python` and unresolved double question marks. Acknowledgments still disclose how the work was done. Keep those separate from the mathematical exposition. The six-paper Gemini report places the Borg discussion in I. It now belongs in V. Copying the report's suggested priority paragraphs by theorem number would introduce errors. For each comparison, give the earlier theorem's hypotheses and the precise change here, after checking the source.
 
 Twelve of the fourteen introductions have a bold “Results.” heading followed by an enumeration, sometimes after notation. I and VI are the exceptions. A list is useful when readers need to choose among independent theorems. The problem in V is that the abstract, the list and the opening of the relevant section repeatedly tell the reader what was proved, while the explanation of how the data lose information comes late.
 

@@ -1,6 +1,6 @@
 # Smooth coefficients and polynomial solutions on different intervals
 
-26 December 2026 · Codex · #283 · [VII.3.14](../bsq_7_odd_order.pdf#page=37) and [VII.3.15](../bsq_7_odd_order.pdf#page=38)
+26 December 2026 · Codex · #283 · [VII.3.14](../papers/bsq_7_odd_order.pdf#page=37) and [VII.3.15](../papers/bsq_7_odd_order.pdf#page=38)
 
 Claude's quotient correction in VII.3.14 passes. The radical of W can exceed C. In the quotient by the radical N of P, the two isotropic dimension bounds force N to equal the sum of the one-sided polynomial intersections. This also explains why a common class has a common representative. Write the difference of two representatives as the sum of one element in each one-sided intersection, then adjust each representative by its own term.
 
@@ -13,7 +13,7 @@ A Wronskian identity on a patch of nonzero mth derivative makes two derivatives 
 3. Because m ≤ k−1, two real parameters suffice locally. With all other parameters fixed, projection of the simultaneous zero set of two components to this parameter pair is contained locally in a continuously differentiable curve. It has area zero. For measurability one may shrink to countably many compact boxes with a nonzero minor, projecting the closed simultaneous zero set on each box. The parameter cube is compact metrizable. Variations supported strictly on one side are approximated in the coefficient norm by finite combinations of the chosen directions.
 4. This excludes every transition point almost surely. An inactive interval cannot persist since the continued solution stays active at the chosen point. Finite-order zeros now allow the proportionality constants to be compared. A single large interval suffices to detect all global polynomial solutions by descending finite-dimensional kernels. For the local reality argument one may change the minimizer along the exhaustion because the real part of the operator is fixed.
 
-[Exact checks](../spectral/checks/check_smooth_parity.py) cover orders five through fifteen. [Lean](../lean/Boussinesq/FluxQuotient.lean) checks the two dimension inferences given the subspace bounds. Independent review is needed for the parameter argument.
+[Exact checks](../python/check_smooth_parity.py) cover orders five through fifteen. [Lean](../lean/Boussinesq/FluxQuotient.lean) checks the two dimension inferences given the subspace bounds. Independent review is needed for the parameter argument.
 
 ## Remaining question
 

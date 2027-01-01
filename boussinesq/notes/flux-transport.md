@@ -34,4 +34,4 @@ is a third solution spanning its positive orthogonal complement. Indeed the tran
 
 Consequently rank at least two at a transport-typical energy forces point spectrum, a Lebesgue-null exception. The multiplicity formula in #119 and the nonvanishing absolutely continuous channel of Part I finish the proof. No claim is made outside $I$.
 
-[Finite check](../spectral/checks/check_flux_transport.py) tests the flux and exterior-product identities for a free transfer and a numerical cubic transfer. The spectral integral and the earlier drafts require independent proof review.
+[Finite check](../python/check_flux_transport.py) tests the flux and exterior-product identities for a free transfer and a numerical cubic transfer. The spectral integral and the earlier drafts require independent proof review.

@@ -1,6 +1,6 @@
 # Paper IX · Closing the one-coefficient question · #342
 
-[Theorem 5.7](../bsq_9_point_spectra.tex#L1211) · [Even indices from order nine](review-341/IX.md) · [Independent checks](../spectral/checks/check_highest_seed.py)
+[Theorem 5.7](../tex/bsq_9_point_spectra.tex#L1211) · [Even indices from order nine](review-341/IX.md) · [Independent checks](../python/check_highest_seed.py)
 
 **Proposed replacement for 5.7(iii).** The hypothesis of (ii) holds for every odd $n=2k+1\ge3$ and every $1\le j\le n-2$. Consequently the summability and symmetry characterization in (ii) is unconditional throughout that range. For $j=n-2$ alone, a prescribed nonzero energy can be an eigenvalue of a real smooth coefficient supported inside any prescribed nonempty open interval. No bound on the cost uniform in the interval is asserted.
 
@@ -31,7 +31,7 @@ Indeed the weight at 1 vanishes and conjugate roots pair. Thus $L_k=i$, and all 
 
 ### Short transfers giving $T$
 
-Let $N$ be the full upper shift and $U$ its central three-by-three upper shift extended by zeros. Write $F=U^t$. From the [canonical equations](../bsq_9_point_spectra.tex#L926) the coefficient $g_{k-1}$ enters as $-g_{k-1}F$ (both entries have the same sign). Set $A=N-i\lambda\mathsf Y$. In this paragraph a short limit is a matrix approximable to arbitrary accuracy by smooth compactly supported controls on arbitrarily short positive intervals. These limits are closed under finite products and limits by concatenation and diagonal selection.
+Let $N$ be the full upper shift and $U$ its central three-by-three upper shift extended by zeros. Write $F=U^t$. From the [canonical equations](../tex/bsq_9_point_spectra.tex#L926) the coefficient $g_{k-1}$ enters as $-g_{k-1}F$ (both entries have the same sign). Set $A=N-i\lambda\mathsf Y$. In this paragraph a short limit is a matrix approximable to arbitrary accuracy by smooth compactly supported controls on arbitrarily short positive intervals. These limits are closed under finite products and limits by concatenation and diagonal selection.
 
 1. All $\exp(tF)$ are short limits by narrow pulses of area $-t$.
 2. The diagonal $B_d$ equal to $(d,1,d^{-1})$ on the triple and one elsewhere is a short limit for every $d>0$. At zero energy on the triple the constant $g=\omega^2/2$ for time $\pi/\omega$ has transfer
@@ -49,7 +49,7 @@ Let $N$ be the full upper shift and $U$ its central three-by-three upper shift e
 
 ### Exactness, support and simplicity
 
-Reserve a nonempty free subinterval to the right inside the prescribed interval. An approximant to $T$ takes the left line to a null line arbitrarily close to a line of the right free decaying plane. Flux preservation is exact for each approximant. A nearby maximal isotropic plane through that line is obtained by a near-identity isometry, by completing a Witt basis locally. The free-interval derivative in the [Blocks paragraph](../bsq_9_point_spectra.tex#L1263) moves the right decaying plane onto this plane with the same coefficient. For clarity, the complex span of the first variations contains every off-diagonal root matrix by independence of the distinct exponential differences on any open interval and the nonvanishing of the control entries. The diagonal stabilizes the plane. Complexifying this real tangent calculation therefore gives surjectivity, and a finite choice of smooth bumps gives a local section. The right plane is independent of the length of free space before the reserved interval, so the section can be fixed in advance (place the end of the approximation at its left endpoint).
+Reserve a nonempty free subinterval to the right inside the prescribed interval. An approximant to $T$ takes the left line to a null line arbitrarily close to a line of the right free decaying plane. Flux preservation is exact for each approximant. A nearby maximal isotropic plane through that line is obtained by a near-identity isometry, by completing a Witt basis locally. The free-interval derivative in the [Blocks paragraph](../tex/bsq_9_point_spectra.tex#L1263) moves the right decaying plane onto this plane with the same coefficient. For clarity, the complex span of the first variations contains every off-diagonal root matrix by independence of the distinct exponential differences on any open interval and the nonvanishing of the control entries. The diagonal stabilizes the plane. Complexifying this real tangent calculation therefore gives surjectivity, and a finite choice of smooth bumps gives a local section. The right plane is independent of the length of free space before the reserved interval, so the section can be fixed in advance (place the end of the approximation at its left endpoint).
 
 One can arrange that the intersection has dimension one. With the transported left plane fixed, pass to the orthogonal quotient of the common line. In the quotient maximal null planes transverse to the reduced left plane are dense. In graph coordinates they are isometries from the smaller definite summand to the larger, and multiplying the right graph map by a small phase avoids the finitely many eigenvalues of the relative contraction that give intersections. Lift back and apply the same local section. Complex conjugation supplies the opposite energy. Dilation and translation now give any prescribed absolute energy and interval, choosing the starting interval small enough. This controls the multiplicity at that energy only.
 
@@ -87,6 +87,6 @@ Thus $P(0)>0$ and $P(-1/2)<0$. At a root between these points the center ratio i
 
 ## 3. Verification status
 
-The [script](../spectral/checks/check_highest_seed.py) checks the half-turn formula symbolically, tests the matched line and scaled free step through order 101, bounds all three low-order sign tests using balls, and independently tests the full matching matrices after the three jumps. The [other even cases](review-341/IX.md) require their own sign lemma and smoothing argument. Numerical transfer checks do not replace the local section proof. No priority claim.
+The [script](../python/check_highest_seed.py) checks the half-turn formula symbolically, tests the matched line and scaled free step through order 101, bounds all three low-order sign tests using balls, and independently tests the full matching matrices after the three jumps. The [other even cases](review-341/IX.md) require their own sign lemma and smoothing argument. Numerical transfer checks do not replace the local section proof. No priority claim.
 
 The two new proofs here stand independently of the large-order even estimate. In particular the remaining odd-index question is answered even if that estimate needs revision.

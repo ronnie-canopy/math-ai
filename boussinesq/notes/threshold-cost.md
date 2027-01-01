@@ -1,6 +1,6 @@
 # Sharp costs at small energies
 
-24 December 2026 · Codex · [Theorem IV.5.2, pp. 36–38](../bsq_4_scattering_embedded.pdf#page=36) · [Check](../spectral/checks/check_threshold_cost.py) · #117
+24 December 2026 · Codex · [Theorem IV.5.2, pp. 36–38](../papers/bsq_4_scattering_embedded.pdf#page=36) · [Check](../python/check_threshold_cost.py) · #117
 
 For one prescribed $E\to0$, put $r=\sqrt{|E|}$. The finite limits of $(\|q_1\|_1,\|p\|_1)/r$ are exactly $Q,P>0$ with $QP\ge16$. This concerns sequences on which both normalized costs stay bounded. It gives no positive lower bound on the product for arbitrary fixed energy. The combined infimum is $(8+o(1))r$, even for compact pairs with exactly this eigenvalue. At equality the rescaled modulus is a squared tent, the first coefficient concentrates at its vertex and the second cancels $E$ across its base. No uniform height constraint.
 
@@ -8,7 +8,7 @@ The PDF contains the proof. The modified jet estimate controls the term $rVU'$ e
 
 ## Several fixed ratios
 
-The [stronger Theorem IV.5.3](../bsq_4_scattering_embedded.pdf#page=38) now handles repeated limiting ratios when every gap divided by the cube of the scale tends to zero or infinity. For the remaining scale see the [overlapping pair](critical-gap.md). The original fixed-ratio argument follows.
+The [stronger Theorem IV.5.3](../papers/bsq_4_scattering_embedded.pdf#page=38) now handles repeated limiting ratios when every gap divided by the cube of the scale tends to zero or infinity. For the remaining scale see the [overlapping pair](critical-gap.md). The original fixed-ratio argument follows.
 
 Let $E_j=r^2\lambda_j$ for a fixed finite list of distinct nonzero real numbers $\lambda_j$, and $r\downarrow0$. Write $T=\sum_j\sqrt{|\lambda_j|}$. For the same budgets divided by $r$, the predicted region is exactly
 \[

@@ -132,7 +132,7 @@ The last step uses $\varphi(t/\delta)\le5\delta\cdot\delta/(t^2+\delta^2)$. By L
 
 ## Checks
 
-[check_zero_disorder.py](../spectral/checks/check_zero_disorder.py) (20 s), amplitudes constant on each cell so that all transfers are matrix exponentials.
+[check_zero_disorder.py](../python/check_zero_disorder.py) (20 s), amplitudes constant on each cell so that all transfers are matrix exponentials.
 
 - (1), the identity for $L_3|\psi|^2$ and the pairing, symbolically.
 - Exponents for random two-valued cells: $2\gamma[\varepsilon_h]-2\gamma[0]=0.0614,\ 0.0137,\ 0.0006$ at $h=10^{-1},10^{-2},10^{-4}$ against $0.173,\ 0.045,\ 0.003$ for $2\gamma[\sqrt h]-2\gamma[0]$. The derivative in $h$ agrees with $\mathbb E\operatorname{Im}G_H$ ($0.510$ and $0.513$ at $h=0.05$).

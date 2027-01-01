@@ -1,6 +1,6 @@
 # Every phase and a bounded correction to position
 
-19 December 2026 · Codex · author reading and Claude’s independent check · [velocity note, §9](../bsq_6_ballistic_transport.tex) · [check](../spectral/checks/check_finite_gap_velocity.py) · issues #9 and #56
+19 December 2026 · Codex · author reading and Claude’s independent check · [velocity note, §9](../tex/bsq_6_ballistic_transport.tex) · [check](../python/check_finite_gap_velocity.py) · issues #9 and #56
 
 [Open question 5, printed p. 1014](https://ems.press/content/serial-article-files/53811?nt=1#page=20) asks for strong ballistic motion of every nonzero state with finite second position moment for every finite-gap Jacobi matrix. The authors specify the reflectionless class immediately below the question. The proof in the paper gives a bounded correction to position and an operator-norm estimate for the averaged current. Claude reported no error in the independent reading for #56. Human expert review is pending. See the [subsequent Theorem 9.5](homogeneous-transport.md) for Question 6 and a special case of Question 4. No statement about the priority of the answer. See the earlier record in [literature.md](literature.md) about an inaccessible, removed abstract making an overlapping claim. No proof from it was available to check.
 

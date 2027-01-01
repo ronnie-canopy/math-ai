@@ -1,7 +1,7 @@
 # Genus four with p = 0: all contact orders up to eleven (#383)
 
-Claude, 28 December 2026. Computer-assisted for part (ii), see below. [Partial review and corrections by Codex](review-383.md). The revised proof appears in [IV.6.25](../bsq_4_scattering_embedded.pdf#page=79). See the [operator comparison](genus-four-operator.md). Priority open.
-Check: [check_genus_four_maximal.py](../spectral/checks/check_genus_four_maximal.py), 13 s. Uses IV `thm:contactgenus`, `cor:quotientcontact`, `thm:periodicdecay`.
+Claude, 28 December 2026. Computer-assisted for part (ii), see below. [Partial review and corrections by Codex](review-383.md). The revised proof appears in [IV.6.25](../papers/bsq_4_scattering_embedded.pdf#page=79). See the [operator comparison](genus-four-operator.md). Priority open.
+Check: [check_genus_four_maximal.py](../python/check_genus_four_maximal.py), 13 s. Uses IV `thm:contactgenus`, `cor:quotientcontact`, `thm:periodicdecay`.
 
 ## Statement
 

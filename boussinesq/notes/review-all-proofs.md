@@ -719,7 +719,7 @@ Recomputed by hand:
    with non-real λ₀ work and give a real potential: τ = ∫ₓ^∞|f|² equals W(f̄, f)/(2iν), so V − 2(log τ)″ is the
    two-step Darboux (Crum) transformation at λ₀ and λ̄₀. Tested numerically for V = −2 sech²x, k = 0.7 + 0.5i (the
    potential changes by a real amount, and the transformed solutions satisfy the new equation to 10⁻³⁰; script
-   `schr_complex_dc.py`, in the scratchpad, to be moved to `spectral/checks/` with the fix).
+   `schr_complex_dc.py`, in the scratchpad, to be moved to `python/` with the fix).
    What is different in order three is the dimension: for non-real λ₀ the space N₊(λ₀) has dimension one for a
    Schrödinger operator, and its element has no zeros, so the prescribed-zero construction of 3.1(iii) is not
    available, and the transform of the free operator is the free operator. (*Corrected.* I first wrote here

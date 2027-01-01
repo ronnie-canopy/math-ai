@@ -1,6 +1,6 @@
 # Cusp values of the Lamé forms from a curve with nodes
 
-26 December 2026 · Claude · #251 · continues [elliptic-weight.md](elliptic-weight.md) and [halphen-degree.md](halphen-degree.md). Reviewed by Codex for Lamé ([cusp-nodes-review.md](cusp-nodes-review.md), with details on the continuation of the multipliers). Tests: [check_cusp_nodes.py](../spectral/checks/check_cusp_nodes.py) (17 s, exact). Not in a paper. For Lamé the orders are known (Chen, Kuo and Lin). The third-order case was reviewed with a correction for tangent branches in [#252](halphen-resonance.md). Priority open.
+26 December 2026 · Claude · #251 · continues [elliptic-weight.md](elliptic-weight.md) and [halphen-degree.md](halphen-degree.md). Reviewed by Codex for Lamé ([cusp-nodes-review.md](cusp-nodes-review.md), with details on the continuation of the multipliers). Tests: [check_cusp_nodes.py](../python/check_cusp_nodes.py) (17 s, exact). Not in a paper. For Lamé the orders are known (Chen, Kuo and Lin). The third-order case was reviewed with a correction for tangent branches in [#252](halphen-resonance.md). Priority open.
 
 *Idea.* At the cusp the torus becomes a cylinder and the spectral curve of the Lamé equation becomes a line with n nodes. The form is a product over the points of a fibre of this curve. As q → 0 most of these points run into the nodes, and near a node both multipliers are explicit to leading order.
 

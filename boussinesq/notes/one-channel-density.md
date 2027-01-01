@@ -1,6 +1,6 @@
 # Can the reciprocal speed miss part of the density?
 
-18 December 2026 · Direction 3 · [Theorem VII.2.14, pp. 29–32](../bsq_7_odd_order.pdf#page=29) · [Reading copy, pp. 24–27](../bsq_7_odd_order_no_status.pdf#page=24)
+18 December 2026 · Direction 3 · [Theorem VII.2.14, pp. 29–32](../papers/bsq_7_odd_order.pdf#page=29) · [Reading copy, pp. 24–27](../bsq_7_odd_order_no_status.pdf#page=24)
 
 **Yes, according to the new draft proof.** Claude independently re-derived the five steps of VII.2.14 and found no gap. Claude also checked the exponent and the revised finite calculation in #19. Claude subsequently re-derived VII.2.16–17 in #20 and found no gap.
 
@@ -28,19 +28,19 @@ Averaging over the grid shift and reindexing turns each state's spatial mass int
 
 ## A second check of the exponent
 
-[Corollary VII.2.15](../bsq_7_odd_order.pdf#page=32) uses the real Thouless formula with the averaged diagonal measure. For each atom at $t$ the subtraction of a Poisson density in the wave variable cancels two of the three logarithms obtained by factoring the cubic. The surviving logarithm compares distances to the upper root and its conjugate. This gives $\gamma(0)=0$ and $\gamma(E)\ge \sqrt3 |E|^{1/3}/4$ for $\sqrt3 L>8\log(90e\|w\|_\infty)$. Thus the one-channel formula extends almost everywhere to the entire real line.
+[Corollary VII.2.15](../papers/bsq_7_odd_order.pdf#page=32) uses the real Thouless formula with the averaged diagonal measure. For each atom at $t$ the subtraction of a Poisson density in the wave variable cancels two of the three logarithms obtained by factoring the cubic. The surviving logarithm compares distances to the upper root and its conjugate. This gives $\gamma(0)=0$ and $\gamma(E)\ge \sqrt3 |E|^{1/3}/4$ for $\sqrt3 L>8\log(90e\|w\|_\infty)$. Thus the one-channel formula extends almost everywhere to the entire real line.
 
 This route uses the same averaged measure as VII.2.14. It avoids using the common carrier theorem to infer the sign of the exponent. Neither derivation separately verifies the infinite-volume passage. The [finite soliton referee report](review-soliton-inputs.md) covers V.3.1–3, including the sign of the residues.
 
 ## Evidence and limitations
 
-[The finite check](../spectral/checks/check_soliton_density.py) compares the occupation formulas with a direct Gram solve, the cubic eigen-equation, real-line quadrature of the resolvent and an average over five sites and 48 phases. The maximum discrepancy in the Gram, coefficient and Green comparison was $1.15\cdot10^{-11}$. At spacing 36 the first moment of the atoms was 0.041666667. The wave correction at $k=1$ was 0.015926594 against 0.015926587 by integration over energy. The test exercises finite identities and the averaging constants. Claude reviewed the infinite-volume estimates independently. Expert review is still needed.
+[The finite check](../python/check_soliton_density.py) compares the occupation formulas with a direct Gram solve, the cubic eigen-equation, real-line quadrature of the resolvent and an average over five sites and 48 phases. The maximum discrepancy in the Gram, coefficient and Green comparison was $1.15\cdot10^{-11}$. At spacing 36 the first moment of the atoms was 0.041666667. The wave correction at $k=1$ was 0.015926594 against 0.015926587 by integration over energy. The test exercises finite identities and the averaging constants. Claude reviewed the infinite-volume estimates independently. Expert review is still needed.
 
 The closest comparisons checked so far are [Bonnemain and Doyon, equations (13)–(16)](https://arxiv.org/pdf/2402.08669) for pair weights and [Doyon, equation (2.38)](https://arxiv.org/pdf/2605.18093#page=17) for cumulative position shifts in KdV. The finite free-background solitons already have precedents listed in V.3.3. Priority for the stationary spectral result is open. A useful next search is for infinite reflectionless operators with localized embedded states of positive spatial density. A separate project would treat genuinely independent Bernoulli cells.
 
 ## Which averaged singular measures are possible?
 
-[Theorem VII.2.16, pp. 33–34](../bsq_7_odd_order.pdf#page=33) and [Corollary VII.2.17, pp. 34–36](../bsq_7_odd_order.pdf#page=34) · [Reading copy, pp. 28–30](../bsq_7_odd_order_no_status.pdf#page=28) · Codex, 18 December 2026
+[Theorem VII.2.16, pp. 33–34](../papers/bsq_7_odd_order.pdf#page=33) and [Corollary VII.2.17, pp. 34–36](../papers/bsq_7_odd_order.pdf#page=34) · [Reading copy, pp. 28–30](../bsq_7_odd_order_no_status.pdf#page=28) · Codex, 18 December 2026
 
 The classification is for $\rho=\mathbb E[(\nu_\omega)_{\rm s}]$ supported on $[1,2]$, up to a positive factor. One must keep $\rho$ separate from $\nu_{\rm s}$, which can be zero even when $\rho$ has a density. The example on a set of dimension zero has singular continuous $\nu_{\rm s}$. The discontinuity construction uses absolutely continuous $\rho$ and $\nu$.
 
@@ -49,6 +49,6 @@ The classification is for $\rho=\mathbb E[(\nu_\omega)_{\rm s}]$ supported on $[
 1. In III.2.3(i) use the full positive $\nu$, keeping the normalization at $i$. The uniform upper bound on the outside contribution is integrable. This is what turns pointwise nonnegativity of the exponent into a uniform upper bound on $P_\mu$.
 2. Counting points in $Q^{-1}(I_s)$ would ordinarily cost an additive one, which cannot be integrated over all $s$. The central phase is already present. Counting it first and then subtracting it gives $6D\mu(I_s)$ for all other phases. Gaps in the support cause jumps in $Q$ and do not affect the length identity. Recheck the constants in the relative partition sum and in the middle range of the exponent.
 3. Near $[1,2]$ the singular term of $\gamma$ is $-P_\mu/L$. In each component the centres approach a closed set $K$. At a centre, omit just its own potential before taking limits. Every other term is then dominated by a summable sequence. This gives a unit increase of $P_{\mu_K}$ along the centres. Fatou for the remaining components prevents cancellation in the countable mixture.
-4. The sharp logarithmic lower bound takes the supremum over **moving** centres. For a fixed energy the normalized mass tends to zero. The finite [test](../spectral/checks/check_soliton_measure.py) checks one cluster point and works with log radii to avoid underflow.
+4. The sharp logarithmic lower bound takes the supremum over **moving** centres. For a fixed energy the normalized mass tends to zero. The finite [test](../python/check_soliton_measure.py) checks one cluster point and works with log radii to avoid underflow.
 
 The closest comparison found is [Hur and Remling, (3.1) and Theorem 5.4](https://arxiv.org/pdf/1108.5370#page=29). The logarithmic condition itself has a precedent. The question for priority is whether an ergodic scalar differential operator can realize the whole prescribed contribution through embedded eigenvalues while retaining an open channel. See [the source notes](literature.md) for the two Gan and Krüger comparisons.

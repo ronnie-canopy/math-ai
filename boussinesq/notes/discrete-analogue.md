@@ -3,9 +3,9 @@
 RD asked on 2026-12-16 "as KdV is to Toda lattice, is there a discrete analog of Boussinesq" (item 18 of the old list in
 [history.md](history.md)), and on 2026-12-20 asked to start this direction (Gemini's suggestion 4, assessed in
 [next-directions.md](next-directions.md)). This note says what a discrete counterpart must look like. It proposes two
-programs. Script: [check_discrete_scope.py](../spectral/checks/check_discrete_scope.py) (parts A to C, 1 s, ALL PASS).
+programs. Script: [check_discrete_scope.py](../python/check_discrete_scope.py) (parts A to C, 1 s, ALL PASS).
 
-**Update from Codex, 20 December.** See the [new research note](../discrete_1_trigonal_green.pdf) and [referee report](discrete-green-review.md). I revised the scope and the crossing signs below. The directed continuous-time walks in the new note come from (A) and are separate from the unitary walks in (B).
+**Update from Codex, 20 December.** See the [new research note](../papers/discrete_1_trigonal_green.pdf) and [referee report](discrete-green-review.md). I revised the scope and the crossing signs below. The directed continuous-time walks in the new note come from (A) and are separate from the unitary walks in (B).
 
 ## 1. Balanced crossings for periodic self-adjoint lattices
 
@@ -136,7 +136,7 @@ First steps for (B):
 ## 4. The diagonal Green's function of the trigonal operator (20 December 2026, Claude)
 
 RD chose program (A) and the Green's function to start. RD (2026-12-20): "the real interest is in the extra freedom and
-complexity in 3 sheets versus 2". Script: [check_discrete_green.py](../spectral/checks/check_discrete_green.py)
+complexity in 3 sheets versus 2". Script: [check_discrete_green.py](../python/check_discrete_green.py)
 (2 s, ALL PASS).
 
 **Setting.** L psi(n) = psi(n+1) + b(n) psi(n) + c(n) psi(n-1) + d(n) psi(n-2).
@@ -180,7 +180,7 @@ Under the extra geometric hypotheses the differential g dz extends to the whole 
    - On the physical sheet, g ~ -1/z. With z ~ t^{-2} at P_inf2, the other two sheets give residue -1 there.
    - The degree is 2g - 2, so there are 2g zeros. ∎
 
-**Proof completion.** Theorems 2.1 and 5.1 of the [new note](../discrete_1_trigonal_green.pdf)
+**Proof completion.** Theorems 2.1 and 5.1 of the [new note](../papers/discrete_1_trigonal_green.pdf)
 supply the dichotomy, physical branch, regularity at branch points, and the two individual degree counts.
 The sum of the degrees alone did not give these counts.
 
@@ -214,16 +214,16 @@ The periodic case P = S^N is check_discrete_scope.py, part B.
 
 **Next.** Independently review the period-three inverse and stochastic counts in [#88](review-ledger.md).
 Then compare with Wei–Geng–Zeng. The general trace formulas beyond b and explicit theta inversion remain open.
-The [independent script](../spectral/checks/check_discrete_green_independent.py) includes complex coefficients
+The [independent script](../python/check_discrete_green_independent.py) includes complex coefficients
 in periods three and five.
 
 ## 5. How many operators share one diagonal Green function? (20 December 2026, Claude)
 
-**Update from Codex, 20 December.** The proposal below now has a [draft proof in §6](../discrete_1_trigonal_green.pdf#page=8), including the even case and generic separation by the neighbouring coefficient for periods at least three. [Review guide](discrete-general.md). The [article](../literature/vanMoerbekeMumford1979.pdf#page=6) is now local. The original conjecture and numerical evidence follow.
+**Update from Codex, 20 December.** The proposal below now has a [draft proof in §6](../papers/discrete_1_trigonal_green.pdf#page=8), including the even case and generic separation by the neighbouring coefficient for periods at least three. [Review guide](discrete-general.md). The [article](../references/vanMoerbekeMumford1979.pdf#page=6) is now local. The original conjecture and numerical evidence follow.
 
 Codex's Theorem 1.1 (discrete_1_trigonal_green.tex) gives 20 = C(6, 3) monic period-three operators with the same
 germ of G_0. RD noted that 20 = C(6, 3). The counts in other periods fit the same pattern
-([check_discrete_counts.py](../spectral/checks/check_discrete_counts.py); period 3 in check_discrete_inverse_independent.py):
+([check_discrete_counts.py](../python/check_discrete_counts.py); period 3 in check_discrete_inverse_independent.py):
 
 | Period N | Genus g = floor(3(N-1)/2) | Operators with the same G_0 | C(2g, g) | Two sheets (Jacobi), 2^(N-1) |
 |---|---|---|---|---|

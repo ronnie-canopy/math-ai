@@ -104,4 +104,4 @@ Under unique ergodicity the uniform case is equivalent to existence of a continu
 
 ## Checks and limitations
 
-[Independent check](../spectral/checks/check_scalar_crossing.py) compares (1) with directly integrated Gramians for constant and periodic coefficients, at two energies and two noninteger cuts, using deliberately rotating frames. The finite-length derivative matrix itself need not have the free inverse speeds as its eigenvalues. In the unrotated plane-wave basis the diagonal entries of $M_L$ give those numbers. The estimates above do not produce a scalar counterexample or prove continuity of the limiting outer field.
+[Independent check](../python/check_scalar_crossing.py) compares (1) with directly integrated Gramians for constant and periodic coefficients, at two energies and two noninteger cuts, using deliberately rotating frames. The finite-length derivative matrix itself need not have the free inverse speeds as its eigenvalues. In the unrotated plane-wave basis the diagonal entries of $M_L$ give those numbers. The estimates above do not produce a scalar counterexample or prove continuity of the limiting outer field.

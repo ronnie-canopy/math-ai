@@ -1,6 +1,6 @@
 # III · Strict remainder and recovery of the hull
 
-[3.9–3.10](../../bsq_3_ergodic_density_of_states.tex#L1711) · [First review](../review-338/02.md)
+[3.9–3.10](../../tex/bsq_3_ergodic_density_of_states.tex#L1711) · [First review](../review-338/02.md)
 
 ## A quantitative strictness term
 

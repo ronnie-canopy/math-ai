@@ -1,0 +1,26 @@
+% christoffel_2_local.tex Lemma 2.1 lem:bounds
+Let $I$ be a compact interval in the interior of $I'$. For $s\in I$, $1/n\le y\le1$,
+\begin{equation}\label{eq:bounds}
+ -\frac{C+\log\bigl(1+(P_{1/n}*\mu)(s)\bigr)}{2n}\ \le\ h_n(s+iy)\ \le\ Cy+\frac{C+C(P_y*\ell)(s)}{2n} .
+\end{equation}
+The lower bound holds for all $y\ge0$, and $k_n(s+iy)$ increases with $y\ge0$.
+
+The zeros of $p_j$ are real, so $|p_j(s+iy)|$ increases with $y\ge0$. For the lower bound it therefore suffices to take $y=0$. Let $k$ be the largest odd number $\le n$. Then $F(\sin\theta)=\sin(k\theta)/(k\sin\theta)$ defines a polynomial $F$ of degree $k-1$ with $F(0)=1$ and $|F(u)|\le\min(1,1/(k|u|))$ on $[-1,1]$.
+Hence $F((t-s)/2T)^2\le\frac Cn P_{1/n}(s-t)$ on the support of $\mu$, and by the definition of $\lambda_n$
+\[
+ \frac1{k_n(s)}=\lambda_n(s)\le\frac Cn(P_{1/n}*\mu)(s) .
+\]
+
+For the upper bound let $z=s+iy$, let $g$ be the Green function of $\C\setminus I'$ with pole at infinity, and let $q(t)\,dt$ be the harmonic measure of this domain at $z$. For $I'=[-1,1]$ put $\xi=z-\sqrt{z^2-1}$ with $|\xi|<1$. Then $g(z)=-\log|\xi|$, and the two boundary points $e^{\pm i\theta}$ over $t=\cos\theta$ give
+\[
+ q(t)=\frac1{2\pi\sin\theta}\sum_\pm\frac{1-|\xi|^2}{|e^{\pm i\theta}-\xi|^2} .
+\]
+Here $1-|\xi|\le Cy$ for $s\in I$, and $|e^{\pm i\theta}-\xi|\ge|t-z|/C$. Hence $g(z)\le Cy$, and for every $I'$
+\begin{equation}\label{eq:harm}
+ q(t)\le CP_y(s-t)+Cy\bigl(|t-e_1|^{-1/2}+|t-e_2|^{-1/2}\bigr).
+\end{equation}
+Let $\deg P<n$ and $\int|P|^2d\mu\le1$. The function $\log|P|-ng$ is subharmonic and bounded above in the domain. So
+\[
+ \log|P(z)|^2\le2ng(z)+\int_{I'}\log\frac{|P|^2w}q\,q\,dt+\int_{I'}q\log\frac1w\,dt+\int_{I'}q\log q\,dt .
+\]
+By Jensen's inequality the first integral is at most $\log\int_{I'}|P|^2w\,dt\le0$. By \eqref{eq:harm} the second is at most $C(P_y*\ell)(s)+C$, and the third at most $\log\frac1y+C$. Since $k_n(z)$ is the maximum of $|P(z)|^2$ over these $P$, and $ny\ge1$, the upper bound follows.

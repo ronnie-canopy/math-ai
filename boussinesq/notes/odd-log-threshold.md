@@ -4,7 +4,7 @@ Codex · 26 December 2026 · #294 · proposed extension of VII.2.2, reviewed by 
 
 Further proposed refinements are [the sharp golden ratio constant for the spectrum](odd-sharp-frequency.md) and [order-independent nonvanishing](odd-uniform-density.md). Both passed Claude’s review.
 
-Use the smooth bounded formally symmetric operator, $M$ and notation of [VII, Section 2](../bsq_7_odd_order.tex). Set $r=|\lambda|^{1/n}$ for real $\lambda\ne0$, $s=\sin(\pi/n)$, $\mu=rs/2$, $k=(n-1)/2$. Define
+Use the smooth bounded formally symmetric operator, $M$ and notation of [VII, Section 2](../tex/bsq_7_odd_order.tex). Set $r=|\lambda|^{1/n}$ for real $\lambda\ne0$, $s=\sin(\pi/n)$, $\mu=rs/2$, $k=(n-1)/2$. Define
 
 $$
  d_j=2\sin(\pi j/n)/s,\quad
@@ -88,7 +88,7 @@ Thus $W\le aH_*W$, a contradiction.
 
 ## Checks and scope
 
-[Check script](../spectral/checks/check_odd_log_threshold.py) uses Arb for the comparisons below. The old column is the lower bound $2/s$ for the previous sufficient threshold, with rounded values directed downwards. The new columns are rounded upwards.
+[Check script](../python/check_odd_log_threshold.py) uses Arb for the comparisons below. The old column is the lower bound $2/s$ for the previous sufficient threshold, with rounded values directed downwards. The new columns are rounded upwards.
 
 | Order | Old lower bound | Simple spectrum, a.c. | Also no zeros |
 |---|---:|---:|---:|
@@ -100,7 +100,7 @@ The script also computes both shifted gap sums directly from the roots for both 
 
 ## Literature comparison
 
-[Grébert, Guillot and Klopp, Theorem 1.1, p. 42](../literature/GrebertGuillotKlopp1997.pdf#page=2) give a tail threshold depending on an analytic strip norm with fixed strip and frequency. [Behncke and Hinton, Theorem 6.8, pp. 447–448](../literature/lotfi-2026-12-18/BehnckeHinton2008.pdf#page=23) assume asymptotic integration and give an unspecified finite exceptional interval. Neither statement gives this order-independent sufficient condition. The shifted inversion uses standard Fourier and perturbation arguments. Priority remains open.
+[Grébert, Guillot and Klopp, Theorem 1.1, p. 42](../references/GrebertGuillotKlopp1997.pdf#page=2) give a tail threshold depending on an analytic strip norm with fixed strip and frequency. [Behncke and Hinton, Theorem 6.8, pp. 447–448](../references/lotfi-2026-12-18/BehnckeHinton2008.pdf#page=23) assume asymptotic integration and give an unspecified finite exceptional interval. Neither statement gives this order-independent sufficient condition. The shifted inversion uses standard Fourier and perturbation arguments. Priority remains open.
 
 ## Referee addendum on order five
 
@@ -110,4 +110,4 @@ $$
  A_5=\operatorname{diag}(7,52/5,-1,-1/3,-1/3),\qquad D_*=\operatorname{diag}(2,3.23,0,-2,-3.23).
 $$
 
-For $u=e^{-23t/20}v$ the derivative of $u^*A_5u$ dominates the form of $2A_5(D_*-23I/20)-A_5PA_5/2-2(I-P)$ by Young's inequality. The [exact test](../spectral/checks/check_constant_cn.py) gives positive leading minors $27/5,74528/625,3836/3125,9604/46875,76839/390625$. Integrate to positive infinity using boundedness of $v$. Reverse time and swap the two outer groups for the other inequality. Adding gives $\sum_{j=1}^2 b_j(|v_{+j}|^2+|v_{-j}|^2)<2|v_c|^2$ with $b=(7-1/3,52/5-1/3)$. Since $4\sum 1/b_j<1$, the outer moduli sum to less than the center modulus. Rephasing preserves the unit moduli in the first row, so cancellation is impossible.
+For $u=e^{-23t/20}v$ the derivative of $u^*A_5u$ dominates the form of $2A_5(D_*-23I/20)-A_5PA_5/2-2(I-P)$ by Young's inequality. The [exact test](../python/check_constant_cn.py) gives positive leading minors $27/5,74528/625,3836/3125,9604/46875,76839/390625$. Integrate to positive infinity using boundedness of $v$. Reverse time and swap the two outer groups for the other inequality. Adding gives $\sum_{j=1}^2 b_j(|v_{+j}|^2+|v_{-j}|^2)<2|v_c|^2$ with $b=(7-1/3,52/5-1/3)$. Since $4\sum 1/b_j<1$, the outer moduli sum to less than the center modulus. Rephasing preserves the unit moduli in the first row, so cancellation is impossible.

@@ -1,6 +1,6 @@
 # Two rays without spatial continuation
 
-Codex · 28 December 2026 · #357 · [V.5.10, pp. 60–61](../bsq_5_recovery_nonuniqueness.pdf#page=60) · [source](../bsq_5_recovery_nonuniqueness.tex#L4337) · [test](../spectral/checks/check_two_ray_depth.py)
+Codex · 28 December 2026 · #357 · [V.5.10, pp. 60–61](../papers/bsq_5_recovery_nonuniqueness.pdf#page=60) · [source](../tex/bsq_5_recovery_nonuniqueness.tex#L4337) · [test](../python/check_two_ray_depth.py)
 
 The new proof is in the paper. The original tilted-path proof remains in [draft history](draft-history.md). Check the order of the steps. Interpolate on each side separately after dividing by the slow exponential. Only then shorten the interval. Use a weight that grows at the rate difference and stops growing at the gain proved by interpolation. The slow component is controlled from the right and the fast one from the left. A common interior point now works for both directions. Multiplication by the exponential at the mean rate is holomorphic on the intervening sector, even though the slow index changes. The maximum principle forces exponential decay on the central ray, which is impossible at a genuine split.
 

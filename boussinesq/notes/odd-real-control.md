@@ -1,6 +1,6 @@
 # One coefficient, full multiplicity and a fixed interval
 
-26 December 2026 · Codex · [VII.2.20](../bsq_7_odd_order.pdf#page=38) · #201 · [Finite tests](../spectral/checks/check_odd_real_control.py)
+26 December 2026 · Codex · [VII.2.20](../papers/bsq_7_odd_order.pdf#page=38) · #201 · [Finite tests](../python/check_odd_real_control.py)
 
 For $n=2k+1$ with only $g_0$ present, the necessary and sufficient conditions proposed here are symmetry (including paired multiplicities), multiplicities in $1,\dots,k$, and summability of $|E|^{(n-2)/n}$. The evenness of $g_0$ used for the [single plateau](odd-high.md) and the [certified fifth-order double level](odd-double.md) is not needed. A finite list avoiding zero can be prescribed in any interval. For arbitrary lists, the cost estimate is global and no support constraint is imposed.
 

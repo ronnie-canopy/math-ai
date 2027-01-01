@@ -1,0 +1,17 @@
+% christoffel_2_local.tex Lemma 4.1 lem:profiles
+\emph{(a)} Let $w$ be as in Theorem~\ref{thm:point}, extended by the constant $1$ to $\R$. Suppose that $n_i\to\infty$, $m_i/n_i\to t>0$ and $w(\cdot/n_i)\to H$ weakly-$*$ in $L^\infty(\R)$. Then locally uniformly on $\C^2$
+\[
+ \frac1{n_i}K_{m_i}\Bigl(\frac z{n_i},\frac\zeta{n_i}\Bigr)\longrightarrow R_t^H(z,\zeta) .
+\]
+\emph{(b)} If $c\le H_i\le C$ and $H_i\to H$ weakly-$*$, then $R_t^{H_i}\to R_t^H$ locally uniformly on $\C^2$.
+
+(a) For $w=1$ the kernels $L_m$ are those of the Legendre polynomials, and the statement is classical. It also follows from \cite[Theorem~1.2]{ELS} and Theorem~\ref{thm:main}, since the zeros have the arcsine law as limit, with density $1/\pi$ at $0$. Let $Q_i$ be the orthogonal projection in $L^2(\R)$ onto the polynomials of
+degree less than $m_i$ restricted to $[-n_i,n_i]$, and $Q$ that onto $\PW_t$. The convergence of the Legendre kernels gives $\langle Q_if,g\rangle\to\langle Qf,g\rangle$ for $f,g$ of compact support, then for all $f,g$, and since $\|Q_if\|^2=\langle Q_if,f\rangle$ it follows that $Q_i\to Q$ strongly.
+
+Fix $\zeta$ and let $G_i(u)=K_{m_i}(u/n_i,\zeta/n_i)/n_i$ on $[-n_i,n_i]$ and $0$ elsewhere. Since $w\ge c$, the squared norm of $G_i$ in $L^2(\R)$ is at most $c^{-1}|K_{m_i}(\bar\zeta/n_i,\zeta/n_i)|/n_i$, which is at most $c^{-2}$ times the same quantity for $L_{m_i}$, and is bounded. So the polynomials $G_i$ are bounded on compact
+subsets of $\C$. After passing to a subsequence they converge locally uniformly, and weakly in $L^2(\R)$, to some $G$, and $QG=G$. Let $F\in\PW_t$ and $F_i=Q_iF$. Then $F_i\to F$ in $L^2(\R)$ and locally uniformly, and
+\[
+ \int G_iF_i\,w(u/n_i)\,du=F_i(\zeta) .
+\]
+On compact intervals $G_iF$ converges uniformly, the rest of $F$ is small in $L^2(\R)$, and $w(\cdot/n_i)\to H$ weakly-$*$. In the limit $\int GFH\,du=F(\zeta)$. Thus $G=R_t^H(\cdot,\zeta)$, and the passage to a subsequence was not necessary. All bounds are locally uniform in $\zeta$, and so is the convergence. The proof of
+(b) is the same, without the projections $Q_i$.

@@ -7,7 +7,7 @@ $$
  (3r^2-4)^3=(r^3-r+1)^2,\qquad r>2/\sqrt3,\qquad L=r^3-r+1=2.25038889295\ldots .
 $$
 
-At $|\lambda|\ge LM^3$ there is a splitting into a left-decaying line, a bounded line and a right-decaying line with the flux pairings of [I.4.5(ii)](../bsq_1_weyl_trace.tex). The outer jets are respectively $O(e^{\mu x})$ at $-\infty$ and $O(e^{-\mu x})$ at $+\infty$. For $|\lambda|>LM^3$ the two rates are strictly better. The constant $L$ is sharp for the stated outer rates. At equality one cannot characterize the bounded line by the bound $O(e^{\mu|x|})$ alone. This rate question is distinct from the lower threshold for spectral simplicity in I.4.9. No extension of the particular continuation radius of I.4.5 is asserted.
+At $|\lambda|\ge LM^3$ there is a splitting into a left-decaying line, a bounded line and a right-decaying line with the flux pairings of [I.4.5(ii)](../tex/bsq_1_weyl_trace.tex). The outer jets are respectively $O(e^{\mu x})$ at $-\infty$ and $O(e^{-\mu x})$ at $+\infty$. For $|\lambda|>LM^3$ the two rates are strictly better. The constant $L$ is sharp for the stated outer rates. At equality one cannot characterize the bounded line by the bound $O(e^{\mu|x|})$ alone. This rate question is distinct from the lower threshold for spectral simplicity in I.4.9. No extension of the particular continuation radius of I.4.5 is asserted.
 
 ## Reduction to four matrices
 
@@ -26,7 +26,7 @@ $$
 $$
 Here $u_0^*w=|d|^2-u_0^*B_0u_0$ is real, $Bu_0=dv_0$, and $u_0^*Bu_0=|d|^2>0$. The form $B$ is an auxiliary Hermitian form, separate from the conserved flux. Put $F=A^*B+BA$. At $(1,-1)$ we have $Fu_0=0$ exactly.
 
-The [certificate](../spectral/checks/check_sharp_half_shift.py) uses Sturm counting for the unique root above one, encloses it in $[1.38049,1.38050]$, checks the identities symbolically and evaluates the following minors by outward-rounded arithmetic. Each listed minor exceeds one. Rounded central values are shown for identification.
+The [certificate](../python/check_sharp_half_shift.py) uses Sturm counting for the unique root above one, encloses it in $[1.38049,1.38050]$, checks the identities symbolically and evaluates the following minors by outward-rounded arithmetic. Each listed minor exceeds one. Rounded central values are shown for identification.
 
 | $(q,p)$ | Submatrix | Leading principal minors |
 |---|---|---|

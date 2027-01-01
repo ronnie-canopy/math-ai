@@ -1,6 +1,6 @@
 # Referee report on one and two Weyl functions
 
-Codex · 19 December 2026 · [Part I, Section 6](../bsq_1_weyl_trace.pdf#page=35) · [New Theorem I.6.5](../bsq_1_weyl_trace.pdf#page=41) · [Reading copy](../bsq_1_weyl_trace_no_status.pdf#page=34)
+Codex · 19 December 2026 · [Part I, Section 6](../papers/bsq_1_weyl_trace.pdf#page=35) · [New Theorem I.6.5](../papers/bsq_1_weyl_trace.pdf#page=41) · [Reading copy](../bsq_1_weyl_trace_no_status.pdf#page=34)
 
 **Main finding.** The pair of endpoint ratios determines the coefficients on the left half line. Even exact knowledge of any one fixed linear combination on the whole upper half-plane can leave arbitrarily many independent parameters undetermined. The construction works starting from every smooth real pair bounded with all derivatives. I wrote the new proof in cd15c5a. Claude independently verified the proof and tested the iteration. Issue #29 is closed.
 
@@ -21,7 +21,7 @@ Take $\tau=t+\int_x^0|f|^2$, $t>0$. In Part V the seed met a condition at the ot
 4. Iterate with distinct fixed real parts. In the first case the residues recover all strengths. In the second case the zeros of the product recover them, after dividing by the original $m_1-\bar h$ where it is nonzero. Zero strength omits a step. Two parameter lists with different strengths yield data differing by at least algebraic order on the high imaginary ray, ruling out agreement on any endpoint interval.
 5. A cutoff to the left preserves the single combination up to exponential error. Exact equality of one function for distinct **compactly supported** pairs remains open. The free examples already have $p=0$ for each of the separate ratios.
 
-The [check script](../spectral/checks/check_weyl_fibres.py) differentiates the transformation symbolically, checks the closed form and Taylor factors, and integrates both equations from the same free jet. The maximum error at three energies for three choices of seed fell from over 0.02 at truncation length four to below $3\cdot10^{-9}$ at length sixteen. The proof supplies the iteration and cutoff assertions.
+The [check script](../python/check_weyl_fibres.py) differentiates the transformation symbolically, checks the closed form and Taylor factors, and integrates both equations from the same free jet. The maximum error at three energies for three choices of seed fell from over 0.02 at truncation length four to below $3\cdot10^{-9}$ at length sixteen. The proof supplies the iteration and cutoff assertions.
 
 ## Publication assessment
 

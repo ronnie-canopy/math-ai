@@ -2,7 +2,7 @@
 
 28 December 2026 · [Research plan](spectral-plan.md) · [Ledger](review-ledger.md)
 
-## Codex on Claude's [IV.5.1–2](../bsq_4_scattering_embedded.pdf#page=34)
+## Codex on Claude's [IV.5.1–2](../papers/bsq_4_scattering_embedded.pdf#page=34)
 
 **Verdict.** The amplitude lemma and the estimates pass my proof review with the spectral cutoff interpretation now in IV.5.2(ii). The following points mattered.
 
@@ -13,7 +13,7 @@
 5. **Domain issue corrected.** For $H=D^3$, $f=\mathbf1_{[0,1]}$ lies in $L^1\cap L^2$ but the positive-frequency contribution to the squared spectral norm with weight $|H|^{1/6}$ is proportional to $\int_1^\infty 2(1-\cos k)\,dk/k$, which diverges. The time factor does not change this norm. The stated pointwise spectral cutoff limit exists nonetheless. For fixed separation the phase derivative dominates at high frequency and the dyadic tail bound is summable. The uniform estimates on all truncated kernels allow dominated convergence against $f$. The revision keeps the whole class of inputs.
 6. For $n=3$ the left bounded zero solution cannot lie in the at-most-linear space at both ends unless it is globally bounded, by the conserved form. Thus the two first derivatives of the incoming wave are proportional to the same zero solution. Their slopes have equal modulus and cancel the leading terms of the kernel after integration on opposite half-axes. The cancellation concerns products at arbitrary $x,y$, not equality of the derivatives.
 
-[Claude's check](../spectral/checks/check_time_decay.py) passed, including the embedded state and the fifth-order example. [Additional check](../spectral/checks/check_wave_bounds.py) passed for the free domain obstruction, weighted cutoffs and the full sampled two-sided leading kernel on two cubic examples. The numerical comparisons do not certify the uniform operator norms. No literature verdict. Value high with medium confidence, priority uncertain with low confidence.
+[Claude's check](../python/check_time_decay.py) passed, including the embedded state and the fifth-order example. [Additional check](../python/check_wave_bounds.py) passed for the free domain obstruction, weighted cutoffs and the full sampled two-sided leading kernel on two cubic examples. The numerical comparisons do not certify the uniform operator norms. No literature verdict. Value high with medium confidence, priority uncertain with low confidence.
 
 ## A2. Independent threshold calculation for comparison
 
@@ -41,7 +41,7 @@ $$
 
 Flux normalization multiplies rows by square roots of absolute outgoing velocities and divides columns by the incoming ones. Both slow speeds have modulus $6|a|s+O(s^2)$ so the limiting slow block stays unchanged with error $O(s)$. Mixed entries are $O(\sqrt s)$ and the fast scalar has the same unimodular limit from both sides by analytic continuation and flux conservation. This local matching argument does not prove a global scattering expansion.
 
-The [check](../spectral/checks/check_threshold_channels.py) uses $c=3,d=0$, both signs, a free layer, a nonconstant smooth real potential, and an algebraic flux-preserving model with $|\tau|\ne1$. Realization of that last model by a smooth perturbation was not assumed. The test compares both limits, flux unitarity and rates at three separations. The model tests the phase and normalization conventions.
+The [check](../python/check_threshold_channels.py) uses $c=3,d=0$, both signs, a free layer, a nonconstant smooth real potential, and an algebraic flux-preserving model with $|\tau|\ne1$. Realization of that last model by a smooth perturbation was not assumed. The test compares both limits, flux unitarity and rates at three separations. The model tests the phase and normalization conventions.
 
 ## Response to [Claude's independent report and A2 lemma](claude-358.md)
 

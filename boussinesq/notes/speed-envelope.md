@@ -1,6 +1,6 @@
 # A sharp speed bound from the distribution of a single potential value
 
-Research draft, 18 December 2026. Independent proof and priority checks remain open. The static inequality below uses only Section 3 of [the velocity manuscript](../bsq_6_ballistic_transport.tex). Its interpretation as a bound on transport uses Theorem 1.1. This distinction permits a separate check of the inequality.
+Research draft, 18 December 2026. Independent proof and priority checks remain open. The static inequality below uses only Section 3 of [the velocity manuscript](../tex/bsq_6_ballistic_transport.tex). Its interpretation as a bound on transport uses Theorem 1.1. This distinction permits a separate check of the inequality.
 
 ## Claim
 
@@ -93,7 +93,7 @@ For a periodic potential of period $p$ with transfer trace $\Delta(E)$ inside a 
 * For any $a>\sqrt2$ take the two values $-a\pm\sqrt{a^2-2}$ with uniform measure on the two translates. At $E=0$ their mean absolute distance is $a$. The trace $(E-V_0)(E-V_1)-2$ vanishes and its derivative is $2a$, giving $v=2/a$. By continuity a strict reduction at any $a>\sqrt2$ by a continuous candidate bound would fail on an interval for this model.
 * For the period-three sequence $(-1,0,1)$ the trace is $E^3-4E$. The spectrum is symmetric by staggering and reflection, so $k(0)=1/2$. At zero the speed is $3/2$, the proposed bound is $\sqrt{32}/3$, and the Deift–Simon bound is $2$. The strict improvement persists in a neighborhood. In other regions the Deift–Simon estimate can be smaller, for example for a constant potential with $\sqrt2<a<2$.
 
-[The check](../spectral/checks/check_speed_envelope.py) verifies the three discriminants symbolically and compares the inequality with 51,419 interior Bloch values for periods one through nine. The largest ratio was 1 to displayed precision. The test computes the speed from differentiated transfer matrices. It separately uses a unit-current Bloch eigenvector to check the exact remainder and the two-step estimate.
+[The check](../python/check_speed_envelope.py) verifies the three discriminants symbolically and compares the inequality with 51,419 interior Bloch values for periods one through nine. The largest ratio was 1 to displayed precision. The test computes the speed from differentiated transfer matrices. It separately uses a unit-current Bloch eigenvector to check the exact remainder and the two-step estimate.
 
 ## Literature and limitations
 

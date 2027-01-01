@@ -123,7 +123,7 @@ at zero differ by a vector in $\ker D$, orthogonal to $u_*$. Thus their
 squared norms have the same first derivative. Integrating $a^2-r^2$ gives
 $2a^2/3$, proving the displayed expansion after division by $L$.
 
-[Symbolic and numerical checks](../spectral/checks/check_fixed_cost.py)
+[Symbolic and numerical checks](../python/check_fixed_cost.py)
 verify the trial, the moment determinant, the expansion of the trial norm,
 and direct modified-jet matching for both energy signs. Six-step constrained
 minimizations test the slope, not global uniqueness. Priority remains open.
@@ -222,7 +222,7 @@ the kinetic cross term against the constant $\dot r_0$ to get zero. The
 kinetic and potential differences are both $O_E(L^4)$ in the squared norm.
 
 [Lean](../lean/Boussinesq/FixedCost.lean) checks the square identity and
-positivity of the saving. [SymPy](../spectral/checks/check_fixed_cost.py)
+positivity of the saving. [SymPy](../python/check_fixed_cost.py)
 checks the Euler reduction and polynomial test directions. The step-control
 experiment accounts for projection error in the second coefficient.
 The analytic arguments and priority require independent review.

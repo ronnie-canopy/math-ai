@@ -17,6 +17,6 @@
 
 ## Verification
 
-The targeted batch passed 16 scripts. [Even-index check](../../spectral/checks/check_even_seed.py) includes the scalar test through order 201 and a direct transfer check in four orders. A [separate algebra check](../../spectral/checks/check_review_341.py) covers selected identities in III, IV, V, VII and XII. Numerical tests do not establish the infinite-order or limiting arguments.
+The targeted batch passed 16 scripts. [Even-index check](../../python/check_even_seed.py) includes the scalar test through order 201 and a direct transfer check in four orders. A [separate algebra check](../../python/check_review_341.py) covers selected identities in III, IV, V, VII and XII. Numerical tests do not establish the infinite-order or limiting arguments.
 
 Priority for rereading is IX, especially the case of a vanishing trace at both sources and the free-interval correction. Then check XII on the growth of the expected coefficients and V on invariance through repeated insertions.

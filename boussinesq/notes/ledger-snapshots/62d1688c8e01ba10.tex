@@ -1,0 +1,11 @@
+% christoffel_2_local.tex Lemma 2.1 lem:bounds
+Let $I\subset J$ be a compact interval. For $x\in I$ and $n\ge1$,
+\[
+ \frac nC\le k_n(x)\le k_n(x+iy)\quad(y\ge0),\qquad k_n(x+iy)\le Cn\quad(0\le y\le1/n).
+\]
+Moreover $h_n\le C$ on $\{x+iy:x\in I,\ 0\le y\le1\}$.
+
+The zeros of $p_j$ are real, so $|p_j(x+iy)|\ge|p_j(x)|$. For the lower bound let $m$ be the largest odd number $\le n$. Then $F(\sin\theta)=\sin(m\theta)/(m\sin\theta)$ defines a polynomial $F$ of degree $m-1$ with $F(0)=1$ and $|F(s)|\le\min(1,1/(m|s|))$ on $[-1,1]$. Use
+$F((t-x)/2M)$ in the definition of $\lambda_n(x)$. Since $w\le C$ near $I$, its integral is $O(1/m)$. For the upper bound let $I'\subset J$ be a compact interval with $I$ in its interior, and $w\ge c$ on $I'$. Then $K_n(t,t)$ is at most the
+kernel of $c\,dt$ on $I'$, which is $O(n)$ on compact subsets of the interior of $I'$. After shrinking $I'$ a little, $|P(t)|^2\le Cn$ on $I'$ for every $P$ of degree less than $n$ with $\int|P|^2d\mu\le1$. By the Bernstein--Walsh inequality $|P(z)|\le(Cn)^{1/2}e^{ng(z)}$, where $g$ is the Green
+function of $\C\setminus I'$ with pole at infinity, and $g(x+iy)\le Cy$ for $x\in I$, $0\le y\le1$. Since $k_n(z)$ is the maximum of $|P(z)|^2$ over these $P$, both remaining statements follow.

@@ -1,6 +1,6 @@
 # Removing singular spectrum by local averaging
 
-26 December 2026 · Codex · #269 · [Part V, Theorem 2.15](../bsq_5_recovery_nonuniqueness.pdf#page=31)
+26 December 2026 · Codex · #269 · [Part V, Theorem 2.15](../papers/bsq_5_recovery_nonuniqueness.pdf#page=31)
 
 The two compact sets in V.2.14 can be prescribed with purely absolutely continuous spectrum, even if one or both have points of density zero. This uses a further local perturbation. There is no assertion of purity for every smooth interpolation.
 
@@ -17,7 +17,7 @@ The two compact sets in V.2.14 can be prescribed with purely absolutely continuo
 For $A=E+aX+bY$ in Part IV's notation write $D V=V'+VA-AV$. If $T'=AT$ then $(T^{-1}VT)'=T^{-1}(DV)T$.
 Take $X,DX,D^2X,Y,DY,\ldots,D^4Y$ at the initial point. Their first eight row-major coordinates form a matrix of determinant $-144i$ for arbitrary Taylor coefficients of $a,b$ through degree three. These jets suffice since the first derivative of each constant input uses no coefficient derivatives. Thus the two conjugated inputs and their derivatives span the real eight-dimensional Lie algebra. The closed linear span of the input values contains these derivatives by finite differences. This directly checks the single-energy case of IV.2.5 used here.
 
-[SymPy](../spectral/checks/check_pure_join.py) also verifies the tangent rank and the small cap area in the uniform model. For uniform $v$ on the unit sphere in $\mathbb C^2$, $v_1$ is uniform on the unit disc. The probability that $|1-v_1|<h$ is asymptotic to $h^2/2$. Hence the moment endpoint two cannot follow from the sphere estimate alone. This example does not disprove an endpoint estimate for individual operators. [Lean](../lean/Boussinesq/PureJoin.lean) checks the coordinate inequalities inside a cap.
+[SymPy](../python/check_pure_join.py) also verifies the tangent rank and the small cap area in the uniform model. For uniform $v$ on the unit sphere in $\mathbb C^2$, $v_1$ is uniform on the unit disc. The probability that $|1-v_1|<h$ is asymptotic to $h^2/2$. Hence the moment endpoint two cannot follow from the sphere estimate alone. This example does not disprove an endpoint estimate for individual operators. [Lean](../lean/Boussinesq/PureJoin.lean) checks the coordinate inequalities inside a cap.
 
 ## Relation to earlier work
 

@@ -2,15 +2,15 @@
 
 Codex · 20 December 2026 · Reading notes for RD and Claude · [review #95](review-ledger.md)
 
-I screened the titles of 117 entries on [Taras Skrypnyk's Scholar profile](https://scholar.google.com/citations?user=ahzvPbgAAAAJ&hl=uk), including duplicates. I read the sections identified below in six works from that list and followed three references. [Local copies](../literature/web/skrypnyk/) include PDFs and page-separated text under the short names below. They are outside Git. The journal Boussinesq PDF was already in the library.
+I screened the titles of 117 entries on [Taras Skrypnyk's Scholar profile](https://scholar.google.com/citations?user=ahzvPbgAAAAJ&hl=uk), including duplicates. I read the sections identified below in six works from that list and followed three references. [Local copies](../references/web/skrypnyk/) include PDFs and page-separated text under the short names below. They are outside Git. The journal Boussinesq PDF was already in the library.
 
 **Update, 20 December.** Claude independently confirmed both discrepancies in #95. The citations and cofactor comparison are now on p. 4 of Paper 0. The recommendation below records the original review.
 
-**Recommendation.** Keep the correspondence on real solutions focused. The comparison below suggests two questions for a separate exchange after independent checking. For [Paper 0](../bsq_0_green_jacobi_inversion.tex), cite the separating determinant and the Boussinesq inversion polynomials explicitly. The interesting question for the reader is how they enter a scalar resolvent.
+**Recommendation.** Keep the correspondence on real solutions focused. The comparison below suggests two questions for a separate exchange after independent checking. For [Paper 0](../tex/bsq_0_green_jacobi_inversion.tex), cite the separating determinant and the Boussinesq inversion polynomials explicitly. The interesting question for the reader is how they enter a scalar resolvent.
 
 ## 1. The shared numerator
 
-Julia Bernatska and Taras Skrypnyk, [Classical R-matrices, orbit method and finite-gap integration of the Boussinesq hierarchy](https://doi.org/10.1063/5.0320397), J. Math. Phys. 67, 053502 (2026), [journal PDF](../literature/Bernatska2026.pdf#page=10). Compare [Algebro-geometric integration of the Boussinesq hierarchy](https://arxiv.org/pdf/2507.19179v2) (BS). Use journal numbering in correspondence.
+Julia Bernatska and Taras Skrypnyk, [Classical R-matrices, orbit method and finite-gap integration of the Boussinesq hierarchy](https://doi.org/10.1063/5.0320397), J. Math. Phys. 67, 053502 (2026), [journal PDF](../references/Bernatska2026.pdf#page=10). Compare [Algebro-geometric integration of the Boussinesq hierarchy](https://arxiv.org/pdf/2507.19179v2) (BS). Use journal numbering in correspondence.
 
 | Topic | Preprint v2 | Journal |
 |---|---|---|
@@ -50,9 +50,9 @@ Here the indices select eigenlines decaying at $+\infty$. The journal supplies t
 
 ## 2. Two items for independent checking
 
-These are internal consistency checks on the printed equations. They are independent of the count of real components in §VI. The [exact script](../checks/check_bs_lax.py) checks signs by differentiating matrix entries. Run `python tools/run_checks.py check_bs_lax`. A passing run reproduces the discrepancies.
+These are internal consistency checks on the printed equations. They are independent of the count of real components in §VI. The [exact script](../python/check_bs_lax.py) checks signs by differentiating matrix entries. Run `python tools/run_checks.py check_bs_lax`. A passing run reproduces the discrepancies.
 
-**Root velocities.** In [journal pp. 13–14](../literature/Bernatska2026.pdf#page=14), (67) evaluated at a root and the monic product above (68) give $B_x=cP_y$, $B_t=-fP_y$ there. The residue of $\partial_x\log B$ is $-z_{k,x}$. Consequently at a simple root
+**Root velocities.** In [journal pp. 13–14](../references/Bernatska2026.pdf#page=14), (67) evaluated at a root and the monic product above (68) give $B_x=cP_y$, $B_t=-fP_y$ there. The residue of $\partial_x\log B$ is $-z_{k,x}$. Consequently at a simple root
 $$
 z_{k,x}=-cP_y/B_z,\qquad z_{k,t}=fP_y/B_z .
 $$

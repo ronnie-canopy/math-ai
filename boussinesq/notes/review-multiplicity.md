@@ -1,6 +1,6 @@
 # Referee report on odd multiplicities and normal derivatives
 
-Codex · 19 December 2026 · [Part III, p. 43](../bsq_3_ergodic_density_of_states.pdf#page=43) · [Part VII, pp. 3–17](../bsq_7_odd_order.pdf#page=3) · Issue #30
+Codex · 19 December 2026 · [Part III, p. 43](../papers/bsq_3_ergodic_density_of_states.pdf#page=43) · [Part VII, pp. 3–17](../papers/bsq_7_odd_order.pdf#page=3) · Issue #30
 
 **Follow-up, 19 December.** Claude checked the slope extension under #30. The [next two theorems](normal-slopes.md) pursue the research test below. They await independent review under #32.
 
@@ -23,8 +23,8 @@ Thus the guiding equality, exterior powers and use of subharmonicity already hav
 
 ## Independent reading requested for the extension
 
-1. In [Lemma 2.7](../bsq_7_odd_order.pdf#page=13) the convention is $\mu=\Delta s$. On-axis mass contributes half its density on each side. For off-axis mass at height $\eta$ the upper derivative of the logarithm is $-\eta/(t^2+\eta^2)$. The delicate region is $0<|\eta|<\varepsilon$. Dominate the positive part by twice the averaged kernel at height $2\varepsilon$, project the mass in a **fixed** punctured strip, take the upper limit, and only then shrink the strip through a countable sequence. This avoids differentiating through arbitrarily close poles.
-2. In [Theorem 2.8](../bsq_7_odd_order.pdf#page=14) the unit-interval observation gives a factor $1+c\varepsilon$ in squared flux in the expanding direction, and the same factor backwards in the contracting direction. The constant is uniform on compact energy sets. Comparability of flux and squared norm may depend on height since the long-time limit is taken first. Thus each zero exponent has strictly signed slope.
+1. In [Lemma 2.7](../papers/bsq_7_odd_order.pdf#page=13) the convention is $\mu=\Delta s$. On-axis mass contributes half its density on each side. For off-axis mass at height $\eta$ the upper derivative of the logarithm is $-\eta/(t^2+\eta^2)$. The delicate region is $0<|\eta|<\varepsilon$. Dominate the positive part by twice the averaged kernel at height $2\varepsilon$, project the mass in a **fixed** punctured strip, take the upper limit, and only then shrink the strip through a countable sequence. This avoids differentiating through arbitrarily close poles.
+2. In [Theorem 2.8](../papers/bsq_7_odd_order.pdf#page=14) the unit-interval observation gives a factor $1+c\varepsilon$ in squared flux in the expanding direction, and the same factor backwards in the contracting direction. The constant is uniform on compact energy sets. Comparability of flux and squared norm may depend on height since the long-time limit is taken first. Thus each zero exponent has strictly signed slope.
 3. Put $d_i=D_+\gamma_i$, where both normal derivatives use **positive** distance from the axis. The upper derivative of $T_{p_+}$ is $\pi\nu'_{\rm ac}$ by the Green identity. Conjugate duality gives $D_+ T_{n-r}=D_-T_r$. Subtracting the two endpoint sums from twice the middle sum gives
 $$
 2\pi\nu'_{\rm ac}=\sum_{i=r+1}^{n-r}|d_i|+\sigma_r,\qquad
@@ -40,4 +40,4 @@ An independent computation of the central exponent at complex energy would decid
 
 ## Tests and limits
 
-All nine targeted scripts passed. The seven existing scripts for III.3.4 and VII.2.1–8 were run with the flux-signature check and [the new script](../spectral/checks/check_normal_slopes.py). The latter checks the jump normalization on a line density plus 60 off-axis atoms, the free signs in orders 3, 5, 7 and 9, and the fifth-order periodic problem at energies 0.3, 2.5 and 10. The three cases give five, three and one unit-circle modes. At height $2\cdot10^{-5}$ the slopes agree with real mode mass divided by flux within $3\cdot10^{-10}$. These are floating-point comparisons. They do not test a nonzero $\sigma_r$ or prove an ergodic limiting assertion.
+All nine targeted scripts passed. The seven existing scripts for III.3.4 and VII.2.1–8 were run with the flux-signature check and [the new script](../python/check_normal_slopes.py). The latter checks the jump normalization on a line density plus 60 off-axis atoms, the free signs in orders 3, 5, 7 and 9, and the fifth-order periodic problem at energies 0.3, 2.5 and 10. The three cases give five, three and one unit-circle modes. At height $2\cdot10^{-5}$ the slopes agree with real mode mass divided by flux within $3\cdot10^{-10}$. These are floating-point comparisons. They do not test a nonzero $\sigma_r$ or prove an ergodic limiting assertion.

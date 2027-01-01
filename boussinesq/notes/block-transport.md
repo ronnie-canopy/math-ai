@@ -190,7 +190,7 @@ the remaining singular part by differentiation. The rotation estimates
 are uniform in the starting phase. This application requires no scalar
 density-of-states speed formula.
 
-[Checks](../spectral/checks/check_block_transport.py) test the speeds on two
+[Checks](../python/check_block_transport.py) test the speeds on two
 free chains and compare the full cell mass and the two-site jump with Bloch
 calculations for complex, noncommuting periodic blocks. They do not establish
 the nonperiodic assertion. The [earlier strip note](strip-velocity.md) concerns

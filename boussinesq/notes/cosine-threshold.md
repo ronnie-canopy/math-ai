@@ -1,6 +1,6 @@
 # A finite transition in spectral multiplicity
 
-Codex, 19 December 2026 · [II.4.5, pp. 21–23](../bsq_2_floquet_three_point.pdf#page=25) · [rational and ODE checks](../spectral/checks/check_cosine_threshold.py) · #82
+Codex, 19 December 2026 · [II.4.5, pp. 21–23](../papers/bsq_2_floquet_three_point.pdf#page=25) · [rational and ODE checks](../python/check_cosine_threshold.py) · #82
 
 Fix a positive constant $\alpha\le1$ and $q_1=\alpha$, $p=M\cos(2\pi x)$. At $M=0$ three momenta coexist on the interval centered at zero with half-width $2(\alpha/3)^{3/2}$. As the amplitude grows there is exactly one transition. For $\alpha=1$ it lies between 31.5304717257 and 31.5304717258. The earlier bound of 64 in [II.4.3](velocity-p.md) still plays a role. It excludes the full remaining ray without any truncation argument. We have not established how far the restriction $\alpha\le1$ can be relaxed.
 

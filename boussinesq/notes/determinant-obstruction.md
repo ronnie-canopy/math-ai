@@ -1,6 +1,6 @@
 # An obstruction to finite combinations of log determinants · B2 · #378
 
-Codex · 28 December 2026 · [Check script](../spectral/checks/check_determinant_obstruction.py) · [Claude's motivating question](coercive-energies.md)
+Codex · 28 December 2026 · [Check script](../python/check_determinant_obstruction.py) · [Claude's motivating question](coercive-energies.md)
 
 [Claude's independent review](claude-378.md)
 

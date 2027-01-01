@@ -83,7 +83,7 @@ Let $[s_0,1-s_0]$ be the smallest interval containing the support of $\beta$. By
 
 ## Checks
 
-[check_dyson_cubic.py](../spectral/checks/check_dyson_cubic.py) (30 s). For the profile that is constant on the cell, $a=-\pi^2$ and $b=\pi^2$ satisfy the condition with $\kappa=\pi/2$. The cell matrices are the exact zero-energy part plus a small part computed with 160 digits, so that $h=10^{-120}$ can be used.
+[check_dyson_cubic.py](../python/check_dyson_cubic.py) (30 s). For the profile that is constant on the cell, $a=-\pi^2$ and $b=\pi^2$ satisfy the condition with $\kappa=\pi/2$. The cell matrices are the exact zero-energy part plus a small part computed with 160 digits, so that $h=10^{-120}$ can be used.
 
 - $\log(1/h)\operatorname{Re}w(ih)=7.47,\ 8.94,\ 9.58,\ 9.66$ at $h=10^{-10},10^{-40},10^{-80},10^{-120}$ for $P=\frac12$, limit $4v=\pi^2=9.87$. A linear fit to $1/\operatorname{Re}w$ in $L$ gives $4v$ to 2 percent for $P=\frac12$ and to 0.5 percent for $P=0.8$. The same holds for $S$ and $v$.
 - $\log^2(1/h)\,h\,\mathbb E\operatorname{Im}G_H(ih)$ at cell boundaries stays between $5.6$ and $6.3$ for $P=\frac12$ from $h=10^{-40}$ on. This tests the order. The constant $4v$ belongs to the average over the cell.

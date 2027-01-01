@@ -185,7 +185,7 @@ Run `lake build` and then `lake env lean AuditPointSpectrum.lean` from this fold
 | `weighted_cost` | Derives the bound $5200W$ from the integrated flux inequality and the mass estimate. |
 | `reserve` | For summable allowances with total at most one, one strict index suffices to leave a common positive reserve for two dominated nonnegative series. |
 
-[The SymPy check](../spectral/checks/check_spectral_algebra.py) starts from the scalar third-order equation and the pulse generator. It computes the matrix exponential and determinant independently and factors the two cost differences. Run `python tools/run_checks.py spectral_algebra one_level common_scale` from the repository root.
+[The SymPy check](../python/check_spectral_algebra.py) starts from the scalar third-order equation and the pulse generator. It computes the matrix exponential and determinant independently and factors the two cost differences. Run `python tools/run_checks.py spectral_algebra one_level common_scale` from the repository root.
 
 The estimates on the differential equation, the interval enclosures for the pulse parameters, smooth continuation, and joining of spectral blocks remain outside Lean. The proofs here verify individual implications in the paper.
 
@@ -195,7 +195,7 @@ The estimates on the differential equation, the interval enclosures for the puls
 
 ### Part VII, Theorem 2.18
 
-[OddControl](Boussinesq/OddControl.lean) derives both low polynomial coefficients for arbitrary order, gives explicit witnesses for the two signs of the odd quadratic form and proves that they fill a real grade when the cone contains the trace kernel. The functional in `odd_grade` is the trace divided by the signed normalization in the proof. The correlation identity relating the matrix brackets to polynomials, the kernel inclusion, periodic reversal and the analytic construction are outside these theorems. [The symbolic check](../spectral/checks/check_odd_multiplicity.py) tests actual matrices in selected orders. Use `lake env lean AuditOddControl.lean` after `lake build`.
+[OddControl](Boussinesq/OddControl.lean) derives both low polynomial coefficients for arbitrary order, gives explicit witnesses for the two signs of the odd quadratic form and proves that they fill a real grade when the cone contains the trace kernel. The functional in `odd_grade` is the trace divided by the signed normalization in the proof. The correlation identity relating the matrix brackets to polynomials, the kernel inclusion, periodic reversal and the analytic construction are outside these theorems. [The symbolic check](../python/check_odd_multiplicity.py) tests actual matrices in selected orders. Use `lake env lean AuditOddControl.lean` after `lake build`.
 
 ### Part IV, Theorem 5.6
 
@@ -334,3 +334,18 @@ For [X.5.1(i)](../notes/first-coefficient-removal.md) run `lake build Boussinesq
 For [X.5.2–3](../notes/odd-parity-criterion.md) run `lake build Boussinesq.ParityCriterion` and `lake env lean AuditParityCriterion.lean`. The module checks the dimension and parity inferences, including the last exterior dimension count. Wronskian rank, transfer and spectral arguments are on paper.
 
 For [X.5.2](../notes/smooth-parity.md) run `lake build Boussinesq.FluxQuotient` and `lake env lean AuditFluxQuotient.lean`. The two lemmas derive equality in the isotropic dimension bounds after quotienting and the rank lower bound for avoiding polynomial jets. The geometric hypotheses and parameter argument remain external.
+
+### Christoffel functions that do not converge
+
+`Boussinesq/Christoffel.lean` (31 December 2026, Claude and Codex) proves Theorem 1.1 of [Christoffel I](../papers/christoffel_1_oscillation.pdf), including uniformity on compact subsets of (−1,1). The file constructs the measure, trial polynomials and both sequences of degrees. Run `lake build Boussinesq.Christoffel` and `lake env lean AuditChristoffel.lean`.
+
+| Lean name | Statement in the paper |
+|---|---|
+| `lam` | (1): the infimum of ∫P²dμ over real polynomials P of degree less than n with P(x) = 1. That it equals 1/K_n(x,x) is not needed and not proved for μ. |
+| `christoffel_oscillation` | Theorem 1.1, for every ε > 0. There is a finite absolutely continuous μ, carried by [−2,2], with positive mass in every ball around every point of [−2,2], and with density 1/(π√(1−x²)) on (−1,1). For each x in (−1,1) the upper limit of nλₙ(x) is √((4−x²)/(1−x²)), the lower limit is in [1, 1+ε], and the limit points fill the closed interval between the actual lower and upper limits. The same sequences H and N work for all compact subsets. Along N the eventual upper bound 1+ε is strict. |
+| `christoffel_diverges` | nλₙ(x) has no limit at any point of (−1,1). |
+| `sup_bound` | Lemma 3.1, with a crude Lipschitz bound in place of Markov's inequality, hence m = 2e⁹. |
+| `Dp_base`, `Dp_big`, `Dp_near` | Lemma 4.1, with the bound 40m² and s = 512m⁴. |
+| `lam_all_up`, `lam_high`, `low_bound` | The three estimates in the proofs of (i) and (ii), as inequalities with explicit constants. |
+
+The explicit stage sizes differ from the paper. The formal proof uses local estimates in the degree and the spatial variable together. Compactness in `compact_bound` gives one cutoff for the whole compact set. The proof of `all_clusters` uses boundedness for the endpoints and first upward crossings for the interior. Claude proved the construction and the pointwise divergence. Codex extended the formal statement to the exact cluster interval and compact uniformity. Corollary 1.2 on zeros and Proposition 5.1 at the endpoints remain outside Lean.

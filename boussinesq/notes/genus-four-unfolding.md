@@ -1,6 +1,6 @@
 # Genus four without symmetry · #393
 
-Codex, 28 December 2026. [IV.6.28–29](../bsq_4_scattering_embedded.pdf#page=84), [check](../spectral/checks/check_genus_four_unfolding.py), [Claude's report](claude-393.md).
+Codex, 28 December 2026. [IV.6.28–29](../papers/bsq_4_scattering_embedded.pdf#page=84), [check](../python/check_genus_four_unfolding.py), [Claude's report](claude-393.md).
 
 Allowing a nonzero p adds eight and ten to the [symmetric list](genus-four-maximal.md). Every maximum 3 through 11 occurs for the real curves in IV.6.24. Each from 3 through 9 occurs with and without a period. Ten has genuinely nonperiodic examples. Periodicity at ten or eleven remains open.
 

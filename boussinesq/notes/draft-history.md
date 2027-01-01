@@ -4721,7 +4721,7 @@ For infinitely many gaps Theorem~\ref{thm:continuumcuts} rules out this current 
 
 Ballistic transport on a strip with both zero and nonzero Lyapunov exponents
 
-Research draft, 18 December 2026. This is a proposed extension with a proof for **identity hopping and bounded real symmetric blocks**. Independent review and priority checks remain open. It uses the multiplicity theorem of Kotani and Simon and adapts [Part III, 4.10–4.12](../bsq_3_ergodic_density_of_states.tex) and [the scalar velocity manuscript, Section 6](../bsq_6_ballistic_transport.tex). The sign of the form below is chosen to give velocity directly.
+Research draft, 18 December 2026. This is a proposed extension with a proof for **identity hopping and bounded real symmetric blocks**. Independent review and priority checks remain open. It uses the multiplicity theorem of Kotani and Simon and adapts [Part III, 4.10–4.12](../tex/bsq_3_ergodic_density_of_states.tex) and [the scalar velocity manuscript, Section 6](../tex/bsq_6_ballistic_transport.tex). The sign of the form below is chosen to give velocity directly.
 
 #### Statement
 
@@ -4816,13 +4816,13 @@ $$
 
 For the norm assertion the flux identity gives $\sum_{s\sigma b_k>0}|c_k|^2/(2|b_k|)$ as limiting squared norm of the scaled resolvent on the side, since the exterior component is isotropic. The means give the same answer for the profile. The mixed product on compact scaled windows uses the discarded-direction estimate above. The tail uses the bounded full resolvent norm after scaling and the exponentially small profile tail by summation by parts. Fixed offsets in the exponential tend to one. The profile holds for $P_{\rm ac}g$ at almost every energy by Poisson differentiation of the singular remainder.
 
-Finally apply the Plancherel argument of the scalar velocity paper (now [Lemma 5.2](../bsq_6_ballistic_transport.pdf#page=9) there, for scalar states; its proof is the same for vector states) with $\delta=a/T$ and $h(X/(\sigma T))$. The mean orthogonality kills the cross terms and the channel integral is
+Finally apply the Plancherel argument of the scalar velocity paper (now [Lemma 5.2](../papers/bsq_6_ballistic_transport.pdf#page=9) there, for scalar states; its proof is the same for vector states) with $\delta=a/T$ and $h(X/(\sigma T))$. The mean orthogonality kills the cross terms and the channel integral is
 $|c_k|^2/(2\pi|b_k|)\int_0^\infty e^{-2at}h(tb_k)\,dt$.
 For $0\le h\le1$ Fatou for $h$ and $1-h$ exhausts the total mass by unitarity. This gives every exponential average. The commutator estimate $\|[H,h(X/T)]\|\le2\|h'\|_\infty/T$ is unchanged because the on-site blocks commute with scalar multipliers. Thus the concentrating kernels, polarization and position cutoffs of that proof apply without change, giving all three limits stated above.
 
 #### Checks and scope
 
-[check_strip_velocity.py](../spectral/checks/check_strip_velocity.py) uses a direct sum and a period-three model whose symmetric blocks do not commute. Both have one growing and one decaying direction at the tested energies. Flux agrees with the differentiated Bloch speeds to $3\cdot10^{-10}$. The two-site density differs from two-height extrapolation by at most $4\cdot10^{-8}$, and a separate Bloch resolvent integral checks the projection sign. These periodic tests address normalization only. Periodic block transport is already covered by [Damanik, Lukic and Yessen, Theorem 1.6](https://arxiv.org/pdf/1407.5067). The scope to check for priority is general ergodic blocks at mixed multiplicity. The proof here does not treat variable or singular hopping.
+[check_strip_velocity.py](../python/check_strip_velocity.py) uses a direct sum and a period-three model whose symmetric blocks do not commute. Both have one growing and one decaying direction at the tested energies. Flux agrees with the differentiated Bloch speeds to $3\cdot10^{-10}$. The two-site density differs from two-height extrapolation by at most $4\cdot10^{-8}$, and a separate Bloch resolvent integral checks the projection sign. These periodic tests address normalization only. Periodic block transport is already covered by [Damanik, Lukic and Yessen, Theorem 1.6](https://arxiv.org/pdf/1407.5067). The scope to check for priority is general ergodic blocks at mixed multiplicity. The proof here does not treat variable or singular hopping.
 
 #### Audit, 18 December 2026 (Claude)
 
@@ -4835,7 +4835,7 @@ Checked by hand:
 - The profile coefficients $i\sigma c_k/|b_k|$ on both sides, its squared norm $\sum|c_k|^2/(2|b_k|)$, the channel integral, and the commutator bound.
 - Citations: Kotani and Simon, CMP 119 (1988), Theorem 7.2 on pp. 425–426 (read in literature/web/ks88): $S_j$ is the essential support of a.c. spectrum of multiplicity $2j$. Damanik, Lukic and Yessen, arXiv:1407.5067, Theorem 1.6 (read): periodic block Jacobi matrices, $X(t)\psi/t\to Q\psi$ with $\ker Q=0$.
 
-Tested: Section 1 on random non-periodic symmetric blocks in a box of 601 sites at two nonreal energies ([check_strip_velocity.py](../spectral/checks/check_strip_velocity.py), errors about $10^{-16}$). This also fixes the convention for $R_{10}$: the order of sites is $(1,0)$ in both rows and columns.
+Tested: Section 1 on random non-periodic symmetric blocks in a box of 601 sites at two nonreal energies ([check_strip_velocity.py](../python/check_strip_velocity.py), errors about $10^{-16}$). This also fixes the convention for $R_{10}$: the order of sites is $(1,0)$ in both rows and columns.
 
 For an expert, the compressed steps: the Birkhoff argument on the skew product with Haar measure (forward and backward means agree, $M>0$); the discarded-direction quantity $D_N\to0$ and its use on the window (endpoint terms, Cauchy–Schwarz against $\mathbb E[D_N\operatorname{tr}K]$); and the Plancherel step of Section 3 carried over from the scalar note. Priority was not searched beyond Damanik–Lukic–Yessen.
 

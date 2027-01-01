@@ -84,7 +84,7 @@ For $u=\sqrt L$ monotonicity bounds $N_d(e^{-L})$ between $(B(L)-B(L+u))/u$ and 
 
 ## Checks and priority
 
-[Symbolic tests](../spectral/checks/check_dyson_blocks.py) cover the complex flux signs, positive cubic source, signed centering and two-letter variance. [Lean](../lean/Boussinesq/Disorder.lean) covers the scalar centering and error absorption. Neither verifies the stochastic argument in full.
+[Symbolic tests](../python/check_dyson_blocks.py) cover the complex flux signs, positive cubic source, signed centering and two-letter variance. [Lean](../lean/Boussinesq/Disorder.lean) covers the scalar centering and error absorption. Neither verifies the stochastic argument in full.
 
 A close comparison is De Moor, Sadel and Schulz-Baldes, [Theorem 1](https://arxiv.org/pdf/2411.11063#page=2) and [Theorem 3](https://arxiv.org/pdf/2411.11063#page=7). They give an inverse logarithmic rate with variance coefficient for balanced hyperbolic critical points of rotating and confined types. Their initial matrices are diagonal in the quoted setup. Here the cell may exchange axes, and the nonreal perturbation produces monotone coordinate gains. Compare induced products and the confined case before claiming originality even for the error bound.
 
@@ -105,4 +105,4 @@ Dropping $e$ costs at most
 $C L^{-2}\mathbb E[(1+|L-|R||)s]=O(L^{-3})$
 by the derivative zeros, (B) and the exponential estimate after (C). Taylor expansion with Lipschitz second derivative gives a further error $O(L^{-3})$. The first derivative term has zero mean by independence. The remaining term is $2d^2v L^{-2}\mathbb E f(W/L)$. This proves (D) after splitting a general test into its even and odd parts. It does not assert that the stationary law has a density.
 
-[Simulation](../spectral/checks/check_dyson_cubic.py) compares sorted log ratios against midpoint quantiles of the uniform distribution at both heights. The samples are taken at one late observation per trajectory. Numerical tolerances include sampling and finite-time effects. See also the rescaled projective laws in [De Moor, Sadel and Schulz-Baldes, Theorems 2 and 3](https://arxiv.org/pdf/2411.11063#page=5). Their confined case is a particularly close precedent for the uniform limit.
+[Simulation](../python/check_dyson_cubic.py) compares sorted log ratios against midpoint quantiles of the uniform distribution at both heights. The samples are taken at one late observation per trajectory. Numerical tolerances include sampling and finite-time effects. See also the rescaled projective laws in [De Moor, Sadel and Schulz-Baldes, Theorems 2 and 3](https://arxiv.org/pdf/2411.11063#page=5). Their confined case is a particularly close precedent for the uniform limit.

@@ -14,9 +14,9 @@ The index check passed. Its old final case labelled (1,2) actually repeated (2,1
 
 ## What the new statements add
 
-[VII.2.13](../bsq_7_odd_order.pdf#page=22) identifies both end contributions. Local square integrability of the transfer difference controls the products in the transformed system by Cauchy–Schwarz. In the balanced case the zero-rank stratum needs no singular-value estimate.
+[VII.2.13](../papers/bsq_7_odd_order.pdf#page=22) identifies both end contributions. Local square integrability of the transfer difference controls the products in the transformed system by Cauchy–Schwarz. In the balanced case the zero-rank stratum needs no singular-value estimate.
 
-[VII.2.14](../bsq_7_odd_order.pdf#page=23) minimizes over arbitrary larger spaces. If a right system of signature (3,2) has right radical dimension one, its least multiplicity is two even though the index forces only one. For several ends, each pair of opposite excess coordinates can be joined into a single free line. This accounts for the subtraction of the smaller total excess from the sum of the individual minima. Infinite sums use increasing finite lower bounds before taking any difference of totals.
+[VII.2.14](../papers/bsq_7_odd_order.pdf#page=23) minimizes over arbitrary larger spaces. If a right system of signature (3,2) has right radical dimension one, its least multiplicity is two even though the index forces only one. For several ends, each pair of opposite excess coordinates can be joined into a single free line. This accounts for the subtraction of the smaller total excess from the sum of the individual minima. Infinite sums use increasing finite lower bounds before taking any difference of totals.
 
 ## Literature and scope
 

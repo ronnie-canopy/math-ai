@@ -125,7 +125,7 @@ where $R$ does not depend on $w'$. Near $(A-e,c)$ the pairs with a common kernel
 
 ## Checks
 
-[check_persistence.py](../spectral/checks/check_persistence.py) (2 s).
+[check_persistence.py](../python/check_persistence.py) (2 s).
 
 - Lemma 1: $n-1$ different roots of (2). Products of free exponentials at the four energies $1,-1,2.7,-0.4$ have full rank $4k(k+2)$ for $n=3,5,7,9$. Each single coefficient has rank $k(k+2)$ at one energy and at the two energies $\pm1$ together, and $2k(k+2)$ at $1$ and $2.7$.
 - The condition in Theorem B is needed for this argument. For $n=5$ and $E_2/E_1=\pm\bigl(\frac{1+\sqrt5}2\bigr)^5$ two diagonals of the pentagon of roots coincide. The coefficient of order zero then has rank $13$ of $16$. All coefficients together have rank $16$.

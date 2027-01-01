@@ -77,4 +77,4 @@ For almost every phase the block $\frac1LF_L$ converges to a matrix with two eig
 
 ## Check
 
-[check_every_phase_odd.py](../spectral/checks/check_every_phase_odd.py): (1) for random subspaces in orders 3, 5, 7; Lemma 2 for a periodic example, where $T/\varepsilon$ at $\varepsilon=10^{-4}$, the spatial mean and the derivative of the Floquet exponent agree to five decimals; $V$ and $U$ approach each other linearly in $\varepsilon$ at eight phases (Theorem 1). No aperiodic minimal family was computed, and Theorem 4 has no numerical test.
+[check_every_phase_odd.py](../python/check_every_phase_odd.py): (1) for random subspaces in orders 3, 5, 7; Lemma 2 for a periodic example, where $T/\varepsilon$ at $\varepsilon=10^{-4}$, the spatial mean and the derivative of the Floquet exponent agree to five decimals; $V$ and $U$ approach each other linearly in $\varepsilon$ at eight phases (Theorem 1). No aperiodic minimal family was computed, and Theorem 4 has no numerical test.

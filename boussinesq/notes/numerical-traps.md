@@ -63,7 +63,7 @@ a new check script. Add a trap here when a check fails for a reason that is not 
 
 ## Tools
 
-- Run `ruff check --fix` from the repository root: run inside `spectral/checks` it sorts the imports differently.
+- Run `ruff check --fix` from the repository root: run inside `python` it sorts the imports differently.
 - `ruff --fix` deletes imports that a file does not use itself, including names that other scripts import from it. List such
   names in `__all__` (as in `check_boundary_xi.py`); the project's ruff settings reject `import x as x`.
 - `parallel.pmap` uses every core. `tools/run_checks.py --jobs 4` with several pmap scripts oversubscribes the machine: the
@@ -85,7 +85,7 @@ a new check script. Add a trap here when a check fails for a reason that is not 
   Set `OMP_NUM_THREADS=1` when running a pool.
 - Least squares for curves with prescribed double points: if the positions of the points are free unknowns, the optimizer
   makes points merge (a double point counted twice satisfies the equations cheaply). Keep the points apart by constraints,
-  or fix them and solve for the rest (`checks/search_s_star_zero.py`).
+  or fix them and solve for the rest (`python/search_s_star_zero.py`).
 - Rounding the coefficients of a nodal curve destroys most of its double points; only those whose equations are satisfied
   by the rounded coefficients survive (for example a point with z = 0). Certify the rounded curve, not the nodal one.
 - A watcher that waits for `/usr/bin/time`'s "real" in a log fires at once if the script itself prints the word ("real
@@ -99,11 +99,11 @@ a new check script. Add a trap here when a check fails for a reason that is not 
   bump. On iR_+ two exponents tie and each Delta m_j oscillates in |zeta|: fit many points (`check_local_bm.py`).
 - The Mac mini's shell is zsh: `set -- $a` does not split `$a` into words, so a loop over "N d" pairs started nothing
   useful (2026-12-17). Write the commands out, or use `${=a}`.
-- sympy with Q(sqrt(-3)) (2026-12-17, `checks/check_singular.py`): `resultant` is not monic in y (build F as a product
+- sympy with Q(sqrt(-3)) (2026-12-17, `python/check_singular.py`): `resultant` is not monic in y (build F as a product
   over the sheets); rational-function fields (`sp.field`) blow up with four exponentials and their `==` is unreliable
   (compare `.numer.is_zero`); `simplify` at algebraic points is very slow (use the irreducible factors over the field).
   Exact Taylor series at a generic point (exponentials replaced by independent rationals) took 7 s for everything.
-- Conservation tests along solutions (2026-12-17, `spectral/checks/check_ergodic_odd.py`): a conserved form like B(f, g)
+- Conservation tests along solutions (2026-12-17, `python/check_ergodic_odd.py`): a conserved form like B(f, g)
   inherits the error of the integrator, which grows with the coefficients and their derivatives; with rtol 1e-10 it was
   1.5e-7 at x = 2.5 for the strong quasi-periodic coefficients. Before suspecting the formula, check that the error falls
   with the tolerance (here 1e-5, 1e-7, 3e-9, 2e-10 for rtol 1e-8, 1e-10, 1e-12, 1e-13).
@@ -151,7 +151,7 @@ a new check script. Add a trap here when a check fails for a reason that is not 
   Forest-Ruth composition of three Strang steps (weights w1, 1 - 2 w1, w1, w1 = 1/(2 - 2^(1/3))) is.
 - The Weyl solution at E + i eps by backward propagation needs a tail of several v/eps (v up to 2 sqrt(E + 1)); multiply
   the cell matrices by pairwise reduction in chunks of 2e5 (memory), and use Richardson in eps for the window mean.
-- Before asking RD to download a paper, look in literature/web/: Simon, CMP 89 (1983) was already there as
+- Before asking RD to download a paper, look in references/web/: Simon, CMP 89 (1983) was already there as
   simon168/S168.pdf (fetched on 2026-12-17 from Simon's page) when RD downloaded it again on 2026-12-18.
 
 
@@ -193,7 +193,7 @@ limit, but on $4\cdot10^5$ samples it agreed. At small heights use many samples,
 
 - `random.seed(...)` does not make a script reproducible if the random values are handed out while iterating over a
   `set` of sympy symbols. Set order follows string hashes, which change with every process (PYTHONHASHSEED).
-  `checks/check_nonspecial.py` drew different jets on every run for this reason. It passed for weeks and then failed in
+  `python/check_nonspecial.py` drew different jets on every run for this reason. It passed for weeks and then failed in
   the baseline run of 2026-12-18. Sort the symbols by name before assigning values.
 - `mp.polyroots` on a polynomial with a double root returns that root with only about half the working digits (≈1e-20
   at 40 digits). A threshold of 1e-25 then fails. Factor square-free over Q first (`Poly.sqf_list()`) and find the
@@ -298,23 +298,23 @@ The auxiliary variable x in check_many_fibres.py is the untranslated energy divi
 
 ## 19 December 2026 · Finite-gap transport
 
-For the one-gap recurrence keep the **signed** ordinate when moving to the next root. Taking another positive square root loses the sheet. The two choices at the same initial point give different velocities in the adjacent-site matrix entry. Test that entry by evolving two neighbouring unit vectors. A norm squared cannot detect a channel reversal. When using the bounded correction, freeze the row polynomial before shifting the evaluation site. Compare the integrated current with a sinc formula, which also handles zero frequency. See [the check](../spectral/checks/check_finite_gap_velocity.py).
+For the one-gap recurrence keep the **signed** ordinate when moving to the next root. Taking another positive square root loses the sheet. The two choices at the same initial point give different velocities in the adjacent-site matrix entry. Test that entry by evolving two neighbouring unit vectors. A norm squared cannot detect a channel reversal. When using the bounded correction, freeze the row polynomial before shifting the evaluation site. Compare the integrated current with a sinc formula, which also handles zero frequency. See [the check](../python/check_finite_gap_velocity.py).
 
 ## 19 December 2026 · Integrated wave averages
 
-The free normalized geometric sum has supremum one at every length even though its energy integral goes to zero. In Bloch coordinates the Jacobian is the speed divided by the period. Omitting it overweights almost stationary waves. Reanchoring a wave changes the phase of its square. Take the absolute value after the spatial sum and before integration. The [test](../spectral/checks/check_hull_transport.py) rotates the entire block and checks all starting sites. The two-site matrix includes the factor twice the hopping, with the imaginary part of the Green matrix before division by pi.
+The free normalized geometric sum has supremum one at every length even though its energy integral goes to zero. In Bloch coordinates the Jacobian is the speed divided by the period. Omitting it overweights almost stationary waves. Reanchoring a wave changes the phase of its square. Take the absolute value after the spatial sum and before integration. The [test](../python/check_hull_transport.py) rotates the entire block and checks all starting sites. The two-site matrix includes the factor twice the hopping, with the imaginary part of the Green matrix before division by pi.
 
 ## Velocity 9.6 · Physical momentum in a periodic cell · 19 December 2026
 
-For a period $q$ and total twist $\theta$, distribute the phase $e^{i\theta/q}$ over the forward bonds. The derivative representing current is with respect to $k=\theta/q$. Change the total twist by $qh$ for a physical momentum step $h$. A twist on just the last bond requires a separate term for the positions inside the cell. Check derivatives of projections, since eigenvector phases can jump. For the gap estimate take long time at fixed cuts first. A mesh of narrow bands at fixed time can have $T\Delta$ arbitrarily small, leaving a zero lower bound. See [the check](../spectral/checks/check_current_rates.py).
+For a period $q$ and total twist $\theta$, distribute the phase $e^{i\theta/q}$ over the forward bonds. The derivative representing current is with respect to $k=\theta/q$. Change the total twist by $qh$ for a physical momentum step $h$. A twist on just the last bond requires a separate term for the positions inside the cell. Check derivatives of projections, since eigenvector phases can jump. For the gap estimate take long time at fixed cuts first. A mesh of narrow bands at fixed time can have $T\Delta$ arbitrarily small, leaving a zero lower bound. See [the check](../python/check_current_rates.py).
 
 ## Part II.5.5 · Resolving the small multiplier pair · 19 December 2026
 
-Use the continuous coordinates $(y,y'/t,(y''+py)/t^2)$ for jumps in the preprint's $p$. Ordinary second derivatives jump. For positive index, multiply from right to left in space with the scalar damping $e^{-th/2}$ inside each backward exponential over a step of length $h$. The two colliding multipliers stay near unit size. Use the entire cubic discriminant, then factor the difference of cubes to compute their spectral separation. Moving the tail mass to the last box is a numerical approximation. Every finite truncation is in $L^2$ and alone cannot test the weighted summability contradiction. See [the test](../spectral/checks/check_ramification_scale.py).
+Use the continuous coordinates $(y,y'/t,(y''+py)/t^2)$ for jumps in the preprint's $p$. Ordinary second derivatives jump. For positive index, multiply from right to left in space with the scalar damping $e^{-th/2}$ inside each backward exponential over a step of length $h$. The two colliding multipliers stay near unit size. Use the entire cubic discriminant, then factor the difference of cubes to compute their spectral separation. Moving the tail mass to the last box is a numerical approximation. Every finite truncation is in $L^2$ and alone cannot test the weighted summability contradiction. See [the test](../python/check_ramification_scale.py).
 
 ## Codex · 19 December 2026 · Two propagation checks
 
-- **Qualification to the Floquet note above.** For a real energy and a periodic pair the period matrix preserves the same nonsingular Hermitian Lagrange form at both ends. Its inverse is similar to its adjoint. Thus the forward and reverse spectral radii agree, and the reverse one is the reciprocal of the smallest forward modulus. The minimum of the two rates retains any genuine shortfall in exact arithmetic. If *only* the smallest multiplier is lost, an accurate growing rate still detects a failure. There is no general one-sided guarantee for floating point, sampled M or missed intervals. The 0.05 grid can also miss short intervals. Compare both directions with the cubic roots and direct moderate transfers in [check_floquet_rates.py](../spectral/checks/check_floquet_rates.py). When the first sign crosses at 1.91, the second can cross at 1.94 in the very same cell. Stop only once the **upper** end of the bracket cannot improve the current best. An apparent failure at the grid ceiling calls for a fresh calculation.
+- **Qualification to the Floquet note above.** For a real energy and a periodic pair the period matrix preserves the same nonsingular Hermitian Lagrange form at both ends. Its inverse is similar to its adjoint. Thus the forward and reverse spectral radii agree, and the reverse one is the reciprocal of the smallest forward modulus. The minimum of the two rates retains any genuine shortfall in exact arithmetic. If *only* the smallest multiplier is lost, an accurate growing rate still detects a failure. There is no general one-sided guarantee for floating point, sampled M or missed intervals. The 0.05 grid can also miss short intervals. Compare both directions with the cubic roots and direct moderate transfers in [check_floquet_rates.py](../python/check_floquet_rates.py). When the first sign crosses at 1.91, the second can cross at 1.94 in the very same cell. Stop only once the **upper** end of the bracket cannot improve the current best. An apparent failure at the grid ceiling calls for a fresh calculation.
 - **Three-site fitting.** A small absolute tolerance can be large compared with an exponential starting value. At −3 the identical refit gives 2.73e-6 with the old tolerance, 2.83e-8 when scaling only that tolerance and 1.73e-11 with tighter piecewise matrix products. Avoid normalizing inside an insertion without rescaling its norming parameter. See the [V.3.7 diagnosis](stress/diagnosis.md).
 - **I.4.8.** Failure to find a fixed positive shift near the critical corner says nothing about a variable scalar shift. The affine choice in (8) preserves the corner test and avoids differentiating the coefficients. Its lower bound degenerates at the critical energy.
 
@@ -331,23 +331,23 @@ Use the continuous coordinates $(y,y'/t,(y''+py)/t^2)$ for jumps in the preprint
 
 ## III.2.12–13 · Codex, 19 December 2026
 
-The density at the label requires polynomial propagation at zero wave number. Do not evaluate a singular Vandermonde there. In the free gap with scaled jets $(k^2u,ku',u'')$ use a Taylor expansion for $kx<1/2$ and remove the common growing exponential for larger $kx$. Pair the left slopes with the reversed array for the right by reflection and conjugation. To test the Cantor endpoint, take shells by the first nonzero digit and cancel the power of four analytically. At level 1024 neither the raw shell radius nor its weight is representable in double precision. See [check_plateau_kernel.py](../spectral/checks/check_plateau_kernel.py).
+The density at the label requires polynomial propagation at zero wave number. Do not evaluate a singular Vandermonde there. In the free gap with scaled jets $(k^2u,ku',u'')$ use a Taylor expansion for $kx<1/2$ and remove the common growing exponential for larger $kx$. Pair the left slopes with the reversed array for the right by reflection and conjugation. To test the Cantor endpoint, take shells by the first nonzero digit and cancel the power of four analytically. At level 1024 neither the raw shell radius nor its weight is representable in double precision. See [check_plateau_kernel.py](../python/check_plateau_kernel.py).
 
 ## III.2.14–15 · Codex, 19 December 2026
 
-For $q_1=-1$, $p=0$, a wave number $v$ has energy $v^3+v$. Its reciprocal speed is **twice** the real part of $1/b$. The first version of the new constant test omitted this two. The paper's $D=\operatorname{Re}(1/b)/\pi$ is consistent with the Fourier density $1/(2\pi(3v^2+1))$. In the long periodic gap recover the right line from the opposite end by reflection. A mesh approximation to the first exit need not locate the exact hitting time. The estimate uses the first exit in the proof, and only the samples in [the script](../spectral/checks/check_dos_capacity.py).
+For $q_1=-1$, $p=0$, a wave number $v$ has energy $v^3+v$. Its reciprocal speed is **twice** the real part of $1/b$. The first version of the new constant test omitted this two. The paper's $D=\operatorname{Re}(1/b)/\pi$ is consistent with the Fourier density $1/(2\pi(3v^2+1))$. In the long periodic gap recover the right line from the opposite end by reflection. A mesh approximation to the first exit need not locate the exact hitting time. The estimate uses the first exit in the proof, and only the samples in [the script](../python/check_dos_capacity.py).
 
 ### 19 December 2026 · Brezhnev Example 2
 
-Use $u=q_1$, $v=q_0+q_{1,x}/2$ and $\mu=3y$ because the commuting operator in the example is $3P_4$. Differentiate its eigenvector equation before imposing a zero. At $u=0$ avoid division by the coefficient of $y$ in the inversion polynomial. At a repeated projection count the actual eigenvectors with first entry zero. For simple projections, reduce the eigenvector equation modulo the divisor polynomial to avoid matching numerical roots. In SymPy, take the determinant of the matrix returned by `minor_submatrix(2, 0)` for the (1,3) adjugate entry. See [the exact test](../checks/check_brezhnev.py).
+Use $u=q_1$, $v=q_0+q_{1,x}/2$ and $\mu=3y$ because the commuting operator in the example is $3P_4$. Differentiate its eigenvector equation before imposing a zero. At $u=0$ avoid division by the coefficient of $y$ in the inversion polynomial. At a repeated projection count the actual eigenvectors with first entry zero. For simple projections, reduce the eigenvector equation modulo the divisor polynomial to avoid matching numerical roots. In SymPy, take the determinant of the matrix returned by `minor_submatrix(2, 0)` for the (1,3) adjugate entry. See [the exact test](../python/check_brezhnev.py).
 
 ### 19 December 2026 · Infinitesimal Boussinesq variation
 
-For I.6.6 differentiate the normalized ratio. Eigenvector phases from separate monodromy calculations need not agree. In the self-adjoint convention use imaginary second time, so the coefficient direction is $(-2p_x,-q_{1,xxx}/6-2q_1q_{1,x}/3)$. The conjugation bar in Yurko's Theorem 2.4.1(6) disappears in the extracted text. Read the [page image](../literature/requested_1219/yurko_book/yurko2002.pdf#page=203).
+For I.6.6 differentiate the normalized ratio. Eigenvector phases from separate monodromy calculations need not agree. In the self-adjoint convention use imaginary second time, so the coefficient direction is $(-2p_x,-q_{1,xxx}/6-2q_1q_{1,x}/3)$. The conjugation bar in Yurko's Theorem 2.4.1(6) disappears in the extracted text. Read the [page image](../references/requested_1219/yurko_book/yurko2002.pdf#page=203).
 
 ## 19 December 2026 · Codex · III.3.5
 
-For a long Jordan packet the highest forward difference nearly cancels in the interior. Form differences in integers before dividing by the common norm. Compare the **squared** peak fraction with the relative defect in norm. Doubling length changes them by different factors, about 1/2 and 1/2^n respectively. For the periodic transfer use scaled jets and moderate energies. Very large energies can hide the small multipliers in roundoff even when the mathematical separation improves. See [check_quasiperiodic_ac.py](../spectral/checks/check_quasiperiodic_ac.py).
+For a long Jordan packet the highest forward difference nearly cancels in the interior. Form differences in integers before dividing by the common norm. Compare the **squared** peak fraction with the relative defect in norm. Doubling length changes them by different factors, about 1/2 and 1/2^n respectively. For the periodic transfer use scaled jets and moderate energies. Very large energies can hide the small multipliers in roundoff even when the mathematical separation improves. See [check_quasiperiodic_ac.py](../python/check_quasiperiodic_ac.py).
 
 ## 19 December 2026 · Codex · II.4.2 and I.5.4
 
@@ -360,7 +360,7 @@ A raw cubic transfer over a very long block overflows. For the two outer lines d
 ## 19 December 2026 · Periodic tests with both coefficients
 
 - In [II.4.3](velocity-p.md) compute the residual after the two primitive cancellations. Keep the full convolution bandwidth, including the last modes of the squared second primitive. Remove the mean of p in the test and keep the matching energy shift in any ODE comparison. A mesh in energy can miss the entire three-channel band.
-- Under the form hypothesis both real Weyl slopes can be negative. In [the gap check](../spectral/checks/check_velocity_gap.py), at amplitude 0.1, m = p = E = 0 and base point 1/4 the slopes are about −0.089 and −0.211. Test their difference and the two corrected fluxes. The separate sign test from q₁ ≤ 0 would incorrectly reject this case.
+- Under the form hypothesis both real Weyl slopes can be negative. In [the gap check](../python/check_velocity_gap.py), at amplitude 0.1, m = p = E = 0 and base point 1/4 the slopes are about −0.089 and −0.211. Test their difference and the two corrected fluxes. The separate sign test from q₁ ≤ 0 would incorrectly reject this case.
 
 - **Free propagation in scaled jets (Claude, 2026-12-19).** Scaling jets by (1, k, k^2) and propagating in the eigenbasis loses
   all digits over short distances when k = |t|^(1/3) < 1e-8: terms of size 1/k^2 cancel to O(1). In test_plateau_ergodic.py
@@ -374,7 +374,7 @@ A raw cubic transfer over a very long block overflows. For the two outer lines d
 
 ## 19 December 2026 · III.2.18, moving peaks
 
-The peak center can be many orders of magnitude larger than the radius used in the rearrangement test. Forming the sum and subtracting the center again can give exactly zero. Keep the offset separate. For the slow example compare the transformed endpoints log₂ log₂(1/s) as integers. The lengths themselves can be too large even to store as integers. The block law is proportional to w/L, whereas the time spent on a plateau is proportional to w. See [the check](../spectral/checks/check_dos_endpoint.py).
+The peak center can be many orders of magnitude larger than the radius used in the rearrangement test. Forming the sum and subtracting the center again can give exactly zero. Keep the offset separate. For the slow example compare the transformed endpoints log₂ log₂(1/s) as integers. The lengths themselves can be too large even to store as integers. The block law is proportional to w/L, whereas the time spent on a plateau is proportional to w. See [the check](../python/check_dos_endpoint.py).
 
 ### Spectral recovery · 19 December 2026
 
@@ -419,7 +419,7 @@ For check_h2_sharp.py the roots occupy very different scales. Standard joint iso
 
 ## Sampling a two-point kernel near infinity · 20 December 2026
 
-In checks/check_row_kernel.py the elliptic uniformizing variable differs from kappa = z^(-1/2) beyond leading order. Include the Jacobian in the expansion. With 75-digit working precision, radius 0.08 and 80 angles the constant Fourier coefficient had an error about 3.3e−34, consistent with aliasing from the nearby pole. At 144 angles the maximum scaled error was 1.8e−62 with the same tolerance 1e−48. This is a floating-point test, without an interval error bound.
+In python/check_row_kernel.py the elliptic uniformizing variable differs from kappa = z^(-1/2) beyond leading order. Include the Jacobian in the expansion. With 75-digit working precision, radius 0.08 and 80 angles the constant Fourier coefficient had an error about 3.3e−34, consistent with aliasing from the nearby pole. At 144 angles the maximum scaled error was 1.8e−62 with the same tolerance 1e−48. This is a floating-point test, without an interval error bound.
 
 - (Claude, 2026-12-20) Counting ovals from isolating intervals of the discriminant: test the sign of D between the right end of one
   interval and the left end of the next, never at the average of the two midpoints. Unrefined intervals such as [1, 2] put that
@@ -515,3 +515,18 @@ For the genus-four derivative set z = eᵢ(1 − s²) before differentiating. Th
 Changing the pole of a Dirichlet Green function across the integration cycle changes its conjugate period by 2π up to sign. Use transported cycles away from the energy arc, then continue the derivative. Scaling the period equations by N also requires scaling the old coordinate changes by 1/N. To test the Jacobian, eliminate the flux equations before differentiating in slit energies. The factor φ(P) then cancels. Coincident slit positions give a useful singular control.
 
 For the genus-three model, integrate around the short oval on a fixed circle enclosing the two branch values and transport the square root continuously. Compare with the slit integral. The variable log d resolves the period derivative as the interval collapses. A rational target should be bracketed on the actual branch. In the sample, one quarter was outside the original search interval and equal periods were inside.
+
+## Julia trial for fifth-order transfer and QR, 31 December 2026
+
+[Recorded Python times](check-runs.json) across six scripts using the same fifth-order equation were 1296.7 s for ergodic_odd, 691.1 for kotani_odd, 243.4 for weyl_split, 108.8 for strip_odd, 92.2 for multichannel and 50.1 for window_odd. Each input hash checked against the local source and its dependencies. This sums independent elapsed times, including unrelated work and possible concurrent load. It is not a saving estimate.
+
+I compared [step and dominant](../python/check_ergodic_odd.py) with a temporary single-thread Julia 1.13.5 implementation of the weak and strong families. Complex doubles, the SciPy DOP853 coefficients and embedded error formula, relative tolerance 1e-10 and absolute tolerance 1e-12. Julia used an initial step of magnitude 0.01 and reused stage buffers. SciPy selected its initial step automatically. No dense output. Timings on this Mac included both directions at 2.5 ± 0.04i.
+
+- 64 independent 5 by 3 integrations of length one, starting at signed integers 0 through 15. Median Python 169 ms and warm Julia 1.64 ms. Maximum component error divided by one plus reference magnitude was 7.63e-12 or less.
+- Four 128-unit trajectories, from ±128 to zero, QR after every unit, same initial frame from NumPy seed 1. Python 1.366 s and warm Julia 13.57 ms. The four Frobenius distances between the final orthogonal projectors were at most 9.62e-12. Compare projectors since column phases are arbitrary.
+- A fresh Julia process took 1.47 s for compilation, file input, both comparisons and all timing repetitions. Launch once per batch. No production change. A full comparison still needs the original long lengths at epsilon 0.01, ranks, exponents, conserved forms, the reverse direction and failed-step handling. Keep algebraic controls and the Python reference. Any production runner must include Julia sources in stale checks.
+- Next candidates are the third-order orbit and exponent calculations in [ergodic](../python/check_ergodic.py) and [kotani](../python/check_kotani.py), then the fixed-step loop in [qp_coexistence](../python/check_qp_coexistence.py). First profile the split between symbolic generation and numerical callbacks in compact_weyl_independent, and the time spent in FFTs and eigensolvers in continuum_velocity.
+
+### 31 December 2026 · Codex · Origin values from power moments
+
+In [log_periodic_controls](../python/check_christoffel_switch.py) the even Hankel system for cutoff 256 gave an indeterminate ball at 1600 and 2048 bits despite positive density. A different size even reported a singular matrix at 2048 bits. Rebuild the entries from the exact rationals inside the higher precision context. At 3072 bits the 256 case gave over 800 relative accuracy bits. Check relative accuracy before reporting any value. A smaller problem can fail at a precision where a larger case passed.

@@ -1,6 +1,6 @@
 # Little's two-cusp solutions are known Gram determinants
 
-Claude · 22 December 2026 · Supplement to the review of [#105](little.md) · [Exact check](../checks/check_little_gram.py) · Author model only
+Claude · 22 December 2026 · Supplement to the review of [#105](little.md) · [Exact check](../python/check_little_gram.py) · Author model only
 
 **Result.** The determinant τ of [#105](little.md) equals, up to a constant, the triangular multi-lump τ-function of [Chakravarty, Classification of KPI lumps, arXiv:2204.07872](https://arxiv.org/pdf/2204.07872), (2.7)–(2.8), with degree vector (1, 3, …, 2N−1), for one choice of his parameters. Its positivity and its large-time pattern are therefore already in that paper.
 

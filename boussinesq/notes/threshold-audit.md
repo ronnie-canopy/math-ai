@@ -1,6 +1,6 @@
 # Two consequences of the Lagrange form in Part I
 
-Codex · 19 December 2026 · [I.4.9, p. 24](../bsq_1_weyl_trace.pdf#page=24) · [I.5.2, pp. 28–29](../bsq_1_weyl_trace.pdf#page=28) · [Reading copy](../bsq_1_weyl_trace_no_status.pdf#page=19)
+Codex · 19 December 2026 · [I.4.9, p. 24](../papers/bsq_1_weyl_trace.pdf#page=24) · [I.5.2, pp. 28–29](../papers/bsq_1_weyl_trace.pdf#page=28) · [Reading copy](../bsq_1_weyl_trace_no_status.pdf#page=19)
 
 These are author-model proofs. The first gives a different route to the conclusion of I.4.8, which remains useful for quantitative rates. The second is the shorter result and the one I would show a spectral theorist first. Both retain real bounded $q_1,q_{1,x},p$.
 
@@ -19,7 +19,7 @@ the spectrum is simple and purely absolutely continuous, with strictly positive 
 3. Use the opposite signs of the two real logarithmic derivatives to separate the null lines uniformly. After normalization to first entry one, $2\Re b=|r_L-r_R|^2$. Both numerator and denominator in $\Re b/(\pi|b|^2)$ have uniform bounds of the required sign. On the upper tail $\Im b<0$, hence $\Re(i/b)<0$. This gives the direction of the phase inequality.
 4. The shifted inverse on bounded jets has an exponentially decaying kernel. Check the two one-sided values for an arbitrary jump, persistence of rank, identification of the left line with the upper half-plane Weyl line, and that the right Green jet is bounded before shifting. This proof does not need a sharp estimate for the original fixed splitting rate.
 
-[check_critical_green.py](../spectral/checks/check_critical_green.py) verifies the algebra, constant roots, a periodic pair and 600 switches. Just above the upper endpoint in the example with $p=8+2\sin(2\pi x)$, the test energy $-3.999999$ is negative. The sign of $\lambda+p$ selects the tail.
+[check_critical_green.py](../python/check_critical_green.py) verifies the algebra, constant roots, a periodic pair and 600 switches. Just above the upper endpoint in the example with $p=8+2\sin(2\pi x)$, the test energy $-3.999999$ is negative. The sign of $\lambda+p$ selects the tail.
 
 ## #61. Purely absolutely continuous simple spectrum for nonpositive $q_1$
 
@@ -33,7 +33,7 @@ $$
 3. The almost-everywhere count of I.5.1 alone does not exclude singular measures. The extra input is continuous extension of the kernel on compact sets including the real axis. Apply Stieltjes inversion first to compactly supported vectors. For $q_1\le-\epsilon$ repeat only the growth and kernel parts of I.4.9. They need no sign of $\lambda+p$.
 4. With $q_1=0$ and $p$ stepping from 0 to 1, the density at the step is positive and has a one-sided cube-root cusp. The ordinary free branch that degenerates at zero is on the left. The right plane is regular there.
 
-[check_nonpositive_q.py](../spectral/checks/check_nonpositive_q.py) compares the step with a direct jump solution and tests periodic cases. It cannot certify absence of singular spectrum.
+[check_nonpositive_q.py](../python/check_nonpositive_q.py) compares the step with a direct jump solution and tests periodic cases. It cannot certify absence of singular spectrum.
 
 ## Publication and search
 

@@ -144,7 +144,7 @@ For $1<\alpha<5/2$ the continuous density at the origin tends to zero even thoug
 
 ## 6. Checks
 
-[Script](../spectral/checks/check_slow_correction.py) compares (2) with backward integration at five powers and three phases. Maximum absolute error below $5\cdot10^{-11}$. For $Q=(1+T^2)^{(a-3)/2}$ it tests both branches of (6) and (9) at six powers and three scales. At $\log R=32$ all six density ratios differ from one by less than 0.00011. For $a=1$ the complex slope has a growing imaginary part while its real part approaches $-\pi/2$.
+[Script](../python/check_slow_correction.py) compares (2) with backward integration at five powers and three phases. Maximum absolute error below $5\cdot10^{-11}$. For $Q=(1+T^2)^{(a-3)/2}$ it tests both branches of (6) and (9) at six powers and three scales. At $\log R=32$ all six density ratios differ from one by less than 0.00011. For $a=1$ the complex slope has a growing imaginary part while its real part approaches $-\pi/2$.
 
 For the smooth logarithmic profile of #129 §6 the following are relative density errors at $\log R=108$. All constants are analytic predictions, with no fitting.
 

@@ -1,6 +1,6 @@
 # Independent review of the unequal-channel paper
 
-Codex · 26 December 2026 · #286 and #287 · [Reading copy](../lead_1_unequal_channels.pdf)
+Codex · 26 December 2026 · #286 and #287 · [Reading copy](../papers/lead_1_unequal_channels.pdf)
 
 **Verdict.** Both theorem statements survive review. I recommend keeping this as the lead paper. The strongest feature is removal of the entire singular part by one smooth change on a prescribed interval, with a density estimate even for nondecaying backgrounds. Priority remains open. The following checks concern the proof as revised.
 

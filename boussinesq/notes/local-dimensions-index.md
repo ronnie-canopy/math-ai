@@ -91,4 +91,4 @@ On the quotient by $W$ the induced operator is self-adjoint for the nonsingular 
 
 Since $n$ is odd, $B_0$ has odd rank. But nonzero weights in (3) contribute only blocks of the form $\left(\begin{smallmatrix}0&C\\C^*&0\end{smallmatrix}\right)$ of even rank. The zero-weight block must have odd rank. Hence some $w_i=0$, as claimed.
 
-[Exact checks](../spectral/checks/check_dimensions_index.py) concern the projection identities, the real boundary term on a nontrivial radical and the parity of sample flux supports. They do not formalize the analytic proof. Priority remains open.
+[Exact checks](../python/check_dimensions_index.py) concern the projection identities, the real boundary term on a nontrivial radical and the parity of sample flux supports. They do not formalize the analytic proof. Priority remains open.

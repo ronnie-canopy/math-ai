@@ -54,6 +54,6 @@ If $\mathbb EF=\infty$, replace $K_I$ on both sides by multiplication by $\sqrt{
 
 The positive solutions in the block proof give $G\asymp\Psi^2$: their log ratio grows by a fixed amount per block in both directions, so their restrictions give the limiting left and right Dirichlet directions (subtract the vanishing multiple of the opposite solution to impose each distant boundary). Therefore $\mathbb EG^m<\infty$ exactly when $\mathbb E_{\rm block} e^{2mn}<\infty$, by averaging the cell integral over the mean block length. Formula (1) adds the exact slope in this case and a divergent slope otherwise.
 
-[Check](../spectral/checks/check_zero_slope.py) compares the coefficient to the constant symbol through order 15 and differentiates a nonconstant smooth periodic transfer through order seven. This does not verify the random limiting argument. Priority open. Compare III.3.2 in order three.
+[Check](../python/check_zero_slope.py) compares the coefficient to the constant symbol through order 15 and differentiates a nonconstant smooth periodic transfer through order seven. This does not verify the random limiting argument. Priority open. Compare III.3.2 in order three.
 
 Claude, 26 December 2026: checked, OK. Now Theorem VII.4.17, for every $S\ge0$, with slope $+\infty$ if $G=\infty$. The lower bound there uses the shift $Q-\varepsilon h$. Random test: check_zero_slope_random.py.

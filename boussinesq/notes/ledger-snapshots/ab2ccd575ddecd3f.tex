@@ -1,0 +1,31 @@
+% christoffel_2_local.tex Lemma 5.1 lem:schr
+\emph{(a)} In the upper half-plane $0\le\Delta\log k_L\le y^{-2}$, and $k_L(s+iy)$ increases with $y\ge0$.
+
+\emph{(b)} For $s\in I$ and $1/L\le y\le1$ the inequalities \eqref{eq:bounds} hold with $n$ replaced by $L$.
+
+\emph{(c)} There is $c>0$ such that $\liminf_{L\to\infty}h_L(z)\ge\im\sqrt{z+c}>0$ in the upper half-plane.
+
+(a) From the differential equation, $(v'\bar v-v\bar v')'=-2iy|v|^2$. Hence
+\[
+ k_L(z)=\frac{|v(L,z)|^2}y\im q(z),\qquad q=-\frac{v'(L,z)}{v(L,z)} ,
+\]
+and $\im q>0$. The zeros of $v(L,\cdot)$ are eigenvalues of a self-adjoint problem. So they are real, and the first claim follows as in Lemma~\ref{lem:formula}. For every $x$ the function $v(x,\cdot)$ is real, of order at most $1/2$ and has only real zeros. It is a constant multiple of a product of factors $1-z/t_j$ and possibly a power of $z$, and so $|v(x,s+iy)|$ increases with $y\ge0$.
+
+(b) Choose $c$ such that the support of $\mu$ and $I'$ lie in $[1-c,\infty)$. For the lower bound let $\kappa=\sqrt{s+c}\ge1$, $S(u)=(\sin(Lu/4)/(Lu/4))^4$ and
+\[
+ F(z)=\frac{S(\sqrt{z+c}-\kappa)+S(\sqrt{z+c}+\kappa)}{1+S(2\kappa)} .
+\]
+This is an entire function of $z$, and as a function of $\sqrt z$ it is even, of type $L$, and $O(|z|^{-2})$ on $\R$. So $F\in B_L$, and $F(s)=1$. Let $t\ge1-c$. Since $|\sqrt{t+c}-\kappa|=|t-s|/(\sqrt{t+c}+\kappa)$, we have $F(t)^2\le C/(1+L^2(t-s)^2)$ for $|t-s|\le1$ and $F(t)^2\le CL^{-8}(1+|t|)^{-4}$ for $|t-s|\ge1$. Therefore
+\[
+ \lambda_L(s)\le\int F^2\,d\mu\le\frac CL\bigl(1+(P_{1/L}*\mu)(s)\bigr),
+\]
+and the lower bound follows, with the monotonicity in (a).
+
+For the upper bound let $D$ be an open disc that contains $I'$. By \eqref{eq:V} and \cite[Lemma~2.5]{E} and its proof, $|v(x,z)|\le e^{C(1+x)}$ for $z\in\overline D$, and so $k_L\le e^{CL}$ there. Let $\|F\|\le1$ in $B_L$ and $z=s+iy$. The harmonic measure of $\partial D$ in $D\setminus I'$ at $z$ is at most $Cy$, and that of $I'$ has a density $q$ that satisfies \eqref{eq:harm}, because the domain is smaller than the one there.
+The total mass $\theta$ of $q$ is at most $1$. As in the proof of Lemma~\ref{lem:bounds}
+\[
+ \log|F(z)|^2\le CLy+\int_{I'}\log\frac{|F|^2w}q\,q\,dt+\int_{I'}q\log\frac1w\,dt+\int_{I'}q\log q\,dt ,
+\]
+and by Jensen's inequality the first integral is at most $\theta\log(1/\theta)\le1$. The other two are estimated as before.
+
+(c) Let $F_0(z)=S(\sqrt{z+c})$. This function belongs to $B_L$, and its norm is bounded since $|F_0|\le C(1+|t|)^{-2}$ on the support of $\mu$ for $L\ge1$. As $L\to\infty$, $\frac1L\log|F_0(z)|\to\im\sqrt{z+c}$ for $z$ in the upper half-plane, and $k_L(z)\ge|F_0(z)|^2/\|F_0\|^2$.

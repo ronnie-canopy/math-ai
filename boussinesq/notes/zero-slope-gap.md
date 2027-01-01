@@ -24,7 +24,7 @@ In order three ($p=0$, $q_1=4Q$): $B=\frac12G(x,t)^2$ and $C_1=\frac12\,\mathbb 
 
 ## Check
 
-[check_zero_slope_gap.py](../spectral/checks/check_zero_slope_gap.py): $Q=\pi^2+b_n\cos2\pi x$ on $[n,n+1)$ with random $b_n\in\{6,9,12\}$, so $G$ takes values in $[-0.15,0.17]$. The Green's functions of order 3, 5, 7 at six small $h$ are compared with the kernel integrals, which use only second-order solutions. Relative errors at most $5\cdot10^{-7}$ for $C_0$, $3\cdot10^{-6}$ for $C_1$, $3\cdot10^{-3}$ for $C_2$.
+[check_zero_slope_gap.py](../python/check_zero_slope_gap.py): $Q=\pi^2+b_n\cos2\pi x$ on $[n,n+1)$ with random $b_n\in\{6,9,12\}$, so $G$ takes values in $[-0.15,0.17]$. The Green's functions of order 3, 5, 7 at six small $h$ are compared with the kernel integrals, which use only second-order solutions. Relative errors at most $5\cdot10^{-7}$ for $C_0$, $3\cdot10^{-6}$ for $C_1$, $3\cdot10^{-3}$ for $C_2$.
 
 ## Conjecture: constants minimize every coefficient ($S\ge\delta$)
 
@@ -38,7 +38,7 @@ For $k=1$ see the [proposed proof](slope-cycles.md). For $k=0$ this is the posit
 $$C_j\ \ge\ \lambda D_j(\mathbb E_*a)^{j+1}\ \ge\ D_j\,\lambda^{1-N(j+1)}\qquad(j\ge1),$$
 so that constant $Q$ minimizes every coefficient at given $\gamma_S$. Indeed put $\bar a=\mathbb E_*a$, $\eta=a-\bar a$. On $0\le t\le1$ the polynomial $t\mapsto C_j(\bar a+t\eta)$ has as second derivative a positive multiple of the mean of $S$ with $k=j-1$ against $\eta(x)\eta(y)$ and $j-1$ nonnegative weights at the $z_i$, which is $\ge0$ by stationarity. Its first derivative at $t=0$ is a multiple of $\mathbb E_*\eta=0$. The second inequality is Jensen's.
 
-*Evidence.* [check_coefficient_convexity.py](../spectral/checks/check_coefficient_convexity.py): the smallest eigenvalue is positive for $k\le3$ and random $z$ in orders 3, 5, 7, and the first inequality holds for four weights and $j\le6$.
+*Evidence.* [check_coefficient_convexity.py](../python/check_coefficient_convexity.py): the smallest eigenvalue is positive for $k\le3$ and random $z$ in orders 3, 5, 7, and the first inequality holds for four weights and $j\le6$.
 
 *Where a proof might come from.* The sums $S$ are the cyclic sums that give joint moments of occupation times of Markov loops when $F$ is the Green's function of a Markov process, and then positivity is evident. Here $F$ is the survival function of a sum of independent two-sided exponential variables, and no Markov process has it as Green's function in an obvious way. For $k=0$ the proof uses that the characteristic function $\prod_pp^2/(p^2+\xi^2)$ is even and decreasing in $|\xi|$.
 

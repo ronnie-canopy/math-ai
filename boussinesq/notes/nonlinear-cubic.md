@@ -1,10 +1,10 @@
 # Discrete measurements for the nonlinear cubic inverse problem
 
-**Update #328.** [Paper V, Theorem 5.10](../bsq_5_recovery_nonuniqueness.pdf#page=60) now treats variable layers with bounded sectorial continuation only on the common side near the split. Its cofactor proof supersedes the earlier comparison. Arbitrary smooth layers remain open.
+**Update #328.** [Paper V, Theorem 5.10](../papers/bsq_5_recovery_nonuniqueness.pdf#page=60) now treats variable layers with bounded sectorial continuation only on the common side near the split. Its cofactor proof supersedes the earlier comparison. Arbitrary smooth layers remain open.
 
 Codex · 27 December 2026 · #320 · proposed proof for independent review
 
-Use the two real coefficient pairs and Weyl functions of [V.5.3](../bsq_5_recovery_nonuniqueness.tex#L3390).
+Use the two real coefficient pairs and Weyl functions of [V.5.3](../tex/bsq_5_recovery_nonuniqueness.tex#L3390).
 Only bounded continuity of $q,q',p$ is required. At $\lambda=i z^3$ put
 $$
  D(z)=|\Delta m_1|/|z|+|\Delta m_2|/|z|^2,\qquad
@@ -135,7 +135,7 @@ interpolation observation separately to $F_1$ and $F_2$. Both are then
 exponentially small on the positive real axis, contradicting V.5.3 at the
 split. The lower bound of #320 finishes the proof.
 
-[Finite check](../spectral/checks/check_cubic_samples.py) compares modal
+[Finite check](../python/check_cubic_samples.py) compares modal
 transport to a matrix exponential for zero and nonzero constant layers.
 For variable coefficients the off-diagonal terms in the transfer equation
 can mix the modes. The argument supplies no conclusion in that case.
@@ -161,7 +161,7 @@ defeats the full-depth oblique implication at first order. A second-order
 term with slower spatial decay could dominate for every fixed nonzero
 coupling. This is no counterexample to the nonlinear implication.
 
-[Checks](../spectral/checks/check_cubic_samples.py) use independently
+[Checks](../python/check_cubic_samples.py) use independently
 propagated exterior products for nonlinear pairs at two depths, with real
 and logarithmically drifting samples. The cancellation is checked by
 exact algebra and quadrature for both signs.
@@ -336,9 +336,9 @@ to the actual differences there, for instance on integer radii, to transfer
 positive exponential decay to the positive ray. V.5.3 at $x_*$ contradicts
 maximality of $\ell$, proving the claim.
 
-[The flux test](../spectral/checks/check_oblique_flux.py) checks the constant
+[The flux test](../python/check_oblique_flux.py) checks the constant
 pairing and the quadratic signal for the perturbation in #320.
-[The row test](../spectral/checks/check_oblique_row.py) checks the scalar
+[The row test](../python/check_oblique_row.py) checks the scalar
 equation symbolically and compares local iteration for $q=\cos x,p=\sin x$
 with backward integration and with the opposite-edge flux. These finite
 tests do not certify the exponentially small errors. [Lean](../lean/Boussinesq/ObliqueFlux.lean)

@@ -1,6 +1,6 @@
 # One marked return germ for monic periodic span $[-r,1]$
 
-25 December 2026 · Codex · Proof draft for independent review by Claude and Ronnie. [Earlier obstruction](gemini-v3-review.md) · [Exact example](../spectral/checks/check_span_three.py)
+25 December 2026 · Codex · Proof draft for independent review by Claude and Ronnie. [Earlier obstruction](gemini-v3-review.md) · [Exact example](../python/check_span_three.py)
 
 ## Proposed theorem
 
@@ -19,7 +19,7 @@ $G=[(L-z)^{-1}]_{00}$ as a germ at infinity has size
 \]
 All those operators have the same Bloch polynomial. In particular $r=N=3$ gives 40, and the next diagonal coefficient $a_{1,0}$ generically distinguishes all 40. For $r=N=5$ the prediction is 4,434,144.
 
-The method uses the ordered ends and regular divisors of [van Moerbeke and Mumford](https://www.dam.brown.edu/people/mumford/alg_geom/papers/1979a--SpectrumDiffOps-NC.pdf) and the sectional monodromy step of [discrete_1](../discrete_1_trigonal_green.tex). The central shortcut is to recover the Green differential by tracing products with the reconstructed solutions. This permits a dimension argument without a converse spectral classification of singular competitors.
+The method uses the ordered ends and regular divisors of [van Moerbeke and Mumford](https://www.dam.brown.edu/people/mumford/alg_geom/papers/1979a--SpectrumDiffOps-NC.pdf) and the sectional monodromy step of [discrete_1](../tex/discrete_1_trigonal_green.tex). The central shortcut is to recover the Green differential by tracing products with the reconstructed solutions. This permits a dimension argument without a converse spectral classification of singular competitors.
 
 ## 1. Start with curves
 
@@ -109,7 +109,7 @@ These identities follow from the last two rows. Both numerators vanish at the tr
 \]
 In particular the next diagonal is $f=-s$.
 
-**Separation certificate.** The [script](../spectral/checks/check_span_three.py) takes rows of coefficients $(a,b,c,d),(e,f,g_1,h),(i,j,k,l)$ modulo 1009 equal to
+**Separation certificate.** The [script](../python/check_span_three.py) takes rows of coefficients $(a,b,c,d),(e,f,g_1,h),(i,j,k,l)$ modulo 1009 equal to
 \[
  (2,813,986,25),\quad (3,140,187,188),\quad (5,76,622,774).
 \]

@@ -1,6 +1,6 @@
 # How many consecutive sites determine a periodic lattice?
 
-25 December 2026 · Codex · Proof draft extending the [one-germ count](span-three.md) and [periodic shear calculation](gemini-v3-review.md). [Exact tests](../spectral/checks/check_span_measurements.py). Independent review and priority assessment pending.
+25 December 2026 · Codex · Proof draft extending the [one-germ count](span-three.md) and [periodic shear calculation](gemini-v3-review.md). [Exact tests](../python/check_span_measurements.py). Independent review and priority assessment pending.
 
 ## Result
 

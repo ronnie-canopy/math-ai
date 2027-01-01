@@ -2,7 +2,7 @@
 
 26 December 2026 · Codex · #260 · proposed proof for independent review
 
-Fix a gluing of [V.2.11](../bsq_5_recovery_nonuniqueness.pdf#page=25). For every sufficiently large real $T$ there are endpoints within $O(T^{-1})$ of the given ones for which the construction gives **$T$-periodic coefficients**, with the same genus and gluing. Up to three specified endpoints may be held fixed. The period need not be primitive.
+Fix a gluing of [V.2.11](../papers/bsq_5_recovery_nonuniqueness.pdf#page=25). For every sufficiently large real $T$ there are endpoints within $O(T^{-1})$ of the given ones for which the construction gives **$T$-periodic coefficients**, with the same genus and gluing. Up to three specified endpoints may be held fixed. The period need not be primitive.
 
 The same approximation holds for the symmetric realizations of [V.2.12](interval-reflection.md) with $p=0$, keeping $c$ and the word fixed. Here vary endpoints in symmetric pairs, without the extra condition of fixing three. These are separate approximations for each cover. There is no simultaneous assertion for different gluings.
 
@@ -31,12 +31,12 @@ For these endpoints take a local primitive $F$ with expansion $-\kappa+O(1/\kapp
 
 ## Scope
 
-[Symbolic checks](../spectral/checks/check_periodic_intervals.py) test the branch derivative, the dimension arithmetic and a separate elliptic example with simple critical points. They do not test the submersion or reconstruct the periodic coefficients. The key point for extension to VII.7.5 is the availability of independent simple values. Simultaneous jumps at which several ramification points project to the same energy impose linked velocities. The rank argument does not automatically preserve those jumps.
+[Symbolic checks](../python/check_periodic_intervals.py) test the branch derivative, the dimension arithmetic and a separate elliptic example with simple critical points. They do not test the submersion or reconstruct the periodic coefficients. The key point for extension to VII.7.5 is the availability of independent simple values. Simultaneous jumps at which several ramification points project to the same energy impose linked velocities. The rank argument does not automatically preserve those jumps.
 
 No priority claim. Compare the literature on real-normalized differentials, isoperiodic deformations and density of periodic finite-gap solutions. The specific assertion to check is a prescribed large period, fixed endpoint constraints and the real trigonal gluing.
 
 ## Consequence for the odd-order construction
 
-For [VII.7.5](../bsq_7_odd_order.pdf#page=80) in odd order $n$, take variation to mean the sum of the absolute jumps. In positive minimal genus the matching construction has $2g+n-1$ simple finite ramification points, with coincident values allowed. If at least $2g-1$ of them have their own distinct branch values, vary those alone. The rank proof above applies unchanged with $\kappa^n=\lambda$. In particular, for jumps of size two one may keep any $n$ jump locations fixed. The coefficients from the construction, including the commuting partner, are periodic by the same uniqueness argument.
+For [VII.7.5](../papers/bsq_7_odd_order.pdf#page=80) in odd order $n$, take variation to mean the sum of the absolute jumps. In positive minimal genus the matching construction has $2g+n-1$ simple finite ramification points, with coincident values allowed. If at least $2g-1$ of them have their own distinct branch values, vary those alone. The rank proof above applies unchanged with $\kappa^n=\lambda$. In particular, for jumps of size two one may keep any $n$ jump locations fixed. The coefficients from the construction, including the commuting partner, are periodic by the same uniqueness argument.
 
 For an arbitrary profile and every $\epsilon>0$, there is a periodic profile of the **same least genus and total variation** within $\epsilon$ in $L^1(\mathbb R)$ for every sufficiently large prescribed period. In positive genus, split each larger jump monotonically into jumps of size two in a disjoint tiny neighbourhood, at total cost less than $\epsilon/2$. This preserves variation and hence least genus. Apply the preceding result to the split profile, moving the jumps by less than $\epsilon/2$ in total $L^1$ cost. The required period threshold may depend on the splitting. In genus zero the positive differential has no periods at all, so the original profile already works for every $T$. Spatial reflection corrects the leading sign when needed and preserves periods and energy.

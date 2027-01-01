@@ -109,14 +109,14 @@ remains open. The condition on the differential uses the individual
 decay rates and should not be inferred by differentiating an arbitrary
 nonuniform estimate on a family of graphs.
 
-[Check](../spectral/checks/check_odd_weyl_jets.py): ratio coverage for odd
+[Check](../python/check_odd_weyl_jets.py): ratio coverage for odd
 orders through 31, exact squarefree node polynomials through order nine,
 and all six entries of the differential by fifth-order integration against
 a smooth bump. These tests do not verify the support argument. Priority open.
 
 ## Precedent for boundary determination
 
-Yurko’s [method of standard models, §3.4.4, Theorem 3.4.1](../literature/requested_1219/yurko_book/yurko2002.pdf#page=284)
+Yurko’s [method of standard models, §3.4.4, Theorem 3.4.1](../references/requested_1219/yurko_book/yurko2002.pdf#page=284)
 recovers selected piecewise analytic coefficients of a system from Weyl
 functions satisfying a sequence of determinant conditions, with the other
 coefficients known. The order-by-order recovery above follows that principle.
@@ -124,6 +124,8 @@ Here the root ratios show directly that a single decaying plane on one ray
 supplies enough equations for all the scalar coefficients. This comparison
 gives no priority claim for the method. The linearized support result for
 smooth perturbations is a separate question. See [the source comparison](literature.md).
+
+**Update, 31 December.** [Yurko (2000), pp. 368–371](../references/yurko2000.pdf#page=50) gives the scalar method explicitly. Theorem 4.3 uses the first Weyl row for all piecewise analytic coefficients. For order three compare the same decaying line with ordinary derivative forms after reflection. For higher odd orders our plane does not specify a flag. The direct rank argument and smooth jet hypotheses are the points to examine. See [source notes on both received papers](literature.md#received-sources-on-weyl-data-and-local-recovery).
 
 ## #319 · Which discrete samples determine the interval?
 
@@ -240,7 +242,7 @@ Laplace transform in the right half-plane. For exact zero data alone the
 Blaschke condition already proves uniqueness on any distinct divergent
 sequence, without separation.
 
-[Checks](../spectral/checks/check_weyl_samples.py) cover the paired
+[Checks](../python/check_weyl_samples.py) cover the paired
 polynomial, triangular convolution and multiplier. [Lean](../lean/Boussinesq/WeylSamples.lean)
 checks the elementary polynomial inequalities. Neither checks the
 half-plane argument or the limiting construction.

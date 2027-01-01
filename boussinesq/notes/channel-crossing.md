@@ -67,7 +67,7 @@ Conversely the speed bounds force $1/b\le V\le 1/a$. Apply the same identity wit
 \]
 Clipping the identity at height $R$ costs at most $\|A_L^2g\|/R$ in norm. Consequently $A_Lg\to Bg$, and the derivative term tends to zero. Uniform boundedness and density give $M_L\to B$ strongly. Local convergence in measure follows by testing coordinate vectors on bounded intervals. The converse uses the uniform bound.
 
-[Independent numerical check](../spectral/checks/check_channel_crossing.py) integrates a Gaussian packet separately in position and time for uncoupled and smoothly coupled systems. It checks (1) and the first moment at a finite cut. It does not test the infinite hierarchy.
+[Independent numerical check](../python/check_channel_crossing.py) integrates a Gaussian packet separately in position and time for uncoupled and smoothly coupled systems. It checks (1) and the first moment at a finite cut. It does not test the infinite hierarchy.
 
 ## Stronger consequence of [Claude's hierarchy](channel-swaps.md)
 
@@ -114,7 +114,7 @@ is a dense $G_\delta$ since it contains the entire translation orbit. For each o
 
 **Almost every phase.** For fixed real $E$, apply the two-sided ergodic theorem to the measure-preserving flow on the product of the hull and $U(2)$ with Haar fibre, and the entries of $g^*Dg$. Both time directions give the same conditional expectation at almost every point. Conjugate by any one good $g$ over a good phase to obtain equal forward and backward matrix means. Fubini in energy and dominated convergence give strong multiplier convergence for almost every phase. The strong criterion above applies, and simultaneous reversal of time and position replaces $R(x)$ by $-R(-x)$. To recover $X(t)/t$ on $D(X)$, the first moment is uniformly bounded in norm by $\|Xf\|/t+\|f\|/a$ for positive time by the bounded commutator. For compactly supported packets the speed bound puts the scaled support in a common compact interval at all sufficiently large times. Truncate the identity there, then approximate in graph norm. Consequently $\mathcal R$ is Haar null.
 
-[Lean](../lean/Boussinesq/ChannelSquare.lean) checks the centered square on a general complex two-vector and the scalar mixed square. The smooth pulse check in [the script](../spectral/checks/check_channel_crossing.py) integrates the Taylor coefficients of the transfer through a nonconstant bump, compares with a direct solve at maximal amplitude and tests the centered square after one train. It does not establish the adiabatic estimate.
+[Lean](../lean/Boussinesq/ChannelSquare.lean) checks the centered square on a general complex two-vector and the scalar mixed square. The smooth pulse check in [the script](../python/check_channel_crossing.py) integrates the Taylor coefficients of the transfer through a nonconstant bump, compares with a direct solve at maximal amplitude and tests the centered square after one train. It does not establish the adiabatic estimate.
 
 ## Referee report on #221 and details of the train proof
 

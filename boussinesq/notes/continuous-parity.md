@@ -1,6 +1,6 @@
 # From KdV to continuous operators of order n · #351
 
-**Proposed organizing question.** How much of a whole-line resolvent kernel is needed to recover the coefficients on an interval? The observation below is for local high-energy data as functions of position. It does not assume commutation, a spectral curve or periodicity. It differs from the single fixed spatial point in [Recovery I](../recovery_1_spectral_curve.tex).
+**Proposed organizing question.** How much of a whole-line resolvent kernel is needed to recover the coefficients on an interval? The observation below is for local high-energy data as functions of position. It does not assume commutation, a spectral curve or periodicity. It differs from the single fixed spatial point in [Recovery I](../tex/recovery_1_spectral_curve.tex).
 
 ## KdV first
 
@@ -47,4 +47,4 @@ by the sine remainder. These estimates give explicit lower bounds on the divisio
 
 ## Publication assessment
 
-This is a short proposed theorem for an all-order paper. Additional targets include stability with optimal derivative loss, low regularity and a classification of diagonal ambiguities beyond transpose. Check overlap with the higher heat kernel expansion in [Iliev](https://arxiv.org/abs/2108.10857), the diagonal resolvent approach to [KdV](https://annals.math.princeton.edu/wp-content/uploads/annals-v190-n1-p04-s.pdf), and the existing arbitrary-order projector formulas in [Paper 0](../bsq_0_green_jacobi_inversion.tex). The spectral multiplicity question is separate. [Badanin and Korotyaev](https://arxiv.org/abs/1010.1223) treat periodic even-order operators with high-energy multiplicity two and examples with infinitely many open gaps. The excess flux channel in [VII](../bsq_7_odd_order.tex) has no even-order analogue. No priority claim.
+This is a short proposed theorem for an all-order paper. Additional targets include stability with optimal derivative loss, low regularity and a classification of diagonal ambiguities beyond transpose. Check overlap with the higher heat kernel expansion in [Iliev](https://arxiv.org/abs/2108.10857), the diagonal resolvent approach to [KdV](https://annals.math.princeton.edu/wp-content/uploads/annals-v190-n1-p04-s.pdf), and the existing arbitrary-order projector formulas in [Paper 0](../tex/bsq_0_green_jacobi_inversion.tex). The spectral multiplicity question is separate. [Badanin and Korotyaev](https://arxiv.org/abs/1010.1223) treat periodic even-order operators with high-energy multiplicity two and examples with infinitely many open gaps. The excess flux channel in [VII](../tex/bsq_7_odd_order.tex) has no even-order analogue. No priority claim.

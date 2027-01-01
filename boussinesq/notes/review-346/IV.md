@@ -1,6 +1,6 @@
 # IV · Interpolation of eigenfunction jets at finitely many sites
 
-[Theorem 2.7 and Proposition 2.8](../../bsq_4_scattering_embedded.tex) · [Half-interval argument](../review-345/IV.md) · [Moment questions](../review-347.md)
+[Theorem 2.7 and Proposition 2.8](../../tex/bsq_4_scattering_embedded.tex) · [Half-interval argument](../review-345/IV.md) · [Moment questions](../review-347.md)
 
 Fix finitely many distinct positive energies and sites $-a<x_1<\dots<x_m<0$. Normalize each left solution by its free decaying exponential on $x\le-a$. At each energy and site prescribe independently a **nonzero vector** $v$ with $2\Re(v_1\bar v_3)=|v_2|^2$. At zero in space prescribe a nonzero $(r,is,t)$ with real entries $r,s,t$ satisfying $2rt=s^2$, separately for each energy.
 

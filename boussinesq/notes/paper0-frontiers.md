@@ -1,8 +1,8 @@
 # Paper 0 beyond plane spectral curves
 
-Research draft for Ronnie Dickson · 21 December 2026 · Codex · [Exact calculations](../checks/check_space_345.py)
+Research draft for Ronnie Dickson · 21 December 2026 · Codex · [Exact calculations](../python/check_space_345.py)
 
-**Recommendation.** Start with [Question 1](../bsq_0_green_jacobi_inversion.pdf#page=53). The two features worth keeping together are a Green differential independent of the chosen plane projection and a family of smooth commuting triples tending locally to the rational operator of Sonia L. Rueda and Maria-Angeles Zurro. The formulas below are proposed proofs for independent review. They address the algebraic differential. Matching the published sigma normalizations is still open.
+**Recommendation.** Start with [Question 1](../papers/bsq_0_green_jacobi_inversion.pdf#page=53). The two features worth keeping together are a Green differential independent of the chosen plane projection and a family of smooth commuting triples tending locally to the rational operator of Sonia L. Rueda and Maria-Angeles Zurro. The formulas below are proposed proofs for independent review. They address the algebraic differential. Matching the published sigma normalizations is still open.
 
 ## 1. Replace the plane numerator by a trace pairing
 
@@ -17,7 +17,7 @@ There is a unique differential $\Omega_D$ vanishing along D, regular elsewhere a
 \]
 Here trace sums over the fibre. Indeed $b_i\Omega_D$ is regular at finite points, so its trace is regular even at branch values. In a coordinate $z-z_0=t^e$, summing over the e roots kills all negative powers in the quotient by dz. The pushed-forward differential therefore has polynomial coefficient in z. At infinity the quotient starts with $\zeta^{i-p+1}/p$. Its trace is therefore zero for $i<p-1$ and one for $i=p-1$. Thus the values of $\Omega_D/dz$ form the last column of the inverse evaluation matrix. Multiplication by h gives the second formula. Equality of differentials extends across ramification. This argument does not divide by a plane discriminant at a singular point of a projection.
 
-For any basis $h_i$ of the affine ring over $\mathbb C[z]$, with trace-dual basis $h_i^\vee$, the practical rule is $\Omega_D=dz\sum_i (J_{h_i})_{1p}h_i^\vee$. The same trace pairing constructs the other columns of the inverse evaluation matrix by prescribing all p trace values. The next target is to normalize their polar parts and extend [12.2–12.4](../bsq_0_green_jacobi_inversion.pdf#page=50) when the semigroup is nonsymmetric. Nonspeciality alone does not specify a sigma gauge.
+For any basis $h_i$ of the affine ring over $\mathbb C[z]$, with trace-dual basis $h_i^\vee$, the practical rule is $\Omega_D=dz\sum_i (J_{h_i})_{1p}h_i^\vee$. The same trace pairing constructs the other columns of the inverse evaluation matrix by prescribing all p trace values. The next target is to normalize their polar parts and extend [12.2–12.4](../papers/bsq_0_green_jacobi_inversion.pdf#page=50) when the semigroup is nonsymmetric. Nonspeciality alone does not specify a sigma gauge.
 
 ## 2. A smooth test with three generators
 
@@ -74,7 +74,7 @@ This is local in x. It provides no uniform assertion near $x=0$, global reality 
 
 **Proper orbit closures, Question 2.** A tractable target is a real two-torus with irrational spatial direction and a finite nonempty transverse intersection with smooth theta. In a local trivialization the restricted theta is a real coordinate pair. Since its spatial derivative is nonzero there, the absolute potential is comparable to inverse squared distance. For almost every starting phase the log of the running maximum divided by log T should have limsup 2. The upper bound follows by summing the measures of tubes of radius $2^{-n(1+\delta)}$ around length $2^n$ orbit segments. For the lower bound, on a circle section the first q iterates at a continued-fraction denominator q lie within $1/q$ of the corresponding rational grid, giving a hit within $2/q$. Bounded partial quotients also give the lower bound at all large scales. The substantive next task is an explicit higher-genus spectral curve realizing those hypotheses. A real component on which theta restricts to one real equation needs a different argument.
 
-**Degenerate spectral data.** Try the trace construction for a rank-one torsion-free module on a singular affine curve. The cusp above tests the residue condition directly. The key question is which local module replaces vanishing along D when the module fails to be locally free. Compare with [Paper 0, Proposition 4.5](../bsq_0_green_jacobi_inversion.tex) before claiming any extension. The pole order on the normalization alone loses the module information.
+**Degenerate spectral data.** Try the trace construction for a rank-one torsion-free module on a singular affine curve. The cusp above tests the residue condition directly. The key question is which local module replaces vanishing along D when the module fails to be locally free. Compare with [Paper 0, Proposition 4.5](../tex/bsq_0_green_jacobi_inversion.tex) before claiming any extension. The pole order on the normalization alone loses the module information.
 
 ## What to review first
 

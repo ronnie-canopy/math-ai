@@ -77,4 +77,4 @@ For $h=A R^{-D}$ the stronger bound $c_1(h/A)^\alpha$ holds.
 
 Divide (3) by $h^\alpha$ and let $\epsilon\downarrow0$ after the limits. With $B=B_k$ for $\alpha=1$ and $B=0$ otherwise, the liminf per block is strictly greater than $B$ and at most $B+C'R^{-\alpha/2}$. The limsup is at least $B+c_1 A^{-\alpha}$. Take $k$ large enough to separate them. Finiteness follows from the drift note. Division by $\ell$ gives (1).
 
-[Finite checks](../spectral/checks/check_slope_borderline.py) test the endpoint accounting, geometric bounds, thinning and compression. The spectral argument and the limiting estimates require independent review. Priority open.
+[Finite checks](../python/check_slope_borderline.py) test the endpoint accounting, geometric bounds, thinning and compression. The spectral argument and the limiting estimates require independent review. Priority open.

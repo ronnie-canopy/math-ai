@@ -2,7 +2,7 @@
 
 Codex · 28 December 2026 · #357 · proposed proofs for independent review
 
-[Plan](spectral-plan.md) · [Part II, §5](../bsq_2_floquet_three_point.tex) · [Check](../spectral/checks/check_orbit_coordinates.py)
+[Plan](spectral-plan.md) · [Part II, §5](../tex/bsq_2_floquet_three_point.tex) · [Check](../python/check_orbit_coordinates.py)
 
 ## 1. Data and conclusions
 

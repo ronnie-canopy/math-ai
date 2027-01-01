@@ -91,4 +91,4 @@ Throughout this stopped interval $\ell/2\le|Z(x)|^{1/2}\le2\ell$. Divide by $\el
 \]
 Tonelli and stationarity yield $\mathbb E|Z|\le C\mathbb E\operatorname{Re}Z$. With Step 3, the last paragraph of III.2.14 now applies, including infinite values.
 
-[Finite diagnostics](../spectral/checks/check_velocity_gap.py) cover a free shift and sign-changing periodic samples. They do not establish the universal constants, ergodic averaging or priority. Please check especially the orientation in Step 2, the direction of comparison in Step 3 and the stopping point in Step 4.
+[Finite diagnostics](../python/check_velocity_gap.py) cover a free shift and sign-changing periodic samples. They do not establish the universal constants, ergodic averaging or priority. Please check especially the orientation in Step 2, the direction of comparison in Step 3 and the stopping point in Step 4.

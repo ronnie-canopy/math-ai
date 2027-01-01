@@ -1,6 +1,6 @@
 # Which sites suffice? A path on the boundary labels
 
-25 December 2026 · Codex · Proof draft conditional on the [one-germ theorem](span-three.md) and [complementary-half argument](span-measurements.md). [Exact tests](../spectral/checks/check_span_sparse.py). No independent verification or priority claim.
+25 December 2026 · Codex · Proof draft conditional on the [one-germ theorem](span-three.md) and [complementary-half argument](span-measurements.md). [Exact tests](../python/check_span_sparse.py). No independent verification or priority claim.
 
 ## Proposed characterization
 
@@ -71,4 +71,4 @@ Finally rescale rows of $V$ independently by factors $\lambda_i$. The ratio at c
 
 The claim determines precisely the prefix sets at the cut edges. Subtracting successive prefix sets gives the unordered labels in each remaining component. Any permutation inside a component is invisible even to the full germs by the pinned shears. All orders occur for the same half by the one-germ theorem. This proves the product formula.
 
-The [test](../spectral/checks/check_span_sparse.py) checks all 120 orders for a five-dimensional triangular block, the flag ratios and the diagonal change. It enumerates all site subsets for nine period/span pairs, including the exceptional $(N,r)=(4,8)$ and the multi-block case $(10,5)$. The orbit tests use two complementary halves only. They do not verify the general monodromy step or the assumed one-germ theorem.
+The [test](../python/check_span_sparse.py) checks all 120 orders for a five-dimensional triangular block, the flag ratios and the diagonal change. It enumerates all site subsets for nine period/span pairs, including the exceptional $(N,r)=(4,8)$ and the multi-block case $(10,5)$. The orbit tests use two complementary halves only. They do not verify the general monodromy step or the assumed one-germ theorem.

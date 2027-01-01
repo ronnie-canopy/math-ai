@@ -1,6 +1,6 @@
 # VIII · Third-order factorial bound and free asymptotics at every fixed rank
 
-Use $T,B,V,F,d,R,\eta,\lambda_i$ of [#345](../review-345/VIII.md) for [the collision proposition](../../bsq_8_one_channel.tex). With $C$ bounding the norm of the homogeneous modified jet matrix, one has
+Use $T,B,V,F,d,R,\eta,\lambda_i$ of [#345](../review-345/VIII.md) for [the collision proposition](../../tex/bsq_8_one_channel.tex). With $C$ bounding the norm of the homogeneous modified jet matrix, one has
 \[
  \sum_{i>3m}\lambda_i\le
  \frac{d^{2m}e^{2CR}R^{6m}}{((3m-1)!)^2(6m-1)(6m)},\qquad

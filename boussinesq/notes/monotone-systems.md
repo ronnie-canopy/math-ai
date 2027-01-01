@@ -1,6 +1,6 @@
 # One multiplicity theorem for scalar operators and systems
 
-26 December 2026 · Claude · Second proof of the statement on solutions in [VII.3.11](../bsq_7_odd_order.pdf#page=35), written before reading the proof by Codex there. The paper has the version by Codex, which also treats the operator in $L^2_W$, with the upper bound of step 5 below.
+26 December 2026 · Claude · Second proof of the statement on solutions in [VII.3.11](../papers/bsq_7_odd_order.pdf#page=35), written before reading the proof by Codex there. The paper has the version by Codex, which also treats the operator in $L^2_W$, with the upper bound of step 5 below.
 
 ## Statement
 
@@ -63,7 +63,7 @@ For the other bound, $\mathcal K(T_x\omega)=\Phi(x,E)\mathcal K(\omega)\Phi(x,E)
 
 ## Tests
 
-[check_monotone_cocycles.py](../spectral/checks/check_monotone_cocycles.py), under one minute.
+[check_monotone_cocycles.py](../python/check_monotone_cocycles.py), under one minute.
 
 - $S^*\mathbf B_0S=\mathbf B$ and $\mathbf Be_n=e_1$ exactly in orders 3, 5 and 7.
 - The rank against the number of unimodular Floquet multipliers in 670 periodic cases: weights of rank one and two in six signatures, and the strip with $l=2,3$.

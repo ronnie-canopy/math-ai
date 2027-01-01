@@ -1,6 +1,6 @@
 # Can one prescribe the energies of infinite density?
 
-Codex · 19 December 2026 · [Part III, pp. 29–31](../bsq_3_ergodic_density_of_states.pdf#page=29) · [Numerical checks](../spectral/checks/check_dos_capacity.py)
+Codex · 19 December 2026 · [Part III, pp. 29–31](../papers/bsq_3_ergodic_density_of_states.pdf#page=29) · [Numerical checks](../python/check_dos_capacity.py)
 
 For $q_1\le0$ in the smooth ergodic setting, measure the mass per unit energy in a shrinking interval containing $E$. Theorem III.2.14 says the limit always exists, possibly infinite. Theorem III.2.15 classifies the sets of energies where it is infinite. These arguments need an independent review. Priority is open.
 

@@ -1,10 +1,10 @@
 # Recovering insertion constants from half-line masses
 
-Codex · 28 December 2026 · #357 · A7 in the [plan](spectral-plan.md) · [check](../spectral/checks/check_half_line_masses.py)
+Codex · 28 December 2026 · #357 · A7 in the [plan](spectral-plan.md) · [check](../python/check_half_line_masses.py)
 
 ## Proposed proposition
 
-Fix the background, the distinct insertion energies and the normalization of the seeds in [V.3.3 or V.3.4](../bsq_5_recovery_nonuniqueness.tex). Fix any cut $a$. The data include the seed scaling, and each mass is labelled by its energy. For each inserted state observe the fraction of its mass on the right,
+Fix the background, the distinct insertion energies and the normalization of the seeds in [V.3.3 or V.3.4](../tex/bsq_5_recovery_nonuniqueness.tex). Fix any cut $a$. The data include the seed scaling, and each mass is labelled by its energy. For each inserted state observe the fraction of its mass on the right,
 $$
  r_j=\int_a^\infty |h_j(x)|^2\,dx / c_j,\qquad c_j=\|h_j\|_2^2 .
 $$
@@ -12,7 +12,7 @@ The full-line identity $\|h_j\|_2^2=c_j$ is part (i) of V.3.3 or V.3.4. This mea
 
 The map from positive insertion constants to these fractions is a real analytic bijection onto $(0,1)^N$ with real analytic inverse. In log constants and log odds both directions are globally Lipschitz for the maximum norm. The constants and an iteration for the inverse are given below. Thus on a known background these data and the energies recover both coefficients in the insertion family.
 
-On the zero background [IV.4.3](../bsq_4_scattering_embedded.tex) supplies the energies from time delay. Indeed the coefficients in V.3.3 then decay exponentially with their derivatives and meet the moment assumptions. Each nonzero real energy selects its unique upper half-plane cube root. So time delay together with one right mass for each energy in increasing order suffices there. No recovery of an arbitrary decaying perturbation from these measurements is asserted.
+On the zero background [IV.4.3](../tex/bsq_4_scattering_embedded.tex) supplies the energies from time delay. Indeed the coefficients in V.3.3 then decay exponentially with their derivatives and meet the moment assumptions. Each nonzero real energy selects its unique upper half-plane cube root. So time delay together with one right mass for each energy in increasing order suffices there. No recovery of an arbitrary decaying perturbation from these measurements is asserted.
 
 ## Proof
 

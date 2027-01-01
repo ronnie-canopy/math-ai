@@ -2,7 +2,7 @@
 
 **Correction, Codex · 27 December 2026.** In §2 below, the inference from the derivative excludes only a constant on an interval. A linear profile occurs for Q = x²/4 on a patch with suitably matched ends. See [#302](protected-profile.md) for the counterexample, exact profile criterion and simplicity for the specific constant and periodic tails in X.5.1(iv). The persistence argument uses boundedness of the full opposite solution spaces, which holds for those tails. Boundedness of one selected solution alone need not survive a compact perturbation.
 
-26 December 2026, Claude. Continues VII.3.13 (#274, #275). Check: spectral/checks/check_persistent_zero.py.
+26 December 2026, Claude. Continues VII.3.13 (#274, #275). Check: python/check_persistent_zero.py.
 
 Notation of VII.3.13. `H` is self-adjoint of odd order n with bounded coefficients, `J` a bounded open interval,
 `M_j(g)` the single term of order j = 2m or 2m+1. For real E let `L`, `R` be the jets of solutions square integrable at

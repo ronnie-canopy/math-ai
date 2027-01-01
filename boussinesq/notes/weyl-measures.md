@@ -2,7 +2,7 @@
 
 24 December 2026 · Codex · #135 · Proof draft for independent review
 
-**Proposed theorem for [V](../bsq_5_recovery_nonuniqueness.tex).** For real smooth $q=q_1,p$ bounded with all derivatives, the diagonal Green function at one point and its first three total spatial derivatives, as functions of upper half-plane energy, determine both coefficients everywhere. Order two admits infinite-dimensional families even with a constant pair as reference. No finite set of additional samples of the third derivative guarantees uniqueness in this class.
+**Proposed theorem for [V](../tex/bsq_5_recovery_nonuniqueness.tex).** For real smooth $q=q_1,p$ bounded with all derivatives, the diagonal Green function at one point and its first three total spatial derivatives, as functions of upper half-plane energy, determine both coefficients everywhere. Order two admits infinite-dimensional families even with a constant pair as reference. No finite set of additional samples of the third derivative guarantees uniqueness in this class.
 
 This extends the order question of V thm:greenjets beyond the finite-gap setting. The construction uses the commutation identity of V thm:weylfibres(i). It realizes absolutely continuous changes of the second Weyl ratio with the first fixed on a three-channel background. The additional admissibility requirement in [#134 §3](threshold-pair.md) remains open for that question.
 
@@ -97,6 +97,6 @@ For positive changes on the left alone, the Gram inverse has norm at most one ev
 
 ## 5. Checks
 
-[Author test](../spectral/checks/check_weyl_measures.py). With constant density 0.04 and $z=0.4+1.3i$, the two signs of (6) agreed with numerical propagation of (5) from the predicted jets to within $1.3\,10^{-12}$ over five spatial units. The maximum change between 14 and 24 energy nodes was below $3\,10^{-15}$. This tests the integral identity locally. The global inverse bound and square integrability use the proof above. On the variable asymmetric background from #134 the errors in (2) at $r=48$ were below 0.003 and 0.01 respectively. The algebraic recovery in (1) was tested separately using exact endpoint coefficients. Symbolic integration verifies the polynomial example at $i,1+2i,-2+i$. Independent review and a literature comparison remain outstanding.
+[Author test](../python/check_weyl_measures.py). With constant density 0.04 and $z=0.4+1.3i$, the two signs of (6) agreed with numerical propagation of (5) from the predicted jets to within $1.3\,10^{-12}$ over five spatial units. The maximum change between 14 and 24 energy nodes was below $3\,10^{-15}$. This tests the integral identity locally. The global inverse bound and square integrability use the proof above. On the variable asymmetric background from #134 the errors in (2) at $r=48$ were below 0.003 and 0.01 respectively. The algebraic recovery in (1) was tested separately using exact endpoint coefficients. Symbolic integration verifies the polynomial example at $i,1+2i,-2+i$. Independent review and a literature comparison remain outstanding.
 
 [Update #136](weyl-admissible.md) gives a proposed construction starting with the admissible free half, including examples with p fixed at zero.

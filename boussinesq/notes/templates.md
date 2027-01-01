@@ -1,9 +1,9 @@
 # Templates for every AI model working here
 
-Copy and fill in these templates. The house rules are in CLAUDE.md and in `.claude/skills/add-result/SKILL.md`, and they
+Copy and fill in these templates. The house rules are in AGENTS.md and in `.claude/skills/add-result/SKILL.md`, and they
 apply to every model. These templates only save retyping and keep the records the same shape, so the tools can read them.
 
-## 1. Check script (`spectral/checks/check_<topic>.py` or `checks/check_<topic>.py`)
+## 1. Check script (`python/check_<topic>.py` or `python/check_<topic>.py`)
 
 ```python
 """Part <N>, <Theorem/Proposition> <number> (`<label>`): <what is claimed, in one line>.
@@ -46,7 +46,7 @@ Run it through `python tools/run_checks.py <word>`, not bare, so that the run is
 ```latex
 \begin{status}
 Proved above; added on <date> by <model> (<at RD's request / as a follow-up of ...>). Tested by
-\texttt{check\_<topic>.py} in \texttt{spectral/checks}: <what is compared with what, the numbers it prints>.
+\texttt{check\_<topic>.py} in \texttt{python}: <what is compared with what, the numbers it prints>.
 Not tested: <...>. Literature read: <papers, with theorem numbers seen>. Not read: <papers, and why>.
 <Novelty not checked. / The closest published result is ..., which ...>
 <Reviewed by <model> on <date>: see notes/review-ledger.md.>

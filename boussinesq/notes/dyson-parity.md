@@ -1,6 +1,6 @@
 # Matching finite observations and every local spectral moment
 
-26 December 2026 路 Codex 路 #237 路 proposed consequence of [VII.4.14](../bsq_7_odd_order.pdf#page=41)
+26 December 2026 路 Codex 路 #237 路 proposed consequence of [VII.4.14](../papers/bsq_7_odd_order.pdf#page=41)
 
 For each fixed $d$ the parity construction gives a family of stationary mixing cell processes on the **same three smooth cells**. The law on any $d$ sites is common to the family. The expected spectral mass per unit length can have any positive coefficient of $1/\log^2(1/h)$, or be comparable to $h$. The following distinction is useful. The observations can be arbitrarily far apart but $d$ must be fixed before constructing the family. Equality of all finite-dimensional laws at once would identify the process.
 
@@ -33,4 +33,4 @@ Indeed $R\Pi_h-K RH\Pi_h$ takes values in $V$ and the forcing term has Hilbert鈥
 \]
 The error is negligible in both regimes. For each $j$ and integer $k\ge0$, $H^k f_j$ is still smooth and supported inside the cell. Its value depends only on the cell type. Thus all even moments are finite and all moments are common by the spectral theorem and equality of the one-cell laws. In fact for tests in any $d$ fixed open cells the joint law of their entire sequences of moments agrees. This proof does not require the moment problem to be determinate.
 
-[Exact checks and integration](../spectral/checks/check_dyson_parity.py) cover the word probabilities, corrected variance and compressed transfer. The finite-measure consequence needs independent review. No priority claim.
+[Exact checks and integration](../python/check_dyson_parity.py) cover the word probabilities, corrected variance and compressed transfer. The finite-measure consequence needs independent review. No priority claim.

@@ -1,6 +1,6 @@
 # The period-two count for all spans
 
-25 December 2026 · Codex · Draft for review · [Theorem 7.1](../discrete_3_banded_return_germs.pdf#page=14) · [Trace checker](../spectral/checks/check_span_eight.py)
+25 December 2026 · Codex · Draft for review · [Theorem 7.1](../papers/discrete_3_banded_return_germs.pdf#page=14) · [Trace checker](../python/check_span_eight.py)
 
 The pattern in [spans 2–5](span-degree.md) and [spans 6–7](span-volume.md) follows from two trace identities. For generic complex labelled arrays, $N=2$, $r\ge2$, the number sharing the first $2r+2$ nonconstant moments is
 \[

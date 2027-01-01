@@ -66,7 +66,7 @@ is a dense $G_\delta$ by completeness and periodic approximation. Every member a
 
 **Sources and scope.** [Avila, You and Zhou, §3, Proposition 3.1 and Lemma 3.2, (3.10)](https://arxiv.org/pdf/1512.03124#page=9) already combine one-period approximation with $M+M^{-1}=(\operatorname{tr}M)I$ for the almost Mathieu operator. The cubic argument replaces that identity by a mixed-minor estimate for flux-preserving transfers. Priority of this extension is open. [Damanik's Gordon survey](https://arxiv.org/abs/math-ph/9912005) motivates the polynomial argument. [Jitomirskaya and Kachkovskiy, Theorem 1.1](https://arxiv.org/pdf/2408.16935#page=3) treat rough quasiperiodic sampling with an almost-every-phase conclusion. [Liu, Theorem 1.1](https://arxiv.org/pdf/2501.03157#page=3) gives the one-exponent threshold for scalar discrete Schrödinger equations. [Damanik, Fillman and Lukić, Theorem 1.1](https://arxiv.org/pdf/1508.04696#page=1) give the continuum limit-periodic comparison. Their conclusion about zero-measure spectrum does not carry over to odd order. A search for higher-rank Gordon lemmas did not settle priority for the mixed-minor argument.
 
-[Check](../spectral/checks/check_gordon.py). Exact determinant-one noncommuting examples in dimensions three and five. Independent ODE propagation and quadrature at $E=-3,0,2$ gave maximum absolute defect below $2\cdot10^{-14}$ for the inhomogeneous polynomial identity. These finite tests do not verify the asymptotic theorem.
+[Check](../python/check_gordon.py). Exact determinant-one noncommuting examples in dimensions three and five. Independent ODE propagation and quadrature at $E=-3,0,2$ gave maximum absolute defect below $2\cdot10^{-14}$ for the inhomogeneous polynomial identity. These finite tests do not verify the asymptotic theorem.
 
 ## 2. A phase acceleration test for one-channel spectrum
 
@@ -92,7 +92,7 @@ for any positive $h$ inside the strip. This is a criterion on true exponents. Fi
 
 ## 3. A quantitative remainder in Part VI
 
-For the almost Mathieu operator $J$ with $0<|\lambda|<1$ and Diophantine irrational $\alpha$, keep the notation of [VI.9.3](../bsq_6_ballistic_transport.tex):
+For the almost Mathieu operator $J$ with $0<|\lambda|<1$ and Diophantine irrational $\alpha$, keep the notation of [VI.9.3](../tex/bsq_6_ballistic_transport.tex):
 \[
    Y_\theta(t)=U_t^* X U_t-X-t\mathcal V_\theta .
 \]
@@ -131,7 +131,7 @@ By Cauchy–Schwarz,
 \]
 The masses are spacings of the ordered points $0,\{\alpha\},\ldots,\{N\alpha\},1$. Take the largest convergent denominator $q\le N$ and its successor $q'>N$. The first $q$ rotation points starting at zero are within $1/q'$ of a permuted grid of spacing $1/q$. Hence $\max_i m_i\le3/q$. Also $c q^{-\tau}\le\|q\alpha\|<1/q'$, so $q>(cN)^{1/\tau}$. Taking $T=e^{2a q}$ along convergents gives the subsequence claim. All constants can depend on the fixed coupling and frequency.
 
-[Arithmetic check](../spectral/checks/check_gap_spread.py) covers 53 finite rational rotation partitions and the two weighted inequalities. The existing [current check](../spectral/checks/check_current_rates.py) tests the projection estimates. Neither computes the infinite-volume asymptotics.
+[Arithmetic check](../python/check_gap_spread.py) covers 53 finite rational rotation partitions and the two weighted inequalities. The existing [current check](../python/check_current_rates.py) tests the projection estimates. Neither computes the infinite-volume asymptotics.
 
 **Qualitative extension.** [Ge, Jitomirskaya and You, Theorem 1.1 and Remark 1.2](https://arxiv.org/pdf/2609.15812#page=4) prove Cantor spectrum for Type I at irrational frequency and explicitly supersede the earlier even trigonometric result. Whenever the all-phase absolute continuity hypothesis of VI.9.2 also holds, VI.9.3 therefore gives its qualitative divergences. Type I alone does not supply that hypothesis or the preceding quantitative gap sizes.
 

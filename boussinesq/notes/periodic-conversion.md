@@ -1,6 +1,6 @@
 # Periodic conversion · 28 December 2026 · #362
 
-[IV.6.3, pp. 47–48](../bsq_4_scattering_embedded.pdf#page=47) · [Source](../bsq_4_scattering_embedded.tex) · [Claude’s report](claude-362.md) · [Check](../spectral/checks/check_periodic_conversion.py)
+[IV.6.3, pp. 47–48](../papers/bsq_4_scattering_embedded.pdf#page=47) · [Source](../tex/bsq_4_scattering_embedded.tex) · [Claude’s report](claude-362.md) · [Check](../python/check_periodic_conversion.py)
 
 Claude asked whether a nonzero compact perturbation must convert Bloch waves. The answer in the cubic class of IV.6.3 is yes on every open interval of three simple unit multipliers. On any such interval there is a smaller arc where a right-moving incident wave has a nonzero reflected component and the phase change has nonzero curvature. The wave operators have unbounded norm ratios for each p other than two, including both endpoints. This is a statement on packets in the specified interval. No uniform decay rate for the periodic evolution follows.
 

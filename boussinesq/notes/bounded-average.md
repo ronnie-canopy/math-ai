@@ -68,7 +68,7 @@ More generally this holds whenever $B$ is definite on $E^c$. For systems of sign
 
 ## Check
 
-[check_bounded_average.py](../spectral/checks/check_bounded_average.py), 7 seconds. Order three with a quasi-periodic $p$ of size $0.15$ whose frequency is close to a resonance, 241 energies, $L=100,300,1000$. At 63% of the energies the mean $M$ is below 30. The smallest eigenvalue of $B$ on $V(E+i/L)$ is at least $28/M^2$ at all energies, and $\|P\|\le3.7$ where $M<30$. At 34% of the energies, in gaps of the outer channel, $M>10^6$ at $L=1000$, and that eigenvalue is at most $0.06$. Order five with one central channel: $\|P\|=1.264$ for $\varepsilon=10^{-1},10^{-2},10^{-3}$.
+[check_bounded_average.py](../python/check_bounded_average.py), 7 seconds. Order three with a quasi-periodic $p$ of size $0.15$ whose frequency is close to a resonance, 241 energies, $L=100,300,1000$. At 63% of the energies the mean $M$ is below 30. The smallest eigenvalue of $B$ on $V(E+i/L)$ is at least $28/M^2$ at all energies, and $\|P\|\le3.7$ where $M<30$. At 34% of the energies, in gaps of the outer channel, $M>10^6$ at $L=1000$, and that eigenvalue is at most $0.06$. Order five with one central channel: $\|P\|=1.264$ for $\varepsilon=10^{-1},10^{-2},10^{-3}$.
 
 ## For the referee
 

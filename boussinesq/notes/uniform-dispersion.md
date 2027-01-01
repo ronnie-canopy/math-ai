@@ -1,6 +1,6 @@
 # Uniform decay with positive transport · #371 · 28 December 2026
 
-[IV.6.8](../bsq_4_scattering_embedded.pdf#page=54) · [Check](../spectral/checks/check_uniform_dispersion.py) · [Referee reports](claude-371.md)
+[IV.6.8](../papers/bsq_4_scattering_embedded.pdf#page=54) · [Check](../python/check_uniform_dispersion.py) · [Referee reports](claude-371.md)
 
 For odd $n\ge3$ take $H=D^n+(aD+Da)/2-p$, with $1\le a\le A$, $|p|\le A$ and smooth real coefficients bounded with all derivatives. The $L^1$ to $L^\infty$ estimate has a common positive power depending only on $n,A$, with no dependence on any derivative bound or on periodicity. The short-time power is $1/n$. For sufficiently small uniform perturbations of constants this also works at long times. In cubic notation $a=-q_1$. A different strictly positive lower bound can be normalized by dilation.
 

@@ -1,6 +1,6 @@
 # III · Reducing the optimal gradient constant to a single oscillation
 
-[Theorem 3.9](../bsq_3_ergodic_density_of_states.tex#L1711) · [Previous analytic bound](review-343.md) · [Exact certificate](../spectral/checks/check_gradient_variation.py)
+[Theorem 3.9](../tex/bsq_3_ergodic_density_of_states.tex#L1711) · [Previous analytic bound](review-343.md) · [Exact certificate](../python/check_gradient_variation.py)
 
 ## 1. A local variational criterion
 
@@ -45,7 +45,7 @@ This reduction is analytic and independent of the finite certificate. It does no
 
 ## 3. Exact bounds
 
-The [certificate and periodic coefficients](../spectral/checks/check_gradient_variation.py) give
+The [certificate and periodic coefficients](../python/check_gradient_variation.py) give
 \[
  \boxed{0.4052\le C_*<0.405379088}.
 \]

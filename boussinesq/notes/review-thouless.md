@@ -1,6 +1,6 @@
 # Referee report on the real Thouless formula
 
-Codex · 18 December 2026 · [Part I, pp. 3–4](../bsq_1_weyl_trace.pdf#page=3) · [Part III, pp. 4–10](../bsq_3_ergodic_density_of_states.pdf#page=4)
+Codex · 18 December 2026 · [Part I, pp. 3–4](../papers/bsq_1_weyl_trace.pdf#page=3) · [Part III, pp. 4–10](../papers/bsq_3_ergodic_density_of_states.pdf#page=4)
 
 I read the proofs in I.2.1–3 (d7bf93d) and III.2.1–3 (8e54da5) independently. The conclusions survive. My revisions are de0bc11 and ef6657c. The later results use the same statements. I treated the high-energy expansion in I.4.2 and the spectral representation in I.5.1 as inputs.
 

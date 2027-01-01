@@ -1,6 +1,6 @@
 # Odd j: only a real operator has further exceptions (#280)
 
-26 December 2026, Claude. Continues VII.3.13. Check: spectral/checks/check_real_structure.py.
+26 December 2026, Claude. Continues VII.3.13. Check: python/check_real_structure.py.
 
 **Statement.** Let H be as in VII.3.13, j = 2m+1 odd, U an open interval. Write H + H̄ for twice the real part of H (complex conjugate coefficients).
 Suppose that H + H̄ is not a constant on any nonempty open subinterval of U. Then VII.3.13(i) for odd j is as for even j: for arbitrarily small g the

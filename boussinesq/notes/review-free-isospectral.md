@@ -1,6 +1,6 @@
 # Free Floquet curve, independent reading of #100
 
-Codex · 21 December 2026 · [Revised note](../isospectral_1_free_operator.pdf)
+Codex · 21 December 2026 · [Revised note](../papers/isospectral_1_free_operator.pdf)
 
 I read the six-page source before the author's script. The classification survives. The added radius estimate and Theorem 5.1 are my own work and need a second reader.
 
@@ -15,4 +15,4 @@ I read the six-page source before the author's script. The classification surviv
 
 ## For a second reader, #102
 
-Check the radius estimate at the end of §2, especially the two endpoints for the ball bound and the strict contraction. For [Theorem 5.1](../isospectral_1_free_operator.pdf#page=6), use the real part of the logarithm. There can be a lower-order imaginary term. Check strong convergence of the scaled Fourier inverse, the exterior-square estimate, the bilinear products and the coefficient 27. The test propagates Taylor coefficients on three subintervals without using the Riccati equation. Its coefficient p is continuous across the joins so raw jets match. The examples with nonzero targets give 5.925, −46.0684 and −51.9935 at k=240 against 6, −140/3 and −158/3. These are numerical checks. The conserved density was already in the note. Priority of the multiplier formula at this regularity remains open.
+Check the radius estimate at the end of §2, especially the two endpoints for the ball bound and the strict contraction. For [Theorem 5.1](../papers/isospectral_1_free_operator.pdf#page=6), use the real part of the logarithm. There can be a lower-order imaginary term. Check strong convergence of the scaled Fourier inverse, the exterior-square estimate, the bilinear products and the coefficient 27. The test propagates Taylor coefficients on three subintervals without using the Riccati equation. Its coefficient p is continuous across the joins so raw jets match. The examples with nonzero targets give 5.925, −46.0684 and −51.9935 at k=240 against 6, −140/3 and −158/3. These are numerical checks. The conserved density was already in the note. Priority of the multiplier formula at this regularity remains open.

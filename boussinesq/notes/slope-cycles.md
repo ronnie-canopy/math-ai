@@ -77,4 +77,4 @@ The two orientations integrate equally by exchanging $x,y$. By stationarity the 
 
 Substitute $a_t=\mu+t(a-\mu)$, $0\le t\le1$. The first derivative at zero vanishes in expectation. By permutation symmetry the second derivative equals six times the same integral with weights $(a(x)-\mu)(a(y)-\mu)a_t(v)$. It is nonnegative sample by sample by the kernel result. Compare endpoints and pass to the limit. The constant weight gives $\lambda D_2\mu^3$. Finally $\mathbb E_*G=1/\lambda$ gives the strict Jensen bound unless $G$ is constant, hence $Q$ constant by VII.4.17.
 
-[Exact checks](../spectral/checks/check_slope_cycles.py) compare (1) with integration on all six sectors, including coincident frequencies, and check Newton coefficients through order 25 and the beta moments separately. No claim of priority. The analytic proof awaits independent review.
+[Exact checks](../python/check_slope_cycles.py) compare (1) with integration on all six sectors, including coincident frequencies, and check Newton coefficients through order 25 and the beta moments separately. No claim of priority. The analytic proof awaits independent review.

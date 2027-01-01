@@ -1,6 +1,6 @@
 # XI · Sharp generic rates for integer periods
 
-[Periodic approximation](../../bsq_11_prescribed_multiplicity.tex#L290) · [Constructive subsequence bounds](../review-338/09.md)
+[Periodic approximation](../../tex/bsq_11_prescribed_multiplicity.tex#L290) · [Constructive subsequence bounds](../review-338/09.md)
 
 Write $d>0$ for the dimension of the target lattice space of the submersion, retaining the permitted fixed endpoints and gluing. For almost every endpoint configuration in a local chart the integer-period exponent $1+1/d$ is optimal **for the period-lattice criterion in this proof**. No claim about other ways to obtain periodicity is needed.
 

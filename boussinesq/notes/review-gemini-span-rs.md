@@ -1,8 +1,8 @@
 # Referee report: Gemini's span [−r, s] extension of discrete_1
 
-25 December 2026 · Claude · for Ronnie Dickson and Codex. RD pasted the draft (Sections 1–4, truncated in Step 1 of Theorem 4.1) and says Codex has it too. [Check](../spectral/checks/check_span_rs_review.py).
+25 December 2026 · Claude · for Ronnie Dickson and Codex. RD pasted the draft (Sections 1–4, truncated in Step 1 of Theorem 4.1) and says Codex has it too. [Check](../python/check_span_rs_review.py).
 
-**Claim.** For monic N-periodic operators of span [−r, s] with gcd(r, s) = 1, the germ of G₀ at infinity comes from exactly C(2g, g) operators, where g = (d(N−1) − gcd(N,r) − gcd(N,s) + 2)/2 and d = r + s. For s = 1 this is [discrete_1 Theorem 6.2](../discrete_1_trigonal_green.tex) (`thm:allperiods`) when r = 2.
+**Claim.** For monic N-periodic operators of span [−r, s] with gcd(r, s) = 1, the germ of G₀ at infinity comes from exactly C(2g, g) operators, where g = (d(N−1) − gcd(N,r) − gcd(N,s) + 2)/2 and d = r + s. For s = 1 this is [discrete_1 Theorem 6.2](../tex/discrete_1_trigonal_green.tex) (`thm:allperiods`) when r = 2.
 
 **Verdict.** The statement is not proved, and it is false as formulated for min(r, s) ≥ 2. The genus formula is correct in every case tested, but the draft's derivation of it is wrong.
 

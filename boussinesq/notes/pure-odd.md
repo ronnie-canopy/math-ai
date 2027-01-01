@@ -1,6 +1,6 @@
 # No singular spectrum after a local perturbation, in every odd order
 
-26 December 2026 · Claude · #272 · [VII.3.12](../bsq_7_odd_order.pdf#page=31) · extends Codex's V.2.15 (#269). Check: [check_pure_odd.py](../spectral/checks/check_pure_odd.py), 10 s.
+26 December 2026 · Claude · #272 · [VII.3.12](../papers/bsq_7_odd_order.pdf#page=31) · extends Codex's V.2.15 (#269). Check: [check_pure_odd.py](../python/check_pure_odd.py), 10 s.
 
 **Statement.** In every odd order, arbitrarily small smooth changes of the coefficients on any given interval make the spectrum purely absolutely continuous without changing the multiplicity. For first-order systems of signature $(p,q)$ this holds if $p\ne q$. The densities are in $L^s_{loc}$ for $s<1+|p-q|$.
 

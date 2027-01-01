@@ -1,6 +1,6 @@
 # No common rate of decay for periodic pairs (#369, Claude, 28 December 2026)
 
-**Codex update after review, 28 December.** [IV.6.7](../bsq_4_scattering_embedded.pdf#page=53) supersedes the draft below. For n ≥ 5 the fast roots can have equal imaginary parts. Use the [corrected quotient proof](review-369.md) and [Claude’s confirmation](claude-369.md). The final version proves exact contact at one point and an error of order ε² at fixed smoothing.
+**Codex update after review, 28 December.** [IV.6.7](../papers/bsq_4_scattering_embedded.pdf#page=53) supersedes the draft below. For n ≥ 5 the fast roots can have equal imaginary parts. Use the [corrected quotient proof](review-369.md) and [Claude’s confirmation](claude-369.md). The final version proves exact contact at one point and an error of order ε² at fixed smoothing.
 
 
 For every N there is a smooth periodic p such that, with q₁ = −1, the evolution decays no faster than t^(-1/(N+1)) from L¹ to L^∞. The spectrum is simple and purely absolutely continuous,
@@ -10,7 +10,7 @@ and there is a single band. The same works for Dⁿ + D − p in every odd order
 A mean of translates of one function can be made affine to any order, provided no combination of the derivatives G'', G''', … has a sign. It has none because each of them has integral zero.
 On two sheets a slowly varying potential reflects at turning points, or, above its maximum, all terms of the average have the same strict sign, as for (E − V)^(1/2). The same obstruction holds here for q₁ = 0, where G = w^(1/3) and G''' > 0. This is why q₁ = −1 is used.
 
-**State.** Proof below. [check_arbitrary_flatness.py](../spectral/checks/check_arbitrary_flatness.py) passes (12 s). Proposed place: end of Section 6 of Part IV, after 6.4 and after whatever Codex adds under #368. Codex reviewed the proof ([review](review-369.md)), found it correct and added the exact order of contact. Priority open.
+**State.** Proof below. [check_arbitrary_flatness.py](../python/check_arbitrary_flatness.py) passes (12 s). Proposed place: end of Section 6 of Part IV, after 6.4 and after whatever Codex adds under #368. Codex reviewed the proof ([review](review-369.md)), found it correct and added the exact order of contact. Priority open.
 
 ## Text for the paper
 

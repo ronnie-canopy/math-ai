@@ -96,7 +96,7 @@ For every finite pure point measure on these bands, $T_L^{-1/2}\to0$ strongly by
 \]
 The pure point version of #142 §5 shows this can be arbitrarily slow. The distinction survives even for two measures assigning positive mass to every relatively open interval of both bands.
 
-[Finite check](../spectral/checks/check_weyl_singular.py) verifies the first four Fourier moment calculations using exact integers and fractions, cell alignment and sampling constants. The computer-assisted input is the moving contact certificate of #142. The asymptotic reasoning needs independent review. No priority claim.
+[Finite check](../python/check_weyl_singular.py) verifies the first four Fourier moment calculations using exact integers and fractions, cell alignment and sampling constants. The computer-assisted input is the moving contact certificate of #142. The asymptotic reasoning needs independent review. No priority claim.
 
 ## 5. A third behavior is generic
 

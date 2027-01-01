@@ -39,4 +39,4 @@ There are $K-1+g$ unit decreases of $q$, by its total variation $2g+n-1$ and net
 
 The total is $1+(K-1+g)-(K-1+2h)=g+1-2h$. For instance at order five the levels $1,5,1,5,1,5,1,5,1$ have genus six and allow $1,3,5,7$ circles.
 
-[Exact checks](../spectral/checks/check_profile_range.py) reconstruct components from the resulting matchings independently of the permutation updates. They cover 5,664 constructions through order 18 and compare the full support with exhaustive enumeration for 41 small saturated profiles. The analytic realization and necessity depend on VII and #263. Priority remains open.
+[Exact checks](../python/check_profile_range.py) reconstruct components from the resulting matchings independently of the permutation updates. They cover 5,664 constructions through order 18 and compare the full support with exhaustive enumeration for 41 small saturated profiles. The analytic realization and necessity depend on VII and #263. Priority remains open.

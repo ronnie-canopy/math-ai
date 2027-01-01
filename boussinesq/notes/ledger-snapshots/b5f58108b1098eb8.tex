@@ -1,0 +1,41 @@
+% christoffel_2_local.tex Proposition 2.3 prop:height
+Let $\nu_n\to\nu$ weakly as $n\to\infty$ in $N$. Then $\nu=\rho\,dx$ in the interior of $I'$ with $\rho$ positive and real analytic. For every compact interval $H$ in the interior of $I'$ there is a constant $C$ such that for all $a\ge1$ and $b\ge1$
+\begin{equation}\label{eq:height}
+ \limsup_{n\to\infty,\ n\in N}\ \sup_{x\in H,\ m(x)\le b}\ \Bigl|\frac1{2\pi a}\log\frac{k_n(x+ia/n)}n-\rho(x)\Bigr|\le C\,\frac{b+\log a}a .
+\end{equation}
+
+By \eqref{eq:bounds} and \eqref{eq:pot} at a fixed point $z$, the numbers $\frac1n\log\|P_{n-1}\|$ are bounded below. They are bounded above since $\|P_{n-1}\|\le(2T)^{n-1}\mu(\R)^{1/2}$. Every infinite subset of $N$ contains a further one along which they converge, to $\kappa$ say. Since $\rho$ is determined by $\nu$, it suffices to
+prove the proposition along this subset. There
+\begin{equation}\label{eq:U}
+ h_n\to U,\qquad U(z)=\int\log|z-t|\,d\nu(t)-\kappa ,
+\end{equation}
+locally uniformly in the upper half-plane. Choose compact intervals $H\subset I_1\subset I\subset I'$, each in the interior of the next, such that $m$ is finite at the ends of $I_1$ and of $I$, and let $Q_n=\{x+iy:x\in I,\ 1/n<y<1\}$.
+
+\emph{Step 1. Comparison with a harmonic function.} Let $H_n$ be the harmonic function in $Q_n$ with boundary values $h_n$. Then $H_n-h_n$ is the integral of $\frac1{2\pi}\Delta h_n$ against the Green function of $Q_n$, which is at most that of the half-plane $y>1/n$. The
+integral of the latter over a horizontal line at height $y$, with pole at height $y_0$, is at most $2\pi\min(y,y_0)$. By Lemma~\ref{lem:formula},
+\begin{equation}\label{eq:green}
+ 0\le H_n(x_0+iy_0)-h_n(x_0+iy_0)\le\int_{1/n}^\infty\min(y,y_0)\,\frac{dy}{2ny^2}=\frac{1+\log(ny_0)}{2n} .
+\end{equation}
+
+\emph{Step 2. The limit on $J$.} By \eqref{eq:bounds} at the points $s$ with $m(s)<\infty$ we have $U(s+iy)\ge0$ for almost all $s\in I$, hence for all $s\in I$, $0<y\le1$. We claim that for $x\in I_1$ and $1/n\le y\le1$
+\begin{equation}\label{eq:barrier}
+ H_n(x+iy)\le Cy+\frac{C+C(P_y*\ell)(x)}n .
+\end{equation}
+On the upper side of $Q_n$ the $h_n$ are bounded by \eqref{eq:U}, and on the vertical sides by \eqref{eq:bounds}, since $m$ is finite at the ends of $I$. These three sides contribute at most $Cy$. To see this at the point $x_0+iy$, compare with a multiple of the harmonic function $(x-x_0)^2-y^2+2y$, which is nonnegative on $Q_n$, at least a positive
+constant on these sides, and at most $2y$ for $x=x_0$. On the lower side harmonic measure is at most that of the half-plane $y>1/n$, which is $P_{y-1/n}(x-s)\,ds$. Insert \eqref{eq:bounds} at the height $1/n$ and use $P_{y-1/n}*P_{1/n}=P_y$.
+
+Now fix $z$ with real part in $I_1$ and $0<y<1$, and let $n\to\infty$. Since $h_n\le H_n$, we get $0\le U(z)\le Cy$. Thus $U$ extends continuously by $0$ to $I_1$, and by the reflection principle it extends harmonically across the interior of $I_1$. Put
+$\rho(x)=\frac1\pi\partial_yU(x)$ there. This is real analytic. The function $U$ does not vanish identically, because it is unbounded at infinity. So it is positive in the upper half-plane near $I_1$, and $\rho>0$ by Hopf's lemma. The potential
+$\int\log|z-t|\,d\nu(t)$ is symmetric in $y$ and equals $U+\kappa$ for $y>0$. Its distributional Laplacian is $2\pi\nu$, and near interior points of $I_1$ it is $2\partial_yU(x)\,dx$ on the line. Hence $\nu=\rho\,dx$ there. The interval $I_1$ can be chosen to contain any given interior point of $I'$ in its interior.
+
+\emph{Step 3. Down to the height $a/n$.} Consider $H_n-U$ on $\{x+iy:x\in I_1,\ 1/n<y<1/2\}$. Let $\eps_n$ be the supremum of its absolute value on the upper side and the vertical sides. Above any fixed height, \eqref{eq:green} and \eqref{eq:U} give uniform convergence to
+$0$ on these sides. At the ends of $I_1$, below the height $\delta$, we have $|H_n-U|\le C/n+C\delta$ by \eqref{eq:barrier}, by $H_n\ge h_n$ and by \eqref{eq:bounds}. So $\eps_n\to0$, and by the same comparison as in Step 2 these sides contribute at most $C\eps_ny$ at $x+iy$, $x\in H$. On the lower side $H_n=h_n$ and $0\le U\le C/n$.
+By \eqref{eq:bounds} at the height $1/n$ and by Jensen's inequality for the concave function $u\mapsto\log(1+u)$, the lower side contributes at most
+\[
+ \frac Cn\bigl(1+(P_y*\ell)(x)+\log(1+(P_y*\mu)(x))\bigr)\le\frac Cn\bigl(1+m(x)\bigr) .
+\]
+Take $y=a/n$ and $m(x)\le b$. Since $U(x+ia/n)=\pi\rho(x)a/n+O(a^2/n^2)$ uniformly on $H$, we obtain with \eqref{eq:green}
+\[
+ \Bigl|h_n(x+ia/n)-\frac{\pi\rho(x)a}n\Bigr|\le C\,\frac{b+\log a}n+\frac{C\eps_na}n+\frac{Ca^2}{n^2} .
+\]
+Multiply by $n/(\pi a)$ and let $n\to\infty$.

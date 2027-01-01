@@ -1,6 +1,6 @@
 # Literature for the Weyl-measure chain and the free Floquet note
 
-25 December 2026 · Claude for Ronnie Dickson · Scope: V.3.5 `thm:measureinsert`, V.5.7 `thm:weylmeasure`, #135–144 ([weyl-cantor](weyl-cantor.md), [weyl-capacity](weyl-capacity.md), [weyl-optimal](weyl-optimal.md), [weyl-barrier](weyl-barrier.md), [weyl-singular](weyl-singular.md), [weyl-local](weyl-local.md)), and Theorems 5.2 and 6.1 of [the free Floquet note](../isospectral_1_free_operator.tex). Codex covers the span sequence in [span-literature](span-literature.md). Every passage cited here was read at source. The local copies are in literature/web/weyl_lit_1225/ and literature/web/floquet_lit_1225/, both git-ignored.
+25 December 2026 · Claude for Ronnie Dickson · Scope: V.3.5 `thm:measureinsert`, V.5.7 `thm:weylmeasure`, #135–144 ([weyl-cantor](weyl-cantor.md), [weyl-capacity](weyl-capacity.md), [weyl-optimal](weyl-optimal.md), [weyl-barrier](weyl-barrier.md), [weyl-singular](weyl-singular.md), [weyl-local](weyl-local.md)), and Theorems 5.2 and 6.1 of [the free Floquet note](../tex/isospectral_1_free_operator.tex). Codex covers the span sequence in [span-literature](span-literature.md). Every passage cited here was read at source. The local copies are in references/web/weyl_lit_1225/ and references/web/floquet_lit_1225/, both git-ignored.
 
 ## Verdict
 

@@ -90,7 +90,7 @@ If $X(t)/t$ converged strongly on $D(X)$, the limit would be bounded, since $\|X
 
 ## Check
 
-[check_channel_swaps.py](../spectral/checks/check_channel_swaps.py), instantaneous kicks, 1201 energies in $[1,2]$:
+[check_channel_swaps.py](../python/check_channel_swaps.py), instantaneous kicks, 1201 energies in $[1,2]$:
 
 - After one train with $Na^2=0.5,1,2,4$ the weight left agrees with Landau–Zener to four decimals.
 - Two stages, $a=0.06$, $N=6000$. Medians of the mean of $D$ from $e_1$: $1.000\to1.988\to1.048$ in stage 1, $1.048\to1.940\to1.093$ in stage 2.

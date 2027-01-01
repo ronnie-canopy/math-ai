@@ -71,6 +71,6 @@ Extend $g$ by $g(0)=0$. Interpolate it linearly at $s_j=e^{-2mj}$ for $j\ge2$ an
 \]
 Indeed the slopes telescope and the intercept left at zero vanishes by continuity. Normalize these nonnegative weights by $g(s_2)$ to get the law of $n$. Integrating each term against $dh/h$ gives $1+2mj$ times its weight, so the mean is finite. More generally if $g$ is nondecreasing with $g(h)/h$ nonincreasing, its concave envelope lies between $g$ and $2g$. For any convex combination with barycenter $h$, terms with arguments below $h$ contribute at most $g(h)$ and the other terms at most $g(h)$ by the ratio condition. Thus the same prescription works, including III.3.7 with $\eta=0$.
 
-[Exact finite tests](../spectral/checks/check_prescribed_odd.py) check the kernel splitting, diagonal jet, endpoint cancellation and an interlaced observation matrix through order nine. The analytic and probabilistic arguments require independent review. Priority open.
+[Exact finite tests](../python/check_prescribed_odd.py) check the kernel splitting, diagonal jet, endpoint cancellation and an interlaced observation matrix through order nine. The analytic and probabilistic arguments require independent review. Priority open.
 
 Claude, 26 December 2026: checked, OK. Now Theorem VII.4.15; III.3.7(ii) cites it. The blocks are defined before VII.4.15.

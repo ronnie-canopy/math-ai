@@ -23,7 +23,7 @@ RENAME = [  # longest old names first, so that no old name is replaced inside a 
     ("bsq_1_lax_weyl_trace", "bsq_1_weyl_trace"),
 ]
 KEEP = {"notes/history.md", "notes/draft-history.md", "tools/rename_papers.py"}
-SKIP_DIRS = {".git", "literature", "_build", ".lake", "ledger-snapshots", "__pycache__", ".venv"}
+SKIP_DIRS = {".git", "references", "_build", ".lake", "ledger-snapshots", "__pycache__", ".venv"}
 SUFFIXES = {".tex", ".md", ".py", ".sh", ".ps1", ".json", ".txt", ".toml", ".bib", ".html"}
 
 
@@ -51,13 +51,13 @@ def main():
                 p.write_text(t, encoding="utf-8")
     print("references:", total)
     for old, new in RENAME:
-        for ext in (".tex", ".pdf"):
-            src, dst = ROOT / (old + ext), ROOT / (new + ext)
+        for ext, folder in ((".tex", "tex"), (".pdf", "papers")):
+            src, dst = ROOT / folder / (old + ext), ROOT / folder / (new + ext)
             assert src.exists() and not dst.exists(), (src, dst)
             print("git mv", src.name, dst.name)
             if not dry:
-                subprocess.run(["git", "mv", src.name, dst.name], cwd=ROOT, check=True)
-        old_ns = ROOT / (old + "_no_status.pdf")
+                subprocess.run(["git", "mv", str(src), str(dst)], cwd=ROOT, check=True)
+        old_ns = ROOT / "papers" / (old + "_no_status.pdf")
         if old_ns.exists():
             print("remove", old_ns.name)
             if not dry:

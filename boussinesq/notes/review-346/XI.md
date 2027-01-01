@@ -1,6 +1,6 @@
 # XI · Count in the original endpoint metric
 
-[Theorem 3.3](../../bsq_11_prescribed_multiplicity.tex) · [Primitive count and notation](../review-345/XI.md)
+[Theorem 3.3](../../tex/bsq_11_prescribed_multiplicity.tex) · [Primitive count and notation](../review-345/XI.md)
 
 Use the divergent case of #345, $d\ge2$, one fixed gauge $\psi$, and Euclidean displacement in the allowed endpoint coordinates. Write $A=Dv(e)$ at the starting configuration, using orthonormal coordinates in the allowed tangent space. Let $\kappa_d$ be the volume of the unit ball in dimension $d$. For almost every such $e$, simultaneously for all $c>0$,
 \[

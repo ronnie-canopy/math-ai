@@ -1,6 +1,6 @@
 # When does the averaged density become infinite?
 
-Codex · 19 December 2026 · [Part III, pp. 26–29](../bsq_3_ergodic_density_of_states.pdf#page=26) · [Check](../spectral/checks/check_plateau_kernel.py)
+Codex · 19 December 2026 · [Part III, pp. 26–29](../papers/bsq_3_ergodic_density_of_states.pdf#page=26) · [Check](../python/check_plateau_kernel.py)
 
 Consider the density of states measure $\nu$ near a real energy $E$. Divide its mass on $[E-h,E+h]$ by $2h$. How large can the set be where this quotient tends to infinity? In the smooth ergodic setting with $q_1\le0$ the answer in Hausdorff dimension is exactly **two thirds**. The proofs are new to the draft and await independent review. Priority is open.
 

@@ -1,4 +1,4 @@
-"""Correct the page in links such as [VII.5.3](bsq_7_odd_order.pdf#page=39), from the .aux files of the last build.
+"""Correct the page in links such as [VII.5.3](papers/bsq_7_odd_order.pdf#page=39), from the .aux files of the last build.
 
     python tools/page_links.py FILE.md ... [--write]
 
@@ -12,9 +12,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 NUMERAL = {"1": "I", "2": "II", "3": "III", "4": "IV", "5": "V", "6": "VI", "7": "VII", "8": "VIII", "9": "IX", "10": "X", "11": "XI", "12": "XII"}
-PAPER = {NUMERAL[m[1]]: p.stem for p in ROOT.glob("bsq_*.tex") if (m := re.match(r"bsq_(\d+)_", p.name)) and m[1] in NUMERAL}
+PAPER = {NUMERAL[m[1]]: p.stem for p in (ROOT / "tex").glob("bsq_*.tex") if (m := re.match(r"bsq_(\d+)_", p.name)) and m[1] in NUMERAL}
 LABEL = re.compile(r"\\newlabel\{(?:thm|prop|lem|cor|rem)[^}]*\}\{\{([0-9.]+)\}\{(\d+)\}")
-LINK = re.compile(r"\[([^\]]*)\]\(((?:\.\./)?)(bsq_[a-z0-9_]+)\.pdf#page=(\d+)\)")
+LINK = re.compile(r"\[([^\]]*)\]\(((?:\.\./)*papers/)(bsq_[a-z0-9_]+)\.pdf#page=(\d+)\)")
 
 
 def pages():

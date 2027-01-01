@@ -1,6 +1,6 @@
 # Two graph-theoretic names for the span observation rule
 
-25 December 2026 · Claude for Ronnie Dickson · A reformulation of [span-sparse](span-sparse.md) and [span-antipode](span-antipode.md), conditional on them; no new mathematics beyond the bookkeeping below. The sources were read at source (local copies in literature/web/graph_lit_1225/, git-ignored). Prompted by RD: "look for more graph theory connections".
+25 December 2026 · Claude for Ronnie Dickson · A reformulation of [span-sparse](span-sparse.md) and [span-antipode](span-antipode.md), conditional on them; no new mathematics beyond the bookkeeping below. The sources were read at source (local copies in references/web/graph_lit_1225/, git-ignored). Prompted by RD: "look for more graph theory connections".
 
 ## One formula for every nonempty set of extra sites
 
@@ -54,4 +54,4 @@ This gives two conditions on the same bipartite graph:
 
 Example, N = r = 5: (G₀, b₂, b₄) is unique (a vertex cover of 1—2—3—4). It fails stability by one, since the interval [1,4] has three edges and two readings. This is span-stability's rank 29 of 30.
 
-[check_span_hall.py](../spectral/checks/check_span_hall.py) tests the formula against the spectral incidence rank on 7104 site sets: (N,r) = (10,5), (12,8), (12,4), (15,10), (14,7), (18,12), (12,6) and (8,8), all subsets up to a size cap. θ is built from the kernel recurrence, not the adjugate used in check_span_stability.py. Hall's theorem is classical; the content is the reduction to intervals and the pairing with uniqueness.
+[check_span_hall.py](../python/check_span_hall.py) tests the formula against the spectral incidence rank on 7104 site sets: (N,r) = (10,5), (12,8), (12,4), (15,10), (14,7), (18,12), (12,6) and (8,8), all subsets up to a size cap. θ is built from the kernel recurrence, not the adjugate used in check_span_stability.py. Hall's theorem is classical; the content is the reduction to intervals and the pairing with uniqueness.

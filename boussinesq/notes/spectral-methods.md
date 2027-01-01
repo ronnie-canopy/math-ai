@@ -4,12 +4,12 @@
 
 | Paper | What changes | Main tool |
 |---|---|---|
-| [I](../bsq_1_weyl_trace.tex), [III](../bsq_3_ergodic_density_of_states.tex), [V](../bsq_5_recovery_nonuniqueness.tex), [VII](../bsq_7_odd_order.tex) | Two high-energy density intervals determine the full diagonal measure or its average | Missing integer powers in a Cauchy transform |
-| [II](../bsq_2_floquet_three_point.tex) | One such interval determines all three periodic multipliers | Irreducibility over the meromorphic function field |
-| [IV](../bsq_4_scattering_embedded.tex) | The continued determinant zero has a quadratic width transverse to the embedded eigenvalue manifold | Local analytic coordinates and flux |
-| [V](../bsq_5_recovery_nonuniqueness.tex) | All first jet observations can miss every inserted state | Restricted spectral measures |
-| [VI](../bsq_6_ballistic_transport.tex) | Remove unique ergodicity from the every-phase theorem | Logarithmic energy and empirical measures |
-| [VII](../bsq_7_odd_order.tex) | Recover signed channel speeds with multiplicity at two scaled distances | A positive matrix pencil |
+| [I](../tex/bsq_1_weyl_trace.tex), [III](../tex/bsq_3_ergodic_density_of_states.tex), [V](../tex/bsq_5_recovery_nonuniqueness.tex), [VII](../tex/bsq_7_odd_order.tex) | Two high-energy density intervals determine the full diagonal measure or its average | Missing integer powers in a Cauchy transform |
+| [II](../tex/bsq_2_floquet_three_point.tex) | One such interval determines all three periodic multipliers | Irreducibility over the meromorphic function field |
+| [IV](../tex/bsq_4_scattering_embedded.tex) | The continued determinant zero has a quadratic width transverse to the embedded eigenvalue manifold | Local analytic coordinates and flux |
+| [V](../tex/bsq_5_recovery_nonuniqueness.tex) | All first jet observations can miss every inserted state | Restricted spectral measures |
+| [VI](../tex/bsq_6_ballistic_transport.tex) | Remove unique ergodicity from the every-phase theorem | Logarithmic energy and empirical measures |
+| [VII](../tex/bsq_7_odd_order.tex) | Recover signed channel speeds with multiplicity at two scaled distances | A positive matrix pencil |
 
 ## 1. High-energy density data
 
@@ -124,7 +124,7 @@ The procedure uses limiting matrices. At finite height the small singular values
 
 ## Reproducible checks and limits
 
-Run `python tools/run_checks.py spectral_methods hull_transport green_profile hidden_many density_speed` from the project root. [New script](../spectral/checks/check_spectral_methods.py).
+Run `python tools/run_checks.py spectral_methods hull_transport green_profile hidden_many density_speed` from the project root. [New script](../python/check_spectral_methods.py).
 
 - **I–III.** Checks exponent exclusions for orders 3, 5, 7, 9, cancellation in signed finite moment examples, and the reciprocal cubic identity. These are algebraic checks only. They do not certify analytic continuation or an algorithm stable under noise.
 - **IV.** Perturb the compactly supported examples at energies $-1,1$ by three strengths in the scalar potential. Solve for the complex zero independently and compare with the real-axis prediction using the unperturbed derivative. Relative errors at the smallest strength were 0.000975 and 0.001121 or less. The code uses endpoint-normalized waves throughout, so the derivative and amplitudes are in the same coordinates.
@@ -133,3 +133,44 @@ Run `python tools/run_checks.py spectral_methods hull_transport green_profile hi
 - **VII.** For dispersion $-k^5+5k^3-4k$ at zero, five shifted box probes give velocities $6,6,-4,-24,-24$. The test integrates the nonreal free residue sums on the exterior half-lines, with $T=1,3$. At height $10^{-5}$ the largest absolute speed error was below $9\cdot10^{-6}$. The general result uses the a.e. hypotheses of VII.
 
 All five scripts passed on 24 December 2026. Floating-point checks are diagnostics. Independent proof review and a broader priority search remain open.
+
+## 6. Weakly homogeneous spectra and bounded measurable potentials
+
+Codex · 31 December 2026 · Referee report on [Claude's proposal](open-questions.md#every-reflectionless-operator-on-a-weakly-homogeneous-set), source b06732a9109c4564, against [VI](../tex/bsq_6_ballistic_transport.tex) 05515af4dccd45bc.
+
+**Verdict.** I accept the common-support theorem and both corollaries conditional on VI's earlier results. The trace formula has the asserted sign and yields the required uniform bound. On the line one can also drop the finite total gap length for a fixed bounded potential. For uniformity take the class in a fixed $L^\infty$ ball. This also permits bounded measurable coefficients. The trace formula is needed only to get one bound for the unrestricted class in the finite-length case.
+
+**Proposed statement.** Fix a closed weakly homogeneous $E$ bounded below and unbounded above. For every $M<\infty$ take all real $V\in L^\infty(\mathbb R)$ with $\|V\|_\infty\le M$, spectrum $E$ and imaginary diagonal Green boundary values almost everywhere on $E$ at every $x$. Then the conclusions of VI.9.1 hold for the weak-star topology on this class, with purely absolutely continuous spectrum at every member. In particular for each fixed $f\in H^1\cap D(X)$ the strong limit of $U_t^*XU_tf/t$ is uniform in that class, and nonzero for $f\ne0$. The density of states is the same across all nonempty classes with this $E$, since two bounds can always be enlarged to their maximum. Uniformity means norm convergence on a fixed state. There is no assertion of an operator norm rate.
+
+### Three points to spell out in the proof
+
+1. **The reflectionless condition and spectral measures.** For the lattice use Christian Remling, [The absolutely continuous spectrum of Jacobi matrices, p. 5, after (1.2)](https://arxiv.org/pdf/0706.1101#page=5), for equivalence with the diagonal definition. On the line use the three positions $0,1,2$ of VI.9.3 at real energies. The fundamental solutions there are real and the determinant is nonzero off a discrete set. Hence all three entries of the symmetric Weyl matrix are purely imaginary. Since $\mathcal M_{11}$ is nonzero almost everywhere, $m_++m_-$ is purely imaginary and $\mathcal M_{12}/\mathcal M_{11}=(m_+-m_-)/2$ is real. This gives the desired relation and positivity. The two scalar diagonal measures of the matrix thus satisfy Alexei Poltoratski and Christian Remling, [Reflectionless Herglotz functions and generalized Lyapunov exponents, Definition 2.1 and Corollary 2.3, p. 10](https://arxiv.org/pdf/0805.4439#page=10). The spectral matrix is positive, so the off-diagonal measure cannot carry an additional singular part. Equivalently apply the same result directly to the scalar diagonal kernels at all rational positions. The resolvent images of those point sources span a dense subspace, since the adjoint resolvent sends $L^2$ into continuous functions and is injective. Their spectral measures are the corresponding diagonal measures times $|E-i|^{-2}$. On the lattice the site vectors suffice. The Wronskian bound $1\le 2a_n\sqrt{d_nd_{n+1}}\le a_n(d_n+d_{n+1})$ gives $a_n\ge |E|/(2\pi)$ in the normalization of VI. Compactness on the lattice follows by coefficientwise subsequences, strong resolvent convergence and the argument for the spectrum below.
+
+2. **Compactness with a fixed bound.** Use the compact metrizable weak-star ball in $L^\infty=(L^1)^*$. Translation is jointly continuous by translation continuity in $L^1$. If $V_j\to V$ then fundamental solutions and first derivatives converge locally uniformly in position and complex energy. Indeed the integral equation gives local equibounds and equicontinuity, and in a subsequential limit split $V_j u_j-Vu=V_j(u_j-u)+(V_j-V)u$. Uniform convergence handles the first term and weak-star convergence the integrals of the second. Uniqueness identifies every limit. For the two Weyl functions use [Remling, The absolutely continuous spectrum of one-dimensional Schrödinger operators, Lemma 4.2, pp. 7–8](https://arxiv.org/pdf/0710.4128#page=7). The measures $V_j\,dx$ converge against compactly supported continuous functions, have the common local variation bound and have no atoms. Thus the Green kernels converge locally uniformly away from the real axis. This gives weak resolvent convergence by compactly supported tests and the resolvent bound, then strong convergence from $\Im\langle f,R(z)f\rangle=(\Im z)\|R(z)f\|^2$ for $\Im z>0$.
+
+   Applying continuous compactly supported functions off $E$ now shows that the limiting spectrum lies in $E$. For each fixed $x$, the arguments of the diagonal kernels converge weak-star on the boundary by bounded harmonicity and uniqueness of Poisson extension, so the limiting argument remains $\pi/2$ almost everywhere on $E$. Nonvanishing almost everywhere gives the reflectionless condition. Every neighborhood of every point of $E$ meets $E$ in positive measure, and the positive diagonal density puts spectrum there. This proves closedness, including equality of the spectrum.
+
+3. **Where point evaluation was used.** On equivalence classes define a bounded Borel sampling function by the limit of averages over $[0,1/n]$ when it exists and zero otherwise. Lebesgue differentiation recovers the original potential almost everywhere along *each* orbit. The ergodic theory of VI §7 only requires a bounded measurable function. In VI.9.3 substitute the fundamental solution convergence above for uniform convergence of the potentials. In VI.9.4 the trace tested on a continuous compactly supported function is continuous by Herglotz inversion of the integrated diagonal kernel, as before. The current estimates and graph norms use only the common bound. For every ergodic probability the common support is the zero-exponent set modulo null sets by (C1)–(C3). Apply the [comparison of exponents and the common empirical subsequence](open-questions.md#every-phase-without-unique-ergodicity-on-the-line). This gives the same two uniform block limits, which are the last inputs needed in the proof of VI.9.1. In particular there is no need to claim that weak-star convergence makes $V(0)$ continuous.
+
+### The trace formula and the original compactness argument
+
+A direct reference is Fritz Gesztesy and Peter Yuditskii, [Spectral properties of a class of reflectionless Schrödinger operators, Theorem 2.1, (2.9), p. 4](https://arxiv.org/pdf/math/0603103#page=4). The theorem assumes semiboundedness for the operators in their setup. Apply it before any homogeneity assumption on the spectrum. For $z=iR$, $|z^2/(\lambda-z)^2|\le1$. The factor $1-2\xi$ vanishes almost everywhere on $E$ and is bounded by one on the gaps. Finite total length gives dominated convergence. In a gap $(a_j,b_j)$ the diagonal Green function increases strictly, with negative sign to the left of its zero. Put $\mu_j=b_j$ for an entirely negative gap and $\mu_j=a_j$ for an entirely positive one. Integrating gives exactly
+\[
+ V(x)=E_0+\sum_j(a_j+b_j-2\mu_j(x)),\qquad
+ \|V-E_0\|_\infty\le\sum_j(b_j-a_j).
+\]
+See [their (2.44)–(2.47), pp. 7–8](https://arxiv.org/pdf/math/0603103#page=7). This is initially an almost-everywhere statement, sufficient for the fixed-bound theorem.
+
+For Claude's stronger topological conclusion, convergence of the diagonal extends to compact subsets of the open gaps. Indeed, for $C>M+1$ the form norms of $H_j+C$ are uniformly equivalent to $H^1$. The spectral theorem bounds the resolvent from $H^{-1}$ to $H^1$ there by a constant times $\sup_{\lambda\in E}(\lambda+C)/|\lambda-z|$. The point masses are uniformly bounded and locally Hölder continuous of order $1/2$ in $H^{-1}$ by Cauchy–Schwarz. Normal families and the already established convergence off the real axis give locally uniform convergence also in $x$. If $x_n\to x$, test signs at two interior gap energies straddling the limiting zero, or at just one on the available side for an endpoint. Strict monotonicity gives $\mu_j(x_n,V_n)\to\mu_j(x,V)$ with the gap held fixed and $n\to\infty$. Thus each clipped zero is continuous jointly in position and potential. The summable gap lengths give a continuous representative by uniform convergence of the series, and local uniform convergence of these representatives. This repairs the implicit passage from almost everywhere to every point.
+
+### A test beyond finite total gap length
+
+Take the period-one square wave $+1,-1$ on consecutive half periods. The standard periodic Floquet calculation gives a reflectionless operator on its closed bands. In band interiors the two Floquet solutions are conjugates. Each spectral point belongs to the closure of a nondegenerate band with one-sided density, so the spectrum is weakly homogeneous. Here is a direct lower bound on its gaps.
+
+For energy greater than one, write $a=\sqrt{E-1}$, $b=\sqrt{E+1}$, $t=(a+b)/2$, so $a=t-1/(2t)$, $b=t+1/(2t)$ and $E=t^2+1/(4t^2)$. Multiplying the two constant transfer matrices gives half trace
+\[
+ D=\cos t-\frac{\sin(a/2)\sin(b/2)}{2t^2ab}.
+\]
+For $r=n\pi$ with $n$ odd and $|t-r|\le 1/(4r^2)$ both $a,b$ lie within $1/4$ of $r$. The product of sines exceeds $0.98$, $ab<t^2$, and $t<1.01r$. Hence the subtracted quantity exceeds $0.45/r^4$ while $1+\cos t\le1/(32r^4)$. Thus $D<-1$. The disjoint intervals so obtained have energy lengths greater than $1/(2r)$ since $dE/dt>r$. The sum diverges. This tests the scope of the extension. Transport for periodic operators is already known.
+
+[check_spectral_methods.py](../python/check_spectral_methods.py) checks the one-gap diagonal identity and the two endpoint signs for the Lamé trace parameter, plus 21 points in each of 25 odd square-wave gaps. The script and the four existing hull checks passed. The interval argument above supplies the infinite tail. Priority for uniform strong convergence over the whole weakly homogeneous class remains open.

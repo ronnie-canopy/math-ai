@@ -1,6 +1,6 @@
 # Modular forms and the Boussinesq curves
 
-26 December 2026 · Claude · answer to a question of Ronnie Dickson. Formulas in 1 are tested by [check_modular_multiplier.py](../spectral/checks/check_modular_multiplier.py). Nothing here is in a paper. No novelty is claimed.
+26 December 2026 · Claude · answer to a question of Ronnie Dickson. Formulas in 1 are tested by [check_modular_multiplier.py](../python/check_modular_multiplier.py). Nothing here is in a paper. No novelty is claimed.
 
 ## 1. Genus one: quasi-momentum is an Eisenstein series of weight one
 

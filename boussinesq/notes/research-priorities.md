@@ -4,10 +4,10 @@ Initial assessment by Codex, 24 December 2026 · Last assessed 26 December 2026 
 
 ## Current assessment by Codex · 26 December 2026 · after the move to Paper IX
 
-1. **Widest reach.** [VI.9.1–2](../bsq_6_ballistic_transport.pdf#page=17) and [VI.9.7](../bsq_6_ballistic_transport.pdf#page=29). Compare [Damanik, Malinovitch and Young, Questions 4–6](https://arxiv.org/pdf/2403.19618#page=15). Focus an external review on every-phase convergence. The unrestricted Question 4 remains beyond the stated hypotheses.
-2. **First specialist review.** [IX.5.3–4](../bsq_9_point_spectra.pdf#page=21). Exact countable point spectra with multiplicities. Start with the cubic square-root criterion, then audit the higher-order realization and exclusion of extra eigenvalues. The older IV and VII numbers below predate the reorganization.
-3. **Strongest example for a talk.** [VIII.4.4](../bsq_8_one_channel.pdf#page=14). Dense localized levels in the absolutely continuous spectrum at every phase. Check the infinite matching argument before public claims.
-4. **Best recent construction.** [VII.4.15–16](../bsq_7_odd_order.pdf#page=42). Prescription up to constants under the shape conditions and the strict form threshold at zero. Seek a separate reading of the correlated case. The necessity statement alone is a short consequence of the earlier derivative identity.
+1. **Widest reach.** [VI.9.1–2](../papers/bsq_6_ballistic_transport.pdf#page=17) and [VI.9.7](../papers/bsq_6_ballistic_transport.pdf#page=29). Compare [Damanik, Malinovitch and Young, Questions 4–6](https://arxiv.org/pdf/2403.19618#page=15). Focus an external review on every-phase convergence. The unrestricted Question 4 remains beyond the stated hypotheses.
+2. **First specialist review.** [IX.5.3–4](../papers/bsq_9_point_spectra.pdf#page=21). Exact countable point spectra with multiplicities. Start with the cubic square-root criterion, then audit the higher-order realization and exclusion of extra eigenvalues. The older IV and VII numbers below predate the reorganization.
+3. **Strongest example for a talk.** [VIII.4.4](../papers/bsq_8_one_channel.pdf#page=14). Dense localized levels in the absolutely continuous spectrum at every phase. Check the infinite matching argument before public claims.
+4. **Best recent construction.** [VII.4.15–16](../papers/bsq_7_odd_order.pdf#page=42). Prescription up to constants under the shape conditions and the strict form threshold at zero. Seek a separate reading of the correlated case. The necessity statement alone is a short consequence of the earlier derivative identity.
 5. **Short algebraic note.** [Bernatska field note](bernatska-field.pdf). Use the precise rational-generation formulation for the trigonal basis in [Conjecture 1](https://arxiv.org/pdf/2412.05455#page=15).
 
 This assessment concerns likely interest. A literature comparison is not a priority certificate. The earlier rankings below include research notes and historical paper numbers.
@@ -22,9 +22,9 @@ The ranking combines likely interest, the distance from the closest work identif
 
 ## Two candidates for outside review · 26 December 2026 · Codex
 
-**Ask an inverse spectral theorist about [VII.2.20](../bsq_7_odd_order.pdf#page=38) first.** In every odd order $n=2k+1$ the draft characterizes point spectra for a single real first derivative coefficient. Symmetry, matched multiplicities from 1 through k, and summability of $|E|^{(n-2)/n}$ suffice, with optional zero. This is stronger than constructing embedded levels individually. An outside referee should test the transition from a real semigroup at zero to simultaneous complex transfers and the preservation of zero multiplicity in a countable construction. The [proof guide](odd-real-control.md) identifies which steps have an independent model review. The [explicit order-five certificate](odd-double.md) is useful even if the general argument needs repair.
+**Ask an inverse spectral theorist about [VII.2.20](../papers/bsq_7_odd_order.pdf#page=38) first.** In every odd order $n=2k+1$ the draft characterizes point spectra for a single real first derivative coefficient. Symmetry, matched multiplicities from 1 through k, and summability of $|E|^{(n-2)/n}$ suffice, with optional zero. This is stronger than constructing embedded levels individually. An outside referee should test the transition from a real semigroup at zero to simultaneous complex transfers and the preservation of zero multiplicity in a countable construction. The [proof guide](odd-real-control.md) identifies which steps have an independent model review. The [explicit order-five certificate](odd-double.md) is useful even if the general argument needs repair.
 
-**For a narrower review, send [IV.5.3, 5.5 and 5.6](../bsq_4_scattering_embedded.pdf#page=42).** For two levels of order $r^2$ with a common leading energy, gaps far above or below $r^3$ force the normalized product cost to be at least 64. At a fixed positive multiple of $r^3$ it can be below 47.824, and the [lower calculation](critical-lower.md) gives 36. The change in behavior is a precise question that can be checked independently of the full odd-order program. The optimum in the intervening regime is open.
+**For a narrower review, send [IV.5.3, 5.5 and 5.6](../papers/bsq_4_scattering_embedded.pdf#page=42).** For two levels of order $r^2$ with a common leading energy, gaps far above or below $r^3$ force the normalized product cost to be at least 64. At a fixed positive multiple of $r^3$ it can be below 47.824, and the [lower calculation](critical-lower.md) gives 36. The change in behavior is a precise question that can be checked independently of the full odd-order program. The optimum in the intervening regime is open.
 
 Both candidates have high potential value within this series. My confidence in priority is low. The independent reviews in the project are by AI models. Before public circulation, seek a human proof review and check the priority of the inverse result in the higher-order scattering and control literature. The earlier ranking below predates these results.
 
@@ -45,15 +45,15 @@ Track these separately from likely impact and priority. A polished explanation c
 
 | Rank | Result | Potential impact | Likelihood of novelty | Next check |
 |---:|---|---|---|---|
-| 1 | [VI, strong ballistic transport](../bsq_6_ballistic_transport.pdf) | Very high | High | Obtain an outside reading of the every-phase argument in §9 |
-| 2 | [IV.5.1, exact embedded point spectra](../bsq_4_scattering_embedded.pdf) | Very high | High | Audit infinite gluing and exclusion of extra states |
+| 1 | [VI, strong ballistic transport](../papers/bsq_6_ballistic_transport.pdf) | Very high | High | Obtain an outside reading of the every-phase argument in §9 |
+| 2 | [IV.5.1, exact embedded point spectra](../papers/bsq_4_scattering_embedded.pdf) | Very high | High | Audit infinite gluing and exclusion of extra states |
 | 3 | [#138, prescribed singular continuous spectrum](weyl-cantor.md) | Very high | Medium–high | Verify the unitary decomposition separately from the half-line estimate |
-| 4 | [V](../bsq_5_recovery_nonuniqueness.pdf), [#134](threshold-pair.md) and [#135](weyl-measures.md), sharp inverse data | High | High | Check the cone estimate and continuum limit |
+| 4 | [V](../papers/bsq_5_recovery_nonuniqueness.pdf), [#134](threshold-pair.md) and [#135](weyl-measures.md), sharp inverse data | High | High | Check the cone estimate and continuum limit |
 | 5 | [Paper 0, Bernatska’s function-field question](bernatska-field.pdf) | High | High for the precise extension | Check the even subfield and the scope of the conjecture |
 | 6 | [IV.5.2, sharp cost and extremizers](threshold-cost.md) | High | High | Complete the lower-bound and rigidity review |
 | 7 | [#133, reconstruction from threshold density](threshold-inverse.md) | High | Medium–high | Review the kernel limit, range test and sensitivity at the zero |
-| 8 | [VII, spectral multiplicity and channel speeds](../bsq_7_odd_order.pdf) | High | Medium–high | Separate general results from sharp cubic examples |
-| 9 | [Discrete I, enumeration of inverse solutions](../discrete_1_trigonal_green.pdf) | Medium–high | High | Check the general-period argument in §6 |
+| 8 | [VII, spectral multiplicity and channel speeds](../papers/bsq_7_odd_order.pdf) | High | Medium–high | Separate general results from sharp cubic examples |
+| 9 | [Discrete I, enumeration of inverse solutions](../papers/discrete_1_trigonal_green.pdf) | Medium–high | High | Check the general-period argument in §6 |
 | 10 | [Paper 0, real ovals and reality conjectures](bernatska-skrypnyk-comment.pdf) | Medium–high | High | Check the period basis and the claimed solution plane |
 
 ## Why the top five matter

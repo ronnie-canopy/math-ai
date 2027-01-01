@@ -1,0 +1,476 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+% Status notes stay in this source for tools/ledger.py and are never printed.
+\usepackage{comment}
+\excludecomment{status}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\PW}{\mathrm{PW}}
+\DeclareMathOperator{\im}{Im}
+\title[Zeros and Christoffel functions]{Zeros of orthogonal polynomials and the local size of Christoffel functions}
+\author{Ronnie Dickson}
+\date{Draft, December 2026.}
+\begin{document}
+\begin{abstract}
+Let $\mu$ be a compactly supported measure on the line, and suppose that the logarithm of its density $w$ is integrable on an interval $J$. Nothing else is assumed about $\mu$, which may have a singular part on $J$.
+We show that if the normalized zero counting measures of the orthogonal polynomials converge weakly to $\nu$ along some sequence of degrees, then on $J$ the limit $\nu$ has a positive real analytic
+density $\rho$, and along the same sequence $n\lambda_n(x)\to w(x)/\rho(x)$ almost everywhere on $J$, in particular at every common Lebesgue point of $\mu$ and $\log w$ with $w(x)>0$. For regular measures this is a theorem of M\'at\'e, Nevai and Totik. Conversely, convergence of $n\lambda_n$ at a set of such points that accumulates in $J$ forces the zeros to
+converge. The proof compares $\frac1{2n}\log K_n(z,\bar z)$ with the logarithmic potential of $\nu$ at height $a/n$ above the line. The same method gives the analogue for continuum Schr\"odinger operators, which answers a question of Eichinger. At points that are not Lebesgue points the limit can fail. For densities on $[-1,1]$
+bounded above and below we show that the kernel and its first derivative at the origin converge on the scales $n$ and $n^2$ if and only if $w$ has one-sided averages there.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $\mu$ be a finite measure on $\R$ with compact infinite support, with orthonormal polynomials $p_0,p_1,\dots$ and the kernel
+$K_n(z,\zeta)=\sum_{j<n}p_j(z)p_j(\zeta)$. The Christoffel functions are
+\[
+ \lambda_n(x)=\min\Bigl\{\int|P|^2\,d\mu:\ \deg P<n,\ P(x)=1\Bigr\}=\frac1{K_n(x,x)} ,
+\]
+and $\nu_n$ denotes the probability measure with mass $1/n$ at each of the $n$ zeros of $p_n$. Simon \cite[Theorem~1.5]{S09} proved that the measures
+$\frac1nK_n(x,x)\,d\mu(x)$ and $\nu_n$ have the same weak limits along every sequence of degrees. If $\mu$ has the density $w$ near $x$ and if $\nu_n\to\nu$, one therefore expects that
+\begin{equation}\label{eq:expect}
+ n\lambda_n(x)\longrightarrow\frac{w(x)}{\nu'(x)} .
+\end{equation}
+Weak convergence by itself does not give this. Breuer, Last and Simon \cite[p.~5]{BLS} point out that a weak limit and a pointwise limit may both exist and differ. For measures that are regular in the sense of Stahl and Totik
+\cite{ST}, where $\nu$ is the equilibrium measure of the support, \eqref{eq:expect} is a theorem of M\'at\'e, Nevai and Totik \cite{MNT} and Totik \cite{T00}. It holds almost everywhere on an interval on which $\log w$ is
+integrable. Regularity is a condition on the whole measure. Eichinger, Luki\'c and Simanek
+\cite{ELS} separated the two questions that are involved. They showed that near a Lebesgue point with $w(x)>0$ the kernel always has the sine kernel as its limit, if lengths are measured in units of $1/K_n(x,x)$. What global information is then needed for
+the size of $K_n(x,x)$ itself?
+
+We show that it is enough to know where the zeros go, along whatever degrees one is interested in. Write $d\mu=w\,dx+d\mu_s$ with $\mu_s$ singular, and let $J$ be an open interval on which $\log w$ is locally integrable. We call a point $x\in J$ \emph{admissible} if it is a
+Lebesgue point of $\mu$ with $w(x)>0$, that is,
+\[
+ \lim_{r\downarrow0}\frac1r\int_{x-r}^{x+r}|w(t)-w(x)|\,dt=\lim_{r\downarrow0}\frac1r\,\mu_s\bigl((x-r,x+r)\bigr)=0,\qquad 0<w(x)<\infty ,
+\]
+and if the averages $\frac1{2r}\int_{x-r}^{x+r}|\log w|\,dt$ stay bounded as $r\downarrow0$. Almost every point of $J$ is admissible, and so is every point near which $\mu$ has a positive continuous density and no singular part.
+
+\begin{theorem}\label{thm:main}
+Let $\log w$ be locally integrable on the open interval $J$, and let $N$ be an infinite set of degrees.
+\begin{enumerate}
+\item[(i)] Suppose that $\nu_n\to\nu$ weakly as $n\to\infty$ in $N$. Then $\nu=\rho\,dx$ on $J$ with a positive real analytic function $\rho$, and
+\[
+ \lim_{n\to\infty,\ n\in N}n\lambda_n(x)=\frac{w(x)}{\rho(x)}
+\]
+at every admissible point $x\in J$, in particular almost everywhere on $J$. If $w$ is positive and continuous on $J$ and $\mu_s(J)=0$, the convergence is locally uniform on $J$.
+\item[(ii)] Suppose that $n\lambda_n(x)$ converges as $n\to\infty$ in $N$ for every $x$ in a set of admissible points that has an accumulation point in $J$. Then the measures $\nu_n$ converge weakly as $n\to\infty$ in $N$.
+\end{enumerate}
+\end{theorem}
+
+If $\mu$ is regular, then $\nu$ is the equilibrium measure, and (i) is the theorem of M\'at\'e, Nevai and Totik with a different proof. The local assumption is theirs. What changes is the global one, which is now only that the zeros converge along the chosen degrees. By (ii) this cannot be weakened. Countably many values of $w$ and of the limits determine the global distribution of the zeros, and
+if the zeros prevent convergence, they prevent it nearly everywhere.
+
+\begin{corollary}\label{cor:div}
+Let $\log w$ be locally integrable on $J$. If the measures $\nu_n$ do not converge weakly as $n\to\infty$, then $n\lambda_n(x)$ diverges at all admissible points $x\in J$ outside a set without accumulation points in $J$.
+\end{corollary}
+
+This applies to the measure of Simon \cite[Example~5.8]{S07} on $[-2,2]$, whose zeros have several limits and whose density is positive and continuous on $(-2,0)$. In \cite{D1} we constructed an absolutely continuous measure for which $n\lambda_n$ diverges at
+every point of an interval, which answered a question of Simon.
+
+\begin{corollary}\label{cor:clock}
+In the situation of Theorem~\ref{thm:main}(i), let $x\in J$ be admissible, and let $x_n<x_n'$ be the two zeros of $p_n$ next to $x$, with $x_n<x\le x_n'$. Then $n(x_n'-x_n)\to1/\rho(x)$ as $n\to\infty$ in $N$.
+\end{corollary}
+
+\begin{proof}
+By \cite[Theorem~1.2 and (1.8)]{ELS}, $w(x)K_n(x,x)(x_n'-x_n)\to1$. Apply Theorem~\ref{thm:main}(i).
+\end{proof}
+
+The idea of the proof is this. In the upper half-plane $\frac1{2n}\log K_n(z,\bar z)$ tends to the potential $\int\log|z-t|\,d\nu(t)$ up to a constant. This limit vanishes on $J$, and its slope there is $\pi\rho$. At the
+height $a/n$ above $x$ the sine kernel gives a second expression for the same function, in which the slope is $\pi w(x)K_n(x,x)/n$. So we have to know that the convergence survives down to the height $a/n$, with an error that is small compared with $a/n$. This is
+true because the function is almost harmonic. Its Laplacian lies between $0$ and $1/(2ny^2)$ at height $y$, which costs only $O((1+\log a)/n)$.
+
+The local assumption enters through the size of the function at the height $1/n$, where the two inequalities of Lemma~\ref{lem:bounds} are enough.
+
+What happens at points that are not admissible? The global problem is absent for a density on $[-1,1]$ between two positive constants, since $\nu$ is then the arcsine law \cite[Theorem~5.1]{S09}, every Lebesgue point of $w$ is admissible, and $n\lambda_n(x)\to\pi\sqrt{1-x^2}\,w(x)$ at every Lebesgue point.
+At the origin we can say exactly what is needed.
+
+\begin{theorem}\label{thm:point}
+Let $d\mu=w\,dx$ on $[-1,1]$, where $w$ lies between two positive constants. The sequences
+\[
+ U_n=\frac{K_n(0,0)}n ,\qquad V_n=\frac{\partial_zK_n(z,0)|_{z=0}}{n^2}
+\]
+both converge as $n\to\infty$ if and only if both limits
+\[
+ A=\lim_{r\downarrow0}\frac1r\int_{-r}^0w\,dx ,\qquad B=\lim_{r\downarrow0}\frac1r\int_0^rw\,dx
+\]
+exist. In this case
+\begin{equation}\label{eq:jump}
+ \lim_{n\to\infty} U_n=\frac1\pi\,\frac{\log B-\log A}{B-A} ,\qquad \lim_{n\to\infty}\frac{V_n}{U_n}=-\frac1{2\pi}\log\frac BA ,
+\end{equation}
+where the first expression means $1/(\pi A)$ if $A=B$.
+\end{theorem}
+
+\begin{corollary}\label{cor:even}
+Let $w$ also be even. Then $n\lambda_n(0)$ converges if and only if the averages of $w$ over $[-r,r]$ converge as $r\downarrow0$, and the limit is $\pi$ times the limit of the averages.
+\end{corollary}
+
+\begin{proof}
+By symmetry $V_n=0$ and $A=B$.
+\end{proof}
+
+For example, let $w(x)=1+\frac14\cos(\log|x|)$ for $0<|x|<1$. The average over $[-r,r]$ is $1+\frac18(\cos\log r+\sin\log r)$, so $n\lambda_n(0)$ diverges. The zeros converge, and $0$ is the only point of $(-1,1)$ that is not admissible. So Theorem~\ref{thm:main}(i) does not extend
+to all points of $J$. On the other hand $w(x)=1+\frac12\sin(1/|x|)$ has the average $1$ at the origin, which is not a Lebesgue point, and $n\lambda_n(0)\to\pi$.
+
+Parts of this are known. For regular measures the first formula in \eqref{eq:jump} is a theorem of Nevai and Totik \cite{NT} for densities with one-sided limits. Eichinger, Luki\'c and Woracek \cite[Theorems~1.1 and 1.6]{ELW} characterized
+convergence of the full rescaled kernel, on the scale given by the kernel itself, through one-sided limits of $\mu$ at the point. In Theorem~\ref{thm:point} the scale is the degree, and two numbers for each degree suffice. The first number alone does not
+(Remark~\ref{rem:blind}). Oscillation as in the example, where the rescaled kernels approach a periodic family and not a single limit, was found by Eichinger, Kheifets, Luki\'c and Yuditskii \cite{EKLY} for the Cantor measure and for Julia sets, with general conditions.
+
+The proof of Theorem~\ref{thm:main} is not tied to polynomials. Let $V$ be a real potential on $[0,\infty)$ with
+\begin{equation}\label{eq:V}
+ \sup_{x\ge0}\int_x^{x+1}|V(t)|\,dt<\infty ,
+\end{equation}
+let $v(x,z)$ solve $-v''+Vv=zv$, $v(0,z)=1$, $v'(0,z)=0$, and let $\mu$ be the spectral measure of $-d^2/dx^2+V$ on the half-line with a Neumann condition at $0$. The Christoffel function is
+\[
+ \lambda_L(z)=\Bigl(\int_0^L|v(x,z)|^2\,dx\Bigr)^{-1}.
+\]
+Eichinger \cite[Theorem~1.1]{E} proved that $L\lambda_L\to w/\rho$ locally uniformly where $\mu$ has a positive continuous density $w$ and no singular part, if $V$ is regular in the sense of Stahl and Totik and the essential spectrum $E$ is regular for the Dirichlet problem. Here $\rho$ is the density of the Martin measure of $\C\setminus E$. He asked \cite[p.~4]{E} whether this
+also holds under the Lebesgue point and local Szeg\H{o} conditions of M\'at\'e, Nevai and Totik. It does, and Dirichlet regularity is not needed.
+
+\begin{theorem}\label{thm:schr}
+Let $V$ satisfy \eqref{eq:V}, and let $\log w$ be locally integrable on the open interval $J$, where $w$ is the density of $\mu$. Suppose that
+\[
+ -\frac1{2L}\log\lambda_L(z)\longrightarrow U(z)
+\]
+locally uniformly in the upper half-plane as $L\to\infty$ in an unbounded set $N\subset(0,\infty)$. Then $U$ extends continuously by $0$ to $J$, its normal derivative $\pi\rho=\partial_yU$ on $J$ is positive and real analytic, and $L\lambda_L(x)\to w(x)/\rho(x)$ as $L\to\infty$ in $N$ at every admissible point $x\in J$, in particular almost everywhere on $J$.
+If $V$ is regular, the assumption holds for $N=(0,\infty)$, and $U$ is the Martin function of $\C\setminus E$.
+\end{theorem}
+
+\begin{status}
+Theorem 1.1, Corollaries 1.2, 1.3 and 1.5, Theorem 1.4. Proved below. 31 December 2026. Codex proved Theorem 1.1 for continuous w in notes/christoffel-endpoints.md, section 9, by an identity for the squared Cauchy transform (issue 403, passed by Claude in 407).
+Claude found the proof given here, first for densities bounded above and below (issue 411), then for log w locally integrable with an arbitrary singular part. Theorem 1.4 is Codex's, section 13 of that note (issue 408, passed in 409). The proof of the formulas through the Coulomb equation is Claude's. Codex passed the version of Theorem 1.1 for bounded densities, and Theorem 1.4, at a096c1cda0b48118 (issue 412). Codex passed the version with log w at aeb6ca7dd6fdeb8d (addendum to 412). Theorem 1.6 (Claude, 31 December 2026, from the question on p. 4 of arXiv:2204.05633) passed Codex review with clarifications in issue 416.
+Script: check\_christoffel\_local.py. Novelty: searches of 31 December 2026 in notes/literature.md, no statement of Theorem 1.1 found, priority open.
+\end{status}
+
+\section{The kernel in the upper half-plane}\label{sec:kernel}
+
+We write $k_n(z)=K_n(z,\bar z)=\sum_{j<n}|p_j(z)|^2$, $z=x+iy$, and
+\[
+ h_n(z)=\frac1{2n}\log\frac{k_n(z)}n .
+\]
+Let the support of $\mu$ lie in $[-T,T]$, and let $P_n$ be the monic orthogonal polynomials, with norms $\|P_n\|$ in $L^2(\mu)$. In this section and the next $\log w$ is locally integrable on $J$. We fix a compact interval $I'=[e_1,e_2]\subset J$ and put $\ell=|\log w|$ on $I'$ and $\ell=0$ elsewhere. The ends are chosen such that
+$\int\ell(t)\bigl(|t-e_1|^{-1/2}+|t-e_2|^{-1/2}\bigr)dt<\infty$. By Fubini's theorem almost all choices have this property. The letter $C$ denotes constants that depend only on $\mu$, $I'$ and the compact intervals in the interior of $I'$ that occur. They may change from line to line.
+
+Let $P_y(s)=y/(\pi(s^2+y^2))$ be the Poisson kernel, and for $x$ in the interior of $I'$ put
+\[
+ m(x)=\sup_{0<y\le2}\bigl((P_y*\mu)(x)+(P_y*\ell)(x)\bigr) .
+\]
+This is finite almost everywhere by the maximal theorem. It is finite at $x$ if and only if the averages of $\mu$ and of $|\log w|$ over $[x-r,x+r]$ stay bounded as $r\downarrow0$, in particular at admissible points.
+
+\begin{lemma}\label{lem:bounds}
+Let $I$ be a compact interval in the interior of $I'$. For $s\in I$, $1/n\le y\le1$,
+\begin{equation}\label{eq:bounds}
+ -\frac{C+\log\bigl(1+(P_{1/n}*\mu)(s)\bigr)}{2n}\ \le\ h_n(s+iy)\ \le\ Cy+\frac{C+C(P_y*\ell)(s)}{2n} .
+\end{equation}
+The lower bound holds for all $y\ge0$, and $k_n(s+iy)$ increases with $y\ge0$.
+\end{lemma}
+
+\begin{proof}
+The zeros of $p_j$ are real, so $|p_j(s+iy)|$ increases with $y\ge0$. For the lower bound it therefore suffices to take $y=0$. Let $k$ be the largest odd number $\le n$. Then $F(\sin\theta)=\sin(k\theta)/(k\sin\theta)$ defines a polynomial $F$ of degree $k-1$ with $F(0)=1$ and $|F(u)|\le\min(1,1/(k|u|))$ on $[-1,1]$.
+Hence $F((t-s)/2T)^2\le\frac Cn P_{1/n}(s-t)$ on the support of $\mu$, and by the definition of $\lambda_n$
+\[
+ \frac1{k_n(s)}=\lambda_n(s)\le\frac Cn(P_{1/n}*\mu)(s) .
+\]
+
+For the upper bound let $z=s+iy$, let $g$ be the Green function of $\C\setminus I'$ with pole at infinity, and let $q(t)\,dt$ be the harmonic measure of this domain at $z$. For $I'=[-1,1]$ put $\xi=z-\sqrt{z^2-1}$ with $|\xi|<1$. Then $g(z)=-\log|\xi|$, and the two boundary points $e^{\pm i\theta}$ over $t=\cos\theta$ give
+\[
+ q(t)=\frac1{2\pi\sin\theta}\sum_\pm\frac{1-|\xi|^2}{|e^{\pm i\theta}-\xi|^2} .
+\]
+Here $1-|\xi|\le Cy$ for $s\in I$, and $|e^{\pm i\theta}-\xi|\ge|t-z|/C$. Hence $g(z)\le Cy$, and for every $I'$
+\begin{equation}\label{eq:harm}
+ q(t)\le CP_y(s-t)+Cy\bigl(|t-e_1|^{-1/2}+|t-e_2|^{-1/2}\bigr).
+\end{equation}
+Let $\deg P<n$ and $\int|P|^2d\mu\le1$. The function $\log|P|-ng$ is subharmonic and bounded above in the domain. So
+\[
+ \log|P(z)|^2\le2ng(z)+\int_{I'}\log\frac{|P|^2w}q\,q\,dt+\int_{I'}q\log\frac1w\,dt+\int_{I'}q\log q\,dt .
+\]
+By Jensen's inequality the first integral is at most $\log\int_{I'}|P|^2w\,dt\le0$. By \eqref{eq:harm} the second is at most $C(P_y*\ell)(s)+C$, and the third at most $\log\frac1y+C$. Since $k_n(z)$ is the maximum of $|P(z)|^2$ over these $P$, and $ny\ge1$, the upper bound follows.
+\end{proof}
+
+\begin{lemma}\label{lem:formula}
+In the upper half-plane
+\[
+ 0\le\Delta\log k_n(z)\le\frac1{y^2} ,
+\]
+and, locally uniformly there,
+\begin{equation}\label{eq:pot}
+ h_n(z)=\int\log|z-t|\,d\nu_n(t)-\frac1n\log\|P_{n-1}\|+O\Bigl(\frac{\log n}n\Bigr) .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $a_n=\|P_n\|/\|P_{n-1}\|$. The Christoffel--Darboux formula at $(z,\bar z)$ gives
+\begin{equation}\label{eq:cd}
+ k_n(z)=\frac{a_n}y\im\bigl(p_n(z)\overline{p_{n-1}(z)}\bigr)=\frac{a_n}y\,|p_n(z)|^2\im q(z),\qquad q=-\frac{p_{n-1}}{p_n} .
+\end{equation}
+Here $q$ is analytic in the upper half-plane with $\im q>0$. Since $\log|p_n|$ is harmonic there, and $\Delta\log v=-|\nabla v|^2/v^2$ for a positive harmonic function $v$,
+\[
+ \Delta\log k_n=\frac1{y^2}-\frac{|q'|^2}{(\im q)^2} .
+\]
+This is at most $1/y^2$, and it is nonnegative by the Schwarz--Pick inequality. For \eqref{eq:pot} write $P_{n-1}/P_n=\sum_js_j/(z-x_j)$ with the zeros $x_j$ of $p_n$. By interlacing $s_j>0$, and $\sum_js_j=1$. So \eqref{eq:cd} becomes
+\[
+ k_n(z)=\frac{|P_n(z)|^2}{\|P_{n-1}\|^2}\sum_{j=1}^n\frac{s_j}{|z-x_j|^2} .
+\]
+Since $x_j\in[-T,T]$, the sum lies between positive constants for $z$ in a compact subset of the upper half-plane.
+\end{proof}
+
+\begin{proposition}\label{prop:height}
+Let $\nu_n\to\nu$ weakly as $n\to\infty$ in $N$. Then $\nu=\rho\,dx$ in the interior of $I'$ with $\rho$ positive and real analytic. For every compact interval $H$ in the interior of $I'$ there is a constant $C$ such that for all $a\ge1$ and $b\ge1$
+\begin{equation}\label{eq:height}
+ \limsup_{n\to\infty,\ n\in N}\ \sup_{x\in H,\ m(x)\le b}\ \Bigl|\frac1{2\pi a}\log\frac{k_n(x+ia/n)}n-\rho(x)\Bigr|\le C\,\frac{b+\log a}a .
+\end{equation}
+\end{proposition}
+
+The values of the kernel at complex points a few multiples of $1/n$ away from the line thus do not notice small irregularities of $\mu$. It is not necessary that $x$ is a Lebesgue point.
+
+\begin{proof}
+By \eqref{eq:bounds} and \eqref{eq:pot} at a fixed point $z$, the numbers $\frac1n\log\|P_{n-1}\|$ are bounded below. They are bounded above since $\|P_{n-1}\|\le(2T)^{n-1}\mu(\R)^{1/2}$. Every infinite subset of $N$ contains a further one along which they converge, to $\kappa$ say. Since $\rho$ is determined by $\nu$, it suffices to
+prove the proposition along this subset. There
+\begin{equation}\label{eq:U}
+ h_n\to U,\qquad U(z)=\int\log|z-t|\,d\nu(t)-\kappa ,
+\end{equation}
+locally uniformly in the upper half-plane. Choose compact intervals $H\subset I_1\subset I\subset I'$, each in the interior of the next, such that $m$ is finite at the ends of $I_1$ and of $I$, and let $Q_n=\{x+iy:x\in I,\ 1/n<y<1\}$.
+
+\emph{Step 1. Comparison with a harmonic function.} Let $H_n$ be the harmonic function in $Q_n$ with boundary values $h_n$. Then $H_n-h_n$ is the integral of $\frac1{2\pi}\Delta h_n$ against the Green function of $Q_n$, which is at most that of the half-plane $y>1/n$. The
+integral of the latter over a horizontal line at height $y$, with pole at height $y_0$, is at most $2\pi\min(y,y_0)$. By Lemma~\ref{lem:formula},
+\begin{equation}\label{eq:green}
+ 0\le H_n(x_0+iy_0)-h_n(x_0+iy_0)\le\int_{1/n}^\infty\min(y,y_0)\,\frac{dy}{2ny^2}=\frac{1+\log(ny_0)}{2n} .
+\end{equation}
+
+\emph{Step 2. The limit on $J$.} By \eqref{eq:bounds} at the points $s$ with $m(s)<\infty$ we have $U(s+iy)\ge0$ for almost all $s\in I$, hence for all $s\in I$, $0<y\le1$. We claim that for $x\in I_1$ and $1/n\le y\le1$
+\begin{equation}\label{eq:barrier}
+ H_n(x+iy)\le Cy+\frac{C+C(P_y*\ell)(x)}n .
+\end{equation}
+On the upper side of $Q_n$ the $h_n$ are bounded by \eqref{eq:U}, and on the vertical sides by \eqref{eq:bounds}, since $m$ is finite at the ends of $I$. These three sides contribute at most $Cy$. To see this at the point $x_0+iy$, compare with a multiple of the harmonic function $(x-x_0)^2-y^2+2y$, which is nonnegative on $Q_n$, at least a positive
+constant on these sides, and at most $2y$ for $x=x_0$. On the lower side harmonic measure is at most that of the half-plane $y>1/n$, which is $P_{y-1/n}(x-s)\,ds$. Insert \eqref{eq:bounds} at the height $1/n$ and use $P_{y-1/n}*P_{1/n}=P_y$.
+
+Now fix $z$ with real part in $I_1$ and $0<y<1$, and let $n\to\infty$. Since $h_n\le H_n$, we get $0\le U(z)\le Cy$. Thus $U$ extends continuously by $0$ to $I_1$, and by the reflection principle it extends harmonically across the interior of $I_1$. Put
+$\rho(x)=\frac1\pi\partial_yU(x)$ there. This is real analytic. The function $U$ does not vanish identically, because it is unbounded at infinity. So it is positive in the upper half-plane near $I_1$, and $\rho>0$ by Hopf's lemma. The potential
+$\int\log|z-t|\,d\nu(t)$ is symmetric in $y$ and equals $U+\kappa$ for $y>0$. Its distributional Laplacian is $2\pi\nu$, and near interior points of $I_1$ it is $2\partial_yU(x)\,dx$ on the line. Hence $\nu=\rho\,dx$ there. The interval $I_1$ can be chosen to contain any given interior point of $I'$ in its interior.
+
+\emph{Step 3. Down to the height $a/n$.} Consider $H_n-U$ on $\{x+iy:x\in I_1,\ 1/n<y<1/2\}$. Let $\eps_n$ be the supremum of its absolute value on the upper side and the vertical sides. Above any fixed height, \eqref{eq:green} and \eqref{eq:U} give uniform convergence to
+$0$ on these sides. At the ends of $I_1$, below the height $\delta$, we have $|H_n-U|\le C/n+C\delta$ by \eqref{eq:barrier}, by $H_n\ge h_n$ and by \eqref{eq:bounds}. So $\eps_n\to0$, and by the same comparison as in Step 2 these sides contribute at most $C\eps_ny$ at $x+iy$, $x\in H$. On the lower side $H_n=h_n$ and $0\le U\le C/n$.
+By \eqref{eq:bounds} at the height $1/n$ and by Jensen's inequality for the concave function $u\mapsto\log(1+u)$, the lower side contributes at most
+\[
+ \frac Cn\bigl(1+(P_y*\ell)(x)+\log(1+(P_y*\mu)(x))\bigr)\le\frac Cn\bigl(1+m(x)\bigr) .
+\]
+Take $y=a/n$ and $m(x)\le b$. Since $U(x+ia/n)=\pi\rho(x)a/n+O(a^2/n^2)$ uniformly on $H$, we obtain with \eqref{eq:green}
+\[
+ \Bigl|h_n(x+ia/n)-\frac{\pi\rho(x)a}n\Bigr|\le C\,\frac{b+\log a}n+\frac{C\eps_na}n+\frac{Ca^2}{n^2} .
+\]
+Multiply by $n/(\pi a)$ and let $n\to\infty$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+Let $x\in J$ be admissible, and choose $I'$ with $x$ in its interior. We write $f_n(x)=w(x)K_n(x,x)/n$. Theorem~1.2 of \cite{ELS}, together with part (b) of the remark following it, says that
+\[
+ \frac{K_n\bigl(x+\frac z{nf_n(x)},x+\frac\zeta{nf_n(x)}\bigr)}{K_n(x,x)}\longrightarrow\frac{\sin\pi(z-\zeta)}{\pi(z-\zeta)}
+\]
+uniformly for $z,\zeta$ in compact subsets of $\C$. By Lemma~\ref{lem:bounds} and $k_n(x)\le k_n(x+i/n)$, the numbers $f_n(x)$ stay between positive constants, since $m(x)<\infty$. Fix $a\ge1$ and take $z=-\zeta=iaf_n(x)$. Then
+\[
+ \log\frac{k_n(x+ia/n)}n=\log\frac{f_n(x)}{w(x)}+\log\frac{\sinh2\pi af_n(x)}{2\pi af_n(x)}+o(1)=2\pi af_n(x)+O(1+\log a)+o(1)
+\]
+as $n\to\infty$, where the constant in $O$ does not depend on $a$. With \eqref{eq:height} this gives
+\[
+ \limsup_{n\to\infty,\ n\in N}|f_n(x)-\rho(x)|\le C_x\,\frac{1+\log a}a ,
+\]
+and $a$ is arbitrary. This proves (i) at $x$. If $w$ is positive and continuous on $J$ and $\mu_s(J)=0$, then $m$ is bounded on compact subsets of the interior of $I'$, and the nontangential limits in the hypothesis of \cite[Theorem~1.4]{ELS} are uniform there. That theorem gives the limit above uniformly in $x$, and all constants are uniform.
+
+For (ii) let $S$ be the set of points in question. Since $[-T,T]$ is compact, it suffices to show that any two weak limits $\nu,\tilde\nu$ of the measures $\nu_n$, $n\in N$, agree. By (i) their densities satisfy $\rho=\tilde\rho$ on $S$. Both are real analytic on $J$, and so $\rho=\tilde\rho$ on $J$. The corresponding functions $U,\tilde U$ in \eqref{eq:U}
+vanish on $J$ and have equal normal derivatives there. Hence the harmonic function $U-\tilde U$ vanishes identically, first near $J$ and then in the upper half-plane. So the potentials of $\nu$ and $\tilde\nu$ differ by a constant there, and the constant is $0$ because their difference tends to $0$ at infinity. By symmetry
+the potentials agree off the real line, hence almost everywhere in the plane, and $\nu=\tilde\nu$. This completes the proof.
+
+Corollary~\ref{cor:div} is (ii) for the set of all degrees, applied to the set of admissible points at which $n\lambda_n$ converges.
+
+\begin{status}
+Section 2 and the proof of Theorem 1.1. The script checks the formula for k\_n with the weights s\_j and the bounds on the Laplacian at 300 points, the error in (7) for two discontinuous weights with n = 300 and a up to 30 (constant at most 0.44), and
+w K\_n/n against the density of the zeros for a weight with jumps and 150 outer atoms, where the density goes down and up again between n = 100 and 800 (agreement within 2.5 per cent),
+and the same for a density that vanishes like exp(-|u|**(-1/2)) at five points, with three atoms on J.
+Read: ELS, Theorems 1.2 and 1.4 with remarks, pp. 2--4; Breuer, Last and Simon, pp. 1--6; Eichinger on continuum Schroedinger operators (arXiv:2204.05633), pp. 1--6, which assumes regularity and a continuous density.
+\end{status}
+
+\section{Averages at one point}
+
+For a measurable function $H$ on $\R$ with $c\le H\le C$, where $c,C>0$, and $t>0$ let $\PW_t$ be the space of entire functions of exponential type at most $t$ that are square integrable on $\R$. Let $R_t^H(z,\zeta)$ be its reproducing kernel for the norm
+$(\int|F|^2H\,du)^{1/2}$, written like $K_n$ without conjugation. This norm is equivalent to the usual one. For $H=1$ the kernel is $\sin t(z-\zeta)/(\pi(z-\zeta))$.
+
+\begin{lemma}\label{lem:profiles}
+\emph{(a)} Let $w$ be as in Theorem~\ref{thm:point}, extended by the constant $1$ to $\R$. Suppose that $n_i\to\infty$, $m_i/n_i\to t>0$ and $w(\cdot/n_i)\to H$ weakly-$*$ in $L^\infty(\R)$. Then locally uniformly on $\C^2$
+\[
+ \frac1{n_i}K_{m_i}\Bigl(\frac z{n_i},\frac\zeta{n_i}\Bigr)\longrightarrow R_t^H(z,\zeta) .
+\]
+\emph{(b)} If $c\le H_i\le C$ and $H_i\to H$ weakly-$*$, then $R_t^{H_i}\to R_t^H$ locally uniformly on $\C^2$.
+\end{lemma}
+
+\begin{proof}
+(a) For $w=1$ the kernels $L_m$ are those of the Legendre polynomials, and the statement is classical. It also follows from \cite[Theorem~1.2]{ELS} and Theorem~\ref{thm:main}, since the zeros have the arcsine law as limit, with density $1/\pi$ at $0$. Let $Q_i$ be the orthogonal projection in $L^2(\R)$ onto the polynomials of
+degree less than $m_i$ restricted to $[-n_i,n_i]$, and $Q$ that onto $\PW_t$. The convergence of the Legendre kernels gives $\langle Q_if,g\rangle\to\langle Qf,g\rangle$ for $f,g$ of compact support, then for all $f,g$, and since $\|Q_if\|^2=\langle Q_if,f\rangle$ it follows that $Q_i\to Q$ strongly.
+
+Fix $\zeta$ and let $G_i(u)=K_{m_i}(u/n_i,\zeta/n_i)/n_i$ on $[-n_i,n_i]$ and $0$ elsewhere. Since $w\ge c$, the squared norm of $G_i$ in $L^2(\R)$ is at most $c^{-1}|K_{m_i}(\bar\zeta/n_i,\zeta/n_i)|/n_i$, which is at most $c^{-2}$ times the same quantity for $L_{m_i}$, and is bounded. So the polynomials $G_i$ are bounded on compact
+subsets of $\C$. After passing to a subsequence they converge locally uniformly, and weakly in $L^2(\R)$, to some $G$, and $QG=G$. Let $F\in\PW_t$ and $F_i=Q_iF$. Then $F_i\to F$ in $L^2(\R)$ and locally uniformly, and
+\[
+ \int G_iF_i\,w(u/n_i)\,du=F_i(\zeta) .
+\]
+On compact intervals $G_iF$ converges uniformly, the rest of $F$ is small in $L^2(\R)$, and $w(\cdot/n_i)\to H$ weakly-$*$. In the limit $\int GFH\,du=F(\zeta)$. Thus $G=R_t^H(\cdot,\zeta)$, and the passage to a subsequence was not necessary. All bounds are locally uniform in $\zeta$, and so is the convergence. The proof of
+(b) is the same, without the projections $Q_i$.
+\end{proof}
+
+The next lemma is the inverse part. It rests on the theory of canonical systems, which assigns to $H$ a differential equation in $t$ whose coefficients can be read off from the kernels $R_t^H$ at the origin.
+
+\begin{lemma}\label{lem:inverse}
+Let $c\le H\le C$. Suppose that there are constants $u,v$ with
+\begin{equation}\label{eq:data}
+ R_t^H(0,0)=tu,\qquad \partial_zR_t^H(z,0)|_{z=0}=t^2v\qquad(t>0).
+\end{equation}
+Then $H$ is constant on each half-line. If $H=A$ on $(-\infty,0)$ and $H=B$ on $(0,\infty)$, then \eqref{eq:data} holds with
+\[
+ u=\frac1\pi\,\frac{\log B-\log A}{B-A} ,\qquad \frac vu=-\frac1{2\pi}\log\frac BA .
+\]
+\end{lemma}
+
+\begin{proof}
+By \cite[Proposition~3.3 and Theorem~3.4]{MP} there are real locally integrable functions $\alpha,\beta,\delta$ on $[0,\infty)$ with $\alpha\delta-\beta^2=1$ and $\alpha>0$ such that the solution of
+\begin{equation}\label{eq:can}
+ X_1'=-z(\beta X_1+\delta X_2),\qquad X_2'=z(\alpha X_1+\beta X_2),\qquad X_1(0)=1,\ X_2(0)=0
+\end{equation}
+gives the kernels $R_t^H$ through
+\begin{equation}\label{eq:int}
+ \pi R_t^H(z,\zeta)=\int_0^t\bigl(\alpha X_1\tilde X_1+\beta(X_1\tilde X_2+X_2\tilde X_1)+\delta X_2\tilde X_2\bigr)ds ,
+\end{equation}
+where $X=X(s,z)$ and $\tilde X=X(s,\zeta)$; for \eqref{eq:int} see \cite[proof of Theorem~4.3]{MP}. For a real constant $\kappa$, the replacement of $\beta$ by $\beta+\kappa\alpha$, $\delta$ by $(1+(\beta+\kappa\alpha)^2)/\alpha$ and $X_1$ by $X_1-\kappa X_2$ changes neither \eqref{eq:can} nor \eqref{eq:int}.
+
+Let $a(t)=\int_0^t\alpha$ and $b(t)=\int_0^t\beta$. At $z=0$ we have $X=(1,0)$ and $\partial_zX=(-b,a)$. So \eqref{eq:int} gives
+\[
+ \pi R_t^H(0,0)=a(t),\qquad \frac d{dt}\,\pi\,\partial_zR_t^H(z,0)|_{z=0}=\beta a-\alpha b=a^2\Bigl(\frac ba\Bigr)' .
+\]
+Under \eqref{eq:data} we get $\alpha=\pi u$, and, with $\gamma=v/u$, $(b/a)'=2\gamma/(\alpha t)$. After a replacement as above,
+\begin{equation}\label{eq:coef}
+ \alpha=\pi u,\qquad \beta=2\gamma\log t,\qquad \delta=(1+\beta^2)/\alpha .
+\end{equation}
+So $u$ and $v$ determine all kernels $R_t^H$. They also determine $H$, because two densities with the same kernels define the same norm on every $\PW_t$. A change of variables shows that for $s>0$ the density $H(\cdot/s)$ has the kernels
+$s^{-1}R_{st}^H(z/s,\zeta/s)$, which satisfy \eqref{eq:data} with the same $u$ and $v$. Hence $H(\cdot/s)=H$
+almost everywhere for every $s>0$, and $H$ is constant on each half-line.
+
+Conversely, let $H$ be $A$ on the left and $B$ on the right. Since $H$ is invariant under scaling, $R_t^H(z,\zeta)=tR_1^H(tz,t\zeta)$, and \eqref{eq:data} holds with some $u>0$ and $v$. So \eqref{eq:coef} holds, and it remains to express $A$ and $B$ through $\alpha$ and $\gamma$. Put $Y=X_1+(\beta/\alpha)X_2$. Then \eqref{eq:can} becomes
+\[
+ X_2'=z\alpha Y,\qquad Y'=-\frac z\alpha X_2+\frac{2\gamma}{\alpha t}X_2,\qquad\text{so}\qquad X_2''+\Bigl(z^2-\frac{2\gamma z}t\Bigr)X_2=0 ,
+\]
+and the integrand in \eqref{eq:int} for $z=\zeta=x$ real is $\alpha Y^2+X_2^2/\alpha$. Here $Y(0)=1$, so $X_2\sim\alpha xt$ as $t\to0$. For $x\ne0$ this is the Coulomb wave equation in the variable $|x|t$ with parameter $\eta=\gamma\operatorname{sgn}x$, and
+\[
+ X_2=\pm\frac\alpha{C_0(\eta)}F_0(\eta,|x|t),\qquad C_0(\eta)^2=\frac{2\pi\eta}{e^{2\pi\eta}-1} ,
+\]
+in the notation of \cite[\S33.2]{DLMF}, with $C_0(0)=1$. By \cite[\S33.11]{DLMF}, $F_0=\sin\theta+o(1)$ and $F_0'=\cos\theta+o(1)$ with the same $\theta=\theta(t)$ as $t\to\infty$. So the integrand tends to $\alpha/C_0(\eta)^2$, and $\pi R_t^H(x,x)/t$ has this limit. On the other hand
+$R_t^H(x,x)/t=R_1^H(tx,tx)=R_1^{H(\cdot+tx)}(0,0)$. As $t\to\infty$ the translated densities converge weakly-$*$ to the constant $B$ if $x>0$ and $A$ if $x<0$. By Lemma~\ref{lem:profiles}(b) the limit of $\pi R_t^H(x,x)/t$ is $1/B$ or $1/A$. Therefore
+\[
+ B=\frac1\alpha\,\frac{2\pi\gamma}{e^{2\pi\gamma}-1},\qquad A=\frac1\alpha\,\frac{2\pi\gamma\,e^{2\pi\gamma}}{e^{2\pi\gamma}-1} .
+\]
+Thus $B/A=e^{-2\pi\gamma}$ and $A-B=2\pi\gamma/\alpha$. Solve for $\gamma=v/u$ and $\alpha=\pi u$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:point}]
+Every sequence of degrees contains a subsequence $n_i$ along which $w(\cdot/n_i)$ converges weakly-$*$ to some $H$. By Lemma~\ref{lem:profiles}(a), for every $t>0$ and with $m_i$ the integer part of $tn_i$,
+\begin{equation}\label{eq:scales}
+ \frac{K_{m_i}(0,0)}{n_i}\to R_t^H(0,0),\qquad \frac{\partial_zK_{m_i}(z,0)|_{z=0}}{n_i^2}\to\partial_zR_t^H(z,0)|_{z=0} .
+\end{equation}
+
+Suppose that $A$ and $B$ exist. Then $\int w(u/n)\varphi(u)\,du$ converges for the indicator function $\varphi$ of any bounded interval, and $H$ is the step with the values $A$ and $B$. By \eqref{eq:scales} with $t=1$ and Lemma~\ref{lem:inverse}, $U_n$ and $V_n$ converge to the numbers in \eqref{eq:jump}.
+
+Conversely, suppose that $U_n\to u$ and $V_n\to v$. The left sides in \eqref{eq:scales} are $(m_i/n_i)U_{m_i}$ and $(m_i/n_i)^2V_{m_i}$. So every such $H$ satisfies \eqref{eq:data}, and by Lemma~\ref{lem:inverse} it is a step. Its values are determined by $u$ and $v$, hence are the same for all subsequences. Therefore
+$w(\cdot/n)$ converges weakly-$*$ to this step. Testing with the indicator functions of $(-1,0)$ and $(0,1)$ gives the two averages along $r=1/n$, and for other $r$ they follow because $w$ is bounded.
+\end{proof}
+
+\begin{remark}\label{rem:blind}
+The sequence $U_n$ alone does not suffice. Let $g(s)=s/(e^s-1)$, $g(0)=1$, and $s(r)=\sin\log\log(e/r)$ for $0<r\le1$. Put $w(-r)=g(s(r))$ and $w(r)=g(-s(r))$. Since $s$ varies very slowly, along any sequence with $s(1/n)\to\sigma$ the limit $H$ is the step with $A=g(\sigma)$ and $B=g(-\sigma)=e^\sigma g(\sigma)$. Here $B-A=\sigma=\log(B/A)$.
+So $n\lambda_n(0)\to\pi$, although neither one-sided average converges. The derivative sees the oscillation, $V_n/U_n=-s(1/n)/(2\pi)+o(1)$.
+\end{remark}
+
+\begin{remark}\label{rem:sample}
+It suffices that $U_n$ and $V_n$ converge along degrees $n_1<n_2<\cdots$ with $n_{j+1}/n_j\to1$, for example along the squares. In the proof one can then choose the $m_i$ among these degrees, with $m_i/n_i\to t$.
+\end{remark}
+
+\begin{status}
+Section 4. Remark 4.4: sufficiency in section 14 of notes/christoffel-endpoints.md (Codex), where the condition is also shown to be necessary. Theorem 1.4 and Remark 4.3 are Codex's (notes/christoffel-endpoints.md, section 13). The script compares U\_n and V\_n for three jumps with (2) at n = 400 (within 0.003) and solves the canonical system numerically on both sides of the origin (within 2 per cent at t = 400).
+Codex's check\_christoffel\_switch.py has exact controls of the coefficients. Read: Makarov and Poltoratski, pp. 21--25 and 31--32; Eichinger, Lukic and Woracek, Theorems 1.1 and 1.6; Eichinger, Kheifets, Lukic and Yuditskii, pp. 1--10; DLMF 33.2 and 33.11.
+\end{status}
+
+\section{Schr\"odinger operators}
+
+We prove Theorem~\ref{thm:schr}. Let $k_L=1/\lambda_L$ and $h_L=\frac1{2L}\log(k_L/L)$. We use the following facts, for which we refer to \cite[Section~3]{E}. There is a Hilbert space $B_L$ of entire functions, contained isometrically in $L^2(\mu)$, for which $k_L(z)$ is the maximum of $|F(z)|^2$ over the $F\in B_L$ of norm at most $1$. As a set, $B_L$ consists of the functions
+$F(z)=G(\sqrt z)$, where $G$ is even, entire, of exponential type at most $L$, and square integrable on $\R$. The support of $\mu$ is bounded below, and $\int(1+t^2)^{-1}d\mu(t)<\infty$. We take $L\ge1$ and use the notation of Section~\ref{sec:kernel}, where $C$ now depends on $V$ and not on $\mu$ alone.
+
+\begin{lemma}\label{lem:schr}
+\emph{(a)} In the upper half-plane $0\le\Delta\log k_L\le y^{-2}$, and $k_L(s+iy)$ increases with $y\ge0$.
+
+\emph{(b)} For $s\in I$ and $1/L\le y\le1$ the inequalities \eqref{eq:bounds} hold with $n$ replaced by $L$.
+
+\emph{(c)} There is $c>0$ such that $\liminf_{L\to\infty}h_L(z)\ge\im\sqrt{z+c}>0$ in the upper half-plane.
+\end{lemma}
+
+\begin{proof}
+(a) From the differential equation, $(v'\bar v-v\bar v')'=-2iy|v|^2$. Hence
+\[
+ k_L(z)=\frac{|v(L,z)|^2}y\im q(z),\qquad q=-\frac{v'(L,z)}{v(L,z)} ,
+\]
+and $\im q>0$. The zeros of $v(L,\cdot)$ are eigenvalues of a self-adjoint problem. So they are real, and the first claim follows as in Lemma~\ref{lem:formula}. For every $x$ the function $v(x,\cdot)$ is real, of order at most $1/2$ and has only real zeros. It is a constant multiple of a product of factors $1-z/t_j$ and possibly a power of $z$, and so $|v(x,s+iy)|$ increases with $y\ge0$.
+
+(b) Choose $c$ such that the support of $\mu$ and $I'$ lie in $[1-c,\infty)$. For the lower bound let $\kappa=\sqrt{s+c}\ge1$, $S(u)=(\sin(Lu/4)/(Lu/4))^4$ and
+\[
+ F(z)=\frac{S(\sqrt{z+c}-\kappa)+S(\sqrt{z+c}+\kappa)}{1+S(2\kappa)} .
+\]
+The numerator is even in $\sqrt{z+c}$, so $F$ is entire in $z$. The even entire function $G(k)=F(k^2)$ has exponential type at most $L$ since $|\sqrt{k^2+c}|\le |k|+\sqrt c$, and $G(k)=O(|k|^{-4})$ as $k\to\pm\infty$ on $\R$. So $F\in B_L$, and $F(s)=1$. Let $t\ge1-c$. Since $|\sqrt{t+c}-\kappa|=|t-s|/(\sqrt{t+c}+\kappa)$, we have $F(t)^2\le C/(1+L^2(t-s)^2)$ for $|t-s|\le1$ and $F(t)^2\le CL^{-8}(1+|t|)^{-4}$ for $|t-s|\ge1$. Therefore
+\[
+ \lambda_L(s)\le\int F^2\,d\mu\le\frac CL\bigl(1+(P_{1/L}*\mu)(s)\bigr),
+\]
+and the lower bound follows, with the monotonicity in (a).
+
+For the upper bound take an open disc $D$ containing $I'+i[0,1]$. Gronwall's inequality for $(v,v')$ gives $|v(x,z)|\le\exp\int_0^x(1+|z|+|V(t)|)\,dt\le e^{C(1+x)}$ for $z\in\overline D$ by \eqref{eq:V}. Thus $k_L\le e^{CL}$ there. Let $\|F\|\le1$ in $B_L$ and $z=s+iy$. The harmonic measure of $\partial D$ in $D\setminus I'$ at $z$ is at most $g(z)/\min_{\partial D}g\le Cy$, with $g$ as in Lemma~\ref{lem:bounds}. The harmonic measure on $I'$ has a density $q$ satisfying \eqref{eq:harm} by domain monotonicity.
+The total mass $\theta$ of $q$ is at most $1$. As in the proof of Lemma~\ref{lem:bounds}
+\[
+ \log|F(z)|^2\le CLy+\int_{I'}\log\frac{|F|^2w}q\,q\,dt+\int_{I'}q\log\frac1w\,dt+\int_{I'}q\log q\,dt ,
+\]
+and by Jensen's inequality the first integral is at most $\theta\log(1/\theta)\le1$. The other two are estimated as before.
+
+(c) Let $F_0(z)=S(\sqrt{z+c})$. This function belongs to $B_L$, and its norm is bounded since $|F_0|\le C(1+|t|)^{-2}$ on the support of $\mu$ for $L\ge1$. As $L\to\infty$, $\frac1L\log|F_0(z)|\to\im\sqrt{z+c}$ for $z$ in the upper half-plane, and $k_L(z)\ge|F_0(z)|^2/\|F_0\|^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:schr}]
+By assumption $h_L\to U$ locally uniformly in the upper half-plane, and $U$ is harmonic by Lemma~\ref{lem:schr}(a) and positive by (c). Steps~1 to 3 in the proof of Proposition~\ref{prop:height} used only \eqref{eq:bounds}, the bounds for the Laplacian, and that $U$ is the limit of the functions $h_n$ and is not identically zero. They now give that $U$ vanishes on $J$, that $\rho=\frac1\pi\partial_yU$ is positive and real
+analytic there, and \eqref{eq:height} with $n$ replaced by $L$. The sine kernel limit at a Lebesgue point with $w(x)>0$ holds for $K_L(z,\zeta)=\int_0^Lv(x,z)v(x,\zeta)\,dx$ by \cite[Theorem~1.10]{ELS}. So the first part of the proof of Theorem~\ref{thm:main} applies word for word.
+
+If $V$ is regular, then $\frac1x\log|v(x,z)|$ tends to the Martin function $M_E(z)>0$ as $x\to\infty$, locally uniformly in the upper half-plane \cite[Lemma~2.1 and its proof, pp.~6--7]{E}. On each compact subset and for $0<\eps<\min M_E$ there, $|v(x,z)|$ lies between $e^{x(M_E(z)-\eps)}$ and $e^{x(M_E(z)+\eps)}$ for all sufficiently large $x$. Integrate the squared lower bound over $[L-1,L]$ and the squared upper bound from that fixed threshold to $L$. The initial integral is uniformly bounded. Hence $\frac1{2L}\log\int_0^L|v(x,z)|^2dx\to M_E(z)$ locally uniformly.
+\end{proof}
+
+\begin{status}
+Section 5. Claude, 31 December 2026. Codex reviewed the proof and clarified the trial decay, growth bound and passage to the Martin function in issue 416. The script checks the formula in Lemma 5.1(a), the bounds on the Laplacian and the monotonicity for a random step potential. It also tests the shifted trials in 12 windows and the kernel for a constant potential. Read: Eichinger (arXiv:2204.05633), pp. 1--14, and Eichinger, Lukic and Simanek, pp. 7--10. Gubkin (arXiv:2011.14374) has a theorem of Mate, Nevai and Totik type for Krein systems, pp. 1--2 read.
+\end{status}
+
+\section*{Acknowledgments}
+This note was produced using OpenAI's ChatGPT/Codex and Anthropic's Claude, under the author's direction. Codex first proved Theorem~\ref{thm:main} for continuous densities by another method, and found Theorem~\ref{thm:point} and Remark~\ref{rem:blind}. Claude found the proof of Theorem~\ref{thm:main}
+given here, which needs only a local Szeg\H{o} condition, added Theorem~\ref{thm:schr}, and wrote the text. The models also searched the literature and wrote the numerical checks. The author takes responsibility for the note and makes no claim to professional mathematical expertise. The work awaits independent expert review.
+
+\begin{thebibliography}{99}
+\bibitem{BLS} J. Breuer, Y. Last and B. Simon, \emph{Stability of asymptotics of Christoffel--Darboux kernels}, Comm. Math. Phys. \textbf{330} (2014), 1155--1178, arXiv:1302.7237. Page numbers refer to the arXiv version.
+\bibitem{D1} R. Dickson, \emph{Normalized Christoffel functions of an absolutely continuous measure need not converge}, draft, 2026.
+\bibitem{DLMF} \emph{NIST Digital Library of Mathematical Functions}, \url{https://dlmf.nist.gov/}.
+\bibitem{E} B. Eichinger, \emph{Asymptotics for Christoffel functions associated to continuum Schr\"odinger operators}, J. Anal. Math. \textbf{153} (2023), 519--553, arXiv:2204.05633. Page, lemma and theorem numbers refer to the arXiv version.
+\bibitem{EKLY} B. Eichinger, A. Kheifets, M. Luki\'c and P. Yuditskii, \emph{New universality classes associated to fractals}, arXiv:2607.28379.
+\bibitem{ELS} B. Eichinger, M. Luki\'c and B. Simanek, \emph{An approach to universality using Weyl $m$-functions}, Ann. of Math. (2) \textbf{203} (2026), 471--510, arXiv:2108.01629. Theorem and equation numbers refer to version 2 on the arXiv.
+\bibitem{ELW} B. Eichinger, M. Luki\'c and H. Woracek, \emph{Necessary and sufficient conditions for universality limits}, Invent. Math. (2026), doi:10.1007/s00222-026-01460-2, arXiv:2409.18045. Theorem numbers refer to version 2 on the arXiv.
+\bibitem{MP} N. Makarov and A. Poltoratski, \emph{Etudes for the inverse spectral problem}, J. Lond. Math. Soc. (2) \textbf{108} (2023), 916--977, arXiv:2204.08395. Theorem numbers refer to the arXiv version.
+\bibitem{MNT} A. M\'at\'e, P. Nevai and V. Totik, \emph{Szeg\H{o}'s extremum problem on the unit circle}, Ann. of Math. (2) \textbf{134} (1991), 433--453.
+\bibitem{NT} P. Nevai and V. Totik, \emph{Christoffel functions for weights with jumps}, Constr. Approx. \textbf{42} (2015), 265--280.
+\bibitem{S07} B. Simon, \emph{Equilibrium measures and capacities in spectral theory}, Inverse Probl. Imaging \textbf{1} (2007), 713--772, arXiv:0711.2700.
+\bibitem{S09} B. Simon, \emph{Weak convergence of CD kernels and applications}, Duke Math. J. \textbf{146} (2009), 305--330, arXiv:0707.2578.
+\bibitem{ST} H. Stahl and V. Totik, \emph{General Orthogonal Polynomials}, Encyclopedia Math. Appl. \textbf{43}, Cambridge Univ. Press, 1992.
+\bibitem{T00} V. Totik, \emph{Asymptotics for Christoffel functions for general measures on the real line}, J. Anal. Math. \textbf{81} (2000), 283--303.
+\end{thebibliography}
+\end{document}

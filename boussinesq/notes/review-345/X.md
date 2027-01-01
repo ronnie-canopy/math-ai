@@ -1,6 +1,6 @@
 # X · A logarithmic bound on integrated return probabilities
 
-[Proposition 4.2](../../bsq_10_removing_singular_spectrum.tex#L469) · [Previous density estimate](../review-341/X.md)
+[Proposition 4.2](../../tex/bsq_10_removing_singular_spectrum.tex#L469) · [Previous density estimate](../review-341/X.md)
 
 Fix a compact interval $J$ away from $F$ and a compact spatial interval $B$. Denote the random parameter by $\omega$. For $L^2$ functions $f,g$ supported on $B$ with $L^1$ norms at most one, and any Borel multiplier $b$ supported on $J$ with $|b|\le1$, put
 \[
@@ -23,7 +23,7 @@ Divide by $T$ for the averaged return probability. This strengthens the subcriti
  W(E,\omega)=1+\liminf_{l\to\infty}\|S(E+i/l)^{-1}\|,\qquad
  \mathbb P\{W>u\}\le C_I u^{-2}\quad (u\ge2).
 \]
-Indeed eventual exceedance of the smaller level suffices. The constant in the resolvent estimate can be made independent of the parameters on $B$: the proof of [the lead resolvent lemma](../../lead_1_unequal_channels.tex#L143) uses only finite-interval transfers and inverses, uniformly bounded by the summable coefficient norms and Gronwall. By 4.2 the measures on $I$ are absolutely continuous. Taking Poisson limits in that estimate bounds each diagonal density by $C W$ almost everywhere. The same holds for the total variation density of a mixed measure by positivity of the two-by-two spectral matrix. These are measure inequalities. The energy null sets can depend on the probes. Equivalently, to avoid simultaneous differentiation, use a countable dense set of probes then approximate in the projected norm. The uniform graph estimate bounds the projected norm by $C\|f\|_1$ by duality and bounds the total variation of each mixed measure by a common constant. Compactly supported measures follow by mollification and equicontinuity on the projected unit ball.
+Indeed eventual exceedance of the smaller level suffices. The constant in the resolvent estimate can be made independent of the parameters on $B$: the proof of [the lead resolvent lemma](../../tex/lead_1_unequal_channels.tex#L143) uses only finite-interval transfers and inverses, uniformly bounded by the summable coefficient norms and Gronwall. By 4.2 the measures on $I$ are absolutely continuous. Taking Poisson limits in that estimate bounds each diagonal density by $C W$ almost everywhere. The same holds for the total variation density of a mixed measure by positivity of the two-by-two spectral matrix. These are measure inequalities. The energy null sets can depend on the probes. Equivalently, to avoid simultaneous differentiation, use a countable dense set of probes then approximate in the projected norm. The uniform graph estimate bounds the projected norm by $C\|f\|_1$ by duality and bounds the total variation of each mixed measure by a common constant. Compactly supported measures follow by mollification and equicontinuity on the projected unit ball.
 
 **Truncation.** Write $U$ as the Fourier transform of a density $w$ on $J$, with $\|w\|_1\le C$, $|w|\le CW$. On $W\le T$ use Plancherel on the full time axis. The remaining part has sup norm at most $C\min(1,\int_J W\mathbf1_{W>T})$. Squaring and using $\min(1,a)^2\le a$ gives the measurable majorant
 \[

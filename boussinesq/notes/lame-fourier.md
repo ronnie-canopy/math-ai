@@ -94,6 +94,6 @@ by differentiation and distinct pole orders. For an integer $|\beta|<n$, take ev
 
 Finally multiply the leading expressions by the theta denominator. For $s=0$ divide both theta series by $t^{1/4}$, so the denominator starts at $w^{1/2}-w^{-1/2}$. The highest character power at order $m(m+1)$ is $w^{m+1/2}$, coming solely from $\nu=m+1/2$ in the numerator. For $s=1/2$ the denominator starts at $-1$ and the highest power at order $m^2$ is $w^m$ from $\nu=m$. The heat coefficients are regular in $q$, so these two comparisons give precisely $C_s$.
 
-[Exact checks](../spectral/checks/check_lame_fourier.py) compare the constants and full character factors with the independent theta series through $n=6$ and test the triangular recurrence through $n=50$. Priority of this proof and coefficient description is open.
+[Exact checks](../python/check_lame_fourier.py) compare the constants and full character factors with the independent theta series through $n=6$ and test the triangular recurrence through $n=50$. Priority of this proof and coefficient description is open.
 
 [Lean](../lean/Boussinesq/LameFourier.lean) checks the path inequality, zero-mode cancellation and polynomial obstruction given the top coefficient. [Independent comparison](cusp-nodes-review.md) with the nodal formula covers both signs through n = 30.

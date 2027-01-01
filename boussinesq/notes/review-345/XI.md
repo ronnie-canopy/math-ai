@@ -1,6 +1,6 @@
 # XI · A zero–one law for least integer periods
 
-[Theorem 3.3](../../bsq_11_prescribed_multiplicity.tex#L290) · [Least-period equivalence](../primitive-periods.md) · [Previous subsequence estimate](../review-341/XI.md)
+[Theorem 3.3](../../tex/bsq_11_prescribed_multiplicity.tex#L290) · [Least-period equivalence](../primitive-periods.md) · [Previous subsequence estimate](../review-341/XI.md)
 
 Work in any local submersion chart of the period map with the allowed endpoints fixed, including the reflected family when applicable. Let $d\ge2$ be the rank of the allowed period space in its saturated lattice, and $v=\Pi/(2\pi)$ in lattice coordinates. Keep the covering type and the Baker–Akhiezer construction fixed. Let $\Delta_n$ be the infimum of endpoint displacements within the chart giving **least positive period exactly $n$**. For each fixed nonincreasing positive $\psi(n)\to0$, for almost every starting configuration,
 \[

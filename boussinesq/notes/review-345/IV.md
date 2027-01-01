@@ -1,6 +1,6 @@
 # IV · Recovery from time delay alone without high-energy coefficients
 
-[Scattering phase](../../bsq_4_scattering_embedded.tex#L366) · [Sum rules](../../bsq_4_scattering_embedded.tex#L1892) · [First inversion](../review-341/IV.md)
+[Scattering phase](../../tex/bsq_4_scattering_embedded.tex#L366) · [Sum rules](../../tex/bsq_4_scattering_embedded.tex#L1892) · [First inversion](../review-341/IV.md)
 
 Under either set of smooth hypotheses of Proposition 4.2, the time delay $\tau$ alone recovers the threshold order and the finite point spectrum. No counterterms, endpoint phases, knowledge of the support, or initial bound on the count need be supplied. The following procedure gives arbitrary algebraic accuracy in the cutoff for each fixed smooth operator.
 
@@ -28,7 +28,7 @@ This extraction bypasses the need to evaluate conservation laws numerically. It 
 
 ## Even and nonnegative coefficients simultaneously
 
-[Theorem 2.7](../../bsq_4_scattering_embedded.tex#L1011) can be strengthened for point spectra. With $p=0$ and **even**, nonnegative $q_1\in C_c^\infty((-a,a))$, the attainable point spectra are exactly the finite symmetric subsets of $\mathbb R\setminus\{0\}$. The potential may vanish in a neighborhood of the center. At each prescribed positive energy one may independently prescribe either a node at zero, or any imaginary logarithmic derivative there. The corresponding data at negative energies follow by conjugation. This does not assert arbitrary full-interval transfer under reflection.
+[Theorem 2.7](../../tex/bsq_4_scattering_embedded.tex#L1011) can be strengthened for point spectra. With $p=0$ and **even**, nonnegative $q_1\in C_c^\infty((-a,a))$, the attainable point spectra are exactly the finite symmetric subsets of $\mathbb R\setminus\{0\}$. The potential may vanish in a neighborhood of the center. At each prescribed positive energy one may independently prescribe either a node at zero, or any imaginary logarithmic derivative there. The corresponding data at negative energies follow by conjugation. This does not assert arbitrary full-interval transfer under reflection.
 
 **Half-interval construction.** Work on $(-a,0)$, leaving free intervals at both ends, and reflect. At real energy reflection followed by conjugation acts on center jets by $J(z_0,z_1,z_2)=(\bar z_0,-\bar z_1,\bar z_2)$. The right decaying line is $J$ of the left one. Thus equality of the lines means precisely that the left line belongs to the fixed locus in the projective null cone. This is a smooth real curve in a real three-manifold. Indeed one can choose a fixed representative and its coordinates $(r,is,t)$ satisfy $2rt=s^2$ in the real projective plane. The conic is nonsingular even at $[0,0,1]$. Choose this last line for a node, or $[1,iy,y^2/2]$ for logarithmic derivative $iy$.
 

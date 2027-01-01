@@ -1,6 +1,6 @@
 # IV · Optimal finite data for the time-delay sums
 
-[Sum rules](../../bsq_4_scattering_embedded.tex#L1892) · [Counting estimate](../../bsq_4_scattering_embedded.tex#L1605) · [First review](../review-338/03.md)
+[Sum rules](../../tex/bsq_4_scattering_embedded.tex#L1892) · [Counting estimate](../../tex/bsq_4_scattering_embedded.tex#L1605) · [First review](../review-338/03.md)
 
 The Hankel proposal can be cut to **exactly N positive moments** if the count is known. If only $N\le M$ is known, use the first $M$ and pad by zeros. With $s_j$ the regularized sums in (ii),
 \[

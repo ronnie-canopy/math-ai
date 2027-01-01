@@ -1,6 +1,6 @@
 # The original factorial weights
 
-25 December 2026 · Codex · Draft for independent review · [Block reduction](span-block-proof.md) · [Exact certificates](../spectral/checks/check_span_original.py)
+25 December 2026 · Codex · Draft for independent review · [Block reduction](span-block-proof.md) · [Exact certificates](../python/check_span_original.py)
 
 Put $m=N-1$, $d=\binom N2$, $L=Ne+1$. Write $P_N(L)$ for the residual determinant of §6 of the block reduction, with the original weights $a!$ and common multiplier one. Thus $C_N(e)=P_N(Ne+1)$.
 
@@ -48,7 +48,7 @@ The same factorial minors replace the first Vandermonde argument in §4 when ext
 
 **Certified result.** For every $4\le N\le50$, $P_N$ has no rational root. Together with period three this proves the original conjecture through period 50 for every positive integer $e$. The script compares the pencil determinant up to sign with the earlier Euler matrix at four arguments per period through 12. A separate integer calculation compared the leading coefficient with the product of minors for periods 3 through 19.
 
-Write $D=d+N$ for the size of the pencil. For each period the [checker](../spectral/checks/check_span_original.py) supplies one prime $p$ and verifies the following conditions over its prime field.
+Write $D=d+N$ for the size of the pencil. For each period the [checker](../python/check_span_original.py) supplies one prime $p$ and verifies the following conditions over its prime field.
 
 1. $A$ is invertible.
 2. In $f(x)=\det(xI-A^{-1}B)$ the coefficient of $x^N$ is nonzero.

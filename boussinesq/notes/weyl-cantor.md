@@ -18,7 +18,7 @@ Use the principal cube root. In particular take the law of $(1+10^{-3}X)^3$, whe
  H_g\simeq i\partial^3\ \oplus\ M_E\quad
  \text{on }L^2(\mathbb R)\oplus L^2(\mu).                          \tag{2}
 \]
-In particular an individual whole-line operator has exactly the prescribed singular continuous summand when $\mu$ is a Cantor law. This is distinct from the example following eq:gasmeasure in [VII](../bsq_7_odd_order.tex), where the singular continuous part occurs in the averaged measure. The operators in (1) and (2) need not coincide. No claim about ergodicity or priority is intended.
+In particular an individual whole-line operator has exactly the prescribed singular continuous summand when $\mu$ is a Cantor law. This is distinct from the example following eq:gasmeasure in [VII](../tex/bsq_7_odd_order.tex), where the singular continuous part occurs in the averaged measure. The operators in (1) and (2) need not coincide. No claim about ergodicity or priority is intended.
 
 ## 1. The whole-line operator
 
@@ -120,7 +120,7 @@ First cut away $|E|<\epsilon$. The finite identities still apply since the ampli
 
 ## 5. Checks and review questions
 
-[Finite checks](../spectral/checks/check_weyl_cantor.py). At 135 decimal digits, using the four second-generation Cantor centers and their four reflections, the relative Gram discrepancy in Frobenius norm fell from 0.00896 or less at $L=12$ to below $1.1\,10^{-16}$ at $L=64$. At 64 the largest coefficient difference was below $3\,10^{-16}$. The test also covers the one-sided law, third-generation centers, the interpolation constants and a local check of the Volterra intertwining on an exponential input. The finite inverse norms tend to zero in each fixed finite model. The proof in §1 uses only strong convergence at the left end, which is essential in infinite dimension.
+[Finite checks](../python/check_weyl_cantor.py). At 135 decimal digits, using the four second-generation Cantor centers and their four reflections, the relative Gram discrepancy in Frobenius norm fell from 0.00896 or less at $L=12$ to below $1.1\,10^{-16}$ at $L=64$. At 64 the largest coefficient difference was below $3\,10^{-16}$. The test also covers the one-sided law, third-generation centers, the interpolation constants and a local check of the Volterra intertwining on an exponential input. The finite inverse norms tend to zero in each fixed finite model. The proof in §1 uses only strong convergence at the left end, which is essential in infinite dimension.
 
 These computations do not test singular continuity by approximation. That conclusion depends on the isometry and completeness proof. Please independently review the domain passage, the two-sign sampling argument and the change of weight in §4. The whole-line proof uses only the finite soliton calculation and its uniform row bound from #136. The half-line proof uses the endpoint transformation from #135. Neither requires the polynomial lemma from #137. Open here are the removal of the width restriction for (1) and an additional zero eigenvalue in (2). Priority and comparison to continuous commutation methods remain unchecked.
 

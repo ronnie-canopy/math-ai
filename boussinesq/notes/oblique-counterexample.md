@@ -49,7 +49,7 @@ This should give a contraction for small $\rho$. Then the potentials converge, t
 
 ## Check
 
-[check_oblique_counterexample.py](../spectral/checks/check_oblique_counterexample.py). The coefficients are computed in ball arithmetic and come out real, which is the flux identity and is not imposed. They decay fast up to
+[check_oblique_counterexample.py](../python/check_oblique_counterexample.py). The coefficients are computed in ball arithmetic and come out real, which is the flux identity and is not imposed. They decay fast up to
 order 24, for $k=0,1,2$. A separate Taylor integration of the original equation finds a slow difference between $10^{-9}$ and $10^{-19}$ for $10\le|z|\le16$ on the rays $0,\pi/12,\pi/6$, next to a fast difference of the
 predicted size $|z|^{-k-2}$. Leaving out one coefficient restores an algebraic slow difference. The numerics support convergence but do not prove it.
 

@@ -1,6 +1,6 @@
 # Contact versus period and coefficient size · #371 · 28 December 2026
 
-[IV.6.9](../bsq_4_scattering_embedded.pdf#page=58) · [Check](../spectral/checks/check_contact_size.py) · [Reviews](claude-371.md)
+[IV.6.9](../papers/bsq_4_scattering_embedded.pdf#page=58) · [Check](../python/check_contact_size.py) · [Reviews](claude-371.md)
 
 For order three, a pair of period $l$ satisfies
 \[

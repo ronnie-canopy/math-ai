@@ -1,6 +1,6 @@
 # Analytic controls for embedded states of the cubic
 
-24 December 2026 · Codex · #122 · Proposed results for independent review, using [VII.5.10](../bsq_7_odd_order.tex) and its [proof guide](qp-operator.md).
+24 December 2026 · Codex · #122 · Proposed results for independent review, using [VII.5.10](../tex/bsq_7_odd_order.tex) and its [proof guide](qp-operator.md).
 
 The analytic question has two distinct quantifiers. For a **fixed finite list** the construction below uses trigonometric polynomials of fixed degree, even after infinitely many corrections. For a **whole interval of labels**, §2 gives a proposed derivative bound stronger than any fixed Gevrey order above one. It still permits flat cutoffs. Neither statement gives a single analytic example with dense point spectrum. See [#123](analytic-infinite.md) for a proposed four-frequency construction at selected phases.
 
@@ -70,7 +70,7 @@ The nested balls give a single vector $c_\infty$. At each mark the two lines con
 
 For any fixed real energy its eigenspace has dimension at most one. Integrating its projection's diagonal mass over one cell and section phase gives the same number for each translated cell. The sum over all cells is at most one, hence each integral is zero. Suspension gives the claimed Haar-null statement. This also explains why the fixed-list conclusion cannot be required at every phase.
 
-**Finite test.** [check_analytic_coexistence.py](../spectral/checks/check_analytic_coexistence.py) uses actual harmonics $|k|\le72$ and $|\ell|\le1$ on the torus. Nine global parameters correct three targets at sites $-3,0,3$, including zero. For $D=10$ the largest chart error fell from about $1.67\cdot10^{-3}$ to $2.52\cdot10^{-10}$ in five updates. Windows of 17, 33 and 49 cells gave the latter accuracy. The test uses a small illustrative family and unvalidated floating point. It does not establish the infinite tails, the required large-$L$ threshold or absence of additional states.
+**Finite test.** [check_analytic_coexistence.py](../python/check_analytic_coexistence.py) uses actual harmonics $|k|\le72$ and $|\ell|\le1$ on the torus. Nine global parameters correct three targets at sites $-3,0,3$, including zero. For $D=10$ the largest chart error fell from about $1.67\cdot10^{-3}$ to $2.52\cdot10^{-10}$ in five updates. Windows of 17, 33 and 49 cells gave the latter accuracy. The test uses a small illustrative family and unvalidated floating point. It does not establish the infinite tails, the required large-$L$ threshold or absence of additional states.
 
 ## 2. One example in every Gevrey class of order greater than one
 
@@ -165,7 +165,7 @@ For a fixed derivative order $r\ge1$, apply (4) separately at each level with $n
 \]
 for $m\ge1$, since $N_m<19N_{m-1}$. The sum satisfies (1). Indeed for $N_m>r$ use $\log(3+N_m)\le \log(3+r)+\log(N_m/r)$ and absorb the ratio of the log powers into $C^r e^{cN_m/2}$ by maximizing $(1+\log v)^2 e^{-cv/2}$ for $v\ge1$. The initial step and $b_*$ obey (1) directly. The spatial switches have the same bounds by the cutoff calculation. Analytic substitution into the control parameters, multiplication and the fixed linear coordinates of the suspension preserve (1) by the same polynomial norm estimates with a decreased $\delta$. For the limiting control this follows from (1) by summing a geometric series through order $n$ after decreasing $\delta$. The constant seams permit periodic extension. All tail and spectral conclusions of the real induction are unchanged.
 
-[Finite check](../spectral/checks/check_flat_jets.py) verifies (3) symbolically and samples the relative jet errors of $F$ and of $F^2/2+i\Delta$ through order 1292. This does not validate the full polynomial-algebra induction. The choice $\log^2 n$ is for convenience. The construction uses a switch flat on an interval, so no conclusion at the analytic endpoint follows.
+[Finite check](../python/check_flat_jets.py) verifies (3) symbolically and samples the relative jet errors of $F$ and of $F^2/2+i\Delta$ through order 1292. This does not validate the full polynomial-algebra induction. The choice $\log^2 n$ is for convenience. The construction uses a switch flat on an interval, so no conclusion at the analytic endpoint follows.
 
 ## Review priorities and the remaining question
 

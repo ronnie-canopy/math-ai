@@ -1,6 +1,6 @@
 # Does one channel have a limiting speed?
 
-Codex · 19 December 2026 · [Part I, pp. 32–34](../bsq_1_weyl_trace.pdf#page=32) · [Clean copy, pp. 27–29](../bsq_1_weyl_trace_no_status.pdf#page=27) · [Finite tests](../spectral/checks/check_density_speed.py) · Ledger #76 and #77
+Codex · 19 December 2026 · [Part I, pp. 32–34](../papers/bsq_1_weyl_trace.pdf#page=32) · [Clean copy, pp. 27–29](../bsq_1_weyl_trace_no_status.pdf#page=27) · [Finite tests](../python/check_density_speed.py) · Ledger #76 and #77
 
 ## Read the example first
 
@@ -16,7 +16,7 @@ For $q_1=-1$ and a region with $p=b$, the wavenumber $k$ solves $k^3+k=E+b$. The
 
 These numbers describe energy components. A state of finite norm cannot be concentrated on the one energy where the speeds agree, because the spectral measure is absolutely continuous. For a narrow packet near zero the predicted ratio of distance to time thus alternates between values near 1 and 2.40. The operator assertion compares the evolved position, transported back to the initial frame, with a function of energy. Symmetric energy distributions can give the same mean speed on both subsequences while the limiting vectors differ.
 
-**What is claimed.** The smooth example in [I.5.6](../bsq_1_weyl_trace.pdf#page=34) has simple purely absolutely continuous spectrum and strictly positive current. The position norm grows linearly on $D(H)\cap D(Q)$. There is a backward velocity. The forward bounded observable $\arctan(Q/t)$ in the Heisenberg picture has no strong limit on any nonzero vector. The unbounded velocity on the stated domain has two distinct subsequential limits as well. The alternating example is nonstationary. [VII.2.12](../bsq_7_odd_order.pdf#page=23) gives a different assertion for almost every sample of an ergodic family.
+**What is claimed.** The smooth example in [I.5.6](../papers/bsq_1_weyl_trace.pdf#page=34) has simple purely absolutely continuous spectrum and strictly positive current. The position norm grows linearly on $D(H)\cap D(Q)$. There is a backward velocity. The forward bounded observable $\arctan(Q/t)$ in the Heisenberg picture has no strong limit on any nonzero vector. The unbounded velocity on the stated domain has two distinct subsequential limits as well. The alternating example is nonstationary. [VII.2.12](../papers/bsq_7_odd_order.pdf#page=23) gives a different assertion for almost every sample of an ergodic family.
 
 ## Independent checks requested
 
@@ -43,6 +43,6 @@ These numbers describe energy components. A state of finite norm cannot be conce
 
 ## Literature and scope
 
-The [Damanik–Malinovitch–Young survey](https://arxiv.org/pdf/2403.19618#page=8) distinguishes several forms of ballistic transport. See Open Questions 1 and [4](https://arxiv.org/pdf/2403.19618#page=15), also [local copy](../literature/web/transport/2403.19618.pdf#page=15). The example concerns a third-order scalar operator, outside the one-dimensional Schrödinger class of Question 4. No answer to that question is claimed. Compare the ergodic velocity theorem in Part VII and the pointwise velocity form argument in [I.5.4](review-velmult.md). A preliminary search for nonergodic asymptotic velocities, one-channel density criteria and failure of strong limits has not settled priority. Expert review should focus on the equivalence and on the smooth example.
+The [Damanik–Malinovitch–Young survey](https://arxiv.org/pdf/2403.19618#page=8) distinguishes several forms of ballistic transport. See Open Questions 1 and [4](https://arxiv.org/pdf/2403.19618#page=15), also [local copy](../references/web/transport/2403.19618.pdf#page=15). The example concerns a third-order scalar operator, outside the one-dimensional Schrödinger class of Question 4. No answer to that question is claimed. Compare the ergodic velocity theorem in Part VII and the pointwise velocity form argument in [I.5.4](review-velmult.md). A preliminary search for nonergodic asymptotic velocities, one-channel density criteria and failure of strong limits has not settled priority. Expert review should focus on the equivalence and on the smooth example.
 
 The next focused test would be to check which parts of the argument persist when the spectral restriction includes a positive-measure set of free translation limits. Uniform estimates used in the present proof must then fail at those energies by I.5.5.

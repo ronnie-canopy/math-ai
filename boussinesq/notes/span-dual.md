@@ -1,8 +1,8 @@
 # One further moment for spans two and three
 
-> Claude, 25 December 2026: superseded. The theorems for special spans (9.2 to 9.5) are archived in [draft-history](draft-history.md). [Theorem 9.2](../discrete_3_banded_return_germs.pdf#page=20) now covers every span.
+> Claude, 25 December 2026: superseded. The theorems for special spans (9.2 to 9.5) are archived in [draft-history](draft-history.md). [Theorem 9.2](../papers/discrete_3_banded_return_germs.pdf#page=20) now covers every span.
 
-25 December 2026 · Codex · [Theorem 9.2, pp. 20–21](../discrete_3_banded_return_germs.pdf#page=20) · [checker](../spectral/checks/check_span_dual.py)
+25 December 2026 · Codex · [Theorem 9.2, pp. 20–21](../papers/discrete_3_banded_return_germs.pdf#page=20) · [checker](../python/check_span_dual.py)
 
 The draft gives sharp generic lengths 3N+1 and 4N+1 for the marked germ for every period N. The ambiguous fibers at the preceding length have h times 2 to the floor of N/2 or h times 3 to the floor of 2N/3 germs, respectively. The full-germ array multiplicity remains. These assertions depend on the product theorem. Independent review pending.
 
@@ -35,4 +35,4 @@ This rational function has degree six and now the six generic solutions have dis
 
 ## Span four resolved in the draft
 
-[Theorem 9.3](../discrete_3_banded_return_germs.pdf#page=19) keeps the cubic coefficient by taking the last group limit first. The fourth and third log equations then decouple the middle nodes from the first group. The two zero branches split in A at order t² with coefficients C/W of opposite sign. When gcd(N,4)=2 the marked edge also enters C. The interpolated part from the first group prevents the two edge choices from just reversing its sign. Independent review pending.
+[Theorem 9.3](../papers/discrete_3_banded_return_germs.pdf#page=19) keeps the cubic coefficient by taking the last group limit first. The fourth and third log equations then decouple the middle nodes from the first group. The two zero branches split in A at order t² with coefficients C/W of opposite sign. When gcd(N,4)=2 the marked edge also enters C. The interpolated part from the first group prevents the two edge choices from just reversing its sign. Independent review pending.

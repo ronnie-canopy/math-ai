@@ -1,6 +1,6 @@
 # Published questions near Paper 0
 
-21 December 2026 · [Proposed solution](bernatska-field.pdf) · [Source](bernatska-field.tex) · [Exact tests](../checks/check_bernatska_field.py)
+21 December 2026 · [Proposed solution](bernatska-field.pdf) · [Source](bernatska-field.tex) · [Exact tests](../python/check_bernatska_field.py)
 
 ## First choice for independent review
 

@@ -77,7 +77,7 @@ Applying (1) and bounding the error by Cauchy–Schwarz shows that $\int\gamma\l
 
 ## 4. Checks and limits
 
-[Script](../spectral/checks/check_weyl_band.py). The geometric and exponential inequalities are checked with fractions and bounds on the exponential series. A separate numerical contour test includes both endpoints and both rotations. At $L=45$ the largest sampled error after restoring the growing exponential was below 0.0018. The eight-node full versus growing-mode coefficient difference at $L=64$ was below $2\,10^{-17}$ at high precision. Finite samples do not prove the continuum assertion. Independent review of the contour argument and the prerequisites remains open.
+[Script](../python/check_weyl_band.py). The geometric and exponential inequalities are checked with fractions and bounds on the exponential series. A separate numerical contour test includes both endpoints and both rotations. At $L=45$ the largest sampled error after restoring the growing exponential was below 0.0018. The eight-node full versus growing-mode coefficient difference at $L=64$ was below $2\,10^{-17}$ at high precision. Finite samples do not prove the continuum assertion. Independent review of the contour argument and the prerequisites remains open.
 
 The argument does not remove the bandwidth requirement for arbitrary measures at fixed free first ratio. The reusable question is whether a different distribution of interpolation nodes can simultaneously make both exponential inequalities strict on a wider support.
 

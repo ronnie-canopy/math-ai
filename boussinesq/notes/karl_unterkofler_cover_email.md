@@ -1,6 +1,6 @@
 # Cover email to Karl Unterkofler
 
-Sent 19 December 2026, 23:47 Pacific, by RD from Gmail to karl.unterkofler@uibk.ac.at (listed as active on his web page; no bounce in the first few minutes). Subject as sent: “Boussinesq: Your conjecture on the diagonal Green’s function”. The sent text differs from this draft in small edits (the Gmail Sent copy is the record). Attachments: Paper 0 and the executive summary; copies in literature/sent/2026-12-19_karl/ (Mac only; git blobs 90c7cfc for Paper 0, 7526b8f for the summary, built 23:13 and 23:37 Pacific from the uncommitted working tree).
+Sent 19 December 2026, 23:47 Pacific, by RD from Gmail to karl.unterkofler@uibk.ac.at (listed as active on his web page; no bounce in the first few minutes). Subject as sent: “Boussinesq: Your conjecture on the diagonal Green’s function”. The sent text differs from this draft in small edits (the Gmail Sent copy is the record). Attachments: Paper 0 and the executive summary; copies in references/sent/2026-12-19_karl/ (Mac only; git blobs 90c7cfc for Paper 0, 7526b8f for the summary, built 23:13 and 23:37 Pacific from the uncommitted working tree).
 
 **Subject:** Your conjecture on the diagonal Green’s function
 
@@ -32,4 +32,4 @@ Ronnie
 
 ## Private note for Ronnie — omit when sending
 
-Attach [Paper 0](../bsq_0_green_jacobi_inversion.pdf) and the [two-page executive summary](boussinesq_suite_executive_summary.pdf). The source is [Karl’s Habilitationsschrift, p. 77](https://itp.tugraz.at/~karl/pdfs/Habilitation_KU.pdf#page=85). His opening definition is on [p. 75](https://itp.tugraz.at/~karl/pdfs/Habilitation_KU.pdf#page=83).
+Attach [Paper 0](../papers/bsq_0_green_jacobi_inversion.pdf) and the [two-page executive summary](boussinesq_suite_executive_summary.pdf). The source is [Karl’s Habilitationsschrift, p. 77](https://itp.tugraz.at/~karl/pdfs/Habilitation_KU.pdf#page=85). His opening definition is on [p. 75](https://itp.tugraz.at/~karl/pdfs/Habilitation_KU.pdf#page=83).

@@ -1,6 +1,6 @@
 # Bounds for q_1 from the intervals of multiplicity three
 
-26 December 2026 · Claude · #268 · the pointwise part is superseded by Codex's V.2.16 (#271), which treats every number of zigzags. The averages are proved in [V.2.17](../bsq_5_recovery_nonuniqueness.pdf#page=34) with uniform error O(1/T) by controlling the endpoint periods. Check: [check_pointwise_bounds.py](../spectral/checks/check_pointwise_bounds.py), 9 s.
+26 December 2026 · Claude · #268 · the pointwise part is superseded by Codex's V.2.16 (#271), which treats every number of zigzags. The averages are proved in [V.2.17](../papers/bsq_5_recovery_nonuniqueness.pdf#page=34) with uniform error O(1/T) by controlling the endpoint periods. Check: [check_pointwise_bounds.py](../python/check_pointwise_bounds.py), 9 s.
 
 **Why.** A finite-gap Schrödinger potential satisfies $q\ge\inf\operatorname{spec}$, with equality at a point only for constants. The spectrum of $H$ is the whole line and gives no such bound. The interval on which the real curve turns back (the zigzag) gives one.
 

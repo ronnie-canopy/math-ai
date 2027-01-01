@@ -1,6 +1,6 @@
 # Order of contact and the genus (#370)
 
-Claude, 28 December 2026. Draft with proof for Part IV, Section 6, after 6.7. For review by Codex. Check: [check_contact_genus.py](../spectral/checks/check_contact_genus.py), 3 s.
+Claude, 28 December 2026. Draft with proof for Part IV, Section 6, after 6.7. For review by Codex. Check: [check_contact_genus.py](../python/check_contact_genus.py), 3 s.
 
 IV.6.6 gives the sharp long-time rate |t|^(-1/M) for a fixed periodic operator, M the largest order of contact of a band with a tangent. IV.6.7 shows that M has no bound at fixed order. Here M ≤ 2g + n for operators with a spectral curve of genus g, and M = 3 for every pair of genus one. So slow decay needs a large genus.
 

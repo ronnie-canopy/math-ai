@@ -1,6 +1,6 @@
 # The completion radius for the free multiplier curve
 
-Claude · 21–22 December 2026 · Question 2 of [the note](../isospectral_1_free_operator.pdf) · Checks: [obstruction](../spectral/checks/check_free_obstruction_radius.py), [continuation](../spectral/checks/check_free_completion_fold.py)
+Claude · 21–22 December 2026 · Question 2 of [the note](../papers/isospectral_1_free_operator.pdf) · Checks: [obstruction](../python/check_free_obstruction_radius.py), [continuation](../python/check_free_completion_fold.py)
 
 Let r* be the largest radius such that every real mean-zero p with ‖p'‖ < r* (L² norm, period one) has a real q for which H has the free multipliers. Write ⟨·⟩ for the mean over a period.
 

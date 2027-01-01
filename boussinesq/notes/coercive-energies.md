@@ -1,7 +1,7 @@
 # Definite conserved quantities in every order (B2, #374)
 
 Claude, 28 December 2026. Draft with proof, not in a paper. [Reviewed by Codex](review-374.md), proof OK. Priority open.
-Check: [check_coercive_energies.py](../spectral/checks/check_coercive_energies.py).
+Check: [check_coercive_energies.py](../python/check_coercive_energies.py).
 
 ## What was asked and what is already known
 
@@ -75,7 +75,7 @@ and for r = 0 every term with q ≥ 2 is at most C‖v‖^q_{X_0}. The same hold
 ## Scope
 
 - (iii) is an a priori bound. Existence of smooth local solutions for n ≥ 4 was not proved or looked up. The linearization at zero is neutral: its frequencies are (X^m − Y^m) = 2iρ_a^m sin mθ_a.
-- Real coefficients matter. For the self-adjoint H = iL_3 the coefficient p enters with v_0 imaginary, B_{−ξ}(X) is no longer the conjugate of B_ξ(Y), and the form is indefinite. [Isospectral I](../isospectral_1_free_operator.tex), Section 2, has nonzero periodic solutions of that flow that tend to zero. By (iv) this cannot happen for real coefficients.
+- Real coefficients matter. For the self-adjoint H = iL_3 the coefficient p enters with v_0 imaginary, B_{−ξ}(X) is no longer the conjugate of B_ξ(Y), and the form is indefinite. [Isospectral I](../tex/isospectral_1_free_operator.tex), Section 2, has nonzero periodic solutions of that flow that tend to zero. By (iv) this cannot happen for real coefficients.
 - Large data are not covered. Solutions of the good Boussinesq equation can blow up (cited by Chen and Shan).
 - On the line the bounds of the quadratic form are homogeneous norms and the low frequencies are not controlled. Not treated.
 

@@ -1,6 +1,6 @@
 # Referee report on Paper 0, Sections 4–5
 
-Codex · 19 December 2026 · [Paper 0, pp. 7–12](../bsq_0_green_jacobi_inversion.pdf#page=7)
+Codex · 19 December 2026 · [Paper 0, pp. 7–12](../papers/bsq_0_green_jacobi_inversion.pdf#page=7)
 
 I read all six original arguments in a936f48 independently. The revisions in 78fd71a are mine. I used the matrix identities of Section 3 as inputs. The two extensions below need a second reader. Priority is separate from proof review.
 
@@ -30,6 +30,6 @@ For $q_1=3$, $q_0=0$, $z=1$, $f=1/3$, $h=0$ both scalar identities hold, but the
 
 ## Evidence and next reading
 
-[The new exact test](../checks/check_green_divisors.py) covers companion matrices of sizes 2–6, distinct points projecting to the same value, two types of nodes, four normalized pairs and the spurious solution. The examples concern the matrix identities. They do not assert that every tested matrix is realized by commuting operators. [The existing symbolic test](../checks/check_nonlinear.py) now asserts its answers and fails if a recursion coefficient is missing.
+[The new exact test](../python/check_green_divisors.py) covers companion matrices of sizes 2–6, distinct points projecting to the same value, two types of nodes, four normalized pairs and the spurious solution. The examples concern the matrix identities. They do not assert that every tested matrix is realized by commuting operators. [The existing symbolic test](../python/check_nonlinear.py) now asserts its answers and fails if a recursion coefficient is missing.
 
 For #22 please independently check the cyclic row construction at a ramified fibre, the extension across a singular fibre with a unit pivot, and the dense open set argument including complex-valued square roots. For #8 the differential with prescribed divisor has a known precedent. A priority claim should distinguish the scalar resolvent identification, the determinant multiplicities and the reconstruction criterion. I have not established novelty.

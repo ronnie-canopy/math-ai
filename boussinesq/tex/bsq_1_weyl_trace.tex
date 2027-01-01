@@ -1,0 +1,2099 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xr-hyper}
+\usepackage[hidelinks]{hyperref}
+% References such as II.\ref{II-thm:transform} are to Part II of this series, read from its .aux file
+% (sh tools/build_pdf.sh builds the papers it needs first).
+\externaldocument[II-]{bsq_2_floquet_three_point}
+\externaldocument[III-]{bsq_3_ergodic_density_of_states}
+\externaldocument[IV-]{bsq_4_scattering_embedded}
+\externaldocument[V-]{bsq_5_recovery_nonuniqueness}
+\externaldocument[VII-]{bsq_7_odd_order}
+\setlength{\emergencystretch}{2em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+% Status notes (what is proved, what is tested, what was read) are printed by default. To leave them out, for a
+% copy to send, build with  sh tools/build_pdf.sh --no-status bsq_1_weyl_trace
+\usepackage{comment}
+\newif\ifdraftnotes\draftnotestrue
+\ifdefined\nostatus\draftnotesfalse\fi
+\ifdraftnotes\newtheorem*{status}{Status}\else\excludecomment{status}\fi
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Dd}{\mathcal{D}}
+
+\title[The Boussinesq Lax operator, I]{The Boussinesq Lax operator.\ I. Weyl theory and trace formulas}
+\author{Ronnie Dickson}
+\date{Draft, December 2026.}
+
+\begin{document}
+
+\begin{abstract}
+Let $H=i(\partial^3+q_1\partial+\frac12q_{1,x})-p$ with real $q_1$ and $p$, the self-adjoint Lax operator of the Boussinesq
+hierarchy on the line. We develop its Weyl theory and the theory of its $\xi$-function, which Gesztesy and Simon introduced for
+Schr\"odinger operators. For smooth coefficients that are bounded with all derivatives, the diagonal Green's function continues
+holomorphically through the real axis at high energy, and this gives trace formulas for $p$, for $q_1$ and for every higher moment
+of $\xi$. For bounded $q_1,q_{1,x},p$ the absolutely continuous spectrum is always $\R$, and its multiplicity can be read off
+from the boundary values of the two Weyl solutions. The spectrum is purely absolutely continuous and simple for
+$|\lambda|>(1+2/(3\sqrt3))\max(\|q_1\|_\infty^{3/2},\|p\|_\infty)$, where the constant is sharp, and on the entire line, for every
+bounded $p$, if $-3\partial^2-q_1\ge0$ as a quadratic form. If this form is bounded below by $m_*>0$, the Green's function
+continues to the half plane $\operatorname{Im}z>-2(m_*/3)^{3/2}$, which is optimal for constant coefficients.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+Gesztesy and Simon \cite{GS} built a spectral theory of the Schr\"odinger operator $-\partial^2+V$ around its diagonal Green's function.
+The argument of this function on the real axis, divided by $\pi$, is the $\xi$-function. It is the analogue of Krein's spectral shift
+function, and its moments are the trace formulas that recover $V$. In this paper we ask what becomes of the theory for the operator
+\[
+L_3=\partial^3+q_1\partial+\tfrac12q_{1,x}+q_0
+\]
+of the Boussinesq hierarchy. We take $q_1$ real and $q_0=ip$ with $p$ real, so that $H=iL_3$ is self-adjoint on $L^2(\R)$. The companion
+paper \cite{Dpaper} supplies the expansion of the diagonal Green's function in powers of $z^{-1/3}$, with coefficients
+that are differential polynomials in $q_0$ and $q_1$.
+
+The main difference from second order shows already for $H=i\partial^3$. On the wave $e^{ikx}$ this operator has the value $k^3$, which is
+monotone in $k$. Each real energy therefore belongs to one wave, not two, and the group velocity $3k^2$ is positive except at $k=0$. For general
+coefficients the velocity operator is $i[H,x]=-3\partial^2-q_1$, and the flow it describes is conserved: along solutions of
+$Hu=\lambda u$ with $\lambda$ real, the Lagrange form
+\[
+B(u,u)=2\operatorname{Re}(u_{xx}\bar u)-|u_x|^2+q_1|u|^2
+\]
+is constant in $x$. It is negative on a wave that moves to the right. The corresponding form for a Schr\"odinger operator is the Wronskian of $u$ and
+$\bar u$. Its signature is $(1,1)$, so there is as much room for waves to the left as to the right, and a potential can turn all of them back. The form $B$ has signature $(1,2)$. Pairing directions of opposite flux therefore leaves one negative direction
+unpaired. The spectral significance of this count comes from the boundary
+values of the Weyl solutions.
+
+If $q_1$, $q_{1,x}$ and $p$ are bounded, the absolutely continuous spectrum of $H$ is all of $\R$, however
+irregular the coefficients may be. Its multiplicity at almost every energy is one, two or three. It is one plus the number of the two Weyl solutions
+on which $B$ becomes positive at the real axis (Theorem~\ref{thm:acmult}). In second order the absolutely continuous spectrum can be empty,
+as it is for random potentials.
+
+When only the unreflected wave is present the spectrum is simple. This happens at high energy, and we can say exactly where: the spectrum is purely absolutely continuous of
+multiplicity one if
+\[
+|\lambda|>\Bigl(1+\frac2{3\sqrt3}\Bigr)\max\bigl(\|q_1\|_\infty^{3/2},\|p\|_\infty\bigr),
+\]
+and constant coefficients show that no smaller constant will do (Theorem~\ref{thm:onesided}). It also happens at every energy
+if no state moves to the left, that is, if $-3\partial^2-q_1\ge0$ as a quadratic form, for instance if $q_1\le0$. Then $p$ can be an arbitrary bounded function
+(Theorems~\ref{thm:nonpositive} and~\ref{thm:velform}). For a Schr\"odinger operator no condition of this kind is possible, since the reflection
+$x\mapsto-x$ changes the sign of the velocity. In this situation the spectral mass of an interval of length $h$ is at most of the order $h^{1/3}$. The exponent is that of $k^3$
+at $k=0$, where the free wave is slowest. If the form has a positive lower bound $m_*$, every state is carried to the right at a positive rate, and the Green's function continues to
+the half plane $\operatorname{Im}z>-2(m_*/3)^{3/2}$ (Theorem~\ref{thm:onesidedcone}). A positive velocity operator does not by itself give each state an asymptotic velocity. This depends on
+the averages of the spectral density along the line, and Theorem~\ref{thm:densityspeed} makes the connection precise.
+
+The trace formulas need more care than in second order. For real $\lambda$ one of the three exponents of the free equation lies on the imaginary axis, and the expansion of \cite{Dpaper} holds only in
+sectors that avoid the real axis. We show that for smooth coefficients, bounded with all derivatives, the diagonal Green's function continues holomorphically through the axis at high energy, and that
+the expansion persists there with all derivatives in $\lambda$ (Theorem~\ref{thm:boundary}). The first result is
+\[
+\lim_{R\to\infty}\int_{-R}^R\bigl(\xi(\lambda,x)-\xi_0(\lambda)\bigr)\,d\lambda=\tfrac23\,p(x),
+\]
+the counterpart of the formula of Gesztesy and Simon for $V(x)$. Here $\xi_0$ is the $\xi$-function of $i\partial^3$, equal to $\frac56$ for $\lambda>0$ and $\frac16$ for $\lambda<0$.
+The other coefficient $q_1$ enters the part of $\xi$ that is odd in $\lambda$ and is found from a second formula
+with an odd kernel. These two need no smoothness: if $p$ is only bounded the first holds almost everywhere, and at a jump it gives two thirds of the mean of the one-sided values
+(Theorem~\ref{thm:roughtrace}). For smooth coefficients both belong to a sequence, one formula for each moment (Theorems~\ref{thm:trace} and~\ref{thm:higher}).
+
+For analytic quasi-periodic coefficients with Diophantine frequencies, Gr\'ebert, Guillot and Klopp \cite{GGK} proved by a KAM method that the spectrum is absolutely continuous and simple
+at high energy, in every odd order. Trace formulas for the Schr\"odinger, nonlinear Schr\"odinger, sine-Gordon and Toda Lax operators are due to
+Gesztesy and Holden \cite{GH94}, and their book \cite{GH} treats the algebro-geometric solutions of these hierarchies.
+
+Section~\ref{sec:sa} sets up the operator, the form $B$ and the Weyl solutions, and Section~\ref{sec:free} the free case. Trace formulas and high energies are the subject of Section~\ref{sec:xi},
+and the results at all energies are in Section~\ref{sec:acweyl}. This is the first of a series of papers on $H$ and on operators of higher odd order. We refer to them by Roman numerals, so that
+Theorem~VII.\ref{VII-thm:acodd} is in \cite{PartVII}: periodic and finite-gap coefficients \cite{PartII}, ergodic coefficients \cite{PartIII}, scattering \cite{PartIV}, recovery from
+local data \cite{PartV}, the general theory in odd order \cite{PartVII}, one channel in order three \cite{PartVIII}, point spectra \cite{PartIX}, singular spectrum \cite{PartX}, multiplicity \cite{PartXI} and random
+coefficients \cite{PartXII}.
+
+\section{The self-adjoint case}\label{sec:sa}
+Write $L_3=A+q_0$ with $A=\partial^3+q_1\partial+\frac12q_{1,x}$. If $q_1$ is real, $A$ is formally skew-symmetric. So
+$H=iL_3$ is formally self-adjoint when $q_1$ is real and $q_0$ is purely imaginary. This is the operator of the
+``bad'' Boussinesq equation studied by Deift, Tomei and Trubowitz \cite{DTT} on the line and by Badanin and Korotyaev
+\cite{BK1} with periodic coefficients.
+
+Throughout, $q_1$ is real and $q_0=ip$ with $p$ real, so that
+\[
+Hu=iu'''+iq_1u'+\tfrac i2q_{1,x}u-pu .
+\]
+Derivatives of the coefficients $q_0$, $q_1$, $p$ with respect to $x$ are written as subscripts, $q_{1,x}$, $q_{1,xx}$ and
+so on, and $q_1^{(j)}$ is the derivative of order $j$; in the same way $\psi_x$ for a solution $\psi(x,\lambda)$. For
+functions of one variable, such as $u$ here or a function of $\lambda$, a prime denotes the derivative.
+
+\begin{lemma}\label{lem:sa}
+If $q_1$, $q_{1,x}$ and $p$ are bounded, $H$ is self-adjoint on the Sobolev space $W^{3,2}(\R)$.
+\end{lemma}
+
+\begin{proof}
+The operator $i\partial^3$ is self-adjoint on $W^{3,2}(\R)$, by the Fourier transform. The remaining terms form a
+symmetric operator of first order, which is bounded relative to $i\partial^3$ with relative bound zero. The claim
+follows from the Kato--Rellich theorem \cite[Theorem X.12]{RS2}.
+\end{proof}
+
+\begin{lemma}[Lagrange identity]\label{lem:lagrange}
+If $Hu=\lambda u$ and $Hv=\mu v$, then
+\begin{equation}\label{eq:lagrange}
+(\lambda-\bar\mu)\,u\bar v=i\,\frac d{dx}B(u,v),\qquad B(u,v)=u''\bar v-u'\bar v'+u\bar v''+q_1u\bar v .
+\end{equation}
+On the jets $(u,u',u'')$, $B$ is the Hermitian form with the matrix
+$\left(\begin{smallmatrix}q_1&0&1\\0&-1&0\\1&0&0\end{smallmatrix}\right)$. Its determinant is $1$ and its signature
+is $(1,2)$.
+\end{lemma}
+
+\begin{proof}
+$(Hu)\bar v-u\,\overline{Hv}=i(u'''\bar v+u\bar v''')+i(q_1u\bar v)'$, and $u'''\bar v+u\bar v'''=(u''\bar v-u'\bar
+v'+u\bar v'')'$. The matrix has the eigenvalue $-1$ and the two eigenvalues of
+$\left(\begin{smallmatrix}q_1&1\\1&0\end{smallmatrix}\right)$, whose product is $-1$.
+\end{proof}
+
+The identity $(Hf)\bar g-f\,\overline{Hg}=i\,B(f,g)'$ in this proof holds for all smooth $f$ and $g$.
+
+For $\lambda\notin\R$ let $N_\pm(\lambda)$ be the space of solutions of $Hu=\lambda u$ that are square integrable near
+$\pm\infty$. Write $R=(H-\lambda)^{-1}$ and $R_0=(i\partial^3-\lambda)^{-1}$.
+The Fourier multiplier of $R_0$ maps $W^{-1,2}(\R)$ boundedly to $W^{2,2}(\R)$.
+The identity $R=R_0-R(H-i\partial^3)R_0$ gives the same bound for $R$,
+since the middle factor maps $W^{2,2}$ to $L^2$ and $R$ maps $L^2$ to $W^{3,2}$
+by the relative bound in Lemma~\ref{lem:sa}. The bounds are uniform on compact
+nonreal parameter sets for fixed bounds on $q_1,q_{1,x},p$. Thus the Green's function
+$G_H(x,x',\lambda)$, the kernel of the resolvent, is continuous, and $g=G_H(\cdot,x',\lambda)$ is the solution in
+$W^{2,2}(\R)$ of $(H-\lambda)g=\delta_{x'}$.
+
+\begin{lemma}[Weyl solutions]\label{lem:weyl}
+Let $q_1$, $q_{1,x}$ and $p$ be bounded, and $\operatorname{Im}\lambda>0$.
+\begin{enumerate}
+\item[(i)] $B(u,u)>0$ for $u\ne0$ in $N_-(\lambda)$ or in $N_+(\bar\lambda)$, and $B(u,u)<0$ for $u\ne0$ in
+$N_+(\lambda)$ or in $N_-(\bar\lambda)$.
+\item[(ii)] $\dim N_-(\lambda)=\dim N_+(\bar\lambda)=1$.
+\item[(iii)] If $\psi_-$ spans $N_-(\lambda)$ and $\chi_+$ spans $N_+(\bar\lambda)$, then $B(\psi_-,\chi_+)\ne0$ and
+\[
+G_H(x,x',\lambda)=\frac{i\,\psi_-(x)\,\overline{\chi_+(x')}}{B(\psi_-,\chi_+)},\qquad x\le x' .
+\]
+\item[(iv)] For fixed $x'$ the jets of $G_H(\cdot,x',\lambda)$ at $x'$ from the left and from the right are analytic
+functions of $\lambda$ in the upper half plane.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Let $Hu=\lambda u$, and let $I$ be an interval of length one. By the interpolation inequality for
+intermediate derivatives \cite[Ch.~5]{AF}, for every $\varepsilon>0$ there is $C_\varepsilon$ such that
+$\|f^{(k)}\|_{L^2(I)}\le\varepsilon\|f'''\|_{L^2(I)}+C_\varepsilon\|f\|_{L^2(I)}$ for $k=1,2$ and $f\in W^{3,2}(I)$; by
+translation, $C_\varepsilon$ does not depend on $I$. The equation gives $u'''=-i(\lambda+p)u-q_1u'-\frac12q_{1,x}u$, so
+$\|u'''\|_{L^2(I)}\le K(\|u\|_{L^2(I)}+\|u'\|_{L^2(I)})$ with $K$ independent of $I$. With $\varepsilon K\le\frac12$ this gives
+$\|u'\|_{L^2(I)}\le C\|u\|_{L^2(I)}$, then the same for $u'''$ and $u''$, so $\|u\|_{W^{3,2}(I)}\le C\|u\|_{L^2(I)}$. By the
+Sobolev inequality on $I$, $\sup_I(|u|+|u'|+|u''|)\le C\|u\|_{L^2(I)}$. So if $u$ is square integrable near $-\infty$,
+then $u$, $u'$ and $u''$ tend to zero there. Integrating \eqref{eq:lagrange} with $v=u$ gives $B(u,u)(x)=2\operatorname{Im}\lambda\int_{-\infty}^x|u|^2$
+for $u\in N_-(\lambda)$. In the same way $B(u,u)(x)=-2\operatorname{Im}\lambda\int_x^\infty|u|^2$ for $u\in
+N_+(\lambda)$, and at $\bar\lambda$ the signs are reversed.
+
+(ii) By (i) and the signature of $B$, both dimensions are at most one. Let $g=G_H(\cdot,x',\lambda)$, and let $w_L$,
+$w_R$ be its jets at $x'$ from the left and from the right. They are the jets of elements of $N_-(\lambda)$ and
+$N_+(\lambda)$, and $w_R-w_L=(0,0,-i)^T$, because $ig''$ jumps by one. If $w_L=0$, then $B(w_R,w_R)=0$ by the matrix
+of $B$, which contradicts (i). So $N_-(\lambda)\ne0$. For $G_H(\cdot,x',\bar\lambda)$ the same argument with $w_R=0$
+shows that $N_+(\bar\lambda)\ne0$.
+
+(iii) Let $g$ be as in (ii) and $v=\chi_+$. Then $(H-\lambda)g=\delta_{x'}$, $(H-\bar\lambda)v=0$, and the Lagrange
+identity gives $i\,B(g,v)'=\overline{v(x')}\,\delta_{x'}$. For $x>x'$ both $g$ and $v$ tend to zero at $+\infty$ with
+their first two derivatives, so $B(g,v)=0$ there, and $B(g,v)=i\,\overline{v(x')}$ for $x<x'$. For $x<x'$ we have
+$g=c\,\psi_-$ by (ii), with $c$ depending on $x'$, and $c\,B(\psi_-,\chi_+)=i\,\overline{\chi_+(x')}$. Since $\chi_+$
+does not vanish identically, $B(\psi_-,\chi_+)\ne0$.
+
+(iv) The operator $(H-\lambda_0)^{-1}$ is bounded from $W^{-1,2}(\R)$ to $W^{2,2}(\R)$, so also on $W^{-1,2}(\R)$, and
+for $|\lambda-\lambda_0|$ small the series $(H-\lambda_0)^{-1}\sum_{n\ge0}(\lambda-\lambda_0)^n(H-\lambda_0)^{-n}$
+converges in the norm of bounded operators from $W^{-1,2}(\R)$ to $W^{2,2}(\R)$; it is a right inverse of $H-\lambda$,
+and $H-\lambda$ is injective on $W^{2,2}(\R)$ (a solution of $(H-\lambda)u=0$ there lies in $W^{3,2}(\R)$ by the
+equation, and $\lambda$ is not real), so it is $(H-\lambda)^{-1}$. Hence $g=(H-\lambda)^{-1}\delta_{x'}$ is an analytic function of $\lambda$ with values in
+$W^{2,2}(\R)\subset C^1(\R)$, and $g(y)$, $g'(y)$ are analytic for every $y$. For $t<y<x'$ the equation gives
+$i\bigl(g''(y)-g''(t)\bigr)=\int_t^y\bigl((\lambda+p)g-iq_1g'-\frac i2q_{1,x}g\bigr)ds$. Integrating over $t\in[y-1,y]$
+expresses $ig''(y)$ as $i\bigl(g'(y)-g'(y-1)\bigr)$ plus a double integral of an analytic integrand, so $g''(y)$ is
+analytic as well. The jet at $x'$ from the left is the jet at $y$ multiplied by the transfer matrix of the equation
+from $y$ to $x'$, which is an entire function of $\lambda$. The same argument applies from the right.
+\end{proof}
+
+We will also use that the solution space is $N_-(\lambda)\oplus N_+(\lambda)$
+for either sign of $\operatorname{Im}\lambda\ne0$. Indeed, take a smooth cutoff
+$\eta$ equal to zero on the far left and one on the far right. For any solution $u$ set
+$v=R[H,\eta]u$, where the input has compact support. Then $\eta u-v$ and
+$(1-\eta)u+v$ solve the homogeneous equation and belong respectively to
+$N_-(\lambda)$ and $N_+(\lambda)$. Their intersection is zero by (i).
+In particular $\dim N_+(\lambda)=\dim N_-(\bar\lambda)=2$ in the upper half-plane.
+
+For the half-line flux identity in Lemma~\ref{lem:weyl}(i), compare Hinton and Schneider
+\cite[(4.4), (5.11)]{HS06}. Their odd-order Hamiltonian system has one regular end and one
+limit-point end. They assume the minimal dimensions at the singular end and construct a
+rectangular Weyl matrix \cite[Theorem~5.3]{HS06}. Here boundedness gives the dimensions at
+both ends, and (iii) pairs the two ends to give the whole-line kernel.
+
+The hierarchy of \cite{Dpaper} is generated by $P_r=(L_3^{r/3})_+$, where $L_3^{1/3}=\partial+\dots$ is the cube root
+of $L_3$ in the ring of formal pseudo-differential operators and $(\cdot)_+$ is the differential part. Let $^*$ be the
+formal adjoint, $(a\partial^k)^*=(-\partial)^k\circ\bar a$, extended to that ring; it is conjugate linear and
+$(AB)^*=B^*A^*$.
+
+\begin{lemma}\label{lem:adj}
+Let $q_1$ be real and $q_0=ip$ with $p$ real. Then $L_3^*=-L_3$, and for every $r\ge1$
+\[
+\bigl(L_3^{r/3}\bigr)^*=(-1)^rL_3^{r/3},\qquad P_r^*=(-1)^rP_r,\qquad[P_r,L_3]^*=(-1)^r[P_r,L_3].
+\]
+Thus $\partial_{t_r}L_3=[P_r,L_3]$ is tangent to this real class in real time $t_r$ for odd $r$
+and in imaginary time $t_r=i\tau$ for even $r$. This is a statement about the vector field. It
+also gives preservation for formal time series by recursion. If $Q=i^m\sum_rc_rP_r$, then $Q^*=Q$ exactly when $c_r$ is real for
+$r\equiv m$ and purely imaginary for $r\not\equiv m\pmod 2$.
+\end{lemma}
+
+\begin{proof}
+$L_3^*=-\partial^3-\partial\circ q_1+\frac12q_{1,x}+\bar q_0=-\partial^3-q_1\partial-\frac12q_{1,x}-q_0=-L_3$. A monic cube root of
+$L_3$ is unique: if $A$ and $B=A+C$ both have the leading term $\partial$ and $A^3=B^3$, and $C$ has the leading term
+$c\,\partial^k$ with $k\le0$ and $c\ne0$, then $B^3-A^3$ has the leading term $3c\,\partial^{k+2}\ne0$. The operator
+$A=-(L_3^{1/3})^*$ has the leading term $\partial$ and $A^3=-\bigl((L_3^{1/3})^3\bigr)^*=-L_3^*=L_3$, so
+$A=L_3^{1/3}$, and $(L_3^{r/3})^*=(-1)^rL_3^{r/3}$. The adjoint of $a\partial^{-k}$, $k\ge1$, is
+$(-1)^k\partial^{-k}\circ\bar a$, which has only negative powers of $\partial$; so $^*$ maps differential operators to
+differential operators and the negative part to the negative part, and $\bigl(X_+\bigr)^*=\bigl(X^*\bigr)_+$. This
+gives $P_r^*=(-1)^rP_r$, and then $[P_r,L_3]^*=L_3^*P_r^*-P_r^*L_3^*=(-1)^r[P_r,L_3]$. A third-order operator
+$\partial^3+u_1\partial+u_0$ is skew-adjoint exactly when $u_1$ is real and $u_0-\frac12u_1'$ is imaginary; so a flow
+is tangent to the set of skew-adjoint $L_3$ when its velocity $\partial_tL_3$ is skew-adjoint there, which is the
+case for $[P_r,L_3]$ with odd $r$ and for $i[P_r,L_3]$ with even $r$. For the last assertion use
+$(i^mc_rP_r)^*=i^m(-1)^{m+r}\bar c_rP_r$ and linear independence of the monic $P_r$ of distinct orders.
+\end{proof}
+
+The next lemma says that the stationary equations of the hierarchy are ordinary differential equations in normal
+form. Give $q_1$, $q_0$ and $\partial$ the weights $2$, $3$ and $1$. For $r$ not divisible by $3$,
+$[P_r,L_3]=-[(L_3^{r/3})_-,L_3]$ is an operator of order at most one, $E_1^{(r)}\partial+E_0^{(r)}$, where $E_1^{(r)}$
+and $E_0^{(r)}$ are differential polynomials in $q_1$, $q_0$ that are homogeneous of weights $r+2$ and $r+3$.
+
+\begin{lemma}\label{lem:analytic}
+Let $m\ge1$ not be divisible by $3$.
+\begin{enumerate}
+\item[(i)] The linear parts of $E_1^{(m)}$ and $E_0^{(m)}$ are $\alpha_1q_1^{(m)}+\beta_1q_0^{(m-1)}$ and
+$\alpha_2q_1^{(m+1)}+\beta_2q_0^{(m)}$, with rational numbers that satisfy
+\[
+\alpha_1\beta_2-\alpha_2\beta_1=3^{1-m}.
+\]
+\item[(ii)] Let $\widetilde P_m=P_m+\sum_{r<m}c_rP_r$ with complex constants $c_r$, and let $q_1$ and $q_0$ be complex-valued
+functions on an interval, of class $C^{m+1}$ and $C^m$, with $[\widetilde P_m,L_3]=0$. Then $q_1^{(m+1)}$ and $q_0^{(m)}$ are
+polynomials in $q_1,\dots,q_1^{(m)}$ and $q_0,\dots,q_0^{(m-1)}$, and $q_1$ and $q_0$ are real analytic.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) By homogeneity a linear term of $E_1^{(m)}$ is a multiple of $q_1^{(m)}$ or of $q_0^{(m-1)}$, and one of
+$E_0^{(m)}$ a multiple of $q_1^{(m+1)}$ or of $q_0^{(m)}$. The linear part of a differential polynomial is determined
+by its values, to first order, on $q_1=\hat q_1e^{Kx}$, $q_0=\hat q_0e^{Kx}$.
+Take $K\ne0$ and write $\omega=e^{2\pi i/3}$. An operator $e^{Kx}a(\partial)$ has the
+symbol $a(\xi)$; multiplying it by $\partial^j$ from the left multiplies the symbol by $(\xi+K)^j$, and from the
+right by $\xi^j$. Write $L_3=\partial^3+u$; the symbol of $u$ is $u(\xi)=\hat q_1(\xi+\frac K2)+\hat q_0$. To first
+order $L_3^{1/3}=\partial+X$ with $\partial^2X+\partial X\partial+X\partial^2=u$, so the symbol of $X$ is
+$u(\xi)\,K/\bigl((\xi+K)^3-\xi^3\bigr)$, and that of the first-order part $\sum_{i+j=m-1}\partial^iX\partial^j$ of
+$L_3^{m/3}$ is
+\[
+R(\xi)=u(\xi)\,\frac{(\xi+K)^m-\xi^m}{(\xi+K)^3-\xi^3},
+\]
+expanded at $\xi=\infty$. Let $R=R_++R_-$ with the polynomial part $R_+$. To first order
+$[P_m,L_3]=[\partial^m,u]+[R_+,\partial^3]$, with the symbol
+\[
+\bigl((\xi+K)^m-\xi^m\bigr)u(\xi)-\bigl((\xi+K)^3-\xi^3\bigr)R_+(\xi)=\bigl((\xi+K)^3-\xi^3\bigr)R_-(\xi),
+\]
+which is the remainder $A_1\xi+A_0$ of $u(\xi)\bigl((\xi+K)^m-\xi^m\bigr)$ modulo
+$(\xi+K)^3-\xi^3=3K(\xi-\rho_1)(\xi-\rho_2)$, where $\rho_j+K=\omega^j\rho_j$, that is, $\rho_j=K/(\omega^j-1)$. So
+$A_1\rho_j+A_0=(\omega^{jm}-1)\rho_j^m\bigl(\hat q_1(\rho_j+\tfrac K2)+\hat q_0\bigr)$ for $j=1,2$, and the determinant
+of the map $(\hat q_1,\hat q_0)\mapsto(A_1,A_0)$ is, since the two evaluation matrices
+with rows $(\rho_j,1)$ and $(\rho_j+K/2,1)$ have the same nonzero determinant,
+\[
+(\omega^m-1)(\omega^{2m}-1)(\rho_1\rho_2)^m=3\Bigl(\frac{K^2}3\Bigr)^m ,
+\]
+since $(\omega-1)(\omega^2-1)=3$ and $3$ does not divide $m$. On the other hand
+$A_1=\alpha_1K^m\hat q_1+\beta_1K^{m-1}\hat q_0$ and $A_0=\alpha_2K^{m+1}\hat q_1+\beta_2K^m\hat q_0$, with the
+determinant $(\alpha_1\beta_2-\alpha_2\beta_1)K^{2m}$.
+
+(ii) The operators $P_r$ with $3\mid r$ are powers of $L_3$ and do not contribute. So $[\widetilde P_m,L_3]=0$ means $E_1=0$ and
+$E_0=0$ with $E_i=E_i^{(m)}+\sum_{r<m}c_rE_i^{(r)}$. By homogeneity a term of degree at least two in $E_1^{(m)}$
+contains $q_1$ with at most $m-2$ and $q_0$ with at most $m-3$ derivatives, and one in $E_0^{(m)}$ at most $m-1$ and
+$m-2$; and $E_1^{(r)}$, $E_0^{(r)}$ contain $q_1$ with at most $r$ and $r+1$ derivatives and $q_0$ with at most $r-1$
+and $r$. So $E_1'=0$ and $E_0=0$ are
+\[
+\alpha_1q_1^{(m+1)}+\beta_1q_0^{(m)}=f_1,\qquad\alpha_2q_1^{(m+1)}+\beta_2q_0^{(m)}=f_0,
+\]
+with polynomials $f_1$, $f_0$ in $q_1,\dots,q_1^{(m)}$ and $q_0,\dots,q_0^{(m-1)}$, and by (i) they can be solved for
+$q_1^{(m+1)}$ and $q_0^{(m)}$. This is a first-order system $y'=f(y)$ with a polynomial $f$ for the vector $y$ of these
+derivatives. Through every point it has an analytic solution, and solutions are unique; so $y$ is real analytic.
+\end{proof}
+
+So algebro-geometric coefficients are real analytic, also where they are complex-valued, and they are determined by
+finitely many numbers: the constants $c_r$ and $2m$ of the $2m+1$ values of $q_1,\dots,q_1^{(m)}$, $q_0,\dots,q_0^{(m-1)}$ at one
+point. Indeed $\alpha_1,\beta_1$ are not both zero, so $E_1=0$ expresses $q_1^{(m)}$ or $q_0^{(m-1)}$ by the others.
+
+\begin{status}
+Lemma~\ref{lem:lagrange} is tested by \texttt{python/check\_mult3.py} through its consequences in
+Proposition~II.\ref{II-prop:per}, and Lemma~\ref{lem:weyl}(iii) by the same script for a periodic potential and by
+\texttt{python/check\_boundary\_xi.py} at high energy. (a) The unequal deficiency indices here preclude a self-adjoint
+extension in the half-line space. For smooth coefficients and positive weight on $[0,\infty)$,
+Everitt and Krishna Kumar \cite{EK76a,EK76b} characterize the minimal case in order three by the
+vanishing of the boundary form at infinity on the maximal domain \cite[Theorem~3.1]{EK76b}.
+They illustrate it for $iy'''=\lambda y$ and leave the whole-line problem aside
+\cite[Sections~1 and 6]{EK76b}. Lemma~\ref{lem:weyl}(ii) obtains minimality at both ends
+for bounded coefficients from self-adjointness on $\R$ and the signature of $B$.
+For power coefficients on $[1,\infty)$ Gilbert \cite[Theorem~4, case III]{Gi77} obtains
+$(2,1)$ for $\gamma\le0$, $\alpha\le0$, with our sign convention. He uses
+$n_++n_-=3$ from Dunford and Schwartz (Linear Operators II, XIII.10.E.II(5), not checked here)
+and $n_+\ge2$, $n_-\ge1$. These half-line results were read on 2026-12-18.
+Hinton and Schneider \cite{HS06} (read on 2026-12-19) impose the limit-point condition
+(Assumption III, Definition~4.1 and Corollary~4.3) and defer the two-singular-end problem
+in their introduction. Pfeiffer (J. Differential Equations 11 (1972), 474--490, Theorem 9; read on 2026-12-19) obtains the same
+half-line pair, one solution in $L^2$ for $\bar\lambda$ and two for $\lambda$, when $q_1$, $q_{1,x}$ and $p$ tend to
+zero, for the operator $iy'''+iq_1y'+(\frac i2q_{1,x}-p)y$ in our notation. His Theorems 2, 5 and 8 give $(3,3)$ and
+$(2,2)$ for coefficients growing faster than linearly, so the boundedness in Lemma~\ref{lem:weyl} cannot simply be
+dropped. Unsworth (Quart. J. Math. 24 (1973), 177--188, Theorem 2) finds the minimal pair $(2,1)$ also for the
+unbounded first-order coefficient $ax^\alpha$ with $0<\alpha\le1$, and $(2,2)$ or $(3,3)$ for $\alpha>1$: boundedness
+is sufficient, not necessary. The general half-line bounds $[n/2]\le N_\pm\le n$ and $N_++N_-\ge n$ are in Kogan and
+Rofe-Beketov (Proc. Roy. Soc. Edinburgh Sect.~A 72 (1973/74), 281--298, (1) and (2)); the one-sided bound used by Gilbert is
+Everitt's (Quart. J. Math. 10 (1959)), as quoted by Unsworth. Their Theorem~3 treats coefficients holomorphic in a sector
+with power-series expansions at infinity, not bounded coefficients. (b) Lemma~\ref{lem:adj} is proved above, and checked exactly for $r=1,2,4,5,7,8$ by
+\texttt{python/check\_reality\_flows.py}, which computes $L_3^{1/3}$ as a pseudo-differential series:
+$P_r^*=(-1)^rP_r$, and the flow $q_{1,t_r}$, $q_{0,t_r}$ is (real, imaginary) for odd $r$ and (imaginary, real) for
+even $r$. For example $q_{1,t_2}=2q_{0,x}$, $q_{0,t_2}=-\frac16q_{1,xxx}-\frac23q_1q_{1,x}$. (c) Lemma~\ref{lem:analytic} is
+proved above (added on 2026-12-16) and checked exactly for $m=1,2,4,5,7,8$ by
+\texttt{python/check\_stationary\_analytic.py}, with the same pseudo-differential series: the linear parts
+of $E_1^{(m)}$ and $E_0^{(m)}$ agree with the remainder formula of the proof, the determinant is $3^{1-m}$ (for
+example $E_1^{(4)}=\frac23q_{0,xxx}+\dots$, $E_0^{(4)}=-\frac1{18}q_{1,xxxxx}+\frac13q_{0,xxxx}+\dots$), and the terms of higher
+degree contain only the lower derivatives stated in the proof. That the stationary equations of a Gelfand--Dickey
+hierarchy are in normal form is surely known; the literature was not searched for it.
+\end{status}
+
+\section{The free operator}\label{sec:free}
+For $H_0=i\partial^3$ the diagonal Green's function is
+\[
+G_0(\lambda)=\frac1{2\pi}\int_\R\frac{dk}{k^3-\lambda}=\frac i3\bigl(k_0^{-2}+k_1^{-2}\bigr)=\frac i3\,\zeta_+^{-2},\qquad \operatorname{Im}\lambda>0,
+\]
+where $k_0,k_1$ are the roots of $k^3=\lambda$ in the upper half plane. Here and below, for
+$\operatorname{Im}\lambda\ge0$, $\lambda\ne0$, we write $z=-i\lambda$, so that $Hu=\lambda u$ is $L_3u=zu$, and
+$\zeta_+=\zeta_+(\lambda)$ for the cube root of $z$ with $|\arg\zeta_+|\le\pi/6$. The other two cube roots are $ik_0$
+and $ik_1$, and the sum of $\zeta^{-2}$ over the three is zero. $G_0$ is a Herglotz function,
+and
+\[
+\xi_0(\lambda)=\frac1\pi\arg G_0(\lambda+i0)=\begin{cases}5/6,&\lambda>0,\\1/6,&\lambda<0.\end{cases}
+\]
+\emph{Why $5/6$ and $1/6$.} On the real axis exactly one root of $k^3=\lambda$ is real, so the density of states is
+$\frac1{2\pi}\frac{dk}{d\lambda}=\frac1{6\pi k^2}$, and $\operatorname{Im}G_0(\lambda+i0)=\frac1{6|\lambda|^{2/3}}$, while
+$|G_0(\lambda+i0)|=\frac13|\zeta_+|^{-2}=\frac1{3|\lambda|^{2/3}}$. So $\sin\pi\xi_0=\frac12$. The real part, the principal value of the
+integral, is odd in $\lambda$ (substitute $k\mapsto-k$) and equals $-\operatorname{sgn}(\lambda)\frac{\sqrt3}{6|\lambda|^{2/3}}$, which selects
+$5/6$ for $\lambda>0$ and $1/6$ for $\lambda<0$. For $-\partial^2$ the diagonal Green's function is $i/(2\sqrt\lambda)$: purely imaginary on the
+spectrum, where $\xi=\frac12$, and positive below it, where $\xi=0$. The value $\frac12$ for Schr\"odinger operators thus reflects the
+vanishing of a principal value for the symbol $k^2$; for the symbol $k^3$ the principal value has a fixed sign on each half line, and $\xi_0$
+moves from $\frac12$ by $\pm\frac13$.
+\begin{status}
+Checked numerically by \texttt{python/check\_free\_xi.py} (residues against the integral, 30 digits; and the density of states,
+$|G_0|$, the real part and the case $-\partial^2$ of the remark, added on 2026-12-17).
+\end{status}
+
+\section{The $\xi$-function}\label{sec:xi}
+For $\operatorname{Im}\lambda>0$ the diagonal Green's function is $G_H(x,x,\lambda)=\langle\delta_x,(H-\lambda)^{-1}\delta_x\rangle$, and
+$\operatorname{Im}G_H(x,x,\lambda)=\operatorname{Im}\lambda\int_\R|G_H(x',x,\lambda)|^2dx'>0$. So $\lambda\mapsto G_H(x,x,\lambda)$ is a
+Herglotz function, and so is $G_0$. For a Herglotz function $G$ we write $\log G$ for the branch with
+$0<\operatorname{Im}\log G<\pi$, and $\log(G_H/G_0)$ for $\log G_H-\log G_0$.
+
+\begin{lemma}[exponential representation]\label{lem:exp}
+Let $q_1$, $q_{1,x}$ and $p$ be bounded. For every $x$ the limit
+\[
+\xi(\lambda,x)=\frac1\pi\lim_{\varepsilon\downarrow0}\arg G_H(x,x,\lambda+i\varepsilon)\in[0,1]
+\]
+exists for almost every $\lambda\in\R$, and for $\operatorname{Im}\mu>0$
+\[
+\log G_H(x,x,\mu)=c(x)+\int_\R\xi(\lambda,x)\Bigl(\frac1{\lambda-\mu}-\frac\lambda{1+\lambda^2}\Bigr)d\lambda,\qquad c(x)=\operatorname{Re}\log G_H(x,x,i).
+\]
+The same holds for $G_0$ and $\xi_0$. Hence, for every $y>0$,
+\begin{equation}\label{eq:exact}
+y\operatorname{Im}\log\frac{G_H(x,x,iy)}{G_0(iy)}=\int_\R\bigl(\xi(\lambda,x)-\xi_0(\lambda)\bigr)\,\frac{y^2}{\lambda^2+y^2}\,d\lambda .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+$\log G_H(x,x,\cdot)$ is a Herglotz function with imaginary part between $0$ and $\pi$. The measure in the Herglotz
+representation of such a function is absolutely continuous, with density $\frac1\pi\operatorname{Im}\log G_H(x,x,\lambda+i0)$,
+and the representation has no linear term \cite{AD}. For \eqref{eq:exact}, subtract the two representations, take
+the imaginary part at $\mu=iy$, where $\operatorname{Im}(\lambda-iy)^{-1}=y/(\lambda^2+y^2)$, and multiply by $y$. The
+integral converges absolutely, since $|\xi-\xi_0|\le1$.
+\end{proof}
+
+The next theorem gives the boundary values of $G_H$ on the real axis at high energy, and extends the expansion of
+\cite[Theorem 6.3]{Dpaper}, which holds in closed sectors that avoid the real $\lambda$-axis, to the closed upper half
+plane. Let $a_k$ be the coefficients of \cite[Theorem 6.1]{Dpaper}: differential polynomials in $q_0,q_1$ with
+\[
+a_2=1,\quad a_3=0,\quad a_4=\tfrac13q_1,\quad a_5=\tfrac23q_0,\quad a_6=0,\quad a_7=\tfrac49q_0q_1+\tfrac29q_{0,xx} .
+\]
+
+\begin{theorem}\label{thm:boundary}
+Let $q_1$ and $p$ be real, in $C^\infty(\R)$, and bounded with all derivatives. There is $R>0$ such that the following
+holds for all $\lambda$ with $\operatorname{Im}\lambda\ge0$ and $|\lambda|\ge R$. Let $\mu=\frac{\sqrt3}4|\lambda|^{1/3}$.
+\begin{enumerate}
+\item[(i)] The space of solutions of $Hu=\lambda u$ is $K^s(\lambda)\oplus K^u(\lambda)$, where $K^s(\lambda)$, of
+dimension two, consists of the $u$ for which $e^{-\mu x}(u,u',u'')$ is bounded on $[0,\infty)$, and $K^u(\lambda)$, of
+dimension one, of those for which it is bounded on $(-\infty,0]$. Let $\Pi^s(x,\lambda)$ be the projector onto
+$K^s(\lambda)$ along $K^u(\lambda)$, as a matrix acting on the jets $(u,u',u'')$ at $x$. It is continuous in $\lambda$.
+\item[(ii)] If $\operatorname{Im}\lambda>0$, then $K^u(\lambda)=N_-(\lambda)$, and $G_H(x,x,\lambda)=-i\,[\Pi^s(x,\lambda)]_{13}$.
+\item[(iii)] For every $x$ the function $G_H(x,x,\cdot)$ extends continuously to the real $\lambda$ with
+$|\lambda|\ge R$, and $G_H(x,x,\lambda+i0)=-i\,[\Pi^s(x,\lambda)]_{13}$.
+\item[(iv)] For every $N\ge2$, as $|\lambda|\to\infty$ with $\operatorname{Im}\lambda\ge0$,
+\[
+G_H(x,x,\lambda)=\frac i3\sum_{k=2}^{N}a_k(x)\,\zeta_+^{-k}+O\bigl(|\lambda|^{-(N+1)/3}\bigr),
+\]
+uniformly in $x\in\R$ and in $\arg\lambda\in[0,\pi]$. For real $\lambda$ the left side is the boundary value of (iii).
+\item[(v)] $a_k$ is real for even $k$ and purely imaginary for odd $k$. So, with the cube root $\kappa=-i\zeta_+$ of
+$\lambda$, which has $-\frac{2\pi}3\le\arg\kappa\le-\frac\pi3$, the expansion (iv) is $G_H\sim\frac i3\sum_{k\ge2}\alpha_k\kappa^{-k}$
+with real $\alpha_k=i^{-k}a_k$, $\alpha_2=-1$.
+\item[(vi)] The upper diagonal Green's function continues holomorphically across both real tails.
+One may differentiate (iv) any fixed number $j$ of times in $\lambda$, with remainder
+$O(|\lambda|^{-(N+1)/3-j})$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $z=-i\lambda$ and $\zeta=\zeta_+$. Then $\operatorname{Re}z\ge0$, so $\operatorname{Re}\zeta\ge\frac{\sqrt3}2|\zeta|$, and
+the other two cube roots $\omega\zeta$, $\omega^2\zeta$ of $z$, $\omega=e^{2\pi i/3}$, have real part at most zero. On
+the real $\lambda$-axis one of them is purely imaginary, which is why \cite[Theorem 6.3]{Dpaper} does not apply there.
+
+\emph{The splitting.} We use the notation of the proofs of Theorems 6.1 and 6.3 of \cite{Dpaper}:
+$\Omega=\operatorname{diag}(1,\omega,\omega^2)$, $D=\operatorname{diag}(1,\zeta,\zeta^2)$, $V=(\omega^{(i-1)(j-1)})$, and
+the partial sums $T_N$, $\Lambda_N$ of the formal series that diagonalize the equation. For the jets
+$w=(u,u',u'')^T$ and $w=DVT_Nv$, the equation $Hu=\lambda u$ becomes
+\[
+v'=(\zeta\Omega+\Lambda_N+R_N)v,\qquad\Lambda_N=O(\zeta^{-1})\ \text{diagonal},\quad R_N=O(\zeta^{-N}),
+\]
+uniformly in $x$. Put $v=e^{\mu x}\tilde v$. Since $\operatorname{Re}\zeta-\mu\ge\frac{\sqrt3}4|\zeta|$ and
+$\operatorname{Re}\omega^j\zeta-\mu\le-\frac{\sqrt3}4|\zeta|$ for $j=1,2$, the diagonal system
+$\tilde v'=(\zeta\Omega-\mu+\Lambda_N)\tilde v$ has, for large $|\zeta|$, an exponential dichotomy on $\R$ with constant
+one, rate $\frac{\sqrt3}8|\zeta|$ and projector $E_A=E_{22}+E_{33}$. We give the perturbation
+estimate, including its dependence on the spectral parameter.
+
+Write $\Theta$ for the shifted diagonal, $d>0$ for a lower bound on the absolute real parts, and $R$ for
+the remainder, with $\delta=\|R\|_\infty<d$. For $\partial_x-\Theta$ the inverse $K$ on $L^2(\R)^3$ integrates
+each stable component from $-\infty$ to $x$ and each unstable one from $+\infty$ to $x$, with factor
+$\exp\int_t^x\Theta_{jj}$. Thus $\|K\|\le1/d$ by convolution componentwise. Each column map
+$b\mapsto K(\cdot,y)b$ and each evaluation $f\mapsto(Kf)(y)$ has norm at most $(2d)^{-1/2}$. The solution
+with jump $b$ at $y$ is $u=(1-KR)^{-1}K(\cdot,y)b$. The correction $KRu$ is continuous and
+\[
+ |u(y+)-E_A b|\le\frac{\delta}{2(d-\delta)}|b|.
+\]
+For $0<a<d-\delta$ the same series converges in $L^2$ with weight multiplier $e^{a|x-y|}$, replacing $d$
+by $d-a$ in the bounds. Thus $u$ decays at rate $a$ on each side, by the evaluation estimate.
+A bounded homogeneous solution satisfies $u=KRu$ by variation of constants. Using instead the multiplier
+$e^{-a|x-y|}$ makes it square integrable and the same contraction gives $u=0$. Hence the two limits
+$u(y+)$ and $-u(y-)$ split $b$ uniquely into data bounded forward and backward. The right limit is a projector,
+of the same rank as $E_A$ by continuity along $tR$, $0\le t\le1$. It depends holomorphically on parameters
+on which $\Theta,R$ depend holomorphically in the supremum norm while the gap persists, by the exponential
+bounds on the kernels and locally uniform convergence.
+
+Here $d=\frac{\sqrt3}8|\zeta|$ and $\delta=O(|\zeta|^{-N})$. Transforming back gives
+\begin{equation}\label{eq:Pis}
+\Pi^s=DVT_N\bigl(E_A+O(\zeta^{-N-1})\bigr)T_N^{-1}V^{-1}D^{-1},
+\end{equation}
+and, with a constant $C$ that depends on $\lambda$,
+\begin{equation}\label{eq:rates}
+\begin{aligned}
+|w(x)|&\le Ce^{(\mu-a)(x-x')}|w(x')|&&(x\ge x',\ u\in K^s),\\
+|w(x)|&\le Ce^{-(\mu+a)(x'-x)}|w(x')|&&(x\le x',\ u\in K^u).
+\end{aligned}
+\end{equation}
+Small changes of shift leave both spaces unchanged, since the bounds persist when the shift changes by
+less than $a$ and the spaces are complementary. For continuity one may therefore fix the shift locally.
+This proves (i).
+
+\emph{The Green's function.} For $\operatorname{Im}\lambda>0$, \eqref{eq:rates} gives
+$K^u\subset N_-$, hence equality by Lemma~\ref{lem:weyl}. On the right the jet of $G_H(\cdot,x',\lambda)$
+is bounded at $+\infty$ since it belongs to $W^{1,2}$ there by the equation. Thus the right jet at $x'$
+belongs to $K^s$ and the left jet to $K^u$. Projecting their difference $-ie_3$ gives (ii), hence (iii)
+by continuity.
+
+\emph{The expansion.} The $(1,3)$ entry of a matrix $DXD^{-1}$ is $\zeta^{-2}X_{13}$. So by \eqref{eq:Pis},
+$[\Pi^s]_{13}$ agrees, up to $O(\zeta^{-N-3})$, with the sum of the $(1,3)$ entries of the formal projectors
+$\Pi_2$ and $\Pi_3$ of \cite[proof of Theorem 6.1]{Dpaper}, truncated. These entries are the series
+$\frac13\sum_ka_k(\omega^j\zeta)^{-k}$, $j=1,2$. Since $1+\omega^{-k}+\omega^{-2k}=0$ unless $3$ divides $k$, and
+$a_{3j}=0$, their sum is $-\frac13\sum_ka_k\zeta^{-k}$. In fact on $|\nu-\lambda|\le c|\lambda|$, with an absolute $c>0$ sufficiently small, keep the shift
+$\mu$ at the center and continue $\zeta_+$ analytically. The real parts of the leading exponents change
+by $O(c|\zeta|)$, so the same gap bound $d$ still holds for large $|\lambda|$. The projector formula
+therefore gives a holomorphic continuation with the same uniform expansion throughout this disc.
+On its upper part the identification by the jump still applies, since the shift remains positive.
+Cauchy's formula on a smaller circle gives (vi), with a factor $O_j(|\lambda|^{-j})$ on the remainder.
+
+\emph{Reality.} Since $H$ is self-adjoint, $G_H(x,x,\bar\lambda)=\overline{G_H(x,x,\lambda)}$. At $\lambda=iy$, $y>0$,
+(iv) gives $\overline{G_H(x,x,iy)}\sim-\frac i3\sum_k\overline{a_k}\,y^{-k/3}$. At $\bar\lambda=-iy$ we have $z=-y$, the
+only cube root of $z$ with negative real part is $-y^{1/3}$, and \cite[Theorem 6.3]{Dpaper} gives
+$G_H(x,x,-iy)=-i\,G_{L_3}(x,x,-y)\sim-\frac i3\sum_ka_k(-y^{1/3})^{-k}$. So $\overline{a_k}=(-1)^ka_k$. Finally
+$\zeta_+^{-k}=(i\kappa)^{-k}$.
+\end{proof}
+
+\begin{status}
+Part (vi) proved above, added 2026-12-19. See \texttt{check\_green\_discs.py} and the status of
+Theorem~\ref{thm:ac} for the continuation and first derivative tests. Higher derivatives and priority unchecked.
+\end{status}
+
+Parts (i) to (iii) use only that $q_1$, $q_{1,x}$ and $p$ are bounded: take $T_N=1$ in the proof. The free operator
+has $\Pi^s=DVE_AV^{-1}D^{-1}$ and $G_0=\frac i3\zeta_+^{-2}$, the first term of (iv).
+
+\begin{corollary}[$\xi$ on the real axis]\label{cor:xi}
+Under the assumptions of Theorem~\ref{thm:boundary}, after enlarging $R$:
+\begin{enumerate}
+\item[(i)] On $|\lambda|>R$ the measure in the Herglotz representation of $G_H(x,x,\cdot)$ is absolutely continuous,
+with the continuous and positive density $\frac1\pi\operatorname{Im}G_H(x,x,\lambda+i0)=\frac1{6\pi}|\lambda|^{-2/3}(1+O(|\lambda|^{-2/3}))$.
+\item[(ii)] $\xi(\lambda,x)=\frac1\pi\arg G_H(x,x,\lambda+i0)$ is defined for every real $\lambda$ with $|\lambda|\ge R$,
+is continuous in $\lambda$, and with $s=\operatorname{sgn}\lambda$, as $|\lambda|\to\infty$,
+\begin{equation}\label{eq:xiexp}
+\xi=\xi_0+s\,\frac{\sqrt3}{6\pi}\,q_1\,|\lambda|^{-2/3}-s\,\frac{\sqrt3}{36\pi}\,q_1^2\,|\lambda|^{-4/3}
+-\frac{\sqrt3}{9\pi}\,(p_{xx}+q_1p)\,|\lambda|^{-5/3}+O(|\lambda|^{-7/3}),
+\end{equation}
+uniformly in $x$.
+\item[(iii)] $\xi(\lambda,x)+\xi(-\lambda,x)-1=-\frac{2\sqrt3}{9\pi}\,(p_{xx}+q_1p)(x)\,|\lambda|^{-5/3}+O(|\lambda|^{-7/3})$.
+\item[(iv)] In general $\log(G_H/G_0)\sim\sum_{j\ge2}d_j(x)\,\kappa^{-j}$ with real differential polynomials $d_j$ in
+$q_1$ and $p$, and
+\[
+\xi-\xi_0\sim\frac{\sqrt3}{2\pi}\sum_{j\ge2}\epsilon_j\,d_j\,|\lambda|^{-j/3},
+\]
+where $\epsilon_j=0$ if $3$ divides $j$; for $\lambda\to+\infty$, $\epsilon_j=1$ if $j\equiv1$ and $-1$ if
+$j\equiv2\pmod3$; for $\lambda\to-\infty$, $\epsilon_j=1$ if $j\equiv1,2$ and $-1$ if $j\equiv4,5\pmod6$. The first
+coefficients are $d_2=-\frac13q_1$, $d_3=-\frac23p$, $d_4=-\frac1{18}q_1^2$ and $d_5=\frac29(p_{xx}+q_1p)$. The odd part of
+$\xi-\xi_0$ contains only the even $j$, and the even part only the odd $j$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(i) A Herglotz function that extends continuously to an interval of the real axis has an absolutely continuous
+measure there, with density $\frac1\pi$ times the imaginary part of the extension. The asymptotic form is the term
+$k=2$ of Theorem~\ref{thm:boundary}(iv): $\operatorname{Im}(i\zeta_+^{-2})=\frac12|\lambda|^{-2/3}$ for real
+$\lambda$. (ii) Apply Theorem~\ref{thm:boundary}(iv) through $N=8$ and expand the logarithm at $1$. This gives
+\begin{equation}\label{eq:logexp}
+\log\frac{G_H}{G_0}=a_4\zeta_+^{-2}+a_5\zeta_+^{-3}-\tfrac12a_4^2\zeta_+^{-4}+c_5\zeta_+^{-5}
++c_6\zeta_+^{-6}+O(\zeta_+^{-7}),
+\end{equation}
+uniformly for $\operatorname{Im}\lambda\ge0$, where $c_5=a_7-a_4a_5=\tfrac{2i}9(p_{xx}+q_1p)$ and
+$c_6=a_8-\tfrac12a_5^2+\tfrac13a_4^3$. On the real axis $\pi(\xi-\xi_0)$ is the imaginary part. There
+$\zeta_+=|\lambda|^{1/3}e^{-is\pi/6}$, so $\zeta_+^{-2}$ and $\zeta_+^{-4}$ have the imaginary parts
+$s\frac{\sqrt3}2|\lambda|^{-2/3}$ and $s\frac{\sqrt3}2|\lambda|^{-4/3}$, the term $a_5\zeta_+^{-3}=-\frac23p/\lambda$ is real,
+and $\operatorname{Im}(i\zeta_+^{-5})=-\frac{\sqrt3}2|\lambda|^{-5/3}$ for both signs. The term with $\zeta_+^{-6}=-\lambda^{-2}$
+has a real coefficient by Theorem~\ref{thm:boundary}(v), so the remainder is $O(|\lambda|^{-7/3})$. (iii) Add
+\eqref{eq:xiexp} at $\lambda$ and $-\lambda$; $\xi_0(\lambda)+\xi_0(-\lambda)=1$. (iv) By
+Theorem~\ref{thm:boundary}(v), $G_H/G_0$ is a series in $\kappa^{-1}$ with real coefficients, and so is its
+logarithm. On the real axis $\kappa=|\lambda|^{1/3}e^{-2\pi i/3}$ for $\lambda>0$ and $|\lambda|^{1/3}e^{-\pi i/3}$ for
+$\lambda<0$, so $\operatorname{Im}\kappa^{-j}$ is $|\lambda|^{-j/3}$ times $\sin\frac{2\pi j}3$ or $\sin\frac{\pi j}3$.
+The sum of these two sines vanishes for even $j$, and their difference for odd $j$. The $d_j$ are the coefficients of
+\eqref{eq:logexp} times $i^{-j}$.
+\end{proof}
+
+\begin{theorem}[first trace formula]\label{thm:trace}
+Let $q_1$ and $p$ be as in Theorem~\ref{thm:boundary}, and $q_0=ip$. For every $x\in\R$:
+\begin{enumerate}
+\item[(i)] As $y\to\infty$,
+\[
+\int_\R\bigl(\xi(\lambda,x)-\xi_0(\lambda)\bigr)\,\frac{y^2}{\lambda^2+y^2}\,d\lambda
+=\tfrac23\,p(x)+\tfrac29\,(p_{xx}+q_1p)(x)\,y^{-2/3}+O(y^{-4/3}).
+\]
+\item[(ii)] As $R\to\infty$,
+\[
+\int_{-R}^{R}\bigl(\xi(\lambda,x)-\xi_0(\lambda)\bigr)\,d\lambda
+=\tfrac23\,p(x)+\frac{\sqrt3}{3\pi}\,(p_{xx}+q_1p)(x)\,R^{-2/3}+O(R^{-4/3}).
+\]
+In particular $\lim_{R\to\infty}\int_{-R}^R(\xi-\xi_0)\,d\lambda=\frac23\operatorname{Im}q_0(x)$.
+\item[(iii)] As $y\to\infty$,
+\[
+y^{2/3}\int_\R\bigl(\xi(\lambda,x)-\xi_0(\lambda)\bigr)\Bigl(\frac{\lambda}{\lambda^2+y^2}-\frac{\lambda}{\lambda^2+64y^2}\Bigr)d\lambda
+=\tfrac14\,q_1(x)-\tfrac5{96}\,q_1(x)^2\,y^{-2/3}+O(y^{-4/3}).
+\]
+\end{enumerate}
+All remainders are uniform in $x$. The kernels in (i) and (ii) are even and that in (iii) is odd, so $p$ is
+determined by the even part of $\xi-\xi_0$ and $q_1$ by the odd part.
+\end{theorem}
+
+\begin{proof}
+(i) By \eqref{eq:exact} the integral is $y\operatorname{Im}\log(G_H/G_0)(x,x,iy)$. At $\lambda=iy$ we have $z=y$ and
+$\zeta_+=y^{1/3}>0$, and for large $y$ the difference of the two logarithms is the principal logarithm of the
+quotient. In \eqref{eq:logexp} the coefficients $a_4$ and $a_4^2$ are real, and $a_5=\frac{2i}3p$ and $c_5$ are
+purely imaginary. So $\operatorname{Im}\log(G_H/G_0)(iy)=\frac23p\,y^{-1}+\frac29(p_{xx}+q_1p)\,y^{-5/3}+O(y^{-7/3})$; the coefficient of $y^{-2}$ is real by Theorem~\ref{thm:boundary}(v).
+
+(ii) Let $e(\lambda)=(\xi-\xi_0)(\lambda)+(\xi-\xi_0)(-\lambda)$ for $\lambda>0$. Then $|e|\le2$, and by
+Corollary~\ref{cor:xi}(iii) $e(\lambda)=-\frac{2\sqrt3}{9\pi}(p_{xx}+q_1p)\lambda^{-5/3}+O(\lambda^{-7/3})$, so $e$ is
+integrable on $(0,\infty)$. The kernel in (i) is even, so the integral in (i) is
+$\int_0^\infty e(\lambda)\,y^2(\lambda^2+y^2)^{-1}d\lambda$, which tends to $\int_0^\infty e\,d\lambda$ by dominated
+convergence. Hence $\int_0^\infty e\,d\lambda=\frac23p(x)$, and
+$\int_{-R}^R(\xi-\xi_0)\,d\lambda=\frac23p(x)-\int_R^\infty e\,d\lambda$.
+
+(iii) Subtract the representations of Lemma~\ref{lem:exp} for $G_H$ and $G_0$, take real parts at $\mu=iy$ and at
+$\mu=8iy$, where $\operatorname{Re}(\lambda-\mu)^{-1}=\lambda/(\lambda^2+|\mu|^2)$, and subtract. The constants and the
+terms $\lambda/(1+\lambda^2)$ cancel. The remaining kernel is $O(y^2|\lambda|^{-3})$ and absolutely integrable, and the
+integral in (iii) is $y^{2/3}\bigl(\operatorname{Re}\log(G_H/G_0)(iy)-\operatorname{Re}\log(G_H/G_0)(8iy)\bigr)$. In
+\eqref{eq:logexp} with $\zeta_+=y^{1/3}$ the terms with $a_5$ and $c_5$ are imaginary, and the coefficient of
+$\zeta_+^{-6}$ is real, so $\operatorname{Re}\log(G_H/G_0)(iy)=\frac13q_1y^{-2/3}-\frac1{18}q_1^2y^{-4/3}+O(y^{-2})$.
+Since $8^{-2/3}=\frac14$ and $8^{-4/3}=\frac1{16}$, the difference is $\frac14q_1y^{-2/3}-\frac5{96}q_1^2y^{-4/3}+O(y^{-2})$.
+\end{proof}
+
+So $\xi(\cdot,x)$ determines $q_1(x)$ and $p(x)$: (iii) gives $q_1(x)$, which is also the coefficient of
+$|\lambda|^{-2/3}$ in \eqref{eq:xiexp}, and (i) or (ii) gives $p(x)$. Hence the function $\xi$ on $\R\times\R$
+determines $q_1$ and $p$. That $\xi$ does not depend on $x$ only for constant coefficients is
+Theorem~V.\ref{V-thm:const}.
+
+The formula in (ii) is the counterpart of the trace formula for $V(x)$ of Gesztesy and Simon \cite[Theorem~3.1]{GS},
+which is regularized by $e^{-\alpha\lambda}$, $\alpha\downarrow0$. It is a
+principal value: the odd part of $\xi-\xi_0$ decays like $|\lambda|^{-2/3}$ and is not integrable. The powers of
+$y^{-1/3}$ in $\log(G_H/G_0)(iy)$ that are not powers of $y^{-1}$ come from these tails. An odd tail
+$a\operatorname{sgn}(\lambda)|\lambda|^{-2/3}$ of $\xi-\xi_0$ contributes
+\[
+\int_\R\frac{a\operatorname{sgn}(\lambda)|\lambda|^{-2/3}}{\lambda-iy}\,d\lambda
+=2a\,y^{-2/3}\int_0^\infty\frac{t^{1/3}\,dt}{1+t^2}=\frac{2\pi}{\sqrt3}\,a\,y^{-2/3}
+\]
+to $\log(G_H/G_0)(iy)$, and with $a=\frac{\sqrt3}{6\pi}q_1$ from \eqref{eq:xiexp} this is the term $a_4y^{-2/3}$ of
+\eqref{eq:logexp}. In the same way the even tail $b|\lambda|^{-5/3}$, $b=-\frac{\sqrt3}{9\pi}(p_{xx}+q_1p)$, taken on $|\lambda|\ge1$,
+contributes a constant and $-\frac{2\pi}{\sqrt3}\,b\,y^{-2/3}+O(y^{-2})$ to the left side of (i); this is the second term there.
+
+\subsection*{The spectrum at high energy}
+For real $\lambda$ the form $B(u,v)$ of two solutions of $Hu=\lambda u$ does not depend on $x$, by
+\eqref{eq:lagrange}. With this, the splitting of Theorem~\ref{thm:boundary} gives the whole Green's function on the
+real axis at high energy, not only its diagonal, and the spectral resolution of $H$ there. No smoothness,
+periodicity or decay of the coefficients is needed. Let
+\[
+M=\max\bigl(\|q_1\|_\infty^{1/2},\ \|p\|_\infty^{1/3}\bigr).
+\]
+
+\begin{theorem}[spectrum at high energy]\label{thm:ac}
+Let $q_1$ and $p$ be real, with $q_1$, $q_{1,x}$ and $p$ bounded, and let $C=2\sqrt2$. The following holds for every
+real $\lambda\ne0$ with $|\lambda|\ge CM^3$. Let $\mu=\frac12|\lambda|^{1/3}$, and
+write $w_u=(u,u',u'')$ for the jet of a solution.
+\begin{enumerate}
+\item[(i)] The space of solutions of $Hu=\lambda u$ is the sum of three lines,
+$K^u(\lambda)\oplus K^c(\lambda)\oplus K^{ss}(\lambda)$: on $K^u$,
+$e^{-\mu x}w_u$ is bounded on $(-\infty,0]$; on $K^{ss}$, $e^{\mu x}w_u$ is bounded on $[0,\infty)$; and on $K^c$,
+$e^{-\mu|x|}w_u$ is bounded on $\R$.
+\item[(ii)] Let $\psi$, $\varphi$, $\chi$ span $K^u$, $K^c$, $K^{ss}$. Then
+\[
+B(\psi,\psi)=B(\chi,\chi)=B(\varphi,\psi)=B(\varphi,\chi)=0,\qquad B(\psi,\chi)\ne0,\qquad B(\varphi,\varphi)<0 .
+\]
+\item[(iii)] $\varphi$ is bounded. There are absolute constants $C_1\ge C$ and $C_2$ such that, if
+$|\lambda|\ge C_1M^3$ and $B(\varphi,\varphi)=-1$, then for all $x\in\R$
+\[
+\Bigl|\,3|\lambda|^{2/3}|\varphi(x)|^2-1\Bigr|\le C_2M^2|\lambda|^{-2/3}.
+\]
+In the full range $|\lambda|\ge CM^3$, $\lambda\ne0$, $\varphi$ has no zeros.
+\item[(iv)] For all $x,x'$ the upper Green kernel $G_H(x,x',\cdot)$ continues
+holomorphically, locally uniformly in $(x,x')$, to the disc $|\nu-\lambda|<\frac25|\lambda|-M^3$.
+With $B(\varphi,\varphi)=-1$ the extension is
+\[
+G_H(x,x',\lambda+i0)=\begin{cases}
+\dfrac{i\,\psi(x)\overline{\chi(x')}}{B(\psi,\chi)},&x\le x',\\[2ex]
+i\,\varphi(x)\overline{\varphi(x')}-\dfrac{i\,\chi(x)\overline{\psi(x')}}{B(\chi,\psi)},&x\ge x'.
+\end{cases}
+\]
+\item[(v)] For all $x,x'$,
+\[
+\frac1{2\pi i}\Bigl(G_H(x,x',\lambda+i0)-\overline{G_H(x',x,\lambda+i0)}\Bigr)=\frac1{2\pi}\,\varphi(x)\overline{\varphi(x')} .
+\]
+In particular the local density $D_x(\lambda)=|\varphi(x)|^2/(2\pi)$ is strictly positive and real
+analytic. For every fixed integer $j\ge0$, uniformly in $x$ as $|\lambda|\to\infty$,
+\[
+ D_x^{(j)}(\lambda)=\frac1{6\pi}\frac{d^j}{d\lambda^j}|\lambda|^{-2/3}
+ + O_j(M^2|\lambda|^{-4/3-j}).
+\]
+Thus on either tail the density eventually decreases strictly with $|\lambda|$.
+\item[(vi)] Let $\Sigma=\{\lambda\in\R:\ |\lambda|>CM^3\}$, let $E$ be the spectral resolution of $H$, and choose
+$\varphi(\cdot,\lambda)$ with $B(\varphi,\varphi)=-1$, continuous in $\lambda$ on each of the two intervals of $\Sigma$
+(the line $K^c(\lambda)$ is continuous in $\lambda$; another such choice changes $\hat f$ below by a factor of modulus one). For $f\in L^2(\R)$ with compact
+support let $\hat f(\lambda)=\int_\R\overline{\varphi(x,\lambda)}f(x)\,dx$. Then for such $f$, $g$ and every Borel
+set $\Delta\subset\Sigma$,
+\[
+\langle f,E(\Delta)g\rangle=\frac1{2\pi}\int_\Delta\overline{\hat f(\lambda)}\,\hat g(\lambda)\,d\lambda ,
+\]
+and $E(\Sigma)f\mapsto1_\Sigma\hat f$ extends to a unitary map of the range of $E(\Sigma)$ onto $L^2(\Sigma,\frac{d\lambda}{2\pi})$
+that carries $H$ to the multiplication by $\lambda$. So $\Sigma$ belongs to the spectrum of $H$, and in $\Sigma$ the
+spectrum is purely absolutely continuous and of multiplicity one.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Scaling.} For $s>0$ let $\tilde q_1(x)=s^2q_1(sx)$, $\tilde p(x)=s^3p(sx)$ and $\tilde u(x)=u(sx)$. Then
+$\tilde H\tilde u=s^3(Hu)(s\,\cdot)$, the form $B$ is multiplied by $s^2$, and $\tilde M=sM$. All statements are
+invariant under this change, with $\lambda$ replaced by $s^3\lambda$. So let $\lambda=\tau=\pm1$, $\mu=\frac12$ and $M\le1/\sqrt2$.
+
+\emph{The shifted operator is invertible.} For $\alpha=\pm\frac12$ put $D_\alpha=\partial+\alpha$ and $H_\alpha=e^{-\alpha x}He^{\alpha x}=iD_\alpha^3+V_\alpha$, with $V_\alpha=\frac i2(q_1D_\alpha+D_\alpha q_1)-p$. Let $P(\xi)=i(\alpha+i\xi)^3-\tau$ be the symbol of $iD_\alpha^3-\tau$, and $\rho^2=\frac14+\xi^2$. Then
+\begin{equation}\label{eq:cubicgap}
+ |P(\xi)|>\tfrac14(1+\rho^2)+\tfrac25,\qquad \xi\in\R .
+\end{equation}
+Indeed $|P|^2=1+\rho^6-2\alpha'\bigl(\xi^3-\frac34\xi\bigr)$ with $\alpha'=\pm1$. So the difference of the squares of the two sides at $\xi$ or at $-\xi$ is
+$\xi^6+\frac{11}{16}\xi^4-2\xi^3-\frac{27}{160}\xi^2+\frac32\xi+\frac{3251}{6400}$, a polynomial that has no real zero by Sturm's theorem.
+
+Let $f,g\in W^{3,2}(\R)$. The operator $\partial-\alpha$ also has a symbol of modulus $\rho$, and an integration by parts gives
+\[
+ |\langle g,V_\alpha f\rangle|\le\tfrac12M^2\bigl(\|g\|\,\|D_\alpha f\|+\|(\partial-\alpha)g\|\,\|f\|\bigr)+M^3\|g\|\,\|f\|
+ \le\|W^{1/2}g\|\,\|W^{1/2}f\| ,
+\]
+where $W$ is the Fourier multiplier with the symbol $\frac12M^2(1+\rho^2)+M^3$. The derivative of $q_1$ does not enter. Since $M^2\le\frac12$, for $|\nu-\tau|<\frac25-M^3$ there is by \eqref{eq:cubicgap} a constant $c<1$ with $W+|\nu-\tau|\le c|P|$. Let $(H_\alpha-\nu)f=h$, let $U$ be the unitary multiplier with the symbol $P/|P|$, and $\Lambda$ that with the symbol $|P|^{1/2}$. Then
+\[
+ \|f\|\,\|h\|\ge|\langle Uf,(H_\alpha-\nu)f\rangle|\ge(1-c)\|\Lambda f\|^2 .
+\]
+As $|P|$ grows like $|\xi|^3$, this bounds $\|f\|$ and $\|f_x\|$ by a constant times $\|h\|$, and then the equation bounds the norm of $f$ in $W^{3,2}(\R)$. The same bound holds, with one constant, for $tV_\alpha$ and $\tau+t(\nu-\tau)$ in place of $V_\alpha$ and $\nu$, $0\le t\le1$. For $t=0$ the operator is invertible from $W^{3,2}(\R)$ to $L^2(\R)$, hence for all $t$. The inverse is holomorphic in $\nu$.
+
+\emph{From the inverse to the splitting.} Given a point $x'$ and $b\in\C^3$ there is exactly one $v\in L^2(\R)$ that solves $(H_\alpha-\nu)v=0$ off $x'$, is in $W^{3,2}$ on each side, and whose jet has the jump $b$ at $x'$. Indeed take a function $g$ of support near $x'$, smooth on each side, with this jump and with norm at most a constant times $|b|$, and subtract from it $(H_\alpha-\nu)^{-1}f$, where $f$ is $(H_\alpha-\nu)g$ computed off $x'$. Two such $v$ differ by an element of $W^{3,2}(\R)$ in the kernel, so by zero.
+Let $S_\alpha(\nu)$ be the space of the solutions $u$ of $Hu=\nu u$ for which $e^{-\alpha x}u$ is square integrable at $+\infty$, and $U_\alpha(\nu)$ that for $-\infty$. So $S_\alpha(\nu)\oplus U_\alpha(\nu)$ is the space of all solutions, and the projector on the jets of the first at $x'$ along those of the second is holomorphic in $\nu$, continuous in $t$, and bounded uniformly in $x'$ on smaller discs. Its rank is that for $t=0$. The roots of $i\kappa^3=\tau$ have the real parts $0$ and $\pm\frac{\sqrt3}2$. Hence $\dim S_{-1/2}=1$ and $\dim S_{1/2}=2$.
+
+\emph{(i).} The operators $H_\alpha-\nu$ remain invertible for $\alpha$ close to $\pm\mu$. As $\alpha$ increases, $S_\alpha$ increases and $U_\alpha$ decreases, and their dimensions are locally constant. So both are constant near $\alpha=\pm\mu$. A jet at $x$ is bounded by a constant times the $L^2$ norm of the solution on $[x,x+1]$. Hence for some $a>0$ and $K$ that depend on $\lambda$
+\begin{equation}\label{eq:rates2}
+\begin{aligned}
+|w_u(x)|&\le Ke^{(\pm\mu-a)x}&&(x\ge0,\ u\in S_{\pm\mu},\ |w_u(0)|=1),\\
+|w_u(x)|&\le Ke^{(\pm\mu+a)x}&&(x\le0,\ u\in U_{\pm\mu},\ |w_u(0)|=1),
+\end{aligned}
+\end{equation}
+and conversely a solution whose jet is $O(e^{\pm\mu x})$ at one end belongs to the corresponding space. For $\nu=\lambda$ put $K^{ss}=S_{-\mu}$, $K^u=U_\mu$ and $K^c=S_\mu\cap U_{-\mu}$. Since $S_{-\mu}\subset S_\mu$ and $S_{-\mu}\oplus U_{-\mu}$ is everything, $S_\mu=K^{ss}\oplus K^c$ and $K^c$ is a line. Now $S_\mu\oplus U_\mu$ is everything, which proves (i). Under the hypotheses of Theorem~\ref{thm:boundary}(i), for large $|\lambda|$ we have $K^s\subset S_\mu$ and $U_\mu\subset K^u$ for the spaces of that theorem, since $\sqrt3/4<1/2$. Both inclusions are equalities by dimension. We write $\Pi^s(x',\nu)$ for the projector on the jets of $S_\mu(\nu)$ along those of $U_\mu(\nu)$.
+
+\emph{(ii).} All six numbers are constants. By \eqref{eq:rates2} the jet of $\psi$ is $O(e^{(\mu+a)x})$ and that of $\varphi$ is $O(e^{(-\mu+a)x})$ as $x\to-\infty$, so $B(\psi,\psi)=B(\varphi,\psi)=0$. In the same way $B(\chi,\chi)=B(\varphi,\chi)=0$ from $x\to\infty$. On the
+space of solutions $B$ is nondegenerate with signature $(1,2)$, by Lemma~\ref{lem:lagrange}. Its matrix in the basis
+$\psi,\varphi,\chi$ has only the entries $B(\psi,\chi)$, its conjugate and $B(\varphi,\varphi)$. So both are
+different from zero; the form on the span of $\psi$ and $\chi$ has signature $(1,1)$, and therefore
+$B(\varphi,\varphi)<0$.
+
+\emph{(iii).} The projector $\Pi^s(x,\lambda)$ is bounded in $x$. By (iv) and (v), whose proofs do not use
+(iii), $|\varphi(x)|^2=2\operatorname{Im}G_H(x,x,\lambda+i0)=-2\operatorname{Re}[\Pi^s(x,\lambda)]_{13}$ for
+$B(\varphi,\varphi)=-1$. So $\varphi$ is bounded, and the asymptotic bound is the case $j=0$ of the estimate in (v).
+That $\varphi$ has no zeros in the full range is proved in Theorem~\ref{thm:onesided}, which uses only (iv)--(vi).
+
+\emph{(iv).} Let $\operatorname{Im}\nu>0$ and $|\nu-\lambda|<\frac25-M^3$. Then $U_\mu(\nu)\subset N_-(\nu)$ and $N_+(\nu)\subset S_\mu(\nu)$, and the dimensions agree by Lemma~\ref{lem:weyl}. So the right
+and left jets of $G_H(\cdot,x',\nu)$ at $x'$ are
+\[
+ w_R=-i\,\Pi^s(x',\nu)e_3,\qquad w_L=i\,(1-\Pi^s(x',\nu))e_3 .
+\]
+Propagating these jets by the transfer matrix gives the continuation, locally uniformly in $(x,x')$,
+since the transfer is entire in $\nu$ on finite intervals and the bounds for the projector are uniform in $x'$.
+On the real axis, by (ii),
+\[
+(1-\Pi^s)u=\psi\,\frac{B(u,\chi)}{B(\psi,\chi)},\qquad
+\Pi^su=\varphi\,\frac{B(u,\varphi)}{B(\varphi,\varphi)}+\chi\,\frac{B(u,\psi)}{B(\chi,\psi)} ,
+\]
+because the right sides have the correct values on $\psi$, $\varphi$ and $\chi$. If the jet of $u$ at $x'$ is $e_3$,
+then $B(u,v)=\overline{v(x')}$ by the matrix of $B$. This gives the two formulas.
+
+\emph{(v).} Let $b=B(\psi,\chi)$ and $x\le x'$. By (iv), $G_H(x,x',\lambda+i0)=i\psi(x)\overline{\chi(x')}/b$ and
+$\overline{G_H(x',x,\lambda+i0)}=-i\varphi(x)\overline{\varphi(x')}+i\psi(x)\overline{\chi(x')}/b$. The difference is
+$i\varphi(x)\overline{\varphi(x')}$. The left side of (v) is Hermitian in $(x,x')$, and so is the right side; so the
+formula holds for $x\ge x'$ as well. On the diagonal $D_x=\pi^{-1}\operatorname{Im}G_H(x,x,\lambda+i0)$.
+The free case is immediate. For the estimate let $M>0$ be small after the scaling, $|\nu-\tau|\le\frac15$ and $\alpha=\frac12$. Let $R$ be the inverse of $iD_\alpha^3-\nu$, whose symbol is $(P+\tau-\nu)^{-1}$ with $|P+\tau-\nu|\ge\frac14(1+\rho^2)+\frac15$ by \eqref{eq:cubicgap}. The form bound says that $Y=W^{-1/2}V_\alpha W^{-1/2}$ has norm at most one, and the resolvent identity is
+\[
+ (H_\alpha-\nu)^{-1}-R=-RW^{1/2}\,Y\,(1+WRY)^{-1}\,W^{1/2}R .
+\]
+Here $\|WR\|=O(M^2)$, and $W^{1/2}R$ and the adjoint of $RW^{1/2}$ map a point mass into $L^2(\R)$ with the squared norm $\frac1{2\pi}\int W|P+\tau-\nu|^{-2}d\xi=O(M^2)$. So the continued diagonal differs from the free one by $O(M^2)$ on this disc. Apply Cauchy's formula, take imaginary parts on the real axis and undo the scaling, which multiplies the diagonal by $|\lambda|^{-2/3}$ and each energy derivative by $|\lambda|^{-1}$. For the free operator $D_x=\frac1{6\pi}|\lambda|^{-2/3}$.
+
+\emph{(vi).} The line of jets of $K^c(\lambda)$ at $0$ is the range of a projector that is continuous in
+$\lambda$, so a continuous choice of $\varphi$ exists, and then $\varphi(x,\lambda)$ is continuous in $(x,\lambda)$. Let $f\in L^2(\R)$ have compact support. By (iv)
+the Herglotz function $\langle f,(H-\lambda)^{-1}f\rangle=\iint\overline{f(x)}\,G_H(x,x',\lambda)f(x')\,dx\,dx'$
+extends continuously to $\Sigma$. So its measure $\langle f,E(\cdot)f\rangle$ is absolutely continuous on $\Sigma$,
+with the density $\frac1\pi$ times the imaginary part of the extension. Written as $\frac1{2\pi i}$ times the
+difference of the extension and its complex conjugate, this density is the integral of $\overline{f(x)}f(x')$
+against the left side of (v), which is $\frac1{2\pi}|\hat f(\lambda)|^2$. The formula for
+$\langle f,E(\Delta)g\rangle$ follows by polarization. On the linear span of the vectors $E(\Delta)f$ define
+$U\sum_jE(\Delta_j)f_j=\sum_j1_{\Delta_j}\hat f_j$. By the formula, $U$ preserves the norm, so it is well defined and
+extends to an isometry of the range of $E(\Sigma)$ into $L^2(\Sigma,\frac{d\lambda}{2\pi})$, with
+$UE(\Delta)=1_\Delta U$. If $h$ is orthogonal to its range, then $\int_\Delta\bar h\hat f\,d\lambda=0$ for all
+$\Delta$, so $\bar h\hat f=0$ almost everywhere, for every $f$. For every $\lambda$ there is an interval with
+rational end points on which the integral of $\overline{\varphi(\cdot,\lambda)}$ is not zero. So $h=0$ almost
+everywhere, and $U$ is unitary. The absolutely continuous subspace of $H$ is closed and contains every $E(\Delta)f$,
+so it contains the range of $E(\Sigma)$.
+\end{proof}
+
+For the free operator $\varphi(x,\lambda)=e^{ikx}/(\sqrt3|k|)$ with $k^3=\lambda$, and (vi) is the Plancherel theorem,
+since $d\lambda=3k^2dk$. For periodic coefficients $\varphi$ is the Floquet solution whose multiplier has modulus
+one. In general $H$ has, at high energy, one bounded solution and no pair of solutions that could interact: the
+other two have leading growth or decay rate $\frac{\sqrt3}2|\lambda|^{1/3}$ as $|\lambda|\to\infty$, and the conserved form $B$ is definite on
+$K^c$. This is the reason why bounded coefficients of any kind, random ones included, do not change the nature of
+the spectrum there, in contrast to Schr\"odinger operators.
+
+\begin{status}
+Theorem~\ref{thm:ac} is proved above; it was added on 2026-12-15. Tested by the script \texttt{check\_center.py} in
+\texttt{python} for $q_1=4\cos2\pi x+2\sin4\pi x$, $p=3\sin2\pi x+1+\frac32\cos4\pi x$, which has period one and no curve. (A) At $\lambda=\pm40,\pm150,\pm600,\pm2500$ the three Floquet
+multipliers have modulus $>1$, $1$ (to $10^{-11}$), $<1$; the five entries of the matrix of $B$ that should vanish
+do, to $10^{-10}$; $B(\varphi,\varphi)<0$; $\operatorname{Im}G_H(x,x,\lambda+i0)$, computed from $\psi$ and $\chi$
+alone, is $|\varphi(x)|^2/(2|B(\varphi,\varphi)|)$ to $10^{-10}$; and $3|\lambda|^{2/3}|\varphi(x)|^2-1$ is
+$-\frac13q_1(x)|\lambda|^{-2/3}$ up to $O(|\lambda|^{-1})$. (B) The left side of (v) at $\lambda+10^{-7}i$, computed
+from Lemma~\ref{lem:weyl} and the jump of $g''$ only, agrees with the right side to $3\cdot10^{-9}$ at five triples
+$(\lambda,x,x')$. (C) Independent of all formulas of this paper: $H$ on a circle of length $60$ is a Hermitian
+matrix in a basis of $1801$ exponentials; for a test function $f$ and Gaussian windows $w$ centered at
+$\pm120$ and $\pm400$, the sum $\sum_jw(E_j)|\langle v_j,f\rangle|^2$ over its eigenvalues and eigenvectors agrees with
+$\frac1{2\pi}\int w|\hat f|^2d\lambda$ to $4\cdot10^{-11}$. Coefficients that are not periodic (added on 2026-12-16):
+part (B) of the script \texttt{check\_scattering.py}, for the coefficients of compact support of
+Proposition~IV.\ref{IV-prop:scat}, finds the bounded solution at $\lambda=\pm60,\pm150,\pm600$ as the complement of $\psi$
+and $\chi$ with respect to $B$, and $3k^2|\varphi(x)|^2-1$ is at most $1.6\,k^{-2}$ in absolute value on the whole line,
+with $k=|\lambda|^{1/3}$, as (iii) predicts. The constant $2\sqrt2$, with $M$ free of $q_{1,x}$, is from 26 December 2026. It replaces $4.45$, found with cones and with $\|q_{1,x}\|_\infty$ in $M$ (notes/draft-history.md). The script \texttt{check\_cubic\_shift.py} checks \eqref{eq:cubicgap} exactly by Sturm's theorem, the value $\lambda_*$ and the splitting at $|\lambda|=2\sqrt2M^3$ for periodic coefficients. The script \texttt{check\_constant\_c.py} tests the earlier constants. The continuation and density derivatives were added the same day.
+The script \texttt{check\_green\_discs.py} checks the mean value formula at three spatial pairs for constant,
+smooth periodic and step periodic coefficients on circles meeting both half planes, with scaled error below
+$2\cdot10^{-9}$, and tests the first derivative against the constant cubic and the free asymptotic.
+No test of higher derivatives or priority search for these refinements. For the earlier rate $\frac{\sqrt3}4|\lambda|^{1/3}$ the best constant lies between $1.9498\ldots$ (the pair of Proposition~\ref{rem:rates}) and $2$ (a constant matrix form, \texttt{check\_cubic\_forms.py}, Lean \texttt{Cubic.lean}). The searches \texttt{search\_constant\_c.py} and \texttt{check\_floquet\_rates.py} over periodic coefficients found nothing above the lower value.
+Not tested: coefficients that are neither periodic nor of compact support.
+
+Literature. For Gr\'ebert, Guillot and Klopp \cite{GGK} we read the preprint mp\_arc 97-9 and checked
+the published statements on pp.~42--44. For operators $D^n+p_{n-2}D^{n-2}+\dots+p_0$ of odd order $n$, $D=-i\,d/dt$, with quasi-periodic
+coefficients that are analytic in a strip and have a Diophantine frequency vector, they prove that the spectrum
+contains $|\lambda|\ge f(|p|_r)$ for a continuous increasing $f$ with $f(0)=0$, and is absolutely continuous and
+simple there (their Theorem 1.1). For $n=3$ let $(-\infty,a)\cup(b,\infty)$ be the two tails where the
+averaged cubic has just one real root, simple. Their Theorem 1.2 gives the same conclusion on
+$(-\infty,a-\epsilon)\cup(b+\epsilon,\infty)$ for each $\epsilon>0$ if the oscillating parts are
+sufficiently small depending on $\epsilon$. The
+method is a KAM iteration for Floquet solutions, and then the Green's function and the Titchmarsh--Kodaira theorem.
+Their spectral density is the reciprocal of the Lagrange form of the one bounded solution, as in (v), and their
+introduction gives the same heuristic reason. They state that their proofs rely on quasi-periodicity, and that
+``for general (e.g. random) potentials, it is a classical result that nothing can be said about the perturbation
+of absolutely continuous spectrum''. For $n=3$ and high energy, Theorem~\ref{thm:ac} has their conclusion for all
+bounded coefficients, with the threshold $CM^3$ in place of $f$; it does not contain their Theorem 1.2, and it says
+nothing for $n\ge5$; that case, where there is again one exponent on the imaginary axis, is
+Theorem~\ref{VII-thm:odd} of \cite{PartVII}. For periodic $L^1$ coefficients Badanin and Korotyaev
+\cite[Theorem 1.4(i)--(ii)]{BK3} obtain absolutely continuous spectrum with multiplicity one outside
+a bounded set. See also \cite[Theorem 1.3]{BK1} for the small-coupling case. Behncke and Hinton \cite{BH} (read on 2026-12-18) treat odd-order operators whose coefficients combine smoothness and decay, or tend to
+constants, by asymptotic integration. Their Corollary~3.2 gives the deficiency indices $(n,n+1)$ on the half-line for order $2n+1$. On the line,
+their Theorem~6.2 excludes singular continuous spectrum, and gives the absolutely continuous spectrum and its multiplicity, $2n+1$ minus the
+number of square integrable solutions on the two half-lines; their Theorem~6.8 gives multiplicity one outside a bounded interval for bounded
+coefficients that satisfy the conditions of asymptotic integration. Theorem~\ref{thm:ac} assumes no decay and no asymptotic integration. None of these statements gives
+the sharp uniform bound in Theorem~\ref{thm:onesided}. Priority remains open.
+\end{status}
+
+\begin{status}
+Lemma~\ref{lem:exp}, Theorem~\ref{thm:boundary}, Corollary~\ref{cor:xi} and Theorem~\ref{thm:trace} are proved above.
+An earlier version had Theorem~\ref{thm:trace}(i) with a sketch and (ii) as a conjecture. Tested by
+\texttt{python/check\_boundary\_xi.py} for $q_1=4\cos2\pi x+2\sin4\pi x$,
+$p=3\sin2\pi x+1+\frac32\cos4\pi x$ (period one, no curve) and for the quasi-periodic
+$q_1=2\cos2\pi x+\frac32\sin(2\sqrt2\pi x)+1$, $p=\sin2\pi x+\frac7{10}\cos(2\sqrt2\pi x)-\frac25$, at $x=0.3$. The
+formula of Theorem~\ref{thm:boundary}(ii), computed from the two solutions $\psi$, $\chi$, agrees with the resolvent
+from the monodromy matrix to $2\cdot10^{-9}$ at 8 values of $\lambda$, four of them real. For real $\lambda$ with
+$10^3\le|\lambda|\le10^7$ the remainder of \eqref{eq:logexp} after three terms, times $\zeta_+^5$, extrapolates to
+$c_5$ within $0.3\%$ for both potentials and both signs; the coefficient of $|\lambda|^{-4/3}$ in \eqref{eq:xiexp} is
+found within $0.2\%$; and $(\xi(\lambda)+\xi(-\lambda)-1)|\lambda|^{5/3}$ at $|\lambda|=10^7$ agrees with
+Corollary~\ref{cor:xi}(iii) to four digits. Theorem~\ref{thm:trace}(ii): for the periodic potential the integral over
+$|\lambda|<10^7$ plus the tail from \eqref{eq:xiexp} is $1.759784$, against $\frac23p(0.3)=1.759763$.
+Theorem~\ref{thm:trace}(i) is tested by the same script for $10^3\le y\le10^6$, and by
+\texttt{python/check\_trace\_xi.py}, where the spectral side, from $6001$ values of $\xi$ on
+$|\lambda|\le3000$, agrees with $y\operatorname{Im}\log(G_H/G_0)(iy)$ to $0.2\%$ at $y=50$ and $200$. For (iii) the same
+script finds that the spectral side agrees with $4y^{2/3}[\operatorname{Re}\log(G_H/G_0)(iy)-\operatorname{Re}\log(G_H/G_0)(8iy)]$
+to $10^{-3}$ for $y\le40$, and a fit of the latter for $100\le y\le1300$ in powers of $y^{-1/3}$ gives $-2.419$
+against $q_1(0.3)=-2.412$. For constant coefficients \texttt{python/check\_xi\_const.py} (30 digits) checks
+(i) and (iii) from $\xi$ alone, and the coefficient $-\frac5{96}q_1^2$ in (iii) to four digits. The coefficient
+$a_7$ is printed by \texttt{python/check\_nonlinear.py} of the companion paper.
+
+Novelty not checked. Gesztesy and Holden
+\cite{GH94} derive trace formulas for Lax operators by contour integration. Its sections treat Schr\"odinger
+operators on the line and the invariants of KdV, of the nonlinear Schr\"odinger and sine-Gordon equations and of the
+infinite Toda lattice, with methods that apply to the AKNS--ZS class; there are no third-order operators (read on
+2026-12-16, a scanned copy, by optical character recognition). It also derives higher-order Levinson-type theorems
+for Schr\"odinger operators, the counterpart of the Levinson-type formula in Proposition~IV.\ref{IV-prop:cs}. The survey of Teschl and Unterkofler \cite{TU} describes only the
+Schr\"odinger case. Badanin and Korotyaev \cite{BK1,BK3} treat the spectrum, its multiplicity and the Lyapunov
+function of this operator with periodic coefficients; they do not use the diagonal Green's function. Gesztesy,
+Race, Unterkofler and Weikard \cite{GRUW} treat Miura transformations, not spectral trace formulas (from the zbMATH
+summary). The trace formulas of \cite[Lemma 6.5]{DGU1} are algebraic: they express the symmetric functions of the
+Dirichlet points as differential polynomials in $q_0,q_1$ (for $m=2$: $\mu_1=\frac16q_{1,x}+q_0$ up to constants, which
+for the genus-one potential of Proposition~II.\ref{II-prop:g1} is $-\frac12W'(x)$, so $\lambda=i\mu_1$ is off the real
+axis). McKean \cite{McK} and Badanin and Korotyaev \cite{BK2} have trace formulas for Dirichlet-type eigenvalues.
+Still to read before claiming anything: Gesztesy, Race and Weikard on Boussinesq-type systems, and papers citing
+\cite{GS} on operators of odd order. Trace formulas of higher order are Theorem~\ref{thm:higher} below.
+\end{status}
+
+\subsection*{Higher trace formulas}
+The expansion of Corollary~\ref{cor:xi}(iv) gives trace formulas for all moments of $\xi-\xi_0$, after the
+non-integrable tails are subtracted. Write it as
+\[
+\xi(\lambda,x)-\xi_0(\lambda)\sim\sum_{k\ge2}\varphi_k^\pm|\lambda|^{-k/3}\quad(\lambda\to\pm\infty),\qquad
+\varphi_k^\pm=\frac{\sqrt3}{2\pi}\,\epsilon_k^\pm\,d_k,
+\]
+where $\epsilon_k^+$ and $\epsilon_k^-$ are the signs $\epsilon_k$ of Corollary~\ref{cor:xi}(iv) for $\lambda\to+\infty$ and
+$\lambda\to-\infty$.
+
+The coefficients $d_6$, $d_7$, $d_8$ are needed below; they come from the recursion of the companion paper.
+
+\begin{lemma}\label{lem:d8}
+\begin{align*}
+d_6&=\tfrac1{324}\bigl(16q_1^3+60q_1q_{1,xx}+45q_{1,x}^2+12q_{1,xxxx}+108p^2\bigr),\qquad d_7=\tfrac2{27}\,q_1(p_{xx}+q_1p),\\
+d_8&=-\tfrac{11}{972}q_1^4-\tfrac19q_1^2q_{1,xx}-\tfrac{55}{324}q_1q_{1,x}^2-\tfrac2{27}q_1q_{1,xxxx}-\tfrac{35}{162}q_{1,x}q_{1,xxx}\\
+&\quad-\tfrac{49}{324}q_{1,xx}^2-\tfrac1{81}q_{1,xxxxxx}-\tfrac5{27}q_1p^2-\tfrac{10}{27}pp_{xx}-\tfrac7{27}p_x^2 .
+\end{align*}
+Hence, with $s=\operatorname{sgn}\lambda$, the expansion \eqref{eq:xiexp} continues with
+\[
++\frac{\sqrt3}{27\pi}\,q_1(p_{xx}+q_1p)\,|\lambda|^{-7/3}-s\,\frac{\sqrt3}{2\pi}\,d_8\,|\lambda|^{-8/3}+O(|\lambda|^{-10/3}).
+\]
+\end{lemma}
+
+\begin{proof}
+The coefficients $a_8$ and $a_{10}$ come from the recursion of \cite[Theorem 6.1]{Dpaper}, and $a_9=0$. Expand
+$\log(1+a_4t^2+a_5t^3+a_7t^5+a_8t^6+a_{10}t^8)$ in powers of $t=\zeta_+^{-1}$ and multiply the coefficient of $t^j$ by
+$i^{-j}$. For instance the coefficient of $t^7$ is $-a_4a_7+a_4^2a_5=-a_4c_5$. The signs are those of
+Corollary~\ref{cor:xi}(iv): $\epsilon_7=1$ on both half-axes, $\epsilon_8=-s$, and $\epsilon_9=0$.
+\end{proof}
+
+\begin{theorem}\label{thm:higher}
+Let $q_1$ and $p$ be as in Theorem~\ref{thm:boundary}. For each integer $j\ge0$ put
+\[
+D_j(R)=\sum_{2\le k<3j+3}\bigl(\varphi_k^++(-1)^j\varphi_k^-\bigr)\,\frac{R^{\,j+1-k/3}}{j+1-k/3}.
+\]
+Then for every $x$,
+\[
+\lim_{R\to\infty}\Bigl[\int_{-R}^R\lambda^j\bigl(\xi(\lambda,x)-\xi_0(\lambda)\bigr)\,d\lambda-D_j(R)\Bigr]=-d_{3j+3}(x).
+\]
+The bracket differs from its limit by $-\frac32\bigl(\varphi_{3j+5}^++(-1)^j\varphi_{3j+5}^-\bigr)R^{-2/3}+O(R^{-4/3})$.
+For $j=0$ this recovers the limit in Theorem~\ref{thm:trace}(ii), since $D_0=0$ and $d_3=-\frac23p$. For $j=1$,
+$D_1(R)=\frac{\sqrt3}{4\pi}q_1R^{4/3}-\frac{\sqrt3}{12\pi}q_1^2R^{2/3}$, and by Lemma~\ref{lem:d8}
+\[
+\lim_{R\to\infty}\Bigl[\int_{-R}^R\lambda\,(\xi-\xi_0)\,d\lambda-D_1(R)\Bigr]
+=-\frac{108p^2+16q_1^3+60q_1q_{1,xx}+45q_{1,x}^2+12q_{1,xxxx}}{324}.
+\]
+For $j=2$, $D_2(R)=\frac{\sqrt3}{2\pi}\bigl(-\frac32d_5R^{4/3}+3d_7R^{2/3}\bigr)$ with $d_7$ from
+Lemma~\ref{lem:d8}, and the limit is
+\[
+\begin{aligned}
+-d_9=\tfrac1{162}\bigl(&36p^3+16pq_1^3+60pq_1q_{1,xx}+45pq_{1,x}^2+12pq_{1,xxxx}+80p_xq_1q_{1,x}+28p_xq_{1,xxx}\\
+&+36p_{xx}q_1^2+52p_{xx}q_{1,xx}+48p_{xxx}q_{1,x}+24p_{xxxx}q_1+4p_{xxxxxx}\bigr).
+\end{aligned}
+\]
+\end{theorem}
+
+\begin{proof}
+Fix $x$ and write $F(\mu)=\log G_H(x,x,\mu)-\log G_0(x,x,\mu)$ in the upper half-plane.
+For all sufficiently large $|\mu|$ there, $G_H/G_0=1+O(|\mu|^{-2/3})$ by Theorem~\ref{thm:boundary}(iv).
+Since $|\operatorname{Im}F|<\pi$, $F$ is then the principal logarithm of this ratio and extends continuously
+to both real tails by Theorem~\ref{thm:boundary}(iii).
+
+Fix such a large $R$ and let $\Gamma_R$ be the arc $\mu=Re^{i\theta}$, $0\le\theta\le\pi$.
+For $\varepsilon>0$ the function $\mu^jF(\mu+i\varepsilon)$ is holomorphic in a neighborhood of the closed
+upper half-disk of radius $R$. Thus
+\[
+\int_{-R}^R\lambda^j F(\lambda+i\varepsilon)\,d\lambda
+=-\int_{\Gamma_R}\mu^j F(\mu+i\varepsilon)\,d\mu .
+\]
+Take imaginary parts before letting $\varepsilon\downarrow0$. On the diameter the weight is real, so the
+imaginary part of the integrand is bounded by $\pi|\lambda|^j$ and tends almost everywhere to
+$\pi\lambda^j(\xi-\xi_0)$ by Lemma~\ref{lem:exp}. On the arc the convergence is uniform by continuity,
+including at the endpoints. Dominated convergence gives
+\[
+\pi\int_{-R}^R\lambda^j(\xi-\xi_0)\,d\lambda=-\operatorname{Im}\int_{\Gamma_R}\mu^jF(\mu)\,d\mu .
+\]
+By Theorem~\ref{thm:boundary}(iv), for every $K$, $F=\sum_{2\le k<K}b_k\zeta_+^{-k}+O(R^{-K/3})$ uniformly on the half
+circle, where $b_k=i^kd_k$ (since $\kappa=-i\zeta_+$). Take $K>3j+3$, so that the remainder contributes
+$O(R^{j+1-K/3})\to0$. On the half circle $z=-i\mu=Re^{i(\theta-\pi/2)}$, and with $\alpha=j+1-k/3$,
+\[
+\int_0^\pi(Re^{i\theta})^j\zeta_+^{-k}\,iRe^{i\theta}\,d\theta=iR^\alpha e^{i\pi k/6}\int_0^\pi e^{i\alpha\theta}d\theta=
+\begin{cases}R^\alpha e^{i\pi k/6}(e^{i\pi\alpha}-1)/\alpha,&\alpha\ne0,\\ i\pi\,i^{\,j+1},&k=3j+3.\end{cases}
+\]
+The terms with $\alpha<0$ tend to zero. Those with $k=3j+4$ and $k=3j+6$ have imaginary part zero by the parity below, which gives the stated error. Take imaginary parts and divide by $-\pi$. Since
+$e^{i\pi k/6}e^{i\pi\alpha}=(-1)^{j+1}e^{-i\pi k/6}$, a term with $\alpha>0$ contributes
+$(\varphi_k^++(-1)^j\varphi_k^-)R^\alpha/\alpha$, and the term with $k=3j+3$ contributes
+$-\operatorname{Re}(i^{j+1}b_{3j+3})=-d_{3j+3}$. For $j=1$, $d_3$ and $d_5$ enter only the even part, so
+$\varphi_k^+=\varphi_k^-$ for $k=3,5$, and $k=2,4$ give the two terms of $D_1$. For $j=2$ only the odd $k$ enter, and
+$\epsilon_3=0$, $\epsilon_5^\pm=-1$, $\epsilon_7^\pm=1$. The formula for $d_9$ comes from the recursion of
+\cite[Theorem 6.1]{Dpaper}, as in the proof of Lemma~\ref{lem:d8}.
+\end{proof}
+
+No term in $\log R$ appears: it would come from $k=3j+3$ in the sum, and its coefficient $\epsilon_{3j+3}$ is zero
+because $3$ divides $3j+3$. The case $j=1$ is the counterpart of the higher-order trace relations for Schr\"odinger
+operators of Gesztesy, Holden, Simon and Zhao \cite[Theorem~5.4]{GHSZ}, which are regularized differently: by the factor
+$e^{-t\lambda}$, $t\downarrow0$, in place of the cut-off at $\pm R$ with the tails subtracted. For finite-gap coefficients
+the series in $D_j$ is a finite part of a convergent series (Proposition~II.\ref{II-prop:conv}).
+
+\begin{status}
+Proved above; the proof for all smooth bounded coefficients was written on 2026-12-15, after the merge (the first
+version, on the other of the two branches merged that day, assumed finite-gap coefficients and used Proposition~II.\ref{II-prop:conv}).
+The coefficients: the script \texttt{check\_resolvent\_coeffs.py} in \texttt{python} derives $a_2,\dots,a_{11}$ and $b_1,\dots,b_9$ by
+the formal WKB method, independently of the recursion of the companion paper, and checks them three ways:
+$a_2,\dots,a_5$ as in the companion paper; all of them against the exact expansion for constant coefficients; and the
+same code for second-order operators against $G=i/(2\sqrt{E-V})$ and the Lam\'e finite-gap formula. (An earlier
+version truncated one order too soon and gave a wrong $a_8$; the comparison with constant coefficients found it.)
+It now checks $i^{-k}b_k=d_k$ for $2\le k\le9$ against the polynomials tested by the recursion in
+\texttt{check\_borg.py}. The theorem for $j=1$: the
+script \texttt{check\_trace\_higher.py}, extrapolating in $R^{-2/3}$ from $R=10^5,\dots,10^8$, gives
+$-1.4966666667$ for $q_1=3$, $p=0.7$ against $-\frac{p^2}3-\frac{4q_1^3}{81}$ (difference $5\cdot10^{-11}$), and for
+genus one, where the right side is $-(W'^2+2g_3)/12$, agrees to $3\cdot10^{-12}$ at four values of $W(x)$, which tests
+the derivative terms of $d_6$. For $j=2$ the same script gives $1.942888889$ for $q_1=3$, $p=0.7$, against
+$-d_9=\frac{36p^3+16pq_1^3}{162}$ (difference $10^{-10}$). With nonconstant $p$ (added on 2026-12-16): the script
+\texttt{check\_trace\_nonconstant.py} in \texttt{python} takes the genus-one example of
+Proposition~II.\ref{II-prop:Q} with $q_0$ not constant ($\gamma=\frac45$, $p_0=\frac3{10}$), computes $\xi$ in closed form
+from the eigenvectors of $\mathcal J$ by Proposition~II.\ref{II-prop:res} (the sheet fixed by $\xi\to\xi_0$ at infinity),
+and finds Theorem~\ref{thm:trace}(ii) and Theorem~\ref{thm:higher} for $j=1$ and $j=2$, with all the derivative
+terms of $d_6$ and $d_9$, to $4\cdot10^{-11}$ at six points $x$ (four values of $W$, and both signs of $W'$ where
+$W'\ne0$; the results do not depend on the sign, as the formulas predict). Coefficients that are not finite-gap
+(added on 2026-12-16): the script \texttt{check\_trace\_periodic.py} takes $q_1=4\cos2\pi x+2\sin4\pi x$,
+$p=3\sin2\pi x+1+\frac32\cos4\pi x$, which has period one and no curve, at $x=0.3$, for $j=1$ and $j=2$. Here $\xi$ is
+not known in closed form: it is computed from the monodromy matrix for $|\lambda|<300$ and from Weyl solutions for
+$300<|\lambda|<10^5$, and the tail beyond is integrated from the expansion of Corollary~\ref{cor:xi}(iv), with the
+exact coefficients $d_8$, $d_{10}$ (for $j=1$) and $d_{11}$ (for $j=2$) and the next two fitted. The coefficients
+$d_{10}$ and $d_{11}$ come from \texttt{check\_resolvent\_coeffs.py} run to order $13$, which checks them against
+constant coefficients; the numerical $\xi$ confirms them independently, since $\lambda^{5/3}$ times the remainder at
+$\lambda=10^5$ equals the predicted coefficient to $8\cdot10^{-4}$ ($d_8$) and $2\cdot10^{-4}$ ($d_{11}$). For $j=1$ the
+left side is $988.382139$ and $-d_6(x)=988.381846$, a relative difference of $3\cdot10^{-7}$; for $j=2$ it is
+$147666.56$ against $-d_9(x)=147668.56$, a relative difference of $1.4\cdot10^{-5}$, with all the derivative terms of
+$d_9$ (here $d_9$ is dominated by its term $-\frac4{162}p_{xxxxxx}$). Double precision limits these tests: an error $\varepsilon$
+in $\xi$ contributes about $\varepsilon\,10^{5(j+1)}/(j+1)$.
+\end{status}
+
+\begin{proposition}[the best constant for the splitting]\label{rem:rates}
+Let $\lambda_*=r^3-r+1=2.250\ldots$, where $r>2/\sqrt3$ is the solution of $(3r^2-4)^3=(r^3-r+1)^2$. Parts (i) and (ii) of Theorem~\ref{thm:ac} hold with
+$C=\lambda_*$, and (i) holds with no smaller constant.
+\end{proposition}
+
+This is the constant for the rate $\mu=\frac12|\lambda|^{1/3}$. For multiplicity one alone the best constant is smaller, $1+\frac2{3\sqrt3}=1.3849\ldots$, by Theorem~\ref{thm:onesided} below.
+
+\begin{proof}
+Let $q_1=1$ and $p=-1$, so $M=1$. For $\lambda>1+\frac2{3\sqrt3}$ the solutions are $e^{ikx}$ with $k^3-k+1=\lambda$: one real root $r$ and the pair $-\frac r2\pm i\eta$, $\eta=\frac12(3r^2-4)^{1/2}$. Part (i) requires $\eta\ge\mu$, which fails below $\lambda_*$. So no smaller constant will do.
+
+The ratio $(3r^2-4)^{3/2}/(r^3-r+1)$ increases for $r>2/\sqrt3$ (the derivative has the sign of $6r^2+9r-4$), giving $1.38049<r<1.38050$ at equality. By conjugation and dilation take $\lambda=L=\lambda_*$ and $|q_1|,|p|\le1$. Put $q=q_1$, $s=L^{1/3}/2$ and $v=e^{-sx}(u,u',u''+qu/2)^t$. Then
+\[
+ v'=Av,\qquad A=\begin{pmatrix}-s&1&0\\-q/2&-s&1\\-i(L+p)&-q/2&-s\end{pmatrix}.
+\]
+Write $z=s-ir/2$, $a=(1,z,z^2+1/2)^t$, and let $b$ be $\bar a$ in reverse order. Set $d=b^*a=3z^2+1$. Choose the Hermitian matrix $G$ with lower right block
+$\left(\begin{smallmatrix}0&1+i\\1-i&0\end{smallmatrix}\right)$ and $Ga=db$. This determines the first column and row since $a_1=1$ and $a^*db=|d|^2$ is real.
+
+Put $F=A^*G+GA$. At $(q,p)=(1,-1)$ we have $Aa=-ira/2$, $A^*b=irb/2$ by $z^3+z+i(L-1)=0$, hence $Fa=0$. The two leading principal minors of the lower right block of $F$ here, and the three leading principal minors of $F$ at each other corner, all exceed one (direct interval substitution of the bounds on $r$ above with $s=\sqrt{3r^2-4}/2$, $L=r^3-r+1$). Thus $F\ge0$ by affinity, with only the indicated kernel. At $q=p=0$ integration of $Q'=v^*Fv$, $Q=v^*Gv$, on the free unstable line and stable plane to their decaying ends gives inertia $(1,2)$ for $G$.
+
+Propagate a positive line from $-N$ to zero and a negative plane from $N$ to zero. Subsequence limits give a line $U$ with $Q\ge0$ and a plane $S$ with $Q\le0$ everywhere by monotonicity. Since $a^*Ga>0$, compactness on the unit sphere and coefficient square gives $Q'\ge c|v|^2$ when $Q\le\epsilon|v|^2$ for some $c,\epsilon>0$. Hence $Q'+(c/\epsilon)Q\ge c|v|^2$ on $U$. Integrate this last inequality with its integrating factor on $[x-1,x]$ and the first on $[x,x+1]$ on $S$. Uniform bounds on transfer and its inverse over unit intervals give $Q\ge c_1|v|^2$ on $U$ and $-Q\ge c_1|v|^2$ on $S$ for some $c_1>0$. Thus $U$ is bounded backwards and $S$ decays exponentially forwards since $(-Q)'\le-(c/\|G\|)(-Q)$ there. In the uniform interior of the square $F$ is uniformly positive, giving exponential decay backwards on $U$ too.
+
+Undo the shift. Reflection and conjugation give the opposite line and plane. Each outer line lies in the opposite plane, since a nonzero $U$ component stays bounded away from zero forwards in shifted variables. Thus the planes are distinct and intersect in a line growing strictly slower than $e^{s|x|}$ at both ends. Conservation of $B$ gives orthogonality to both null outer lines by taking limits at the respective ends. Signature $(1,2)$ gives the remaining assertions of (ii).
+\end{proof}
+
+\begin{status}
+The best constant $\lambda_*$ is due to Codex (27 December 2026, issue 300, notes/sharp-half-shift.md, \texttt{check\_sharp\_half\_shift.py}). Claude read the proof and recomputed the matrix certificate.
+\end{status}
+
+\subsection*{One-sided bounds and strict positivity of the density}
+We now find the sharp threshold for multiplicity one, and show that the bounded solution has no zeros above it. The key is a monotonicity formula on the null cone
+of the Lagrange form. Only an upper bound on $q_1$ enters the endpoints.
+
+\begin{theorem}\label{thm:onesided}
+Let $q_1,p$ be real with $q_1,q_{1,x},p$ bounded. Put
+\[
+ d=2\left(\frac{\max(0,\operatorname{ess\,sup}q_1)}3\right)^{3/2},
+ \qquad \Sigma_+=(-\operatorname{ess\,inf}p+d,\infty),\qquad
+ \Sigma_-=(-\infty,-\operatorname{ess\,sup}p-d).
+\]
+On $\Sigma_-\cup\Sigma_+$ the spectrum is purely absolutely continuous of multiplicity one
+with the expansion of Theorem~\ref{thm:ac}(vi). The upper Green kernel continues
+holomorphically across both intervals. The local density $D_x$ is real analytic there,
+and on every compact subset of these intervals it is bounded above and away from zero
+uniformly in $x$. Moreover, for every $x$,
+\[
+ 0<\xi(\lambda,x)<\tfrac12\quad(\lambda\in\Sigma_-),\qquad
+ \tfrac12<\xi(\lambda,x)<1\quad(\lambda\in\Sigma_+).
+\]
+For constant $q_1>0$ and constant $p$ the intervening open interval has multiplicity three.
+
+In particular all this holds for $|\lambda|>\bigl(1+\frac2{3\sqrt3}\bigr)M^3$ with $M$ as in Theorem~\ref{thm:ac}, and no smaller constant suffices.
+\end{theorem}
+
+\begin{proof}
+\emph{A forward invariant set.}
+Fix $\lambda\in\Sigma_+$. Choose $c>0$ so that
+\[
+ q_1\le3c^2,\qquad \lambda+p\ge 2c^3+\delta
+\]
+for some $\delta>0$. In the modified jet $y=(u,v,Y)^t$ the equations and null condition are
+\[
+ u'=v,\qquad v'=Y-q_1u/2,\qquad Y'=-i(\lambda+p)u-q_1v/2,\qquad
+ B(u,u)=2\operatorname{Re}(\bar uY)-|v|^2=0 .
+\]
+Write $S+iT=\bar u v$, $W=\operatorname{Im}(\bar uY)$ and set
+\[
+ Q=-2\operatorname{Im}(\bar vY)-3c^2T-2c^3|u|^2 .
+\]
+The three equations give
+\begin{equation}\label{eq:fluxcone}
+ T'=W,\qquad Q'=2(\lambda+p-2c^3)S-(3c^2-q_1)W .
+\end{equation}
+Where $u\ne0$, write $v/u=s+it$ and $w=\operatorname{Im}(Y/u)$. By nullity,
+\[
+ Q/|u|^2=t s^2+(t-2c)(t+c)^2-2s w .
+\]
+Thus $S>0$, $T<0$, $Q>0$ imply $W<0$. These three strict inequalities persist
+forward. Indeed $T$ decreases and $Q$ increases, and $S$ cannot first reach zero
+since then $Q\le0$ by the last display. If $u=0$ then nullity gives $v=0$ and
+again $Q=0$. The initial jet $(1,1-ic,(1+c^2)/2-i(c+1))^t$ is null and satisfies
+all three strict inequalities.
+
+\emph{Uniform growth.}
+There is a $\kappa>0$ such that after one unit of forward evolution in this set,
+$S\ge\kappa|y|^2$. Otherwise translate such unit intervals to $[-1,0]$, normalize
+$|y(0)|=1$ and pass to a limit with $S(0)=0$. The jets converge uniformly along a
+subsequence by the bounded system and the coefficients converge weakly star in
+$L^\infty$. The integral equations pass to the limit since the matrix is affine in
+the coefficients. The two coefficient inequalities persist. In the limit $S,Q\ge0$,
+$T,W\le0$. Thus $Q(0)=0$ by the same null calculation, and $Q'\ge2\delta S$ gives
+$S=Q=0$ throughout. Now $|u|$ is constant and nonzero, since $u\equiv0$ would
+force the whole jet to vanish. The formula for $Q$ gives $v/u=-ic$. Then $T$ is
+constant, $W=0$ and $Y/u=c^2/2$ by nullity. The last two equations of the system
+force $q_1=3c^2$ and $\lambda+p=2c^3$, a contradiction.
+
+Start with the displayed initial jet at $-n$, normalize at zero and let $n\to\infty$
+along a convergent subsequence. This gives a whole-line solution $\psi$ with
+$S\ge\kappa|y|^2$ everywhere. Since $(|u|^2)'=2S$, its jet satisfies
+\[
+ |y_\psi(x)|\le \kappa^{-1}e^{-\kappa(x'-x)}|y_\psi(x')|\qquad(x\le x').
+\]
+Here $|u|\ge\kappa|y|$ follows from $S\le |u|\,|y|$. Also $Q>0$ by
+\eqref{eq:fluxcone} on each preceding unit interval, so $W<0$ and $T<0$.
+Reflection and conjugation applied to the reflected coefficients give a solution
+$\chi$ decaying at $+\infty$ with the reversed estimate and $S<0$, $T<0$, $W>0$.
+For $\lambda\in\Sigma_-$ use the same construction at $-\lambda$ with $-p$ and
+conjugate. This keeps the signs of $S$ and reverses those of $T,W$.
+
+\emph{The splitting and the jump.}
+At any point divide each outer jet by its first entry, writing the results as
+$(1,r_j,z_j)^t$, $j=L,R$, for $\psi,\chi$ respectively. They are uniformly bounded.
+Their pairing $b$ satisfies
+\[
+ b=z_L+\overline{z_R}-r_L\overline{r_R},\qquad
+ \operatorname{Re}b=\tfrac12|r_L-r_R|^2\ge2\kappa^2
+\]
+by nullity and the opposite bounds on the real parts of $r_L,r_R$. Thus the two
+null lines span a plane of signature $(1,1)$ and its $B$-orthogonal complement
+is a negative line. Take the solution $\varphi$ on it with $B(\varphi,\varphi)=-1$.
+All three projections are uniformly bounded, as is the jet of $\varphi$. Indeed the
+normalized pairs range in a compact set with the stated separation, and $B$ in
+modified jets is a fixed form. Thus the negative line stays uniformly negative
+on unit vectors.
+
+For completeness we obtain continuation directly from these estimates. Let $U(x,t)$
+be the transfer at $\lambda$, and $P(t)$ the projection onto the central and right
+lines along the left line. For $0<\mu<\kappa$ put
+\[
+ K(x,t)=e^{-\mu(x-t)}U(x,t)
+ \begin{cases}P(t),&x\ge t,\\ P(t)-I,&x<t.\end{cases}
+\]
+Then $|K(x,t)|\le C e^{-\min(\mu,\kappa-\mu)|x-t|}$. Indeed the central transfer
+is bounded in both directions since the normalized jet is also bounded away from
+zero. Integration against $K$ solves the inhomogeneous system shifted by $-\mu I$
+on bounded jets. This follows by differentiation and the unit jump. Uniqueness
+follows from the splitting, since each nonzero component grows at one end after
+shifting and the projections are bounded.
+
+Keeping the shift fixed, write $E=-i(\nu-\lambda)e_3 e_1^t$. The bounded shifted
+jet with jump $-ie_3$ at $x'$ solves
+\[
+ f(x)=-iK(x,x')e_3+\int_{\R} K(x,t)E f(t)\,dt .
+\]
+For $\nu$ near $\lambda$ the Neumann series converges uniformly in $x,x'$ and is
+holomorphic in $\nu$. The same construction with any jump gives complementary
+spaces of shifted jets bounded on the right and left. Indeed the two one-sided
+values decompose each jump uniquely, since a bounded homogeneous solution is zero.
+The resulting projections are continuous in $\nu$, so the left space remains a line.
+Before shifting back, boundedness on the left implies that the unshifted jet
+$e^{\mu(x-x')}f(x)$ decays there. For $\operatorname{Im}\nu>0$ this left line
+therefore equals $N_-(\nu)$ by Lemma~\ref{lem:weyl}. The actual Green jet is
+bounded on the right before shifting by its Sobolev regularity away from the
+jump. Thus it satisfies both shifted bounds, and the unshifted first component
+of our solution is the continued upper kernel.
+
+At $\nu=\lambda$ the projection formulas in Theorem~\ref{thm:ac}(iv)--(v)
+now give
+\[
+ G_H(x,x,\lambda+i0)=i/b,\qquad
+ D_x(\lambda)=\frac{\operatorname{Re}b}{\pi|b|^2}
+             =\frac{|\varphi(x,\lambda)|^2}{2\pi}.
+\]
+In particular $\varphi$ never vanishes. The bounds are uniform on compact energy
+sets by the same argument with a common $c,\delta$ on each tail. On $\Sigma_+$,
+$\operatorname{Im}z_L<0<\operatorname{Im}z_R$ and
+$\operatorname{Im}(r_L\overline{r_R})>0$, so $\operatorname{Im}b<0$.
+On $\Sigma_-$ the signs reverse. This proves the assertions about $\xi$.
+The density is real analytic by continuation. Choosing $\varphi(0,\lambda)>0$
+gives a continuous normalization by the rank-one kernel formula in (v).
+The spectral expansion follows exactly as in (vi). Finally the constant symbol
+$k^3-q_1k-p$ has three real inverse branches between the two indicated endpoints
+when $q_1>0$. The last assertion follows from $d\le\frac2{3\sqrt3}M^3$ and the constants $q_1=1$, $p=-1$.
+\end{proof}
+
+\begin{status}
+Proved above, added on 2026-12-19. The script \texttt{check\_critical\_green.py}
+checks \eqref{eq:fluxcone}, the null calculation and the pairing symbolically.
+For constant cubics the relative density error was below $10^{-7}$, including
+energies $10^{-5}$ from the endpoints. For $q_1=-3+6\cos(2\pi x)$ and
+$p=\pm(8+2\sin(2\pi x))$ the Green and density errors were below $10^{-11}$
+against ordinary-jet Floquet calculations at eight sites and three energies per sign.
+The sign tests also passed on 600 successive constant pieces in modified jets.
+The limiting and spectral arguments need independent review. For comparison
+see the literature after Theorem~\ref{thm:ac}. Priority remains open.
+\end{status}
+
+\subsection*{At the threshold}
+At the endpoint itself the argument stops only if the coefficients come close to the constants $q_1=3c^2$, $p=2c^3-E$ on arbitrarily long intervals.
+
+\begin{proposition}\label{prop:endpoint}
+Let $q_1,p$ be real with $q_1,q_{1,x},p$ bounded, and let $c>0$, $E\in\R$ with $q_1\le3c^2$ and $E+p\ge2c^3$ almost everywhere. Put
+\[
+ d(x)=\bigl(3c^2-q_1(x)\bigr)+\bigl(E+p(x)-2c^3\bigr)\ge0 .
+\]
+\begin{enumerate}
+\item[(i)] If for some $L>0$ the integrals $\int_x^{x+L}d$, $x\in\R$, have a positive lower bound, then all assertions of Theorem~\ref{thm:onesided} for $\Sigma_+$ hold in a neighborhood of $E$.
+\item[(ii)] If there is no such $L$, then $\sup_x|G_H(x,x,E+ih)|\ge(12ch)^{-1/2}(1+o(1))$ as $h\downarrow0$.
+\end{enumerate}
+Conjugation gives the corresponding statement at the lower endpoint.
+\end{proposition}
+
+For example, let $q_1=3c^2$ and let $p$ be periodic and not constant. Then the simple spectrum extends beyond both endpoints of Theorem~\ref{thm:onesided}, however small the oscillation of $p$ is.
+
+\begin{proof}
+(i) We follow the proof of Theorem~\ref{thm:onesided} with $\lambda=E$. By \eqref{eq:fluxcone} $Q'\ge0$ where $S>0$ and $W<0$, so the set $S>0$, $T<0$, $Q>0$ is still invariant forward. We need $S\ge\kappa|y|^2$ after evolution over an interval of length $L$. If this fails, there is a limiting solution on $[-L,0]$ with $|y(0)|=1$, $S\ge0$, $T,W\le0$ and $S=Q=0$ at zero. As $Q$ is nondecreasing and nonnegative, $Q=0$ throughout, and both terms of $Q'$ vanish almost everywhere:
+\[
+ (E+p-2c^3)S=0,\qquad(3c^2-q_1)W=0 .
+\]
+Where $S>0$, the formula for $Q/|u|^2$ with $t\le0$ gives $w<0$, since $ts^2+(t-2c)(t+c)^2<0$. So $d=0$ there. Where $S=0$ and $u\ne0$, it gives $v=-icu$. The derivative of an absolutely continuous function vanishes almost everywhere on each of its level sets, so almost everywhere on this set $v'=-icu'=-c^2u$. By nullity $\operatorname{Re}(Y/u)=c^2/2$, and $v'=Y-q_1u/2$ then gives $q_1=3c^2$ and $Y=c^2u/2$. Differentiating the last equality in the same way we get $E+p=2c^3$, and again $d=0$. Zeros of $u$ are isolated, since nullity forces $v=0$ and hence $u''\ne0$ there. Thus $d=0$ almost everywhere on $[-L,0]$. The integral of $d$ passes to the weak star limit, a contradiction.
+
+The whole-line limit has $S>0$, hence $W<0$, and integration of $Q'$ over the preceding interval of length $L$ gives $Q>0$. Then $T<0$. The rest of the proof of Theorem~\ref{thm:onesided} applies. The inequalities for the phase are uniform in $x$ by compactness: a limiting solution with $T=0$ at one point has $T=W=0$ before it, which contradicts $S>0$ and $Q\ge0$. By continuity they hold near $E$.
+
+(ii) There are intervals of length $2j$ on which $\int d<1/j$. Translate their midpoints to zero. The coefficients converge locally in $L^1$ to $q_1=3c^2$, $p=2c^3-E$, and at fixed $h$ the Weyl lines converge to those of the limit, by compactness and Lemma~\ref{lem:weyl}. For the limit $k^3-3c^2k-2c^3=(k+c)^2(k-2c)=ih$. The root in the lower half plane is $k=-c+e^{-i\pi/4}(h/3c)^{1/2}+O(h)$, so the diagonal has modulus $|3k^2-3c^2|^{-1}=(12ch)^{-1/2}(1+o(1))$.
+\end{proof}
+
+\begin{status}
+Statement and proof due to Codex (28 December 2026, issue 337, notes/review-weyl-trace-337.md); read, and the lower bound in (ii) made explicit, by Claude. The scripts \texttt{check\_weyl\_review.py} (algebra) and \texttt{check\_rough\_trace.py} (a periodic $p$ with $q_1=3c^2$, where the diagonal stays bounded down to $h=10^{-7}$, against constant $p$). Priority open.
+\end{status}
+
+\subsection*{The first trace formulas without smoothness}
+The first trace formulas do not need smooth coefficients. If $p$ has a jump, they give the mean of its one-sided values.
+
+\begin{theorem}\label{thm:roughtrace}
+Let $q_1,p$ be real with $q_1,q_{1,x},p$ bounded.
+\begin{enumerate}
+\item[(i)] Uniformly in $x\in\R$, as $R\to\infty$,
+\[
+ \int_{-R}^R(\xi-\xi_0)(\lambda,x)\,d\lambda=R^{1/3}\int_\R K(R^{1/3}|s|)\,p(x+s)\,ds+O(R^{-2/3}),
+\]
+\[
+ K(r)=\frac1{\sqrt3\,\pi r}\Bigl(e^{-\sqrt3r}-2e^{-\sqrt3r/2}\cos\bigl(\tfrac32r+\tfrac\pi3\bigr)\Bigr),\qquad\int_\R K(|r|)\,dr=\tfrac23 .
+\]
+\item[(ii)] Let $a,b$ be such that $\frac1r\int_0^r|p(x-s)-a|\,ds$ and $\frac1r\int_0^r|p(x+s)-b|\,ds$ tend to zero as $r\downarrow0$. Then
+\[
+ \lim_{R\to\infty}\int_{-R}^R(\xi-\xi_0)\,d\lambda=\lim_{y\to\infty}\int_\R(\xi-\xi_0)\,\frac{y^2}{\lambda^2+y^2}\,d\lambda=\frac{a+b}3 .
+\]
+For almost every $x$ this is $\frac23p(x)$.
+\item[(iii)] For every $x$, $\displaystyle y^{2/3}\int_\R(\xi-\xi_0)\,\frac\lambda{\lambda^2+y^2}\,d\lambda=\tfrac13q_1(x)+O(y^{-1/3})$ as $y\to\infty$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Idea.} Changing the sign of $p$ reflects $\xi$, so an even kernel sees only the part of $\log G_H$ that is odd in $p$. In this part the terms in $q_1$ alone, which are not small enough, cancel.
+
+Write $F_p=\log G_H-\log G_0$ on the diagonal at $x$, $k=|\mu|^{1/3}$ and $\zeta=\zeta_+(\mu)$. We show that uniformly in $x$ and on $\operatorname{Im}\mu\ge0$, as $k\to\infty$,
+\begin{equation}\label{eq:roughlog}
+ F_p=\frac{q_1(x)}{3\zeta^2}+O(k^{-3}),\qquad
+ \frac{F_p-F_{-p}}2=\frac{-i}{3\zeta^2}\sum_{v=\omega,\omega^2}v\int_\R e^{-(1-v)\zeta|s|}p(x+s)\,ds+O(k^{-5}) .
+\end{equation}
+Scale lengths by $k$, so that the energy has modulus one and the perturbation of $i\partial^3$ is $\frac i2(q\partial+\partial q)-r$ with $q=O(k^{-2})$, $q'=O(k^{-3})$ and $r=O(k^{-3})$. After conjugation with $e^{\sqrt3t/4}$ the symbol of the free operator minus the energy is bounded away from zero, uniformly on the closed half circle, as in the proof of Theorem~\ref{thm:boundary}. So the resolvent series applied to a point mass converges in $W^{2,2}$, uniformly, and its value at the point is the diagonal of $G_H$, by the characterization of the two spaces there. The linear term in $q$ changes by $O(k^{-3})$ if $q$ is replaced by its value at the point, since the free kernels decay exponentially. For constant $q_1$ it is the term $a_4\zeta^{-2}$ of \eqref{eq:logexp}. All other terms are $O(k^{-3})$. In the difference $F_p-F_{-p}$ only terms odd in $p$ remain. They are the linear term in $p$ and products with at least one more factor, which are $O(k^{-5})$. In the original scale the free kernels at $x-x'=-\rho$ and $x-x'=\rho$, $\rho>0$, are
+\[
+ \frac i{3\zeta^2}e^{-\zeta\rho},\qquad\frac{-i}{3\zeta^2}\sum_{v=\omega,\omega^2}v\,e^{v\zeta\rho}.
+\]
+Their product, divided by the diagonal $\frac i3\zeta^{-2}$, gives the linear term in \eqref{eq:roughlog}.
+
+Complex conjugation takes $H$ to minus the operator with $-p$. Hence $F_{-p}(-\bar\mu)=\overline{F_p(\mu)}$, and $\xi-\xi_0$ for $-p$ is minus the reflection of $\xi-\xi_0$ for $p$. For an even kernel $F_p$ may therefore be replaced by $(F_p-F_{-p})/2$.
+
+(i) As in the proof of Theorem~\ref{thm:higher} for $j=0$, $\pi\int_{-R}^R(\xi-\xi_0)\,d\lambda=-\operatorname{Im}\int_{\Gamma_R}F_p\,d\mu$. Insert \eqref{eq:roughlog} and $d\mu=3i\zeta^2d\zeta$. The remainder contributes $O(R\,k^{-5})$, and the integral over $\zeta$ from $ke^{-i\pi/6}$ to $ke^{i\pi/6}$ is elementary. With $1-\omega=\sqrt3e^{-i\pi/6}$ this gives $K$. Its integral follows from constant $p$ and Theorem~\ref{thm:trace}(ii).
+
+(ii) Since $\operatorname{Re}(1-v)\zeta\ge\frac{\sqrt3}2k$, the kernels decay exponentially on the scale $k^{-1}$. A decomposition into dyadic intervals shows that $p$ may be replaced by $a$ and $b$ on the two sides with an error $o(k^{-1})$ in the integrals of (i) and of \eqref{eq:roughlog}. This proves the first limit. As $\sum v/(1-v)=-1$, it also gives $\frac12(F_p-F_{-p})(iy)=\frac{i(a+b)}{3y}+o(y^{-1})$, and \eqref{eq:exact} gives the second limit. By the Lebesgue differentiation theorem $a=b=p(x)$ almost everywhere.
+
+(iii) By \eqref{eq:roughlog} $\xi-\xi_0=O(|\lambda|^{-2/3})$, so the integral converges absolutely. Take the difference of real parts in the proof of Theorem~\ref{thm:trace}(iii) at the heights $y$ and $y'$ and let $y'\to\infty$. The integral is $\operatorname{Re}F_p(iy)$, and $\zeta^2=y^{2/3}$.
+\end{proof}
+
+If $p$ is H\"older continuous of order $\beta\le1$ on each side of $x$, the first limit in (ii) is attained at the rate $R^{-\beta/3}$. The further terms in Theorem~\ref{thm:trace} contain $p_{xx}$ and do require more smoothness.
+
+\begin{status}
+Statement and proof due to Codex (28 December 2026, issue 337); read by Claude, who recomputed the signs and wrote $K$ in real form. \texttt{check\_rough\_trace.py} integrates the equation for a variable $q_1$ and a $p$ with a jump, on arcs with $R=30,\dots,30000$: the difference in (i) times $R^{2/3}$ tends to about $0.58$. \texttt{check\_weyl\_review.py} tests $K$ and a step on the real axis. Priority open.
+\end{status}
+
+\section{The absolutely continuous spectrum from the Weyl solutions}\label{sec:acweyl}
+For $\operatorname{Im}\lambda>0$ let $v(\lambda)$ and $u(\lambda)$ be the jets at $0$ of nonzero elements of $N_-(\lambda)$ and of $N_+(\bar\lambda)$
+(Lemma~\ref{lem:weyl}), let $\mathbf B$ be the matrix of $B$ on jets at $0$, so that $B(w,w')=w'^*\mathbf Bw$, and let
+$\mathbb D\subset\C P^2$ be the set of lines of jets on which $B$ is positive: a complex ball of dimension two, in the affine chart of a
+basis $b_0,b_1,b_2$ in which the matrix of $B$ is $\operatorname{diag}(1,-1,-1)$. By Lemma~\ref{lem:weyl}(i), $[v(\lambda)]$ and $[u(\lambda)]$ lie in
+$\mathbb D$. Let
+\[
+\mathcal K(\lambda)=\frac12\Bigl(\frac{v\,u^*}{B(v,u)}+\frac{u\,v^*}{\overline{B(v,u)}}-\mathbf B^{-1}\Bigr),
+\]
+which does not depend on the normalization of $v$ and $u$, and let $\Phi(x,\lambda)$ be the transfer matrix of the jets from $0$ to $x$.
+
+\begin{theorem}\label{thm:acmult}
+Let $q_1$, $q_{1,x}$ and $p$ be real and bounded, and $E(\cdot)$ the spectral resolution of $H$.
+\begin{enumerate}
+\item[(i)] For almost every real $\lambda$ the limits $[v(\lambda+i0)]$ and $[u(\lambda+i0)]$ exist, lie in the closure of $\mathbb D$, and
+$B(v,u)\ne0$ at the limits. At such $\lambda$, $G_H(x,x',\lambda+i\varepsilon)$ converges locally uniformly in $(x,x')$, and
+\[
+\frac1{2i}\Bigl(G_H(x,x',\lambda+i0)-\overline{G_H(x',x,\lambda+i0)}\Bigr)=e_1^T\,\Phi(x,\lambda)\,\mathcal K(\lambda+i0)\,\Phi(x',\lambda)^*e_1 ,
+\]
+with $e_1=(1,0,0)^T$.
+\item[(ii)] For $f\in L^2(\R)$ with compact support let $\hat f(\lambda)=\int_\R\Phi(x,\lambda)^*e_1f(x)\,dx\in\C^3$. Then
+$\langle f,E_{ac}(\Delta)g\rangle=\frac1\pi\int_\Delta\hat f^*\mathcal K(\lambda+i0)\hat g\,d\lambda$ for such $f$, $g$ and Borel sets $\Delta$, and
+$E_{ac}(\R)f\mapsto\hat f$ extends to a unitary map of the absolutely continuous subspace of $H$ onto $L^2\bigl(\R,\C^3;\frac1\pi\mathcal K(\lambda+i0)\,d\lambda\bigr)$
+that carries $H$ to the multiplication by $\lambda$. So the multiplicity of the absolutely continuous spectrum at almost every
+$\lambda$ is the rank of $\mathcal K(\lambda+i0)$.
+\item[(iii)] For any two lines in the closed ball with $B(v,u)\ne0$ the matrix
+$\mathcal K$ is positive semidefinite of rank
+$1+\mathbf1_{\{B(v,v)>0\}}+\mathbf1_{\{B(u,u)>0\}}$.
+Thus it is positive definite throughout the upper half-plane and its boundary
+rank is at least one almost everywhere. In particular the absolutely continuous spectrum of $H$ is $\R$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) In the chart of $\mathbb D$, $\lambda\mapsto[v(\lambda)]$ is holomorphic: $v(\lambda)$ can be taken to be the jet at $0$ from the left of
+$G_H(\cdot,0,\lambda)$ (Lemma~\ref{lem:weyl}(iv)). And $\lambda\mapsto[u(\lambda)]$ is antiholomorphic: $u(\lambda)$ can be taken to be the jet at $0$
+from the right of $G_H(\cdot,0,\mu)$ with $\mu=\bar\lambda$, a solution at $\mu$ that is square integrable at $+\infty$, and this jet is analytic in
+$\mu$ in the lower half plane by the proof of Lemma~\ref{lem:weyl}(iv), which uses only the analyticity of the resolvent. Both maps are
+bounded. In the chosen basis take the representatives $(1,a)$ and $(1,b)$,
+with $\|a\|,\|b\|<1$. Fatou's theorem gives nontangential limits almost everywhere.
+The pairing $d=1-b^*a$ is holomorphic and $0<|d|<2$. On mapping the disc
+conformally to the upper half-plane, $\log(2/|d|)$ becomes a nonnegative
+harmonic function with constant finite circular means about zero.
+Fatou's lemma precludes radial limit $+\infty$ on a set of positive measure.
+Hence the limiting pairing is nonzero almost everywhere.
+
+For $x\le x'$ Lemma~\ref{lem:weyl}(iii) gives
+\[
+ G_H(x,x',\lambda)=i\,e_1^T\Phi(x,\lambda)vu^*\Phi(x',\bar\lambda)^*e_1/B(v,u).
+\]
+For
+$x>x'$ the difference between $G_H(\cdot,x',\lambda)$ and this expression solves the equation, with the jet $(0,0,-i)^T$ at $x'$, the jump of the
+jets of $G_H$ (proof of Lemma~\ref{lem:weyl}(ii)); since $\Phi(x',\bar\lambda)^*\mathbf B(x')\Phi(x',\lambda)=\mathbf B$ by Lemma~\ref{lem:lagrange} and
+$\mathbf B(x')e_3=e_1$, it is $-i\,e_1^T\Phi(x,\lambda)\mathbf B^{-1}\Phi(x',\bar\lambda)^*e_1$. These formulas converge locally uniformly. At real
+$\lambda$ exactly one of the two kernels in (i) contributes the jump term
+off the diagonal. Since $\mathbf B^{-1}$ is Hermitian, its contribution to
+the middle matrix is $-\mathbf B^{-1}/2$ in either order. This gives (i)
+off the diagonal and then everywhere by continuity.
+
+(iii) Put $Pw=vB(w,u)/B(v,u)$ and $Q=I-P$. Direct expansion gives
+\[
+ 2\mathbf B\mathcal K\mathbf B
+ =P^*\mathbf B+\mathbf BP-\mathbf B
+ =P^*\mathbf BP-Q^*\mathbf BQ .
+\]
+The map $w\mapsto(Pw,Qw)$ is an isomorphism onto
+$[v]\oplus [u]^{\perp_B}$, with inverse addition. Thus the form is the
+direct sum of $B$ on $[v]$ and $-B$ on $[u]^{\perp_B}$. The latter is
+positive definite if $u$ is positive. If $u$ is null it is nonnegative
+with radical $[u]$, since the positive index of $B$ is one and the
+double orthogonal complement is $[u]$. Adding the ranks proves the
+matrix assertion, including coincident lines.
+
+(ii) The Herglotz function $\langle f,(H-\lambda)^{-1}f\rangle=\iint\overline{f(x)}G_H(x,x',\lambda)f(x')\,dx\,dx'$ has imaginary part
+$\iint\overline{f(x)}\frac1{2i}(G_H(x,x',\lambda)-\overline{G_H(x',x,\lambda)})f(x')\,dx\,dx'$, which tends to $\hat f^*\mathcal K\hat f$ at every
+$\lambda$ of (i). The absolutely continuous part of the measure $\langle f,E(\cdot)f\rangle$ has the density $\frac1\pi$ times this limit almost
+everywhere, and polarization gives the formula for $f$, $g$.
+At $\Delta=\R$ it says that the norm of $\hat f$ in the weighted space
+is precisely $\|E_{ac}(\R)f\|$, so the map is well defined on the projected
+vectors. From here the proof of
+Theorem~\ref{thm:ac}(vi) applies, with $E_{ac}$ in place of $E$: $E_{ac}(\Delta)f\mapsto1_\Delta\hat f$ extends to an isometry onto a closed subspace
+invariant under multiplication by bounded functions, and if $h$ is orthogonal to it, then for almost every $\lambda$ the solution with the jet
+$\mathcal K(\lambda+i0)h(\lambda)$ at $0$ has integral zero over every interval with rational end points, so it vanishes, and $h=0$ in
+$L^2(\frac1\pi\mathcal K\,d\lambda)$. A multiplication operator on $L^2(\R,\C^3;\frac1\pi\mathcal K\,d\lambda)$ has multiplicity $\operatorname{rank}\mathcal K(\lambda)$
+at $\lambda$ (diagonalize $\mathcal K$ measurably).
+
+By (iii) this rank is positive almost everywhere on $\R$, so the absolutely
+continuous spectrum is $\R$.
+\end{proof}
+
+For $q_1=c>0$, $p=0$ the rank is three on $|\lambda|<\frac2{3\sqrt3}c^{3/2}$ and one outside, and $\frac1\pi\mathcal K(\lambda+i0)$ is the Fourier density
+$\frac1{2\pi}\sum_kj_kj_k^*/|3k^2-c|$ over the real roots of $k^3-ck=\lambda$, $j_k=(1,ik,-k^2)^T$. At high energy the limits are the lines
+$K^u$ and $K^{ss}$ of Theorem~\ref{thm:ac}, both null, and (ii) is Theorem~\ref{thm:ac}(vi). For a smooth step with $p=0$ and $q_1=c$ on a left tail and $q_1=0$ on a right tail,
+at $0<|\lambda|<\frac2{3\sqrt3}c^{3/2}$ the constant-tail modes give
+$[v]\in\mathbb D$ and $[u]$ null, hence multiplicity two. Indeed the left
+mode has $c-3k^2>0$ and the right mode decays. Real-energy transfer preserves
+these signs. At $\lambda=0$ the right limit line is still null, but its solution
+is constant on the right tail, since the free exponential tends to $1$.
+The pairing is nonzero since the left limit line is positive.
+Thus zero flux alone does not imply decay at a given energy.
+
+For signature $(1,1)$ the same direct sum has rank equal to the number of
+positive lines. For Schr\"odinger operators this counts the half-line Weyl
+functions $m_\pm(\lambda+i0)$ with positive imaginary part. In signature
+$(1,2)$ the second summand always contributes at least one.
+
+That the absolutely continuous spectrum is $\R$ also follows from an index. On a half-line the minimal operator has the unequal deficiency indices
+one and two, and every self-adjoint extension of such an operator, also into a larger space, has absolutely continuous spectrum $\R$
+(Theorem~VII.\ref{VII-thm:indexchannels}). That argument needs no information on the other half-line. Part (iii) here gives the multiplicity.
+
+\begin{status}
+Proved above; added on 2026-12-17. The script \texttt{check\_acmult.py}, in the folder \texttt{python}, tests: (A) exactly, in
+rational arithmetic, the congruence of (iii) and the rank of $P+P^\dagger-1$ ($P^\dagger$ the $B$-adjoint) in five configurations, and the ranks $0$, $1$, $2$ for a form of signature
+$(1,1)$; (B) for $q_1=12$, $p=0$, $\frac1\pi\mathcal K(\lambda+i0)$ against the Fourier density, to $10^{-15}$ at $\lambda=5$ and $-3$ (rank three) and
+$10^{-10}$ at $\lambda=20$ (rank one); (C) a smooth step $q_1=6(1\mp\tanh x)$ and a bump $q_1=12e^{-x^2}$, lines from integrations over $60$
+(no closed form): at $\lambda=5$ the step has one line in $\mathbb D$ and two eigenvalues of $\mathcal K$ that stay ($0.45$ and $3.4$) while the third falls
+like $\varepsilon$, the bump has rank one, and at $\lambda=20$ both have rank one; (D) the quasi-periodic coefficients of the test of
+Theorem~III.\ref{III-thm:kotani}, rank three at $\lambda=5$ and one at $\lambda=25$ (Corollary~III.\ref{III-cor:mult3}); (E) the positivity $\mathcal K>0$ for
+$2000$ random pairs of lines in $\mathbb D$. The description of the multiplicity of Schr\"odinger operators by $m_\pm$ is classical; the
+reference was not checked. Fatou's theorem and the boundary values of Borel transforms of measures are used without reference.
+For every odd order the absolutely continuous spectrum is $\R$ by the same argument (Theorem~\ref{VII-thm:acodd} of \cite{PartVII}). The mechanism has a half-line counterpart in the work of Mogilevskii \cite{Mo15} (arXiv:1307.6741, read on 2026-12-17: the
+introduction, Theorem~5.14 and Section~6). For a first-order symmetric system on a half-line whose minimal operator has deficiency indices
+$n_+<n_-$, the spectral function of an exit space self-adjoint extension (with a boundary parameter of the form he calls truncated)
+contains the block $\frac1{2\pi}s\,I$ of dimension $n_--n_+$, whatever the coefficients, so its absolutely continuous spectrum is $\R$
+\cite[(1.11), Theorem~5.14]{Mo15}; his Section~6 applies this to symmetric expressions of odd order, after the Titchmarsh--Weyl theory of
+Everitt and Krishna Kumar \cite{EK76a,EK76b} (read on 2026-12-18). Their theory is on a half-line, for smooth coefficients, and classifies the end by the deficiency indices; for order three the minimal case is their limit $(1,2)$ case, in which the minimal operator has no self-adjoint extension. They treat no problem on the line and do not discuss the absolutely continuous spectrum. For order three $n_--n_+=1$, the one channel found
+here. Mogilevskii's extension acts in a larger space than $L^2(0,\infty)$.
+He leaves the whole-line problem, in our case the operator on $L^2(\R)$,
+for later work \cite[p.~5 of the preprint]{Mo15}.
+On the line, under the asymptotic integration hypotheses of Behncke and Hinton
+\cite[Theorem~6.2, Example~6.3]{BH} (read on 2026-12-18), the multiplicity is
+$3$ minus the number of square integrable solutions on the two half-lines.
+Theorem~\ref{thm:acmult}(iii) counts positive boundary lines for bounded
+coefficients without identifying all null lines with square integrable
+solutions. The direct sum proof was added on 2026-12-18. Priority remains open.
+\end{status}
+
+\subsection*{A sign condition for simple spectrum on the whole line}
+
+\begin{theorem}\label{thm:nonpositive}
+Under the hypotheses of Theorem~\ref{thm:acmult}, suppose $q_1\le0$ almost everywhere.
+Then $H$ has purely absolutely continuous spectrum $\R$ of multiplicity one.
+Unless $q_1=0$ and $p$ is constant, the upper Green kernel extends continuously
+to the real axis, locally uniformly in the spatial variables, and
+$D_x(\lambda)=\pi^{-1}\operatorname{Im}G_H(x,x,\lambda+i0)>0$ for every $x,\lambda$.
+If $q_1\le-\epsilon$ for some $\epsilon>0$, the upper kernel continues holomorphically
+across every real energy.
+\end{theorem}
+
+\begin{proof}
+\emph{Idea.} For $q_1\le0$ and $\operatorname{Im}\nu>0$ the function $|u|^2$ is convex for $u$ in $N_-(\nu)$ or $N_+(\bar\nu)$, the two lines on which $B$ is positive. Convexity passes to the limit at real energies.
+So the limits of the Weyl solutions stay bounded at their end and have flux zero, and the signature $(1,2)$ allows only one such line. The Weyl lines are therefore continuous up to the real axis, which leaves no
+room for singular spectrum.
+
+\emph{A convexity identity.} For any solution $u$ at any complex energy, put $S=\operatorname{Re}(\bar u u')$.
+The definition of $B$ gives
+\begin{equation}\label{eq:convexjet}
+ (|u|^2)''=2S'=3|u'|^2-q_1|u|^2+B(u,u).
+\end{equation}
+At a real energy $B(u,u)$ is constant. Every solution bounded on a half-line
+therefore has $B(u,u)\le0$, since a strictly positive lower bound on
+$(|u|^2)''$ would contradict boundedness.
+
+\emph{Limits at real energies.} Fix $\lambda\in\R$. As $\nu\to\lambda$ from above take any subsequential
+limit of the lines $N_-(\nu)$ in the jets at zero. Such limits exist by
+compactness. The solutions with converging initial jets converge on compact
+intervals. Before passage to the limit, $B(u,u)>0$ at every point by
+Lemma~\ref{lem:weyl}(i), so $|u|^2$ is convex and nondecreasing since it
+vanishes at $-\infty$. The limiting solution is thus bounded on the left,
+with $B(u,u)\ge0$, hence null. Its line is unique. Indeed, two distinct null
+lines span a plane containing a positive vector by signature $(1,2)$, and
+their linear combinations are still bounded on the left. Similarly
+$N_+(\bar\nu)$ has a unique null limit with $|u|^2$ nonincreasing.
+This gives continuous extensions of both lines to the closed upper half-plane.
+For example, convergence along the boundary follows by approximating each
+boundary line in a sequence by one at a nearby interior point.
+
+\emph{The spectrum.} Neither limiting solution can vanish at a finite point, since then it would
+vanish on a half-line. If the two lines coincide, $|u|$ is constant and
+\eqref{eq:convexjet} forces $u'=0$ and $q_1=0$, hence $p=-\lambda$.
+This exceptional operator is a translate of the free one, for which the
+spectral assertion follows by Fourier transformation. In all other cases
+the pairing of the limiting lines is nonzero. The kernel formulas in the
+proof of Theorem~\ref{thm:acmult}(i) therefore extend continuously at every
+real energy, locally uniformly in $x,x'$. For compactly supported $f$ the
+imaginary part of $\langle f,(H-\nu)^{-1}f\rangle$ consequently converges
+locally uniformly in energy. Stieltjes inversion gives an absolutely continuous
+spectral measure for $f$, hence pure absolute continuity by density.
+The two null limits give multiplicity one by Theorem~\ref{thm:acmult}(iii).
+
+\emph{Strict positivity.} To see strict positivity, normalize the two limiting solutions at $x$ to
+value one. Write $r_L,r_R$ for their derivatives there and $b$ for their
+pairing in this order. As in Theorem~\ref{thm:onesided},
+$G_H(x,x,\lambda+i0)=i/b$ and $2\operatorname{Re}b=|r_L-r_R|^2$.
+If $r_L=r_R$, their real parts must both vanish by monotonicity.
+Convexity then makes each modulus constant on its respective half-line.
+By \eqref{eq:convexjet} both solutions are constant on those half-lines,
+$q_1=0$ and $p=-\lambda$ almost everywhere, again the exceptional case.
+
+\emph{Continuation.} Finally, for $q_1\le-\epsilon$ the identity \eqref{eq:convexjet} on null
+solutions gives $2S'\ge3|u'|^2+\epsilon|u|^2$. In particular $S>0$ persists
+forward, and after a unit interval $S\ge\kappa|y|^2$ for some $\kappa>0$ in
+the modified jet. Indeed the compactness argument of Theorem~\ref{thm:onesided}
+would otherwise give a limiting jet of norm one at zero with $S=0$ on
+$[-1,0]$, forcing $u\equiv0$ there. Starting with any null jet with $S>0$
+and repeating the construction of the two outer solutions and the shifted
+kernel in that proof gives holomorphic continuation.
+\end{proof}
+
+Continuity here need not imply differentiability. Take $q_1=0$ and
+$p=1_{(0,\infty)}$. For $\lambda>0$ put $h=\lambda^{1/3}$ and
+$k=(1+\lambda)^{1/3}$. At zero the two normalized outer derivatives are
+$h e^{-i\pi/6}$ and $-k e^{i\pi/6}$. The second derivatives are their squares,
+so $b=e^{-i\pi/3}(h^2+hk+k^2)$ and
+\[
+ 2\pi D_0(\lambda)=\frac{1}{h^2+hk+k^2}=1-\lambda^{1/3}+O(\lambda^{2/3}).
+\]
+
+\begin{status}
+Proved above, added on 2026-12-19. The script \texttt{check\_nonpositive\_q.py}
+checks \eqref{eq:convexjet} symbolically, a negative constant, and the step by a
+direct jump calculation including its limiting line at zero. For
+$q_1=0$ and $q_1=\cos(2\pi x)-1$, both with $p=2\sin(2\pi x)$, it compares
+the two outer lines, the central mode and the Green projector at six energies
+and five sites. Maximum absolute discrepancy below $10^{-8}$ with tight
+integration. These calculations do not test exclusion of singular spectrum.
+For related multiplicity results see the discussion after Theorem~\ref{thm:acmult}.
+Independent review and priority remain open.
+\end{status}
+
+\subsection*{The cube-root modulus}
+The cusp in the preceding example is optimal. We first estimate how much of a
+half-line is needed to determine a Weyl line at a real energy.
+
+\begin{theorem}\label{thm:cubicmod}
+Under the hypotheses of Theorem~\ref{thm:nonpositive}, at a point $x$ normalize the
+solutions on $N_-(z)$ and $N_+(\bar z)$ to value one, including the limits for real
+$z$. Write $(1,r,a)$ for either modified jet at $x$. Then on the closed upper
+half-plane $r$ is H\"older continuous of order $1/3$ with an absolute constant.
+For real $E,F$ one has
+\[
+ |r(E)-r(F)|\le 3|E-F|^{1/3}.
+\]
+If two pairs of coefficients agree on the adjacent interval of length $R$ on the
+chosen side, then at the same real energy their corresponding jets satisfy
+\begin{equation}\label{eq:jetlocal}
+ |r_1-r_2|\le \sqrt{60}/R,\qquad
+ |a_1-a_2-\overline{r_2}(r_1-r_2)|\le30/R^2 .
+\end{equation}
+Except for translates of the free operator, the upper Green kernel on the closed
+upper half-plane and the densities $D_x$ on $\R$ are locally H\"older continuous
+of order $1/3$ in energy, locally uniformly in the spatial arguments.
+For all the operators, including the free translates, and all $h>0$, $E,x\in\R$,
+\begin{equation}\label{eq:cubicmass}
+ |G_H(x,x,E+ih)|\le 0.412\,h^{-2/3},\qquad
+ \int_{E-h}^{E+h}D_x(t)\,dt\le 0.65\,h^{1/3}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Take two solutions $u_1,u_2$ on the same side with the same coefficients on
+the interval and energies $\lambda_1,\lambda_2$ (conjugate the parameters on
+the right). Measure distance $t$ from $x$ into that side. Set
+$F=u_1\bar u_2$, $B_{12}=B(u_1,u_2)$ and $\delta=|\lambda_1-\bar\lambda_2|$.
+Normalization is possible since a zero would force vanishing on the
+adjacent half-line by the monotonicity in Theorem~\ref{thm:nonpositive}.
+Each modulus is therefore at most one there. In the
+following identity the primes on the solutions denote spatial derivatives:
+\[
+ F_{tt}=3u_1'\overline{u_2'}-q_1F+B_{12},\qquad
+ |B_{12}(t)-B_{12}(0)|\le\delta t .
+\]
+The second inequality follows from \eqref{eq:lagrange}, with the derivative sign
+reversed on the left. Put $k=t(R-t)$.
+Twice integrating by parts gives
+\[
+ \int_0^R k F_{tt}\,dt=R(F(0)+F(R))-2\int_0^R F\,dt .
+\]
+The right side has modulus at most $4R$. On the diagonal it is at most $R$
+since $|u_j|^2$ is nonincreasing from one. As $B_{jj}\ge0$, it follows that
+$\int_0^R k(3|u_j'|^2-q_1|u_j|^2)\,dt\le R$.
+Cauchy--Schwarz bounds the corresponding mixed integral in modulus by $R$.
+Using $\int_0^R k\,dt=R^3/6$ and $\int_0^R tk\,dt=R^4/12$ gives
+\[
+ |B_{12}(0)|\le 30/R^2+\delta R/2,\qquad
+ |r_1-r_2|^2=2\operatorname{Re}B_{12}(0)-B_{11}(0)-B_{22}(0).
+\]
+When $\lambda_2$ is real, $B_{22}=0$ and
+$B_{12}(0)=a_1-a_2-\overline{r_2}(r_1-r_2)$. This proves \eqref{eq:jetlocal}.
+For a common half-line take $R=4\delta^{-1/3}$ when $\delta>0$. Then
+$|B_{12}(0)|\le4\delta^{2/3}$ and $|r_1-r_2|\le3\delta^{1/3}$.
+
+For clarity, the estimate against a real point gives the same exponent
+between any two points of the closed upper half-plane. For separation $d>0$
+and larger height $y\le2d$, compare both points to the real part of the higher
+one. If $y>2d$, subtract the value at that real point and use Cauchy's estimate
+on discs of radius $y/4$ along the segment. This bounds the difference by
+$Cdy^{-2/3}$. The right jet depends antiholomorphically on the upper parameter,
+which gives the same estimate by conjugation. For $a$ the argument is local,
+using the comparison with a real point and local boundedness of $r$. At a fixed
+base point these jet estimates pass to the kernel by the formulas of
+Theorem~\ref{thm:acmult}(i), since the pairing stays nonzero and transfer over
+bounded distances is entire in energy.
+
+Finally let $z=E+ih$. In outward coordinates $t\ge0$ let $u_L,u_R$ be the two solutions with value one at $x$, and put
+$m_j=\int_0^\infty|u_j|^2dt$ and $s_j=-\operatorname{Re}u_j'(0)$. Since $|u_j|^2$ decreases from one to zero,
+$1\le2\int_0^\infty|u_ju_j'|\,dt\le2m_j^{1/2}\|u_j'\|$. By Lemma~\ref{lem:weyl}(i),
+$B_{jj}(t)=2h\int_t^\infty|u_j|^2\ge2h\max(m_j-t,0)$. Integration of \eqref{eq:convexjet} over the half-line gives
+\[
+ 2s_j\ge3\|u_j'\|^2+\int_0^\infty B_{jj}\,dt\ge\frac3{4m_j}+hm_j^2 .
+\]
+For the left-right pairing $b$ and $m=m_L+m_R$ it follows that
+\[
+\begin{aligned}
+ \operatorname{Re}b&=\tfrac12(B_{LL}+B_{RR}+|r_L-r_R|^2)\ge hm+\tfrac12(s_L+s_R)^2\\
+ &\ge hm+\tfrac12\Bigl(\frac3{2m}+\frac{hm^2}4\Bigr)^2\ge\frac{11}8hm+\frac9{8m^2}\ge2.43\,h^{2/3}.
+\end{aligned}
+\]
+Use $G_H(x,x,z)=i/b$. For the mass take the height $\eta=\sqrt5h$ and the lower bound $\eta/(h^2+\eta^2)$ on the
+Poisson kernel $\eta/((t-E)^2+\eta^2)$ on the interval. This gives \eqref{eq:cubicmass}.
+\end{proof}
+
+The constants in \eqref{eq:cubicmass} are not claimed to be the best. For the free operator the first is $\frac13$, but this is not the
+largest value for $q_1\le0$: to first order in $q_1$, with $p=0$, the change of $\log|G_H(0,0,ih)|$ is
+$\frac13h^{-1/3}\int_\R e^{-3r/2}\cos(\frac{\sqrt3}2r)\,q_1(s)\,ds$, $r=h^{1/3}|s|$, and this kernel changes sign.
+
+The free slope at zero and the step after Theorem~\ref{thm:nonpositive}
+show sharpness of the exponent for $r$ and $D_0$, respectively. The free mass
+at zero is $h^{1/3}/\pi$. The powers of $R$ in \eqref{eq:jetlocal} are sharp
+as well. Compare the free operator to $q_1=0$, $p=1_{(-\infty,-R)}$ at zero
+energy and $x=0$. The latter left solution on $[-R,0]$ is proportional to
+$1+\rho(x+R)+\rho^2(x+R)^2/2$ with $\rho=e^{-i\pi/6}$. Thus
+$Rr_1\to2$, $R^2a_1\to2$, whereas the free jet has $r_2=a_2=0$.
+
+\begin{status}
+Proved above, added on 2026-12-19. The script \texttt{check\_cubic\_holder.py}
+checks the mixed identities and weights exactly, the free mass and the displaced
+step, and both Weyl lines for $q_1=\cos(2\pi x)-1$, $p=2\sin(2\pi x)$.
+Ordinary-jet quadrature of the mixed identity on length $0.85$ gave error below
+$10^{-12}$. The tests cover finitely many energies. Independent review and a
+priority check for these estimates remain open.
+\end{status}
+
+\subsection*{Nonnegative velocity}
+
+The periodic criterion of Proposition~II.\ref{II-prop:velmult} holds on the
+whole line without periodicity. The coefficient $q_1$ may change sign.
+
+\begin{theorem}\label{thm:velform}
+Under the hypotheses of Theorem~\ref{thm:acmult}, suppose
+\[
+ m_*=\inf\sigma(-3\partial^2-q_1)\ge0 .
+\]
+Then $H$ has purely absolutely continuous spectrum $\R$ of multiplicity one.
+Except for translates of the free operator, the upper Green kernel extends
+continuously to the real axis, locally uniformly in $x,x'$, and $D_x(E)>0$
+for every $x,E$. If $m_*>0$ the extension is holomorphic across $\R$.
+In all cases, for $h>0$,
+\[
+ |G_H(x,x,E+ih)|\le2.21\,h^{-2/3},\qquad
+ \int_{E-h}^{E+h}D_x(t)\,dt\le3.5\,h^{1/3}.
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{Idea.} This is the proof of Theorem~\ref{thm:nonpositive} relative to a positive solution $w$ of $-3w''-q_1w=m_*w$. Subtracting the logarithmic derivative of $w$ turns the convexity identity into a sum
+of squares whatever the sign of $q_1$, and the monotone quantity is $|u|^2/w^3$ in place of $|u|^2$.
+
+\emph{The positive solution.} Take $w>0$ with $-3w''-q_1w=m_*w$. Indeed the first Dirichlet
+eigenvalues on $(-n,n)$ decrease to $m_*$ by the variational principle.
+Normalize the positive eigenfunctions to one at zero. Their initial slopes
+are bounded, since otherwise division by the absolute slope would give
+a nonnegative limiting solution with a simple zero. A subsequential limit
+is strictly positive by uniqueness. The same slope argument at translates
+of zero gives bounded $a=w'/w$ (the translated $q_1$ are locally
+precompact by the derivative bound).
+
+\emph{The identity.} Write $Y=|u|^2$, $Du=u'-au$ and $F=Y'-3aY$. By \eqref{eq:convexjet}
+and $3(a'+a^2)=-q_1-m_*$,
+\begin{equation}\label{eq:velsquare}
+ F'=B(u,u)+3|Du|^2+m_*Y,\qquad
+ Y'=6\operatorname{Re}(\bar u Du)-2F .
+\end{equation}
+On $N_-(z)$ and $N_+(\bar z)$, $\operatorname{Im}z>0$, the form $B$ is
+positive and $F$ vanishes at the respective infinite end. Thus $F_L>0$
+and $F_R<0$. In particular $Y/w^3$ is increasing on the left solution
+and decreasing on the right.
+
+\emph{Limits at real energies.} At a real energy take any subsequential limit of either line as in
+Theorem~\ref{thm:nonpositive}. Measure distance $t$ from zero towards
+the chosen end, reversing the signs of $a,D,F$ on the left so that
+\eqref{eq:velsquare} holds in $t$. Now $F\le0$ and $B$ is a nonnegative
+constant. Integration gives $B=0$ and $Du\in L^2(0,\infty)$.
+Two distinct limiting lines at the same end would span a solution with
+$B>0$ by signature, still with $Du\in L^2$. For this solution $F(t)\ge ct$
+eventually for some $c>0$, whereas
+\[
+ (Y/t)'=9|Du|^2-|3Du-u/t|^2-2F/t .
+\]
+Integration would make $Y/t$ negative. This proves uniqueness, hence
+continuity of the limiting lines.
+
+\emph{The spectrum.} Return to the $x$ coordinate. Monotonicity of $Y/w^3$ prevents either
+solution from vanishing. Normalize both to one at $x$ and denote their
+slopes there by $r_L,r_R$. Then
+$2\operatorname{Re}(r_L-r_R)=F_L-F_R\ge0$.
+Equality forces $F=0$ on each respective half-line, hence $Du=0$
+there by \eqref{eq:velsquare}. But then $F=-aY$, so $a=0$, $m_*=0$,
+$q_1=0$ and $p=-E$. Outside this free case the slopes therefore have
+strictly separated real parts. The pairing $b$ has
+$2\operatorname{Re}b=|r_L-r_R|^2>0$.
+The kernel formula, Stieltjes inversion and rank argument of
+Theorem~\ref{thm:nonpositive} give the spectral conclusions.
+
+\emph{Continuation.} If $m_*>0$, on the left limiting line
+$F(x)\ge m_*\int_{x-1}^xY\ge c|y(x)|^2$ in the modified jet $y$.
+The last bound follows by compactness as in Theorem~\ref{thm:onesided}:
+a limiting unit jet cannot have first component identically zero on a
+unit interval. Since $F\le C|y|^2$, the same integral estimate gives
+$F(x)-F(x-1)\ge c'F(x)$. Thus the jets decay exponentially backwards
+relative to their size at $x$. The right line has the reversed estimate.
+Also $|F|\le C|u|\,|y|$, so the normalized jets are uniformly bounded
+and their real slopes uniformly separated. The splitting and shifted
+kernel construction of Theorem~\ref{thm:onesided} now applies.
+
+\emph{The bounds.} Finally take $z=E+ih$ and normalize at $x$ as above. On either outward
+half-line, in its outward coordinate, $F\le0$ and $Y$ tends to zero. Put $A=-F(0)$ and $m=\int_0^\infty Y\,dt$. By
+\eqref{eq:velsquare} $A\ge3\|Du\|^2$ and $Y'\ge6\operatorname{Re}(\bar uDu)$, so $1\le6m^{1/2}\|Du\|$ and $m\ge1/(12A)$.
+Here $B(0)=2hm$. With $s=A_L+A_R=2\operatorname{Re}(r_L-r_R)$ we get
+\[
+ \operatorname{Re}b=\tfrac12(B_{LL}+B_{RR}+|r_L-r_R|^2)
+ \ge \frac h{3s}+\frac{s^2}8\ge\tfrac38\bigl(\tfrac43h\bigr)^{2/3}.
+\]
+The bounds follow as in \eqref{eq:cubicmass}.
+\end{proof}
+
+Corollary~III.\ref{III-cor:velformdos} draws the consequences for ergodic coefficients.
+
+\begin{status}
+Proved above, added on 2026-12-19.
+\texttt{check\_velocity\_form.py} verifies \eqref{eq:velsquare}, the
+square in $(Y/t)'$ and the mass integral exactly. It checks sign-changing
+compact perturbations of constant tails at $m_*=0,1/4$ and the mean
+slope difference against twice the Floquet exponent for a periodic example
+at $m_*=0$, with errors below $10^{-9}$. The finite tests do not establish
+the limiting assertions. Independent review and priority remain open.
+\end{status}
+
+\subsection*{When does a single channel have an asymptotic velocity?}
+
+We first identify the energies where the estimates can be made uniform
+in the observation point. Under the hypotheses of Theorem~\ref{thm:velform}
+let $\mathcal P$ consist of the real $E$ for which some translates satisfy
+\[
+ q_1(x_j+\cdot)\longrightarrow0\quad\text{locally uniformly},\qquad
+ p(x_j+\cdot)\longrightarrow-E\quad\text{weak star in }L^\infty_{\rm loc}.
+\]
+This set is closed by a diagonal argument, using separability of $L^1$
+on bounded intervals. It is empty if $m_*>0$, by testing the translated
+forms on arbitrarily wide cutoffs.
+
+\begin{theorem}\label{thm:flatlimit}
+Under the hypotheses of Theorem~\ref{thm:velform}, for each compact $K\subset\R\setminus\mathcal P$ the upper
+diagonal Green functions extend holomorphically to a common neighborhood
+of $K$, bounded there uniformly in $x$. On $K$,
+$0<c_K\le D_x(E)\le C_K$ uniformly in $x$.
+Conversely for $E\in\mathcal P$ and $h>0$,
+\[
+ \sup_x|G_H(x,x,E+ih)|\ge\tfrac13 h^{-2/3}.
+\]
+\end{theorem}
+
+\begin{proof}
+Use $a,D,F,Y$ of \eqref{eq:velsquare}. For some $L,c>0$, every real-energy
+null solution with $E\in K$ satisfies
+\[
+ F(x)-F(x-L)\ge c|y(x)|^2
+\]
+in the modified jet, and likewise $F(x+L)-F(x)\ge c|y(x)|^2$.
+Otherwise for each $j$ take an interval of length $2j$ with increment
+below $e^{-4Cj}$ for a unit jet at the specified end, where the transfer
+in either direction over length $s$ has norm at most $e^{Cs}$, $C>0$.
+Recenter and normalize at the midpoint. The increment is then at most $e^{-2Cj}$.
+
+Pass to a subsequence with locally uniform convergence of $q_1,a,y$,
+weak star convergence of $p$ on compact intervals and convergence of
+the energies. This follows from the coefficient bounds, the Riccati
+equation and the modified jet system in Theorem~\ref{thm:onesided}.
+Its integral equation passes to the limit since the jets converge
+uniformly on compact intervals. We get a nonzero global null solution
+with $F$ constant, $Du=0$ and $m_*Y=0$. Thus $Y'=-2F$ on $\R$, so $Y$
+is constant by nonnegativity. As in Theorem~\ref{thm:velform}, this
+forces $q_1=0$ and $p=-E$ in the limit, a contradiction. The forward
+interval works identically.
+
+Apply the estimates to the respective limiting lines. The last splitting
+argument of Theorem~\ref{thm:velform} now works with steps of length $L$.
+It gives exponential bounds and separated normalized slopes with common
+constants on $K$. Thus the shifted Neumann series of
+Theorem~\ref{thm:onesided} gives a common radius and bound at the diagonal.
+The pairing formula there gives both bounds on $D_x$.
+
+Conversely translate as in the definition of $\mathcal P$. At fixed
+$E+ih$ the normalized Weyl lines converge to the corresponding free
+lines at $ih$. Indeed any limit of unit initial jets gives a solution
+as above with $B\ge0$ everywhere. Integrating \eqref{eq:lagrange} towards
+the appropriate end gives square integrability there since the absolute
+derivative of $B$ is $2hY$ with fixed sign. Uniqueness identifies the
+line. The diagonal thus tends to the free value $i/(3h^{2/3})$.
+\end{proof}
+
+\begin{status}
+Proved above, added on 2026-12-19. In \texttt{check\_density\_speed.py}
+a free interval of length $256$ between two constant tails at $z=i/128$
+reproduces the free diagonal at its center to relative error below $10^{-10}$.
+This finite calculation does not test compactness. Independent review and
+priority are open.
+\end{status}
+
+Let $Q$ be multiplication by $x$, $U_t=e^{-itH}$ and $A=i[H,Q]=-3\partial^2-q_1$.
+For ergodic coefficients compare the almost sure result of
+\cite[Theorem~\ref{VII-thm:velocity}]{PartVII}. Here the two ends can have different
+velocities, or a velocity can fail to exist at just one end.
+
+\begin{theorem}\label{thm:densityspeed}
+Let $J$ be a component of $\R\setminus\mathcal P$ in
+Theorem~\ref{thm:flatlimit}, or either interval in Theorem~\ref{thm:onesided}
+under its hypotheses alone. Fix $\sigma=\pm1$. The following are equivalent:
+\begin{enumerate}
+\item[(i)] For some nonzero $f$ in the spectral subspace of $J$,
+$U_t^*\arctan(Q/t)U_t f$ converges in norm as $t\to\sigma\infty$.
+\item[(ii)] The means
+\[
+ M_{\sigma,R}(E)=\frac{2\pi}R\int_0^R D_{\sigma x}(E)\,dx
+\]
+converge locally uniformly on $J$ as $R\to\infty$.
+\end{enumerate}
+In this case $v_\sigma=1/\lim_R M_{\sigma,R}$ is positive and real analytic.
+For every $f$ in the spectral subspace of $J$ and every bounded continuous
+$g$, one has in norm
+\[
+ U_t^*g(Q/t)U_t f\longrightarrow g(v_\sigma(H))f .
+\]
+For $f$ of compact spectral support in $J$ one also has
+$t^{-1}\int_0^t U_s^* A U_s f\,ds\to v_\sigma(H)f$,
+and if $f\in D(Q)$ then $t^{-1}U_t^*QU_t f\to v_\sigma(H)f$.
+\end{theorem}
+
+\begin{proof}
+\emph{Idea.} On $J$ there is one oscillating solution, with a phase $\theta(x,E)$. By stationary phase a packet of energy $E$ is at time $t$ where $\theta_E(x,E)=t$. The derivative $\theta_E$ is, up to a
+bounded error, the integral of $2\pi D_x(E)$ from $0$ to $x$. So position divided by time is the reciprocal of a mean density, and one converges exactly when the other does.
+
+\emph{The phase.} Work on compact subintervals of $J$. Use the central solution $\varphi$
+with $B(\varphi,\varphi)=-1$ and $\varphi(0,E)>0$.
+The splitting and the jump give the expansion of Theorem~\ref{thm:ac}(vi)
+as in Theorem~\ref{thm:onesided}. In particular $|\varphi(x,E)|^2=2\pi D_x(E)$.
+Write its modified jet as $e^{i\theta(x,E)}c(x,E)$ with $c_1>0$ and
+$\theta(0,E)=0$. All fixed energy derivatives of $c$ are bounded uniformly
+in $x$. Indeed the bounded shifted projections in the proof of
+Theorem~\ref{thm:onesided} give the left line holomorphically with
+uniform radius and bounds, and the reflected construction gives the
+right line. Both outer lines have first entry bounded away from
+zero on unit jets by the same proof. Use first entry one. Taking the $B$-orthogonal
+complement and normalizing on the negative line are uniformly smooth
+operations here by compactness and the lower bound on $c_1$.
+
+Put $\tau(x,E)=\int_0^x|\varphi(s,E)|^2\,ds$. Differentiating
+\eqref{eq:lagrange} in the first energy at equal real energies gives
+\[
+ \tau(x,E)=\theta_E(x,E)+i\bigl[B(c_E,c)\bigr]_0^x .
+\]
+Thus $\theta_E=\tau+O(1)$ and higher energy derivatives of $\theta$ are
+$O(1+|x|)$. Let $X(t,E)$ solve $\tau(X,E)=t$ and put $V_t(E)=X(t,E)/t$.
+Since $\tau_x$ is bounded above and away from zero, $V_t$ is bounded
+above and away from zero and uniformly Lipschitz in $E$, using
+$|\tau_E|\le C|x|$.
+
+\emph{Stationary phase.} We claim that for bounded continuous $g$ and $f$ in the spectral
+subspace of $J$,
+\[
+ \|g(Q/t)U_t f-U_t g(V_t(H))f\|\longrightarrow0.
+\]
+First let $\hat f$ be smooth with compact support. In the inverse expansion
+the phase is $\theta(x,E)-tE$ and the amplitude $c_1(x,E)\hat f(E)/(2\pi)$ has uniformly bounded energy derivatives. If $x/t$ is at distance at least $\delta>0$
+from $V_t(\operatorname{supp}\hat f)$, its energy derivative has absolute
+value at least $c_\delta(|x|+|t|)$ for large $|t|$, by the bounds on
+$\tau_x$. Two integrations by parts give $O_\delta((|x|+|t|)^{-2})$
+there, also negligible in $L^2$ after multiplication by $x/t$.
+
+For Lipschitz $g$, split $\hat f$ by a smooth partition of bounded overlap
+into $O(\delta^{-1})$ pieces of diameter at most $\delta$. On each piece
+freeze $g(V_t)$ at one energy. On the corresponding $\delta$-neighborhood
+of velocities the error from freezing $g(x/t)$ is also $O(\delta)$.
+Thus each piece costs $O(\delta)$ times its norm plus a term tending to
+zero for fixed $\delta$. Summing by Cauchy--Schwarz costs $O(\sqrt\delta)$
+in the limit. This proves the claim by approximation on compact velocity
+intervals and density. It also proves it for $g(s)=s$ on the smooth packets.
+
+\emph{Position and current.} Those packets belong to $D(Q)$ by the same integration by parts at $t=0$.
+On $D(H)\cap D(Q)$,
+$U_t^*QU_t=Q+\int_0^t U_s^* A U_s\,ds$.
+Indeed replace $x$ by $x\chi(x/N)$ with a smooth compact cutoff equal to
+one near zero. The commutators converge strongly from $W^{3,2}$ to $L^2$
+on each vector by dominated convergence, giving the identity and domain
+invariance. The averaged current is uniformly bounded on each compact
+spectral subspace by the graph norm estimate. Thus there it differs from
+$V_t(H)$ by a term tending strongly to zero, by smooth packet approximation
+in a slightly larger interval.
+
+\emph{The equivalence.} Now $V_t(E)^{-1}=M_{\sigma,|X(t,E)|}(E)$ for $\sigma=\operatorname{sgn}t$.
+Hence (ii) gives all asserted limits. Conversely (i) and the claim imply
+convergence of $\arctan V_t$ in $L^2$ of the spectral measure of $f$.
+By local equicontinuity all locally uniform subsequential limits of $V_t$
+agree on its support inside $J$, a set of positive Lebesgue measure by absolute continuity.
+There $V_t$ therefore converges. Taking $t=\tau(\sigma R,E)$ at each
+such energy gives convergence of the means on this set. The means form
+a normal family on a complex neighborhood of $J$ since $2\pi D_x$ extends
+there as $(G(z)-\overline{G(\bar z)})/i$ with $G$ the uniformly bounded
+continuation of the upper diagonal. The identity theorem
+gives (ii) and real analyticity.
+\end{proof}
+
+\emph{An example without a forward velocity.}
+Take $q_1\equiv-1$ and set $p=0$ on $x<0$. On $[R_{j-1},R_j)$
+put $p=0$ for odd $j$ and $p=1$ for even $j$, where $R_0=0$ and
+$R_j=2^{2^j}$ for $j\ge1$.
+Here $m_*=1$ and $J=\R$. For a constant $p=b$ put
+$v_b(E)=1+3k^2$ where $k^3+k=E+b$. Deep inside a block of value $b$,
+$2\pi D_x(E)\to1/v_b(E)$ locally uniformly in energy as the distance to
+both ends tends to infinity. Indeed translated coefficients converge to
+constants, so the Weyl line argument of Theorem~\ref{thm:flatlimit} gives
+convergence at nonreal energies, and uniform continuation gives the
+boundary convergence. The value follows by Fourier transformation.
+
+Thus the backward velocity is $v_0$. At $t_j=\sqrt{R_{j-1}R_j}$,
+$X(t_j,E)$ is comparable to $t_j$ on compact energy sets, so the current
+block occupies an asymptotic fraction one of $[0,X(t_j,E)]$.
+Along the odd and even subsequences $V_{t_j}$ therefore tends locally uniformly to
+$v_0$ and $v_1$, respectively. They agree only at $E=-1/2$. If instead $t/R_j\to\alpha$ and the coefficient changes from $b$ to $b'$ at $R_j$, the limit is $v_b$ for
+$\alpha\le1/v_b$ and $v_{b'}+(1-v_{b'}/v_b)/\alpha$ for larger $\alpha$. So at each energy the limiting speeds fill the interval between $v_0$ and $v_1$.
+The same argument allows each jump to be smoothed with a fixed
+$C^\infty$ transition of length one.
+Consequently the forward arctangent limit fails for every nonzero state.
+Yet for every nonzero $f\in D(H)\cap D(Q)$ the norm $\|QU_t f\|$ grows
+linearly in $|t|$: the upper bound follows from the commutator identity
+and the lower bound from $A\ge1$. Even on this domain $t^{-1}U_t^*QU_t f$
+has two distinct forward subsequential limits $v_b(H)f$, by approximation
+with spectral cutoffs in the graph norm of $H$, since $v_b(E)=O(1+|E|^{2/3})$.
+
+\begin{status}
+Proved above, added on 2026-12-19. The script
+\texttt{check\_density\_speed.py} compares the phase identity with
+quadrature for a smooth periodic example to $10^{-9}$. On five constant
+blocks the last reciprocal mean agrees with the bulk speed to relative
+error below $10^{-4}$. For a single step a matched packet gives a drop
+by a factor of about four in the position divided by time error from
+$|t|=20$ to $80$ in both directions. These are finite tests. Independent
+review and priority are open.
+\end{status}
+
+\subsection*{One-sided propagation}
+
+Conjugation by $e^{sx}$ replaces $-i\partial$ by $-i\partial-is$. For $-\partial^2+V$ the resulting imaginary part
+is of first order and unbounded in both directions. For $H$ it is $-s(A-s^2)$ with $A=-3\partial^2-q_1$ as above, which is
+bounded above, and $p$ drops out. So waves of $H$ can move to the right at any speed, but not to the left faster than the
+lower bound of $A$ allows.
+
+\begin{theorem}\label{thm:onesidedcone}
+Under the hypotheses of Theorem~\ref{thm:acmult} let $m_*=\inf\sigma(-3\partial^2-q_1)$, of either sign, and $U_t=e^{-itH}$.
+\begin{enumerate}
+\item[(i)] For $s>0$, $t\ge0$ and $f\in L^2(\R)$ with $e^{-sx}f\in L^2(\R)$,
+\[
+ \|e^{-sx}U_tf\|\le e^{-s(m_*-s^2)t}\,\|e^{-sx}f\| .
+\]
+\item[(ii)] For $v<m_*$, $a\in\R$ and $t\ge0$,
+\[
+ \bigl\|\mathbf 1_{(-\infty,a+vt]}\,U_t\,\mathbf 1_{[a,\infty)}\bigr\|\le\exp\Bigl(-2\bigl(\tfrac{m_*-v}3\bigr)^{3/2}t\Bigr).
+\]
+\item[(iii)] Suppose $m_*>0$, and put $s=(m_*/3)^{1/2}$, $\delta=2(m_*/3)^{3/2}$. Then $|(f,U_tg)|\le e^{-\delta t}\|e^{sx}f\|\,\|e^{-sx}g\|$
+for $t\ge0$. The kernel $G_H(x,x',z)$ continues holomorphically from $\operatorname{Im}z>0$ to $\operatorname{Im}z>-\delta$,
+and is there jointly continuous. On $\operatorname{Im}z\ge-\delta'$, $\delta'<\delta$, $|z|\le R$, it is at most
+$Ce^{s(x-x')}$, where $C$ depends only on $\delta',R,m_*$ and the bounds of $q_1,q_{1,x},p$.
+In particular $D_x(E)$ is holomorphic in $|\operatorname{Im}E|<\delta$.
+\end{enumerate}
+For constant coefficients neither the exponent in (ii) nor the strip in (iii) can be improved.
+\end{theorem}
+
+The exponent in (i) is the best possible for every pair. For $v\in C_c^\infty(\R)$ with $\|v\|=1$ the derivative of $\|e^{-sx}U_te^{sx}v\|^2$ at $t=0$ is $-2s\bigl((v,Av)-s^2\bigr)$, by the identity in the proof of (iii), and the infimum of $(v,Av)$ is $m_*$.
+
+For negative times reflect. For $m_*<0$, part (ii) bounds the speed to the left by $|m_*|$, up to exponentially small
+tails. For $m_*>0$ it says that a wave started in $[a,\infty)$ leaves every bounded set exponentially fast, whatever the size
+of $p$. The strip contains no resonances, and Theorem~\ref{thm:velform} gave no width for it.
+
+Let $m_*>0$. If $f\ne0$ and $e^{\varepsilon|x|}f\in L^2(\R)$ for some $\varepsilon>0$, then by (i) with small $s$ the function $(f,U_tf)$ decays exponentially, so the
+spectral measure of $f$ has a real analytic density. Its zeros are isolated: a state with exponential tails has no gap in its energy distribution. For
+$-\partial^2$ every state has the gap $(-\infty,0)$. Likewise $D_x$ on one open interval of energies determines $D_x$ on $\R$ and hence
+$G_H(x,x,\cdot)$, which tends to zero along $i\R_+$. If the coefficients are smooth and bounded with all derivatives, this gives $q_1(x)$ and $p(x)$ by Theorem~\ref{thm:boundary}(iv).
+
+\begin{proof}
+(i) Let $f\in W^{3,2}(\R)$ and $u=U_tf$, so $u_t=u_{xxx}+q_1u_x+\frac12q_{1,x}u+ipu$. For $\rho$ bounded with bounded
+derivatives, integration by parts gives
+\[
+ \frac{d}{dt}\int\rho|u|^2=\int\rho'\bigl(3|u_x|^2-q_1|u|^2\bigr)-\int\rho'''|u|^2 .
+\]
+If $\rho'=-\eta^2$, the right side is $-(\eta u,A\eta u)+\int(2\eta'^2-\eta\eta'')|u|^2$. Take
+$\rho_\varepsilon=(\varepsilon+e^{2sx})^{-1}$, so that $\eta=(2s)^{1/2}e^{sx}(\varepsilon+e^{2sx})^{-1}$ is a multiple of a
+translate of $\operatorname{sech}(sx)$. Then exactly
+\[
+ 2\eta'^2-\eta\eta''=s^2\eta^2,\qquad \eta^2=2s\rho_\varepsilon(1-\varepsilon\rho_\varepsilon).
+\]
+Hence $y_\varepsilon(t)=\int\rho_\varepsilon|u|^2$ satisfies $y_\varepsilon'\le-(m_*-s^2)\|\eta u\|^2$. If $m_*\le s^2$, then
+$y_\varepsilon'\le2s(s^2-m_*)y_\varepsilon$, and $\varepsilon\downarrow0$ gives (i). If $m_*>s^2$, then $y_\varepsilon$ does not
+increase, so $\|e^{-sx}u(t)\|\le\|e^{-sx}f\|$ for $t\ge0$. With $c=2s(m_*-s^2)$ we have
+$y_\varepsilon'\le-cy_\varepsilon+c\int\varepsilon\rho_\varepsilon^2|u|^2$. Here $\varepsilon\rho_\varepsilon^2\le e^{-2sx}$ tends to
+zero pointwise, so the last integral is bounded in time and tends to zero for each $t$. Integration and
+$\varepsilon\downarrow0$ give (i) again. For general $f$ approximate in $L^2(\R)$ and in the weighted space, and use Fatou's lemma.
+
+(ii) For $f$ supported in $[a,\infty)$, (i) bounds $\|\mathbf 1_{(-\infty,a+vt]}U_tf\|$ by
+$\exp\bigl(s^3t-s(m_*-v)t\bigr)\|f\|$. Take $s=((m_*-v)/3)^{1/2}$.
+
+(iii) The first bound is (i), since $s(m_*-s^2)=\delta$. By (i), $T_t=e^{-sx}U_te^{sx}$ extends from $C_c^\infty(\R)$ to
+$L^2(\R)$ with $\|T_t\|\le e^{-\delta t}$, and is a strongly continuous semigroup, being weakly continuous. Its generator
+extends $-iH_s$ on $C_c^\infty(\R)$, where $H_s=e^{-sx}He^{sx}$. Indeed for $v\in C_c^\infty(\R)$ multiply $U_tu-u=\int_0^tU_r(-iHu)\,dr$, $u=e^{sx}v$, by $e^{-sx}$ and test with $C_c^\infty(\R)$.
+This gives $T_tv-v=\int_0^tT_r(-iH_sv)\,dr$. The symbol $(k-is)^3-iM$ of the leading part is at least
+$c(|k|^3+M)$ in modulus for large $M$, so $H_s$ is closed on $W^{3,2}(\R)$ and $H_s-iM$ is invertible for large $M$. Hence the
+generator is $-iH_s$ on $W^{3,2}(\R)$. Therefore $R(z)=(H_s-z)^{-1}$ is holomorphic for
+$\operatorname{Im}z>-\delta$ with $\|R(z)\|\le(\operatorname{Im}z+\delta)^{-1}$. For $\operatorname{Im}z>0$ the Laplace transform
+gives $R(z)=e^{-sx}(H-z)^{-1}e^{sx}$ on $C_c^\infty(\R)$, so its kernel is $e^{-s(x-x')}G_H(x,x',z)$.
+By ellipticity $R(z)$ and $R(z)^*$ map $L^2(\R)$ into $W^{3,2}(\R)$, with norms bounded as stated for $C$. By duality and
+interpolation $R(z)$ maps $W^{-1,2}(\R)$ into $W^{2,2}(\R)$, with the same kind of bound. The point masses $\delta_x$ depend continuously on $x$
+in $W^{-1,2}(\R)$ and have constant norm. So the kernel $(\delta_x,R(z)\delta_{x'})$ is jointly continuous, holomorphic in $z$, and bounded.
+This proves the claims for $G_H$, and
+$2\pi iD_x(z)=G_H(x,x,z)-\overline{G_H(x,x,\bar z)}$ gives the last one.
+
+\emph{Constant coefficients.} Let $q_1=-m$ and $p=0$, so $m_*=m$ and the symbol is $k^3+mk$. The kernel of $U_t$ at $x-x'=vt$ is
+$(3t)^{-1/3}\operatorname{Ai}\bigl((m-v)t(3t)^{-1/3}\bigr)$, which for $v<m$ is positive and decays at the rate
+$\frac23\,3^{-1/2}(m-v)^{3/2}=2((m-v)/3)^{3/2}$. Applying $U_t$ to $\mathbf 1_{[a,a+1]}$ gives the same rate in (ii).
+As $z\to-i\delta$ along the imaginary axis, the root $k$ of $k^3+mk=z$ that is real for real $z$ meets a second one at
+$-i(m/3)^{1/2}$, and $G_H(x,x,z)$, which is $-i/(3k_-^2+m)$ with $k_-$ the root in the lower half plane for
+$\operatorname{Im}z>0$, is unbounded.
+\end{proof}
+
+Exponential weights that make $\partial^3$ one-sided were introduced by Kato for the Korteweg--de Vries equation (see \cite[p.~95]{Ponce}
+and \cite[p.~2]{PazotoRosier}). There the lower-order terms enter through a constant. Here they enter only through $m_*$, with
+a rate that is sharp for constant coefficients.
+
+\begin{status}
+Proved above, added on 2026-12-26 by Claude. The script \texttt{check\_one\_sided\_cone.py} verifies the two weight identities and the choice of $s$
+exactly. For random periodic coefficients with $|p|$ up to about $60$ the norm of the conjugated group stays below the bound in (i),
+and the bound for the numerical range is attained. For constant coefficients the branch points are at distance $\delta$, and the Airy rates at three times
+decrease from $0.6084$ to $0.5735$, with limit $0.5705$. For a random $p$ the matrix element in (iii) falls from $1$ to
+$2.3\cdot10^{-8}$ and stays below the bound, while the same quantity for a Schr\"odinger operator with random potential stays near
+$0.95$. The domain and limit arguments are not tested. Kato's 1983 paper was not read, only the two sources cited. Two searches
+found no such bound for general coefficients. Independent review and priority are open.
+\end{status}
+
+\section*{Acknowledgments}
+This paper is part of a series that continues the joint work of the author with Fritz Gesztesy and Karl Unterkofler on the Boussinesq hierarchy (Math. Nachr. 198 (1999); Rev. Math. Phys. 11 (1999)). It was produced using Anthropic's Claude and OpenAI's ChatGPT/Codex.
+Under the author's direction, the models searched the literature, developed and wrote the proofs,
+performed the computations, wrote the verification scripts and drafted the manuscript.
+They also reviewed each other's work. The computational checks cover specific identities
+and examples, using exact, interval or floating-point arithmetic.
+The author takes responsibility for the paper and makes no claim to professional
+mathematical expertise. The work awaits independent expert review.
+
+\begin{thebibliography}{99}
+\bibitem{AF} R. A. Adams and J. J. F. Fournier, \emph{Sobolev Spaces}, 2nd ed., Pure and Applied Mathematics \textbf{140}, Academic Press, Amsterdam, 2003.
+\bibitem{AD} N. Aronszajn and W. F. Donoghue, \emph{On exponential representations of analytic functions in the upper half-plane with positive imaginary part}, J. Anal. Math. \textbf{5} (1956/57), 321--388.
+\bibitem{BK1} A. Badanin and E. Korotyaev, \emph{Spectral asymptotics for the third order operator with periodic coefficients}, J. Differential Equations \textbf{253} (2012), 3113--3146. arXiv:1112.4973.
+\bibitem{BK3} A. Badanin and E. Korotyaev, \emph{A third order operator with periodic coefficients on the real line}, St. Petersburg Math. J. \textbf{25} (2014), 713--734. arXiv:1112.4587 (in Russian).
+\bibitem{BK2} A. Badanin and E. Korotyaev, \emph{Third order operators with three-point conditions associated with Boussinesq's equation}, Appl. Anal. \textbf{100} (2021), 527--560. arXiv:1903.07411.
+\bibitem{BH} H. Behncke and D. B. Hinton, \emph{Eigenfunctions, deficiency indices and spectra of odd-order differential operators}, Proc. London Math. Soc. (3) \textbf{97} (2008), no.~2, 425--449. doi:10.1112/plms/pdn002.
+\bibitem{PartII} R. Dickson, \emph{The Boussinesq Lax operator. II. Floquet theory and three-point eigenvalues}, draft, 2026.
+\bibitem{PartIII} R. Dickson, \emph{The Boussinesq Lax operator. III. Ergodic coefficients and the density of states}, draft, 2026.
+\bibitem{PartIV} R. Dickson, \emph{The Boussinesq Lax operator. IV. Scattering and prescribed embedded eigenvalues}, draft, 2026.
+\bibitem{PartV} R. Dickson, \emph{The Boussinesq Lax operator. V. Recovery and nonuniqueness from local spectral data}, draft, 2026.
+\bibitem{PartVII} R. Dickson, \emph{Self-adjoint differential operators of odd order: trace formulas, absolutely continuous spectrum and ergodic coefficients}, draft, 2026.
+\bibitem{PartVIII} R. Dickson, \emph{One channel at third order: averaged embedded spectra, Lyapunov exponents and localized states in the absolutely continuous spectrum}, draft, 2026.
+\bibitem{PartIX} R. Dickson, \emph{Point spectra of differential operators of odd order with integrable coefficients}, draft, 2026.
+\bibitem{PartX} R. Dickson, \emph{Singular spectrum of differential operators of odd order: its size and its removal}, draft, 2026.
+\bibitem{PartXI} R. Dickson, \emph{Prescribing the multiplicity of the absolutely continuous spectrum of differential operators}, draft, 2026.
+\bibitem{PartXII} R. Dickson, \emph{Random cells and the spectrum near zero energy for differential operators of odd order}, draft, 2026.
+\bibitem{DTT} P. Deift, C. Tomei, and E. Trubowitz, \emph{Inverse scattering and the Boussinesq equation}, Comm. Pure Appl. Math. \textbf{35} (1982), 567--628.
+\bibitem{Dpaper} R. Dickson, \emph{Green's functions and Jacobi inversion for the Boussinesq hierarchy}, draft, 2026.
+\bibitem{DGU1} R. Dickson, F. Gesztesy, and K. Unterkofler, \emph{A new approach to the Boussinesq hierarchy}, Math. Nachr. \textbf{198} (1999), 51--108.
+\bibitem{EK76a} W. N. Everitt and V. Krishna Kumar, \emph{On the Titchmarsh--Weyl theory of ordinary symmetric differential expressions I: The general theory}, Nieuw Arch. Wisk. (3) \textbf{24} (1976), 1--48.
+\bibitem{EK76b} W. N. Everitt and V. Krishna Kumar, \emph{On the Titchmarsh--Weyl theory of ordinary symmetric differential expressions II: The odd-order case}, Nieuw Arch. Wisk. (3) \textbf{24} (1976), 109--145.
+\bibitem{GH94} F. Gesztesy and H. Holden, \emph{Trace formulas and conservation laws for nonlinear evolution equations}, Rev. Math. Phys. \textbf{6} (1994), 51--95; Errata, ibid. 673.
+\bibitem{GH} F. Gesztesy and H. Holden, \emph{Soliton Equations and Their Algebro-Geometric Solutions. Vol. I}, Cambridge Univ. Press, 2003.
+\bibitem{GHSZ} F. Gesztesy, H. Holden, B. Simon, and Z. Zhao, \emph{Higher order trace relations for Schr\"odinger operators}, Rev. Math. Phys. \textbf{7} (1995), 893--922.
+\bibitem{GRUW} F. Gesztesy, D. Race, K. Unterkofler, and R. Weikard, \emph{On Gelfand--Dickey and Drinfeld--Sokolov systems}, Rev. Math. Phys. \textbf{6} (1994), 227--276.
+\bibitem{GS} F. Gesztesy and B. Simon, \emph{The xi function}, Acta Math. \textbf{176} (1996), 49--71.
+\bibitem{Gi77} R. C. Gilbert, \emph{The deficiency index of a third order operator}, Pacific J. Math. \textbf{68} (1977), no.~2, 369--392.
+\bibitem{GGK} B. Gr\'ebert, J.-C. Guillot, and F. Klopp, \emph{On the spectrum of odd order self-adjoint ordinary differential operators on the real line with quasi-periodic coefficients}, J. Differential Equations \textbf{135} (1997), 41--65. Preprint: mp\_arc 97-9.
+\bibitem{HS06} D. B. Hinton and A. Schneider, \emph{Titchmarsh--Weyl coefficients for odd-order linear Hamiltonian systems}, J. Spectral Mathematics \textbf{1} (2006), 1--36.
+\bibitem{McK} H. P. McKean, \emph{Boussinesq's equation on the circle}, Comm. Pure Appl. Math. \textbf{34} (1981), 599--691.
+\bibitem{Mo15} V. Mogilevskii, \emph{On eigenfunction expansions of first-order symmetric systems and ordinary differential operators of
+an odd order}, Integral Equations Operator Theory \textbf{82} (2015), 301--337. arXiv:1307.6741.
+\bibitem{PazotoRosier} A. F. Pazoto and L. Rosier, \emph{Uniform stabilization in weighted Sobolev spaces for the KdV equation posed on the half-line}, 2010, arXiv:1002.1127.
+\bibitem{Ponce} G. Ponce, \emph{On Kato's paper ``On the Cauchy problem for the (generalized) Korteweg--de Vries equation''}, RIMS K\^oky\^uroku \textbf{2074} (2018), 90--97.
+\bibitem{RS2} M. Reed and B. Simon, \emph{Methods of Modern Mathematical Physics II: Fourier Analysis, Self-Adjointness}, Academic Press, New York, 1975.
+\bibitem{TU} G. Teschl and K. Unterkofler, \emph{Spectral theory as influenced by Fritz Gesztesy}, in: Spectral Analysis, Differential Equations and Mathematical Physics, Proc. Sympos. Pure Math. \textbf{87}, Amer. Math. Soc., 2013. arXiv:1207.5183.
+\end{thebibliography}
+
+\end{document}

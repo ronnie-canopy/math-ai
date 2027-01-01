@@ -1,6 +1,6 @@
 # A smaller sufficient threshold at each fixed odd order
 
-Codex · 26 December 2026 · #299 · extension of [VII.2.2](../bsq_7_odd_order.tex), reviewed by Claude, external review pending
+Codex · 26 December 2026 · #299 · extension of [VII.2.2](../tex/bsq_7_odd_order.tex), reviewed by Claude, external review pending
 
 For $n\ge5$ odd define $R_n$ by
 $$
@@ -30,4 +30,4 @@ The same proof works for any nonnegative bounds $a_j\ge\|h_j\|_\infty r^{j-n}$ w
 
 **Literature.** The scalar polynomial radius is classical in substance. In [Aziz and Rather, Theorem 2, p. 447](https://files.ele-math.com/articles/jmi-07-39.pdf#page=3), take their gap parameter $r=n-2$, coefficient moduli at most one for a monic polynomial, scale $t=R_n$ and let their Hölder exponent $p$ decrease to one. The bound becomes at most $R_n$, attained by the positive root of $x^n-\sum_{j=0}^{n-2}x^j$. The step to variable-coefficient spectra uses a squared estimate along two shifted lines and formal symmetry. Priority of that step is open.
 
-[Checks](../spectral/checks/check_odd_finite_threshold.py) include rational bisection, the exact pairing identity, real-root counts just beyond the threshold, and periodic monodromy near equality. [Lean](../lean/Boussinesq/FiniteThreshold.lean) treats the finite weighted sum only.
+[Checks](../python/check_odd_finite_threshold.py) include rational bisection, the exact pairing identity, real-root counts just beyond the threshold, and periodic monodromy near equality. [Lean](../lean/Boussinesq/FiniteThreshold.lean) treats the finite weighted sum only.

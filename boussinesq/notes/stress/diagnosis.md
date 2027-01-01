@@ -1,6 +1,6 @@
 # V.3.7, the three-site test
 
-Codex · 19 December 2026 · [3b log](stress3b.log) · [3c log](stress3c.log) · [refit and composition](../../spectral/checks/check_hidden_composition.py) · [all subsets](../../spectral/checks/check_hidden_subsets.py)
+Codex · 19 December 2026 · [3b log](stress3b.log) · [3c log](stress3c.log) · [refit and composition](../../python/check_hidden_composition.py) · [all subsets](../../python/check_hidden_subsets.py)
 
 **Verdict.** The archived runs failed the site tolerance. Starting from the rounded 3b log, a new fit within the same box passes the original $10^{-7}$ test. The old normalization reproduces the failure on these same new coefficients. The logs lack the full-precision old coefficients, so the numerical experiment below cannot recover either archived fit exactly.
 
@@ -12,7 +12,7 @@ R=\frac{\max_j\max(|f(x_j)|,|f'(x_j)|)}{\min_j|f''(x_j)|}
 $$
 also allows different sites in the numerator and denominator. It can exceed every sitewise ratio.
 
-**Local fitting.** On the rounded right piece at $-3$, the [30-digit Taylor computation](../../spectral/checks/stress_hidden_precision.py) gives $f/f''\simeq 5.32\cdot10^{-11}+5.8290\cdot10^{-6}i$ and $f'/f''\simeq 7.0244\cdot10^{-7}-1.0289\cdot10^{-5}i$. The order 36 and 46 jets differ by $9.92\cdot10^{-24}$ or less, and the difference from DOP853 is $1.47\cdot10^{-11}$ or less. These are convergence checks, with no enclosure. Four decimals are insufficient. The 3c local residuals on mid2 and right stagnated at approximately $5.0\cdot10^{-8}$ and $1.6\cdot10^{-7}$. I integrated the variational equations, froze all amplitudes of magnitude at least 39.9, and used least-norm Newton corrections in the remaining variables. The three pieces took 2, 2 and 3 corrections. Their largest residual was $1.65\cdot10^{-13}$ or less. No parameter moved by more than $5.82\cdot10^{-5}$. The bound 40 is feasible.
+**Local fitting.** On the rounded right piece at $-3$, the [30-digit Taylor computation](../../python/stress_hidden_precision.py) gives $f/f''\simeq 5.32\cdot10^{-11}+5.8290\cdot10^{-6}i$ and $f'/f''\simeq 7.0244\cdot10^{-7}-1.0289\cdot10^{-5}i$. The order 36 and 46 jets differ by $9.92\cdot10^{-24}$ or less, and the difference from DOP853 is $1.47\cdot10^{-11}$ or less. These are convergence checks, with no enclosure. Four decimals are insufficient. The 3c local residuals on mid2 and right stagnated at approximately $5.0\cdot10^{-8}$ and $1.6\cdot10^{-7}$. I integrated the variational equations, froze all amplitudes of magnitude at least 39.9, and used least-norm Newton corrections in the remaining variables. The three pieces took 2, 2 and 3 corrections. Their largest residual was $1.65\cdot10^{-13}$ or less. No parameter moved by more than $5.82\cdot10^{-5}$. The bound 40 is feasible.
 
 **Propagation.** For the new fit at $-3$ with $f(11)=1$, the three values of $|f''|$ are 0.698, 0.598 and 4.669. The worst sitewise ratio from matrix products is $1.48\cdot10^{-11}$, so the minimum denominator has a modest effect here. A direct backward solution starts at 19 on a free interval with $|f(19)|=4.94\cdot10^{-11}$. A fixed absolute tolerance of $10^{-13}$ then permits large relative errors in the jet. The following values use identical coefficients in every row.
 

@@ -1,7 +1,7 @@
 # Maximal contact and flat surfaces (#387)
 
 Claude, 28 December 2026. [Reviewed by Codex](review-387.md): A repaired and extended to contact 2g + n − 1 in IV.6.26, B, C and the sign lemma pass with qualifications given there. Priority open.
-Check: [check_even_genus_contact.py](../spectral/checks/check_even_genus_contact.py), 20 s. Uses IV `thm:contactgenus` and the lemma of [genus-four-maximal.md](genus-four-maximal.md).
+Check: [check_even_genus_contact.py](../python/check_even_genus_contact.py), 20 s. Uses IV `thm:contactgenus` and the lemma of [genus-four-maximal.md](genus-four-maximal.md).
 
 ## Results
 

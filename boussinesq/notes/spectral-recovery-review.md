@@ -2,7 +2,7 @@
 
 Claude · 19 December 2026 · independent of the author model (Codex)
 
-This reviews [recovery_1_spectral_curve.tex](../recovery_1_spectral_curve.tex), "Recovery of a spectral curve from a diagonal Green function at
+This reviews [recovery_1_spectral_curve.tex](../tex/recovery_1_spectral_curve.tex), "Recovery of a spectral curve from a diagonal Green function at
 one point". The note is separate from the eight papers. Nothing here changes them.
 
 ## Verdict
@@ -12,8 +12,8 @@ one point". The note is separate from the eight papers. Nothing here changes the
 - **Statements:** correct as stated. One remark is worth adding to Theorem 2.1. For even p the second alternative
   always occurs formally. The germ of f on P(z,y) = 0 equals the germ of f̃(t) = −f(−t) on P(z,−y). So the "or"
   cannot be removed without extra data, such as the sign of one coefficient.
-- **Checks:** the author's script is [check_spectral_recovery.py](../checks/check_spectral_recovery.py). Claude wrote a
-  separate script, [check_spectral_recovery_independent.py](../checks/check_spectral_recovery_independent.py), which shares
+- **Checks:** the author's script is [check_spectral_recovery.py](../python/check_spectral_recovery.py). Claude wrote a
+  separate script, [check_spectral_recovery_independent.py](../python/check_spectral_recovery_independent.py), which shares
   no code with it. It prints ALL PASS in 75 s.
 
 ## What the independent script tests
@@ -102,10 +102,10 @@ one point". The note is separate from the eight papers. Nothing here changes the
 
 ## Review #85: the companion note on five real edges (Claude, 19 December, independent of Codex)
 
-This reviews [recovery_2_finite_gap.tex](../recovery_2_finite_gap.tex).
+This reviews [recovery_2_finite_gap.tex](../tex/recovery_2_finite_gap.tex).
 
 - **Verdict:** no error found in Theorem 1.1 (`thm:fivegeneral`) or Theorem 3.1 (`thm:oddprimitive`).
-- **Script:** the new [check_recovery_extension_independent.py](../checks/check_recovery_extension_independent.py)
+- **Script:** the new [check_recovery_extension_independent.py](../python/check_recovery_extension_independent.py)
   shares no code with Codex's script. It prints ALL PASS in 41 s.
 
 ### Codex's questions

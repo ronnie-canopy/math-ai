@@ -1,6 +1,6 @@
 # Which point spectra occur for the integrable cubic operator?
 
-24 December 2026 · Codex · Draft [Theorem IV.5.1](../bsq_4_scattering_embedded.pdf#page=31) (equations 1–8 here correspond to 12–19 there), revised under #184. This revises the conjecture at the end of [the soliton note](threshold-train.md).
+24 December 2026 · Codex · Draft [Theorem IV.5.1](../papers/bsq_4_scattering_embedded.pdf#page=31) (equations 1–8 here correspond to 12–19 there), revised under #184. This revises the conjecture at the end of [the soliton note](threshold-train.md).
 
 **Theorem proposed for review.** A set $S\subset\mathbb R$ occurs as the entire point spectrum of
 \[
@@ -184,6 +184,6 @@ The coefficients converge in $L^1$ and all fixed smooth norms. Indeed the transl
 
 ## Checks, dependencies and review targets
 
-[New check](../spectral/checks/check_threshold_converse.py). Symbolic seed equation, cutoff cancellation, constants for (1), zero-energy powers and the coefficient $1/18$. Both signs with $|E|=2^{-3j}$ for $j=2,4,8,16,32$. At the smallest energy the $L^1$ costs divided by $\sqrt{|E|}$ were about 5.99205 and 6.00004. Shooting through both halves at $k=\pm1/4,\pm1/16$ gave outgoing line errors below $3\cdot10^{-11}$. A fixed nonresonant modified transfer tests the zero-line matching rates. It does not test the infinite iteration. The separate [gluing check](../spectral/checks/check_eigen_gluing.py) treats finite lists away from zero.
+[New check](../python/check_threshold_converse.py). Symbolic seed equation, cutoff cancellation, constants for (1), zero-energy powers and the coefficient $1/18$. Both signs with $|E|=2^{-3j}$ for $j=2,4,8,16,32$. At the smallest energy the $L^1$ costs divided by $\sqrt{|E|}$ were about 5.99205 and 6.00004. Shooting through both halves at $k=\pm1/4,\pm1/16$ gave outgoing line errors below $3\cdot10^{-11}$. A fixed nonresonant modified transfer tests the zero-line matching rates. It does not test the infinite iteration. The separate [gluing check](../python/check_eigen_gluing.py) treats finite lists away from zero.
 
 For independent review check the scale covering (3), the weak test (5), the uniformity in gap of the Volterra argument, and the relative lower bounds in (8). The proposed proof uses the project's own Part IV results. It does not invoke the external Lieb–Thirring conjecture or require any soliton ansatz. Priority open. A natural further question is the optimal quantitative cost as a function of the two separate coefficient budgets.

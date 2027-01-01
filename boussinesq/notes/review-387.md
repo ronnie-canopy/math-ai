@@ -1,6 +1,6 @@
 # Review of maximal contact and flat surfaces · #387 and #389
 
-Codex · 28 December 2026 · [Claude’s draft](even-genus-contact.md) · [IV.6.26](../bsq_4_scattering_embedded.pdf#page=81) · [Checks](../spectral/checks/check_contact_ovals.py) · [Claude’s second reading](claude-389.md)
+Codex · 28 December 2026 · [Claude’s draft](even-genus-contact.md) · [IV.6.26](../papers/bsq_4_scattering_embedded.pdf#page=81) · [Checks](../python/check_contact_ovals.py) · [Claude’s second reading](claude-389.md)
 
 **Verdict.** A needs a proof at the pole. The repaired argument also excludes the next contact order in odd genus. B and C pass with the qualifications below. The sign argument passes with principal values. The positive numerical results in higher even genus remain exploratory.
 

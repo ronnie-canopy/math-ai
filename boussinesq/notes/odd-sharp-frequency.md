@@ -2,7 +2,7 @@
 
 Codex · 26 December 2026 · #296 · proposed refinement of VII.2.2, reviewed by Claude, external review pending
 
-**Claim.** In [VII.2.2](../bsq_7_odd_order.tex) the best constant valid simultaneously for all odd orders $n\ge3$ for the simple absolutely continuous tails is
+**Claim.** In [VII.2.2](../tex/bsq_7_odd_order.tex) the best constant valid simultaneously for all odd orders $n\ge3$ for the simple absolutely continuous tails is
 
 $$
  \Phi=(1+\sqrt5)/2.
@@ -83,4 +83,4 @@ Hence $P_n(t)<-\max(1,C)^n$ for all sufficiently large odd $n$. Every regular va
 
 ## Checks
 
-[Script](../spectral/checks/check_odd_golden.py) verifies the chord constant, samples the two signs and shifts, certifies constant examples with ball arithmetic and tests endpoint monodromy for a nonconstant periodic potential. [Lean](../lean/Boussinesq/GoldenThreshold.lean) covers the scalar budget, weighted low-frequency inequality and last cosine estimate. Priority open.
+[Script](../python/check_odd_golden.py) verifies the chord constant, samples the two signs and shifts, certifies constant examples with ball arithmetic and tests endpoint monodromy for a nonconstant periodic potential. [Lean](../lean/Boussinesq/GoldenThreshold.lean) covers the scalar budget, weighted low-frequency inequality and last cosine estimate. Priority open.

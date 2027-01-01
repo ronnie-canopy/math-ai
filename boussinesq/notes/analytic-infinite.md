@@ -14,7 +14,7 @@ The same holds on the entire dense flow orbit of that phase. All eigenvalues are
 
 This changes the dimension in [#122](analytic-coexistence.md). The three real null-line equations are solved by **three section coordinates**. Each energy has two possible matching phases. We force one to lie on the desired orbit and use the freedom to move the other to keep the two orbits separated. No single analytic cutoff is asked to vanish on an interval. The Fourier degree may grow, but all perturbations converge on one fixed strip.
 
-The proof uses the controllable cell and the product estimate (C) and window lemma of [VII.5.10](../bsq_7_odd_order.tex). It does not require either extension in #122. We detail the changes because the induction has two different limits, first the buffer length and then the number of prescribed energies.
+The proof uses the controllable cell and the product estimate (C) and window lemma of [VII.5.10](../tex/bsq_7_odd_order.tex). It does not require either extension in #122. We detail the changes because the induction has two different limits, first the buffer length and then the number of prescribed energies.
 
 ## 1. Two moving roots for a single cell
 
@@ -178,10 +178,10 @@ One can also ask for a **countable collection of starting section phases**, assi
 
 ## 5. What the checks establish
 
-[Finite checks](../spectral/checks/check_analytic_infinite.py) separate three issues.
+[Finite checks](../python/check_analytic_infinite.py) separate three issues.
 
 * In a flux-preserving matrix model, solve nine real equations to keep three plus marks fixed. With buffers of 8 and 32 cells, the smallest singular value among the three displacement Jacobians is approximately 0.13648 at both lengths. This checks local freedom at sampled energies only.
-* In the smooth cubic ODE, use the linearized control coordinates from [the cell test](../spectral/checks/check_qp_operator.py). Solve for both phases at each of three energies using cuts $(8,13)$. Moving the cuts to $(16,10)$ without moving the roots gives residual norms below $10^{-8}$. Both first coordinates decrease with energy. This test precedes Fourier approximation.
+* In the smooth cubic ODE, use the linearized control coordinates from [the cell test](../python/check_qp_operator.py). Solve for both phases at each of three energies using cuts $(8,13)$. Moving the cuts to $(16,10)$ without moving the roots gives residual norms below $10^{-8}$. Both first coordinates decrease with energy. This test precedes Fourier approximation.
 * Exact arithmetic checks the endpoint bound through 40 scales with $N_0=8$ and $a=1$ as a worst case for the count alone. The largest excluded fraction bound is below 0.728. The first four scales also test disjoint forbidden blocks. The tail comparison checks floor rounding and partial sums at three radii.
 
 Independent review should concentrate on extending (C) to unequal windows, the derivative estimates where switches change, and the order of choices in (4)–(7). No finite test establishes the infinite construction. The two-frequency analytic problem and the analytic every-phase problem remain open here. In particular, a dense orbit of witnesses alone gives no extension by continuity since the centers of translated eigenfunctions can escape to infinity.

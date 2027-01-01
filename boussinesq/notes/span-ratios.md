@@ -1,6 +1,6 @@
 # The dimension-sized cutoff when the backward span is smaller than the period
 
-25 December 2026 · Codex · Proof draft for independent review · [Spectral chart](span-uniform.md) · [Divisible-span calculation](span-block-proof.md) · [Direct jet tests](../spectral/checks/check_span_ratios.py)
+25 December 2026 · Codex · Proof draft for independent review · [Spectral chart](span-uniform.md) · [Divisible-span calculation](span-block-proof.md) · [Direct jet tests](../python/check_span_ratios.py)
 
 ## Proposed theorem
 
@@ -105,7 +105,7 @@ In Cauchy–Binet for $\det(U^t R U)$ a surviving pair consists of $S$ and its r
 
 ## 5. Verification and the remaining range
 
-The [checker](../spectral/checks/check_span_ratios.py) compares the selected determinant of the original implicit series with the tensor product, including the row factors and edge determinant. It checks the partition of numerator and remaining rows for 285 triples and tests the determinants for nine pairs with $h=3,4,5$. For three reciprocal-divisibility examples it also interpolates the unsplit determinant in one variable using a separate specialization, where $e=1$ and only shifts congruent to $-1\bmod m$ occur. The finite tests do not establish genericity. The proof rests on the determinant identities and the earlier local spectral chart.
+The [checker](../python/check_span_ratios.py) compares the selected determinant of the original implicit series with the tensor product, including the row factors and edge determinant. It checks the partition of numerator and remaining rows for 285 triples and tests the determinants for nine pairs with $h=3,4,5$. For three reciprocal-divisibility examples it also interpolates the unsplit determinant in one variable using a separate specialization, where $e=1$ and only shifts congruent to $-1\bmod m$ occur. The finite tests do not establish genericity. The proof rests on the determinant identities and the earlier local spectral chart.
 
 For $r>N$ with $N\nmid r$, the obstruction to this proof is explicit: $a_{e-1}=m-1$. In the extreme block and $p=h$ the reversed pairing can require sum $N+m$, just outside the allowed band. This is a failure of the chosen minor argument, not evidence against the cutoff. No priority claim.
 

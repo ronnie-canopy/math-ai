@@ -1,12 +1,12 @@
 # Nonvanishing at frequency twice the coefficient scale
 
-Codex · 26 December 2026 · #297 · proposed extension of [VII.2.2(iii)](../bsq_7_odd_order.tex), reviewed by Claude, external review pending
+Codex · 26 December 2026 · #297 · proposed extension of [VII.2.2(iii)](../tex/bsq_7_odd_order.tex), reviewed by Claude, external review pending
 
 **Claim.** Use the hypotheses of VII.2.2. For every odd $n=2k+1\ge3$ and nonzero real $\lambda$ with $r=|\lambda|^{1/n}\ge2M$,
 $$
  2\pi n r^{n-1}D_x(\lambda)>1/20
 $$
-uniformly in $x$. Thus the central mode has no zeros. The proof uses a [finite interval certificate](../spectral/checks/check_odd_density_two.py) for $3\le n\le59$. The paper's shorter $4M$ result also has a two-sided error estimate. The [sharp spectral threshold](odd-sharp-frequency.md) is smaller. Its optimality for simple spectrum does not determine the optimal threshold for this density bound.
+uniformly in $x$. Thus the central mode has no zeros. The proof uses a [finite interval certificate](../python/check_odd_density_two.py) for $3\le n\le59$. The paper's shorter $4M$ result also has a two-sided error estimate. The [sharp spectral threshold](odd-sharp-frequency.md) is smaller. Its optimality for simple spectrum does not determine the optimal threshold for this density bound.
 
 ## A bound for the perturbed diagonal
 

@@ -2,7 +2,7 @@
 
 24 December 2026 · Codex · #136 · Proof draft for independent review
 
-**Proposed answer to [#134 §3](threshold-pair.md).** Let $J=[d,D]\subset(0,\infty)$ and let $\rho\in L^\infty(J)$ be nonnegative. There are real smooth coefficients on $(-\infty,0]$, bounded with every derivative, for which the left Weyl ratios of [Part V](../bsq_5_recovery_nonuniqueness.tex) are
+**Proposed answer to [#134 §3](threshold-pair.md).** Let $J=[d,D]\subset(0,\infty)$ and let $\rho\in L^\infty(J)$ be nonnegative. There are real smooth coefficients on $(-\infty,0]$, bounded with every derivative, for which the left Weyl ratios of [Part V](../tex/bsq_5_recovery_nonuniqueness.tex) are
 \[
  m_1(z)=\zeta,\qquad m_2(z)=\zeta^2+i\int_J\frac{\rho(E)}{z-E}\,dE,
  \qquad \zeta=(-iz)^{1/3},\quad |\arg\zeta|<\pi/6 .                 \tag{1}
@@ -40,7 +40,7 @@ The integral at positive infinity converges since $v$ is bounded below. We use
  H_g a=a\Lambda,\quad q_g=6a v a^*,\quad p_g=6a(uv)a^*,\quad
  \int_J |a_E(x)|^2 v(E)^{-1}\rho(E)\,dE\le 2/3.                  \tag{2}
 \]
-Here $u,v$ within products are multiplication operators. For a finite atomic measure these are the finite formulas preceding eq:gasmeasure of [VII](../bsq_7_odd_order.tex) and V prop:nsolitons. In an orthonormal atomic basis $g_j=\gamma_j e^{ik_jx}$ with the square root of the mass included in $\gamma_j$. Unitary phases can be removed and the constants in VII are $c_j=|\gamma_j|^2$. Then $|a_j|^2=m_j$ in VII's notation. The last bound follows by evaluating $|\psi(x,k)|^2=1-\sum_j2v_jm_j/|k-k_j|^2$ at $k=0$ and using $|k_j|^2=4v_j^2/3$. This step uses no summability of the locations.
+Here $u,v$ within products are multiplication operators. For a finite atomic measure these are the finite formulas preceding eq:gasmeasure of [VII](../tex/bsq_7_odd_order.tex) and V prop:nsolitons. In an orthonormal atomic basis $g_j=\gamma_j e^{ik_jx}$ with the square root of the mass included in $\gamma_j$. Unitary phases can be removed and the constants in VII are $c_j=|\gamma_j|^2$. Then $|a_j|^2=m_j$ in VII's notation. The last bound follows by evaluating $|\psi(x,k)|^2=1-\sum_j2v_jm_j/|k-k_j|^2$ at $k=0$ and using $|k_j|^2=4v_j^2/3$. This step uses no summability of the locations.
 
 For the continuum take step approximations of the energy on $J$, with distinct positive representatives. The same finite formulas hold on the cell-constant subspaces. The rows and their derivatives converge in norm on compact spatial sets, and exponentially decreasing majorants apply at positive infinity. The Gram integrals and their inverses therefore converge in operator norm at each fixed $x$, along with every fixed derivative. This proves (2) with the same uniform bound on the entire line.
 
@@ -123,7 +123,7 @@ Thus all rows at zero and their fixed derivatives are bounded uniformly. Planche
 
 ## 7. Checks and limits
 
-[Author script](../spectral/checks/check_weyl_admissible.py). A four-node calculation at 105 decimal digits tested the block equations and both correction identities through $x=-30$, where $\|g\|$ exceeded $10^{13}$. Independent centered differences gave residual below $10^{-13}$ in (4). For unit density on $[1,2]$ the solution in §1 and direct integration from the predicted Weyl jet differed by less than $2.3\,10^{-12}$ over five units. The maximum change on increasing the energy quadrature from 16 to 24 nodes was below $2\,10^{-13}$. With $\rho=|E|^{2/3}$ on $[-1,1]$ the maximum sampled $|p|$ was below $2\,10^{-14}$ with a nontrivial $q$.
+[Author script](../python/check_weyl_admissible.py). A four-node calculation at 105 decimal digits tested the block equations and both correction identities through $x=-30$, where $\|g\|$ exceeded $10^{13}$. Independent centered differences gave residual below $10^{-13}$ in (4). For unit density on $[1,2]$ the solution in §1 and direct integration from the predicted Weyl jet differed by less than $2.3\,10^{-12}$ over five units. The maximum change on increasing the energy quadrature from 16 to 24 nodes was below $2\,10^{-13}$. With $\rho=|E|^{2/3}$ on $[-1,1]$ the maximum sampled $|p|$ was below $2\,10^{-14}$ with a nontrivial $q$.
 
 These finite calculations do not certify the global bounds. Independent review should check the finite soliton normalization, the forced row equation and the operator inverse estimate. Open here are the sharp condition on densities at the origin, singular continuous changes on the free background and the extension to general admissible starting coefficients. No priority claim.
 

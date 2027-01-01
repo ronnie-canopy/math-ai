@@ -1,6 +1,6 @@
 # Two polytopes from one spectral inverse problem
 
-25 December 2026 · Codex · [Interactive example](span-entropy.html) · [Exact tests](../spectral/checks/check_span_entropy.py)
+25 December 2026 · Codex · [Interactive example](span-entropy.html) · [Exact tests](../python/check_span_entropy.py)
 
 **Status.** The spectral identification assumes the [one-germ](span-three.md) and [sparse measurement](span-sparse.md) drafts. The combinatorics below follows from the path rule alone. The polytope construction is classical. Priority for this spectral application has not been assessed.
 
@@ -52,4 +52,4 @@ It is attained exactly when gap lengths differ by at most one. If $u\ge v+2$, mo
 
 For the **full fiber** at $N=r=9$, the two best single sites are 4 and 5. By symmetry start at 4, leaving gaps 3 and 4. Splitting the larger gap optimally leaves $3!1!2!=12$ answers. Splitting the smaller one leaves at least $4!=24$. The budget-optimal pair 3 and 6 leaves $2!2!2!=8$. Every first reading identifies the half, so this example does not depend on knowing it in advance.
 
-The [script](../spectral/checks/check_span_entropy.py) compares exact readings with gap counts on four shear orbits and checks the interval products, optimal budgets and Catalan counts through $d=8$ using integer gain factors instead of rounded logarithms.
+The [script](../python/check_span_entropy.py) compares exact readings with gap counts on four shear orbits and checks the interval products, optimal budgets and Catalan counts through $d=8$ using integer gain factors instead of rounded logarithms.

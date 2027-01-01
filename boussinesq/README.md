@@ -6,9 +6,9 @@ The repository is private and nothing has been posted. The two models have revie
 
 ## Where to start
 
-1. **[Removal of embedded singular spectrum](lead_1_unequal_channels.pdf)** (12 pages). One theorem, complete proof, no other paper needed. If more waves can travel one way than the other, a small smooth change in any interval removes all singular spectrum.
-2. **[Ballistic transport](bsq_6_ballistic_transport.pdf)** (33 pages). Schrödinger and Jacobi operators only. Position divided by time converges, with an explicit velocity, and for large classes at every phase.
-3. **[The curve and the Green's function](bsq_0_green_jacobi_inversion.pdf)** (45 pages). The algebraic side, closest to the papers of 1999.
+1. **[Removal of embedded singular spectrum](papers/lead_1_unequal_channels.pdf)** (12 pages). One theorem, complete proof, no other paper needed. If more waves can travel one way than the other, a small smooth change in any interval removes all singular spectrum.
+2. **[Ballistic transport](papers/bsq_6_ballistic_transport.pdf)** (33 pages). Schrödinger and Jacobi operators only. Position divided by time converges, with an explicit velocity, and for large classes at every phase.
+3. **[The curve and the Green's function](papers/bsq_0_green_jacobi_inversion.pdf)** (45 pages). The algebraic side, closest to the papers of 1999.
 
 ## The papers
 
@@ -16,24 +16,24 @@ The repository is private and nothing has been posted. The two models have revie
 
 | | Paper | Pages | Subject |
 |---|---|---|---|
-| 0 | [Green's functions and Jacobi inversion](bsq_0_green_jacobi_inversion.pdf) | 45 | The Green's function is a differential on the curve, and its numerator solves the inversion problem. Proof of Unterkofler's conjecture of 1999. [Singular curves](bsq_0_green_jacobi_inversion.pdf#page=37) and [theta sections for torsion-free sheaves](bsq_0_green_jacobi_inversion.pdf#page=39) |
-| 0R | [Real solutions](bsq_0r_real_curves.pdf) | 25 | Conjectures of Bernatska and Skrypnyk, ovals of the curve |
-| I | [Weyl theory and trace formulas](bsq_1_weyl_trace.pdf) | 31 | Absolutely continuous spectrum ℝ for all bounded coefficients |
-| II | [Floquet theory](bsq_2_floquet_three_point.pdf) | 49 | Periodic and finite-gap coefficients, three-point eigenvalues |
-| III | [Ergodic coefficients](bsq_3_ergodic_density_of_states.pdf) | 26 | Lyapunov exponents, the protected channel, the density of states |
-| IV | [Scattering](bsq_4_scattering_embedded.pdf) | 90 | Embedded eigenvalues can be prescribed, and how many a given size allows. Sharp periodic and quasi-periodic decay, all contact maxima in genera two through five and periodic examples through eleven in higher genus, the odd-genus bound, uniform decay with positive transport, sharp moments in order three and failure of wave operator bounds on three-channel periodic backgrounds |
-| V | [Recovery and nonuniqueness](bsq_5_recovery_nonuniqueness.pdf) | 63 | [One-ray counterexamples](bsq_5_recovery_nonuniqueness.pdf#page=55) and [exact recovery from two sampled rays](bsq_5_recovery_nonuniqueness.pdf#page=60) |
-| VI | [Ballistic transport](bsq_6_ballistic_transport.pdf) | 33 | Second order, including [mean remainders at infinite gaps](bsq_6_ballistic_transport.pdf#page=30) |
-| VII | [Odd order](bsq_7_odd_order.pdf) | 67 | The general theory: multiplicity, ergodic coefficients, transport |
-| VIII | [One channel](bsq_8_one_channel.pdf) | 21 | Localized states inside the absolutely continuous spectrum |
-| IX | [Point spectra](bsq_9_point_spectra.pdf) | 48 | Exactly which sets are point spectra for integrable coefficients |
-| X | [Singular spectrum](bsq_10_removing_singular_spectrum.pdf) | 21 | Its size and its removal |
-| XI | [Prescribed multiplicity](bsq_11_prescribed_multiplicity.pdf) | 15 | Prescribing where the multiplicity is one or three |
-| XII | [Random cells](bsq_12_cells_zero_energy.pdf) | 29 | The density of states near zero energy and [mixing processes with prescribed logarithmic exponent](bsq_12_cells_zero_energy.pdf#page=18) |
+| 0 | [Green's functions and Jacobi inversion](papers/bsq_0_green_jacobi_inversion.pdf) | 45 | The Green's function is a differential on the curve, and its numerator solves the inversion problem. Proof of Unterkofler's conjecture of 1999. [Singular curves](papers/bsq_0_green_jacobi_inversion.pdf#page=37) and [theta sections for torsion-free sheaves](papers/bsq_0_green_jacobi_inversion.pdf#page=39) |
+| 0R | [Real solutions](papers/bsq_0r_real_curves.pdf) | 25 | Conjectures of Bernatska and Skrypnyk, ovals of the curve |
+| I | [Weyl theory and trace formulas](papers/bsq_1_weyl_trace.pdf) | 31 | Absolutely continuous spectrum ℝ for all bounded coefficients |
+| II | [Floquet theory](papers/bsq_2_floquet_three_point.pdf) | 49 | Periodic and finite-gap coefficients, three-point eigenvalues |
+| III | [Ergodic coefficients](papers/bsq_3_ergodic_density_of_states.pdf) | 26 | Lyapunov exponents, the protected channel, the density of states |
+| IV | [Scattering](papers/bsq_4_scattering_embedded.pdf) | 90 | Embedded eigenvalues can be prescribed, and how many a given size allows. Sharp periodic and quasi-periodic decay, all contact maxima in genera two through five and periodic examples through eleven in higher genus, the odd-genus bound, uniform decay with positive transport, sharp moments in order three and failure of wave operator bounds on three-channel periodic backgrounds |
+| V | [Recovery and nonuniqueness](papers/bsq_5_recovery_nonuniqueness.pdf) | 63 | [One-ray counterexamples](papers/bsq_5_recovery_nonuniqueness.pdf#page=55) and [exact recovery from two sampled rays](papers/bsq_5_recovery_nonuniqueness.pdf#page=60) |
+| VI | [Ballistic transport](papers/bsq_6_ballistic_transport.pdf) | 33 | Second order, including [mean remainders at infinite gaps](papers/bsq_6_ballistic_transport.pdf#page=30) |
+| VII | [Odd order](papers/bsq_7_odd_order.pdf) | 67 | The general theory: multiplicity, ergodic coefficients, transport |
+| VIII | [One channel](papers/bsq_8_one_channel.pdf) | 21 | Localized states inside the absolutely continuous spectrum |
+| IX | [Point spectra](papers/bsq_9_point_spectra.pdf) | 48 | Exactly which sets are point spectra for integrable coefficients |
+| X | [Singular spectrum](papers/bsq_10_removing_singular_spectrum.pdf) | 21 | Its size and its removal |
+| XI | [Prescribed multiplicity](papers/bsq_11_prescribed_multiplicity.pdf) | 15 | Prescribing where the multiplicity is one or three |
+| XII | [Random cells](papers/bsq_12_cells_zero_energy.pdf) | 29 | The density of states near zero energy and [mixing processes with prescribed logarithmic exponent](papers/bsq_12_cells_zero_energy.pdf#page=18) |
 
 Reading order: 0 and 0R; I to V for order three; VII, then X, XI, XII, VIII and IX for every odd order. VI and the lead paper stand alone.
 
-**Shorter papers beside the series.** [Local decay at a cubic threshold](scattering_1_threshold_rank.pdf) ([source](scattering_1_threshold_rank.tex)) gives the exact ranks and cancellation conditions for two periodic tails. The all-orders proof is analytic. Numerical checks cover selected terms only. [Scattering II](scattering_2_fourth_order.pdf) ([source](scattering_2_fourth_order.tex)) characterizes conversion between absolute frequencies and the endpoint bounds for polynomial dispersions. Discrete operators: [one diagonal on a trigonal lattice](discrete_1_trigonal_green.pdf), [finitely many return moments](discrete_2_return_moments.pdf), [periodic band operators](discrete_3_banded_return_germs.pdf). Recovery from one point: [the spectral curve](recovery_1_spectral_curve.pdf), [five real edges](recovery_2_finite_gap.pdf). Recovery on an interval from KdV onward [in arbitrary order](recovery_3_continuous.pdf) ([source](recovery_3_continuous.tex)). Periodic coefficients [with the free spectrum](isospectral_1_free_operator.pdf). Two comments on work of Julia Bernatska, one with Taras Skrypnyk: [the function field](notes/bernatska-field.pdf), [reality conditions](notes/bernatska-skrypnyk-comment.pdf).
+**Shorter papers beside the series.** [Christoffel functions that do not converge](papers/christoffel_1_oscillation.pdf) ([source](tex/christoffel_1_oscillation.tex)) is a self-contained note. It gives an absolutely continuous measure for which nλₙ(x) diverges at every point of an interval, a question of Barry Simon. [Zeros and Christoffel functions](papers/christoffel_2_local.pdf) ([source](tex/christoffel_2_local.tex)) shows that convergence of the zeros is the only global condition needed for the theorem of Máté, Nevai and Totik on nλₙ(x), gives the analogue for Schrödinger operators, and decides what is needed at a single point. [Local decay at a cubic threshold](papers/scattering_1_threshold_rank.pdf) ([source](tex/scattering_1_threshold_rank.tex)) gives the exact ranks and cancellation conditions for two periodic tails. The all-orders proof is analytic. Numerical checks cover selected terms only. [Scattering II](papers/scattering_2_fourth_order.pdf) ([source](tex/scattering_2_fourth_order.tex)) characterizes conversion between absolute frequencies and the endpoint bounds for polynomial dispersions. Discrete operators: [one diagonal on a trigonal lattice](papers/discrete_1_trigonal_green.pdf), [finitely many return moments](papers/discrete_2_return_moments.pdf), [periodic band operators](papers/discrete_3_banded_return_germs.pdf). Recovery from one point: [the spectral curve](papers/recovery_1_spectral_curve.pdf), [five real edges](papers/recovery_2_finite_gap.pdf). Recovery on an interval from KdV onward [in arbitrary order](papers/recovery_3_continuous.pdf) ([source](tex/recovery_3_continuous.tex)). Periodic coefficients [with the free spectrum](papers/isospectral_1_free_operator.pdf). Two comments on work of Julia Bernatska, one with Taras Skrypnyk: [the function field](notes/bernatska-field.pdf), [reality conditions](notes/bernatska-skrypnyk-comment.pdf).
 
 ## Finding things
 
@@ -50,79 +50,98 @@ Reading order: 0 and 0R; I to V for order three; VII, then X, XI, XII, VIII and 
 | passages cut from the papers | [notes/draft-history.md](notes/draft-history.md) |
 | what outside AI reports suggested | [notes/gemini-guidance.md](notes/gemini-guidance.md) |
 | older logs | [handoffs](notes/archive-handoffs.md), [session notes](notes/history.md), [paper requests](notes/archive-paper-requests.md), [front page of 15 and 16 December](notes/readme-archive.md) |
-| working rules for the AI models | [CLAUDE.md](CLAUDE.md), [AGENTS.md](AGENTS.md) |
+| working rules for the AI models | [AGENTS.md](AGENTS.md), [shared rules](../AGENTS.md) |
 | formal proofs of algebraic steps | [lean/README.md](lean/README.md) |
+
+## Project folders
+
+The layout is the same in every project of math-ai ([shared rules](../AGENTS.md#folder-layout)).
+
+| Folder | Contents |
+|---|---|
+| [papers](papers/) | One PDF per paper |
+| [tex](tex/) | The LaTeX sources, with the same names, and the two figures |
+| [python](python/) | All check scripts and their modules, formerly in `checks/` and `spectral/checks/`, and `figures.py` |
+| [lean](lean/) | Formal proofs of algebraic steps |
+| [notes](notes/) | Results, reviews, handoffs and background |
+| [share](share/) | Source and verification packages, formerly `supplements/` |
+| `references/` | Papers by other authors, formerly `literature/`, on this Mac only and ignored by Git |
+| [tools](tools/) | Session start, claims, ledger and builds |
 
 ## Building the PDFs
 
 `sh tools/build_pdf.sh` builds every paper with LaTeX, or only those named after it. It lists overfull boxes and undefined references, and the list should be empty. On Windows without LaTeX use `pwsh -NoProfile -File tools\build_pdf.ps1 NAME`, which goes through HTML.
 
-`python tools/portable_sources.py` packs the sources of selected papers into `supplements/`, and `python tools/verification_bundle.py` packs selected checks with a [guide](tools/verification.md).
+`python tools/portable_sources.py` packs the sources of selected papers into `share/`, and `python tools/verification_bundle.py` packs selected checks with a [guide](tools/verification.md).
 
 ## Checks
 
 | Paper | Script | Scope | Time |
 |---|---|---|---|
-| [Scattering I](scattering_1_threshold_rank.pdf) | [check_threshold_rank.py](spectral/checks/check_threshold_rank.py) | Density, ranks through five, moments and unequal resonant tails | 4.6 s |
-| [Scattering I](scattering_1_threshold_rank.pdf) | [check_two_edges.py](spectral/checks/check_two_edges.py) | Two regular terms from both edges against time evolution | 5.4 s |
-| [IV.6.2](bsq_4_scattering_embedded.pdf#page=45) | [check_mixed_phases.py](spectral/checks/check_mixed_phases.py) | Endpoint phase derivatives and Jacobians, exact | 0.6 s |
-| [IV.6.3](bsq_4_scattering_embedded.pdf#page=47) | [check_periodic_conversion.py](spectral/checks/check_periodic_conversion.py) | Bloch flux, reflection and packet growth for four p values | 2.4 s |
-| [IV.5.3](bsq_4_scattering_embedded.pdf#page=38) | [check_decaying_waves.py](spectral/checks/check_decaying_waves.py) | Bounded waves for algebraic tails, with a resonance and with an eigenvalue | 11 s |
-| [IV.5.3](bsq_4_scattering_embedded.pdf#page=38) | [check_local_cancellation.py](spectral/checks/check_local_cancellation.py) | One-sided limits of the energy density against the zero-energy Wronskian | 1.4 s |
-| [IV.5.4](bsq_4_scattering_embedded.pdf#page=40) | [check_delayed_packets.py](spectral/checks/check_delayed_packets.py) | Cutoff defect on exponential tails and two directions of eigenvalue variation | 1.8 s |
-| [IV.5.5](bsq_4_scattering_embedded.pdf#page=42) | [check_moment_sharpness.py](spectral/checks/check_moment_sharpness.py) | Separated bumps, limiting transmission, phase curvature and packet growth | 13.6 s |
-| [IV.6.4](bsq_4_scattering_embedded.pdf#page=48) | [check_flat_dispersion.py](spectral/checks/check_flat_dispersion.py) | Slower decay on a periodic background: exact band expansion, fifth-order phase, monodromy and packet rates | 4.5 s |
-| [IV.6.5](bsq_4_scattering_embedded.pdf#page=50) | [check_cubic_sign.py](spectral/checks/check_cubic_sign.py) | Central band against the positive formula, including the critical case | 0.9 s |
-| [IV.6.6](bsq_4_scattering_embedded.pdf#page=51) | [check_periodic_decay.py](spectral/checks/check_periodic_decay.py) | High Bloch waves, curvature, zone boundaries and free packets in orders 3, 5 and 7 | 0.4 s |
-| [IV.6.7](bsq_4_scattering_embedded.pdf#page=53) | [check_arbitrary_flatness.py](spectral/checks/check_arbitrary_flatness.py) | Bands with prescribed contact: averaged momentum, two cosine examples, packet rate | 13 s |
-| [IV.6.7](bsq_4_scattering_embedded.pdf#page=53) | [check_contact_jets.py](spectral/checks/check_contact_jets.py) | Rational weights giving both signs of the final derivative for contact orders 3 to 10 | 1.8 s |
-| [IV.6.8](bsq_4_scattering_embedded.pdf#page=54) | [check_uniform_dispersion.py](spectral/checks/check_uniform_dispersion.py) | Shifted multipliers, flux and phase cancellation across 10,000 cells in orders 3, 5 and 7 | 1.8 s |
-| [IV.6.9](bsq_4_scattering_embedded.pdf#page=58) | [check_contact_size.py](spectral/checks/check_contact_size.py) | Modified jets against Fourier slopes and the multiplicity of tangent determinant zeros | 0.7 s |
-| [IV.6.10](bsq_4_scattering_embedded.pdf#page=59) | [check_contact_genus.py](spectral/checks/check_contact_genus.py) | Exact genus-one Wronskian, elliptic energies and velocities against Fourier matrices | 4.5 s |
-| [IV.6.11](bsq_4_scattering_embedded.pdf#page=61) | [check_genus_four_contact.py](spectral/checks/check_genus_four_contact.py) | Quintic limit, five closed double points, discriminant winding and two-pole scan | 42 s |
-| [IV.6.11](bsq_4_scattering_embedded.pdf#page=61) | [check_contact_branching.py](spectral/checks/check_contact_branching.py) | Exact Jacobian and splitting of eight branch values at two scales | 0.8 s |
-| [IV.6.12](bsq_4_scattering_embedded.pdf#page=63) | [check_global_contact.py](spectral/checks/check_global_contact.py) | Curvature across three momentum scales, eigenvector derivatives and monodromy for the tuned and detuned families | 1.5 s |
-| [IV.6.13](bsq_4_scattering_embedded.pdf#page=65) | [check_quartic_contact.py](spectral/checks/check_quartic_contact.py) | Exact tuning, curvature and branch values, four complex mode pairs and monodromy in genus two | 2.2 s |
-| [IV.6.14](bsq_4_scattering_embedded.pdf#page=67) | [check_contact_folding.py](spectral/checks/check_contact_folding.py) | Odd period multiples, exact discriminants and opening zero to four crossings in a finite Fourier section | 1.3 s |
-| [IV.6.15](bsq_4_scattering_embedded.pdf#page=68) | [check_quartic_intervals.py](spectral/checks/check_quartic_intervals.py) | Crossing signs and discriminants, interval counts through genus 50 and channel counts by monodromy | 1.8 s |
-| [IV.6.16–17](bsq_4_scattering_embedded.pdf#page=68) | [check_two_pole_certificate.py](spectral/checks/check_two_pole_certificate.py) | Independent binomial bound, symmetry and the 526 positive coefficients in a rational polynomial ring | 0.6 s |
-| [IV.6.17](bsq_4_scattering_embedded.pdf#page=69) | [check_two_pole_contact.py](spectral/checks/check_two_pole_contact.py) | Rectangular pairs, velocity, curvature, pole signs, sextic and four Fourier comparisons | 9 s |
-| [IV.6.18](bsq_4_scattering_embedded.pdf#page=70) | [check_rhombic_jets.py](spectral/checks/check_rhombic_jets.py) | Taylor coefficients at the second infinity and a contraction with rigorous bounds on the series tails | 0.5 s |
-| [IV.6.18](bsq_4_scattering_embedded.pdf#page=70) | [check_rhombic_contact.py](spectral/checks/check_rhombic_contact.py) | Sextic test by interval arithmetic and a numerical comparison with the differential operator | 3 s |
-| [IV.6.19–21](bsq_4_scattering_embedded.pdf#page=72) | [check_maximal_contact.py](spectral/checks/check_maximal_contact.py) | Real period, Taylor elimination, both crossing derivatives and the curvature polynomial | 0.9 s |
-| [IV.6.22–23](bsq_4_scattering_embedded.pdf#page=75) | [check_seventh_profile.py](spectral/checks/check_seventh_profile.py) | Contours, grids, Fourier windows, ninth coefficient and a moving ray at contact seven | 3 s |
-| [IV.6.24](bsq_4_scattering_embedded.pdf#page=77) | [check_real_curve_decay.py](spectral/checks/check_real_curve_decay.py) | Resolvent jump in odd orders, real Lamé divisor, fold and equal velocities | 0.6 s |
-| [IV.6.25](bsq_4_scattering_embedded.pdf#page=79) | [check_genus_four_maximal.py](spectral/checks/check_genus_four_maximal.py) | Interval certificate for contact eleven, separation, global velocity and period ratio | 14 s |
-| [IV.6.25](bsq_4_scattering_embedded.pdf#page=79) | [check_genus_four_operator.py](spectral/checks/check_genus_four_operator.py) | Divisor reconstruction against Weyl solutions, monodromy and Fourier eigenvalues | 3 s |
-| [IV.6.26](bsq_4_scattering_embedded.pdf#page=81) | [check_contact_ovals.py](spectral/checks/check_contact_ovals.py) | Parity with and without the pole condition, polynomial and elliptic cases | 0.4 s |
-| [IV.6.27, 6.29](bsq_4_scattering_embedded.pdf#page=82) | [check_contact_unfolding.py](spectral/checks/check_contact_unfolding.py) | Genus-two elliptic reduction, exact determinants, period variation and splitting | 3.4 s |
-| [IV.6.28–29](bsq_4_scattering_embedded.pdf#page=84) | [check_genus_four_unfolding.py](spectral/checks/check_genus_four_unfolding.py) | Genus-four interval determinants, moving branch points and sixfold root | 6.9 s |
-| [Genus-three period test](notes/review-391.md) | [check_gap_sensitivity.py](spectral/checks/check_gap_sensitivity.py) | Joint root solve, contour periods, windings and velocity jets (numerical) | 1.3 s |
-| [IV.6.30](bsq_4_scattering_embedded.pdf#page=86) | [check_gap_transfer.py](spectral/checks/check_gap_transfer.py) | Slit law against elliptic curves, genus-three curves of contact seven and their genus-two limit, equal periods, nondegeneracy in the flat model to genus eight (numerical) | 60 s |
-| [IV.6.31](bsq_4_scattering_embedded.pdf#page=87) | [check_slit_periods.py](spectral/checks/check_slit_periods.py) | Green period jump and rank for one symmetric pair and two independent slits | 0.6 s |
-| [II.4.6](bsq_2_floquet_three_point.pdf#page=26) | [check_rhombic_bands.py](spectral/checks/check_rhombic_bands.py) | Rhombic lattices: identities for the signs of the zeros, 24,000 random invariants, multipliers of the differential equation at both sides of every endpoint for twelve pairs | 3 s |
-| [Maximal contact](notes/even-genus-contact.md) | [check_even_genus_contact.py](spectral/checks/check_even_genus_contact.py) | Maximal contact from three glued half planes: count of gluings, variational solver for the periods, tests against the curves of genus two and four, fixed directions for genus 2, 4, 6, 8 (numerical) | 20 s |
-| [Contact six](notes/contact-six.md) | [check_contact_six.py](spectral/checks/check_contact_six.py) | Contact six in genus two: count of gluings with a free segment, flat model, algebraic curves with 30 digits, agreement of the two (numerical) | 19 s |
-| [II.4.6](bsq_2_floquet_three_point.pdf#page=26) | [check_rhombic_transition.py](spectral/checks/check_rhombic_transition.py) | Double root, direction of collapse and the exceptional case κ = g₂ = 0 | 0.3 s |
-| [Note](notes/cnoidal-dispersion.md) | [check_cnoidal_dispersion.py](spectral/checks/check_cnoidal_dispersion.py) | KdV linearized at a cnoidal wave: exact identity and discriminant, simplicity and curvature from Fourier matrices | 11 s |
-| [Cnoidal waves](notes/review-372.md) | [check_cnoidal_variance.py](spectral/checks/check_cnoidal_variance.py) | Exact variance and speed gap identities, quadrature for five nonconstant waves and the constant limit | 1.5 s |
-| [Note](notes/coercive-energies.md) | [check_coercive_energies.py](spectral/checks/check_coercive_energies.py) | Quadratic parts of the conserved quantities H_M of L_n: exact residues, L^(1/n) by symbol calculus, signs for n ≤ 12, conservation for n = 3, 4, 5, size of the remainder, averaged determinant for n = 3, 5, 7 | 4 s |
-| [Note](notes/determinant-obstruction.md) | [check_determinant_obstruction.py](spectral/checks/check_determinant_obstruction.py) | Signed moments of log determinant Hessians, complex spectral parameters and two-dimensional quadrature | 1.9 s |
-| [Scattering II](scattering_2_fourth_order.pdf) | [check_fourth_conversion.py](spectral/checks/check_fourth_conversion.py) | Four and six real frequencies, transfer, flux and transparent cells | 1.4 s |
-| [IV.5.2](bsq_4_scattering_embedded.pdf#page=36) | [check_wave_bounds.py](spectral/checks/check_wave_bounds.py) | Free spectral cutoffs and cancellation at zero energy | 0.6 s |
-| [V.5.10](bsq_5_recovery_nonuniqueness.pdf#page=60) | [check_two_ray_depth.py](spectral/checks/check_two_ray_depth.py) | Opposite endpoint estimates on free and smooth dyadic layers | 1.7 s |
-| [Recovery III](recovery_3_continuous.pdf) | [check_noisy_lower.py](spectral/checks/check_noisy_lower.py) | Optimal exponent, oscillatory shifts, orders 2–10 | 0.3 s |
-| [Recovery III](recovery_3_continuous.pdf) | [check_sign_gaps.py](spectral/checks/check_sign_gaps.py) | Sign products across gaps, root sums and four-cell integral equations | 0.3 s |
-| [Recovery III](recovery_3_continuous.pdf) | [check_continuous_parity.py](spectral/checks/check_continuous_parity.py) | KdV, orders 2–16, fourth-order boundary problem, offset cost, skew square and sampling nodes | 0.7 s |
+| [Christoffel I](papers/christoffel_1_oscillation.pdf) | [check_christoffel_oscillation.py](python/check_christoffel_oscillation.py) | Constants of the proofs, a two-stage example by a high-precision recurrence, growth at x = 1, gaps between zeros; writes the figure with `--figure` | 26 s |
+| [Christoffel II](papers/christoffel_2_local.pdf) | [check_christoffel_local.py](python/check_christoffel_local.py) | Kernel bounds, jumps, zero density, canonical and Schrödinger systems, shifted trials, [continuum counts and circle kernels](notes/christoffel-endpoints.md#16-finite-interval-counts-in-the-continuum-theorem). [Lean checks of §15](lean/Boussinesq/ChristoffelSampling.lean) run separately. | 4 s |
+| [Scattering I](papers/scattering_1_threshold_rank.pdf) | [check_threshold_rank.py](python/check_threshold_rank.py) | Density, ranks through five, moments and unequal resonant tails | 4.6 s |
+| [Scattering I](papers/scattering_1_threshold_rank.pdf) | [check_two_edges.py](python/check_two_edges.py) | Two regular terms from both edges against time evolution | 5.4 s |
+| [IV.6.2](papers/bsq_4_scattering_embedded.pdf#page=45) | [check_mixed_phases.py](python/check_mixed_phases.py) | Endpoint phase derivatives and Jacobians, exact | 0.6 s |
+| [IV.6.3](papers/bsq_4_scattering_embedded.pdf#page=47) | [check_periodic_conversion.py](python/check_periodic_conversion.py) | Bloch flux, reflection and packet growth for four p values | 2.4 s |
+| [IV.5.3](papers/bsq_4_scattering_embedded.pdf#page=38) | [check_decaying_waves.py](python/check_decaying_waves.py) | Bounded waves for algebraic tails, with a resonance and with an eigenvalue | 11 s |
+| [IV.5.3](papers/bsq_4_scattering_embedded.pdf#page=38) | [check_local_cancellation.py](python/check_local_cancellation.py) | One-sided limits of the energy density against the zero-energy Wronskian | 1.4 s |
+| [IV.5.4](papers/bsq_4_scattering_embedded.pdf#page=40) | [check_delayed_packets.py](python/check_delayed_packets.py) | Cutoff defect on exponential tails and two directions of eigenvalue variation | 1.8 s |
+| [IV.5.5](papers/bsq_4_scattering_embedded.pdf#page=42) | [check_moment_sharpness.py](python/check_moment_sharpness.py) | Separated bumps, limiting transmission, phase curvature and packet growth | 13.6 s |
+| [IV.6.4](papers/bsq_4_scattering_embedded.pdf#page=48) | [check_flat_dispersion.py](python/check_flat_dispersion.py) | Slower decay on a periodic background: exact band expansion, fifth-order phase, monodromy and packet rates | 4.5 s |
+| [IV.6.5](papers/bsq_4_scattering_embedded.pdf#page=50) | [check_cubic_sign.py](python/check_cubic_sign.py) | Central band against the positive formula, including the critical case | 0.9 s |
+| [IV.6.6](papers/bsq_4_scattering_embedded.pdf#page=51) | [check_periodic_decay.py](python/check_periodic_decay.py) | High Bloch waves, curvature, zone boundaries and free packets in orders 3, 5 and 7 | 0.4 s |
+| [IV.6.7](papers/bsq_4_scattering_embedded.pdf#page=53) | [check_arbitrary_flatness.py](python/check_arbitrary_flatness.py) | Bands with prescribed contact: averaged momentum, two cosine examples, packet rate | 13 s |
+| [IV.6.7](papers/bsq_4_scattering_embedded.pdf#page=53) | [check_contact_jets.py](python/check_contact_jets.py) | Rational weights giving both signs of the final derivative for contact orders 3 to 10 | 1.8 s |
+| [IV.6.8](papers/bsq_4_scattering_embedded.pdf#page=54) | [check_uniform_dispersion.py](python/check_uniform_dispersion.py) | Shifted multipliers, flux and phase cancellation across 10,000 cells in orders 3, 5 and 7 | 1.8 s |
+| [IV.6.9](papers/bsq_4_scattering_embedded.pdf#page=58) | [check_contact_size.py](python/check_contact_size.py) | Modified jets against Fourier slopes and the multiplicity of tangent determinant zeros | 0.7 s |
+| [IV.6.10](papers/bsq_4_scattering_embedded.pdf#page=59) | [check_contact_genus.py](python/check_contact_genus.py) | Exact genus-one Wronskian, elliptic energies and velocities against Fourier matrices | 4.5 s |
+| [IV.6.11](papers/bsq_4_scattering_embedded.pdf#page=61) | [check_genus_four_contact.py](python/check_genus_four_contact.py) | Quintic limit, five closed double points, discriminant winding and two-pole scan | 42 s |
+| [IV.6.11](papers/bsq_4_scattering_embedded.pdf#page=61) | [check_contact_branching.py](python/check_contact_branching.py) | Exact Jacobian and splitting of eight branch values at two scales | 0.8 s |
+| [IV.6.12](papers/bsq_4_scattering_embedded.pdf#page=63) | [check_global_contact.py](python/check_global_contact.py) | Curvature across three momentum scales, eigenvector derivatives and monodromy for the tuned and detuned families | 1.5 s |
+| [IV.6.13](papers/bsq_4_scattering_embedded.pdf#page=65) | [check_quartic_contact.py](python/check_quartic_contact.py) | Exact tuning, curvature and branch values, four complex mode pairs and monodromy in genus two | 2.2 s |
+| [IV.6.14](papers/bsq_4_scattering_embedded.pdf#page=67) | [check_contact_folding.py](python/check_contact_folding.py) | Odd period multiples, exact discriminants and opening zero to four crossings in a finite Fourier section | 1.3 s |
+| [IV.6.15](papers/bsq_4_scattering_embedded.pdf#page=68) | [check_quartic_intervals.py](python/check_quartic_intervals.py) | Crossing signs and discriminants, interval counts through genus 50 and channel counts by monodromy | 1.8 s |
+| [IV.6.16–17](papers/bsq_4_scattering_embedded.pdf#page=68) | [check_two_pole_certificate.py](python/check_two_pole_certificate.py) | Independent binomial bound, symmetry and the 526 positive coefficients in a rational polynomial ring | 0.6 s |
+| [IV.6.17](papers/bsq_4_scattering_embedded.pdf#page=69) | [check_two_pole_contact.py](python/check_two_pole_contact.py) | Rectangular pairs, velocity, curvature, pole signs, sextic and four Fourier comparisons | 9 s |
+| [IV.6.18](papers/bsq_4_scattering_embedded.pdf#page=70) | [check_rhombic_jets.py](python/check_rhombic_jets.py) | Taylor coefficients at the second infinity and a contraction with rigorous bounds on the series tails | 0.5 s |
+| [IV.6.18](papers/bsq_4_scattering_embedded.pdf#page=70) | [check_rhombic_contact.py](python/check_rhombic_contact.py) | Sextic test by interval arithmetic and a numerical comparison with the differential operator | 3 s |
+| [IV.6.19–21](papers/bsq_4_scattering_embedded.pdf#page=72) | [check_maximal_contact.py](python/check_maximal_contact.py) | Real period, Taylor elimination, both crossing derivatives and the curvature polynomial | 0.9 s |
+| [IV.6.22–23](papers/bsq_4_scattering_embedded.pdf#page=75) | [check_seventh_profile.py](python/check_seventh_profile.py) | Contours, grids, Fourier windows, ninth coefficient and a moving ray at contact seven | 3 s |
+| [IV.6.24](papers/bsq_4_scattering_embedded.pdf#page=77) | [check_real_curve_decay.py](python/check_real_curve_decay.py) | Resolvent jump in odd orders, real Lamé divisor, fold and equal velocities | 0.6 s |
+| [IV.6.25](papers/bsq_4_scattering_embedded.pdf#page=79) | [check_genus_four_maximal.py](python/check_genus_four_maximal.py) | Interval certificate for contact eleven, separation, global velocity and period ratio | 14 s |
+| [IV.6.25](papers/bsq_4_scattering_embedded.pdf#page=79) | [check_genus_four_operator.py](python/check_genus_four_operator.py) | Divisor reconstruction against Weyl solutions, monodromy and Fourier eigenvalues | 3 s |
+| [IV.6.26](papers/bsq_4_scattering_embedded.pdf#page=81) | [check_contact_ovals.py](python/check_contact_ovals.py) | Parity with and without the pole condition, polynomial and elliptic cases | 0.4 s |
+| [IV.6.27, 6.29](papers/bsq_4_scattering_embedded.pdf#page=82) | [check_contact_unfolding.py](python/check_contact_unfolding.py) | Genus-two elliptic reduction, exact determinants, period variation and splitting | 3.4 s |
+| [IV.6.28–29](papers/bsq_4_scattering_embedded.pdf#page=84) | [check_genus_four_unfolding.py](python/check_genus_four_unfolding.py) | Genus-four interval determinants, moving branch points and sixfold root | 6.9 s |
+| [Genus-three period test](notes/review-391.md) | [check_gap_sensitivity.py](python/check_gap_sensitivity.py) | Joint root solve, contour periods, windings and velocity jets (numerical) | 1.3 s |
+| [IV.6.30](papers/bsq_4_scattering_embedded.pdf#page=86) | [check_gap_transfer.py](python/check_gap_transfer.py) | Slit law against elliptic curves, genus-three curves of contact seven and their genus-two limit, equal periods, nondegeneracy in the flat model to genus eight (numerical) | 60 s |
+| [IV.6.31](papers/bsq_4_scattering_embedded.pdf#page=87) | [check_slit_periods.py](python/check_slit_periods.py) | Green period jump and rank for one symmetric pair and two independent slits | 0.6 s |
+| [II.4.6](papers/bsq_2_floquet_three_point.pdf#page=26) | [check_rhombic_bands.py](python/check_rhombic_bands.py) | Rhombic lattices: identities for the signs of the zeros, 24,000 random invariants, multipliers of the differential equation at both sides of every endpoint for twelve pairs | 3 s |
+| [Maximal contact](notes/even-genus-contact.md) | [check_even_genus_contact.py](python/check_even_genus_contact.py) | Maximal contact from three glued half planes: count of gluings, variational solver for the periods, tests against the curves of genus two and four, fixed directions for genus 2, 4, 6, 8 (numerical) | 20 s |
+| [Contact six](notes/contact-six.md) | [check_contact_six.py](python/check_contact_six.py) | Contact six in genus two: count of gluings with a free segment, flat model, algebraic curves with 30 digits, agreement of the two (numerical) | 19 s |
+| [II.4.6](papers/bsq_2_floquet_three_point.pdf#page=26) | [check_rhombic_transition.py](python/check_rhombic_transition.py) | Double root, direction of collapse and the exceptional case κ = g₂ = 0 | 0.3 s |
+| [Note](notes/cnoidal-dispersion.md) | [check_cnoidal_dispersion.py](python/check_cnoidal_dispersion.py) | KdV linearized at a cnoidal wave: exact identity and discriminant, simplicity and curvature from Fourier matrices | 11 s |
+| [Cnoidal waves](notes/review-372.md) | [check_cnoidal_variance.py](python/check_cnoidal_variance.py) | Exact variance and speed gap identities, quadrature for five nonconstant waves and the constant limit | 1.5 s |
+| [Note](notes/coercive-energies.md) | [check_coercive_energies.py](python/check_coercive_energies.py) | Quadratic parts of the conserved quantities H_M of L_n: exact residues, L^(1/n) by symbol calculus, signs for n ≤ 12, conservation for n = 3, 4, 5, size of the remainder, averaged determinant for n = 3, 5, 7 | 4 s |
+| [Note](notes/determinant-obstruction.md) | [check_determinant_obstruction.py](python/check_determinant_obstruction.py) | Signed moments of log determinant Hessians, complex spectral parameters and two-dimensional quadrature | 1.9 s |
+| [Scattering II](papers/scattering_2_fourth_order.pdf) | [check_fourth_conversion.py](python/check_fourth_conversion.py) | Four and six real frequencies, transfer, flux and transparent cells | 1.4 s |
+| [IV.5.2](papers/bsq_4_scattering_embedded.pdf#page=36) | [check_wave_bounds.py](python/check_wave_bounds.py) | Free spectral cutoffs and cancellation at zero energy | 0.6 s |
+| [V.5.10](papers/bsq_5_recovery_nonuniqueness.pdf#page=60) | [check_two_ray_depth.py](python/check_two_ray_depth.py) | Opposite endpoint estimates on free and smooth dyadic layers | 1.7 s |
+| [Recovery III](papers/recovery_3_continuous.pdf) | [check_noisy_lower.py](python/check_noisy_lower.py) | Optimal exponent, oscillatory shifts, orders 2–10 | 0.3 s |
+| [Recovery III](papers/recovery_3_continuous.pdf) | [check_sign_gaps.py](python/check_sign_gaps.py) | Sign products across gaps, root sums and four-cell integral equations | 0.3 s |
+| [Recovery III](papers/recovery_3_continuous.pdf) | [check_continuous_parity.py](python/check_continuous_parity.py) | KdV, orders 2–16, fourth-order boundary problem, offset cost, skew square and sampling nodes | 0.7 s |
 
-Every formula in the papers is tested by a script in `checks/` or `spectral/checks/`, or [notes/checks.md](notes/checks.md) says that it is not. The tests support the proofs and do not replace them.
+The [Julia transfer library and timings](notes/julia-transfer.md) cover six fifth-order checks. Run `python tools/run_checks.py --julia` for all six. They took 30.7 seconds in total on 31 December, compared with 2482.3 seconds summed over the earlier Python records. Julia needs only its standard library. The default Python path and Julia path keep separate pass records.
+
+Every formula in the papers is tested by a script in `python/`, or [notes/checks.md](notes/checks.md) says that it is not. The tests support the proofs and do not replace them.
 
 ```
 uv sync                                       # Python environment with the locked versions
 uv run python tools/run_checks.py --skip-slow # all but the slowest scripts
 uv run python tools/run_checks.py hull strip  # scripts whose names contain these words
 uv run python tools/run_checks.py --stale     # scripts changed since they last passed
-cd spectral/checks && uv run python lax3.py   # one script, from its own folder
+cd python && uv run python lax3.py   # one script, from its own folder
 ```
 
 If the folder is synchronized by iCloud, first set `export UV_PROJECT_ENVIRONMENT=.venv.nosync`. `pyproject.toml` and `uv.lock` are one folder up and serve every project in math-ai. `uv sync` removes packages the lock file does not list, so add packages with `uv add`.
@@ -139,4 +158,4 @@ If the folder is synchronized by iCloud, first set `export UV_PROJECT_ENVIRONMEN
 | [research-kit](../research-kit/README.md) | theorem search, Lean checker, text from PostScript, Sage and Julia, shared with other projects ([what moved](notes/shared-tools.md)) |
 | `tools/tex2html.py`, `tools/page_shots.py` | HTML versions, page images on Windows |
 
-Papers by other authors are kept in `literature/` on the main Mac and are not in the repository.
+Papers by other authors are kept in `references/` on the main Mac and are not in the repository.

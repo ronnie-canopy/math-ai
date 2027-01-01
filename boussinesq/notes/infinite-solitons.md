@@ -46,7 +46,7 @@ where $\delta_E$ is the distance of $e_E$ from the closed span of the other expo
 
 ## Check
 
-[check_infinite_solitons.py](../spectral/checks/check_infinite_solitons.py), 11 seconds: the variance formula against the closed soliton ($5\cdot10^{-15}$) and against the second derivative of $\log\det$ for three pairs ($2\cdot10^{-15}$); the evolution equation for two pairs, relative residual $4\cdot10^{-60}$; $\kappa_j=0.7^j$ with up to 12 pairs and constants spread over 16 decades: total mass right to $10^{-5}$ relative, $q_1$ within the bounds, and $L^1$ distances of successive truncations 14.8, 14.2, 1.4. The first two are large because added solitons shift the others. The infinite limit itself is not computed.
+[check_infinite_solitons.py](../python/check_infinite_solitons.py), 11 seconds: the variance formula against the closed soliton ($5\cdot10^{-15}$) and against the second derivative of $\log\det$ for three pairs ($2\cdot10^{-15}$); the evolution equation for two pairs, relative residual $4\cdot10^{-60}$; $\kappa_j=0.7^j$ with up to 12 pairs and constants spread over 16 decades: total mass right to $10^{-5}$ relative, $q_1$ within the bounds, and $L^1$ distances of successive truncations 14.8, 14.2, 1.4. The first two are large because added solitons shift the others. The infinite limit itself is not computed.
 
 ## Open
 

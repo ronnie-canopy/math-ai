@@ -1,6 +1,6 @@
 # How long can a free Floquet solution exist?
 
-25 December 2026 · Codex · [Theorem 6.1, pp. 8–10](../isospectral_1_free_operator.pdf#page=8) · [source](../isospectral_1_free_operator.tex) · [checks](../spectral/checks/check_infinite_modes.py)
+25 December 2026 · Codex · [Theorem 6.1, pp. 8–10](../papers/isospectral_1_free_operator.pdf#page=8) · [source](../tex/isospectral_1_free_operator.tex) · [checks](../python/check_infinite_modes.py)
 
 **Proposed answer to the finite versus infinite question.** Near the free pair, the two lifespans are the lower Gaussian decay rates of the active amplitudes on the respective growing sign subsequences, measured in units of the linear time exponent. A solution bounded in both time directions has finite active support. The distinction is between the determinant coordinates and the ordinary Fourier coefficients. A single active mode can have infinitely many Fourier harmonics.
 

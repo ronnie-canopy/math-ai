@@ -75,7 +75,7 @@ Let $c_j$ be equal to $c$ on $(-w,w)$ and to zero elsewhere, and $E=1$. $H$ comm
 \[
  \operatorname{Im}\bigl(D^{-1}e^{w(A_1+c\,\mathsf C)}Va\bigr)=0,\qquad D=\operatorname{diag}(i^l),\quad a\in\mathbb C^k .
 \]
-With one real component of $a$ fixed these are $n$ real equations for $n$ real unknowns. The [script](../spectral/checks/check_single_coefficient.py) proves by a Krawczyk test in ball arithmetic that solutions exist for all $j$ from $1$ to $n-2$, $n=5,7,9$, with an invertible Jacobian.
+With one real component of $a$ fixed these are $n$ real equations for $n$ real unknowns. The [script](../python/check_single_coefficient.py) proves by a Krawczyk test in ball arithmetic that solutions exist for all $j$ from $1$ to $n-2$, $n=5,7,9$, with an invertible Jacobian.
 
 | $n$ | $j$ | $w$ | $c$ | $n$ | $j$ | $w$ | $c$ |
 |---|---|---|---|---|---|---|---|
@@ -92,6 +92,6 @@ With one real component of $a$ fixed these are $n$ real equations for $n$ real u
 
 ## Checks
 
-[check_single_coefficient.py](../spectral/checks/check_single_coefficient.py) (6 s): symbol, entries and differences for $n\le11$ (Lemma 1), the 15 certified steps, the control that $r_0$ alone has none on a grid for $n=3,5,7$, a smooth profile for $n=5$, $j=2$ with an independent integrator, and the commutators, weights and the sign in (b)–(f) for $n\le13$. The passage to limits, the averaging argument in (e) and the joining are not tested. See the [referee report](single-symbol-review.md) for the plane correction and the cone argument.
+[check_single_coefficient.py](../python/check_single_coefficient.py) (6 s): symbol, entries and differences for $n\le11$ (Lemma 1), the 15 certified steps, the control that $r_0$ alone has none on a grid for $n=3,5,7$, a smooth profile for $n=5$, $j=2$ with an independent integrator, and the commutators, weights and the sign in (b)–(f) for $n\le13$. The passage to limits, the averaging argument in (e) and the joining are not tested. See the [referee report](single-symbol-review.md) for the plane correction and the cone argument.
 
 Unverified: priority. The proof depends on IX.5.6(i), reviewed under #201, and through it on the flag theorem cited there.

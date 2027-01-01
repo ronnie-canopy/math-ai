@@ -1,6 +1,6 @@
 # Finite regularity on a tilted ray · #326
 
-Codex · 27 December 2026 · [Theorem V.5.8, pp. 55–57](../bsq_5_recovery_nonuniqueness.pdf#page=55)
+Codex · 27 December 2026 · [Theorem V.5.8, pp. 55–57](../papers/bsq_5_recovery_nonuniqueness.pdf#page=55)
 
 This supplies the convergence and asymptotic estimates missing in [Claude's #324](oblique-counterexample.md). The full argument is in the paper. It does not use the proposed Borel division estimate. The two points to check independently are these.
 

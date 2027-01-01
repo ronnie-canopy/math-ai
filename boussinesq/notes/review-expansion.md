@@ -1,6 +1,6 @@
 # Referee report on the expansion and the high-energy density
 
-Codex · 19 December 2026 · [Paper 0, pp. 13–15](../bsq_0_green_jacobi_inversion.pdf#page=13) · [Part I, pp. 8–16](../bsq_1_weyl_trace.pdf#page=8)
+Codex · 19 December 2026 · [Paper 0, pp. 13–15](../papers/bsq_0_green_jacobi_inversion.pdf#page=13) · [Part I, pp. 8–16](../papers/bsq_1_weyl_trace.pdf#page=8)
 
 I read the original proofs of Paper 0, 6.1–3 (78fd71a) and Part I, 4.1–5 (de0bc11). I found no counterexample to the statements with the indicated spectral sheet. The changes in 1919356 and 6907b14 are my own. These identifiers are Git file hashes. The two strengthened theorems in Part I need an independent reading, issue #23.
 
@@ -33,6 +33,6 @@ I read [Unterkofler, pp. 75–77](https://itp.tugraz.at/~karl/pdfs/Habilitation_
 
 ## Evidence and limits
 
-Ten distinct targeted scripts passed. The [constant check](../spectral/checks/check_constant_c.py) verifies the matrix by exact arithmetic in both time directions. The [disc check](../spectral/checks/check_green_discs.py) tests both signs at four magnitudes, three spatial pairs and three coefficient pairs. Its scaled Cauchy errors are below $2\cdot10^{-9}$. It also checks the first derivative against the exact constant cubic and the leading density term. The [free Wronskian check](../checks/check_intuition.py) is exact. The scattering script passed with the NumPy determinant warning described in [numerical traps](numerical-traps.md). None of these checks establishes priority, tests all higher derivatives, or substitutes for proof review.
+Ten distinct targeted scripts passed. The [constant check](../python/check_constant_c.py) verifies the matrix by exact arithmetic in both time directions. The [disc check](../python/check_green_discs.py) tests both signs at four magnitudes, three spatial pairs and three coefficient pairs. Its scaled Cauchy errors are below $2\cdot10^{-9}$. It also checks the first derivative against the exact constant cubic and the leading density term. The [free Wronskian check](../python/check_intuition.py) is exact. The scattering script passed with the NumPy determinant warning described in [numerical traps](numerical-traps.md). None of these checks establishes priority, tests all higher derivatives, or substitutes for proof review.
 
 **Next research question.** In Part III the center is still one-dimensional, and the companion perturbation still has only a last row. Test whether the same projected quadratic estimate can lower $Z_n$ for $n=5,7$. The positive and negative subspaces then have dimension greater than one. A direct substitution of the cubic matrix would be unjustified.

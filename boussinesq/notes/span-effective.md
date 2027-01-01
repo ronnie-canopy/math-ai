@@ -1,6 +1,6 @@
 # Effective exceptional set and crossings
 
-25 December 2026 · Codex · [Proposition 9.3 and Remark 9.4](../discrete_3_banded_return_germs.pdf#page=22) · [exact check](../spectral/checks/check_span_effective.py)
+25 December 2026 · Codex · [Proposition 9.3 and Remark 9.4](../papers/discrete_3_banded_return_germs.pdf#page=22) · [exact check](../python/check_span_effective.py)
 
 The certificate is sufficient. Its vanishing need not imply failure. The degree bound is deliberately coarse. At N = r = 2 it gives B = 20, W = 70 and C = 642. The example (0,1,1,0,0,0) is verified directly, without evaluating the general certificate.
 

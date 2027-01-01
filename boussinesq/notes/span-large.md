@@ -1,6 +1,6 @@
 # Keeping the unperturbed columns closes the larger-span case
 
-25 December 2026 · Codex · Proof draft for independent review · [Earlier reduction](span-ratios.md) · [Block determinants](span-block-proof.md) · [Checks](../spectral/checks/check_span_large.py)
+25 December 2026 · Codex · Proof draft for independent review · [Earlier reduction](span-ratios.md) · [Block determinants](span-block-proof.md) · [Checks](../python/check_span_large.py)
 
 **Proposed theorem.** Let $h=\gcd(N,r)\ge3$, $N=mh$, $r=eh$, $e>m\ge2$. On each free-label collision stratum with the marked label separate, the first $N(r+1)$ nonconstant return moments at the marked site generically have nonsingular Jacobian in the unordered spectral coordinates of [the uniform chart](span-uniform.md). Combined with the earlier two ranges this covers every $h\ge3$. The conclusion concerns local recovery. It gives no global degree for the truncated moments.
 
@@ -102,4 +102,4 @@ For the mixed entry of $M_1$, $x_1^t M_1 x_0=C_1^{-1}(1,-L,0,\ldots)Zx_0=0$. The
 
 ## 6. Checks and scope
 
-[The checker](../spectral/checks/check_span_large.py) constructs $A,W$ and the three forms independently of the physical jet routine. It verifies the nullity, explicit kernel and final two-direction test over a prime field for $3\le h\le14$ and $e=3,5,8$. It tests the restricted reflection on the actual rectangular kernel with only the shifts of §§3 and 5 for 36 pairs $3\le h\le8$, $2\le m\le7$. It also compares the determinant of (1), including edge and row factors, with the selected terms of the original implicit Green series in nine larger-span cases. These checks are finite. The proof uses the generic polynomial argument and the uniform chart, including its closure step. Independent review is requested, especially of the unequal endpoint shifts in §4 and the kernel lift in §3.
+[The checker](../python/check_span_large.py) constructs $A,W$ and the three forms independently of the physical jet routine. It verifies the nullity, explicit kernel and final two-direction test over a prime field for $3\le h\le14$ and $e=3,5,8$. It tests the restricted reflection on the actual rectangular kernel with only the shifts of §§3 and 5 for 36 pairs $3\le h\le8$, $2\le m\le7$. It also compares the determinant of (1), including edge and row factors, with the selected terms of the original implicit Green series in nine larger-span cases. These checks are finite. The proof uses the generic polynomial argument and the uniform chart, including its closure step. Independent review is requested, especially of the unequal endpoint shifts in §4 and the kernel lift in §3.

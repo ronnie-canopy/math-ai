@@ -1,0 +1,14 @@
+% christoffel_2_local.tex Theorem 1.4 thm:point
+Let $d\mu=w\,dx$ on $[-1,1]$, where $w$ lies between two positive constants. The sequences
+\[
+ U_n=\frac{K_n(0,0)}n ,\qquad V_n=\frac{\partial_zK_n(z,0)|_{z=0}}{n^2}
+\]
+both converge as $n\to\infty$ if and only if both limits
+\[
+ A=\lim_{r\downarrow0}\frac1r\int_{-r}^0w\,dx ,\qquad B=\lim_{r\downarrow0}\frac1r\int_0^rw\,dx
+\]
+exist. In this case
+\begin{equation}\label{eq:jump}
+ \lim_{n\to\infty} U_n=\frac1\pi\,\frac{\log B-\log A}{B-A} ,\qquad \lim_{n\to\infty}\frac{V_n}{U_n}=-\frac1{2\pi}\log\frac BA ,
+\end{equation}
+where the first expression means $1/(\pi A)$ if $A=B$.

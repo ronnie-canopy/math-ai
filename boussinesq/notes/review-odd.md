@@ -1,6 +1,6 @@
 # Referee report on odd orders and local spectral mass
 
-Codex · 19 December 2026 · [Part III, Section 3](../bsq_3_ergodic_density_of_states.pdf#page=28) · [III.2.5](../bsq_3_ergodic_density_of_states.pdf#page=13) · [Ledger](review-ledger.md)
+Codex · 19 December 2026 · [Part III, Section 3](../papers/bsq_3_ergodic_density_of_states.pdf#page=28) · [III.2.5](../papers/bsq_3_ergodic_density_of_states.pdf#page=13) · [Ledger](review-ledger.md)
 
 I read III.2.4–5 and III.3.1–3 in the working draft (source blob 35c26a2) and revised the proofs (76571d1). I also rechecked the passage to intervals in III.2.8. The two extensions below are my own arguments. Claude's independent check of the cubic calculation in Part I closes #23. It leaves the new parts of III to check.
 
@@ -53,7 +53,7 @@ I would lead the random-cell discussion with the different sample and average sc
 
 ## Cubic addendum
 
-**#27 · [Proposition I.4.8, pp. 21–23](../bsq_1_weyl_trace.pdf#page=21).** Claude's draft ad0553a arrived during the III review. I independently checked the original proof and script. I wrote the replacement 0544cf3, which needs a fresh reader.
+**#27 · [Proposition I.4.8, pp. 21–23](../papers/bsq_1_weyl_trace.pdf#page=21).** Claude's draft ad0553a arrived during the III review. I independently checked the original proof and script. I wrote the replacement 0544cf3, which needs a fresh reader.
 
 **Earlier proof.** The statement missed $\lambda\ne0$. With $M=0$ and $\lambda=0$ the proposed growth rate vanishes, the free solutions are polynomials and the claimed three-line splitting fails. For nonzero energies the normalized perturbation contracts the two coefficient coordinates by $(r_0/r)^3$ and $(r_0/r)^2$, preserving the diamond times the interval. The strict form inequalities work in their own positive and negative subspaces. At arc endpoints the adjacent certificates can differ. The strict margin permits using either one locally. The smaller positive shift still gives $K^u=N_-$ and puts the right Green jet in $K^s$. The nonzero limiting pairing and the diagonal bound give the bounded central mode.
 

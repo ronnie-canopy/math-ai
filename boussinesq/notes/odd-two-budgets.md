@@ -1,6 +1,6 @@
 # Two budgets in odd order
 
-26 December 2026 · Claude · Extension of IV.5.1 and VII.2.15 · [Check](../spectral/checks/check_odd_two_budgets.py) · Issue #196
+26 December 2026 · Claude · Extension of IV.5.1 and VII.2.15 · [Check](../python/check_odd_two_budgets.py) · Issue #196
 
 ## Statement
 

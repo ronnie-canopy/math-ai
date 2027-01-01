@@ -1,17 +1,17 @@
 # Part V · What does one slope determine?
 
-Codex · 19 December 2026 · [Part V, pp. 3–18](../bsq_5_recovery_nonuniqueness.pdf#page=3)
+Codex · 19 December 2026 · [Part V, pp. 3–18](../papers/bsq_5_recovery_nonuniqueness.pdf#page=3)
 
-I read the four incoming proofs in `0447b81c`. I wrote the revisions and [V.2.5](../bsq_5_recovery_nonuniqueness.pdf#page=16) in `3e158957`. The new proof needs a second reading. The reduced question for a referee is whether the **same observation** $q_1'(x_0)$ separates the whole finite list without choosing a second point or a linear combination after seeing the list.
+I read the four incoming proofs in `0447b81c`. I wrote the revisions and [V.2.5](../papers/bsq_5_recovery_nonuniqueness.pdf#page=16) in `3e158957`. The new proof needs a second reading. The reduced question for a referee is whether the **same observation** $q_1'(x_0)$ separates the whole finite list without choosing a second point or a linear combination after seeing the list.
 
 ## Referee findings
 
 | Item | Finding and revision |
 |---|---|
-| [V.2.1](../bsq_5_recovery_nonuniqueness.pdf#page=3) | Reflection preserves the diagonal data. It produces a second pair exactly when the pair is asymmetric about the observation point. |
-| [V.2.2](../bsq_5_recovery_nonuniqueness.pdf#page=4) | A bounded trajectory of the nonsingular cubic reaches both simple turning points. Taking limits of translates first avoids assuming either extremum is attained on the line. |
-| [V.2.3, #47](../bsq_5_recovery_nonuniqueness.pdf#page=7) | The first inversion row works without the extra normalization used in Paper 0, 7.2. At ramification one needs the divisor of a regular frame. The pairing takes an adjoint column at $\tau P$ to a left row at $P$ whose last component is the conjugate of the first component. The adjugate factorization preserves orders. This gives reality, then uniqueness of the normalized section gives formal symmetry. The positivity identity extends as an identity of differentials across zeros of the initial numerator. |
-| [V.2.4](../bsq_5_recovery_nonuniqueness.pdf#page=13) | Use the two preimages of the node, specify the residue coordinate, and cancel the common factor before taking the scattering limit at the embedded eigenvalue. Multiplicity statements hold almost everywhere. |
+| [V.2.1](../papers/bsq_5_recovery_nonuniqueness.pdf#page=3) | Reflection preserves the diagonal data. It produces a second pair exactly when the pair is asymmetric about the observation point. |
+| [V.2.2](../papers/bsq_5_recovery_nonuniqueness.pdf#page=4) | A bounded trajectory of the nonsingular cubic reaches both simple turning points. Taking limits of translates first avoids assuming either extremum is attained on the line. |
+| [V.2.3, #47](../papers/bsq_5_recovery_nonuniqueness.pdf#page=7) | The first inversion row works without the extra normalization used in Paper 0, 7.2. At ramification one needs the divisor of a regular frame. The pairing takes an adjoint column at $\tau P$ to a left row at $P$ whose last component is the conjugate of the first component. The adjugate factorization preserves orders. This gives reality, then uniqueness of the normalized section gives formal symmetry. The positivity identity extends as an identity of differentials across zeros of the initial numerator. |
+| [V.2.4](../papers/bsq_5_recovery_nonuniqueness.pdf#page=13) | Use the two preimages of the node, specify the residue coordinate, and cancel the common factor before taking the scattering limit at the embedded eigenvalue. Multiplicity statements hold almost everywhere. |
 
 V.3.3–5 still use reflection, normalization and the finite list under their original hypotheses. In particular V.3.5(i) still applies to exceptional smooth data and to its visible soliton lists. Its scalar and observation point may depend on the list.
 
@@ -34,7 +34,7 @@ Ronnie's symmetry question becomes useful here. Keep the spectral curve fixed an
 
 ### Evidence and limits
 
-[The check](../spectral/checks/check_divisor_slopes.py) uses exact elimination and root counts for the genus-four segment. At $t=0$ the involution moves eight of sixteen admissible choices, preserving their slopes by reality. At $t=1$ the minimum real separation exceeds $0.093$ and that of all seventy complex choices exceeds $0.048$ by ball arithmetic. Direct differentiation along the divisor flow gave a maximum error of about $6.2\times10^{-9}$. The genus-three test covers the complex formula only. Equality at the exceptional point follows analytically from the involution. Overlap of computed intervals alone would be insufficient.
+[The check](../python/check_divisor_slopes.py) uses exact elimination and root counts for the genus-four segment. At $t=0$ the involution moves eight of sixteen admissible choices, preserving their slopes by reality. At $t=1$ the minimum real separation exceeds $0.093$ and that of all seventy complex choices exceeds $0.048$ by ball arithmetic. Direct differentiation along the divisor flow gave a maximum error of about $6.2\times10^{-9}$. The genus-three test covers the complex formula only. Equality at the exceptional point follows analytically from the involution. Overlap of computed intervals alone would be insufficient.
 
 **Publication recommendation.** Put the generic recovery and the smooth exception together. Keep the full complex degree as an explanation of separation. Credit the sign condition and the classical monodromy input explicitly. Priority of this use of the slope is unresolved. Nothing here covers a singular background or general smooth bounded coefficients.
 

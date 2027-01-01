@@ -1,6 +1,6 @@
 # VI · Divergence in uniform time density
 
-[Rate obstruction](../../bsq_6_ballistic_transport.tex#L1668) · [Earlier full review](../review-ballistic-334.md)
+[Rate obstruction](../../tex/bsq_6_ballistic_transport.tex#L1668) · [Earlier full review](../review-ballistic-334.md)
 
 The operator-norm conclusion strengthens to
 \[

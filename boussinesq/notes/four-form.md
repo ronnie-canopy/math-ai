@@ -2,7 +2,7 @@
 
 24 December 2026 · Codex · #126 · Proof draft for independent review
 
-**Proposed theorem.** In the setting of [Part I](../bsq_1_weyl_trace.tex) (`thm:acmult`), with real bounded $q_1,q_{1,x},p$, let
+**Proposed theorem.** In the setting of [Part I](../tex/bsq_1_weyl_trace.tex) (`thm:acmult`), with real bounded $q_1,q_{1,x},p$, let
 \[
  H=i\partial^3+iq_1\partial+\tfrac i2 q_{1,x}-p,
  \qquad m=\inf\sigma(-4\partial^2-q_1)\ge0.
@@ -83,7 +83,7 @@ Then $Hu=0$. For any $c>0$ choose $a>0$ by $ca(a+1)=8$. With $D=\partial+a\tanh 
 \]
 The constant is the exact spectral bottom since $Ds^a=0$. At $c=4,b=0$ the zero eigenvalue realizes the endpoint exception. For **every** $c>4$, $a<1$ and we may take $b\ne0$ small enough to keep the bottom strictly positive. This gives a nonconstant $p$ and an embedded eigenvalue despite the strict comparison gap at $c$. It disproves extension of the strict pure absolute continuity assertion to any larger coefficient.
 
-The [check](../spectral/checks/check_four_form.py) verifies (1), the analytic family and the factorization symbolically, and independently integrates a sign-changing second-order equation and the cubic to compare the square solution on a finite interval. It does not test limiting absorption or uniqueness.
+The [check](../python/check_four_form.py) verifies (1), the analytic family and the factorization symbolically, and independently integrates a sign-changing second-order equation and the cubic to compare the square solution on a finite interval. It does not test limiting absorption or uniqueness.
 
 ## 6. Exact collision test and a stationary consequence
 

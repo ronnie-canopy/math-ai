@@ -1,6 +1,6 @@
 # Singular Jacobi inversion and Boussinesq flows without moving roots
 
-Proposed supplement to [Paper 0](../bsq_0_green_jacobi_inversion.tex), §§4, 7 and 12. Author proof, 24 December 2026. Independent review and priority open.
+Proposed supplement to [Paper 0](../tex/bsq_0_green_jacobi_inversion.tex), §§4, 7 and 12. Author proof, 24 December 2026. Independent review and priority open.
 
 The normalization in Proposition 4.5 computes a differential correctly. It does not assign the missing multiplicities separately to the two inversion problems when the Green numerator vanishes at a singularity. Keep the ideals on the original curve. Their colengths do assign those multiplicities, and their equations can be differentiated without following branches.
 
@@ -100,6 +100,6 @@ Use the cancelled expression $b/x=-12(x^2+2t)/\tau$ at $x=0$. The singular point
 
 ## Checks and comparison
 
-[Exact check](../checks/check_singular_inversion.py). Free cusps in coprime orders $2\le p\le7$, $2\le m\le9$ use independent Gröbner counts. For $p=3,m=5$ dress with kernel spanned by $x,x^4+12t x^2+12t^2+1$. At $(x,t)=(2,1)$ the check obtains the two cusp lengths from determinants and compares both velocities on all three generators with differentiation of the dressing matrix. It solves for each multiplier from semigroup membership alone. The multiplier agrees with the dressed logarithmic derivative. Both PDE identities and the second wave equation are checked symbolically in $x,t$. General commutativity and arbitrary coefficient rings depend on the proof.
+[Exact check](../python/check_singular_inversion.py). Free cusps in coprime orders $2\le p\le7$, $2\le m\le9$ use independent Gröbner counts. For $p=3,m=5$ dress with kernel spanned by $x,x^4+12t x^2+12t^2+1$. At $(x,t)=(2,1)$ the check obtains the two cusp lengths from determinants and compares both velocities on all three generators with differentiation of the dressing matrix. It solves for each multiplier from semigroup membership alone. The multiplier agrees with the dressed logarithmic derivative. Both PDE identities and the second wave equation are checked symbolically in $x,t$. General commutativity and arbitrary coefficient rings depend on the proof.
 
 Atsushi Nakayashiki, [Vertex Operators of the KP hierarchy and Singular Algebraic Curves](https://arxiv.org/pdf/2309.08850), introduction, uses rank-one torsion-free sheaves for singular curves produced by vertex operators. [On Algebraic Theta Divisors and Rational Solutions of the KP Equation](https://arxiv.org/abs/2112.03147), abstract, relates polynomial theta functions to KP tau functions. [Singular fiber of the Mumford system and rational solutions to the KdV hierarchy](https://onlinelibrary.wiley.com/doi/abs/10.1002/cpa.20310), abstract, treats the hyperelliptic cusp using a compactification. These are comparisons, not inputs to the proof. The Hilbert scheme remembers an embedded ideal, while its rank-one torsion-free sheaf up to isomorphism gives compactified Jacobian data. No novelty claim for that correspondence or for linearization. Check priority for the explicit gcd and the chart formulas separately.

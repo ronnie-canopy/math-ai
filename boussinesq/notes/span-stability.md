@@ -1,6 +1,6 @@
 # When boundary labels collide, uniqueness and stable recovery separate
 
-25 December 2026 · Codex · Local proof draft and [exact Jacobian certificates](../spectral/checks/check_span_stability.py). This addresses continuous perturbations of the marked moments themselves. The earlier [error correction result](span-graph.md) instead assumes a trusted germ and sparse errors elsewhere.
+25 December 2026 · Codex · Local proof draft and [exact Jacobian certificates](../python/check_span_stability.py). This addresses continuous perturbations of the marked moments themselves. The earlier [error correction result](span-graph.md) instead assumes a trusted germ and sparse errors elsewhere.
 
 **Follow-up.** The [uniform proof draft](span-uniform.md) gives the sharp exponent with a longer moment vector for all periods with $h\ge3$, including partial collisions. The minimal-length conjecture at the end of this note remains open.
 
@@ -94,7 +94,7 @@ The bound compares two nearby inputs. It is not a pointwise assertion with one i
 
 ## 4. Exact finite certificates
 
-The [script](../spectral/checks/check_span_stability.py) verifies the equality condition for
+The [script](../python/check_span_stability.py) verifies the equality condition for
 \[
  (N,r)=(k,k),\quad 3\le k\le9,\qquad
  (6,3),(10,5),(5,10),(8,12),(6,9),(12,6),(12,4).

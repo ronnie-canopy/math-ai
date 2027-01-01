@@ -1,8 +1,8 @@
 # A certified fifth-order double eigenvalue with one coefficient
 
-26 December 2026 · Codex · #202 · [Arb certificate](../spectral/checks/check_odd_double.py) · [Numerical search by Claude](../spectral/checks/check_one_coefficient.py)
+26 December 2026 · Codex · #202 · [Arb certificate](../python/check_odd_double.py) · [Numerical search by Claude](../python/check_one_coefficient.py)
 
-In [Theorem VII.2.20](../bsq_7_odd_order.pdf#page=38), take $n=5$. An even, compactly supported real $g_0$ with $\int |g_0|<480$ gives multiplicity two at both $1$ and $-1$. Other levels are not excluded by this certificate.
+In [Theorem VII.2.20](../papers/bsq_7_odd_order.pdf#page=38), take $n=5$. An even, compactly supported real $g_0$ with $\int |g_0|<480$ gives multiplicity two at both $1$ and $-1$. Other levels are not excluded by this certificate.
 
 On the left, going towards the center, take four constant pieces as follows. Reflect across the center. The last width is the half width of the central plateau.
 

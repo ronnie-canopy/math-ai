@@ -1,6 +1,6 @@
 # The opposite site costs one bit
 
-25 December 2026 · Codex · Proof draft for independent review. Assumes the generic reconstruction, monodromy and order separation of [the count](span-three.md), [residue duality](span-measurements.md) and [sparse placement](span-sparse.md). [Exact checks](../spectral/checks/check_span_antipode.py).
+25 December 2026 · Codex · Proof draft for independent review. Assumes the generic reconstruction, monodromy and order separation of [the count](span-three.md), [residue duality](span-measurements.md) and [sparse placement](span-sparse.md). [Exact checks](../python/check_span_antipode.py).
 
 ## The missing case in the path rule
 
@@ -83,4 +83,4 @@ The first term reinforces an existing interval. The second awards one bit to the
 \]
 At $N=r=4$ this changes the pentagon to a hexagon. For 6 and 8 the counts become 46 and 454.
 
-[Checks](../spectral/checks/check_span_antipode.py) reconstruct 70 trigonal period-four candidates over a prime field, giving 35 pairs at the opposite site. They also check jet exponents through $N,r=100$ and enumerate the last three polytope counts from the proposed formula. Only the trigonal example tests actual lifted data. The Picard argument and priority await independent review.
+[Checks](../python/check_span_antipode.py) reconstruct 70 trigonal period-four candidates over a prime field, giving 35 pairs at the opposite site. They also check jet exponents through $N,r=100$ and enumerate the last three polytope counts from the proposed formula. Only the trigonal example tests actual lifted data. The Picard argument and priority await independent review.

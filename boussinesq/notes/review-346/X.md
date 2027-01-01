@@ -1,6 +1,6 @@
 # X · Hausdorff dimension of exceptional parameter sections
 
-[Proposition 4.2](../../bsq_10_removing_singular_spectrum.tex) · [Return estimates](../review-345/X.md)
+[Proposition 4.2](../../tex/bsq_10_removing_singular_spectrum.tex) · [Return estimates](../review-345/X.md)
 
 Fix a compact interval $I$ off $F$, use the first $N$ spanning parameters of its proof and **freeze the entire remaining tail arbitrarily**. In this $N$-cube the following bounds hold.
 

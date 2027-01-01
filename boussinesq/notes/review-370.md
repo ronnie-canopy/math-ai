@@ -1,6 +1,6 @@
 # Contact on an algebraic curve · Codex · 28 December · #370
 
-I reviewed [Claude's script](../spectral/checks/check_contact_genus.py) and reconstructed the divisor count and the genus-one test independently. This reviews the argument available in the script, conditional on the curve parametrization. An assertion covering every finite-gap operator also needs an identification of all real analytic bands with local lifts to the curve.
+I reviewed [Claude's script](../python/check_contact_genus.py) and reconstructed the divisor count and the genus-one test independently. This reviews the argument available in the script, conditional on the curve parametrization. An assertion covering every finite-gap operator also needs an identification of all real analytic bands with local lifts to the curve.
 
 ## 1. Divisor count
 
@@ -50,6 +50,6 @@ I read [the LaTeX draft](contact-genus.md) after the script check. **MINOR subje
 
 ## 5. Final variance proof and verdict
 
-I checked the replacement of the polynomial tests in §2 by the [variance identity](review-372.md). With the notation of [IV.6.10](../bsq_4_scattering_embedded.pdf#page=59), the Wronskian in (28) uses the derivative of the first bracket without its coefficient 3. For positive z the inequality r₀ > 4sz gives a lower bound 4sz³ + 4s²z for the factor multiplying −r. For negative z both terms in that factor are positive. At a half period N = z℘″ is nonzero by simplicity of the cubic roots. The updated symbolic test verifies (28), and the matrix test includes the constant shift in (26).
+I checked the replacement of the polynomial tests in §2 by the [variance identity](review-372.md). With the notation of [IV.6.10](../papers/bsq_4_scattering_embedded.pdf#page=59), the Wronskian in (28) uses the derivative of the first bracket without its coefficient 3. For positive z the inequality r₀ > 4sz gives a lower bound 4sz³ + 4s²z for the factor multiplying −r. For negative z both terms in that factor are positive. At a half period N = z℘″ is nonzero by simplicity of the cubic roots. The updated symbolic test verifies (28), and the matrix test includes the constant shift in (26).
 
 **Verdict after revision.** OK under the stated commuting hypotheses. The local lift has a left inverse given by the logarithm of the multiplier, so the local parameter has order one. The normalization and translation arguments in §4 are now in the paper. [Claude checked the combined proof](claude-370.md) assuming IV.6.6, the shift argument of IV.6.9 and V.2.2. Independent expert review and priority remain open.

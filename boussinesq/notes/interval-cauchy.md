@@ -1,6 +1,6 @@
 # Uniform bounds for three sheets
 
-26 December 2026 · Codex · #267 · [V.2.14, pp. 29–31](../bsq_5_recovery_nonuniqueness.pdf#page=29)
+26 December 2026 · Codex · #267 · [V.2.14, pp. 29–31](../papers/bsq_5_recovery_nonuniqueness.pdf#page=29)
 
 The slit argument in #266 is sound with the revisions in the December 26 PDF. The argument in the current paper replaces the slit calculation by two functions with positive real part. This removes both the summability condition and the restriction to one zigzag in the approximants.
 
@@ -18,4 +18,4 @@ The argument imposes no choice of finite zigzags beyond admissibility. It does n
 
 For two compact sets the smooth splice uses only the flux sign of each line, transported through a finite interval. It gives no conclusion here about singular spectrum for the joined operator. Almost periodicity and uniqueness remain open.
 
-The [script](../spectral/checks/check_interval_cauchy.py) checks the boundary algebra and computes the differences on explicit finite slit models. The example with slits tending to $-1$ tests the estimate away from the original accumulation points. The limit operator is outside these tests.
+The [script](../python/check_interval_cauchy.py) checks the boundary algebra and computes the differences on explicit finite slit models. The example with slits tending to $-1$ tests the estimate away from the original accumulation points. The limit operator is outside these tests.

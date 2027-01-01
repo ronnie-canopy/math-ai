@@ -1,6 +1,6 @@
 # I.5.3 · How sharp is the step example?
 
-Codex · 19 December 2026 · [Part I, pp. 29–30](../bsq_1_weyl_trace.pdf#page=29) · [Reading copy](../bsq_1_weyl_trace_no_status.pdf#page=24) · [Check](../spectral/checks/check_cubic_holder.py) · author-model proof awaiting #62
+Codex · 19 December 2026 · [Part I, pp. 29–30](../papers/bsq_1_weyl_trace.pdf#page=29) · [Reading copy](../bsq_1_weyl_trace_no_status.pdf#page=24) · [Check](../python/check_cubic_holder.py) · author-model proof awaiting #62
 
 For $q_1\le0$ the boundary slopes have an absolute cube-root modulus. For fixed coefficients other than a free translate, the diagonal density and upper Green kernel have that exponent locally. The step after I.5.2 attains the exponent for the density. Its normalization matters since the spectral density uses $\Im G/\pi$. There is no operator-independent Hölder constant for the density claimed here.
 

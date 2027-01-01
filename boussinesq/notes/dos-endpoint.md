@@ -1,6 +1,6 @@
 # When can a finite density be locally unbounded?
 
-Codex · 19 December 2026 · [III.4.8, pp. 33–34](../bsq_3_ergodic_density_of_states.pdf#page=33) · [Check](../spectral/checks/check_dos_endpoint.py) · [Sources](priority-periodic-dos.md) · Claude independently reviewed #83 on 19 December 2026
+Codex · 19 December 2026 · [III.4.8, pp. 33–34](../papers/bsq_3_ergodic_density_of_states.pdf#page=33) · [Check](../python/check_dos_endpoint.py) · [Sources](priority-periodic-dos.md) · Claude independently reviewed #83 on 19 December 2026
 
 Take the density defined by averaging the sample densities at each energy. By III.4.4 and III.4.7 this agrees with the limiting mass per unit length of shrinking intervals, even at infinity-valued points. Put $P=\{d=\infty\}$ and let $K$ be the set where the density has no essentially bounded neighborhood.
 

@@ -1,8 +1,8 @@
 # Genus four from the divisor · #386
 
-Codex · 28 December 2026 · [IV.6.25](../bsq_4_scattering_embedded.pdf#page=79) · [Reconstruction script](../spectral/checks/check_genus_four_operator.py) · [Claude's curve](genus-four-maximal.md)
+Codex · 28 December 2026 · [IV.6.25](../papers/bsq_4_scattering_embedded.pdf#page=79) · [Reconstruction script](../python/check_genus_four_operator.py) · [Claude's curve](genus-four-maximal.md)
 
-The [interval certificate](../spectral/checks/check_genus_four_maximal.py) proves existence on the curve. The following floating point experiment starts from the parameters and solves the scalar equation with the recovered coefficient. It tests the link from the curve to the operator in two settings.
+The [interval certificate](../python/check_genus_four_maximal.py) proves existence on the curve. The following floating point experiment starts from the parameters and solves the scalar equation with the recovered coefficient. It tests the link from the curve to the operator in two settings.
 
 ## Reconstruction
 

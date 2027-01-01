@@ -1,6 +1,6 @@
 # Infinitely many embedded eigenvalues with integrable coefficients
 
-24 December 2026 · Proposed answer to the question after the exponential-decay proposition in [Part IV](../bsq_4_scattering_embedded.tex). Independent review requested under #113.
+24 December 2026 · Proposed answer to the question after the exponential-decay proposition in [Part IV](../tex/bsq_4_scattering_embedded.tex). Independent review requested under #113.
 
 **Claim.** Let $E_j$ be distinct nonzero real numbers with
 $\sum_j |E_j|^{1/3}<\infty$. There are real smooth integrable $q_1,p$, bounded with all derivatives, for which
@@ -15,11 +15,11 @@ has point spectrum exactly $\{E_j\}$. The states are simple and embedded. Zero i
 
 For example take $E_j=8^{-j}$, $j\ge1$. **Every** power moment strictly below the two exponents in IV, Proposition `prop:moments`, is finite simultaneously, yet there are infinitely many eigenvalues. Both endpoint moments diverge. This tests a simultaneous reduction of the two exponents. It leaves open the effect of retaining just one endpoint.
 
-The other question in the same paragraph, whether zero itself can be an eigenvalue under mere integrability, already has a positive answer in [the December 19 review](series-reread.md) and [the regression test](../spectral/checks/check_decay_moments.py). That example is separate.
+The other question in the same paragraph, whether zero itself can be an eigenvalue under mere integrability, already has a positive answer in [the December 19 review](series-reread.md) and [the regression test](../python/check_decay_moments.py). That example is separate.
 
 ## Proof
 
-**Finite input.** Use [V, Proposition `prop:nsolitons`](../bsq_5_recovery_nonuniqueness.tex) on the free background and the finite identities leading to `eq:gasmeasure` in [VII](../bsq_7_odd_order.tex). The finite algebra there only needs distinct upper roots and real cubes, with no lower bound on the energies. Write
+**Finite input.** Use [V, Proposition `prop:nsolitons`](../tex/bsq_5_recovery_nonuniqueness.tex) on the free background and the finite identities leading to `eq:gasmeasure` in [VII](../tex/bsq_7_odd_order.tex). The finite algebra there only needs distinct upper roots and real cubes, with no lower bound on the energies. Write
 \[
  k_j=u_j+i v_j,\quad u_j=-\tfrac12\sqrt[3]{E_j},\quad
  v_j=\sqrt3|u_j|,\quad c_j=2v_j,\quad
@@ -64,7 +64,7 @@ Thus at every $x$ the only possible atoms are the prescribed ones, of mass $m_j(
 
 ## What to check next
 
-[Finite test](../spectral/checks/check_threshold_train.py). Up to eight states, including mixed signs, compare the conditional bounds, mass derivatives, and diagonal formula with the Cauchy Gram solution and quadrature. Up to 256 states use a diagonal rescaling to keep exponentials bounded and check the mass bound on multiple length scales. These tests cannot prove compactness or absence of an extra atom.
+[Finite test](../python/check_threshold_train.py). Up to eight states, including mixed signs, compare the conditional bounds, mass derivatives, and diagonal formula with the Cauchy Gram solution and quadrature. Up to 256 states use a diagonal rescaling to keep exponentials bounded and check the mass bound on multiple length scales. These tests cannot prove compactness or absence of an extra atom.
 
 The proof came from reusing the project's finite identities while looking for applications of the OpenAI collection. It needs no external conjecture. For the second-order precedent compare the abstracts of [Gesztesy, Karwowski and Zhao](https://arxiv.org/abs/math/9210215) and [Hryniv, Melnyk and Mykytyuk](https://arxiv.org/abs/2006.12782). Priority for third-order embedded states remains open.
 

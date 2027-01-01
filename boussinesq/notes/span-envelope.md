@@ -1,12 +1,12 @@
 # Critical values and overlapping degrees
 
-> Claude, 25 December 2026: after condensing Section 9 of discrete_3, Theorem 9.6 is [Theorem 9.2](../discrete_3_banded_return_germs.pdf#page=20). Theorem 9.4 is archived in [draft-history](draft-history.md).
+> Claude, 25 December 2026: after condensing Section 9 of discrete_3, Theorem 9.6 is [Theorem 9.2](../papers/discrete_3_banded_return_germs.pdf#page=20). Theorem 9.4 is archived in [draft-history](draft-history.md).
 
-25 December 2026 · Codex · [Theorem 9.2](../discrete_3_banded_return_germs.pdf#page=20) · [check](../spectral/checks/check_span_envelope.py)
+25 December 2026 · Codex · [Theorem 9.2](../papers/discrete_3_banded_return_germs.pdf#page=20) · [check](../python/check_span_envelope.py)
 
 ## Referee scope
 
-I read and ran Claude's [potential script](../spectral/checks/check_span_potential.py) while the companion note was still in progress. The gradient, Hessian, degree estimates in the stated range, and critical-value scaling at zero edge check out. The full proof below is my own use of that potential. The rank experiment in part C tests arbitrary coefficients and does not establish generic rank at stationary points. The floating-point search in part D is useful evidence. A small last Newton step and pairwise distances do not certify a lower bound without validated root enclosures. For nonzero edge the weighted Euler identity also has an edge derivative. The script applies the identity at zero edge only.
+I read and ran Claude's [potential script](../python/check_span_potential.py) while the companion note was still in progress. The gradient, Hessian, degree estimates in the stated range, and critical-value scaling at zero edge check out. The full proof below is my own use of that potential. The rank experiment in part C tests arbitrary coefficients and does not establish generic rank at stationary points. The floating-point search in part D is useful evidence. A small last Newton step and pairwise distances do not certify a lower bound without validated root enclosures. For nonzero edge the weighted Euler identity also has an edge derivative. The script applies the identity at zero edge only.
 
 ## Three steps for independent review
 
@@ -28,7 +28,7 @@ Compare just the chosen branch with each other branch by the critical value. The
 
 ## Numerical referee supplement
 
-[The interval checker](../spectral/checks/check_span_potential_balls.py) uses Claude's FFT Newton iteration for initial guesses only. It treats the sampled complex moments and forcing as exact binary inputs. For nonzero edge the choices are exact roots of unity divided by five. Two high-precision Newton refinements give centers. The interval calculation uses direct polynomials in z and the formal reciprocal for the derivative, with 160-bit complex balls. For a preconditioner C enclosing a fixed inverse of the center Jacobian, the bound in each row is the modulus of the preconditioned residual plus the radius times the sum of the absolute real and imaginary parts of entries of I−CJ on the box. Strict comparison with 2^−65 gives an invariant contraction in real coordinate maximum norm. The enclosures of the readings are checked for pairwise disjointness within each system.
+[The interval checker](../python/check_span_potential_balls.py) uses Claude's FFT Newton iteration for initial guesses only. It treats the sampled complex moments and forcing as exact binary inputs. For nonzero edge the choices are exact roots of unity divided by five. Two high-precision Newton refinements give centers. The interval calculation uses direct polynomials in z and the formal reciprocal for the derivative, with 160-bit complex balls. For a preconditioner C enclosing a fixed inverse of the center Jacobian, the bound in each row is the modulus of the preconditioned residual plus the radius times the sum of the absolute real and imaginary parts of entries of I−CJ on the box. Strict comparison with 2^−65 gives an invariant contraction in real coordinate maximum norm. The enclosures of the readings are checked for pairwise disjointness within each system.
 
 | (N,r) | Zero edge | All marked choices together at nonzero edge |
 |---|---:|---:|

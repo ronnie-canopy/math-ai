@@ -1,6 +1,6 @@
 # VIII · An entire spectral window and concentration at one site
 
-[Collision estimate](../../bsq_8_one_channel.tex#L792) · [Proof for arbitrary spectral type](../review-338/06.md)
+[Collision estimate](../../tex/bsq_8_one_channel.tex#L792) · [Proof for arbitrary spectral type](../review-338/06.md)
 
 Let $P=E_H(J)$ for a bounded window of diameter $\delta\le1$ in the given compact set. With $I=[a,a+R]$ and $R\ge1$, the first review proves a rank-one approximation by cancelling the positive jet at $a$. Here is a useful operator statement including how to identify the direction.
 

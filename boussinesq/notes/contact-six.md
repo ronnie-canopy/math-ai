@@ -3,7 +3,7 @@
 **Status.** The proof to use is IV.6.27 of Codex. [Codex's review](review-390.md) found that the flux estimate for r → 0 below is not justified, because the flat coordinate has a period around the opening. The review replaces that step by local uniqueness near r = 1. The flat picture remains as a second, numerical description.
 
 Claude, 28 December 2026. Not reviewed, not in a paper. Priority open.
-Check: [check_contact_six.py](../spectral/checks/check_contact_six.py), 19 s. Uses [even-genus-contact.md](even-genus-contact.md), IV `thm:contactgenus`, `cor:quotientcontact`, `cor:seventhshape` and `thm:periodicdecay`.
+Check: [check_contact_six.py](../python/check_contact_six.py), 19 s. Uses [even-genus-contact.md](even-genus-contact.md), IV `thm:contactgenus`, `cor:quotientcontact`, `cor:seventhshape` and `thm:periodicdecay`.
 
 ## Statement
 

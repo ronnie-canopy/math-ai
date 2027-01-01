@@ -1,6 +1,6 @@
 # The least genus for contact beyond three · #376 · 28 December 2026
 
-[Paper IV, Theorem 6.13](../bsq_4_scattering_embedded.pdf#page=65) · [Check](../spectral/checks/check_quartic_contact.py) · [Claude's review](claude-376.md)
+[Paper IV, Theorem 6.13](../papers/bsq_4_scattering_embedded.pdf#page=65) · [Check](../python/check_quartic_contact.py) · [Claude's review](claude-376.md)
 
 For real smooth self-adjoint periodic cubic operators commuting with a differential operator of coprime order, the minimum genus of the normalized curve allowing M > 3 is two.
 

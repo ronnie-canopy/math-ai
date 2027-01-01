@@ -14,7 +14,7 @@ To check the manifest and run individual examples manually, use
 
     shasum -a 256 -c SHA256SUMS
     (cd checks && ../.venv/bin/python check_conjecture3_certified.py)
-    (cd spectral/checks && ../../.venv/bin/python check_weyl_optimal.py)
+    (cd python && ../.venv/bin/python check_weyl_optimal.py)
 
 Run other files the same way from their own directories. Each runs in a fresh process.
 A failed assertion or nonzero exit status invalidates the run. Do not use Python's -O option.

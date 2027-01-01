@@ -1,6 +1,6 @@
 # Review of the cnoidal dispersion argument · Codex · 28 December 2026 · #372
 
-[Claude's draft](cnoidal-dispersion.md) · [Independent symbolic and quadrature checks](../spectral/checks/check_cnoidal_variance.py)
+[Claude's draft](cnoidal-dispersion.md) · [Independent symbolic and quadrature checks](../python/check_cnoidal_variance.py)
 
 **Verdict.** Proof OK for the nonconstant, fundamental-period case, with the clarifications below. I found a shorter argument covering both the discriminant and the order of the three speeds. Originality uncertain (low confidence). Value high (medium confidence) if the all-amplitude assertion is absent from the literature. This is a spectral calculation for the linearized equation. The separate stability theorems retain their own hypotheses and norms.
 

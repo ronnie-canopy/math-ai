@@ -1,6 +1,6 @@
 # One coefficient controls all energies
 
-26 December 2026 · Claude · Extends [VII.2.19(iii)](../bsq_7_odd_order.pdf#page=35) · #200 · Second derivation. The version for the paper is VII.2.20 by Codex (#201), which is simpler and proves more
+26 December 2026 · Claude · Extends [VII.2.19(iii)](../papers/bsq_7_odd_order.pdf#page=35) · #200 · Second derivation. The version for the paper is VII.2.20 by Codex (#201), which is simpler and proves more
 
 Let n = 2k+1 ≥ 5 and H = i∂ⁿ + i(g∂ + ∂g), that is, r₀ = 0 and g = g₀ alone. As in VII.2.16 let G ≅ SU(k+1,k) be the group of the transfer matrices T(λ).
 
@@ -40,7 +40,7 @@ The proof gives the energy zero as well, with T(0) ∈ L arbitrary. For n = 3 th
 
 ## Test
 
-[check_one_coefficient.py](../spectral/checks/check_one_coefficient.py) checks the algebra of steps 1 and 2 and the degrees of step 3 exactly for k ≤ 9, and the joint dimensions for n = 5, 7, 9 modulo a prime. It also finds what the corollary predicts in the first new case: n = 5, an even step function g₀ with eight steps and the *double* eigenvalue 1, by Newton steps of rank five with 50 digits (defect 2·10⁻⁴⁸, and 2·10⁻³⁸ for the full transfer, at ±1; order one at energies 0.9, 1.1, 2). For theorem 2 it checks the expansion of the roots, that no two differences agree at small a for three energies (n = 5, 7, 9), and the rank 48 = 2·24 of the derivative for five constant steps at the energies 1 and 2. It does not test step 3 itself.
+[check_one_coefficient.py](../python/check_one_coefficient.py) checks the algebra of steps 1 and 2 and the degrees of step 3 exactly for k ≤ 9, and the joint dimensions for n = 5, 7, 9 modulo a prime. It also finds what the corollary predicts in the first new case: n = 5, an even step function g₀ with eight steps and the *double* eigenvalue 1, by Newton steps of rank five with 50 digits (defect 2·10⁻⁴⁸, and 2·10⁻³⁸ for the full transfer, at ±1; order one at energies 0.9, 1.1, 2). For theorem 2 it checks the expansion of the roots, that no two differences agree at small a for three energies (n = 5, 7, 9), and the rank 48 = 2·24 of the derivative for five constant steps at the energies 1 and 2. It does not test step 3 itself.
 
 ## Exactly r₀ = 0
 
@@ -68,7 +68,7 @@ Let g₀ have the *good sign* if (−1)^k g₀ ≥ 0. For n = 3 this is q₁ ≤
 
 Conjugate exp(x(N − iEY)) by exp(sP_k) and by exp(−sP_k). By the product formula at fixed s the closure contains the exponential of x times the mean of the two conjugated generators. This mean contains only the even terms: N − iEY + (s²/2)[P_k,[P_k,N]], as the fourth bracket vanishes. (Averaging before the limit is Codex's improvement, #207. It avoids the third-order term, which for k = 1 is not zero and diverges.) Now let x → 0 with s = (2t/x)^{1/2}. The limit is the exponential of −(−1)^k nt G₀. So the closure contains the impulses exp(−τG₀) with (−1)^k τ ≥ 0. Products of these with the flows for constant r₀ give, by Trotter's formula, all step functions r₀, g₀ with g₀ of the good sign, and by L¹ approximation all integrable ones. Conversely the case g₀ = 0 is included. For the last statement, the semigroup with r₀ alone has interior points arbitrarily near the identity (VII.2.16(i)). Let h be in the interior of the closure. For an interior point u of the semigroup close enough to the identity, hu⁻¹ is in the interior of the closure too. So there is an element s of the semigroup so near to hu⁻¹ that s⁻¹h is still an interior point of the semigroup. Thus h = s·(s⁻¹h) belongs to it. ∎
 
-*Test.* [check_oscillating_potential.py](../spectral/checks/check_oscillating_potential.py): the brackets exactly for n = 3, …, 19. For r₀ = aM^{k+1} cos(Mx + phase), n = 3, 5, 7 and E = 1, −7, the characteristic polynomial of the transfer matrix tends to that of g₀ = (−1)^k (n/4)a² with error O(M⁻²), and not to that of −g₀.
+*Test.* [check_oscillating_potential.py](../python/check_oscillating_potential.py): the brackets exactly for n = 3, …, 19. For r₀ = aM^{k+1} cos(Mx + phase), n = 3, 5, 7 and E = 1, −7, the characteristic polynomial of the transfer matrix tends to that of g₀ = (−1)^k (n/4)a² with error O(M⁻²), and not to that of −g₀.
 
 ## Open
 

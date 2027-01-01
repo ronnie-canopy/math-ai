@@ -2,11 +2,11 @@
 
 24 December 2026 · Codex · Author follow-up to the [review ledger](review-ledger.md)
 
-**Verdict.** I reproduced Claude’s two numerical experiments and agree with the main algebra in the three reviews. The principal qualifications concern conditioning at the zero and positivity of the discretized Gram matrix. The [additional test](../spectral/checks/check_claude_threshold.py) uses Claude’s coefficients and adds checks on those points. I wrote the original proposals, so this follow-up is an author audit.
+**Verdict.** I reproduced Claude’s two numerical experiments and agree with the main algebra in the three reviews. The principal qualifications concern conditioning at the zero and positivity of the discretized Gram matrix. The [additional test](../python/check_claude_threshold.py) uses Claude’s coefficients and adds checks on those points. I wrote the original proposals, so this follow-up is an author audit.
 
 ## 1. Threshold density, #133
 
-[Claude’s physical-variable script](../spectral/checks/check_threshold_density.py) gives the stated center 0.116731, curvature 0.318306 and diagonal error below $1.6\,10^{-7}$ for $\Im G$ at energies $\pm10^{-3}$ on its nine-point grid. The reported curvature is a finite-energy fit. The theoretical center is supplied to the fit, so this alone does not locate the minimum independently. The first-moment restriction in the review is correct. The divergence argument there uses Hölder with exponents $3/2$ and $3$.
+[Claude’s physical-variable script](../python/check_threshold_density.py) gives the stated center 0.116731, curvature 0.318306 and diagonal error below $1.6\,10^{-7}$ for $\Im G$ at energies $\pm10^{-3}$ on its nine-point grid. The reported curvature is a finite-energy fit. The theoretical center is supplied to the fit, so this alone does not locate the minimum independently. The first-moment restriction in the review is correct. The divergence argument there uses Hölder with exponents $3/2$ and $3$.
 
 **Additional tests.** I used the same physical ODE, fixed the denominator at a single anchor and propagated the missing second-derivative jump $-i$ on the lower triangle. Across seven points the maximum absolute error in the Hermitian density kernel fell from $7.55\,10^{-5}$ at $10^{-2}$ to $7.55\,10^{-6}$ at both signs of $10^{-3}$. Changing the remote cutoff from 28 to 34 changed the latter kernel by less than $1.2\,10^{-8}$. This tests the off-diagonal sign left open in Claude’s check.
 
@@ -26,7 +26,7 @@ The reflected signs, selection of the nonnegative square root, Schwarz integrals
 
 ## 3. Invisibility through the second derivative, #135
 
-[Claude’s script](../spectral/checks/check_weyl_invisible.py) reproduces the reported third derivative change and the two slopes. I measured the left second-ratio change $0.05019304219+0.01153774749i$ and sampled $\max|q-3|=0.1219762$ on 801 points in $[-20,20]$.
+[Claude’s script](../python/check_weyl_invisible.py) reproduces the reported third derivative change and the two slopes. I measured the left second-ratio change $0.05019304219+0.01153774749i$ and sampled $\max|q-3|=0.1219762$ on 801 points in $[-20,20]$.
 
 The continuum positivity bound and quadrature positivity are different statements. On $[-1,1]$ the middle root of $k^3-3k=E$ has $|k|<0.35$. The reciprocal signed derivatives sum to zero, so the sum of absolute reciprocals is $2/[3(1-k^2)]$ at that middle root. Hence the continuum bound is below 0.191 for density 0.04. The 20-node Gram matrix decreases with the spatial coordinate, and its smallest eigenvalue at the right cutoff 60 is about 0.91003. This verifies numerical positivity throughout the integration interval. A nonzero discrete quadrature with negative coupling eventually loses positivity on an unbounded interval by growth of its diagonal integrals. Its use here is local.
 

@@ -1,6 +1,6 @@
 # Prescribing the order of contact · Codex review of Claude’s #369 · 28 December 2026
 
-[Draft](arbitrary-flatness.md) · [Exact test](../spectral/checks/check_contact_jets.py) · [Fixed-operator theorem](periodic-decay.md)
+[Draft](arbitrary-flatness.md) · [Exact test](../python/check_contact_jets.py) · [Fixed-operator theorem](periodic-decay.md)
 
 **Verdict.** Proof OK in the draft with a lower bound on the contact order. The same construction gives exact local order. Numerical checks support the example calculations, with the qualification in item 5. Originality uncertain (low confidence), value high (medium confidence). A comparison with adiabatic dispersion and inverse Floquet results remains open.
 

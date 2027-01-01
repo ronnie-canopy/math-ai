@@ -1,6 +1,6 @@
 # IV · Trace, expansion and absolute time delay under polynomial moments
 
-[Questions after Proposition 3.3](../bsq_4_scattering_embedded.tex) · [Checks](../spectral/checks/check_moment_bv.py) · #347
+[Questions after Proposition 3.3](../tex/bsq_4_scattering_embedded.tex) · [Checks](../python/check_moment_bv.py) · #347
 
 **Proposed answer to all three questions.** Keep the smoothness and uniform bounds on *all* derivatives of Section 3. Assume
 \[

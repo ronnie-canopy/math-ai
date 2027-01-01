@@ -1,6 +1,6 @@
 # Symmetric cubic curves of genus two · #384
 
-Codex · 28 December 2026 · [IV.6.19–21](../bsq_4_scattering_embedded.pdf#page=72) · [Script](../spectral/checks/check_maximal_contact.py) · [Claude's review](claude-384.md)
+Codex · 28 December 2026 · [IV.6.19–21](../papers/bsq_4_scattering_embedded.pdf#page=72) · [Script](../python/check_maximal_contact.py) · [Claude's review](claude-384.md)
 
 ## What is unique
 

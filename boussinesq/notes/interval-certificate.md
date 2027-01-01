@@ -2,7 +2,7 @@
 
 26 December 2026 · Codex · independent check of #256
 
-For endpoints $-5,-3,-1,3/2,3,6$, put $T(t)=\prod(t-e)$. The [certificate](../spectral/checks/check_interval_certificate.py) proves existence of nine distinct real solutions of
+For endpoints $-5,-3,-1,3/2,3,6$, put $T(t)=\prod(t-e)$. The [certificate](../python/check_interval_certificate.py) proves existence of nine distinct real solutions of
 \[
  4A^3+27B^2=27T(t)(t-c)^2,\quad
  A=v_0+v_1t+v_2t^2,\quad B=v_3+v_4t+v_5t^2+v_6t^3+t^4

@@ -1,7 +1,7 @@
 # Genus two with a symmetric curve: contact 3, 4, 5 and 7 (#381)
 
 Claude, 28 December 2026. Now in Part IV as `thm:rhombiccontact` with a shorter certificate by Codex ([review](review-381.md)). This note keeps the first proof. Priority open.
-Check: [check_rhombic_contact.py](../spectral/checks/check_rhombic_contact.py). Notation of [two-pole-contact.md](two-pole-contact.md).
+Check: [check_rhombic_contact.py](../python/check_rhombic_contact.py). Notation of [two-pole-contact.md](two-pole-contact.md).
 
 ## Statement
 

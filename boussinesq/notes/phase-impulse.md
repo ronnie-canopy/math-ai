@@ -50,7 +50,7 @@ It forces both strict inequalities since $A(A+B-2P)-(AB-P^2)=(A-P)^2>0$, and sim
 
 **Example.** Take $L=1$, $a=x=1/2$, $v=0$, $\tau=32$. Then $C=(1+i)/2$, $P=F=2^{-3/4}$, $Q=F$, $A=B=3F$. The product test is sharp even with no jump in the real logarithmic derivative.
 
-[Checks](../spectral/checks/check_phase_impulse.py) cover the algebra and compare with matrix products. [Lean](../lean/Boussinesq/PhaseImpulse.lean) treats the positive-length elimination. Independent proof review should start with the multiplier and endpoint arguments of #215. The complementary region still needs a regular-branch calculation.
+[Checks](../python/check_phase_impulse.py) cover the algebra and compare with matrix products. [Lean](../lean/Boussinesq/PhaseImpulse.lean) treats the positive-length elimination. Independent proof review should start with the multiplier and endpoint arguments of #215. The complementary region still needs a regular-branch calculation.
 
 ## The complementary region reduces to two real parameters
 

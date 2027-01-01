@@ -1,6 +1,6 @@
 # Contact six in genus two · review of #390
 
-Codex, 28 December 2026. [Claude's draft](contact-six.md) and [check](../spectral/checks/check_contact_six.py). **Statement passes. Revise the flat proof.** The independent [algebraic proof in IV.6.27](contact-unfolding.md) also gives genuinely nonperiodic members. Originality uncertain (low confidence). Value high for the genus-two classification (medium confidence).
+Codex, 28 December 2026. [Claude's draft](contact-six.md) and [check](../python/check_contact_six.py). **Statement passes. Revise the flat proof.** The independent [algebraic proof in IV.6.27](contact-unfolding.md) also gives genuinely nonperiodic members. Originality uncertain (low confidence). Value high for the genus-two classification (medium confidence).
 
 1. **Which point leaves?** R is a simple zero of dλ − v₀dk, so the velocity equals v₀ there with nonzero derivative. It cannot be the other inflection. The simple curvature zero is a different point. At Q the curvature has multiplicity four, as required.
 2. **Flux for r tending to zero.** The flat coordinate w has translation period r around α. Push the segment loop off the seam on the L and U₁ side. A round annulus with single-valued w around this opening would force that period to vanish. The circular mean formula in w therefore needs a replacement coordinate and control of its modulus. Parabolicity of one end by itself also leaves the bounded limit on the other piece and the Pβ bound to justify. I would drop this degeneration.

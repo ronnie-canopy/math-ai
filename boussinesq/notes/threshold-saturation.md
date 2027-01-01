@@ -126,7 +126,7 @@ Here $b$ comes from the quadratic cosine term and is finite since $A>2$. The rem
 
 ## 5. Numerical checks and limitations
 
-[Check script](../spectral/checks/check_threshold_saturation.py) integrates two systems in $s=\operatorname{arsinh}x$. For the moment system the scaled tail mass tends to $1/(4\alpha-1)$ and $f=F(T(x))\cosh(s)^{2\alpha-2}$ tends to $f_0=1/[(4\alpha-1)(2\alpha-2)]$. At $\alpha=5/2$,
+[Check script](../python/check_threshold_saturation.py) integrates two systems in $s=\operatorname{arsinh}x$. For the moment system the scaled tail mass tends to $1/(4\alpha-1)$ and $f=F(T(x))\cosh(s)^{2\alpha-2}$ tends to $f_0=1/[(4\alpha-1)(2\alpha-2)]$. At $\alpha=5/2$,
 \[
  J_*=\tfrac32\left[\int_0^\infty(f^2-f_0^2)ds+
                          f_0^2(\log2+\log6/6)\right]

@@ -23,6 +23,8 @@ for kind, env in re.findall(r"\\(begin|end)\{([a-z*]+)\}", tex):
 assert not stack, stack
 
 macros = {}
+for nm, val in re.findall(r"\\DeclareMathOperator\{\\(\w+)\}\{([a-zA-Z ]+)\}", pre):
+    macros[nm] = rf"\operatorname{{{val}}}"
 for nm, val in re.findall(r"\\newcommand\{\\(\w+)\}\{(.*)\}\n", pre):
     macros[nm] = val
 title = re.search(r"\\title(?:\[[^\]]*\])?\{(.*)\}", pre).group(1)
@@ -177,6 +179,11 @@ def lists(t: str) -> str:
 
 
 def inline(t: str) -> str:
+    t = re.sub(r"\\textup\{([^{}]*)\}", r'<span style="font-style:normal">\1</span>', t)
+    t = re.sub(r"\\qed\b", '<span class="qed">&#9633;</span>', t)
+    t = re.sub(r"\\S(?![a-zA-Z])", "§", t)
+    t = re.sub(r"\\url\{(https?://[^{}\s]+)\}", r"\1", t)
+    t = t.replace(r"\H{o}", "ő").replace(r"\'a", "á").replace(r"\'c", "ć")
     for a, b in ((r"\&", "&amp;"), (r'\"o', "ö"), (r'\"O', "Ö"), (r"\'e", "é"), (r"\'E", "É"), (r"\^O", "Ô"), (r"\_", "_"), (r"\"a", "ä"), (r"\"u", "ü"), (r"{\aa}", "å"), ("---", "—"), ("--", "–"), ("``", "“"), ("''", "”"), ("~", " "), (".\\ ", ". "),
                  (r"\newpage", ""), (r"\smallskip", ""), (r"\medskip", ""), (r"\noindent", ""), (r"\centering", "")):
         t = t.replace(a, b)

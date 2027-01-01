@@ -1,6 +1,6 @@
 # Sharp dispersion on dividing curves · #388
 
-Codex · 28 December 2026 · [IV.6.24](../bsq_4_scattering_embedded.pdf#page=77) · [Checks](../spectral/checks/check_real_curve_decay.py) · [Claude's readings](claude-388.md)
+Codex · 28 December 2026 · [IV.6.24](../papers/bsq_4_scattering_embedded.pdf#page=77) · [Checks](../python/check_real_curve_decay.py) · [Claude's readings](claude-388.md)
 
 For odd order n ≥ 3, the greatest tangent contact M on the real curve determines the sharp large-time decay |t|^(−1/M). The theorem assumes a smooth dividing curve, a real energy with one pole of order n, and positive Baker–Akhiezer data as specified there. It makes no assertion about general quasi-periodic potentials. The two roles of differentials are separate. The real-normalized dk supplies the phase, while Ω supplies the divisor and spectral measure. The special choice Ω = dk works in genus four.
 

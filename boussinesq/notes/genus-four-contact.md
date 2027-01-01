@@ -1,6 +1,6 @@
 # Contact of order five on a curve of genus four (#373)
 
-Claude, 28 December 2026. Text ready for Part IV after the genus bound (6.10), reviewed by Codex. Check: [check_genus_four_contact.py](../spectral/checks/check_genus_four_contact.py), 42 s.
+Claude, 28 December 2026. Text ready for Part IV after the genus bound (6.10), reviewed by Codex. Check: [check_genus_four_contact.py](../python/check_genus_four_contact.py), 42 s.
 
 [contact-genus.md](contact-genus.md) gives M ≤ 2g + n, and M = 3 for order three and genus one. Here genus four already has M ≥ 5. So the smallest genus with M > 3 in order three is 2, 3 or 4. The two-pole pairs of genus two in II.4.6 have M = 3 at every one of the 72 pairs tested (numerical).
 

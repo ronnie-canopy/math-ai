@@ -18,20 +18,20 @@ Follow these steps in order. Each one has been skipped at least once before, at 
 
 ## 2. The check script, first
 
-- `spectral/checks/check_<topic>.py` or `checks/check_<topic>.py`, with a docstring that states what is tested, against what,
+- `python/check_<topic>.py` or `python/check_<topic>.py`, with a docstring that states what is tested, against what,
   and the traps met; a `main()` and an `if __name__ == "__main__":` guard; asserts with tolerances, and `ALL PASS` at the end.
 - Prefer exact arithmetic (sympy, python-flint); otherwise mpmath or numpy with a stated tolerance that sits below the
   working precision.
 - Test the general formula on a case with a closed form (free operator, constant coefficients, the decaying soliton, genus
   one, Lame) **and** on a case with no closed form (coefficients from the differential equation alone). Where a published
   special case exists (Schroedinger, second order), test that too.
-- Use `spectral/checks/lax3.py` for zeta_+, xi_0, G_0, the equation in jets, monodromy, Floquet solutions, B and G_H.
-- Read `notes/numerical-traps.md` first. Long runs: `parallel.pmap`, or the Mac mini (`literature/mac-share.md`).
+- Use `python/lax3.py` for zeta_+, xi_0, G_0, the equation in jets, monodromy, Floquet solutions, B and G_H.
+- Read `notes/numerical-traps.md` first. Long runs: `parallel.pmap`, or the Mac mini (`references/mac-share.md`).
 - Run it from its own folder; record the run time.
 
 ## 3. The text
 
-- Statement, then proof. No claim of novelty unless the most likely source was read (CLAUDE.md, "Do not overstate").
+- Statement, then proof. No claim of novelty unless the most likely source was read (AGENTS.md, "Do not overstate").
 - **No citation from memory**: look the reference up (Simon's papers: `https://math.caltech.edu/SimonPapers/<n>.pdf`;
   arXiv; publishers' pages), cite theorem or equation numbers you have seen, and add the entry to the bibliography **in
   alphabetical order** by surname, then year. If the source cannot be read, the status note says so, and the entry goes in
@@ -45,7 +45,7 @@ Follow these steps in order. Each one has been skipped at least once before, at 
 - `README.md`: a row in the table of checks (script, statement, how, run time).
 - `notes/history.md`: a session note under the right heading: the request in RD's words, what was added (label and number),
   how it was tested, what is left open, traps met.
-- `CLAUDE.md`: only if the short summaries there change (the state of the papers, open questions, what is new).
+- `notes/project-guide.md`: only if the short summaries there change (the state of the papers, open questions, what is new).
 - A new trap goes into `notes/numerical-traps.md`; a checked citation into `notes/literature.md`.
 
 ## 5. Build and look
@@ -54,7 +54,7 @@ Follow these steps in order. Each one has been skipped at least once before, at 
   overfull boxes (usually a display that is too wide: split it).
 - Render the changed pages: find them with pypdf, then `gs -q -sDEVICE=png16m -r90 -dFirstPage=N -dLastPage=M -o <scratchpad>/p%d.png <pdf>`,
   and read the images.
-- `python tools/tex2html.py <paper>.tex <scratchpad>/<paper>.html`: no leftover commands.
+- `python tools/tex2html.py tex/<paper>.tex <scratchpad>/<paper>.html`: no leftover commands.
 - `ruff check --fix .` from the repository root (never `ruff format`).
 - `python tools/run_checks.py <words>` for the scripts that import the changed modules.
 

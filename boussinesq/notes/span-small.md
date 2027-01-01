@@ -1,6 +1,6 @@
 # The first n moments for coprime parameters and gcd two
 
-25 December 2026 · Codex · Proof draft for independent review · [Larger spans](span-large.md) · [Checks](../spectral/checks/check_span_small.py)
+25 December 2026 · Codex · Proof draft for independent review · [Larger spans](span-large.md) · [Checks](../python/check_span_small.py)
 
 **Proposed theorem.** For all integers $N,r\ge2$, the first $n=N(r+1)$ nonconstant returns at one marked site are algebraically independent polynomials in the $n$ coefficients of a complex monic periodic array of span $[-r,1]$. Their Jacobian is generically invertible. Thus they give local analytic coordinates, and fewer scalar readings cannot give an immersion. The same statement of generic rank holds on the open positive real orthant by polynomial identity. No stochastic row-sum constraints are imposed.
 
@@ -57,6 +57,6 @@ Here $Z^{-1}g=(1,-1)^t$ and $g^tZ^{-1}g=L-1$. Thus $A$ is invertible for $C_1\ne
 
 ## 3. Independent walk calculation and limits
 
-[The checker](../spectral/checks/check_span_small.py) differentiates the walks on the infinite line. For a link from output site $i$ to input site $i+k$, multiply the generating series for $(L^a)_{0i}$ and $(L^b)_{i+k,0}$ and sum over translates of $i$ by the period. Coefficient $a+b=t-1$ gives the derivative of return $t$. Every closed walk of length at most $n$ stays in $[-n,n]$ because the positive step is at most one and the total negative displacement must be recovered. Thus this truncation is exact. All 81 pairs $2\le N,r\le10$ have a nonsingular modular example. Separately the spectral tests check (1) including all factors for 44 coprime pairs and the selected determinant for 14 gcd-two pairs with $m>1$.
+[The checker](../python/check_span_small.py) differentiates the walks on the infinite line. For a link from output site $i$ to input site $i+k$, multiply the generating series for $(L^a)_{0i}$ and $(L^b)_{i+k,0}$ and sum over translates of $i$ by the period. Coefficient $a+b=t-1$ gives the derivative of return $t$. Every closed walk of length at most $n$ stays in $[-n,n]$ because the positive step is at most one and the total negative displacement must be recovered. Thus this truncation is exact. All 81 pairs $2\le N,r\le10$ have a nonsingular modular example. Separately the spectral tests check (1) including all factors for 44 coprime pairs and the selected determinant for 14 gcd-two pairs with $m>1$.
 
 **Global question.** Generic local coordinates need not distinguish different germs. If the full-germ count holds, the generic degree of the first $n$ moments is that count times the field degree of the germ over the truncation, by the tower law. Determining the latter factor remains a separate problem.

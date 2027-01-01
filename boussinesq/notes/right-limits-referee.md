@@ -80,7 +80,7 @@ All sufficiently far translates of an eligible pair are simultaneously within $\
 
 ## Verification
 
-[Independent script](../spectral/checks/check_right_limits_referee.py) checks the mixed pairing exactly in signature $(2,3)$ and compares the flux defect with integrated Gramians for orders three and five with constant and varying forms. It starts complex transfers on the boundary of the graph ball. [Lean](../lean/Boussinesq/RightLimit.lean) checks only scalar flux iteration and the diameter inequality given the jet estimates. Neither test proves the boundary convergence, inverse uniqueness or predictor assertion.
+[Independent script](../python/check_right_limits_referee.py) checks the mixed pairing exactly in signature $(2,3)$ and compares the flux defect with integrated Gramians for orders three and five with constant and varying forms. It starts complex transfers on the boundary of the graph ball. [Lean](../lean/Boussinesq/RightLimit.lean) checks only scalar flux iteration and the diameter inequality given the jet estimates. Neither test proves the boundary convergence, inverse uniqueness or predictor assertion.
 
 ## Band measure of periodic approximants
 
@@ -110,4 +110,4 @@ Differentiate at almost every energy, first for a countable dense set of $Q$ and
 
 **Fibonacci application.** In the script the update of transfers $(a,b)\mapsto(b,ab)$ corresponds in physical order to words $(u,v)\mapsto(v,vu)$. The successive second words are nested prefixes. Their letter counts are consecutive Fibonacci numbers by the recursion, so the limiting one-sided word is not eventually periodic (the prefix ratios have irrational limit). Repeat each second word periodically with the origin at its start. Every subsequence has a locally smooth further limit by finite cell compactness. Its right tail is this same word, hence D gives $N\le2$ almost everywhere. The result at $d=3$ gives vanishing Lebesgue measure of the three-channel sets on every bounded interval along the entire sequence. This says nothing about monotonicity or counts on a fixed mesh.
 
-[The rank test](../spectral/checks/check_right_limits_referee.py) checks the matrix step in orders three, five and seven. The proof is an adaptation of VII.2.11 with varying rank sets. Independent review and a priority search for this formulation remain open.
+[The rank test](../python/check_right_limits_referee.py) checks the matrix step in orders three, five and seven. The proof is an adaptation of VII.2.11 with varying rank sets. Independent review and a priority search for this formulation remain open.

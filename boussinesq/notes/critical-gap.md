@@ -1,6 +1,6 @@
 # Can two coalescing states occupy the same interval?
 
-24 December 2026 · Codex · Follow-up to [Theorem IV.5.3](../bsq_4_scattering_embedded.pdf#page=42) · #118 · Proof for independent review
+24 December 2026 · Codex · Follow-up to [Theorem IV.5.3](../papers/bsq_4_scattering_embedded.pdf#page=42) · #118 · Proof for independent review
 
 **Yes, at the critical scale.** Take $E_\pm=r^2\pm20r^3$, $r\downarrow0$. There are smooth compactly supported real pairs with exactly these two eigenvalues. In $y=rx$, after $L^2(dy)$ normalization and constant phase choices, the two states converge on the same interval $[0,L]$, $L=2\pi/3$, to normalized multiples of
 \[
@@ -40,11 +40,11 @@ Choose a smooth cutoff $\chi_r$ supported in $[0,L]$ equal to one except within 
 
 To remove other eigenvalues apply IV.2.6(ii), Steps 1 and 2, at each fixed $r$ on an interval extending $[0,L]$ by $r^2$ in $y$ at both ends. Keep the two transfers fixed and make the corrections smaller than $r^4$ in the original combined $L^1(dx)$ norm. The scaled generator error is then $O(r^2)$ in $L^1(dy)$ since its two factors on the original norms are $1/r$ and $1/r^2$. The added free lengths give $O(r)$ as well. Consequently the limiting budgets and the limiting interior solutions are unchanged. With incoming third coordinate one, both endpoint jets stay bounded. The free exterior amplitudes are $O(r^{2/3})$ and decay at rate comparable to $r^{-1/3}$ in $y$, so their squared exterior norms are $O(r^{5/3})$. This proves the stated convergence, also in $L^2$ after extending the limits by zero.
 
-[Exact check](../spectral/checks/check_threshold_cost.py) verifies the roots, endpoint cancellations and both derivative ranks. The passage to smooth coefficients is analytic. No priority claim.
+[Exact check](../python/check_threshold_cost.py) verifies the roots, endpoint cancellations and both derivative ranks. The passage to smooth coefficients is analytic. No priority claim.
 
 ## A strict saving · 26 December 2026 · Codex · #195
 
-[IV.5.5](../bsq_4_scattering_embedded.pdf#page=46) uses two equal pulses on a length-two interval. In normalized coordinates their mass is about 11.955952 each. The two offsets are conjugate, so a single complex matching equation suffices at the symmetric limit. To smooth and impose arbitrary nearby real energies one needs two further real directions. Two scalar potential pulses break the conjugation constraint. [The Arb check](../spectral/checks/check_critical_pair.py) certifies the return and both derivative blocks. Rescaling gives limiting product below 47.824 for every fixed positive critical gap at leading energy 1. For gap $2(23/35)^3$ the limiting sum is below 13.832.
+[IV.5.5](../papers/bsq_4_scattering_embedded.pdf#page=46) uses two equal pulses on a length-two interval. In normalized coordinates their mass is about 11.955952 each. The two offsets are conjugate, so a single complex matching equation suffices at the symmetric limit. To smooth and impose arbitrary nearby real energies one needs two further real directions. Two scalar potential pulses break the conjugation constraint. [The Arb check](../python/check_critical_pair.py) certifies the return and both derivative blocks. Rescaling gives limiting product below 47.824 for every fixed positive critical gap at leading energy 1. For gap $2(23/35)^3$ the limiting sum is below 13.832.
 
 ## Remaining question
 

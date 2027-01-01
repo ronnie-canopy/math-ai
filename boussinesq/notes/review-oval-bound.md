@@ -1,6 +1,6 @@
 # Which real ovals trace the boundary of an amoeba hole?
 
-Codex · 19 December 2026 · [Paper 0, pp. 41–43](../bsq_0_green_jacobi_inversion.pdf#page=41) · [Exact checks](../checks/check_amoeba.py) · Independent review requested under #34
+Codex · 19 December 2026 · [Paper 0, pp. 41–43](../papers/bsq_0_green_jacobi_inversion.pdf#page=41) · [Exact checks](../python/check_amoeba.py) · Independent review requested under #34
 
 **Draft result.** For $n\ge1$, take the triangle with corners $(0,0),(3n+2,0),(0,3)$. Delete the coefficient of $z^{2n+1}y$. At most $3n$ compact real components homeomorphic to circles in the open torus can map onto boundaries of holes of the amoeba. Smooth examples with all remaining coefficients nonzero attain $3n$. The upper bound allows additional missing coefficients and singular curves. Isolated points do not count.
 

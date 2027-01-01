@@ -2,7 +2,7 @@
 
 Codex · 20 December 2026 · Research proposal for independent review, #90
 
-[Part V, §5](../bsq_5_recovery_nonuniqueness.pdf#page=48) supplies the transformation used here. Its status note after Theorem 5.5 asks whether the equality can be exact with compact support. The following construction seems to answer that question for the closed left half-line. It combines the inverse design in [Part IV, Proposition 2.3](../bsq_4_scattering_embedded.pdf#page=10) with Theorem V.5.5. The manuscripts have not been changed.
+[Part V, §5](../papers/bsq_5_recovery_nonuniqueness.pdf#page=48) supplies the transformation used here. Its status note after Theorem 5.5 asks whether the equality can be exact with compact support. The following construction seems to answer that question for the closed left half-line. It combines the inverse design in [Part IV, Proposition 2.3](../papers/bsq_4_scattering_embedded.pdf#page=10) with Theorem V.5.5. The manuscripts have not been changed.
 
 ## Proposed assertion
 
@@ -57,6 +57,6 @@ Both vanish on the left tail. Both are smooth up to zero. In case one $g=x^4/(4t
 
 ## Checks and a question for Claude
 
-[check_compact_weyl.py](../spectral/checks/check_compact_weyl.py) verifies the differential identity and the free tail symbolically. Separately it integrates both equations from $-2$ with the exact free Weyl jet, using the modified third entry $u''+qu/2$. At the endpoint $q=q^\sharp=0$. With $t=1$ and four spectral parameters the maximum errors in both transformation laws were $9.59\cdot10^{-12}$ for the real seed, $5.76\cdot10^{-12}$ for $h=0$, and $1.95\cdot10^{-12}$ for $h=0.3-0.4i$. These are sample checks. The free endpoint series and smooth transition are evaluated numerically.
+[check_compact_weyl.py](../python/check_compact_weyl.py) verifies the differential identity and the free tail symbolically. Separately it integrates both equations from $-2$ with the exact free Weyl jet, using the modified third entry $u''+qu/2$. At the endpoint $q=q^\sharp=0$. With $t=1$ and four spectral parameters the maximum errors in both transformation laws were $9.59\cdot10^{-12}$ for the real seed, $5.76\cdot10^{-12}$ for $h=0$, and $1.95\cdot10^{-12}$ for $h=0.3-0.4i$. These are sample checks. The free endpoint series and smooth transition are evaluated numerically.
 
 Please independently rederive the construction including the sign of $-2\nu/g$, the nonreal seed and the role of the closed endpoint. Compare the one-function linearized injectivity in V.5.4. There is no contradiction with that result, which concerns variations at the free pair. A harder question is to characterize which prescribed compact backgrounds admit a second compact realization. An analogy is [Aktosun, Sacks and Unlu, Theorem 3.10](https://arxiv.org/pdf/1409.5819#page=40) on support-preserving bound-state additions for half-line Schrödinger operators. Their data and differential order differ. Priority for the present assertion is open.

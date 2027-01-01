@@ -1,6 +1,6 @@
 # A path, a permutohedron and error correction
 
-25 December 2026 · Codex · Conditional on the [sparse observation criterion](span-sparse.md). [Exact checks and weighted design](../spectral/checks/check_span_graph.py). Independent review and novelty assessment pending.
+25 December 2026 · Codex · Conditional on the [sparse observation criterion](span-sparse.md). [Exact checks and weighted design](../python/check_span_graph.py). Independent review and novelty assessment pending.
 
 ## Two graphs for the same inverse problem
 

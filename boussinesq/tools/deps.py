@@ -16,6 +16,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+TEX = ROOT / "tex"
 PAPERS = [
     ("bsq_0_green_jacobi_inversion.tex", "Paper 0 (Green's functions and Jacobi inversion)", "P0"),
     ("bsq_0r_real_curves.tex", "Paper 0R (real solutions, Bernatska-Skrypnyk, ovals; split from Paper 0)", "P0R"),
@@ -34,6 +35,8 @@ PAPERS = [
     ("bsq_6_ballistic_transport.tex", "Paper VI (ballistic transport and velocity)", "VEL"),
     ("scattering_1_threshold_rank.tex", "Scattering I (local decay at a threshold)", "S1"),
     ("scattering_2_fourth_order.tex", "Scattering II (conversion in even order)", "S2"),
+    ("christoffel_1_oscillation.tex", "Christoffel I (functions that do not converge)", "C1"),
+    ("christoffel_2_local.tex", "Christoffel II (zeros and the local size)", "C2"),
 ]
 SHORT = {name: short for name, _, short in PAPERS}
 LISTED = ("theorem", "proposition", "lemma", "corollary", "conjecture")
@@ -42,7 +45,7 @@ ENVS = LISTED + ("remark",)
 
 def parse(name: str) -> list[dict]:
     """The listed results of one paper, in order, with number, type, label, title, text hash, refs and status checks."""
-    raw = (ROOT / name).read_text()
+    raw = (TEX / name).read_text()
     prefixes = dict(re.findall(r"\\externaldocument\[([^\]]*)\]\{([^}]+)\}", raw))
     text = re.sub(r"(?<!\\)%.*", "", raw)
     pat = re.compile(r"\\section\*|\\appendix|\\section\{|\\begin\{(" + "|".join(ENVS) + r")\}(\[[^\]]*\])?(\\label\{([^}]*)\})?")

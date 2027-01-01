@@ -1,0 +1,331 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,microtype,graphicx}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+% Status notes stay in this source for tools/ledger.py and are never printed.
+\usepackage{comment}
+\excludecomment{status}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\eps}{\varepsilon}
+\title[Christoffel functions that do not converge]{Normalized Christoffel functions of an absolutely continuous measure need not converge}
+\author{Ronnie Dickson}
+\date{Draft, December 2026.}
+\begin{document}
+\begin{abstract}
+Let $\lambda_n(x)$ be the Christoffel functions of a measure $\mu$ on the line. Barry Simon asked whether $n\lambda_n(x)$
+converges almost everywhere on the support when $\mu$ is absolutely continuous. We construct an absolutely continuous measure with support
+$[-2,2]$ for which it diverges at every point of $(-1,1)$, although the density is positive and
+analytic there. The limit points of $n\lambda_n(x)$ fill an interval, and we find its upper end exactly. The proof uses only
+Chebyshev polynomials and explicit trial polynomials. Together with a theorem of Eichinger, Luki\'c and Simanek it follows that at each of these points neighbouring zeros of the orthogonal
+polynomials are asymptotically equally spaced, but $n$ times the spacing has no limit.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $\mu$ be a finite measure on $\R$ with compact infinite support, with orthonormal polynomials $p_0,p_1,\dots$ and the kernel
+$K_n(x,y)=\sum_{j<n}p_j(x)p_j(y)$. The Christoffel functions are
+\begin{equation}\label{eq:def}
+ \lambda_n(x)=\lambda_n(x,\mu)=\min\Bigl\{\int|P|^2\,d\mu:\ \deg P<n,\ P(x)=1\Bigr\}=\frac1{K_n(x,x)} .
+\end{equation}
+They measure how much mass a polynomial of degree less than $n$ must see if it equals one at $x$. If $\mu$ has a positive continuous density near $x$ and no singular part there,
+the answer is of order $1/n$, and one may hope for a limit of $n\lambda_n(x)$. M\'at\'e, Nevai and Totik
+\cite{MNT} proved that it exists almost everywhere if the support is $[-1,1]$ and $\log\mu'$ is integrable. For a compact support $K$ of positive
+capacity Totik showed that
+\begin{equation}\label{eq:totik}
+ \lim_{n\to\infty}n\lambda_n(x)=\mu'(x)/\omega_K'(x)
+\end{equation}
+for almost every $x$ in an interval $I\subset K$, if $\log\mu'\in L^1(I)$ and $\mu$ is regular in the sense of Stahl and Totik \cite{ST}; see
+\cite{T00}, \cite[Theorem~8.1]{T11}. Here $\omega_K$ is the equilibrium measure of $K$. Regularity is a condition on the whole measure. It says that the $n$th roots of the
+$L^2(\mu)$ norms of the monic orthogonal polynomials tend to the capacity of $K$, the largest limit possible. It holds if $K$ is an interval and $\mu'>0$ almost everywhere on $K$.
+
+What remains if the measure is absolutely continuous but not regular? In the list of problems at the end of his lecture
+\cite[p.~16]{TS} Totik records the question, attributed to Simon, whether $n\lambda_n(x)$ then still converges almost everywhere on the support. We
+show that it need not. Put
+\[
+ A(x)=\sqrt{\frac{4-x^2}{1-x^2}}\ \ge2,\qquad |x|<1 .
+\]
+
+\begin{theorem}\label{thm:main}
+Let $0<\eps<1$. There is a finite absolutely continuous measure $\mu$ with support $[-2,2]$ and with density
+$1/(\pi\sqrt{1-x^2})$ on $(-1,1)$ such that the following holds uniformly for $x$ in compact subsets of $(-1,1)$.
+\begin{enumerate}
+\item[(i)] $\limsup_{n\to\infty}n\lambda_n(x)\le A(x)$, and $H_j\lambda_{H_j}(x)\to A(x)$ along a sequence $H_j\to\infty$.
+\item[(ii)] $\liminf_{n\to\infty}n\lambda_n(x)\ge1$, and $\limsup_{j\to\infty}N_j\lambda_{N_j}(x)\le1+\eps$ along a sequence $N_j\to\infty$.
+\end{enumerate}
+For each $x\in(-1,1)$ the set of limit points of $n\lambda_n(x)$ is the interval $[a(x),A(x)]$, where $1\le a(x)\le1+\eps$.
+\end{theorem}
+
+Both numbers have a simple meaning. Let $\omega_R$ be the arcsine law on $[-R,R]$, which is the equilibrium measure of this interval. On
+$(-1,1)$ our measure has the density of $\omega_1$, and $A=\omega_1'/\omega_2'$. By
+\eqref{eq:totik} the value $1$ would be the limit if there were no mass outside $[-1,1]$, and $A(x)$ the limit if $\mu$ had the same density on $(-1,1)$ and were
+regular with support $[-2,2]$. We put the outer mass on very short intervals, in stages. When a stage first becomes visible, its intervals are so
+numerous that a polynomial cannot avoid them, and the outer part acts like a regular measure. Much later the degree
+exceeds the number of intervals by a large factor. The polynomial can then afford a zero of high order in each of them, at the cost of a small part of
+its degree. It no longer sees the outer mass, until the next stage appears. Figure~\ref{fig:two} shows two stages.
+At $x=\pm1$ the same measure gives divergence of another kind, where $n\lambda_n(x)$ is unbounded (Proposition~\ref{prop:ends}).
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.64\textwidth]{fig_christoffel.png}
+\caption{$n\lambda_n(0)$ for the arcsine law $\omega_1$ with two stages of point masses at equally spaced points of $1\le|x|\le2$: total mass
+$2^{-6}$ on $16$ points and $2^{-150}$ on $300$ points. The curve shows averages over two consecutive $n$, which remove a small oscillation between even and odd $n$. The limits in Theorem~\ref{thm:main} need infinitely many stages
+at much larger scales.}\label{fig:two}
+\end{figure}
+
+The mechanism is not new. Suppose that a measure is carried by a set of smaller capacity than its support. Ullman, Wyneken and Ziegler \cite{UWZ} proved
+that there is then a measure with the same null sets for which the $n$th roots of the norms of the monic orthogonal polynomials have no limit; see also \cite[p.~17]{S07}. This includes absolutely continuous
+measures. Simon \cite[Example~5.8]{S07} constructed a measure on $[-2,2]$, with absolutely continuous part on $[-2,0]$ and point
+masses at dyadic points of $[0,2]$, whose zero counting measures have several limits. This answered a question of Last. Simon pointed out that the normalized
+kernel might have no limit in such cases \cite[pp.~32 and~35]{S08}. For this example divergence almost everywhere on $[-2,0]$ indeed follows from his later results (Remark~\ref{rem:simon}).
+Avila, Last and Simon \cite[Section~7]{ALS}
+discussed this example and a related one, the density $1$ on $[-1,1]$ with tiny point masses that are dense in the rest of
+$[-2,2]$. We replace the points by short intervals, so that the whole measure is absolutely continuous. Further, we prove divergence at every
+point of an interval and not only almost everywhere, by explicit estimates that do not use regularity.
+
+There is a consequence for zeros. Equal spacing of zeros on the absolutely continuous spectrum was studied by Simon \cite{S06} and by Last and Simon \cite{LS}. Following \cite{ALS}, we say that $\mu$ has quasi-clock behaviour at $x$ if the ratio of any two
+fixed neighbouring gaps between zeros of $p_n$ near $x$ tends to one, and strong clock behaviour if moreover the density of states exists and $n$ times each gap tends
+to its reciprocal at $x$. Avila, Last and Simon conjectured the first property almost everywhere
+on the absolutely continuous spectrum, and Eichinger, Luki\'c and Simanek proved it \cite[Corollary~1.3]{ELS}. Avila, Last and Simon also expected examples with the first
+property and without the second \cite[p.~3]{ALS}.
+
+\begin{corollary}\label{cor:zeros}
+Let $\mu$ be as in Theorem~\ref{thm:main}.
+\begin{enumerate}
+\item[(i)] The normalized counting measures of the zeros of $p_n$ do not converge weakly as $n\to\infty$.
+\item[(ii)] Let $|x|<1$, and let $g_n$ be the length of the gap between consecutive zeros of $p_n$ that contains $x$ (at a zero, either of
+the two gaps). Then $\mu$ has quasi-clock behaviour at $x$, and the limit points of $ng_n$ form the interval
+$\pi\sqrt{1-x^2}\,[a(x),A(x)]$.
+\end{enumerate}
+\end{corollary}
+
+So there is quasi-clock behaviour and no strong clock behaviour at every point of $(-1,1)$.
+
+\begin{remark}\label{rem:gaps}
+The density of $\mu$ vanishes on a subset of $[-2,2]$ of positive length, and this cannot be avoided. If $\mu'>0$ almost
+everywhere on $[-2,2]$, then $\mu$ is regular \cite[Theorem~5.1]{S09}, and \eqref{eq:totik} holds almost everywhere on $(-1,1)$. The theorem therefore says nothing about the
+problem of Geronimus, also listed in \cite{TS}, whether $\mu'>0$ almost everywhere on $[-1,1]$ suffices for \eqref{eq:totik}.
+\end{remark}
+
+\begin{remark}\label{rem:simon}
+Let $\mu$ be the measure in \cite[Example~5.8]{S07}, and let $w$ be its density on $(-2,0)$, which is that of the equilibrium measure of $[-2,0]$ up to a constant. Let $\mu_-$ be the restriction of $\mu$ to
+$[-2,0]$, and let $\mu_+$ be the sum of $\mu$ and Lebesgue measure on $[0,2]$. Both are regular, with supports $[-2,0]$ and $[-2,2]$, and $\mu_-\le\mu\le\mu_+$. By \eqref{eq:def} and
+\eqref{eq:totik}, which holds locally uniformly here \cite[Theorem~17.3]{S08},
+\[
+ \omega_{[-2,2]}'(x)-o(1)\ \le\ f_n(x)=\frac{w(x)}{n\lambda_n(x,\mu)}\ \le\ \omega_{[-2,0]}'(x)+o(1)
+\]
+locally uniformly on $(-2,0)$. By \cite[Theorem~1.5]{S09}, $K_n(x,x)\,d\mu(x)/n$ and the normalized zero counting measures have the same weak limits along each subsequence.
+Both equilibrium measures occur \cite[Section~7, Remark~3]{S09}, after rescaling. Test against a nonnegative continuous $\varphi$ supported on a compact subset of $(-2,0)$.
+Along the subsequence for either density $h$ above, $\int\varphi(f_n-h)\,dx\to0$. One of the two parts of $f_n-h$ tends uniformly to zero on the support of $\varphi$, so $\int\varphi|f_n-h|\,dx\to0$.
+Taking $\varphi=1$ on successively larger compact subintervals gives convergence in $L^1_{\rm loc}$ and, along a further subsequence, almost everywhere.
+Since $\omega_{[-2,0]}'>\omega_{[-2,2]}'$ there, $n\lambda_n(x,\mu)$ diverges for almost every $x\in(-2,0)$.
+\end{remark}
+
+\begin{status}
+Theorem 1.1 and Corollary 1.2. Claude, 31 December 2026, from Codex's construction in notes/christoffel-switch.md, which treats
+the interval [-1/10,1/10] and bounds the lower limit from above by 8/7. New here: the factor g^s in D_y, which gives every [-b,b] with b < 1, the bound 1 + eps, and the corollary.
+Codex then chose s, G and eta separately in each stage, which gives one measure for the whole interval (-1,1). Proved below.
+Script: check\_christoffel\_oscillation.py (constants, a two-stage example by a recurrence in high precision, gaps of zeros).
+Codex passed the version de8b56fe2fa4ef24 (issue 396). Lean: lean/Boussinesq/Christoffel.lean (Claude, extended by Codex to compact uniformity and the exact interval) proves Theorem 1.1, from the definition (1) as an infimum over real polynomials. Priority: see notes/literature.md. Remark 1.4: Claude, 31 December 2026, from the literature review. Codex checked the argument and clarified the local test functions (issue 401).
+\end{status}
+
+\section{The construction}\label{sec:construction}
+
+Fix $\eps$. Start with $e_1=32$. Given $e_j$, put
+\[
+ H_j=e_j^3,\qquad m_j=H_j^2,\qquad c_j=\frac1{2m_j},\qquad G_j=\frac{10}{c_j^2},
+\]
+and choose first an integer $s_j$ and then a rational $\eta_j>0$ with
+\begin{equation}\label{eq:choice}
+ s_j\ge\frac8{c_j^2}\log\frac4{c_j^2},\qquad 2\eta_j(1+s_j)\le2^{-j-1}\eps,\qquad G_j^{\eta_j}\le2^{2^{-j-1}}.
+\end{equation}
+Put $\beta_j=\eta_j/(2m_j)$. Divide each of $[-2,-1]$ and $[1,2]$ into $m_j$ equal parts. The $2m_j$ midpoints are the \emph{centres} of stage $j$. Their distance from $[-1,1]$ is at least $c_j$. Let $\nu_j$ be the measure of
+total mass $2^{-e_j}$ that is spread evenly over the intervals $[y-\delta_j,y+\delta_j]$ around these centres, where
+\begin{equation}\label{eq:delta}
+ 0<\delta_j\le\min\Bigl\{\frac1{4m_j},\,2^{-8/\beta_j}\Bigr\}.
+\end{equation}
+Finally choose $N_j>H_j$ such that $\beta_iN_j$ is an integer for all $i\le j$, and put $e_{j+1}=10N_j$. Let
+\[
+ \mu=\omega_1+\sum_{j\ge1}\nu_j .
+\]
+This is an absolutely continuous measure of mass less than $2$. The centres become dense in $1\le|x|\le2$, so the support is $[-2,2]$.
+The added intervals have total length less than one by \eqref{eq:delta}.
+
+For $\omega_R$ the orthonormal polynomials are $1$ and $\sqrt2\,T_i(x/R)$, $i\ge1$, with the Chebyshev polynomials $T_i$. Denote its kernel
+by $K_n^{(R)}$. With $x=R\cos\theta$,
+\begin{equation}\label{eq:arcsine}
+ K_n^{(R)}(x,x)=n+\sum_{0<i<n}\cos2i\theta=n+O(1)
+\end{equation}
+for $R=1,2$, uniformly for $x$ in compact subsets of $(-1,1)$, since the sum is at most $\frac12(1+1/\sin\theta)$ in modulus. All estimates $O(\cdot)$ and $o(\cdot)$ below are
+uniform in the same sense. For $|x|<1$ we also use
+\[
+ g(t)=1-\frac{(t-x)^2}{16},\qquad \frac7{16}\le g(t)\le1\quad(|t|\le2),
+\]
+which has the value $1$ at $x$. Its high powers localize near $x$ at a small cost in degree.
+
+\section{The upper limit}
+
+\begin{lemma}\label{lem:sup}
+If $\deg P<H_j$, then $\max_{[-2,2]}|P|^2\le8m_j2^{e_j}\int|P|^2\,d\mu$.
+\end{lemma}
+
+\begin{proof}
+Write $H,m,e$ for $H_j,m_j,e_j$. Let $|P|$ have its maximum $M$ over $[-2,2]$ at $t_0$. If $|t_0|\le1$, then $M^2\le K_H^{(1)}(t_0,t_0)\int|P|^2d\omega_1\le2H\int|P|^2d\mu$.
+If $|t_0|>1$, all points of the nearest interval of stage $j$ have distance at most $1/(2m)+\delta_j\le3/(4m)$ from
+$t_0$. By Markov's inequality $|P'|\le\frac12H^2M$ on $[-2,2]$. Since $m=H^2$, it follows that $|P|\ge(1-\frac38)M\ge\frac12M$ on this interval. It has
+mass $2^{-e}/(2m)$, and so $M^2\le8m2^e\int|P|^2d\nu_j$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}\textup{(i)}]
+\emph{Lower bound at $H_j$.} Let $\deg P<H=H_j$ and $P(x)=1$. Write $e=e_j$, and put $L=e^2$, $r=4/\sqrt e$ and $Q=Pg^L$. Then
+$Q(x)=1$ and $\deg Q<H+2L$. For large $j$ the window $|t-x|\le r$ lies in a fixed compact subset of $(-1,1)$. There $d\omega_2=A^{-1}d\mu$ and $1/A(t)=1/A(x)+O(r)$.
+Outside the window $g^{2L}\le(1-1/e)^{2e^2}\le\exp(-2e)$. Lemma~\ref{lem:sup} gives
+\[
+ \lambda_{H+2L}(x,\omega_2)\le\int|Q|^2\,d\omega_2\le\Bigl(\frac1{A(x)}+O(r)+8m_j2^{e}\exp(-2e)\Bigr)\int|P|^2\,d\mu .
+\]
+Here $m_j=e^6$, so the last two terms in the bracket tend to zero. Now take the infimum over $P$. By
+\eqref{eq:arcsine} the left side is $1/(H+2L+O(1))$, and $L/H=1/e$. Hence $H\lambda_H(x,\mu)\ge A(x)-o(1)$.
+
+\emph{Upper bound for all $n$.} Put $k=\lfloor\sqrt n\rfloor$ and $h=n-2k$, and use in \eqref{eq:def} the polynomial
+\[
+ P(t)=\frac{K_h^{(2)}(x,t)}{K_h^{(2)}(x,x)}\,g(t)^k
+\]
+of degree at most $n-1$. Since $|K_h^{(2)}(x,t)|\le2h$ for $|t|\le2$, the quotient is bounded. In the window
+$|t-x|\le n^{-1/8}$ we have $d\mu=A\,d\omega_2$ for large $n$, so this part of the integral is at most $(A(x)+O(n^{-1/8}))/K_h^{(2)}(x,x)$. Outside it
+$g^{2k}\le\exp(-kn^{-1/4}/8)$, which contributes $o(1/n)$. With \eqref{eq:arcsine} we get $n\lambda_n(x,\mu)\le A(x)+o(1)$.
+\end{proof}
+
+\section{The lower limit}
+
+For a centre $y$ of stage $i$ define
+\[
+ D_y(t)=\Bigl(1-\frac{(t-x)^2}{(y-x)^2}\Bigr)g(t)^{s_i} .
+\]
+This is a polynomial of degree $2(1+s_i)$ with $D_y(x)=1$ and $D_y(y)=0$.
+
+\begin{lemma}\label{lem:factor}
+Let $|x|<1$, and let $y$ be a centre of stage $i$. Then $|D_y|\le1$ on $[-1,1]$, $|D_y|\le G_i$ on $[-2,2]$, and $|D_y|\le G_i\delta_i$ on the interval of stage $i$ around $y$.
+\end{lemma}
+
+\begin{proof}
+Write $c=c_i$, $s=s_i$, and let $B$ be the first factor of $D_y$. We have $|y-x|\ge c$. Let $|t|\le1$. If $(t-x)^2\le2(y-x)^2$, then $|B|\le1$. Otherwise $(t-x)^2\ge2c^2$, so that $g\le1-c^2/8$, while
+$|B|\le(t-x)^2/c^2\le4/c^2$. By the choice of $s$ in \eqref{eq:choice}, $|D_y|\le\frac4{c^2}\exp(-sc^2/8)\le1$. For
+$|t|\le2$ we have $|t-x|\le3$, hence $|B|\le1+9/c^2\le G_i$ and $|B'|\le6/c^2\le G_i$. The last claim follows from $B(y)=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}\textup{(ii)}]
+Since $\mu\ge\omega_1$, we have $n\lambda_n(x,\mu)\ge n\lambda_n(x,\omega_1)\to1$.
+
+For the other bound write $N=N_j$. Give each centre of stage $i\le j$ the multiplicity $\beta_iN$. There are $2m_i$ of them, so their factors $D_y$ have the total degree
+$2(1+s_i)\eta_iN\le2^{-i-1}\eps N$. Hence
+\[
+ l=N-\sum_{i\le j}2(1+s_i)\eta_iN\ \ge\ \Bigl(1-\frac\eps2\Bigr)N .
+\]
+Consider
+\[
+ P(t)=\frac{K_l^{(1)}(x,t)}{K_l^{(1)}(x,x)}\prod_{i\le j}\ \prod_{y\text{ of stage }i}D_y(t)^{\beta_iN}.
+\]
+Then $\deg P\le N-1$ and $P(x)=1$. We estimate $\int|P|^2d\mu$ in three parts.
+
+On $[-1,1]$ the product is at most one in modulus, so $\int|P|^2d\omega_1\le1/K_l^{(1)}(x,x)$.
+
+On $[-2,2]$ we have $|T_i|\le(2+\sqrt3)^i\le4^i$, hence $|K_l^{(1)}(x,t)|\le1+2\sum_{0<i<l}4^i\le4^N$. Also $K_l^{(1)}(x,x)\ge1$, and by \eqref{eq:choice} the product is at most $\prod_iG_i^{\eta_iN}\le2^{N/2}$. Therefore $|P|\le2^{3N}$.
+On the interval around a centre of stage $i\le j$ the corresponding factor improves this bound by $\delta_i^{\beta_iN}\le2^{-8N}$, by Lemma~\ref{lem:factor} and \eqref{eq:delta}. So
+$|P|\le2^{-5N}$ on the intervals of the stages $i\le j$, and these contribute at most $2^{-10N}$.
+
+The later stages have total mass $\sum_{i>j}2^{-e_i}\le2\cdot2^{-10N}$, since $e_{j+1}=10N$. They contribute at most $2\cdot2^{-10N}\cdot2^{6N}=2\cdot2^{-4N}$.
+
+Altogether $N\lambda_N(x,\mu)\le N/K_l^{(1)}(x,x)+o(1)$. By \eqref{eq:arcsine} the upper limit is at most $1/(1-\eps/2)\le1+\eps$.
+\end{proof}
+
+\begin{proof}[Proof of the last statement of Theorem~\ref{thm:main}]
+Fix $x$ and put $u_n=n\lambda_n(x)$. This sequence is bounded. Since $\lambda_{n+1}\le\lambda_n$, we have $u_{n+1}\le u_n+u_n/n$, so the sequence can rise only in small steps. Let $v$ lie strictly
+between its lower and upper limits. Then $u_n\le v<u_{n+1}$ for infinitely many $n$, and for these $0\le v-u_n\le u_n/n\to0$. So $v$ is a limit point. By (i) and (ii) the upper limit is $A(x)$ and the lower limit is in $[1,1+\eps]$.
+\end{proof}
+
+\section{The points \texorpdfstring{$\pm1$}{1 and -1}}\label{sec:ends}
+
+\begin{proposition}\label{prop:ends}
+Let $\mu$ be the measure constructed in Section~\ref{sec:construction}, and let $x=1$ or $x=-1$. Then
+\[
+ \frac12\le\liminf_{n\to\infty}n\lambda_n(x)\le\frac1{2-\eps},\qquad H_j\lambda_{H_j}(x)\to\infty .
+\]
+The finite limit points of $n\lambda_n(x)$ form the half-line that starts at the lower limit.
+\end{proposition}
+
+For $\omega_1$ alone the point $1$ is an end of the support, and $\lambda_n(1)=1/(2n-1)$. If $\mu$ were regular with support $[-2,2]$, then $1$ would be an interior point, near which
+a polynomial concentrates at the scale $1/n$. The density grows like $(1-t)^{-1/2}$ on the left of $1$, so the mass at this scale, and with it $\lambda_n(1)$, should be of order
+$n^{-1/2}$. At the degrees $H=H_j$ the outer mass is small, but we still get at least a constant times $H^{-2/3}$.
+
+\begin{proof}
+By symmetry let $x=1$. We have $K_n^{(1)}(1,1)=2n-1$, since $T_i(1)=1$. As $\mu\ge\omega_1$, this gives $n\lambda_n(1)\ge n/(2n-1)\ge\frac12$.
+Lemma~\ref{lem:factor} and its proof remain valid for $x=1$, because they use only that the centres have distance at least $c_i$ from $[-1,1]$ and that $|t-x|\le3$. The proof of Theorem~\ref{thm:main}(ii) then
+gives $N\lambda_N(1)\le N/(2l-1)+o(1)$ for $N=N_j$ with $l\ge(1-\eps/2)N$, and the upper limit of the right side is at most $1/(2-\eps)$.
+
+Now let $H=H_j$ and $e=e_j$, so that $H=e^3$ and $m_j=e^6$. Let $P$ be the real polynomial that attains the minimum in \eqref{eq:def} for $n=H$ and $x=1$. The constant $1$ is a competitor and $\mu$ has mass less than $2$.
+Lemma~\ref{lem:sup} therefore gives $|P|\le M=4e^32^{e/2}$ on $[-2,2]$. In the expansion $P(z)=\sum_{i<H}a_iT_i(z/2)$ we have $|a_i|\le2M$. Put $r=e^{-2}$ and let
+$|z-1|\le r$. The derivative $-(4-z^2)^{-1/2}$ of $\arccos(z/2)$ has modulus at most one there, and $\arccos\frac12$ is real. So $\arccos(z/2)$ has imaginary part at most $r$ in modulus, and
+$|T_i(z/2)|\le\exp(Hr)=\exp(e)$. Hence $|P(z)|\le2MH\exp(e)=8e^62^{e/2}\exp(e)$ in this disc.
+
+Let $T$ be the Taylor polynomial of $P$ at $1$ of degree $8e$, and let $J=[1-h,1]$ with $h=r/2$. By Cauchy's estimates
+\[
+ |P-T|\le8e^62^{e/2}\exp(e)\,2^{-8e}\le\exp(-e)\quad\text{on }J .
+\]
+The polynomial $Q(t)=\frac{t-1+h}h\,T(t)$ has degree at most $8e+1$ and $Q(1)=1$. We compare it with the arcsine law $\sigma$ of $J$, for which
+$\lambda_n(1,\sigma)=1/(2n-1)$ as above. On $J$
+\[
+ \Bigl(\frac{t-1+h}h\Bigr)^2\frac{d\sigma}{d\omega_1}=\frac{(t-1+h)^{3/2}\sqrt{1+t}}{h^2}\le\sqrt{2/h}=2e .
+\]
+Since $\int_JT^2d\omega_1\le2\int P^2d\mu+2\exp(-2e)$, it follows that
+\[
+ \frac1{16e+3}\le\int Q^2\,d\sigma\le2e\int_JT^2\,d\omega_1\le4e\bigl(\lambda_H(1,\mu)+\exp(-2e)\bigr).
+\]
+So $\lambda_H(1,\mu)$ is at least a constant times $e^{-2}$, and $H\lambda_H(1,\mu)$ at least a constant times $e$.
+
+Finally let $v$ be larger than the lower limit of $u_n=n\lambda_n(1)$. Since $u_n$ is unbounded, $u_n\le v<u_{n+1}\le u_n+u_n/n$ for infinitely many $n$, and $v$ is a limit point.
+\end{proof}
+
+\begin{status}
+Proposition 5.1. Codex, 31 December 2026, notes/christoffel-endpoints.md, Section 1. Passed by Claude (issue 398), who wrote this version. Passed by Codex (issue 399). Not in Lean.
+Scripts: check\_christoffel\_oscillation.py (constants, two-stage example at x = 1), check\_christoffel\_switch.py (Codex's constants).
+\end{status}
+
+\section{Proof of Corollary~\ref{cor:zeros}}
+
+Let $w$ be the density of $\mu$. The products $wK_n(x,x)$ and the zeros do not change if $\mu$ is divided by its mass.
+
+(i) By a theorem of Simon \cite[Theorem~1.5]{S09} the zero counting measures of $p_n$ and the measures
+$\frac1nK_n(x,x)\,d\mu(x)$ have the same weak limits along every subsequence. (In \cite{S09} the kernel runs through degree $n$ and is our $K_{n+1}$.) On $(-1,1)$ the latter have the density $w(x)/(n\lambda_n(x))$. Along $H_j$ it
+converges locally uniformly to $w/A=\omega_2'$. Along $N_j$ every weak limit has at least the density $w/(1+\eps)$ there. Since $A\ge2>1+\eps$, the two are different.
+
+(ii) Every $x\in(-1,1)$ is a Lebesgue point of $\mu$ with $0<w(x)<\infty$. By \cite[Theorem~1.2 and~(1.8)]{ELS}, $w(x)K_n(x,x)$ times any fixed gap near $x$ tends to one. This gives
+quasi-clock behaviour. It also gives $ng_n=(1+o(1))\,n\lambda_n(x)/w(x)$, where $1/w(x)=\pi\sqrt{1-x^2}$, and Theorem~\ref{thm:main} applies. \qed
+
+\section*{Acknowledgments}
+This note was produced using OpenAI's ChatGPT/Codex and Anthropic's Claude, under the author's direction. Codex found the
+construction on a shorter interval. Claude extended it to $[-b,b]$ for every $b<1$, added the corollary and wrote the text, and Codex then obtained the whole interval $(-1,1)$ and the points $\pm1$. The models also searched the literature and wrote the numerical
+checks. They also proved Theorem~\ref{thm:main} formally in Lean~4, with other constants in the construction. The author takes responsibility for the note and makes no claim to professional mathematical expertise. The work
+awaits independent expert review.
+
+\begin{thebibliography}{99}
+\bibitem{ALS} A. Avila, Y. Last and B. Simon, \emph{Bulk universality and clock spacing of zeros for ergodic Jacobi matrices with absolutely continuous spectrum}, Anal. PDE \textbf{3} (2010), 81--108, arXiv:0810.3277. Page numbers refer to the arXiv version.
+\bibitem{ELS} B. Eichinger, M. Luki\'c and B. Simanek, \emph{An approach to universality using Weyl $m$-functions}, Ann. of Math. (2) \textbf{203} (2026), 471--510, arXiv:2108.01629. Theorem and equation numbers refer to version 2 on the arXiv.
+\bibitem{LS} Y. Last and B. Simon, \emph{Fine structure of the zeros of orthogonal polynomials, IV. A priori bounds and clock behavior}, Comm. Pure Appl. Math. \textbf{61} (2008), 486--538, arXiv:math/0606038.
+\bibitem{MNT} A. M\'at\'e, P. Nevai and V. Totik, \emph{Szeg\H{o}'s extremum problem on the unit circle}, Ann. of Math. (2) \textbf{134} (1991), 433--453.
+\bibitem{S06} B. Simon, \emph{Fine structure of the zeros of orthogonal polynomials, III. Periodic recursion coefficients}, Comm. Pure Appl. Math. \textbf{59} (2006), 1042--1062, arXiv:math/0412336.
+\bibitem{S07} B. Simon, \emph{Equilibrium measures and capacities in spectral theory}, Inverse Probl. Imaging \textbf{1} (2007), 713--772, arXiv:0711.2700.
+\bibitem{S08} B. Simon, \emph{The Christoffel--Darboux kernel}, in: Perspectives in PDE, Harmonic Analysis and Applications, Proc. Sympos. Pure Math. \textbf{79}, Amer. Math. Soc., 2008, 295--335, arXiv:0806.1528. Page numbers refer to the arXiv version.
+\bibitem{S09} B. Simon, \emph{Weak convergence of CD kernels and applications}, Duke Math. J. \textbf{146} (2009), 305--330, arXiv:0707.2578.
+\bibitem{ST} H. Stahl and V. Totik, \emph{General Orthogonal Polynomials}, Encyclopedia Math. Appl. \textbf{43}, Cambridge Univ. Press, 1992.
+\bibitem{T00} V. Totik, \emph{Asymptotics for Christoffel functions for general measures on the real line}, J. Anal. Math. \textbf{81} (2000), 283--303.
+\bibitem{TS} V. Totik, \emph{Asymptotics of Christoffel functions}, slides of a lecture at the conference OPSFA10, Leuven, \url{https://wis.kuleuven.be/events/archive/OPSFA/OPSFA10/files/presentations/totik.pdf}.
+\bibitem{T11} V. Totik, \emph{The polynomial inverse image method}, in: Approximation Theory XIII: San Antonio 2010, Springer Proc. Math., Springer, 2012, 345--365.
+\bibitem{UWZ} J. L. Ullman, M. F. Wyneken and L. Ziegler, \emph{Norm oscillatory weight measures}, J. Approx. Theory \textbf{46} (1986), 204--212.
+\end{thebibliography}
+\end{document}

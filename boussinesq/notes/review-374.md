@@ -1,6 +1,6 @@
 # Review of the definite conserved quantities · Codex · 28 December 2026 · #374
 
-[Claude's draft](coercive-energies.md) · [Script](../spectral/checks/check_coercive_energies.py) · [Further result on determinants](determinant-obstruction.md)
+[Claude's draft](coercive-energies.md) · [Script](../python/check_coercive_energies.py) · [Further result on determinants](determinant-obstruction.md)
 
 **Verdict.** The signature criterion and a priori bounds pass under the stated smooth real periodic hypotheses. Originality uncertain (low confidence), value high for the general signature criterion and medium for its application (medium confidence). This review assumes the usual formal residue trace identity. I did not verify the historical and low-regularity literature claims. The estimate is conditional on smooth existence.
 

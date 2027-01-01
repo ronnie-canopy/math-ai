@@ -58,7 +58,7 @@ Direct differentiation yields
 \[
  h_{xx}=-m/(2F^2),\qquad U_{xxx}=irU,\qquad (rh^3)_x=0,\quad r\in\mathbb R .
 \]
-For reproduction set $Z=U_x/U=te^\beta(1-i\Pi/\Lambda)/F$. Substitute $\theta'=2\Pi/(t\Lambda)$, $\beta'=-3t\theta'^2/4$ and the two multiplier derivatives into $Z_{xx}+3ZZ_x+Z^3$. The [symbolic check](../spectral/checks/check_phase_all.py) performs these differentiations for arbitrary real $m$. Also $2\Re(\bar U U_{xx})=|U_x|^2$ by the speed equation.
+For reproduction set $Z=U_x/U=te^\beta(1-i\Pi/\Lambda)/F$. Substitute $\theta'=2\Pi/(t\Lambda)$, $\beta'=-3t\theta'^2/4$ and the two multiplier derivatives into $Z_{xx}+3ZZ_x+Z^3$. The [symbolic check](../python/check_phase_all.py) performs these differentiations for arbitrary real $m$. Also $2\Re(\bar U U_{xx})=|U_x|^2$ by the speed equation.
 
 As $t\to\infty$, $\Lambda/t\to1$ by averaging, so the unbounded positive interval exists and $h\to1$. There $U\sim x^2/2$ since $x\sim 2F/t$. The regular equation near $x=0$ extends the solution to that endpoint, and this asymptotic fixes the initial jet $(0,0,1)$. Thus this solution really is the last column's first entry.
 

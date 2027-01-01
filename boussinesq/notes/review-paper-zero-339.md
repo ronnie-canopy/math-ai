@@ -1,6 +1,6 @@
 # Paper 0 · Extensions, simplifications and analytic proofs · #339
 
-28 December 2026 · [Manuscript](../bsq_0_green_jacobi_inversion.pdf) · [Source](../bsq_0_green_jacobi_inversion.tex)
+28 December 2026 · [Manuscript](../papers/bsq_0_green_jacobi_inversion.pdf) · [Source](../tex/bsq_0_green_jacobi_inversion.tex)
 
 The highest priority is to replace the verification on four semigroups after Theorem 10.8 with the argument below. It proves the entire Laurent identity. Next, the singular-curve measurement question has a sharp worst-case answer. Finally one can simplify the proof of 10.5 and see why its rectangular array of derivatives has exactly the right size.
 
@@ -8,7 +8,7 @@ These are proposed results for independent checking. The paper itself has not be
 
 ## 1. A proof instead of four semigroup examples
 
-[Lines 1769–1795](../bsq_0_green_jacobi_inversion.tex#L1769). Use the bilinear formal transpose $t$. Let $D=\partial_x$ and let $V$ be a finite-dimensional space of polynomials invariant under $D^p$. Apply the flows $\exp(\sum_{j\ge2}u_jD^j)$ to a fixed basis. Write $\sigma$ for its Wronskian in $x=u_1$, and $W$ for the monic annihilator of the moved space. Work off $\sigma=0$. Suppose $D^h V\subset V$ for every $h$ in a numerical semigroup $H$ containing $p$. Then the normalized diagonal product on the sheet $z=\zeta^p$ satisfies
+[Lines 1769–1795](../tex/bsq_0_green_jacobi_inversion.tex#L1769). Use the bilinear formal transpose $t$. Let $D=\partial_x$ and let $V$ be a finite-dimensional space of polynomials invariant under $D^p$. Apply the flows $\exp(\sum_{j\ge2}u_jD^j)$ to a fixed basis. Write $\sigma$ for its Wronskian in $x=u_1$, and $W$ for the monic annihilator of the moved space. Work off $\sigma=0$. Suppose $D^h V\subset V$ for every $h$ in a numerical semigroup $H$ containing $p$. Then the normalized diagonal product on the sheet $z=\zeta^p$ satisfies
 \[
  p\zeta^{p-1}\psi\psi^*
  =1+\sum_{k\ge1}\zeta^{-k-1}\partial_x\partial_{u_k}\log\sigma
@@ -49,7 +49,7 @@ In the monomial specialization keep the Frobenius calculation, now unconditional
 
 ## 2. How many rows determine the full projector lattice at singular points?
 
-[Theorems 10.9 and 11.1](../bsq_0_green_jacobi_inversion.tex#L1806). Here a row means one constant complex linear combination of the rows, including all its entries. We recover the $R=\mathbb C[z]$ span $M$ in the given generic spectral algebra. We are not inferring the curve from unlabelled scalar values.
+[Theorems 10.9 and 11.1](../tex/bsq_0_green_jacobi_inversion.tex#L1806). Here a row means one constant complex linear combination of the rows, including all its entries. We recover the $R=\mathbb C[z]$ span $M$ in the given generic spectral algebra. We are not inferring the curve from unlabelled scalar values.
 
 **Claim.** For $p\ge3$, almost every choice of $p-1$ rows generates $M$ simultaneously on any given regular real interval, including for singular affine curves. This number is best possible in the class of 11.1. More precisely, for the saturation $S$ let $d$ be the maximum dimension of a simultaneous eigenspace of its matrices at a finite exceptional fibre, taking $d=1$ if there are none. Then $\max(2,d)$ rows suffice generically. For arbitrary $p\ge2$ the bound is capped by $p$. In particular two rows still suffice in order three.
 
@@ -71,7 +71,7 @@ For any $l<p-1$ rows at a fixed point, some nonzero combination $A$ of these $A_
 
 ## 3. A shorter proof of the cubic converse
 
-[Theorem 5.1, lines 372–410](../bsq_0_green_jacobi_inversion.tex#L372). Keep the displayed equations and the condition on zero intervals if retaining the theorem as stated. Replace the fourth-order initial-value argument and the separate square-root construction by the following.
+[Theorem 5.1, lines 372–410](../tex/bsq_0_green_jacobi_inversion.tex#L372). Keep the displayed equations and the condition on zero intervals if retaining the theorem as stated. Replace the fourth-order initial-value argument and the separate square-root construction by the following.
 
 On a component of $\{f\ne0\}$ solve $\psi'/\psi=(f'/2+h)/f$ with nonzero initial value and set $\psi^*=f/\psi$. The product and skew derivative are the prescribed ones. If $C$ is their cubic concomitant then
 \[
@@ -85,7 +85,7 @@ On an interval with $h=0$ the two solutions are proportional. Their equations fo
 
 ## 4. A smaller polynomial system, including zeros
 
-[Theorem 10.1](../bsq_0_green_jacobi_inversion.tex#L1143) proves sharpness for pointwise tests on arbitrary pairs of rows. Its final sentence leaves the differential case separate. Here is a reduction using one global nontriviality condition.
+[Theorem 10.1](../tex/bsq_0_green_jacobi_inversion.tex#L1143) proves sharpness for pointwise tests on arbitrary pairs of rows. Its final sentence leaves the differential case separate. Here is a reduction using one global nontriviality condition.
 
 **Claim.** For the trace-normalized row of 10.1 and smooth data on a connected interval, the normalized-pair condition is equivalent to
 \[
@@ -110,7 +110,7 @@ With $f\not\equiv0$ these replace the fourth-order invariant equation and the in
 
 ## 5. Sharp derivative and row tradeoff in 10.5
 
-[Lines 1444–1505](../bsq_0_green_jacobi_inversion.tex#L1444). Suppose simply $N'=[U,N]$ and $\operatorname{rank}N\le h$, $1\le h\le p$. Then $N=0$ iff the last $h$ entries of its first row vanish through derivative order $L=2p-1-h$ at one point. Taking $N=M^2-M$ and $h=p-2$ gives the paper's test.
+[Lines 1444–1505](../tex/bsq_0_green_jacobi_inversion.tex#L1444). Suppose simply $N'=[U,N]$ and $\operatorname{rank}N\le h$, $1\le h\le p$. Then $N=0$ iff the last $h$ entries of its first row vanish through derivative order $L=2p-1-h$ at one point. Taking $N=M^2-M$ and $h=p-2$ gives the paper's test.
 
 Use the same two-variable kernel. Its first nonzero homogeneous term $\sum c_js^{d-j}t^j$ has $d\le2p-2$. Each later row or column of the Taylor matrix is a combination of the first $p$, so the support lies in
 $\max(0,d-p+1)\le j\le\min(p-1,d)$. A reversed triangular minor bounds its size by $h$. The diagonal conditions give $\sum_j\binom jk c_j=0$ for $\max(0,d-L)\le k\le\min(d,h-1)$. The number of equations is exactly the smaller of $h$ and the size of the allowed interval of $j$. Its lowest index $k_0$ is at most every allowed $j$. Divide each column by $\binom j{k_0}$ to obtain a polynomial evaluation matrix in consecutive degrees starting at zero. This has full column rank on the actual support, a contradiction. Smoothness suffices because some entry among the first $p$ rows and columns is nonzero when $N$ is nonzero.
@@ -123,10 +123,10 @@ For **arbitrary** rank-at-most-$h$ matrices even the number $h(L+1)=h(2p-h)$ of 
 
 The paper already gives a determinant proof of 11.2. At lines 2095–2153 distinguish the evaluation matrix $C^T$ on column coordinates from the kernel array $C$. Their determinants agree. The correction with $C^{-1}$ is in the correct order. The ratios on overlaps are units across theta because the local determinants give the same zero scheme. Taking logarithms only on the complement would not by itself justify gluing. The repeated-direction derivative is obtained by approaching the point off the diagonal after cancellation of the singular term in the difference of kernels.
 
-I compared [Agostini, Çelik and Little, Theorem 3.5](../literature/web/singtheta/AgostiniCelikLittle2024.pdf#page=9) and [Theorem 4.11](../literature/web/singtheta/AgostiniCelikLittle2024.pdf#page=16) with 11.2. Their Theorem 3.5 expresses the line-bundle tau series via the theta equation and an exponential factor. Theorem 4.11 makes this factor explicit for the rational Gorenstein case with unibranch singularities in their Section 4.3. Compare also the [authors' preprint](https://arxiv.org/abs/2112.03147). The overlap is substantial for line bundles. Our comparison should isolate the determinant section along an orbit through a possibly non-locally-free acyclic rank-one sheaf, the prescribed Hessian normalization, and the row shift. The example $\mathbb C[t^3,t^4,t^5]$ has gaps 1 and 2 and is not Gorenstein. The second example sheaf also needs two generators. These cases are outside the hypotheses of their 4.11. This is a scope comparison only. It cannot establish priority.
+I compared [Agostini, Çelik and Little, Theorem 3.5](../references/web/singtheta/AgostiniCelikLittle2024.pdf#page=9) and [Theorem 4.11](../references/web/singtheta/AgostiniCelikLittle2024.pdf#page=16) with 11.2. Their Theorem 3.5 expresses the line-bundle tau series via the theta equation and an exponential factor. Theorem 4.11 makes this factor explicit for the rational Gorenstein case with unibranch singularities in their Section 4.3. Compare also the [authors' preprint](https://arxiv.org/abs/2112.03147). The overlap is substantial for line bundles. Our comparison should isolate the determinant section along an orbit through a possibly non-locally-free acyclic rank-one sheaf, the prescribed Hessian normalization, and the row shift. The example $\mathbb C[t^3,t^4,t^5]$ has gaps 1 and 2 and is not Gorenstein. The second example sheaf also needs two generators. These cases are outside the hypotheses of their 4.11. This is a scope comparison only. It cannot establish priority.
 
 ## 7. Verification and limits
 
-The new [exact checks](../checks/check_paper_zero_extensions.py) compare the normalized diagonal to inverse jet matrices in three polynomial families, verify both cubic normalizations, and test the rank, dimension and singular example calculations through order nine. The existing row closure, defect, kernel, fifth-order, Weierstrass, projector lattice, singular row and sheaf theta checks passed. These are controls for the proofs. None of the proposed arguments invokes a numerical result. I found no theorem in the examined sections whose validity requires accepting a computer search. The four-semigroup passage was a finite verification of a broader assertion, and the first proof removes that limitation.
+The new [exact checks](../python/check_paper_zero_extensions.py) compare the normalized diagonal to inverse jet matrices in three polynomial families, verify both cubic normalizations, and test the rank, dimension and singular example calculations through order nine. The existing row closure, defect, kernel, fifth-order, Weierstrass, projector lattice, singular row and sheaf theta checks passed. These are controls for the proofs. None of the proposed arguments invokes a numerical result. I found no theorem in the examined sections whose validity requires accepting a computer search. The four-semigroup passage was a finite verification of a broader assertion, and the first proof removes that limitation.
 
 Highest priority for cross-checking is the simultaneous row bound on the saturated ring, then the $p-1$ pivot equations at a boundary zero. Value high (medium confidence), originality uncertain (low confidence). The extensions are proposals, not additions to the manuscript.

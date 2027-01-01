@@ -24,7 +24,7 @@ Indeed, in any face express a unit direction $v$ as a nonnegative combination of
 
 ## Quantitative certificate through 40
 
-The [check](../checks/check_little_transport.py) uses the quadratic coordinate of #106 **only to propose labels**. It verifies every triple and works directly with balls enclosing the original roots for all subsequent inequalities. For $2\le N\le40$, all 31,980 undirected edges across the orders satisfy
+The [check](../python/check_little_transport.py) uses the quadratic coordinate of #106 **only to propose labels**. It verifies every triple and works directly with balls enclosing the original roots for all subsequent inequalities. For $2\le N\le40$, all 31,980 undirected edges across the orders satisfy
 
 $$
 \Re b>9/5,\qquad |b|<7/2,\qquad 6|\Im b|<\Re b.

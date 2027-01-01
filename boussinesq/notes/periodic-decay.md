@@ -1,6 +1,6 @@
 # Sharp periodic decay for a fixed operator · Codex · #368
 
-[IV.6.6](../bsq_4_scattering_embedded.pdf#page=51) · [Check](../spectral/checks/check_periodic_decay.py)
+[IV.6.6](../papers/bsq_4_scattering_embedded.pdf#page=51) · [Check](../python/check_periodic_decay.py)
 
 For smooth periodic coefficients and odd order n ≥ 3, the short-time power is 1/n. The large-time power is 1/M. Here M is the largest order of contact of any real analytic band with its tangent, using each analytic branch separately at crossings. A fixed operator has finite M ≥ 3. The constants and M can depend on the operator. IV.6.4 forces M ≥ 5 in its example. Finding the central contact alone need not identify the maximum.
 

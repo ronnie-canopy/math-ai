@@ -38,7 +38,7 @@
   * **p. 6, Lemma 3.2 Proof:** *"The averages at $(\omega', \zeta)$ are times those at $(\omega', 1)$"* $\to$ *"are $\zeta$ times those"*.
   * **p. 8, Proposition 5.1 Statement:** Missing $\delta$ before the first sum: $\delta \sum_{n > K} |u_\delta(n) - i c_+ e^{-m\delta n}\varphi(n)|^2 \to 0$.
   * **p. 22, before Section 9.3:** Verify sign of $Xf/(\sigma T_j)$ when $\sigma = -1$.
-  * **p. 25, Section 10:** Replace local path `spectral/checks/check_schrodinger_velocity.py` with a generic description or public repository link.
+  * **p. 25, Section 10:** Replace local path `python/check_schrodinger_velocity.py` with a generic description or public repository link.
 
 ### 3.2 `discrete_1` — *One Diagonal Green Function on a Trigonal Lattice and the Number of Periodic Operators*
 * **Overall Verdict:** **Strong Accept after editorial cleanup.** Suitable for *International Mathematics Research Notices (IMRN)* or *Advances in Mathematics*.

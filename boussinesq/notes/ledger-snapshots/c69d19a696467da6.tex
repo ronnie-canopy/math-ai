@@ -1,0 +1,23 @@
+% christoffel_2_local.tex Lemma 2.2 lem:formula
+In the upper half-plane
+\[
+ 0\le\Delta\log k_n(z)\le\frac1{y^2} ,
+\]
+and, locally uniformly there,
+\begin{equation}\label{eq:pot}
+ h_n(z)=\int\log|z-t|\,d\nu_n(t)-\frac1n\log\|P_{n-1}\|+O\Bigl(\frac{\log n}n\Bigr) .
+\end{equation}
+
+Let $a_n=\|P_n\|/\|P_{n-1}\|$. The Christoffel--Darboux formula at $(z,\bar z)$ gives
+\begin{equation}\label{eq:cd}
+ k_n(z)=\frac{a_n}y\im\bigl(p_n(z)\overline{p_{n-1}(z)}\bigr)=\frac{a_n}y\,|p_n(z)|^2\im q(z),\qquad q=-\frac{p_{n-1}}{p_n} .
+\end{equation}
+Here $q$ is analytic in the upper half-plane with $\im q>0$. Since $\log|p_n|$ is harmonic there, and $\Delta\log v=-|\nabla v|^2/v^2$ for a positive harmonic function $v$,
+\[
+ \Delta\log k_n=\frac1{y^2}-\frac{|q'|^2}{(\im q)^2} .
+\]
+This is at most $1/y^2$, and it is nonnegative by the Schwarz--Pick inequality. For \eqref{eq:pot} write $P_{n-1}/P_n=\sum_js_j/(z-x_j)$ with the zeros $x_j$ of $p_n$. By interlacing $s_j>0$, and $\sum_js_j=1$. So \eqref{eq:cd} becomes
+\[
+ k_n(z)=\frac{|P_n(z)|^2}{\|P_{n-1}\|^2}\sum_{j=1}^n\frac{s_j}{|z-x_j|^2} .
+\]
+Since $x_j\in[-T,T]$, the sum lies between positive constants for $z$ in a compact subset of the upper half-plane.

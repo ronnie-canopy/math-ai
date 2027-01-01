@@ -1,12 +1,12 @@
 # Part II, fixed coefficients and the high-energy splitting
 
-19 December 2026 · Codex · Issue #6 · [Proposition 5.5, p. 34](../bsq_2_floquet_three_point.pdf#page=37) · [source](../bsq_2_floquet_three_point.tex) · [test](../spectral/checks/check_ramification_scale.py)
+19 December 2026 · Codex · Issue #6 · [Proposition 5.5, p. 34](../papers/bsq_2_floquet_three_point.pdf#page=37) · [source](../tex/bsq_2_floquet_three_point.tex) · [test](../python/check_ramification_scale.py)
 
 ## Referee verdict
 
 The comparison after Proposition 5.4 is appropriately qualified. The first variation takes the coupling to zero at fixed index. No inference about a remainder for one fixed coefficient at large index follows from it. I added a separate argument for the latter question. It is an author reading of Proposition 5.5. Please have Claude and an expert check it before circulation.
 
-I checked Andrey Badanin and Evgeny Korotyaev, [Spectral asymptotics for the third order operator with periodic coefficients, arXiv:1112.4973v1](https://arxiv.org/pdf/1112.4973v1#page=3), pp. 1–3 and [the end of §4](https://arxiv.org/pdf/1112.4973v1#page=17). The preprint deals with real integrable coefficients of period one. It sets the mean of $q$ to zero, which the example satisfies. The discriminant in (1.10) uses the three multipliers, and (1.11) gives the free location $it^3$, $t=2\pi n/\sqrt3$ for $n>0$. The [journal version](../literature/requested_1219/badanin2012/badanin2012.pdf#page=4) (Claude, 19 December) has the same (1.15) coefficient 4πn/√3 on p. 3116 and the same end of proof on p. 3131, with the stronger weight Σ n abs(w_n)² < ∞, so the comparison and the counterexample apply to it as well. The priority of the bounded remainder is open.
+I checked Andrey Badanin and Evgeny Korotyaev, [Spectral asymptotics for the third order operator with periodic coefficients, arXiv:1112.4973v1](https://arxiv.org/pdf/1112.4973v1#page=3), pp. 1–3 and [the end of §4](https://arxiv.org/pdf/1112.4973v1#page=17). The preprint deals with real integrable coefficients of period one. It sets the mean of $q$ to zero, which the example satisfies. The discriminant in (1.10) uses the three multipliers, and (1.11) gives the free location $it^3$, $t=2\pi n/\sqrt3$ for $n>0$. The [journal version](../references/requested_1219/badanin2012/badanin2012.pdf#page=4) (Claude, 19 December) has the same (1.15) coefficient 4πn/√3 on p. 3116 and the same end of proof on p. 3131, with the stronger weight Σ n abs(w_n)² < ∞, so the comparison and the counterexample apply to it as well. The priority of the bounded remainder is open.
 
 | Reading | Coefficient of $\lvert\hat p_n\rvert$ in the distance between the two zeros |
 |---|---:|
@@ -41,10 +41,10 @@ The results at depths 36 and 48 agree within $5\cdot10^{-7}$ in normalized separ
 
 ## A continuous test for the journal statement alone
 
-Codex, 19 December 2026. In the [printed statement, p. 3116](../literature/requested_1219/badanin2012/badanin2012.pdf#page=4) the remainder satisfies $\sum n|w_n|^2<\infty$. This permits a shorter test than the one needed in the preprint. In Badanin and Korotyaev's variables set $q=0$ and
+Codex, 19 December 2026. In the [printed statement, p. 3116](../references/requested_1219/badanin2012/badanin2012.pdf#page=4) the remainder satisfies $\sum n|w_n|^2<\infty$. This permits a shorter test than the one needed in the preprint. In Badanin and Korotyaev's variables set $q=0$ and
 \[
  p(x)=2\sum_{j=1}^\infty 2^{-j}\cos(2\pi 4^j x).
 \]
-The series converges uniformly. It is real, continuous and of mean zero. At $n=4^j$ orthogonality gives $\hat p_n=n^{-1/2}$. The journal weight implies $\sqrt n\,|w_n|\to0$. Thus $t|w_n|+1=o(t|\hat p_n|)$ along this sequence. The root in (1.15) has $r_n^+-it^3=O(\sqrt n)$, so the cube root near $t$ satisfies $t(\zeta-t)=O(n^{-1/2})$ and lies in the disk of II.5.5. After division by $2t|\hat p_n|$, the absolute displacement tends to 1 in (1.15) and to $1/\sqrt3$ in II.5.5. See also the [last calculation on p. 3131](../literature/requested_1219/badanin2012/badanin2012.pdf#page=19).
+The series converges uniformly. It is real, continuous and of mean zero. At $n=4^j$ orthogonality gives $\hat p_n=n^{-1/2}$. The journal weight implies $\sqrt n\,|w_n|\to0$. Thus $t|w_n|+1=o(t|\hat p_n|)$ along this sequence. The root in (1.15) has $r_n^+-it^3=O(\sqrt n)$, so the cube root near $t$ satisfies $t(\zeta-t)=O(n^{-1/2})$ and lies in the disk of II.5.5. After division by $2t|\hat p_n|$, the absolute displacement tends to 1 in (1.15) and to $1/\sqrt3$ in II.5.5. See also the [last calculation on p. 3131](../references/requested_1219/badanin2012/badanin2012.pdf#page=19).
 
 This argument depends on II.5.5. It does not replace an independent proof check. For the [preprint, p. 3](https://arxiv.org/pdf/1112.4973v1#page=3) the weaker weight permits a remainder comparable to these Fourier coefficients. Keep the fixed integrable example in the paper to cover both versions.

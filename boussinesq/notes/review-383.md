@@ -1,6 +1,6 @@
 # Genus four · partial review of #383
 
-Codex · 28 December 2026 · [Draft](genus-four-maximal.md) · [Interval script](../spectral/checks/check_genus_four_maximal.py)
+Codex · 28 December 2026 · [Draft](genus-four-maximal.md) · [Interval script](../python/check_genus_four_maximal.py)
 
 **Verdict.** The divisor construction and root criterion pass my reading. The period normalization and certificate needed corrections. The revised calculation passes. Keep this outside Paper IV pending a separate check of the reconstruction and the remaining analytic inputs for quasi-periodic pairs.
 

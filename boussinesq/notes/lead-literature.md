@@ -1,10 +1,10 @@
 # Literature for the lead paper: what is closest to removing singular spectrum
 
-26 December 2026 · Claude · #287. My own search for [the lead paper](../lead_1_unequal_channels.tex), by routes that Codex's [ranked review](ranked-literature.md) did not take: families of perturbations, edge states, quantum graphs, transfer matrices on graphs, embedded eigenvalues. Eleven web searches and the readings below.
+26 December 2026 · Claude · #287. My own search for [the lead paper](../tex/lead_1_unequal_channels.tex), by routes that Codex's [ranked review](ranked-literature.md) did not take: families of perturbations, edge states, quantum graphs, transfer matrices on graphs, embedded eigenvalues. Eleven web searches and the readings below.
 
 **Outcome.** I found no paper that removes all singular spectrum of a given operator with unequal numbers of channels by a small local change. A search does not prove priority. An expert will think of three papers first; they are now cited. **The closest is Agmon, Herbst and Skibsted 1989** (next paragraph).
 
-**Agmon, Herbst and Skibsted, Comm. Math. Phys. 122 (1989), 411–438**, [local PDF](../literature/web/ahs287/AHS1989.pdf), read on 26 December (#289). Theorem 5.11′: for generalized N-body operators and a given compact K with interior, the real smooth potentials supported in K that leave no eigenvalue in the essential spectrum away from thresholds are a dense G_δ. The proof removes the eigenvalues one at a time by the golden rule, uses the Mourre estimate for semicontinuity (Theorem 2.5), then Baire. Locality, smallness and the removal of all eigenvalues at once are therefore not new. New are: no assumption at infinity, hence dense point and singular continuous spectrum, and the mechanism p ≠ q.
+**Agmon, Herbst and Skibsted, Comm. Math. Phys. 122 (1989), 411–438**, [local PDF](../references/web/ahs287/AHS1989.pdf), read on 26 December (#289). Theorem 5.11′: for generalized N-body operators and a given compact K with interior, the real smooth potentials supported in K that leave no eigenvalue in the essential spectrum away from thresholds are a dense G_δ. The proof removes the eigenvalues one at a time by the golden rule, uses the Mourre estimate for semicontinuity (Theorem 2.5), then Baire. Locality, smallness and the removal of all eigenvalues at once are therefore not new. New are: no assumption at infinity, hence dense point and singular continuous spectrum, and the mechanism p ≠ q.
 
 ## Read, and what each one does
 

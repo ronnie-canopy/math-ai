@@ -1,6 +1,6 @@
 # A zero-mode test for a real equation
 
-26 December 2026 · Codex · #279 · [VII.3.14](../bsq_7_odd_order.pdf#page=36)
+26 December 2026 · Codex · #279 · [VII.3.14](../papers/bsq_7_odd_order.pdf#page=36)
 
 For an odd variation of order 2m+1 at zero with H/i real, use the spaces in the proposition at the original operator. The forced polynomial eigenfunctions contribute d. The only possible further contribution is one. It occurs precisely when the flux orthogonal complement W of the sum of the exterior spaces is spanned by their intersection C and its polynomial directions P in W, and dim C − d is odd.
 
@@ -8,4 +8,4 @@ To check the spanning condition it suffices to compare dim P − d with n − di
 
 At a minimum with an extra eigenfunction, the Wronskian identity makes the mth derivatives proportional on a smaller interval. The [smooth extension](smooth-parity.md) removes the earlier continuation hypothesis by avoiding infinitely flat transitions at another minimizer.
 
-[Exact tests](../spectral/checks/check_odd_parity_criterion.py) use two differential equations with opposite behavior on constants and graph pairs with prescribed common directions. [Lean](../lean/Boussinesq/ParityCriterion.lean) checks the dimension and parity deductions under their linear hypotheses.
+[Exact tests](../python/check_odd_parity_criterion.py) use two differential equations with opposite behavior on constants and graph pairs with prescribed common directions. [Lean](../lean/Boussinesq/ParityCriterion.lean) checks the dimension and parity deductions under their linear hypotheses.

@@ -78,7 +78,7 @@ All coefficients of $A-A_0$ tend to zero at $+\infty$ by division and the finite
 \]
 Their commutators give the displayed flows. For passage to the limit, time derivatives of the subset expectations insert covariances with the sum of log rates over the subset. The absolute sums are finite in both cases. All mixed derivatives are therefore uniformly bounded, and uniqueness at fixed $(x,t)$ gives local smooth convergence on the plane.
 
-[Symbolic and high precision checks](../spectral/checks/check_odd_referee.py) cover both commutators, rates, trace derivatives, residues, threshold denominator and finite flows. [Lean](../lean/Boussinesq/SolitonThreshold.lean) treats the scalar threshold inequalities only.
+[Symbolic and high precision checks](../python/check_odd_referee.py) cover both commutators, rates, trace derivatives, residues, threshold denominator and finite flows. [Lean](../lean/Boussinesq/SolitonThreshold.lean) treats the scalar threshold inequalities only.
 
 ## Review of VII.2.25–26 as incorporated
 

@@ -317,7 +317,7 @@ in Section 5. Yet the pairs agree only to $\ell<a$. This would make the
 guaranteed depth in #320 sharp for smooth coefficients, while leaving
 the imaginary-energy theorem V.5.3 intact.
 
-[Finite checks](../spectral/checks/check_oblique_orders.py) cover the
+[Finite checks](../python/check_oblique_orders.py) cover the
 edge constants, reflected product identity, strip multiplier, ratio
 bound and a contour sign example. At three nonzero real energies the script also compares ordinary jets with the transformed Riccati evolution and checks the exact flux identity on test profiles. They do not establish the estimates
 or the fixed point argument. This draft needs independent review.

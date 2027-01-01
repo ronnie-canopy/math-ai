@@ -60,7 +60,7 @@ Work on the chart $u_1=1$, inverting the other $u_i$ and every $a_S$. In this ri
 2. Each retained square now solves for $a_T$ using only smaller subsets, with unit leading coefficient $P a_{T\setminus\{i,j\}}$. Consequently the quotient is isomorphic to the polynomial ring in endpoints subject to $p_1-q_1=1$, localized at all differences, with $g+1$ Laurent variables for the empty and singleton coefficients. The inverse sends each higher coefficient to the Vandermonde formula above, which satisfies every selected equation.
 3. This ring is a domain. Every remaining coefficient vanishes in it by the paired soliton identity on the dense complex parameter set. Hence the selected and full ideals coincide. The chart has dimension $2^g+3g-1$ before imposing the equations and $3g$ afterwards. The height equals the generator count, which proves minimality. In increasing subset size the Jacobian minor in the $w_i$ and higher $a_T$ is triangular with diagonal $-4u_i$ and $P a_{T\setminus\{i,j\}}$, all units. This also gives smoothness and the local complete intersection directly.
 
-For example, genus ten reduces 58,025 indexed equations to 1,023 on this open set. The [check](../checks/check_hirota_faces.py) uses exactly this selection for reconstruction and verifies the remaining three-dimensional cube identity symbolically with six independent endpoints. It does not compute a genus-ten ideal. Saturation or boundary components outside this chart require separate analysis.
+For example, genus ten reduces 58,025 indexed equations to 1,023 on this open set. The [check](../python/check_hirota_faces.py) uses exactly this selection for reconstruction and verifies the remaining three-dimensional cube identity symbolically with six independent endpoints. It does not compute a genus-ten ideal. Saturation or boundary components outside this chart require separate analysis.
 
 ### What happens if only the vector is required to be nonzero?
 
@@ -72,7 +72,7 @@ $$
 
 Each pair of bits occurs equally often on each side, so (9) gives the identity and closure preserves it. The example gives $1\ne2$. Thus the vector reading of (7) makes Conjecture 7 false. The discussion after Conjecture 7 suggests checking whether the authors intend all coordinates to be nonzero.
 
-**Independent checks requested.** Verify the convention in (7), the scope of the coefficient equations, and the common scalar before reading the [script](../checks/check_hirota_faces.py). It checks symbolic identities, one exact instance each in genera 2, 3, 5 and 10, reconstruction, a deliberate perturbation and the inactive modes. The proof above carries the all-genus claim. This addresses the cube KP problem. Transfer to Paper 0 would require identifying a corresponding coefficient system for its spectral data.
+**Independent checks requested.** Verify the convention in (7), the scope of the coefficient equations, and the common scalar before reading the [script](../python/check_hirota_faces.py). It checks symbolic identities, one exact instance each in genera 2, 3, 5 and 10, reconstruction, a deliberate perturbation and the inactive modes. The proof above carries the all-genus claim. This addresses the cube KP problem. Transfer to Paper 0 would require identifying a corresponding coefficient system for its spectral data.
 
 ## Second choice · Ten lumps from two cusps
 

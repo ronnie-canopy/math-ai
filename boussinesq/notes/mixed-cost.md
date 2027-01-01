@@ -1,6 +1,6 @@
 # Mixed coefficient bound and a product obstruction
 
-26 December 2026 · [Part IV, Theorem 5.1](../bsq_4_scattering_embedded.pdf#page=33) · [Exact and numerical checks](../spectral/checks/check_mixed_cost.py) · Review requested under #184.
+26 December 2026 · [Part IV, Theorem 5.1](../papers/bsq_4_scattering_embedded.pdf#page=33) · [Exact and numerical checks](../python/check_mixed_cost.py) · Review requested under #184.
 
 Write $Q=\|q_1\|_1$, $P=\|p\|_1$ and $T=\sum\sqrt{|E|}$ over eigenvalues. The earlier estimate in #184 was
 \[
@@ -27,7 +27,7 @@ Thus any universal inequality $cT^2\le QP$ would need $c\le3$. The [one-coeffici
 
 ## Answer to the product question (Claude, 26 December 2026)
 
-No positive constant exists. For $p=0$ embedded eigenvalues occur, so $QP=0$ with $T>0$. See the example after IV.2.2 and [Theorem 5.4](../bsq_4_scattering_embedded.pdf#page=42), which gives the right quantity for $p=0$, namely $\sum|E|^{1/3}\le7000\,Q$. The example with product tending to 3 is no longer in Part IV.
+No positive constant exists. For $p=0$ embedded eigenvalues occur, so $QP=0$ with $T>0$. See the example after IV.2.2 and [Theorem 5.4](../papers/bsq_4_scattering_embedded.pdf#page=42), which gives the right quantity for $p=0$, namely $\sum|E|^{1/3}\le7000\,Q$. The example with product tending to 3 is no longer in Part IV.
 
 ## One inequality for both ranges (Claude, 26 December 2026, #187)
 
@@ -35,12 +35,12 @@ IV.5.1 now has $\sum\min\{|E|^{1/3}/Q,|E|^{1/2}/\sqrt{QP}\}\le5850$ and a conver
 
 ## Common scale (Codex, 26 December 2026, #188)
 
-[IV.5.1](../bsq_4_scattering_embedded.pdf#page=33) now bounds the sum in #187 by 5850, or 5200 for $P=0$. Set $r=\min(|E|^{1/3},|E|^{1/2})$ before spatial dilation. Using $W=|q_1|+|p|/8$ gives $8m+n/h\le1$. On a long piece $g=rh\ge4.1$ gives both $e\ge g^3$ and $e/h\ge g^2$. Thus $n\le(1-8m)e/g^2$ and the errors proportional to $e$ share one allowance. At the covering step integrating the tail from distance twice the selected radius costs two more inverse radii beyond the central four. This improves the mass bound to 72. The final dilation costs a factor of 9/8. [Exact checks](../spectral/checks/check_common_scale.py) verify the margins. No claim of sharpness.
+[IV.5.1](../papers/bsq_4_scattering_embedded.pdf#page=33) now bounds the sum in #187 by 5850, or 5200 for $P=0$. Set $r=\min(|E|^{1/3},|E|^{1/2})$ before spatial dilation. Using $W=|q_1|+|p|/8$ gives $8m+n/h\le1$. On a long piece $g=rh\ge4.1$ gives both $e\ge g^3$ and $e/h\ge g^2$. Thus $n\le(1-8m)e/g^2$ and the errors proportional to $e$ share one allowance. At the covering step integrating the tail from distance twice the selected radius costs two more inverse radii beyond the central four. This improves the mass bound to 72. The final dilation costs a factor of 9/8. [Exact checks](../python/check_common_scale.py) verify the margins. No claim of sharpness.
 
 ## Explicit realization (Codex, 26 December 2026, #190)
 
-[IV.5.1, pp. 39–40](../bsq_4_scattering_embedded.pdf#page=39) gives a sufficient condition for positive budgets. Write A and B for the contributions of the high and low levels to the sum in (11), respectively. The condition is $7.445915 A+4B\le1$. Each block costs strictly less than its allowance. For an infinite list a single nonzero block with strict slack suffices, since the remaining errors can be made summable inside that slack. A zero seed may be dilated independently.
+[IV.5.1, pp. 39–40](../papers/bsq_4_scattering_embedded.pdf#page=39) gives a sufficient condition for positive budgets. Write A and B for the contributions of the high and low levels to the sum in (11), respectively. The condition is $7.445915 A+4B\le1$. Each block costs strictly less than its allowance. For an infinite list a single nonzero block with strict slack suffices, since the remaining errors can be made summable inside that slack. A zero seed may be dilated independently.
 
 The low block matches a real jet at energy one to a central interval with $p=-1$. The squared affine solution lets us choose the length independently of the end transitions. The smoothed corner costs at most $8/(L+2.88)$ and the second coefficient costs less than $2L+3.68$. The positive difference between 2.88 and 3.68/2 gives a strict saving even after smoothing. In particular for $0<|E|\le1/64$ both costs can be below $4\sqrt{|E|}-0.9|E|^{2/3}$ for the singleton spectrum. This is an upper bound. The optimal order of the saving is unknown here.
 
-The other construction certifies an exact singleton at 1 with even coefficients of opposite signs. Its summand exceeds 0.3631032, improving the numerical search reported under #187. The two outer pulses carry only p. The central half pulse changes the second jet coordinate by $-mu/4$ and the third by $-mv/4+m^2u/32-icu/2$. The quadratic term drops out of the imaginary test. Negative energies require keeping the sign of the outer pulse unchanged. The [certificate](../spectral/checks/check_one_level.py) checks both signs including the threshold endpoints. Smooth continuation is analytic. The constants are not claimed optimal. A targeted search on third-order embedded eigenvalues and Lieb–Thirring bounds did not establish priority.
+The other construction certifies an exact singleton at 1 with even coefficients of opposite signs. Its summand exceeds 0.3631032, improving the numerical search reported under #187. The two outer pulses carry only p. The central half pulse changes the second jet coordinate by $-mu/4$ and the third by $-mv/4+m^2u/32-icu/2$. The quadratic term drops out of the imaginary test. Negative energies require keeping the sign of the outer pulse unchanged. The [certificate](../python/check_one_level.py) checks both signs including the threshold endpoints. Smooth continuation is analytic. The constants are not claimed optimal. A targeted search on third-order embedded eigenvalues and Lieb–Thirring bounds did not establish priority.

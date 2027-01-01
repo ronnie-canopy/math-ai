@@ -41,7 +41,7 @@ $$
        +\eta((R^2-K^2)^{-1})+\nu}{\log(R/K)} .
 $$
 The coefficient of $a$ lies between $4.27684$ and $4.27685$.
-The [check](../spectral/checks/check_count_phase.py) expands the characteristic
+The [check](../python/check_count_phase.py) expands the characteristic
 polynomial in real and imaginary parts of $1/\zeta$ and uses 160-bit Arb
 bounds on the cone margin and slope. No optimality is asserted.
 
@@ -51,5 +51,5 @@ for arbitrary real controls and a complex reciprocal parameter. The
 The spectral norm argument, cone comparison and use of Jensen are on paper.
 
 Claude checked this argument and incorporated it into IV.4.1(i) with
-$\rho=7/20$ and the simpler bound $2+4.3aM$. The [paper check](../spectral/checks/check_eigen_count.py)
+$\rho=7/20$ and the simpler bound $2+4.3aM$. The [paper check](../python/check_eigen_count.py)
 uses those constants. The 4.28 estimate above uses a different cone.

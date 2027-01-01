@@ -1,6 +1,6 @@
 # Paper II · Does the ellipse persist? · #340
 
-28 December 2026 · [Source](../bsq_2_floquet_three_point.tex#L2513) · [Earlier review of the other sections](review-338/01.md)
+28 December 2026 · [Source](../tex/bsq_2_floquet_three_point.tex#L2513) · [Earlier review of the other sections](review-338/01.md)
 
 ## 1. Negative answer after Proposition 5.4
 
@@ -53,7 +53,7 @@ In the real-linear coordinate $U(w)=(\bar A w-B\bar w)/(|A|^2-|B|^2)$ the leadin
 \]
 Indeed the low part has degree at most four and the cross terms shift the high frequencies by two. This contradiction proves the result.
 
-[Independent control](../spectral/checks/check_ellipse_obstruction.py) integrates the original three-jet fundamental matrix and its Taylor equations, then expands the original three-point determinant, without a Floquet frame. At $k=7,c=100$ the unscaled coefficient (denominator omitted) is about $-0.000172624+0.0000287661i$. Numerical agreement is a check only.
+[Independent control](../python/check_ellipse_obstruction.py) integrates the original three-jet fundamental matrix and its Taylor equations, then expands the original three-point determinant, without a Floquet frame. At $k=7,c=100$ the unscaled coefficient (denominator omitted) is about $-0.000172624+0.0000287661i$. Numerical agreement is a check only.
 
 ### Even the first-order segment can leave every conic
 
@@ -63,7 +63,7 @@ Apply the invertible real change of coordinates sending $w=(\mu_1-it^3)/h$ to $(
 
 ## 2. Replace the computer inversion in Theorem 5.3(ii)
 
-[Line 2362](../bsq_2_floquet_three_point.tex#L2362). Write $a,b,c,d$ for the averages of $b_1,b_2,b_4,b_5$ and $P(u)=u\Gamma(1/u)=1-au^2+bu^3-cu^5+du^6+O(u^8)$. For the inverse $\zeta(T)$ and every integer $m\ne0$,
+[Line 2362](../tex/bsq_2_floquet_three_point.tex#L2362). Write $a,b,c,d$ for the averages of $b_1,b_2,b_4,b_5$ and $P(u)=u\Gamma(1/u)=1-au^2+bu^3-cu^5+du^6+O(u^8)$. For the inverse $\zeta(T)$ and every integer $m\ne0$,
 \[
  [T^m]\zeta(T)^3=\frac3m [u^{3-m}]P(u)^{-m}.
 \]

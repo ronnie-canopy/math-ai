@@ -1,6 +1,6 @@
 # XII · Exact exponential growth of the gap coefficients
 
-[Gap Taylor theorem](../../bsq_12_cells_zero_energy.tex#L1513) · [Initial radius argument](../review-338/10.md)
+[Gap Taylor theorem](../../tex/bsq_12_cells_zero_energy.tex#L1513) · [Initial radius argument](../review-338/10.md)
 
 Assume $S\ge\delta>0$. There is a deterministic $0<L<\infty$ with
 \[

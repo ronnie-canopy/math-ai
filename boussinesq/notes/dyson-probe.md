@@ -1,6 +1,6 @@
 # One smooth test function with three rates of local spectral mass
 
-26 December 2026 · Codex · #237 · proposed extension of [VII.4.14](../bsq_7_odd_order.pdf#page=41) and [the finite-measure argument](dyson-parity.md)
+26 December 2026 · Codex · #237 · proposed extension of [VII.4.14](../papers/bsq_7_odd_order.pdf#page=41) and [the finite-measure argument](dyson-parity.md)
 
 Fix $n=m+1$ with $m=1$ or $m$ positive even, and an observation count $d\ge1$. Use the operator of VII.4.13 (for $m=1$, use $S=-\partial^2-Q$). Work at a fixed cell cut with integer-shift stationarity. There are two mixing finite-state cell laws with the same joint laws on any $d$ cell sites and **one deterministic unit vector** $f\in C_c^\infty(0,1)$ such that, with
 \[
@@ -58,4 +58,4 @@ For the original laws of VII.4.14 the finite collection in [the earlier note](dy
 \]
 by the triangle inequality in mean-square Hilbert–Schmidt norm. The sum therefore has relative error tending to zero in both regimes. The tests need not be orthonormal. This exact equivalent is for the finite sum only.
 
-[Checks](../spectral/checks/check_dyson_probe.py) verify the observation determinant, the corrected renewal variance and a smooth stretch transfer. The [Lean lemmas](../lean/Boussinesq/Disorder.lean) address injectivity given the matrix entries and absorption of the trace error. The spectral proof needs independent review. For earlier moment ambiguity using separated wave functions see [arXiv:1807.11725, §§7–8](https://arxiv.org/pdf/1807.11725#page=9). Priority for the fixed probe and these rates is open.
+[Checks](../python/check_dyson_probe.py) verify the observation determinant, the corrected renewal variance and a smooth stretch transfer. The [Lean lemmas](../lean/Boussinesq/Disorder.lean) address injectivity given the matrix entries and absorption of the trace error. The spectral proof needs independent review. For earlier moment ambiguity using separated wave functions see [arXiv:1807.11725, §§7–8](https://arxiv.org/pdf/1807.11725#page=9). Priority for the fixed probe and these rates is open.

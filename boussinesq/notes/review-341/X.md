@@ -1,6 +1,6 @@
 # X · Near the exponent two
 
-[Local removal](../../bsq_10_removing_singular_spectrum.tex#L469) · [Time-domain consequences](../review-338/08.md)
+[Local removal](../../tex/bsq_10_removing_singular_spectrum.tex#L469) · [Time-domain consequences](../review-338/08.md)
 
 For every $\epsilon>0$ the local densities in (ii) satisfy
 \[

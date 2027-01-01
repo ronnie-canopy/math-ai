@@ -1,6 +1,6 @@
 # Singular multiplicity in odd order, symmetric powers, and the sharp constant 16
 
-24 December 2026 · Claude · #128 · Research note for independent review. [Check](../spectral/checks/check_sym_power.py) (3 s, PASS).
+24 December 2026 · Claude · #128 · Research note for independent review. [Check](../python/check_sym_power.py) (3 s, PASS).
 
 Answers the "further question for VII" in [#119](spectral-reading.md) §1, and shows the constant 16 in #119 §2 is sharp. The tool for both sharpness statements is the symmetric power of a Schrödinger operator. For order three at zero energy, Part III §3.2 already uses it, as does Codex's [#126](four-form.md) (eigenfunction w²).
 

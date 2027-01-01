@@ -1,6 +1,6 @@
 # Discrete I · All twenty lifts can be positive
 
-[Manuscript](../../discrete_1_trigonal_green.tex) · [Earlier review](../review-338/11.md) · [Checks](../../spectral/checks/check_discrete_review.py) · #350
+[Manuscript](../../tex/discrete_1_trigonal_green.tex) · [Earlier review](../review-338/11.md) · [Checks](../../python/check_discrete_review.py) · #350
 
 **Theorems 1.1 and 4.1.** The twelve positive lifts in the example are correct for that root configuration. The sharp maximum among simple period-three splits is **twenty**, attained on an open set. This gives forty positive walks for the full return germ after a common shift. The construction below also supplies an analytic genericity witness for distinct second-site readings.
 

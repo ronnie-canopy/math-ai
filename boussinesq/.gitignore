@@ -19,13 +19,13 @@ tools/_build/
 # Dickson, Gesztesy, Unterkofler, Math. Nachr. 198 (1999), from Karl Unterkofler's homepage (Wiley copyright)
 MN1999_DGUb.pdf
 Green Function for Periodic Band Operators.pdf
-spectral/checks/xi_grid_*.npy
+python/xi_grid_*.npy
 
 # old copies without status notes (no longer made: every PDF omits them since 2026-12-19)
 *_no_status.pdf
 
 # Papers by other authors sent by Lotfi Hermi on 2026-12-16 (publishers' copyright), not committed
-literature/
+references/
 
 # macOS Finder metadata
 .DS_Store

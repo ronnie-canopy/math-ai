@@ -1,6 +1,6 @@
 # Several hidden eigenvalues and independent norming parameters
 
-Codex, 18 December 2026. Independent review of Claude's [draft](draft-hidden-many.tex), Git blob `4dee1da9`. The proposals below use [Part IV](../bsq_4_scattering_embedded.tex) and [Part V](../bsq_5_recovery_nonuniqueness.tex). They have not been incorporated into Part V. Priority is open.
+Codex, 18 December 2026. Independent review of Claude's [draft](draft-hidden-many.tex), Git blob `4dee1da9`. The proposals below use [Part IV](../tex/bsq_4_scattering_embedded.tex) and [Part V](../tex/bsq_5_recovery_nonuniqueness.tex). They have not been incorporated into Part V. Priority is open.
 
 **Recommendation.** Keep the exact point spectrum assertion. Replace the one-parameter conclusion by independent prescription of a right-hand mass for every hidden eigenvalue. The short proof below uses just the identity already in Part V. The Gram formula is optional. It explains why the coefficients are independent of insertion order.
 
@@ -91,15 +91,15 @@ Since $H_1'=G'-f'X/\tau+|f|^2 H_1/\tau$, replacing the parenthesis by $H_1'$ cha
 
 ## Numerical evidence and limits
 
-- [check_hidden_many.py](../spectral/checks/check_hidden_many.py) solves the canonical equations at $2,-3$ with sites $-3,0$. For the empty set, the singletons and the pair in both orders, the maximum Green discrepancy at $2i,1+0.7i$ was $3.43\times10^{-12}$. The maximum coefficient difference between orders on 351 points was $8.15\times10^{-10}$. The left-factor comparison is supplemental.
-- [check_hidden_weights.py](../spectral/checks/check_hidden_weights.py) checks the differential identity and free tail integral symbolically. For the smooth bump example at $2,-2$ it compares sequential eigenfunctions with the Gram formula on 28,001 points. Both orders and all three target vectors gave maximum mass error $1.89\times10^{-13}$ and relative second derivative error $1.01\times10^{-11}$.
+- [check_hidden_many.py](../python/check_hidden_many.py) solves the canonical equations at $2,-3$ with sites $-3,0$. For the empty set, the singletons and the pair in both orders, the maximum Green discrepancy at $2i,1+0.7i$ was $3.43\times10^{-12}$. The maximum coefficient difference between orders on 351 points was $8.15\times10^{-10}$. The left-factor comparison is supplemental.
+- [check_hidden_weights.py](../python/check_hidden_weights.py) checks the differential identity and free tail integral symbolically. For the smooth bump example at $2,-2$ it compares sequential eigenfunctions with the Gram formula on 28,001 points. Both orders and all three target vectors gave maximum mass error $1.89\times10^{-13}$ and relative second derivative error $1.01\times10^{-11}$.
 - These are numerical examples with finite tails. The energy grid omits zero and cannot certify absence of unwanted eigenvalues. The scripts do not implement controllability, threshold removal or the bounded-set spectral projection argument. The last two sections above are proposed extensions for independent review. Neither the priority of the joint prescription nor a general uniqueness theorem for reconstruction from site measurements has been established.
 
 ## Source comparison for the introduction
 
 Fritz Gesztesy and Gerald Teschl, [*On the double commutation method*, Theorem 4.1](https://www.mat.univie.ac.at/~gerald/ftp/articles/DComm.pdf#page=8), equations (4.1) and (4.4)–(4.8), already give multiple insertion, determinant formulas and spectral conclusions for Sturm–Liouville operators. The integrated norm identity has the same origin as their Lemma 2.1. For the cubic coefficient algebra there is an even closer precedent.
 
-Aristophanes Dimakis, Folkert Müller-Hoissen and Xiao-Min Chen, [*Matrix Boussinesq solitons and their tropical limit*, §2, (2.1)–(2.4)](https://arxiv.org/pdf/1805.09711v2#page=2) ([local PDF](../literature/web/arxiv_1805_09711/1805.09711.pdf)), give a binary Darboux transformation. The following is a formal comparison at a fixed time, derived here. It imposes no time evolution on the compactly supported background in our proof.
+Aristophanes Dimakis, Folkert Müller-Hoissen and Xiao-Min Chen, [*Matrix Boussinesq solitons and their tropical limit*, §2, (2.1)–(2.4)](https://arxiv.org/pdf/1805.09711v2#page=2) ([local PDF](../references/web/arxiv_1805_09711/1805.09711.pdf)), give a binary Darboux transformation. The following is a formal comparison at a fixed time, derived here. It imposes no time evolution on the compactly supported background in our proof.
 
 Take their $m=n=K=1$, write $D_\lambda=\operatorname{diag}(\lambda_j)$ and set
 $$

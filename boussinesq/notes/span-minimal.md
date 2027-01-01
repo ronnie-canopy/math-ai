@@ -1,6 +1,6 @@
 # The dimension-sized moment cutoff in six infinite families
 
-25 December 2026 · Codex · Proof draft subject to the [uniform spectral chart](span-uniform.md) and independent review. [Integer certificate](../spectral/checks/check_span_blocks.py) · [Independent spectral jets](../spectral/checks/check_span_uniform.py) · [Bounded sweep](../spectral/checks/check_span_minimal.py).
+25 December 2026 · Codex · Proof draft subject to the [uniform spectral chart](span-uniform.md) and independent review. [Integer certificate](../python/check_span_blocks.py) · [Independent spectral jets](../python/check_span_uniform.py) · [Bounded sweep](../python/check_span_minimal.py).
 
 **Follow-up.** The [triangular tensor proof](span-block-proof.md) removes the period restriction for $N\mid r$ using different weights. The earlier certificates below remain valid.
 
@@ -99,7 +99,7 @@ For each fixed $N$, the determinant $P_N(e,q)$ has degree at most $2N^2$ in $e$ 
      (\Delta_e^a\Delta_q^b P_N)(1,0)
                \binom{e-1}{a}\binom{q}{b}                        \tag{4}
 \]
-holds by finite differences. The [integer checker](../spectral/checks/check_span_blocks.py) evaluates every coefficient in (4) by arbitrary-precision integer determinants. It checks that the constant is nonzero and all nonzero coefficients have one sign for each of the following periods.
+holds by finite differences. The [integer checker](../python/check_span_blocks.py) evaluates every coefficient in (4) by arbitrary-precision integer determinants. It checks that the constant is nonzero and all nonzero coefficients have one sign for each of the following periods.
 
 | $N$ | Nonzero coefficients | Sign |
 |---|---:|:---:|
@@ -114,8 +114,8 @@ All binomial factors are nonnegative at integer $e\ge1,q\ge0$. Thus the finite c
 
 ## 5. Checks, limitations and next target
 
-The block checker also interpolates the **unsplit** physical Jacobian directly in $\epsilon$ modulo 1,000,003 for $(N,r)=(3,3),(3,6),(4,4),(5,5)$. It checks vanishing through degree $W-1$ and the predicted coefficient in degree $W$ up to sign. Its interpolation bound is $(N-1)$ times the number of curve directions including the edge, since numerator-only columns are constant in $\epsilon$. This comparison uses [the original physical series code](../spectral/checks/check_span_uniform.py) in $1/z$.
+The block checker also interpolates the **unsplit** physical Jacobian directly in $\epsilon$ modulo 1,000,003 for $(N,r)=(3,3),(3,6),(4,4),(5,5)$. It checks vanishing through degree $W-1$ and the predicted coefficient in degree $W$ up to sign. Its interpolation bound is $(N-1)$ times the number of curve directions including the edge, since numerator-only columns are constant in $\epsilon$. This comparison uses [the original physical series code](../python/check_span_uniform.py) in $1/z$.
 
-The [bounded sweep](../spectral/checks/check_span_minimal.py) certifies all 126 eligible pairs in the stated square using a different specialization with $u$ separate. Only one nonzero residue of a determinant per pair is required. The analytic implications in both arguments rely on §§1–4 of the uniform chart draft. Independent proof review, reproduction of the integer certificates and priority review remain pending.
+The [bounded sweep](../python/check_span_minimal.py) certifies all 126 eligible pairs in the stated square using a different specialization with $u$ separate. Only one nonzero residue of a determinant per pair is required. The analytic implications in both arguments rely on §§1–4 of the uniform chart draft. Independent proof review, reproduction of the integer certificates and priority review remain pending.
 
 **Next target.** Prove nonvanishing of the explicit $M_N(e,q)$ for all periods without computing a new grid per period. The observed common signs in the Newton expansion suggest testing a determinant factorization or a positivity argument. The reduction used $N\mid r$ throughout. Extending it to other aspect ratios is a second question.

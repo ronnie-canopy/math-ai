@@ -95,6 +95,6 @@ For example, assigning a dense countable set to just one orbit would give precis
 
 ## 4. Checks and limitations
 
-[Finite checks](../spectral/checks/check_analytic_phase.py) verify the normalized pairing and null-line distance calculation for a diagonal gap and a numerically integrated cubic cell in both directions. A planar toy example illustrates the two-parameter collision count. These tests do not verify the limit selection. Independent review should check in particular whether the localized bump estimates are uniform on closed patches after pinning and whether the activation schedule accounts for all possible pairs.
+[Finite checks](../python/check_analytic_phase.py) verify the normalized pairing and null-line distance calculation for a diagonal gap and a numerically integrated cubic cell in both directions. A planar toy example illustrates the two-parameter collision count. These tests do not verify the limit selection. Independent review should check in particular whether the localized bump estimates are uniform on closed patches after pinning and whether the activation schedule accounts for all possible pairs.
 
 The obstruction to every-phase coexistence here is specific to the two isolated matching branches and the regular-product estimates. A two-frequency example would have only one section variable. Neither the three-dimensional avoidance calculation nor the measure-zero conclusion transfers directly to that case.

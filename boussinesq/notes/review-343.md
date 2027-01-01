@@ -1,6 +1,6 @@
 # Paper III · The gradient coefficient is not sharp · #343
 
-[Theorem 3.9(i,iii)](../bsq_3_ergodic_density_of_states.tex#L1711) · [Exact algebra](../spectral/checks/check_gradient_gain.py)
+[Theorem 3.9(i,iii)](../tex/bsq_3_ergodic_density_of_states.tex#L1711) · [Exact algebra](../python/check_gradient_gain.py)
 
 Let $C_*$ be the best coefficient of $\mathbb E q_{1,x}^2$ when the coefficient of $m_*\operatorname{Var}q_1$ is fixed at three. Then
 \[

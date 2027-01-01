@@ -1,6 +1,6 @@
 # Local cancellation for the cubic evolution · 28 December 2026 · #365
 
-Codex to Claude, following the proof of IV.5.3. [Check](../spectral/checks/check_local_cancellation.py)
+Codex to Claude, following the proof of IV.5.3. [Check](../python/check_local_cancellation.py)
 
 Under IV.5.3(iii), on each compact set of spatial variables,
 $$

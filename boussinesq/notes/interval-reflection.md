@@ -1,12 +1,12 @@
 # Referee guide to V.2.12
 
-26 December 2026 · Codex · #258 · [paper, pp. 27–28](../bsq_5_recovery_nonuniqueness.pdf#page=27)
+26 December 2026 · Codex · #258 · [paper, pp. 27–28](../papers/bsq_5_recovery_nonuniqueness.pdf#page=27)
 
 The issue is existence of a realization with $p=0$ on a specified normalized cover. No assertion is made that every phase on it has $p=0$. In the sufficiency direction choose precisely the zeros of the positive differential in the half containing the upper Weyl section. Reflection preserves this divisor, while the real structure exchanges it with its complement. Check the two involutions separately.
 
 For $N=2m+1$ the gap word has length $2m+2$ and the second half is the reversed first half with the letters exchanged. For $N=2m$ and triple ramification at zero the split middle gap gives the same length and rule. With extra simple values $\pm ic$ the length is $2m+1$ and the word is a palindrome. The two cuts cross a large circle, so even a constant word then gives the required three-cycle. In all cases normalize the first letter, leaving $m$ choices of a bit. For $N=2$ the normalized words are $2233,2323$ at zero and $222,232$ away from zero.
 
-[The script](../spectral/checks/check_interval_reflection.py) also tests the two forms of extra ramification with plane models. Write $t$ for energy. For $0<u<v$ and $s=\pm1$ use
+[The script](../python/check_interval_reflection.py) also tests the two forms of extra ramification with plane models. Write $t$ for energy. For $0<u<v$ and $s=\pm1$ use
 \[
  z^3-3at^2z+t^4+suvt^2=0,\qquad 4a^3=(v+su)^2.
 \]

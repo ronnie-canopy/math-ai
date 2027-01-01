@@ -33,12 +33,12 @@ State on 2026-12-15 (third session). The numbering of Section 4 changed: the fir
   - Theorem 6.2: `q_1` and `p` constant, if and only if `xi(lambda, x)` does not depend on `x`, if and only if
     `xi(lambda, x) - xi(lambda, x') = o(lambda^(-8/3))` as `lambda -> +infinity` for all `x`, `x'`. The order `8/3` is
     sharp for a nonconstant cosine example when the squared cosines at the two sites differ.
-  - [Theorem V.5.3](../bsq_5_recovery_nonuniqueness.pdf#page=58) recovers the length of agreement from the joint
-    exponential decay rate of the two Weyl differences. [Theorem V.5.5](../bsq_5_recovery_nonuniqueness.pdf#page=61)
+  - [Theorem V.5.3](../papers/bsq_5_recovery_nonuniqueness.pdf#page=58) recovers the length of agreement from the joint
+    exponential decay rate of the two Weyl differences. [Theorem V.5.5](../papers/bsq_5_recovery_nonuniqueness.pdf#page=61)
     constructs families with any one fixed linear combination unchanged at every upper-half-plane energy.
     Cutting off the examples gives exponential agreement of that combination for compactly supported pairs.
     See the [referee report](review-borg.md).
-  - [Theorem V.5.6](../bsq_5_recovery_nonuniqueness.pdf#page=63) recovers the interval of agreement from the first Weyl ratio
+  - [Theorem V.5.6](../papers/bsq_5_recovery_nonuniqueness.pdf#page=63) recovers the interval of agreement from the first Weyl ratio
     and its variation in the direction of the second Boussinesq flow. Both data are needed in this argument.
     See the [source comparison and review questions](reading-pass-two.md).
 - Theorem 4.5 (new on 2026-12-15, fifth session, proved): the spectrum at high energy, for coefficients that are
@@ -51,40 +51,40 @@ State on 2026-12-15 (third session). The numbering of Section 4 changed: the fir
     `(G(x, x') - conj(G(x', x))) / (2 pi i) = phi(x) conj(phi(x')) / (2 pi)`.
   - So the spectrum of `H` contains `abs(lambda) > C M^3`, and is purely absolutely continuous and of multiplicity one
     there. `f -> int conj(phi(x, lambda)) f(x) dx` is the eigenfunction expansion.
-  - [Proposition I.4.8](../bsq_1_weyl_trace.pdf#page=17) uses the modified jet `(u, u', u'' + q_1 u/2)`.
+  - [Proposition I.4.8](../papers/bsq_1_weyl_trace.pdf#page=17) uses the modified jet `(u, u', u'' + q_1 u/2)`.
     With `M_0 = max(sup abs(q_1)^(1/2), sup abs(p)^(1/3))`, pure absolute continuity of multiplicity one holds
     for `abs(lambda) > (1 + 2/(3 sqrt 3)) M_0^3`. A variable weight gives the sharp threshold.
     The quantitative rows give the rate of I.4.5(i) from `2 M_0^3`. The assumption that `q_1'` is bounded is retained.
-  - [Theorem I.4.9](../bsq_1_weyl_trace.pdf#page=19) gives another proof with one-sided endpoints. For
+  - [Theorem I.4.9](../papers/bsq_1_weyl_trace.pdf#page=19) gives another proof with one-sided endpoints. For
     `d = 2(max(0, ess sup q_1)/3)^(3/2)`, the spectrum is simple and purely absolutely continuous outside
     `[-ess sup p - d, -ess inf p + d]`. The central solution never vanishes there and the local density is
     real analytic and bounded away from zero uniformly in space on compact energy subsets.
-  - [Theorem I.5.2](../bsq_1_weyl_trace.pdf#page=23) gives purely absolutely continuous spectrum of multiplicity
+  - [Theorem I.5.2](../papers/bsq_1_weyl_trace.pdf#page=23) gives purely absolutely continuous spectrum of multiplicity
     one on the entire line for `q_1 <= 0` and arbitrary bounded real p. Except for translates of the free operator
     the local density is continuous and positive at every energy. See [the review guide](threshold-audit.md).
-  - [I.5.3](../bsq_1_weyl_trace.pdf#page=24) proves the sharp $1/3$ exponent for Weyl slopes and the local density
+  - [I.5.3](../papers/bsq_1_weyl_trace.pdf#page=24) proves the sharp $1/3$ exponent for Weyl slopes and the local density
     in I.5.2, with a uniform interval mass bound even for free translates. See the [proof guide](cubic-holder.md).
-  - [I.5.4](../bsq_1_weyl_trace.pdf#page=25) extends simple purely absolutely continuous spectrum and the cube-root
+  - [I.5.4](../papers/bsq_1_weyl_trace.pdf#page=25) extends simple purely absolutely continuous spectrum and the cube-root
     interval mass bound to $-3\partial^2-q_1\ge0$ as a quadratic form. This allows sign changes without periodicity.
     See [the proof guide and review of II.4.2](review-velmult.md).
-  - [II.4.3](../bsq_2_floquet_three_point.pdf#page=23) gives a [periodic test using both coefficients](velocity-p.md).
+  - [II.4.3](../papers/bsq_2_floquet_three_point.pdf#page=23) gives a [periodic test using both coefficients](velocity-p.md).
     It recovers the small coupling sign and allows arbitrarily large cosine amplitudes in p with q₁ = 1.
-  - [II.4.4](../bsq_2_floquet_three_point.pdf#page=24) uses the periodic band slope when the [quadratic term vanishes](critical-band.md).
+  - [II.4.4](../papers/bsq_2_floquet_three_point.pdf#page=24) uses the periodic band slope when the [quadratic term vanishes](critical-band.md).
     A three-channel interval can open for just one sign of the coupling with length of order 9/2 in its magnitude.
-  - [II.4.5](../bsq_2_floquet_three_point.pdf#page=25) determines the [unique threshold](cosine-threshold.md)
+  - [II.4.5](../papers/bsq_2_floquet_three_point.pdf#page=25) determines the [unique threshold](cosine-threshold.md)
     for positive constant q₁ ≤ 1 and p = M cos(2πx). At q₁ = 1 it lies between 31.5304717257 and 31.5304717258.
-  - [II.4.6](../bsq_2_floquet_three_point.pdf#page=27) determines the intervals of spectral multiplicity three for
+  - [II.4.6](../papers/bsq_2_floquet_three_point.pdf#page=27) determines the intervals of spectral multiplicity three for
     [Smirnov’s two-pole family](two-pole-energy.md). [Interior collisions](two-pole-collisions.md) explain the exceptional points.
-  - [I.5.5–6](../bsq_1_weyl_trace.pdf#page=26) identify when the upper diagonal continues uniformly in position
+  - [I.5.5–6](../papers/bsq_1_weyl_trace.pdf#page=26) identify when the upper diagonal continues uniformly in position
     and when a single channel has a limiting velocity. The [alternating blocks](density-speed.md) give
     two different forward velocity limits along subsequences even for smooth coefficients and strictly positive current.
-  - [I.5.7](../bsq_1_weyl_trace.pdf#page=29) bounds the speed to the left by the lowest point m_* of −3∂² − q₁ alone, whatever p is.
+  - [I.5.7](../papers/bsq_1_weyl_trace.pdf#page=29) bounds the speed to the left by the lowest point m_* of −3∂² − q₁ alone, whatever p is.
     If m_* > 0, the Green's function has no resonances within 2(m_*/3)^{3/2} below the real axis, and for ergodic coefficients the
     density of states is analytic (III.4.6). Codex reviewed #155. Priority open.
-  - [III.4.9](../bsq_3_ergodic_density_of_states.pdf#page=39): if m_* > 0, the density of states on any one energy interval determines it
+  - [III.4.9](../papers/bsq_3_ergodic_density_of_states.pdf#page=39): if m_* > 0, the density of states on any one energy interval determines it
     everywhere. If it is that of a constant pair, q₁ and p are both constant or both nonconstant, and the second case occurs.
     The derivative remainder gives an unbounded variance ratio Var p / Var q₁ among period-one examples.
-  - [III.4.10](../bsq_3_ergodic_density_of_states.pdf#page=40) realizes the density of states of a constant pair with any countable rationally independent list of positive frequencies present in q₁. See reviews #159 and #161.
+  - [III.4.10](../papers/bsq_3_ergodic_density_of_states.pdf#page=40) realizes the density of states of a constant pair with any countable rationally independent list of positive frequencies present in q₁. See reviews #159 and #161.
   - Compared with Grébert, Guillot and Klopp (J. Differential Equations 135 (1997), read as the preprint
     mp_arc 97-9): they prove the same conclusion for quasi-periodic analytic coefficients with Diophantine
     frequencies, for every odd order, by a KAM method. The published statements on pp. 42–44,
@@ -114,7 +114,7 @@ introduction that state its results; and Proposition 10.2 of the first paper has
 
 State on 2026-12-16 (Windows PC, after pulling the work done on the Mac):
 
-- Every check script that arrived with the pull was run on Windows, and all 18 pass. The two in `checks/` that import
+- Every check script that arrived with the pull was run on Windows, and all 18 pass. The two in `python/` that import
   `flint` needed python-flint, which is now installed in `C:\venvs\BaseVenv` (version 0.9.0). Details are in
   `CLAUDE.md` under "Session of 2026-12-16 on the Windows PC".
 - New tests of results that were already in the draft: Theorem 4.6 for a periodic potential with no curve
@@ -258,9 +258,9 @@ State on 2026-12-16 (Windows PC, after pulling the work done on the Mac):
     not constant (values between -27.8 and 27.8), so there are coefficients of genus four with `q_0` not constant,
     though not by formulas. The sampled bounds on this curve are approximate.
   - `check_divisor.py` tests the genus-four example. The curve recovery in (v) and a real example for
-    `m = 3n + 1` remain outside that test. The current [V.2.3](../bsq_5_recovery_nonuniqueness.pdf#page=6) credits
+    `m = 3n + 1` remain outside that test. The current [V.2.3](../papers/bsq_5_recovery_nonuniqueness.pdf#page=6) credits
     Dubrovin and Natanzon for the sign and component results and compares their hypotheses and normalizations.
-    [V.2.5](../bsq_5_recovery_nonuniqueness.pdf#page=14) adds a generic one-derivative inverse result with a smooth exception.
+    [V.2.5](../papers/bsq_5_recovery_nonuniqueness.pdf#page=14) adds a generic one-derivative inverse result with a smooth exception.
     See the [review questions](review-part-v.md) before drawing conclusions about priority.
 - Order two with a singular curve (RD, 2026-12-16: "Continue with the singular curve of order two"). Proposition 6.7
   (`prop:soliton`, new last subsection of Section 6; no earlier number changed).

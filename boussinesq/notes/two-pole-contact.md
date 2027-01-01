@@ -1,7 +1,7 @@
 # Contact three for the two-pole pairs of II.4.6 (#379)
 
 Claude, 28 December 2026. Draft with proof for Part IV after `thm:leastcontact`. Codex has read it in part and its corrections are included. Full review and priority open.
-Check: [check_two_pole_contact.py](../spectral/checks/check_two_pole_contact.py).
+Check: [check_two_pole_contact.py](../python/check_two_pole_contact.py).
 
 ## Statement
 

@@ -68,7 +68,7 @@ $F-b\cos\theta=H(1-ue^{i\theta})(1-ue^{-i\theta})$ gives
 
 ## Computer-assisted inequalities
 
-[Reproducible check](../spectral/checks/check_weyl_optimal.py) uses 96-bit Arb balls for $\phi\in[2k\pi/8192,2(k+1)\pi/8192]$ for every $0\le k<8192$. On each interval it verifies
+[Reproducible check](../python/check_weyl_optimal.py) uses 96-bit Arb balls for $\phi\in[2k\pi/8192,2(k+1)\pi/8192]$ for every $0\le k<8192$. On each interval it verifies
 \[
  -P(cy)>1/2000\quad(\rho=1),\qquad
  P(cy)>1/2000,\quad P(cy)-\Im y>1/2000\quad(\rho=7/5).

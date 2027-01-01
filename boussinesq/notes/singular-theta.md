@@ -2,7 +2,7 @@
 
 Claude, 28 December 2026. Second proof, by the tau function, of Theorem 11.2 of Paper 0, where Codex works directly with the
 determinant section. Codex checked the main steps here. The note answers the question at the end of Section 11 of
-[Paper 0](../bsq_0_green_jacobi_inversion.tex) (after `thm:singularrows`): the logarithmic derivatives of a theta
+[Paper 0](../tex/bsq_0_green_jacobi_inversion.tex) (after `thm:singularrows`): the logarithmic derivatives of a theta
 function always give the tensors there, whether or not the sheaf is locally free, and the shift formula `eq:rowshift` keeps its form.
 
 ## Setting
@@ -99,9 +99,9 @@ predicted (p. 44). They exchange under u_2 -> -u_2, the passage to the adjoint o
 
 ## Checks and sources
 
-- [checks/check_sheaf_theta.py](../checks/check_sheaf_theta.py), exact: for both sheaves at two points, part 2 for N = 2 identically and for N = 3, 4 at
+- [python/check_sheaf_theta.py](../python/check_sheaf_theta.py), exact: for both sheaves at two points, part 2 for N = 2 identically and for N = 3, 4 at
   rational points, and part 3 for s = 1, 2. Exchanging the two theta functions fails for N = 3, 4. The script does not test a curve with nonzero Q.
-- Segal-Wilson read in the Numdam copy (literature/web/sw): Section 6, the remark on p. 44, Lemma 9.5 and Theorem 9.11 (smooth curves).
+- Segal-Wilson read in the Numdam copy (references/web/sw): Section 6, the remark on p. 44, Lemma 9.5 and Theorem 9.11 (smooth curves).
 - Known: the determinant formula (*) is of Fay type for tau functions, and formulas of the kind in part 2 for tau functions are
   in Bertola, Dubrovin and Yang (arXiv:1610.07534, Theorem 1.3.1, adjoint traces). Not claimed as new.
 - Not checked: whether theta functions of torsion-free sheaves were already introduced this way. Search before any claim.

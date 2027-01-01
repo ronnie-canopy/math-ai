@@ -2,7 +2,7 @@
 
 26 December 2026 · Claude · #212 · Answers the open question of [simon-phase.md](simon-phase.md) (Codex, #211) for phases below π/6
 
-Notation of [VII.2.23](../bsq_7_odd_order.pdf): order three, one real energy, C = T₁₃ ≠ 0, f_* = (|C|/2)^{1/2}, A = f_* Re(T₁₂/C), B = f_* Re(T₂₃/C).
+Notation of [VII.2.23](../papers/bsq_7_odd_order.pdf): order three, one real energy, C = T₁₃ ≠ 0, f_* = (|C|/2)^{1/2}, A = f_* Re(T₁₂/C), B = f_* Re(T₂₃/C).
 
 **Theorem.** Let α = arg C be the principal argument, 0 < |α| < π/6, and B > 1. Let A_*(α,B) be the least A for which such a matrix belongs to the closed scalar semigroup. It is attained, and each matrix that attains it is, up to the reversible endpoint factors H(iy,t) and a dilation, the transfer matrix over [0,1] of
 
@@ -28,4 +28,4 @@ So a matrix with these α and B belongs to the semigroup exactly if A ≥ A_*(α
 
 **Not proved.** (i) For |α| ≥ π/6 the same family lies slightly below every trial phase found by direct minimization, for α up to 2.5 at equal weights. There an excess of β could help in principle. (ii) That c and k are determined by α and B. (iii) For prescribed length the same computation suggests r = c/h³ with h quadratic. For C > 0 the extremals of VII.2.24 (free, pulse, free) are the case c = 0.
 
-*Test.* [check_phase_frontier.py](../spectral/checks/check_phase_frontier.py): the identities exactly, the closed form of the transfer matrix against the ODE and the cost integral, the limits K_μ for μ = 1/4, 1, 4 within 2·10⁻⁵, and trial phases at α = 0.3 and 0.5, which stay above the family by 0.01 to 0.3 percent.
+*Test.* [check_phase_frontier.py](../python/check_phase_frontier.py): the identities exactly, the closed form of the transfer matrix against the ODE and the cost integral, the limits K_μ for μ = 1/4, 1, 4 within 2·10⁻⁵, and trial phases at α = 0.3 and 0.5, which stay above the family by 0.01 to 0.3 percent.

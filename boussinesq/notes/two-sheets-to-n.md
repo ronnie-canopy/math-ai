@@ -12,7 +12,7 @@ Finite-gap theory, Dubrovin equations, trace formulas, sigma functions and the d
 
 | | Two sheets | Three sheets: status and target |
 |---|---|---|
-| A1 | Hochstadt, Trubowitz: the decay of the gaps gives the smoothness of the potential | **Done**, [II.5.7](../bsq_2_floquet_three_point.pdf#page=42). It fails for the multiplier curve (Isospectral I, Theorem 1.1) and holds for the size of the orbit of the three-point eigenvalues, in weighted Sobolev spaces and for real analytic coefficients. For real q_0 the curve suffices. Also II.5.9 (Codex): finitely many moving eigenvalues if and only if there is a commuting operator of order prime to three. |
+| A1 | Hochstadt, Trubowitz: the decay of the gaps gives the smoothness of the potential | **Done**, [II.5.7](../papers/bsq_2_floquet_three_point.pdf#page=42). It fails for the multiplier curve (Isospectral I, Theorem 1.1) and holds for the size of the orbit of the three-point eigenvalues, in weighted Sobolev spaces and for real analytic coefficients. For real q_0 the curve suffices. Also II.5.9 (Codex): finitely many moving eigenvalues if and only if there is a commuting operator of order prime to three. |
 | A2 | Scattering on a periodic or finite-gap background | Missing. Three channels are open on the set of multiplicity three and one elsewhere, so the scattering matrix changes size at its end points. Start: genus one, compact perturbation, eigenvalues and time decay near an end point. |
 | A3 | Action-angle variables for periodic KdV | Missing. Start with finite genus: the actions as periods of a differential on the trigonal curve, and their behaviour when a real oval shrinks. Isospectral I, Corollary 1.4 shows that global coordinates like those of KdV cannot exist near zero for the self-adjoint operator. |
 | A4 | Treibich–Verdier potentials, Picard's theorem of Gesztesy and Weikard | Only examples (II.2, II.4.6). Target: which elliptic pairs with several poles are finite-gap, and which trigonal covers of a torus occur. Read Weikard's work on order n first. |
@@ -24,7 +24,7 @@ Finite-gap theory, Dubrovin equations, trace formulas, sigma functions and the d
 
 | | Statement for n = 2 | Status and target |
 |---|---|---|
-| B1 | Wave operators on $L^p$ and time decay | **Done here for odd n and compact support**, [IV.5.2](../bsq_4_scattering_embedded.pdf#page=35), with embedded eigenvalues allowed. Next: coefficients with moments, with the bounds of IV.3.4, then even n with embedded eigenvalues, where there is reflection. |
+| B1 | Wave operators on $L^p$ and time decay | **Done here for odd n and compact support**, [IV.5.2](../papers/bsq_4_scattering_embedded.pdf#page=35), with embedded eigenvalues allowed. Next: coefficients with moments, with the bounds of IV.3.4, then even n with embedded eigenvalues, where there is reflection. |
 | B2 | Low-regularity conservation laws (Killip, Vişan and Zhang) | n = 3, real coefficients, small data: done by Chen and Shan (arXiv:2610.34793) and, on the line, Harrop-Griffiths. Every n, nonnegative norms, small periodic data: a priori bounds in [coercive-energies.md](coercive-energies.md) (#374), by the H_M with M ≡ ±1 mod 2n. Open: negative norms for odd n ≥ 5, where the averaged determinant is indefinite. Codex excludes every finite combination of determinants on the line ([#378](determinant-obstruction.md)). |
 | B3 | Local Borg–Marchenko on every ray | n = 3 on the central ray (V.5.3), n = 4 for the skew part (Recovery III, 4.6), false on other rays (V.5.8–9). Target: the exact condition on the rates of the decaying modes in order n. |
 | B4 | Kotani theory, density of states | Odd n done (VII.4). Even n: first-order systems of signature (p, p) are in VII.4.10. Missing: statements for the scalar operator, where all channels can close. |
@@ -40,8 +40,8 @@ Finite-gap theory, Dubrovin equations, trace formulas, sigma functions and the d
 ## Order of work
 
 1. **A1.** Done, #356 and #357.
-2. **A2** on the constant background k^3 - ck - d, c > 0. Done, #359 ([IV, Section 6](../bsq_4_scattering_embedded.pdf#page=44)) and #360 ([Scattering I](../scattering_1_threshold_rank.pdf), local decay, periodic tails). One thing did not carry over: the wave operators are unbounded on L^p for p ≠ 2. On periodic backgrounds the rate t^(-1/3) also fails, #367 ([IV.6.4](../bsq_4_scattering_embedded.pdf#page=48)): t^(-1/5) can occur, against t^(-1/3) for every smooth periodic Schrödinger potential.
-3. **B1 for decaying coefficients**. Done for order three, #364 ([IV.5.3](../bsq_4_scattering_embedded.pdf#page=37)). Open: higher odd order at low energies, and even order with embedded eigenvalues.
+2. **A2** on the constant background k^3 - ck - d, c > 0. Done, #359 ([IV, Section 6](../papers/bsq_4_scattering_embedded.pdf#page=44)) and #360 ([Scattering I](../papers/scattering_1_threshold_rank.pdf), local decay, periodic tails). One thing did not carry over: the wave operators are unbounded on L^p for p ≠ 2. On periodic backgrounds the rate t^(-1/3) also fails, #367 ([IV.6.4](../papers/bsq_4_scattering_embedded.pdf#page=48)): t^(-1/5) can occur, against t^(-1/3) for every smooth periodic Schrödinger potential.
+3. **B1 for decaying coefficients**. Done for order three, #364 ([IV.5.3](../papers/bsq_4_scattering_embedded.pdf#page=37)). Open: higher odd order at low energies, and even order with embedded eigenvalues.
 4. **B2**. First step done (#374). Negative norms for odd n ≥ 5 remain.
 5. **A2** in genus one, after the constant background.
 

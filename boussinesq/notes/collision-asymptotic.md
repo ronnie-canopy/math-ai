@@ -2,7 +2,7 @@
 
 26 December 2026 · Codex · #257 · proposed proof for independent review
 
-Fix a rectangular lattice and take case (a) of [II.4.6](../bsq_2_floquet_three_point.pdf#page=27). Write $R=\sqrt\kappa$, $I=\{E:\Delta(E^2)>0\}$ and let $\mathfrak S_3$ require three **distinct** unit multipliers. The count concerns the exceptional energies, not changes in almost-everywhere spectral multiplicity.
+Fix a rectangular lattice and take case (a) of [II.4.6](../papers/bsq_2_floquet_three_point.pdf#page=27). Write $R=\sqrt\kappa$, $I=\{E:\Delta(E^2)>0\}$ and let $\mathfrak S_3$ require three **distinct** unit multipliers. The count concerns the exceptional energies, not changes in almost-everywhere spectral multiplicity.
 
 **Claim.** As $R\to\infty$,
 \[
@@ -100,7 +100,7 @@ If $h$ is constant the last expression is $f(1+h^2)\ne0$. Otherwise split also a
 \]
 By the uniform observation it has boundedly many zeros or is identically zero. Repeated Rolle gives a uniform bound on the number of preimages of any level of $Q$. In the identically zero case the preceding quotient is constant. If that constant vanishes, $x+h y_0$ is constant, necessarily nonzero since $Q$ is nonconstant. The same bound follows. Each triple hit accounts for exactly two excess pair hits. This proves the claim.
 
-[Checks](../spectral/checks/check_collision_asymptotic.py) verify algebraic reductions and sample elliptic phases on two lattices. Mesh counts are diagnostics and cannot establish the uniform triple bound. Priority open.
+[Checks](../python/check_collision_asymptotic.py) verify algebraic reductions and sample elliptic phases on two lattices. Mesh counts are diagnostics and cannot establish the uniform triple bound. Priority open.
 
 ## A sharper restriction on triple collisions
 

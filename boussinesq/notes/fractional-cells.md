@@ -1,18 +1,18 @@
 # Can finite observations miss the exponent of a Dyson singularity?
 
-Earlier fixed-length draft · 28 December 2026 · #329. The [manuscript proof, XII.5.3](../bsq_12_cells_zero_energy.pdf#page=18) uses two consecutive lengths for mixing and divides by the mean length under the block law.
+Earlier fixed-length draft · 28 December 2026 · #329. The [manuscript proof, XII.5.3](../papers/bsq_12_cells_zero_energy.pdf#page=18) uses two consecutive lengths for mixing and divides by the mean length under the block law.
 
 **Claim.** Fix $d\ge1$. There is a family of stationary ergodic sequences of three smooth unit cells, with the same joint distribution at any $d$ sites for the entire family, for which every exponent $s>1$ and every leading coefficient $C>0$ occur in
 $$
  \nu_S((-h,h))\sim C\log^{-s}(1/h).
 $$
-For the same cell process, in each symmetric power of positive even degree $m$ from [Paper XII](../bsq_12_cells_zero_energy.tex#L978),
+For the same cell process, in each symmetric power of positive even degree $m$ from [Paper XII](../tex/bsq_12_cells_zero_energy.tex#L978),
 $$
  \nu_m((-h,h))\sim C\log^{-s}(1/h)\sum_{p=m,m-2,\ldots,2}p^s .
 $$
 All Lyapunov exponents at zero vanish. For example, the cubic to second-order mass ratio tends to $2^s$. The finite observations are of **cells**, not arbitrary spectral data. The process need not be Markov. A uniform spatial shift of the origin gives a stationary ergodic continuum family.
 
-[Proposition XII.5.2](../bsq_12_cells_zero_energy.tex#L1076) already hides the coefficient at $s=2$ and includes a linear regime. Section 6 realizes general mass orders up to constants. The proposed combination here is a common finite alphabet, matched finite observations, zero exponents and an asymptotic equivalent. [Kotowski–Virág](https://arxiv.org/abs/1602.06626) is a precedent for counting wells of a limiting path. No priority determination.
+[Proposition XII.5.2](../tex/bsq_12_cells_zero_energy.tex#L1076) already hides the coefficient at $s=2$ and includes a linear regime. Section 6 realizes general mass orders up to constants. The proposed combination here is a common finite alphabet, matched finite observations, zero exponents and an asymptotic equivalent. [Kotowski–Virág](https://arxiv.org/abs/1602.06626) is a precedent for counting wells of a limiting path. No priority determination.
 
 ## 1. A signed walk that tracks fractional Brownian motion
 
@@ -54,7 +54,7 @@ Here use linear interpolation, whose turns at positive thresholds can be counted
 
 ## 4. Spectral normalization
 
-Apply the deterministic upper and lower arguments of [XII.5.1](../bsq_12_cells_zero_energy.tex#L1024) on $N$ whole blocks. Their jet and observation estimates hold on each block by the finite alphabet and invertibility of the block frame. In the tracked basis the column of weight $p$ has size factor $e^{p Z_i}$ throughout block $i$, with bounded invertible remaining frame. Thus the same proof works with block endpoints as cuts and smoothing in the first and last block of each complete basin. The expected localized trace is $ND\nu((-h,h))$ because averaging over the $D$ offsets is exactly the average of the unit-cell traces in a block.
+Apply the deterministic upper and lower arguments of [XII.5.1](../tex/bsq_12_cells_zero_energy.tex#L1024) on $N$ whole blocks. Their jet and observation estimates hold on each block by the finite alphabet and invertibility of the block frame. In the tracked basis the column of weight $p$ has size factor $e^{p Z_i}$ throughout block $i$, with bounded invertible remaining frame. Thus the same proof works with block endpoints as cuts and smoothing in the first and last block of each complete basin. The expected localized trace is $ND\nu((-h,h))$ because averaging over the $D$ offsets is exactly the average of the unit-cell traces in a block.
 
 Use thresholds $(\lambda\mp J\log\lambda)/|p|$ with $2J>P+s$. The upper kernel bound is $O(h^{-1}\lambda^{-J})$, so the squared Hilbert–Schmidt error divided by $N$ is $O(N\lambda^{-2J})=o(\lambda^{-s})$. Lower trial vectors lose $O(\lambda^{-2J})$ in relative projected mass. Incomplete basins and the zero-weight column cost $O(1/N)$ per block. Each nonzero weight contributes half the corresponding turn count up to bounded endpoint errors. Pairing opposite weights gives the claim with
 $$
@@ -62,4 +62,4 @@ $$
 $$
 This explains why the fixed powers 3 and 6 in the original argument must be adjusted for large $s$. The positive free parameter $b$ supplies any prescribed constant. The endpoint $s=1$ is excluded by the logarithmic integral in XII.6.
 
-[Finite checks](../spectral/checks/check_fractional_cells.py) exhaust short paths, the bounded error on cutting a count, parity rounding, reindexing and masks through $d=5$. They verify transfer identities on exact rational matrices. They do not verify Gaussian limit theory, ergodicity or the spectral comparison. Review those three steps first.
+[Finite checks](../python/check_fractional_cells.py) exhaust short paths, the bounded error on cutting a count, parity rounding, reindexing and masks through $d=5$. They verify transfer identities on exact rational matrices. They do not verify Gaussian limit theory, ergodicity or the spectral comparison. Review those three steps first.

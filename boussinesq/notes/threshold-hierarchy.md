@@ -114,7 +114,7 @@ $4(m_2-r_1r_2)/M\simeq-0.000161295242$, $2L_4/r_2\simeq4.54078710\cdot10^{-7}$ a
 
 ## 5. Two numerical routes
 
-[Script](../spectral/checks/check_threshold_hierarchy.py). For (2) integrate the moments on $s=\operatorname{arsinh}x$ using $g=\cosh s$, $dT=g^{3N}ds$. Store $T/g^{3N}$ and $h_j/g^{3j}$, so the integrand of the physical finite part divided by $L_N$ tends to three. Subtract three before quadrature. Since $\log T=3Ns-3N\log2-\log(3N)+o(1)$, the remaining constant added to this integral is $3\log6+H_{N-1}+H_N-3\gamma_{\rm Euler}$.
+[Script](../python/check_threshold_hierarchy.py). For (2) integrate the moments on $s=\operatorname{arsinh}x$ using $g=\cosh s$, $dT=g^{3N}ds$. Store $T/g^{3N}$ and $h_j/g^{3j}$, so the integrand of the physical finite part divided by $L_N$ tends to three. Subtract three before quadrature. Since $\log T=3Ns-3N\log2-\log(3N)+o(1)$, the remaining constant added to this integral is $3\log6+H_{N-1}+H_N-3\gamma_{\rm Euler}$.
 
 The second route integrates the cubic logarithmic derivatives $b=g^{3N-3}v'/(-ie v)$ and $d=g^{6N-3}v''/(-ie v)$. With $p=-ie g^3$,
 \[

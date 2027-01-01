@@ -36,4 +36,4 @@ Substitute $\cot(z+\pi/4)=-1/\cot(z-\pi/4)$ and differentiate to verify the equa
 \]
 At $K=0$ both poles $u=1\pm1/\sqrt3$ are simple. The pairs have $l=1$ and $p=\pm1/\sqrt3$, so $0<|p|<l$. The third exponent $-2p$ is incongruent to both. The transverse argument in [#252](halphen-resonance.md) applies. In the convergence step the limiting solution has one simple pole at each of the two fixed points and two finite cylinder zeros away from exceptional exponents. The sum of the poles is zero, so exponentiating the sum of the zeros gives the same ratio $T$. Thus both crossings open. This example is outside the one-pole Halphen list.
 
-[Checks](../spectral/checks/check_irrational_cusp.py) verify the equation and transfer exactly and both leading terms with theta derivatives at 140 decimal digits.
+[Checks](../python/check_irrational_cusp.py) verify the equation and transfer exactly and both leading terms with theta derivatives at 140 decimal digits.

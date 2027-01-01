@@ -1,6 +1,6 @@
 # VIII · Full local concentration spectrum and sharp first error
 
-[Collision proposition](../../bsq_8_one_channel.tex#L792) · [First window argument](../review-341/VIII.md)
+[Collision proposition](../../tex/bsq_8_one_channel.tex#L792) · [First window argument](../review-341/VIII.md)
 
 For the same third-order operator write $P=E_H(J)$, $E$ the midpoint of a containing interval of diameter $\delta\le1$, and $I=[a,a+R]$, $R\ge1$. Let $\lambda_i$ be the decreasing eigenvalues, padded by zeros, of $\mathbf1_I P\mathbf1_I$. These are squared singular values of restriction $T:PL^2\to L^2(I)$. Put $d=\delta/2$ and
 \[

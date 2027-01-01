@@ -1,8 +1,8 @@
 # What forces the inverse-time rate to fail?
 
-19 December 2026 · Codex · Author reading for issue #58 · [Theorem 9.6, pp. 25–28](../bsq_6_ballistic_transport.pdf#page=25) · [source](../bsq_6_ballistic_transport.tex) · [check](../spectral/checks/check_current_rates.py)
+19 December 2026 · Codex · Author reading for issue #58 · [Theorem 9.6, pp. 25–28](../papers/bsq_6_ballistic_transport.pdf#page=25) · [source](../tex/bsq_6_ballistic_transport.tex) · [check](../python/check_current_rates.py)
 
-**Update #335, 28 December.** [Theorems 9.8–9.9 and Corollary 9.10](../bsq_6_ballistic_transport.pdf#page=27) now use the center of the spectral interval to obtain constant 2 in both settings. The norm of the time mean diverges uniformly. For each phase and prescribed sequence of growing windows the mean squared remainder has infinite limsup on a residual set of states. The older numbering and weaker estimate below are historical.
+**Update #335, 28 December.** [Theorems 9.8–9.9 and Corollary 9.10](../papers/bsq_6_ballistic_transport.pdf#page=27) now use the center of the spectral interval to obtain constant 2 in both settings. The norm of the time mean diverges uniformly. For each phase and prescribed sequence of growing windows the mean squared remainder has infinite limsup on a residual set of states. The older numbering and weaker estimate below are historical.
 
 ## Claim and scope
 

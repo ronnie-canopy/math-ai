@@ -8,7 +8,7 @@ Codex · 19 December 2026 · Z1 · Proposals for RD and Claude
 
 I extracted the text and destinations of all 311 PDF pages in numerical order, checked the organization paragraphs, results lists, labels and proof coverage against the sources with status notes suppressed, and read selected passages in detail. This is an editorial audit with targeted proof checks. It does not certify every calculation, cited source or line of the typeset pages. Page references below use the current reading copies. Source line numbers refer to this working tree. Abstract counts split the TeX body on whitespace and include formulas. The replacements are all under 250 words. The five proof repairs are ranked after the paper reports.
 
-## [0 · Green's functions and Jacobi inversion](../bsq_0_green_jacobi_inversion.pdf)
+## [0 · Green's functions and Jacobi inversion](../papers/bsq_0_green_jacobi_inversion.pdf)
 
 - **Title.** Keep it. The central link between the resolvent and inversion is clearer than a list of applications. Introduce the real-curve result in the abstract. The present 310 words leave the pole certificate for the last sentence.
 - **Flow.** The map on p. 5 matches §§2–12, including the trace recovery now at 7.6. On p. 18 the embedded lemma in 7.2 points to 10.3(ii) for the sigma zero locus. That proof itself assumes the equivalence. Give the theta-divisor argument once at 7.2. See repair 1. At the end of the lemma, “as it must” invites using the formula still being proved. End at the divisor contradiction. On p. 19 replace “we conclude as before” with the pole-order bound and uniqueness argument for the second interpolant. On pp. 35–38 separate preprint Conjecture 3 (boundedness) and journal Conjecture 3 (counting) each time a number stands alone.
@@ -19,7 +19,7 @@ I extracted the text and destinations of all 311 PDF pages in numerical order, c
 >
 > A rank-one projector identity gives a nonlinear differential system and a recursion without integrations for the expansion at infinity. This proves Unterkofler’s conjectured expansion on the selected sheet and gives convergence for algebro-geometric coefficients. We construct real curves with the maximal number of ovals for each admissible order and obtain real bounded solutions. On the first example of Bernatska and Skrypnyk, a computer-assisted argument proves the existence of poles for every symplectic basis with purely imaginary $a$-periods.
 
-## [I · Weyl theory and trace formulas](../bsq_1_weyl_trace.pdf)
+## [I · Weyl theory and trace formulas](../papers/bsq_1_weyl_trace.pdf)
 
 - **Title.** Accurate. If the spectral threshold is the lead result, consider “The Boussinesq Lax operator. I. Weyl theory, trace formulas and simple spectrum at high energy”.
 - **Scope.** On pp. 1 and 3 change “At every energy” and “at every energy” to “at almost every real energy” for the boundary-line multiplicity formula. I.5.1(i)–(ii) supplies a.e. limits and ranks. The full support of the absolutely continuous spectrum is a different statement. Reserve pointwise continuation for 4.9 and 5.4 with their exceptions. On p. 2, “nothing among all bounded coefficients” conflicts with the trace information and V.2.1. Say “does not determine the pair among general bounded coefficients.”
@@ -30,7 +30,7 @@ I extracted the text and destinations of all 311 PDF pages in numerical order, c
 >
 > For smooth coefficients bounded with all derivatives we obtain trace formulas from the expansion of the diagonal Green function. The principal value of the integral of $\xi-\xi_0$ is $2p(x)/3$, an odd kernel recovers $q_1(x)$, and subtraction of explicit tails gives differential polynomials for all moments. Nonnegativity of $-3\partial^2-q_1$ implies simple purely absolutely continuous spectrum on the whole line. On the high-energy intervals convergence of the spatial density means characterizes existence of the corresponding asymptotic velocity. A strictly positive velocity form still permits distinct subsequential velocities.
 
-## [II · Floquet theory and three-point eigenvalues](../bsq_2_floquet_three_point.pdf)
+## [II · Floquet theory and three-point eigenvalues](../papers/bsq_2_floquet_three_point.pdf)
 
 - **Title.** Keep. The abstract's sentence from “For periodic coefficients these are” through “their product” combines identification, traces, asymptotics and factorization. Say explicitly that the entire characteristic function has a normalized product over its zeros. Its zeros alone leave a normalization question.
 - **Flow.** The 2.2 → 2.3(ii) forward reference is signposted and terminates. In the §4 item of Organization add “and the opening and closing of the multiplicity-three interval”. The condition for multiplicity one alone undersells 4.4–5. Introduce $d=2\pi$ and the distinction between dimensionless $k$ in 4.4 and the unscaled Floquet angle in 4.5 at the change of convention. In §5 distinguish $\mathfrak D(\lambda,x)$ from the monodromy discriminant before the long product formulas.
@@ -43,7 +43,7 @@ I extracted the text and destinations of all 311 PDF pages in numerical order, c
 >
 > At vanishing quadratic coupling coefficient we exhibit a multiplicity-three interval opening on only one side with length of order $|\varepsilon|^{9/2}$. For constant $0<q_1\le1$ and $p=M\cos(2\pi x)$ we determine the unique transition to multiplicity one.
 
-## [III · Ergodic coefficients and the density of states](../bsq_3_ergodic_density_of_states.pdf)
+## [III · Ergodic coefficients and the density of states](../papers/bsq_3_ergodic_density_of_states.pdf)
 
 - **Title and flow.** Keep. The three sections match items 1–5. Item 6 is a pointer to VII. Set it outside the results list. The forward reference in 2.1(i) is to the measurability argument **before** 2.2, not an application of its Lyapunov conclusion. In 2.4(iii) name the local uniqueness input V.5.3 in the introduction too. This is a real dependence on a later paper.
 - **Scope.** The abstract's “For smooth independent cells” loses the independent profiles and positive submeasure hypothesis of 3.1. The Cantor law works because $\log 2/\log 3>1/2$. “Under the same hypothesis” just after $q_1=0$ obscures the full velocity-form hypothesis of 4.7. In 3.2 distinguish the Green tail probability from the integrated mass in 3.3. On p. 33 incorporate Claude’s four short clarifications to 4.8 under repair 3.
@@ -55,7 +55,7 @@ I extracted the text and destinations of all 311 PDF pages in numerical order, c
 >
 > If $-3\partial^2-q_1\ge0$, the density of states is an $A_1$ weight in weak $L^{3/2}$ and exists at every energy, possibly infinite. We characterize the possible pairs of sets of infinite density and local unboundedness. Even densities finite everywhere can fail every finite Lorentz refinement near one energy.
 
-## [IV · Scattering and prescribed embedded eigenvalues](../bsq_4_scattering_embedded.pdf)
+## [IV · Scattering and prescribed embedded eigenvalues](../papers/bsq_4_scattering_embedded.pdf)
 
 - **Title.** Keep. The prescription theorem is a good second half of the title. §§2–4 match the outline. “Part V uses the eigenvalues of this paper” is vague. Name the transfer construction in IV.2.4–6 and the hidden-energy application in V.4.3. The reference to VII.2.2 on p. 26 only identifies notation in a change of basis. The calculation here is self-contained.
 - **Proof and copy.** In 4.1(i), line 1703, “the interval check below” points into a suppressed status note. Give the rational inputs and the enclosure $5.1421317796<c<5.1421317797$ together, or bound the displayed quotient directly by $5.15$. The script is check_eigen_tree.py. Define the scale $M$ again in the statement of 4.1 after the change of decay hypotheses in §3. In 2.6 the word “as before” at line 1016 should name the constrained perturbation that keeps the selected transfers fixed. Change $p'$ at line 692 only if translating the other authors' notation. Keep the prime on the jet vector at line 1160.
@@ -65,7 +65,7 @@ I extracted the text and destinations of all 311 PDF pages in numerical order, c
 >
 > Using control of transfer matrices in $SU(1,2)$, we prescribe any finite set of nonzero real numbers as the entire point spectrum, with the coefficients supported in any prescribed open interval. We also prescribe compatible transfers at finitely many energies. We obtain a linear upper bound in the product of support radius and coefficient scale, and attain this order for separated targets in a fixed interval away from zero. For integrable coefficients satisfying $\int_{\mathbb R}(|x||q_1|+x^2|p|)\,dx<\infty$, the eigenvalue set remains finite even at a zero-energy resonance. Sum rules relate the determinant to the eigenvalues and conserved quantities of the hierarchy.
 
-## [V · Recovery and nonuniqueness from local spectral data](../bsq_5_recovery_nonuniqueness.pdf)
+## [V · Recovery and nonuniqueness from local spectral data](../papers/bsq_5_recovery_nonuniqueness.pdf)
 
 - **Title.** Keep. It covers §5 after the move. The organization paragraph ends at local Borg–Marchenko. Add the failure for one linear combination and recovery with a flow response, 5.4–6. The introduction's list is more informative than the map.
 - **Scope.** Delete “only” in “determines only the two coefficient values”. The paragraph after 2.1 explicitly recovers the jet polynomials $d_j$. The next two abstract sentences run non-real and real insertion together. A unitary equivalence cannot add a new eigenvalue. State the two parameter choices separately. At 4.2 distinguish existence of an example for each separated set from invisibility for every potential. Specify the simple-zero condition on the finite lists and distinguish spatial derivatives of the Green function from ordinary coefficient derivatives.
@@ -76,7 +76,7 @@ I extracted the text and destinations of all 311 PDF pages in numerical order, c
 >
 > For general smooth bounded coefficients a double commutation with non-real parameter yields infinitely many unitarily equivalent operators with the same datum. With a real parameter the construction inserts embedded eigenvalues. We characterize the observation sets on which an eigenvalue can be invisible and give examples where the full two-point Green matrix fails to determine the operator. We prove Borg-type rigidity for data prescribed at all spatial points. Two half-line Weyl functions determine the coefficients locally, whereas a single fixed linear combination leaves families of arbitrarily large dimension.
 
-## [VI · Ballistic transport and asymptotic velocity](../bsq_6_ballistic_transport.pdf)
+## [VI · Ballistic transport and asymptotic velocity](../papers/bsq_6_ballistic_transport.pdf)
 
 - **Title.** Keep the standalone Schrödinger and Jacobi title. There is no mathematical dependence on Parts I–V. The methods paragraph and the continuum and Jacobi paragraphs perform the work of an organization list. Name §4 and §5 in the methods paragraph. The statement of 1.1 announces 6.1, whose conclusion refers back to 1.1. State that §6 proves 1.1 in the representation of §4. There is a proof, though a label-only dependency graph gives a loop.
 - **Important move error.** In 9.2, p. 19, line 1242 replace “at the start of this section” with “defined at the start of Section 8, with $0<c\le f_1\le C$ and $|f_2|\le C$”. Section 9 now starts with the finite-gap hull. Reading this literally would remove the infinite-gap application of 9.3. See repair 4. In §7 lines 744–754 either use subscripts on $\psi$ for $x$ derivatives or explicitly allow primes throughout the independent continuum section. The prime on $k'$ means an energy derivative.
@@ -86,7 +86,7 @@ I extracted the text and destinations of all 311 PDF pages in numerical order, c
 >
 > We obtain the same speed formula for bounded ergodic continuum Schrödinger operators, with current convergence on absolutely continuous states of finite kinetic energy, and for ergodic Jacobi matrices with bounded coefficients and uniformly positive off-diagonals. For continuous strictly ergodic Jacobi families with purely absolutely continuous spectrum at every phase, convergence holds at every phase. For reflectionless finite-gap Jacobi matrices the averaged current converges in operator norm at inverse-time rate, sharp for nonconstant coefficients. Within the every-phase setting infinitely many gaps preclude this rate. For Cantor spectrum the squared error in linear motion from one site has divergent joint time and phase average.
 
-## [VII · Self-adjoint differential operators of odd order](../bsq_7_odd_order.pdf)
+## [VII · Self-adjoint differential operators of odd order](../papers/bsq_7_odd_order.pdf)
 
 - **Title.** The current title covers §2 and the ergodic part. A shorter option is “Odd-order self-adjoint differential operators on the line. Spectral multiplicity and transport”. Leave it independent of the numbered five-part Lax series. In the abstract give $n\ge3$, the absence of the order $n-1$ term and the uniform derivative bounds.
 - **Flow.** Items 1–5 match §§2–6. In 3.1 and its discussion, replace “everywhere” by “for all possible values of $r$, almost everywhere in energy”. At line 1120 the numerical example “in the test of Proposition 3.1” is absent from Computations. Supply the actual coefficients or omit the parenthesis. At 3.6 make clear that only the exterior-power subharmonicity argument is borrowed from the opening of 3.8. The latter explicitly dispenses with the conditional criterion. In 4.3 remind the reader that physical velocity is $-b_j$, whereas §6 compares $1/|b_j|$. For 5.4 distinguish the mean of the singular parts from the singular part of the mean. A measure carried by a proper subset of $[1,2]$ need not give eigenvalues dense in the entire interval.

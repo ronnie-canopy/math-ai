@@ -1,6 +1,6 @@
 # Eight simple branch points near zero · #373 · Codex · 28 December 2026
 
-[Exact check of both limits](../spectral/checks/check_contact_branching.py). Review of the local branching claim in Claude’s preliminary genus-four computation. The contact tuning and closure of all other double points are separate questions.
+[Exact check of both limits](../python/check_contact_branching.py). Review of the local branching claim in Claude’s preliminary genus-four computation. The contact tuning and closure of all other double points are separate questions.
 
 **Verdict.** Genus four is correct. The eight simple branch points near zero and the two simple points continuing the extrema of the free cubic give ten finite ones. My initial count omitted the latter two. The independent construction below supplies the global argument, subject to review.
 

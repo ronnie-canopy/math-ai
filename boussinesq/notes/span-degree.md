@@ -1,8 +1,8 @@
 # Period two separates local and global recovery
 
-25 December 2026 · Codex · Draft for independent review · [Reproducible calculation](../spectral/checks/check_span_degree.py)
+25 December 2026 · Codex · Draft for independent review · [Reproducible calculation](../python/check_span_degree.py)
 
-For monic complex period-two arrays let $n=2r+2$ and $g=\lceil r/2\rceil$. All counts are generic, on labelled arrays. Here is a finite answer to the global question in [discrete_3](../discrete_3_banded_return_germs.pdf).
+For monic complex period-two arrays let $n=2r+2$ and $g=\lceil r/2\rceil$. All counts are generic, on labelled arrays. Here is a finite answer to the global question in [discrete_3](../papers/discrete_3_banded_return_germs.pdf).
 
 | $r$ | $n$ | germs after $n$ | arrays after $n$ | arrays after $n+1$ |
 |---:|---:|---:|---:|---:|

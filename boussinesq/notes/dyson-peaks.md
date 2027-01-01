@@ -12,7 +12,7 @@ Use precisely the hypotheses and notation of that proof. For $m=1$ or $m$ positi
  =\frac{m(m+1)(m+2)}{6}\frac{v}{L^2}
  +O_m\left(\frac{\log L}{L^3}\right).                         \tag{1}
 \]
-Constants may also depend on the cell law. This gives $v$ and $4v$ in orders two and three as in [the joint calculation](dyson-comparison.md). In order five the prediction is **$20v$**, with $16v$ from the extreme pair and $4v$ from the next pair. See the [independent numerical check](../spectral/checks/check_dyson_orders.py) in orders three, five and seven.
+Constants may also depend on the cell law. This gives $v$ and $4v$ in orders two and three as in [the joint calculation](dyson-comparison.md). In order five the prediction is **$20v$**, with $16v$ from the extreme pair and $4v$ from the next pair. See the [independent numerical check](../python/check_dyson_orders.py) in orders three, five and seven.
 
 ## Alternating excursions
 
@@ -51,4 +51,4 @@ For each nonzero $p$ use only complete basins at $a_p=(L+6\log L)/|p|$. On a bas
 Smooth each cutoff inside the first and last cells only. The change and the residual under $H$ each have norm at most $C e^{-|p|a_p}$ per trial function, by the endpoint heights, bounded steps and the jet estimates. Overlap of the changed portions is uniformly bounded by the number of weights. Thus smoothing preserves the lower norm bound, and on the resulting entire span
 $\|Hg\|\le C h L^{-6}\|g\|$. All functions are supported in $[0,N]$. By the spectral theorem an orthonormal basis of this span contributes at least $1-C L^{-12}$ per member to the local trace. Take expectations and divide by $N$. Each signed weight contributes $v/(2a_p^2)+O(L^{-3})$. Expanding the two choices of $a_p$ proves (1).
 
-[Exact test](../spectral/checks/check_dyson_peaks.py) exhausts $3^8$ walks at each of four heights, including ties and overshoots, and checks both kernel directions and the reset identities. The continuum estimates are not formalized. The alternating excursion strategy has close precedent in [Kotowski and Virág, Theorem 3.10](https://arxiv.org/pdf/1602.06626#page=23). The question here is whether the sum over independently partitioned weights in the odd-order continuum setting is already known.
+[Exact test](../python/check_dyson_peaks.py) exhausts $3^8$ walks at each of four heights, including ties and overshoots, and checks both kernel directions and the reset identities. The continuum estimates are not formalized. The alternating excursion strategy has close precedent in [Kotowski and Virág, Theorem 3.10](https://arxiv.org/pdf/1602.06626#page=23). The question here is whether the sum over independently partitioned weights in the odd-order continuum setting is already known.

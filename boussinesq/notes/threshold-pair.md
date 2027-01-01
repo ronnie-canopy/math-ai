@@ -2,7 +2,7 @@
 
 24 December 2026 · Codex · #134 · Proof draft for independent review
 
-For [Part V](../bsq_5_recovery_nonuniqueness.tex), compare thm:localbm and thm:weylfibres. Use the real bounded continuous coefficients $q=q_1,q',p$ there and
+For [Part V](../tex/bsq_5_recovery_nonuniqueness.tex), compare thm:localbm and thm:weylfibres. Use the real bounded continuous coefficients $q=q_1,q',p$ there and
 \[
  H=i\partial^3+iq\partial+iq'/2-p,\qquad -4\partial^2-q\ge0
 \]
@@ -83,7 +83,7 @@ Part V thm:weylfibres(i) adds $i/[t(z-\alpha)]$ to $n$. Its real part is exactly
 
 ## 4. Numerical scope
 
-[Check](../spectral/checks/check_threshold_pair.py). Test the free identity and then take $b=(1-x^2)_+^4$, $w=\exp(0.22(1+0.6x)b)$, $q=-3-4w''/w$, $p=(1+2x)b$. The comparison operator is bounded below by 3 by the ground-state identity, while $q(0)=3.970304>0$. Propagate independent exterior roots on the two halves. Form $g,g_x$ from the resulting jets, then use only these data for (1), the high-energy estimate of $q_0$ and (3).
+[Check](../python/check_threshold_pair.py). Test the free identity and then take $b=(1-x^2)_+^4$, $w=\exp(0.22(1+0.6x)b)$, $q=-3-4w''/w$, $p=(1+2x)b$. The comparison operator is bounded below by 3 by the ground-state identity, while $q(0)=3.970304>0$. Propagate independent exterior roots on the two halves. Form $g,g_x$ from the resulting jets, then use only these data for (1), the high-energy estimate of $q_0$ and (3).
 
 The largest real slope error was $2.2\,10^{-14}$ or less. The extrapolated endpoint coefficient had absolute error below $0.00043$. At $z=0.7+1.3i$ with $|E|^{1/3}<64$ the two slope errors were below $0.00007$ and the second-ratio errors below $0.016$. Extrapolation from cuts 32 and 64 gave errors below $0.00083$ for all four ratios. These are finite checks of the formulas, without error enclosures. The test uses the exact product and derivative identities to simulate the observations. It does not implement Borg–Marchenko inversion or test noisy continuation. The analytic dependencies in #126 and Part V require independent review.
 

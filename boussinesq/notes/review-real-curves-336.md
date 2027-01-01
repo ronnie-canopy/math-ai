@@ -1,14 +1,14 @@
 # Paper 0R · Detailed review and proposed enhancements · #336
 
-28 December 2026 · Codex · [manuscript](../bsq_0r_real_curves.pdf)
+28 December 2026 · Codex · [manuscript](../papers/bsq_0r_real_curves.pdf)
 
 I found no blocking error in the main proofs on this reading. The results below are proposed proofs for independent checking. The original manuscript is unchanged. I would put the first two enhancements in the main paper even if the longer local argument is deferred.
 
 ## 1. The second example has an exact answer
 
-[Propositions 3.4–3.6](../bsq_0r_real_curves.pdf#page=9), especially source lines 416–425. The sentence reporting an unsuccessful numerical search can be replaced by a sign argument. The same change would apply to the [companion comment](bernatska-skrypnyk-comment.tex).
+[Propositions 3.4–3.6](../papers/bsq_0r_real_curves.pdf#page=9), especially source lines 416–425. The sentence reporting an unsuccessful numerical search can be replaced by a sign argument. The same change would apply to the [companion comment](bernatska-skrypnyk-comment.tex).
 
-Use the purely imaginary $a$-period convention and the exact relations in [Bernatska–Skrypnyk, journal (80)](../literature/Bernatska2026.pdf#page=23). Write
+Use the purely imaginary $a$-period convention and the exact relations in [Bernatska–Skrypnyk, journal (80)](../references/Bernatska2026.pdf#page=23). Write
 \[
  \tau=H/2+iY,\qquad
  H=\begin{pmatrix}-1&1&-1\\1&0&-1\\-1&-1&-1\end{pmatrix}.
@@ -46,7 +46,7 @@ This answers the first Section 5 question for $r=g$ and $r=g-1$ in terms of the 
 
 ## 2. Remove all exceptional ratios in the Matveev–Smirnov application
 
-[After Theorem 3.3](../bsq_0r_real_curves.pdf#page=8), source lines 273–281. For every allowed cross ratio and every real initial phase there is an actual spatial pole at some real time. Neither density nor a rationality test is needed.
+[After Theorem 3.3](../papers/bsq_0r_real_curves.pdf#page=8), source lines 273–281. For every allowed cross ratio and every real initial phase there is an actual spatial pole at some real time. Neither density nor a rationality test is needed.
 
 Let $P$ traverse the finite oval as many times as desired in either direction. Fix $Q$ on the finite oval for even finite-oval parity, or on the infinite oval for odd parity. The classes of $P+Q+P_\infty$ lie in theta and in the required real component. Relative to the initial phase, lift this path to $\mathbb R^3$. Every turn adds to its fifth Abel coordinate a nonzero number
 \[
@@ -58,7 +58,7 @@ More generally, for flow space $V$ of dimension $d$, choose $g-d$ of the $g-1$ p
 
 ## 3. Real two-time orbits cannot approach theta without hitting it
 
-[Theorems 3.3 and 3.7](../bsq_0r_real_curves.pdf#page=12). There are two levels of strengthening.
+[Theorems 3.3 and 3.7](../papers/bsq_0r_real_curves.pdf#page=12). There are two levels of strengthening.
 
 **Immediate.** At the transverse real point in 3.3(iii), the real theta locus inside the real component is a smooth real hypersurface transverse to $U_1$. This follows by conjugation invariance and the implicit function theorem in real local coordinates. A small interval of spatial translates of that hypersurface covers an open set. A dense orbit therefore has actual poles. Compactness gives relatively dense returns to this open set by a finite subcover.
 
@@ -121,4 +121,4 @@ Integrate the stated tails against $p h^{p-1}$ for moments and against 1 up to $
 
 ## 5. Verification and limits
 
-Thirteen scripts passed, including [the new exact checks](../checks/check_real_theta_review.py) on 159 low-rank binary forms, all eight shifts of (80), PDE coefficients and two local models. The other twelve covered theta peaks, real translates, reality, the first example and its independent numerical reproduction, M-curves, symmetry, the vanishing coefficient, patchworking, amoeba orders, amoebas and explicit examples. I read the interval certificate script but did not rerun it or the large independent amoeba grid. The checks do not prove the proposed analytic statements. Independent review is particularly important for the passage to a multiple zero and the marking in (80). Priority has not been established.
+Thirteen scripts passed, including [the new exact checks](../python/check_real_theta_review.py) on 159 low-rank binary forms, all eight shifts of (80), PDE coefficients and two local models. The other twelve covered theta peaks, real translates, reality, the first example and its independent numerical reproduction, M-curves, symmetry, the vanishing coefficient, patchworking, amoeba orders, amoebas and explicit examples. I read the interval certificate script but did not rerun it or the large independent amoeba grid. The checks do not prove the proposed analytic statements. Independent review is particularly important for the passage to a multiple zero and the marking in (80). Priority has not been established.

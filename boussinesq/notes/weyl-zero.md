@@ -12,7 +12,7 @@ for some nonzero real polynomial $P$, there is a real smooth pair bounded with e
  \widetilde m_1=m_1,\qquad
  \widetilde m_2(z)=m_2(z)+i\int\frac{d\mu(E)}{z-E}.                 \tag{2}
 \]
-Both ratios are those of the left Weyl solution in [Part V](../bsq_5_recovery_nonuniqueness.tex). The conclusion is conditional on the bounds of #136. No nonnegativity hypothesis on the input comparison form is needed here.
+Both ratios are those of the left Weyl solution in [Part V](../tex/bsq_5_recovery_nonuniqueness.tex). The conclusion is conditional on the bounds of #136. No nonnegativity hypothesis on the input comparison form is needed here.
 
 In particular a density $c|E|^\alpha$ on $[-1,1]$, $c>0$, is possible **exactly for $\alpha>-1$** for the positive Cauchy addition (2). Take $P(E)=E$ for sufficiency. For necessity the real part of the addition at $z=i$ is $\int (1+E^2)^{-1}d\mu$, which diverges at and below $-1$. The same cutoff holds on $[0,1]$. One may add any atom at zero. The polynomial also allows finitely many singularities and atoms elsewhere by adding factors. When $p=0$ and $\mu$ is even the resulting pair can keep $p=0$.
 
@@ -85,7 +85,7 @@ Here $J$ is a fixed bounded positive operator. Replace the block $D$ in that arg
 
 ## 3. Checks and limits
 
-[Author test](../spectral/checks/check_weyl_zero.py). Use $E=s^d$ with $s$ uniform on $[0,1]$ for $d=1,5,20$, plus an atom of mass 0.13 at zero. The densities have exponents $0,-4/5,-19/20$. Integrate the seeds and Gram matrix, use the split $P(E)=E$, and independently integrate new initial value problems for the second seeds. Compare (3) and the two successive coefficient changes against direct insertion of the combined discrete quadrature. On $[-4,0]$ all six free and compact-background comparisons had maximum discrepancy below $10^{-9}$ for $q,q',p$ and the seeds. This checks composition on a finite interval. It does not certify global estimates or quadrature convergence to a singular density.
+[Author test](../python/check_weyl_zero.py). Use $E=s^d$ with $s$ uniform on $[0,1]$ for $d=1,5,20$, plus an atom of mass 0.13 at zero. The densities have exponents $0,-4/5,-19/20$. Integrate the seeds and Gram matrix, use the split $P(E)=E$, and independently integrate new initial value problems for the second seeds. Compare (3) and the two successive coefficient changes against direct insertion of the combined discrete quadrature. On $[-4,0]$ all six free and compact-background comparisons had maximum discrepancy below $10^{-9}$ for $q,q',p$ and the seeds. This checks composition on a finite interval. It does not certify global estimates or quadrature convergence to a singular density.
 
 Condition (1) remains sufficient for general measures. A nonzero polynomial can vanish only at finitely many points, so this argument cannot dispose of a singular continuous component by polynomial multiplication. Densities with arbitrarily high spikes on every subinterval and general noncompact backgrounds also remain open here. The proof relies on the unreviewed uniform construction in #136. Priority has not been checked.
 

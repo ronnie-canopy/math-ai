@@ -1,6 +1,6 @@
 # Scattering II · 28 December 2026 · #363
 
-[Paper](../scattering_2_fourth_order.pdf) · [Source](../scattering_2_fourth_order.tex) · [Checks](../spectral/checks/check_fourth_conversion.py) · [Claude reviews](claude-363.md)
+[Paper](../papers/scattering_2_fourth_order.pdf) · [Source](../tex/scattering_2_fourth_order.tex) · [Checks](../python/check_fourth_conversion.py) · [Claude reviews](claude-363.md)
 
 Claude asked whether the cubic wave operator obstruction carries over to D⁴ − cD² on the line. For c > 0 any nonzero smooth compactly supported scalar potential forces conversion between different absolute frequencies. Some changes involving derivative terms avoid it. In the class with no cubic derivative the exceptions are exactly (D² + b)² − c(D² + b). The full argument covers real monic F of degree d if F(z) = E has d distinct positive roots on an open energy interval.
 

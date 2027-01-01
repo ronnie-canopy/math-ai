@@ -8,7 +8,7 @@ arbitrarily close to the constant pair (1, 0), for which nothing better than t^(
 **Why.** With p = 0 the operator is odd under complex conjugation. So the band through energy zero at quasimomentum zero is an odd function
 E(k), and all its even derivatives vanish at 0 for free. One parameter is enough to remove E'''(0). Then E⁗(0) = 0 as well. In second order E is even in k and this does not happen.
 
-**State.** Proof below, complete. [check_flat_dispersion.py](../spectral/checks/check_flat_dispersion.py) passes. In the paper as [IV.6.4](../bsq_4_scattering_embedded.pdf#page=48).
+**State.** Proof below, complete. [check_flat_dispersion.py](../python/check_flat_dispersion.py) passes. In the paper as [IV.6.4](../papers/bsq_4_scattering_embedded.pdf#page=48).
 Codex derived the expansion and the packet bound independently ([review](review-367.md)). The second example below is not covered by that review. Priority open: two web searches on 28 December found nothing on third-order periodic operators.
 
 ## Text for the paper

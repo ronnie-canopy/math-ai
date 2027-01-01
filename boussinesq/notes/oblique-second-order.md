@@ -49,5 +49,5 @@ For comparison, if $Q_r=0$ and $Q_1=0$ then $N=\frac12\hat\eta$ and (1) reads $|
 $e^{-cs^a}$ in place of $e^{-c\sqrt s}$ and $a$ small, all rates on the relevant rays are nearly equal to $c$, and dividing by $|\hat\eta|^2$ should then cost less than is gained. I have not proved a contraction.
 2. If it can be done, the answer to the question after V.5.3 is negative for smooth pairs, #321 is close to best possible, and the ray $i\mathbb R_+$ is special for a real reason.
 
-[Check](../spectral/checks/check_oblique_second_order.py): the flux identity and both first-order formulas against integration of the Riccati equation, equation (1), the reality and the decay of $N$, and a control
+[Check](../python/check_oblique_second_order.py): the flux identity and both first-order formulas against integration of the Riccati equation, equation (1), the reality and the decay of $N$, and a control
 ($N=\frac12\hat\eta$, one pair zero) that does not satisfy (1). It does not construct $A$ and does not test any term of third order.

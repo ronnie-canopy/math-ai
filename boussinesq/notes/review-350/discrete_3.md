@@ -1,6 +1,6 @@
 # Discrete III · The real count and attainment of the full complex degree
 
-[Manuscript, Sections 2 and 10](../../discrete_3_banded_return_germs.tex) · [Earlier review](../review-338/13.md) · [Parity checks](../../spectral/checks/check_discrete_review.py) · #350
+[Manuscript, Sections 2 and 10](../../tex/discrete_3_banded_return_germs.tex) · [Earlier review](../review-338/13.md) · [Parity checks](../../python/check_discrete_review.py) · #350
 
 ## First open question · Real lifts
 

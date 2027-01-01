@@ -64,4 +64,4 @@ For the order $m+1$ operator of #234 the products $y^{m-j}v^j$, $0\le j\le m$, a
 \]
 For example the cubic has $1-\alpha,1,1+\alpha$. These are dimensions of test spectral measures at the same point. They do not give the almost-everywhere spectral multiplicity or the spectral type in a neighborhood.
 
-[Check](../spectral/checks/check_power_frame.py) checks the inverse zero pattern exactly with repeated exponents and tests the free cubic spectral matrix using the three Fourier roots, and the solution Gram bounds of the oscillatory cubic example for three values of $\alpha$. The latter concerns solutions only. Independent review of the comparison and its relation to power-law subordinacy remains open.
+[Check](../python/check_power_frame.py) checks the inverse zero pattern exactly with repeated exponents and tests the free cubic spectral matrix using the three Fourier roots, and the solution Gram bounds of the oscillatory cubic example for three values of $\alpha$. The latter concerns solutions only. Independent review of the comparison and its relation to power-law subordinacy remains open.

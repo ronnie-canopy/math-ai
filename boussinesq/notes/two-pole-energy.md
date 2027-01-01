@@ -14,7 +14,7 @@ Write $D=\partial_x$, $u=\wp(x-s)$, $v=\wp(x+s)$, $p=\wp(2s)$, $w=\wp'(2s)$ and 
 2. At the second pole substitute $s\mapsto-s$, $b\mapsto-b$ in the calculation at the first. The energy is unchanged. The principal parts of the residual at both poles therefore vanish. A holomorphic function with these multipliers vanishes for $a$ off the lattice by the argument in [#248](halphen-degree.md). This proves the energy formula away from exceptional points. For the self-adjoint family below the compactified curve is smooth and the multiplier identity extends by continuity, including at zero.
 3. The full flow is $s'=2b/3,\ b'=6w$ in time. Indeed $[D^2+2q/3,L]$ requires $q_t=2r_x$ and $r_t=-q_{xxx}/6-2qq_x/3$. The latter right side is $6[\kappa(u'+v')-(uv)']$. Subtracting principal parts gives $(uv)'=p(u'+v')-w(u-v)$, since $uv-p(u+v)-w(\zeta(x-s)-\zeta(x+s))$ is entire elliptic. Substitution proves both equations, even at $b=0$ where the squared equation alone admits spurious stationary paths.
 
-[A. O. Smirnov, 1999, §5](../literature/web/twopole_1226/smirnov99/p.pdf#page=16) gives this potential, the parameter relation, spectral curve and an order-four commuting operator. See (5.1)–(5.6). [Yu. V. Brezhnev, Example 7, (39)–(42)](https://arxiv.org/pdf/nlin/0007028#page=12) also gives the operator and flow. The band thresholds and [interior multiplier collisions](two-pole-collisions.md) are separate questions.
+[A. O. Smirnov, 1999, §5](../references/web/twopole_1226/smirnov99/p.pdf#page=16) gives this potential, the parameter relation, spectral curve and an order-four commuting operator. See (5.1)–(5.6). [Yu. V. Brezhnev, Example 7, (39)–(42)](https://arxiv.org/pdf/nlin/0007028#page=12) also gives the operator and flow. The band thresholds and [interior multiplier collisions](two-pole-collisions.md) are separate questions.
 
 The integrability condition is a specialization of [Pavel Etingof and Eric Rains, Proposition 4.2](https://arxiv.org/pdf/1011.6410). Take c=3κ, z₁=s, z₂=−s and p₁=−p₂=b/3. Their second condition vanishes and the first gives the displayed equation for b².
 
@@ -52,7 +52,7 @@ The real locus has two compact ovals away from infinity, one for each sign of $y
 
 Finally $\Delta(z)$ has leading term $-1728z^3$ and constant term $1024(3\kappa^2-g_2)^3 C(\kappa)$. The two endpoint roots must be simple. A third positive root occurs exactly for positive constant term and must lie below the two endpoints, since the interval between them already has three real sheets. At equality the third root is zero. This proves the claim.
 
-[Exact tests](../spectral/checks/check_two_pole_energy.py) cover the pole equations, full commutator, both integrals, discriminant and three threshold regimes. [Lean](../lean/Boussinesq/TwoPole.lean) checks the residue reduction and the scalar integral after substitution. The analytic and spectral arguments remain on paper. Priority open.
+[Exact tests](../python/check_two_pole_energy.py) cover the pole equations, full commutator, both integrals, discriminant and three threshold regimes. [Lean](../lean/Boussinesq/TwoPole.lean) checks the residue reduction and the scalar integral after substitution. The analytic and spectral arguments remain on paper. Priority open.
 
 ### Imaginary poles
 

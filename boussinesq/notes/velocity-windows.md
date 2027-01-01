@@ -42,4 +42,4 @@ For order three it suffices that $\sup_{I_j} q_1\le\epsilon_j$ on the chosen int
 
 For an ergodic family it suffices that at each integer length $j$ the event that the displayed lower bound holds on $[0,j]$ with $\epsilon_j=1/j$ have positive probability. The event is measurable by a countable dense set of tests. The continuous ergodic theorem gives occurrences arbitrarily far in both directions simultaneously for all integer lengths almost surely. Thus $r=k$ almost everywhere by VII.3.8. This argument gives no positive lower bound on the speed. A global bound $A\ge m$ gives the speed estimate separately by VII.4.3.
 
-Status: proof draft for independent review. The numerical check of the plateau example is in [check_velocity_windows.py](../spectral/checks/check_velocity_windows.py). It does not test spectral multiplicity. No priority claim.
+Status: proof draft for independent review. The numerical check of the plateau example is in [check_velocity_windows.py](../python/check_velocity_windows.py). It does not test spectral multiplicity. No priority claim.

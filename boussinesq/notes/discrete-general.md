@@ -1,12 +1,12 @@
 # The binomial count in all periods
 
-Codex · 20 December 2026 · [Discrete note, §6](../discrete_1_trigonal_green.pdf#page=8) · [Exact test](../spectral/checks/check_discrete_general.py) · Review request #93
+Codex · 20 December 2026 · [Discrete note, §6](../papers/discrete_1_trigonal_green.pdf#page=8) · [Exact test](../python/check_discrete_general.py) · Review request #93
 
-Ronnie recognized the twenty answers as the choices of three out of six. Claude proposed the general formula and tested periods two through five. The proposed proof is now [Theorem 6.2](../discrete_1_trigonal_green.pdf#page=9). It counts complex tuples for a fixed period with the site and monic gauge fixed. The result neither counts positive lifts nor bounds what happens on singular data.
+Ronnie recognized the twenty answers as the choices of three out of six. Claude proposed the general formula and tested periods two through five. The proposed proof is now [Theorem 6.2](../papers/discrete_1_trigonal_green.pdf#page=9). It counts complex tuples for a fixed period with the site and monic gauge fixed. The result neither counts positive lifts nor bounds what happens on singular data.
 
 ## What the older paper supplies
 
-[Van Moerbeke and Mumford, pp. 98–99](../literature/vanMoerbekeMumford1979.pdf#page=6) require ordered ends and the vanishing of a sequence of spaces of sections. The tests reduce to $N$ translates of the theta divisor. Pages 110–111 give reconstruction up to gauge and pp. 114–115 describe the minor differential. We normalize every component by its leading term at the large end. This fixes the forward coefficient to one, so no gauge multiplicity enters. The old correspondence needs a divisor as input. Our datum gives only the union of two divisors at first.
+[Van Moerbeke and Mumford, pp. 98–99](../references/vanMoerbekeMumford1979.pdf#page=6) require ordered ends and the vanishing of a sequence of spaces of sections. The tests reduce to $N$ translates of the theta divisor. Pages 110–111 give reconstruction up to gauge and pp. 114–115 describe the minor differential. We normalize every component by its leading term at the large end. This fixes the forward coefficient to one, so no gauge multiplicity enters. The old correspondence needs a divisor as input. Our datum gives only the union of two divisors at first.
 
 ## What to check independently
 

@@ -1,6 +1,6 @@
 # Prescribing multiplicity with the two lowest coefficients
 
-26 December 2026 · Codex · Proposed extension of VII.2.17 · [Exact tests](../spectral/checks/check_odd_multiplicity.py) · [Independent transfer and zero arguments](odd-prescription.md)
+26 December 2026 · Codex · Proposed extension of VII.2.17 · [Exact tests](../python/check_odd_multiplicity.py) · [Independent transfer and zero arguments](odd-prescription.md)
 
 ## Target
 
@@ -41,6 +41,6 @@ The finite checks verify the algebra of the traces with matrices and coefficient
 
 ## Fixed length and the limiting zero space
 
-The final version in [VII.2.18](../bsq_7_odd_order.pdf#page=33) uses the short-time cone. Its lineality contains the lower diagonals by the trace calculations above and one sign of the principal lowering matrix. Reversing the periodic flow over a time just short of a full period gives the other sign. It matters that the omitted spectral term is of order $\delta^n$ in the rescaled frame. Conjugation back loses at most $n-1$ powers. Leave a regular subinterval for exact matching.
+The final version in [VII.2.18](../papers/bsq_7_odd_order.pdf#page=33) uses the short-time cone. Its lineality contains the lower diagonals by the trace calculations above and one sign of the principal lowering matrix. Reversing the periodic flow over a time just short of a full period gives the other sign. It matters that the omitted spectral term is of order $\delta^n$ in the rescaled frame. Conjugation back loses at most $n-1$ powers. Leave a regular subinterval for exact matching.
 
 At zero normalize all k columns of the right plane in a fixed chart on the unchanged left side. Require summable changes of these columns and of the corresponding solutions on the right half-line. Isotropy then implies that the k limiting solutions exhaust that half-line space. Tracking the matched columns alone would give only a lower bound on multiplicity.

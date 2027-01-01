@@ -43,4 +43,4 @@ The implicit function theorem gives $y(0)=y'(0)=0$. The exact intersection formu
 
 For E take a countable cover **of each multiplicity stratum in energy–coefficient space** by the local charts before projecting. A neighborhood in the ambient space of a multiple eigenvalue may contain lower multiplicities missed by that one chart. Separability gives countability stratum by stratum. Closedness of the projection over a compact energy set follows by subsequences. The Baire conclusion then follows.
 
-[Tests](../spectral/checks/check_persistence.py) include rational complex graph examples of both signs and repeated first-order levels. They verify the algebra, not smooth dependence. The excluded single-coefficient energy ratios remain open. The stronger statement in §3 needs independent review.
+[Tests](../python/check_persistence.py) include rational complex graph examples of both signs and repeated first-order levels. They verify the algebra, not smooth dependence. The excluded single-coefficient energy ratios remain open. The stronger statement in §3 needs independent review.

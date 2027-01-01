@@ -1,6 +1,6 @@
 # Beyond the slope in VII.4.17
 
-26 December 2026 · Codex · #239 · companion to [VII.4.18](../bsq_7_odd_order.pdf#page=47)
+26 December 2026 · Codex · #239 · companion to [VII.4.18](../papers/bsq_7_odd_order.pdf#page=47)
 
 Suppose $S=-\partial^2-Q\ge\delta I$ for some $\delta>0$ in order $N=2r+1$. Use $G$ for its zero-energy Green diagonal, $F=G^{2r}$, $c=(r!)^{-2}$, $s=(-1)^r$ and $\tau(x)=\int_0^x G^{-1}$. All quantities below concern the upper half-plane boundary value. The weight in the proof of VII.4.18 selects the endpoint for the central mode. Reversing its sign would select the other boundary value.
 
@@ -22,7 +22,7 @@ For constant $G=g$, put $H_r^{(2)}=\sum_{j=1}^r j^{-2}$. Inverting the free disp
 \[
  C_0=cg^{2r}/2,\qquad C_2=\tfrac32 c^3 g^{6r+2}H_r^{(2)}.
 \]
-[The check](../spectral/checks/check_slope_expansion.py) integrates the oriented expression symbolically for $1\le r\le7$. For a nonconstant example it uses $G^{-1}=1+0.24\cos(2\pi x)$. The kernel products at zero are compared before averaging with a Cauchy coefficient extraction from the periodic transfer projection. The transfer is computed in the jets $L_j u$ and uses no Green kernel splitting. The normalization in the script divides $C_j$ by $c^{j+1}$ and the displayed signs include $(-1)^j$.
+[The check](../python/check_slope_expansion.py) integrates the oriented expression symbolically for $1\le r\le7$. For a nonconstant example it uses $G^{-1}=1+0.24\cos(2\pi x)$. The kernel products at zero are compared before averaging with a Cauchy coefficient extraction from the periodic transfer projection. The transfer is computed in the jets $L_j u$ and uses no Green kernel splitting. The normalization in the script divides $C_j$ by $c^{j+1}$ and the displayed signs include $(-1)^j$.
 
 ## Comparison for every coefficient · proposed extension
 
@@ -70,4 +70,4 @@ Integration by parts and the sine product identity give for $\xi>0$
 \]
 The interchange is justified by $|\sin(ut)|/u\le t$ and exponential decay in $t$. Consequently the covariance of the stationary observable $G^N$ integrated against $k$ is nonnegative. Indeed integrate the quadratic form of convolution by $k$ on the centered path restricted to $[0,T]$, take expectations and divide by $T$. Plancherel gives nonnegativity, and dominated convergence removes the factor $(1-|t|/T)_+$. Apply this in the cycle formula for $j=1$.
 
-The [symbolic check](../spectral/checks/check_slope_expansion.py) verifies the product identity through $r=7$. No analogous higher-cycle correlation inequality is assumed.
+The [symbolic check](../python/check_slope_expansion.py) verifies the product identity through $r=7$. No analogous higher-cycle correlation inequality is assumed.

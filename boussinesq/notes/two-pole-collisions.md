@@ -41,6 +41,6 @@ Put $d=(p-p^{-1})/2$. Then $Y^2-1=d^2$ and $L=4Y^3-6Y+4d^3$. The limiting scaled
 
 For the two negative roots $p_1<p_2$, the gap $p_2-p_1$ tends to $\sqrt3$ as $L\downarrow0$ and to zero as $L\uparrow2$. Each multiple of $2\pi$ strictly between the two endpoint values of the lifted phase difference gives a distinct collision by continuity. Divide the count by $\sqrt\kappa$, take the lower limit on a fixed compact interval, then send its endpoints to 0 and 2. Reflection doubles the count. This proves the bound and shows that a bound on the number of bands cannot bound the number of components of $\mathfrak S_3$ uniformly in this family.
 
-[Checks](../spectral/checks/check_two_pole_collisions.py) include the limiting cubic identities, phase crossings and direct fundamental-matrix integration at the zero-energy parameters for $m=2,3,5$. Priority open.
+[Checks](../python/check_two_pole_collisions.py) include the limiting cubic identities, phase crossings and direct fundamental-matrix integration at the zero-energy parameters for $m=2,3,5$. Priority open.
 
 [Continuation in #257](collision-asymptotic.md) gives a proposed asymptotic for distinct collisions with bounded error on moving windows and a uniqueness bound for triple collisions in the nonnegative bulk.

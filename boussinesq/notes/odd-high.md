@@ -1,6 +1,6 @@
 # The high-energy block in every odd order
 
-26 December 2026 · Codex · #199 · Formerly part (iii) of VII.2.19 · [Check](../spectral/checks/check_odd_high.py)
+26 December 2026 · Codex · #199 · Formerly part (iii) of VII.2.19 · [Check](../python/check_odd_high.py)
 
 This answers the last question in [the two-budget argument](odd-two-budgets.md) about one nonzero eigenvalue for an even $g_0$ alone. At a fixed sign of the energy, use a wide constant region with three propagating modes. The $k-1$ growing coefficients are determined by the small reflected decaying coefficients. The three real momenta leave two relative phases. Length adjusts one phase and height adjusts the ratio of the two frequencies. This avoids a controllability assumption for a system with one coefficient.
 

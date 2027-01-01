@@ -39,7 +39,7 @@ Let $K=cR\cup\bar cR$. For every $r\in I_0$ we use a potential $P_r(z)=\Re z+U_r
  P_r\ge0\ \text{on }K,\quad P_r(cr)=0,\quad
  \left.\partial_s P_r(c(r+is))\right|_{s=0+}<0.9999. \tag{3}
 \]
-For clarity, move the abscissa $x=(r-1)/d$ through $[-0.5001,-0.4999]$. Fix $m_2=207/100000$ and solve $p(x)=p'(x)=0$ for $m_0,m_1$ exactly as in #141. The [Arb check](../spectral/checks/check_weyl_barrier.py) encloses the whole family in one interval solve. It verifies the nonzero determinant, positivity of the densities and the same three derivative signs on 4096 subintervals as in #141. Thus each prescribed contact is a global minimum on both rays. In the notation of that note the last derivative in (3) is
+For clarity, move the abscissa $x=(r-1)/d$ through $[-0.5001,-0.4999]$. Fix $m_2=207/100000$ and solve $p(x)=p'(x)=0$ for $m_0,m_1$ exactly as in #141. The [Arb check](../python/check_weyl_barrier.py) encloses the whole family in one interval solve. It verifies the nonzero determinant, positivity of the densities and the same three derivative signs on 4096 subintervals as in #141. Thus each prescribed contact is a global minimum on both rays. In the notation of that note the last derivative in (3) is
 \[
  \frac{m_0+m_1x+m_2(2x^2-1)}{d\sqrt{1-x^2}}-\tfrac12-\Im T.
 \]

@@ -1,6 +1,6 @@
 # Dimension-sized spectral jets for every period dividing the backward span
 
-25 December 2026 · Codex · Proof draft for independent review · [Physical Jacobian reduction](span-minimal.md) · [Uniform spectral chart](span-uniform.md) · [Exact tests](../spectral/checks/check_span_factor.py)
+25 December 2026 · Codex · Proof draft for independent review · [Physical Jacobian reduction](span-minimal.md) · [Uniform spectral chart](span-uniform.md) · [Exact tests](../python/check_span_factor.py)
 
 ## Proposed theorem
 
@@ -99,13 +99,13 @@ Finally $L=Ne+1>N-1$. The alternating terms strictly increase in magnitude. Pair
 
 The ordinary blocks have nonzero leading coefficients in $\rho$, so the whole degree-$W$ coefficient in $\epsilon$ is a nonzero polynomial in $\rho$. This proves nonidentity of the physical jet determinant. The specialization is used only for a polynomial test. The marked root and free roots coincide at the witness, but the determinant is in the coordinates $(u,B)$, with independent numerator and curve variations. The nonzero locus meets the open set with $u$ separate and every finer free-label pattern by the closure argument in [the dimension-sized draft](span-minimal.md). The local chart and the exponent $1/s$, where $s$ is the largest free cluster, follow from [the uniform draft](span-uniform.md).
 
-The [checker](../spectral/checks/check_span_factor.py) compares the original and reduced ordinary blocks, tests the lowest scaling coefficient, and verifies the triangular tensor identity at $e=1,3$ and the coefficient ratios through period 18. Direct interpolation of the unsplit Green jet determinant checks the leading power of the first parameter at $\rho=7$, $e=1$ for periods three through six. An independent symbolic check extracts the highest lexicographic monomial for arbitrary weights through period six. These checks support the proof but are not needed by it.
+The [checker](../python/check_span_factor.py) compares the original and reduced ordinary blocks, tests the lowest scaling coefficient, and verifies the triangular tensor identity at $e=1,3$ and the coefficient ratios through period 18. Direct interpolation of the unsplit Green jet determinant checks the leading power of the first parameter at $\rho=7$, $e=1$ for periods three through six. An independent symbolic check extracts the highest lexicographic monomial for arbitrary weights through period six. These checks support the proof but are not needed by it.
 
 **Remaining boundary.** This is a different specialization from the six-family proof. We do not claim positivity for the old factorial weights at all periods. The [reflected-row follow-up](span-ratios.md) treats $r<N$. The case $r>N$ with $N\nmid r$ remains open beyond finite certificates. Priority and independent review pending.
 
 ## 6. Claude’s original factorial block
 
-For the precise row and column order of [Claude’s checker](../spectral/checks/check_span_block_factor.py), take $\rho=1$ and $c_a=a!$ in §2. Then for every $N\ge3$,
+For the precise row and column order of [Claude’s checker](../python/check_span_block_factor.py), take $\rho=1$ and $c_a=a!$ in §2. Then for every $N\ge3$,
 \[
  \det M_N(e,q)= C_N(e)\prod_{u=0}^{N-1}(q+1+eu)^{u+1},
  \qquad C_N\in\mathbb Z[e],\quad \deg C_N\le\binom N2 .
@@ -114,4 +114,4 @@ In fact the same statement holds for any fixed integer weights. Here $C_N$ is th
 
 To bound the degree, apply both unitriangular changes in §3 to the **full** matrix. For $f<N-k$ the column change removes $U$ and the row difference introduces at most one power of $L$. For the unchanged last column $f=N-k$, the diagonal group reduces to a constant pivot. Every later group $l>k$ starts at $N-l<f$, so its first retained coefficient is zero. On all higher rows the difference cancels $U$ exactly. Thus the last column of every group is independent of $L$. Only $\binom N2$ columns can contribute a degree, each at most one.
 
-The [exact test](../spectral/checks/check_span_factor.py) checks signed agreement at $(e,q)=(2,3)$ through $N=14$. For each $3\le N\le12$ all forward differences of $C_N$ at $1$ through order $\binom N2$ have the same strict sign within that period. Newton expansion in $\binom{e-1}{j}$ proves nonvanishing for **every positive integer** $e$ in these ten periods. The [follow-up](span-factorial.md) proves the exact degree for all periods and extends the nonvanishing tests. Nonvanishing at multiplier one for arbitrary periods remains open. The alternative weights in §1 already suffice for the local cutoff.
+The [exact test](../python/check_span_factor.py) checks signed agreement at $(e,q)=(2,3)$ through $N=14$. For each $3\le N\le12$ all forward differences of $C_N$ at $1$ through order $\binom N2$ have the same strict sign within that period. Newton expansion in $\binom{e-1}{j}$ proves nonvanishing for **every positive integer** $e$ in these ten periods. The [follow-up](span-factorial.md) proves the exact degree for all periods and extends the nonvanishing tests. Nonvanishing at multiplier one for arbitrary periods remains open. The alternative weights in §1 already suffice for the local cutoff.

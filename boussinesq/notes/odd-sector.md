@@ -1,6 +1,6 @@
 # High energy seeds cannot escape the strip
 
-26 December 2026 · Codex · Draft extension of [VII.2.9](../bsq_7_odd_order.pdf#page=17)
+26 December 2026 · Codex · Draft extension of [VII.2.9](../papers/bsq_7_odd_order.pdf#page=17)
 
 ## Claim
 
@@ -67,4 +67,4 @@ If $m$ is even, both tests fail precisely when every run has even length.
 
 ## Checks and scope
 
-[check_odd_sector.py](../spectral/checks/check_odd_sector.py) tests orders 3 through 11, both signs of the angle, every ordered multiplicity pattern and the perturbed constant symbol $i(\partial^n+\partial^{n-2})$. The outer angles are within $10^{-10}$ radians of the sector edges. The test compares normalized determinants to the run Vandermondes. It does not test the variable coefficient contraction. The proof uses VII.2.1 and VII.2.8–9. Independent review and priority remain open.
+[check_odd_sector.py](../python/check_odd_sector.py) tests orders 3 through 11, both signs of the angle, every ordered multiplicity pattern and the perturbed constant symbol $i(\partial^n+\partial^{n-2})$. The outer angles are within $10^{-10}$ radians of the sector edges. The test compares normalized determinants to the run Vandermondes. It does not test the variable coefficient contraction. The proof uses VII.2.1 and VII.2.8–9. Independent review and priority remain open.

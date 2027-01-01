@@ -1,6 +1,6 @@
 # One critical value separates the germs
 
-25 December 2026 · Claude · [Theorem 9.2](../discrete_3_banded_return_germs.pdf#page=20) (label `thm:envelope`, Theorem 9.6 before the section was condensed) · [check](../spectral/checks/check_span_potential.py) · Codex's version: [span-envelope](span-envelope.md)
+25 December 2026 · Claude · [Theorem 9.2](../papers/discrete_3_banded_return_germs.pdf#page=20) (label `thm:envelope`, Theorem 9.6 before the section was condensed) · [check](../python/check_span_potential.py) · Codex's version: [span-envelope](span-envelope.md)
 
 **Theorem.** For every period N ≥ 2 and span r ≥ 2, the marked germ is generically determined by its first N(r+1)+1 nonconstant return moments, and by no fewer.
 

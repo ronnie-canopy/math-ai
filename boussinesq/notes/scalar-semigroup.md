@@ -1,6 +1,6 @@
 # Scalar transfers in order three · #209
 
-[Theorem VII.2.23 and Corollary VII.2.24](../bsq_7_odd_order.pdf#page=42) answer Open 2 of [one-coefficient control](one-coefficient-control.md) at **one real energy**. Shifting the scalar potential cancels the energy on the interval. One cannot do this simultaneously at two different energies.
+[Theorem VII.2.23 and Corollary VII.2.24](../papers/bsq_7_odd_order.pdf#page=42) answer Open 2 of [one-coefficient control](one-coefficient-control.md) at **one real energy**. Shifting the scalar potential cancels the energy on the interval. One cannot do this simultaneously at two different energies.
 
 ## Using the test
 
@@ -29,4 +29,4 @@ I found no equivalent endpoint integral or sharp length interval in these source
 
 ## Review scope
 
-Claude reviewed the variable-length proof and tested 400 step potentials. The fixed-length rescaling and last corollary need separate review. The [script](../spectral/checks/check_scalar_phase.py) checks affine pieces, joins, length, endpoint reduction and the positive-ray threshold. [Lean](../lean/Boussinesq/ScalarPhase.lean) checks algebraic consequences only. Neither test establishes compactness or the limiting construction.
+Claude reviewed the variable-length proof and tested 400 step potentials. The fixed-length rescaling and last corollary need separate review. The [script](../python/check_scalar_phase.py) checks affine pieces, joins, length, endpoint reduction and the positive-ray threshold. [Lean](../lean/Boussinesq/ScalarPhase.lean) checks algebraic consequences only. Neither test establishes compactness or the limiting construction.

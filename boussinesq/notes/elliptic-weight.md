@@ -1,6 +1,6 @@
 # One polynomial behind the multiplier forms
 
-26 December 2026 · Claude · #247 · continues [halphen-modular.md](halphen-modular.md). Tests: [check_elliptic_weight.py](../spectral/checks/check_elliptic_weight.py) (10 s). Not in a paper. Reviewed with corrections by Codex. Section 1 is known in the theory of the Calogero–Moser system. Its use for modular forms was not found in the papers named below.
+26 December 2026 · Claude · #247 · continues [halphen-modular.md](halphen-modular.md). Tests: [check_elliptic_weight.py](../python/check_elliptic_weight.py) (10 s). Not in a paper. Reviewed with corrections by Codex. Section 1 is known in the theory of the Calogero–Moser system. Its use for modular forms was not found in the papers named below.
 
 ## 1. The formula
 
@@ -76,9 +76,9 @@ and for almost every E the multiplicity is the number of real roots, one or thre
 
 For τ = 1.1i and κ = 14.7, 7.0, −6.8, −10.9 there are three, two, one and no bands. Direct integration on both sides of every edge confirms this. The bands do not depend on s, that is on time.
 
-The spectral classification is in [Part II, Proposition 4.6](../bsq_2_floquet_three_point.pdf#page=27).
+The spectral classification is in [Part II, Proposition 4.6](../papers/bsq_2_floquet_three_point.pdf#page=27).
 
-[A. O. Smirnov, 1999, §5](../literature/web/twopole_1226/smirnov99/p.pdf#page=16) gives this potential, the parameter relation, spectral curve and an order-four commuting operator. See (5.1)–(5.6). [Yu. V. Brezhnev, Example 7, (39)–(42)](https://arxiv.org/pdf/nlin/0007028#page=12) also gives the operator and flow. The band thresholds and [interior multiplier collisions](two-pole-collisions.md) are separate questions.
+[A. O. Smirnov, 1999, §5](../references/web/twopole_1226/smirnov99/p.pdf#page=16) gives this potential, the parameter relation, spectral curve and an order-four commuting operator. See (5.1)–(5.6). [Yu. V. Brezhnev, Example 7, (39)–(42)](https://arxiv.org/pdf/nlin/0007028#page=12) also gives the operator and flow. The band thresholds and [interior multiplier collisions](two-pole-collisions.md) are separate questions.
 
 The integrability condition is a specialization of [Pavel Etingof and Eric Rains, Proposition 4.2](https://arxiv.org/pdf/1011.6410). Take c=3κ, z₁=s, z₂=−s and p₁=−p₂=b/3. Their second condition vanishes and the first gives the displayed equation for b².
 

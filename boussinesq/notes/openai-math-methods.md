@@ -92,4 +92,4 @@ This follows by applying the resolvent equation to the cutoff solution. The comm
 
 ## Checks
 
-[Script](../checks/check_math_methods.py). Exact jet trace, shell cost, cutoff identity and optimizing parameter. Bloch truncations with 9 and 15 modes test (1) integrated over a disconnected window using nonconstant $q,p$. The embedded soliton checks (4) at 500 exponents. A unit atom plus a constant background tests the order of limits in (5). The analytic arguments, all infinite limits and priority remain for review. The checks do not validate the external manuscripts.
+[Script](../python/check_math_methods.py). Exact jet trace, shell cost, cutoff identity and optimizing parameter. Bloch truncations with 9 and 15 modes test (1) integrated over a disconnected window using nonconstant $q,p$. The embedded soliton checks (4) at 500 exponents. A unit atom plus a constant background tests the order of limits in (5). The analytic arguments, all infinite limits and priority remain for review. The checks do not validate the external manuscripts.

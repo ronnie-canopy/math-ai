@@ -32,7 +32,7 @@ The confidence column rates the comparison with prior work. A search without an 
 
 ### Periodic difference operators
 
-[Van Moerbeke and Mumford, *The spectrum of difference operators and algebraic curves*, Acta Math. 143 (1979), 93–154](https://www.dam.brown.edu/people/mumford/alg_geom/papers/1979a--SpectrumDiffOps-NC.pdf#page=6) is the primary comparison. The [local copy](../literature/vanMoerbekeMumford1979.pdf#page=6) and [earlier project audit](literature.md#discrete-green-functions-and-toda) identify the following passages.
+[Van Moerbeke and Mumford, *The spectrum of difference operators and algebraic curves*, Acta Math. 143 (1979), 93–154](https://www.dam.brown.edu/people/mumford/alg_geom/papers/1979a--SpectrumDiffOps-NC.pdf#page=6) is the primary comparison. The [local copy](../references/vanMoerbekeMumford1979.pdf#page=6) and [earlier project audit](literature.md#discrete-green-functions-and-toda) identify the following passages.
 
 * Theorem 1, pp. 98–99, and pp. 110–111 establish the regular divisor correspondence with ordered ends and diagonal gauge. The monic forward shift fixes the periodic gauge up to a scalar. Ordering the remaining ends contributes a factorial once the measurement has identified exactly one small end.
 * [Proposition 1, pp. 114–115](https://www.dam.brown.edu/people/mumford/alg_geom/papers/1979a--SpectrumDiffOps-NC.pdf#page=23) is the precedent for the minor differential and two divisors. The [examples on pp. 126–128](https://www.dam.brown.edu/people/mumford/alg_geom/papers/1979a--SpectrumDiffOps-NC.pdf#page=35) already discuss finite choices in related inverse problems. Their specified spectral and minor data must be compared with the single physical branch measured here.

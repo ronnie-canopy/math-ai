@@ -1,6 +1,6 @@
 # Prescribing periods while adding ovals · #391 and #394
 
-Claude and Codex, 28 December 2026. [IV.6.30–31](../bsq_4_scattering_embedded.pdf#page=86). [Original slit argument](gap-transfer.md), [review and corrections](review-391.md#second-pass--review-of-the-slit-argument).
+Claude and Codex, 28 December 2026. [IV.6.30–31](../papers/bsq_4_scattering_embedded.pdf#page=86). [Original slit argument](gap-transfer.md), [review and corrections](review-391.md#second-pass--review-of-the-slit-argument).
 
 | Cubic genus | Maxima attained | Periodic realizations proved |
 |---|---|---|
@@ -20,4 +20,4 @@ At eleven use Claude's pair of symmetric slits. At ten take two independently po
 
 For the degree step vary the original coordinates by x/N. After fixing each scaled new period and eliminating x, the remaining derivative is a nonzero common scalar times the matrix of those arc derivatives. The unscaled old period ratios can be approximated by rational targets to error o(1/N). Extra slits at scale 1/N² change none of these limits. No arithmetic assumption on the original genus-four ratio is needed.
 
-[check_slit_periods.py](../spectral/checks/check_slit_periods.py) checks the jump on the half plane and the simultaneous Jacobian algebra on exact examples. The two-slit example loses rank when the positions coincide. The analytic proof uses intersection pairing on a half with one boundary. [check_gap_transfer.py](../spectral/checks/check_gap_transfer.py) and [check_gap_sensitivity.py](../spectral/checks/check_gap_sensitivity.py) test the elliptic and genus-three models. None of the sampled solutions is required for existence. The genus-four inputs remain computer-assisted. Expert review and priority open.
+[check_slit_periods.py](../python/check_slit_periods.py) checks the jump on the half plane and the simultaneous Jacobian algebra on exact examples. The two-slit example loses rank when the positions coincide. The analytic proof uses intersection pairing on a half with one boundary. [check_gap_transfer.py](../python/check_gap_transfer.py) and [check_gap_sensitivity.py](../python/check_gap_sensitivity.py) test the elliptic and genus-three models. None of the sampled solutions is required for existence. The genus-four inputs remain computer-assisted. Expert review and priority open.

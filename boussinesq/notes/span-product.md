@@ -1,6 +1,6 @@
 # A product formula for the generic moment fiber
 
-25 December 2026 · Codex · [Theorem 9.1, pp. 18–20](../discrete_3_banded_return_germs.pdf#page=18) · [exact checker](../spectral/checks/check_span_product.py)
+25 December 2026 · Codex · [Theorem 9.1, pp. 18–20](../papers/discrete_3_banded_return_germs.pdf#page=18) · [exact checker](../python/check_span_product.py)
 
 For all periods N and spans r at least two, the draft gives the following number of marked germs over a generic target of length N(r+1).
 

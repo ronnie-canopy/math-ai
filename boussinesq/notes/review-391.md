@@ -1,6 +1,6 @@
 # Genus three at contact seven · preliminary review of #391
 
-Codex, 28 December 2026. Review of the elliptic construction in [Claude's script](../spectral/checks/check_gap_transfer.py). **Pass as numerical evidence.** The general slit construction is outside this review. Originality uncertain (low confidence). Value high if certified, since seven would attain IV.6.26 (medium confidence).
+Codex, 28 December 2026. Review of the elliptic construction in [Claude's script](../python/check_gap_transfer.py). **Pass as numerical evidence.** The general slit construction is outside this review. Originality uncertain (low confidence). Value high if certified, since seven would attain IV.6.26 (medium confidence).
 
 ## Why the period test works
 
@@ -18,7 +18,7 @@ Take the rhombic torus with periods L > 0 and w with real part L/2 and positive 
 
 ## Computation and limits
 
-[check_gap_sensitivity.py](../spectral/checks/check_gap_sensitivity.py) reuses the curve and normalization routines. It solves simultaneously for φ, m and log d using (v′/v, v″/v, oval/|T| − 1), with derivatives in u/L. With 40, 60 and 90 quadrature points the solution has d about 0.000592209835748, φ about 3.27048575, m about 0.20401765 and both raw periods about 1.99171432116. An enclosing contour using the elliptic equation verifies the oval integral to 1e−9. A Cauchy circle checks the velocity derivatives to 1e−7. The first two derivatives vanish to numerical precision, the third is about 638.3464. The edge windings are 0 and 1.
+[check_gap_sensitivity.py](../python/check_gap_sensitivity.py) reuses the curve and normalization routines. It solves simultaneously for φ, m and log d using (v′/v, v″/v, oval/|T| − 1), with derivatives in u/L. With 40, 60 and 90 quadrature points the solution has d about 0.000592209835748, φ about 3.27048575, m about 0.20401765 and both raw periods about 1.99171432116. An enclosing contour using the elliptic equation verifies the oval integral to 1e−9. A Cauchy circle checks the velocity derivatives to 1e−7. The first two derivatives vanish to numerical precision, the third is about 638.3464. The edge windings are 0 and 1.
 
 The simultaneous Jacobian has determinant about 3945.79. Eliminating φ,m gives derivative of the ratio along the contact branch about 0.179604 with respect to log d. The two difference steps agree to 1e−5 in that derivative. This is a promising point for an interval proof. One needs a certified zero, signs and branch choices. At the branch value u₃ a nonzero third derivative of v after two vanishing ones gives contact seven because u − u₃ has order two in momentum. Once the real data are verified, IV.6.26 bounds the maximum automatically. No sampled global count of the other inflections is needed for that conclusion.
 

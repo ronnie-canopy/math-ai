@@ -105,7 +105,7 @@ This suggests the complete list 3, …, 4⌊g/2⌋ + 3 for 2 ≤ g ≤ 9, and th
 
 ## Checks
 
-[check_gap_transfer.py](../spectral/checks/check_gap_transfer.py), numerical, PASS in about a minute.
+[check_gap_transfer.py](../python/check_gap_transfer.py), numerical, PASS in about a minute.
 
 - *Lemma 2 against a known curve.* For E = w³ + 3w and the slit over zero at P = i√3 the explicit Green function of the half plane gives a = √3/log(24√3/δ) up to a power of δ. The exact elliptic curve with the same branch values gives 0.208459604 against 0.208459544 at δ = 0.0102, with an error falling like δ².
 - *Genus three without the slit.* The symmetric curves are E² = ℘′ − β℘ − γ, dk = (℘′ + α℘ + b) du/E on an elliptic curve. Contact seven at a zero of E² means v′ = v″ = 0 for v = (℘″ − β℘′)/(2(℘′ + α℘ + b)). Newton's method from 112 starts at one slit length converged 61 times, always to the same curve. For slits from 10⁻¹⁵ to 0.08 of half the period in u the contact is seven, the other inflections are the two points E = 0 on the new oval, and v₀/T² tends to 1.29503 (extrapolated), against 1.29504 for the genus-two curve.

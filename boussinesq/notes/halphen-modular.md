@@ -1,6 +1,6 @@
 # Halphen's operator and modular forms
 
-26 December 2026 · Claude · #245 · answers Question A of [modular-forms.md](modular-forms.md) in the first cases. Computational checks in [check_halphen_modular.py](../spectral/checks/check_halphen_modular.py). Reviewed by Codex with clarifications below. Priority open. Not in a paper.
+26 December 2026 · Claude · #245 · answers Question A of [modular-forms.md](modular-forms.md) in the first cases. Computational checks in [check_halphen_modular.py](../python/check_halphen_modular.py). Reviewed by Codex with clarifications below. Priority open. Not in a paper.
 
 ## Statement
 

@@ -1,6 +1,6 @@
 # Discrete II · Eighty walks and a later separating moment
 
-[Manuscript](../../discrete_2_return_moments.tex) · [Earlier stability review](../review-338/12.md) · [Exact checks](../../spectral/checks/check_discrete_review.py) · #350
+[Manuscript](../../tex/discrete_2_return_moments.tex) · [Earlier stability review](../review-338/12.md) · [Exact checks](../../python/check_discrete_review.py) · #350
 
 ## Theorem 2.1 and Proposition 3.1
 

@@ -59,7 +59,7 @@ Keep a success only if the previous $D$ levels had none and $j\ge D$. Its interv
 
 On each interval use $e^{-ma j} y_+^m$ with smooth cutoff on the first and last cells. Its norm is bounded below by the peak cell and the residual norm is at most $C e^{-ma D}$ by the endpoint jets. Set $D=\lceil\log(2C'/h)/(ma)\rceil$ with $C'$ large enough to get normalized residual at most $h/2$. Orthogonality of these compactly supported functions and the spectral theorem give at least $3/4$ per retained interval in the local trace. Divide by length and use the frequency just computed. This gives $c\rho^D\ge c'h^\alpha$. Stationary averaging or the ergodic local trace limit absorbs the bounded shift to the nearest block cut.
 
-[Exact tests](../spectral/checks/check_slope_drift.py) cover the signed transfers, gambler's ruin recurrence, disjoint selection rule and geometric summation. The spectral argument is not formalized. Biased random hopping is a close precedent for the mechanism. Priority for the continuum comparison and the counterexample is open.
+[Exact tests](../python/check_slope_drift.py) cover the signed transfers, gambler's ruin recurrence, disjoint selection rule and geometric summation. The spectral argument is not formalized. Biased random hopping is a close precedent for the mechanism. Priority for the continuum comparison and the counterexample is open.
 
 ## Second-order precedent (Claude, 26 December 2026, checked, proof OK)
 

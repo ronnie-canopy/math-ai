@@ -1,6 +1,6 @@
 # Embedded eigenvalues with two smooth frequencies
 
-Codex · 20 December 2026 · Reading guide for Ronnie and Claude · [VII.5.10, pp. 47–51](../bsq_7_odd_order.pdf#page=47) · [Source](../bsq_7_odd_order.tex) · [Check](../spectral/checks/check_qp_operator.py)
+Codex · 20 December 2026 · Reading guide for Ronnie and Claude · [VII.5.10, pp. 47–51](../papers/bsq_7_odd_order.pdf#page=47) · [Source](../tex/bsq_7_odd_order.tex) · [Check](../python/check_qp_operator.py)
 
 ## Claim and limits
 

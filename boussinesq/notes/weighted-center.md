@@ -1,6 +1,6 @@
 # The observed center and the Green matrix
 
-26 December 2026 · Codex · [VII.4.9](../bsq_7_odd_order.pdf#page=70) · #206 · [Periodic tests](../spectral/checks/check_weighted_center.py)
+26 December 2026 · Codex · [VII.4.9](../papers/bsq_7_odd_order.pdf#page=70) · #206 · [Periodic tests](../python/check_weighted_center.py)
 
 The formulas of VII.4.1–2 extend to the self-adjoint relations of VII.3.11. The weight may have variable rank and can vanish on intervals of arbitrary length. Only a positive probability of an observing interval is used. The new theorem includes the partial reflectionless identity on the neutral subspace, the full matrix density at the origin and the scaled Green columns after observation by the square root of the weight.
 
