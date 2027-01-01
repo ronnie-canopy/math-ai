@@ -3342,3 +3342,15 @@ Continued the gap lead. Read Rakhmanov's source directly, including the gap prec
 ## 31 December 2026 · Codex · #430–432
 
 Rechecked #429 and clarified the exit and boundary distribution arguments. Added christoffel-gap-real.md. The proposed interval count compares both endpoint angles at once and gives a sharp linear radius with a Chebyshev–Lobatto equality family. It supplies the lower estimate for real kernels after #429. A continuous version gives a shorter argument for #424. Updated check_christoffel_gap.py, README, checks and literature. All six Christoffel checks passed, and the gap script passed again with the additional canonical and Bessel tests. Ruff passed. These are candidate proofs awaiting independent review.
+
+## 1 January 2027 · Codex · Christoffel III, Section 6
+
+Ronnie asked to “pursue those in the planned order”, including review of the finite Jacobi argument and its application to Christoffel III. Following Claude's review #433 of the notes, added Lemma 6.1 (lem:countarea) and Theorem 6.2 (thm:anyscale) without renumbering earlier results. The sharp interval count recovers the kernel lower bound after the upper estimate has supplied a positive count. The proof allows arbitrary diverging scales and zero limits. Extended check_christoffel_gap.py with the two-step equality example and scalar growth tests. See #435 for review scope and remaining work.
+
+## 1 January 2027 · Codex · #436
+
+Ronnie asked to “continue more of the same”. In Christoffel III I pursued the equality case of the interval count in Section 6. Theorem 6.3 (thm:countstability) gives the exact alternating projections and a sharp stability estimate for a fixed number of hits. Added rotating and exact alternating examples to check_christoffel_gap.py. See #436 for the estimates, numerical checks and open questions. Earlier results retain their numbers.
+
+## 1 January 2027 · Codex · #437 and #438
+
+Ronnie asked to “referee and research”. Rechecked the sharp order in Christoffel III and strengthened Theorem 6.3 (thm:countstability) to an optimal leading constant for every fixed count. Saved the earlier sharpness argument in draft-history.md. The new example weights both sides of every switch. Two quadrature meshes tested four counts at four scales in check_christoffel_gap.py. The old independent endpoint integrations remain. See #437 for the numerical convergence caveat. Also reviewed Claude's Christoffel I Proposition 4.2 (iii) in #438.

@@ -13,10 +13,10 @@
 \DeclareMathOperator{\im}{Im}
 \title[Eigenvalue counts and Christoffel functions]{Eigenvalue counts and Christoffel functions for canonical systems}
 \author{Ronnie Dickson}
-\date{Draft for review, December 2026}
+\date{Draft for review, January 2027}
 \begin{document}
 \begin{abstract}
-For a half-line canonical system we compare the eigenvalue counts per unit length with the size of the Christoffel function. We assume a bound on the mean size of the coefficients and a lower bound on the determinant of the zero-energy Gram matrix on a family of disjoint intervals. On an open interval where the logarithm of the spectral density is locally integrable, convergence of the counts along a sequence of lengths implies a pointwise formula for the Christoffel function along the same sequence. Conversely, convergence of the normalized Christoffel functions on a set of admissible points accumulating inside the interval determines the limiting counts on the whole line. For Dirac and Schr\"odinger operators a bound on the mean absolute potential suffices for both coefficient conditions.
+For a half-line canonical system we compare the eigenvalue counts per unit length with the size of the Christoffel function. We assume a bound on the mean size of the coefficients and a lower bound on the determinant of the zero-energy Gram matrix on a family of disjoint intervals. On an open interval where the logarithm of the spectral density is locally integrable, convergence of the counts along a sequence of lengths implies a pointwise formula for the Christoffel function along the same sequence. Conversely, convergence of the normalized Christoffel functions on a set of admissible points accumulating inside the interval determines the limiting counts on the whole line. For Dirac and Schr\"odinger operators a bound on the mean absolute potential suffices for both coefficient conditions. We also give a sharp interval count and use it to extend the equivalence to arbitrary diverging scales for limit point systems without either coefficient bound.
 \end{abstract}
 \maketitle
 
@@ -89,6 +89,8 @@ For such regular potentials Eichinger \cite[Theorem~1.1]{E} proved that $L\lambd
 For Dirac operators Eichinger, Gwaltney and Luki\'c \cite[Theorems 1.15 and 5.3]{EGL} relate regularity to convergence of the counts to the Martin measure and study compactness of logarithms of solutions. Gubkin \cite[Theorem 2]{G} proves an almost everywhere mean square limit for Krein systems under a global Szeg\H{o} condition. Eichinger, Luki\'c and Simanek \cite[Theorem 1.9]{ELS} determine the local kernel on the scale given by $k_L(x)$ itself. Our problem is to find that scale in units of $L$ for an arbitrary limiting count measure.
 
 We use the comparison at height $a/L$ from \cite[Proposition 2.3]{D}. We give the details here, using a rectangle for the upper bound. The lower bound comes from pairing the first column with the Weyl solution on the intervals in \eqref{eq:blocks}. To pass from counts to growth we normalize the endpoint logarithm by a constant that may depend on $L$. This avoids estimates on the final unit interval and on the tails of the count measures. Section~\ref{sec:examples} proves Corollary~\ref{cor:operators} and gives two examples. Proposition~\ref{prop:spikes} treats a potential whose integrals over unit intervals are unbounded.
+
+Section~\ref{sec:anyscale} treats a general limit point system. Lemma~\ref{lem:countarea} bounds the number of eigenvalues in an interval by comparing the angles at its two ends. Theorem~\ref{thm:anyscale} uses this count to remove the two coefficient conditions when the normalization is allowed to vary. Theorem~\ref{thm:countstability} characterizes equality in the interval count and determines the best leading constant for stability at each fixed count.
 
 \begin{status}
 Theorem 1.1 and Corollary 1.2. Codex, 31 December 2026, from notes/christoffel-endpoints.md section 18. Passed by Claude in issues 421 and 422. The regular case in Corollary 1.2 and its proof are from the former Section 5 of Christoffel II (Claude, passed by Codex in 416), and the script check\_christoffel\_local.py tests its formulas. Script check\_christoffel\_dirac.py tests special cases. No numerical verification of limiting arguments. Priority open. See notes/literature.md, canonical systems and Dirac counts.
@@ -312,8 +314,176 @@ Take $A=a(t)I$, $B=0$ with $a$ alternately 1 and 3 on consecutive intervals of l
 Proposition 5.1 and the alternating example. Script check\_christoffel\_dirac.py compares the two systems and the angle on the first three intervals at two frequencies, and checks eight alternating lengths with 160-bit count arithmetic. The spectral limits are analytic. No claim of novelty for either construction.
 \end{status}
 
+\section{Counts at an arbitrary scale}\label{sec:anyscale}
+We now drop both \eqref{eq:budget} and \eqref{eq:blocks}. Keep the locally integrable coefficients of Section 1 and assume the limit point condition \cite[(1.21)]{ELS}. Write $N_L=L\sigma_L$ for the unnormalized counting measure, $G(z)=G_{[0,L]}(z)$ and $D_L(z)=\sqrt{\det G(z)}$.
+
+\begin{lemma}\label{lem:countarea}
+Suppose $G(x)>0$ at a real $x$. For $h,y>0$ and $n=N_L([x-h,x+h])$,
+\begin{equation}\label{eq:countarea}
+ n-1\le hD_L(x)\le hD_L(x+iy),\qquad
+ k_L(x+iy)\ge\frac{y(n-1)_+^2}{h^2\im m(x+iy)} .
+\end{equation}
+The coefficient one in the first inequality is sharp.
+\end{lemma}
+\begin{proof}
+Take $S=\sqrt{D_L(x)}G(x)^{-1/2}$ and write
+$v(s,x+\lambda)=T(s,x)S X(s,\lambda)$. Then
+\[
+ X'=\lambda j H X,\qquad H=S^tT(s,x)^t A(s)T(s,x)S,\qquad
+ \int_0^L H=D_L(x)I .
+\]
+Both boundary lines are independent of $\lambda$. The lifted angle $\theta$ of $X$ starts at a fixed value and satisfies $\theta'=\lambda e^t H e$, $e=X/|X|$. Its terminal value increases strictly in $\lambda$, since
+$|X(L)|^2\partial_\lambda\theta(L)=\int_0^L X^t H X>0$ by differentiation. Zero energy would force a constant vector in the kernel of $\int H$.
+
+Compare both endpoints at once. For $q(s)=\theta(s,h)-\theta(s,-h)$ we have $q(0)=0$ and $q(L)\ge(n-1)\pi$. The sum of the two projections $ee^t$ has eigenvalues $1\pm|\cos q|$. Hence $0\le q'\le h(1+|\cos q|)\operatorname{tr}H$. Since $\int_0^\pi(1+|\cos u|)^{-1}\,du=2$, integration gives $2(n-1)\le 2hD_L(x)$. On two successive unit intervals take $A=e_1e_1^t,e_2e_2^t$ respectively, $B=0$. Then $G(0)=I$ and $v_1(2,z)=1-z^2$, giving equality at $x=0,h=1$.
+
+Let $r_\alpha(s)$ be the rows of $A(s)^{1/2}$. Expanding the determinant and using $\det T(s,z)=1$ gives
+\[
+ D_L(z)^2=\sum_{\alpha,\beta=1}^2\int_{0<s<t<L}
+ \left|r_\beta(t)T_s(t,z)j r_\alpha(s)^t\right|^2\,ds\,dt .
+\]
+Each scalar inside the modulus is identically zero or has only real zeros. Indeed a nonreal zero with both rows nonzero would connect two real lines, giving zero energy by the flux identity on $[s,t]$. That solution would then solve the equation for every parameter. The vertical monotonicity argument of Lemma~\ref{lem:compact} applies to each scalar, proving the second inequality. Finally change columns to $v$ and the Weyl column $T(m,1)^t$. This preserves the Gram determinant and bounds it by $k_L(z)\im m(z)/y$ by the Weyl inequality.
+\end{proof}
+
+\begin{status}
+Lemma 6.1, added 1 January 2027. Proved above. The script check\_christoffel\_gap.py checks the sharp two-step system and 120 random finite systems. The determinant integral and Weyl argument are analytic. See notes/christoffel-gap-real.md, Section 5, and review 433. Priority open.
+\end{status}
+
+\begin{theorem}\label{thm:anyscale}
+Let $\log w\in L^1_{\rm loc}(J)$ and let $r_L>0$ tend to infinity along $N$. The following are equivalent along these lengths.
+\begin{enumerate}
+\item[(i)] $N_L/r_L$ converges vaguely on $\R$.
+\item[(ii)] $(2r_L)^{-1}\log k_L$ converges locally uniformly in $\C_+$ to a finite function.
+\item[(iii)] $k_L(x)/r_L$ has finite limits on a set of admissible points accumulating in $J$.
+\end{enumerate}
+Either all three limits vanish or the first limit has positive real analytic density $\rho$ on $J$, given by the inward normal derivative of the second limit divided by $\pi$. In both cases $k_L(x)/r_L\to\rho(x)/w(x)$ at every admissible point, taking $\rho=0$ in the first case. The local uniformity assertion of Theorem~\ref{thm:counts} still holds.
+\end{theorem}
+\begin{proof}
+\emph{Intrinsic scale.}
+Put $H=T(\cdot,0)^t A T(\cdot,0)$ and $M=T(\cdot,0)^{-1}T(\cdot,z)$, so $M'=zjHM$ and $\int_0^\infty\operatorname{tr}H=\infty$. Some initial segment has positive definite $\int H$. Otherwise nesting gives a common real null direction, a constant solution for $M$ belonging projectively to every Weyl disk. This contradicts $\im m>0$. On that segment $G(z)>0$ for every $z$, since any column of zero energy in these coordinates would be constant. Hence $k_L$ is bounded below on compact sets by a fixed positive constant for large $L$.
+
+We claim $s_L=\tfrac12\log k_L(i)\to\infty$. Otherwise at $z=i$ both the first and the Weyl columns have finite energy, so $\int_0^\infty\operatorname{tr}(M^*HM)<\infty$. But $P=M^{-1}$ satisfies $P'=-i j M^t HM P$ since $\det M=1$. The coefficient norm is at most $\operatorname{tr}(M^*HM)$ by factoring through $H^{1/2}$. Gronwall bounds $P$, contradicting the infinite trace integral since $H=P^*M^*HM P$.
+
+\smallskip\noindent
+\emph{Compactness and counts.}
+Write $s=s_L$, $g_L=(2s)^{-1}\log k_L$ and
+\[
+ u_L=s^{-1}\log|a_L|+(2s)^{-1}\log\im Q_L(i).
+\]
+By \eqref{eq:flux} and Harnack, $u_L-g_L=O_K(1/s)$ on each compact $K\subset\C_+$. The harmonic functions $u_L$ equal one at $i$. On each relatively compact connected subdomain containing $i$ they are eventually bounded below by $-1$ by the fixed segment estimate. Harnack applied to $u_L+2$ gives local upper bounds. Vertical monotonicity and reflection extend the upper bounds for both functions to plane compacts. Thus the extraction in Lemma~\ref{lem:compact} gives on a subsequence
+\[
+ g_L\longrightarrow U\quad\text{locally uniformly in }\C_+,\qquad
+ N_L/s\longrightarrow \nu=(2\pi)^{-1}\Delta U_{\rm even}\quad\text{vaguely},
+\]
+where $U$ is positive harmonic with $U(i)=1$.
+
+Apply only the upper bound in Lemma~\ref{lem:local} to $g_L-(\log s)/(2s)$, with $s$ replacing the scale and $L$ still the endpoint. Its proof needs only Lemma~\ref{lem:norm} and the upper bounds just obtained. At fixed height this gives $0\le U(x+iy)\le Cy$ locally over $J$. Reflection and the boundary point lemma give $\nu=\rho_*\,dx$ on $J$, with $\pi\rho_*=\partial_y U>0$ real analytic. Thus for every nondegenerate compact interval $I\subset J$, $N_L(I)/s\to\nu(I)>0$ on this subsequence.
+
+\smallskip\noindent
+\emph{Lower bound and change of scale.}
+On a working compact subinterval take $h$ fixed so that every $[x-h,x+h]$ contains $I$. Now \eqref{eq:countarea} at $y=1/s$ gives
+\[
+ k_L(x+i/s)\ge\frac{c s}{1+(P_{1/s}*\mu)(x)} .
+\]
+This supplies the missing lower bound of Lemma~\ref{lem:local} by vertical monotonicity. Proposition~\ref{prop:sysheight} and the sine kernel argument using \cite[Theorem 1.9]{ELS} in the proof of Theorem~\ref{thm:counts} now apply with scale $s$, giving $k_L(x)/s\to\rho_*(x)/w(x)$ with the stated uniformity.
+
+Under any of (i)--(iii), $s/r_L$ is bounded. Otherwise extract as above from a sequence where it diverges, and test respectively on a continuous compactly supported majorant of the indicator of $I$, at $i$, or at one admissible test point. Pass further to $s/r_L\to c\ge0$. The three limits are $c\nu,cU,c\rho_*/w$. Any one determines the other two by the uniqueness arguments at the end of the proof of Theorem~\ref{thm:counts}, also for $c=0$. This proves the theorem.
+\end{proof}
+
+For $A=aI,B=0$ the scale is $\int_0^L a$, which may grow faster or slower than $L$.
+
+\begin{status}
+Theorem 6.2, added 1 January 2027. Proved above. The script check\_christoffel\_gap.py tests nine scalar examples. The compactness, reflection and change of scale are analytic. See notes/christoffel-endpoints.md Section 19 and review 433. Hypothesis 1.7 and Theorem 1.9 of Eichinger, Lukic and Simanek checked in the preprint. Priority open.
+\end{status}
+
+\subsection*{Equality and stability of the interval count}
+Use $S,H,X$ from Lemma~\ref{lem:countarea}. Set
+\[
+ t=h\int_0^s\operatorname{tr}H,\qquad T=2hD_L(x),\qquad
+ K(t)=H(s)/\operatorname{tr}H(s).
+\]
+This change of variable ignores zero trace, where solutions are constant. In these coordinates the two endpoint equations are $\dot X_\pm=\pm jK X_\pm$. Let $P$ project orthogonally onto the initial line $S^{-1}\R e_1$. Define $K_0(t)$ starting with $P$ and alternating between $P$ and $I-P$ at each positive odd integer.
+
+\begin{theorem}\label{thm:countstability}
+With $n\ge2$ as in Lemma~\ref{lem:countarea} put $E=T-2(n-1)$ and $\mathcal D=\int_0^T\|K(t)-K_0(t)\|\,dt$ in operator norm. For fixed $n$, taking the supremum over systems with that count and deficit,
+\[
+ \lim_{E\downarrow0}\ \sup\frac{\mathcal D}{\sqrt{E\log(2/E)}}
+ =\sqrt{\frac{n(n-1)(2n-1)}3}.
+\]
+At equality in the count, $K=K_0$ almost everywhere and the terminal line in the $X$ coordinates is the initial one rotated by $(n-1)\pi/2$. Conversely these lines and the indicated alternating sequence of $n$ pieces of lengths $1,2,\ldots,2,1$ give equality.
+\end{theorem}
+\begin{proof}
+Let $\alpha$ be the mean of the two lifted angles and $q$ their difference as before. Write $K$ in the frame at angle $\alpha$ as
+$\left(\begin{smallmatrix}a&b\\b&1-a\end{smallmatrix}\right)$.
+Then
+\[
+ \dot q=1+(2a-1)\cos q,\qquad \dot\alpha=b\sin q .
+\]
+Take $p=1-a$ for $\cos q\ge0$ and $p=a$ otherwise. This is the mass in the direction perpendicular to the maximizing line. Put $F(v)=\int_0^v(1+|\cos u|)^{-1}\,du$ and $r=F(q)$. Thus
+\[
+ 1-\dot r=\frac{2p|\cos q|}{1+|\cos q|},\qquad
+ 0\le t-r(t)\le T-r(T)\le E .
+\]
+The last inequality uses $q(T)\ge(n-1)\pi$. The maximizing line switches at odd integers of $r$. If $E=0$ then $r=t$, $p=0$ almost everywhere and $b=0$ since $b^2\le p(1-p)$. Hence $\alpha$ is constant. Strict energy monotonicity forces both endpoints onto the terminal line. Conversely the stated alternating projections give $\alpha$ constant and $r=t$ by uniqueness on each piece, so both endpoints hit the required line with exactly $n-2$ hits between them.
+
+We determine the leading constant. Write $m=n-1$, $t_i=2i-1$ and $w_i=1+2m-t_i=2(n-i)$ for $1\le i\le m$. The distance to the maximizing projection in the moving frame is $\sqrt{p^2+b^2}\le\sqrt p$. The accumulated rotation is bounded by $\int_0^t\sqrt p$ since $|\dot\alpha|\le\sqrt p$. The choices of axis for $r$ and $t$ can disagree only within $E$ of a switch. Thus, with $W=2|\cos q|/(1+|\cos q|)$,
+\[
+ \mathcal D\le O_n(E)+\int_0^T(1+T-t)\sqrt p\,dt,\qquad \int_0^T Wp\,dt\le E .
+\]
+Omit $|t-t_i|\le\sqrt E$ at a cost $O_n(\sqrt E)$. On the remainder $J$, Cauchy--Schwarz bounds the integral by
+\[
+ \sqrt E\left(\int_J\frac{(1+T-t)^2}{W}\,dt\right)^{1/2},\qquad
+ \int_J\frac{(1+T-t)^2}{W}\,dt
+ =\tfrac12\log(1/E)\sum_{i=1}^m w_i^2+O_n(1).
+\]
+Indeed $F'((i-1/2)\pi)=1$, so near $t_i$, with $u=|t-t_i|\ge\sqrt E$, we have $W=2u+O(u^2+E)$ and $W^{-1}=(2u)^{-1}+O(1)$. Away from these neighborhoods $W$ is bounded below. This proves the upper estimate.
+
+\smallskip\noindent
+\emph{Attainment to leading order.}
+First work in the original time $s$ at $x=0,h=1$ with a trace-one coefficient $K_*$ and initial direction $e_1$. Use the angle difference $0\le q\le m\pi$ as parameter. Around the $i$th switch $q_i=(i-1/2)\pi$, for $|q-q_i|<\pi/2$, put
+\[
+ c_i=\frac{w_i}{8n},\qquad u=|q-q_i|,\qquad
+ \gamma=\frac{c_i\epsilon}{\epsilon+u},\qquad 0<\epsilon<1/10 .
+\]
+Let $\beta_0=0$ for $\cos q>0$ and $\beta_0=\pi/2$ for $\cos q<0$. Set $\beta=\beta_0+\gamma$ before the switch and $\beta=\beta_0-\gamma$ after it. Values at the break points are immaterial. Take $K_*$ to project onto the direction $\alpha+\beta$, defining
+\[
+ \frac{ds}{dq}=\frac1{1+|\cos q|\cos(2\gamma)},\qquad
+ \frac{d\alpha}{dq}=\tfrac12|\sin q|\sin(2\gamma)\frac{ds}{dq},
+ \qquad s(0)=\alpha(0)=0 .
+\]
+These are the two angle equations since $\sin q\sin(2\beta)=|\sin q|\sin(2\gamma)$. At $L=s(m\pi)$ both endpoint solutions hit the line at angle $\alpha(m\pi)+m\pi/2$. To realize the prescribed terminal condition take a smooth rotation $R(s)$ from the identity to rotation by $\pi/2-\alpha(m\pi)-m\pi/2$, set $A=RK_*R^t$, $B=jR'R^t$, and extend by the free system after $L$. The transfer at zero is $R$. The Gram matrix $G(0)=\int_0^L K_*\,ds$ is positive definite since the directions span the plane. Strict angular monotonicity therefore gives exactly $n$ hits.
+
+Put $\ell=\log(1/\epsilon)$. On either half of the $i$th period,
+\[
+ \int(ds-F'(q)\,dq)=2c_i^2\epsilon^2\ell+O_n(\epsilon^2),\qquad
+ \int d\alpha=c_i\epsilon\ell+O_n(\epsilon).
+\]
+Indeed the respective integrands in $q$ are $2u\gamma^2+O(u^2\gamma^2+u\gamma^4)$ and $\gamma+O(u\gamma+\gamma^3)$. In particular
+$L-2m=4\epsilon^2\ell\sum_i c_i^2+O_n(\epsilon^2)$.
+
+Compare first with the unrotated projections at angles $\beta_0$. The distance is $|\sin(\alpha\pm\gamma)|$. Its integral equals $\int(\alpha+\gamma)\,ds+o(\epsilon\ell)$. To see this, $\sup\alpha=O_n(\epsilon\ell)$ and the cubic error integrates to $o(\epsilon\ell)$. Cancellation costs at most $2\int\min(\alpha,\gamma)\,ds$, which is $o(\epsilon\ell)$ by splitting at $u=1/\ell$. Also $\int\gamma\,ds=2\epsilon\ell\sum_i c_i+O_n(\epsilon)$. By integration by parts,
+\[
+ \int\alpha\,ds=\int (L-s)\,d\alpha
+ =2\epsilon\ell\sum_i (2m-t_i)c_i+o(\epsilon\ell),
+\]
+since $s=F(q)+O_n(\epsilon^2\ell)$ and $\int u\,d\alpha=O_n(\epsilon)$ on each half.
+
+Finally $\operatorname{tr}G(0)=L$ and $\det G(0)\ge m^2$ by Lemma~\ref{lem:countarea}. The eigenvalue difference is at most $\sqrt{L^2-4m^2}$, hence $S=I+O_n(\epsilon\sqrt\ell)$. Balancing changes the initial line, the coefficient after trace normalization and the time derivative $dt/ds$ from their original values by $O_n(\epsilon\sqrt\ell)$. The switch times in $t$ differ from $t_i$ by the same order. Thus
+\[
+ \mathcal D=2\epsilon\ell\sum_i w_i c_i+o(\epsilon\ell),\qquad
+ 0<E\le L-2m .
+\]
+Positivity follows from rigidity. Since $E\log(2/E)$ increases near zero, the limiting lower bound for the ratio is
+$(\sum_i w_i c_i)/\sqrt{2\sum_i c_i^2}=(\tfrac12\sum_i w_i^2)^{1/2}$.
+The example covers every sufficiently small positive deficit by continuity of $E$ in $\epsilon$ down to zero.
+\end{proof}
+
+\begin{status}
+Theorem 6.3, added 1 January 2027. Proved above. Script check\_christoffel\_gap.py tests alternating steps for 2 through 19 hits and integrates both endpoint columns for four one-sided perturbations and measures the full balanced distance for sixteen two-sided perturbations. The estimates and sharp asymptotics are analytic. Passed by Claude in issue 439. Priority open.
+\end{status}
+
 \section*{Acknowledgments}
-This paper was produced using OpenAI's ChatGPT/Codex and Anthropic's Claude, under the author's direction. Claude found the height comparison of \cite{D} and proved the Schr\"odinger case first, for potentials with bounded integrals over unit intervals. Codex found Theorem~\ref{thm:counts} and its proof and wrote the text, and Claude checked it. The work awaits review by a person.
+Under the author's direction, Anthropic's Claude found the height comparison of \cite{D} and proved the Schr\"odinger case first, for potentials with bounded integrals over unit intervals. OpenAI's Codex found Theorem~\ref{thm:counts} and its proof and wrote the text, and Claude checked it. Codex also found the results of Section~\ref{sec:anyscale}, and Claude checked their proofs. Human review is pending.
 
 \begin{thebibliography}{99}
 \bibitem{D} R. Dickson, \emph{Zeros of orthogonal polynomials and the local size of Christoffel functions}, draft, December 2026.

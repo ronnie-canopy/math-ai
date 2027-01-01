@@ -10,6 +10,8 @@ polynomial at i to avoid extracting poorly conditioned roots.
 For notes/christoffel-gap-real.md use principal minors (subtraction
 of two large products can erase a Wronskian). Also test real diagonals
 on the exterior rays and a Gaussian with two open gaps.
+For Christoffel III Section 6 check the two-step equality and compare
+three length scales for scalar Hamiltonians. Use log sinh at large argument.
 No convergence claim is certified by the finite tests.
 """
 
@@ -273,6 +275,14 @@ def canonical_area():
         # Gram area via singular values, avoiding determinant cancellation.
         return np.prod(np.linalg.svd(samples, compute_uv=False)), angle/np.pi
 
+    # Two unit steps. The first component is 1-z^2. A complex height
+    # adds a multiple of the first row to the second, preserving area.
+    for z in (-1., 0., 1., 1j):
+        area, ang = solve(np.eye(2), z)
+        assert abs(area-1) < 1e-14
+        if np.isreal(z):
+            assert abs(ang-z/2) < 1e-14
+
     largest = 0.
     for _ in range(120):
         rows = rng.normal(size=(24, 2))*.55
@@ -288,6 +298,164 @@ def canonical_area():
     print(f"120 canonical intervals, largest count ratio {largest:.6f}")
 
 
+def intrinsic_scale():
+    # A=(1+s)^p I, B=0, m=i. Count zeros of cos(t T) in [-1,1].
+    # T is the integrated speed. Test the intrinsic scale, including
+    # the zero limit at scale L, and the height bound using the Weyl norm.
+    for power in (-.5, 0., 1.):
+        ratios = []
+        for length in (100, 10000, 1000000):
+            t = ((1+length)**(1+power)-1)/(1+power)
+            count = 2*int(np.floor(t/np.pi+.5))
+            assert abs(count-2*t/np.pi) <= 1
+            scale = t-np.log(2)+.5*np.log1p(-np.exp(-4*t))
+            assert abs(t/scale-1) < 1/scale
+            assert abs(count/scale-2/np.pi) < 2/scale
+            y = 1/scale
+            kernel = np.sinh(2*t*y)/(2*y)
+            assert kernel >= y*(count-1)**2
+            ratios.append(t/length)
+        trend = np.sign(np.diff(ratios))
+        assert np.all(trend == np.sign(power))
+    print("Section 6: two unit steps and nine scalar scale tests passed")
+
+
+def count_stability():
+    """Test Section 6 in trace time. The transfer uses the lab frame.
+
+    Independently integrate the two endpoint solutions in the varying
+    rank-one example. Split at the jumps to resolve the thin rotation layer.
+    The small defect subtracts two numbers near two, so stop at 1e-5.
+    """
+    from scipy.integrate import solve_ivp
+
+    j = np.array([[0., -1.], [1., 0.]])
+    # Alternating directions give exactly n endpoint-line hits, including
+    # both ends. Compute the lifted angles, not just their values mod pi.
+    for n in range(2, 20):
+        u = np.array([1., 0.])
+        turn = 0.
+        for i in range(n):
+            v = np.eye(2)[i % 2]
+            length = 1 if i in (0, n-1) else 2
+            new = u+length*(v@u)*(j@v)
+            turn += np.arctan2(new@j@u, new@u)
+            u = new
+        assert abs(2*turn/np.pi-(n-1)) < 1e-12
+
+    for eps in (1e-2, 1e-3, 1e-4, 1e-5):
+        state = np.array([0., 0., 0., 0., 0., 0., 1., 0., 1., 0.])
+        for left, right, part in ((0, np.pi/4, 0), (np.pi/4, np.pi/2, 1),
+                                  (np.pi/2, np.pi, 2)):
+            def rhs(q, z, part=part, eps=eps):
+                beta = (0., eps/(eps+np.pi/2-q) if part == 1 else 0., np.pi/2)[part]
+                rate = 1/(1+np.cos(q)*np.cos(2*beta))
+                angle = z[1]+beta
+                vec = np.array([np.cos(angle), np.sin(angle)])
+                k = np.outer(vec, vec)
+                return rate*np.r_[1., .5*np.sin(q)*np.sin(2*beta), k.ravel(),
+                                  j@k@z[6:8], -j@k@z[8:10]]
+
+            sol = solve_ivp(rhs, (left, right), state, method="DOP853",
+                            rtol=1e-12, atol=2e-15)
+            assert sol.success
+            state = sol.y[:, -1]
+        time, drift = state[:2]
+        terminal_normal = np.array([np.cos(drift), np.sin(drift)])
+        assert max(abs(terminal_normal@state[6:8]), abs(terminal_normal@state[8:10])) < 1e-10
+        gram = state[2:6].reshape(2, 2)
+        lam, axes = np.linalg.eigh(gram)
+        area = np.sqrt(lam.prod())
+        deficit = 2*area-2
+        assert 0 < deficit <= time-2+1e-13
+        s = (axes*np.sqrt(area/lam))@axes.T
+        assert np.linalg.norm(s@gram@s-area*np.eye(2)) < 1e-12
+        start = np.linalg.solve(s, [1., 0.])
+        last = s@j@terminal_normal
+        distance = abs(last@start)/(np.linalg.norm(last)*np.linalg.norm(start))
+        ratio = distance/np.sqrt(deficit*np.log(2/deficit))
+        print(f"eps={eps:g}, deficit={deficit:.7g}, scaled last direction={ratio:.6g}")
+        assert .1 < ratio < 2
+
+
+def sharp_constants():
+    """Two sides of every switch, with the full distance after balancing.
+
+    Composite Gauss quadrature, resolving u on a logarithmic grid. Compute
+    the small excess directly and only then subtract the anisotropy correction.
+    A second mesh tests the switch locations and absolute-value quadrature.
+    """
+    from numpy.polynomial import legendre as lg
+
+    def evaluate(n, eps, panels):
+        nodes, weights = lg.leggauss(12)
+        basis = np.eye(len(nodes))
+        primitive = lg.legint(basis, lbnd=-1)
+        integration = lg.legvander(nodes, len(nodes))@primitive
+        integration = integration@np.linalg.inv(lg.legvander(nodes, len(nodes)-1))
+        # Each half period runs from the central direction to a switch, or back.
+        grid = eps*np.expm1(np.linspace(0., np.log1p(np.pi/(2*eps)), panels+1))
+        delta = np.diff(grid)/2
+        dist = grid[:-1, None]+delta[:, None]*(nodes+1)
+        pieces = []
+        for hit in range(1, n):
+            amp = (n-hit)/(4*n)
+            for side in (-1, 1):
+                order = slice(None, None, side)
+                u = dist[order, order]
+                cosine = np.sin(u)
+                gamma = amp*eps/(eps+u)
+                speed = 1/(1+cosine*np.cos(2*gamma))
+                drift = .5*np.cos(u)*np.sin(2*gamma)*speed
+                step = delta[order, None]
+                partial = (drift@integration.T)*step
+                whole = ((drift@weights)*step[:, 0])
+                angle = partial+np.r_[0., np.cumsum(whole)[:-1]][:, None]
+                axis = (hit-1+(side == 1))*np.pi/2
+                phase = axis-side*gamma+angle
+                ds = speed*step*weights
+                excess = 2*ds*cosine*np.sin(gamma)**2/(1+cosine)
+                pieces.append((phase.ravel(), ds.ravel(), excess.sum(), whole.sum()))
+
+        offset = np.r_[0., np.cumsum([part[3] for part in pieces])[:-1]]
+        angle = np.concatenate([piece[0]+start for piece, start in zip(pieces, offset, strict=True)])
+        ds = np.concatenate([piece[1] for piece in pieces])
+        extra = sum(piece[2] for piece in pieces)
+        length = 2*(n-1)+extra
+        assert abs(ds.sum()-length) < 1e-11
+        rows = np.column_stack((np.cos(angle), np.sin(angle)))
+        gram = rows.T@(ds[:, None]*rows)
+        lam, axes = np.linalg.eigh(gram)
+        area = np.sqrt(lam.prod())
+        deficit = extra-(lam[1]-lam[0])**2/(length+2*area)
+        assert 0 < deficit <= extra
+        s = (axes*np.sqrt(area/lam))@axes.T
+        line = np.linalg.solve(s, [1., 0.])
+        line /= np.linalg.norm(line)
+        rotated = np.array([-line[1], line[0]])
+        balanced = rows@s
+        speed = (balanced**2).sum(axis=1)
+        dt = ds*speed
+        assert abs(dt.sum()-2*area) < 2e-11
+        clock = np.cumsum(dt)-dt/2
+        odd = (np.floor((clock+1)/2) % 2).astype(bool)
+        # Distance of two rank-one projections is the sine of their angle.
+        error = np.abs(np.where(odd, balanced@line, balanced@rotated))/np.sqrt(speed)
+        target = np.sqrt(n*(n-1)*(2*n-1)/3)
+        return (dt@error)/(target*np.sqrt(deficit*np.log(2/deficit)))
+
+    for n in (2, 3, 5, 8):
+        ratios = []
+        for eps in (1e-3, 1e-6, 1e-9, 1e-12):
+            fine = evaluate(n, eps, 96)
+            coarse = evaluate(n, eps, 48)
+            assert abs(coarse-fine) < .002
+            ratios.append(fine)
+        print(f"n={n}, fraction of leading term", np.round(ratios, 5))
+        # Lower order terms can approach the limit from either side.
+        assert abs(ratios[-1]-1) < .08
+
+
 def main():
     parity()
     laguerre()
@@ -295,6 +463,9 @@ def main():
     count_radius()
     lobatto()
     canonical_area()
+    intrinsic_scale()
+    count_stability()
+    sharp_constants()
     two_gaps()
     print("ALL PASS")
 

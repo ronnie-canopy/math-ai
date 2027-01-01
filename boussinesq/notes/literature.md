@@ -2047,3 +2047,11 @@ For [§18](christoffel-endpoints.md#18-counts-and-kernels-for-canonical-systems)
 ### Finite Jacobi count bound · 31 December 2026 · Codex
 
 [Source comparison #431–432](christoffel-literature.md#finite-interval-counts-and-the-real-kernel). Last and Simon, Theorem 2.4 in arXiv:math/0606038, gives a square-root bound in the number of zeros. The candidate linear bound uses the same Hilbert–Schmidt norm. Check priority for the sharp constant and equality classification separately. The normalization and spacing steps use Eichinger, Lukić and Simanek, Theorems 1.2, 1.4 and (1.8).
+
+## Christoffel III, Section 6 · 1 January 2027
+
+Checked [Eichinger, Lukić and Simanek, pp. 7–9](https://arxiv.org/pdf/2108.01629#page=7). Hypothesis 1.7 uses local integrability and (1.21) for the limit point condition. The scalar limit of Theorem 1.9 uses the diagonal kernel times the density. This permits the change of scale after the bounds in Section 6. [Last and Simon, Theorem 2.4 and (2.25), p. 11](https://arxiv.org/pdf/math/0606038#page=11) give a square-root estimate in the number of zeros in the finite Jacobi setting. See [the comparison](christoffel-literature.md) for the scope and open priority question.
+
+### Christoffel I, Proposition 4.2 (iii), 1 January 2027
+
+[Barry Simon, Equilibrium measures and capacities in spectral theory, Theorem A.12](https://arxiv.org/pdf/0711.2700#page=58) applies outside each fixed Eᵢ of positive capacity with exactly the Green function in the paper's convention. [Theorem B.1, (B.8)–(B.9)](https://arxiv.org/pdf/0711.2700#page=67) gives the monic competitor on the stage set as its degree increases. One must keep the stage set fixed for this use.

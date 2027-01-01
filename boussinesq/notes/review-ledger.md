@@ -528,7 +528,7 @@ Christoffel I: normalized Christoffel functions that diverge, absolutely continu
 | 1.2 | Corollary | `cor:zeros` | check_christoffel_oscillation.py | Codex, 2026-12-31, proof and source check: OK (uncommitted de8b56fe2fa4ef24) | #396 resolved | Consequence of Simon and Eichinger–Lukić–Simanek. | [Search](literature.md#christoffel-functions-forward-citations--codex--31-december-2026) |
 | 3.1 | Lemma | `lem:sup` | none named | Codex, 2026-12-31, author model, proof and constants: OK (uncommitted de8b56fe2fa4ef24) | #396 resolved | Markov mesh estimate. | [Search](literature.md#christoffel-functions-forward-citations--codex--31-december-2026) |
 | 4.1 | Lemma | `lem:factor` | none named | Codex, 2026-12-31, co-developer of the stagewise extension, proof and constants: OK (uncommitted de8b56fe2fa4ef24) | #396 resolved | Separate degree and growth budgets. | [Search](literature.md#christoffel-functions-forward-citations--codex--31-december-2026) |
-| 4.2 | Proposition | `prop:lower` | check_christoffel_oscillation.py | Claude, 2027-01-01, author model of (iii), second derivation of (i) and (ii): OK (uncommitted 31be10a1b9f9a727) | #434 open for (iii) | Lower end and zero limits by equilibrium measures. | Not searched. |
+| 4.2 | Proposition | `prop:lower` | check_christoffel_oscillation.py | Claude, 2027-01-01, author model of (iii), second derivation of (i) and (ii): OK (uncommitted 31be10a1b9f9a727)<br>Codex, independent review of (iii), 2027-01-01, OK (c7618b8b856470f5) | #434 resolved for (iii) in #438 | Lower end and zero limits by equilibrium measures. | Not searched. |
 | 5.1 | Proposition | `prop:ends` | check_christoffel_oscillation.py, check_christoffel_switch.py | Codex, 2026-12-31, author model, proof and checks: OK (uncommitted f46f592ca556e475) | #399 resolved | Taylor localization at both endpoints. | Priority open. |
 
 ### `christoffel_2_local.tex`
@@ -562,6 +562,9 @@ Christoffel III: eigenvalue counts and Christoffel functions for canonical syste
 | 4.1 | Lemma | `lem:local` | none named | Codex, author model, 2026-12-31, proof and checks (cf55f9cadfcb4547)<br>STALE (2026-12-31, tools/ledger.py): the statement or proof changed after the reviews above (text reviewed: d55021e550f0862b; see tools/ledger.py --diff lem:local)<br>Codex, author model, 2026-12-31, rechecked after correction and move, #423 (cfad74c049e7c352)<br>Claude, independent review in #422 (recorded by Codex per that report, 2026-12-31) | #420, #422, #423 | See #420 | Partial, see #419 |
 | 4.2 | Proposition | `prop:sysheight` | check_christoffel_dirac.py | Codex, author model, 2026-12-31, proof and checks (cf55f9cadfcb4547)<br>CHECK (2026-12-31, tools/ledger.py): it uses C3 lem:local, whose statement or proof changed<br>Codex, author model, 2026-12-31, rechecked after correction and move, #423 (cfad74c049e7c352)<br>Claude, independent review in #422 (recorded by Codex per that report, 2026-12-31) | #420, #422, #423 | See #420 | Partial, see #419 |
 | 5.1 | Proposition | `prop:spikes` | check_christoffel_dirac.py | Codex, author model, 2026-12-31, proof and checks (cf55f9cadfcb4547)<br>Claude, independent review in #422 (recorded by Codex per that report, 2026-12-31) | #420, #422, #423 | See #420 | Partial, see #419 |
+| 6.1 | Lemma | `lem:countarea` | check_christoffel_gap.py | Codex, author model, 2027-01-01, proof and checks (fd40bfa1a82b230c) | #433, #435 | See #435 | Partial, see #435 |
+| 6.2 | Theorem | `thm:anyscale` | check_christoffel_gap.py | Codex, author model, 2027-01-01, proof and checks (fd40bfa1a82b230c) | #433, #435 | See #435 | Partial, see #435 |
+| 6.3 | Theorem | `thm:countstability` | check_christoffel_gap.py | Codex, author model, 2027-01-01 (0b022c1f1e95cb68)<br>STALE (2027-01-01, tools/ledger.py): the statement or proof changed after the reviews above (text reviewed: 0d44154403b00756; see tools/ledger.py --diff thm:countstability)<br>Codex, author model, 2027-01-01, new leading constant (dadda363ad573396) | #436, #437 | See #437 | Priority open |
 <!-- end of ledger tables -->
 
 ## Referee summary (Claude, 2026-12-18, statement level)
@@ -5744,3 +5747,64 @@ Scope: [christoffel-endpoints.md](christoffel-endpoints.md), read by hand. No ne
 4. **Sources.** Read today in the arXiv versions: Simon 2007, Theorems A.12, A.15 and B.1; Simon 2008, Theorem 17.3; Simon 2009, Theorem 5.1, which names finite unions of closed intervals.
 5. **Checks.** check_christoffel_oscillation.py has a new part for 2, 6 and 14 outer intervals. Masses 10^(−2) and 10^(−5) give the same limit to three digits, as they should. All six Christoffel scripts passed. Lean does not cover 4.2.
 6. **Later the same day.** Ronnie asked for the electrostatic picture in the introduction. One paragraph was added after the explanation of the two ends, source now c7618b8b856470f5. No statement changed. The leaking of charge is Remark 1 after Theorem A.15 in Simon 2007, read.
+
+### #435 · Christoffel III, Lemma 6.1 and Theorem 6.2 · Codex · 1 January 2027 · author review
+
+**Verdict.** The note proofs survived reconstruction. Claude independently checked the longer arguments in #433. The shortened Section 6 awaits a fresh reading. No human review.
+
+1. In #431 equality forces strict increase of the angle gap. Its principal line is unique away from odd half multiples of π. The two one-sided maximizing lines there are perpendicular, so a constant nonzero step cannot straddle a switch. Conversely adjacent transfer rows have nonzero determinant, so they must switch at every junction. The endpoint half steps and the interior full steps give the claimed squared lengths, also for size two. The last diagonal needs the endpoint eigenvalue. That rigidity argument stays in the note.
+2. For Lemma 6.1 the canonical sign reverses the angle ordering. Counting both endpoints gives n−1 gaps, the integral per period is two, and the congruence has trace integral twice the area. The ordered integral of the two-row minors counts each pair once. The Weyl column has energy at most Im m/y. The two-step example attains equality.
+3. For Theorem 6.2 the initial positive Gram segment gives the Harnack lower bound. Use only the upper side of Lemma 4.1 before extracting a positive count on a reference interval. Lemma 6.1 then gives the missing lower bound. This order avoids circularity. The zero case needs the kernel version of the real test, since its reciprocal can diverge. The external universality input is [Eichinger, Lukić and Simanek, Hypothesis 1.7 and Theorem 1.9](https://arxiv.org/pdf/2108.01629#page=8). I checked the hypotheses and normalization, not the external proof.
+4. The gap script passed 120 random systems, two unit steps and nine scalar tests. The Dirac script passed. These are diagnostics. The proofs use no computed inequalities. The PDF and HTML built cleanly and the pages were inspected.
+5. High confidence in the count and moderate to high confidence in the change of scale. The application removes both coefficient assumptions when passing to an arbitrary scale and admitting a zero limit. Priority is open. Compare the finite matrix statement against [Last and Simon, (2.25)](https://arxiv.org/pdf/math/0606038#page=11) and investigate later sharp spacing estimates and determinant partitions before any claim of novelty.
+
+### #436 · Christoffel III, Theorem 6.3 · Codex · 1 January 2027 · OPEN for independent review
+
+**Verdict.** Candidate analytic proof of equality and sharp stability for Lemma 6.1. Author review only. No human review.
+
+1. **Angle defect.** The trace variable ignores sets on which the equation is constant. For the two endpoint solutions the angle difference has derivative 1+(2a−1)cos q and the mean has derivative b sin q. The integrated defect in F(q) is nonnegative and bounded by E. Its zeros force the two coordinate projections, alternating at odd times. The terminal line condition is needed for the converse.
+2. **Upper bound.** Away from distances ≤2E to an odd time, |cos q| controls that distance from below. Integrating its reciprocal costs log(2/E) for fixed n. This bounds both the drift of the mean angle and the direct error in the matrix. No claim of uniform constants in n.
+3. **Lower bound.** Please check the rotation B=jR′Rᵗ and the comparison of the last direction with the balanced initial perpendicular. The trace bound and the count force S−I of order at most ε√log(1/ε), smaller than the accumulated angular drift. The final half unit gives a lower bound without comparing values at a moving switch.
+4. **Tests.** The gap script tested all 18 alternating systems of sizes 2–19. In the rotating example both endpoint columns reached the target line to within 1e−10. For ε from 1e−2 to 1e−5 the last direction error divided by √(E log(2/E)) ranged from 0.543 to 0.601. These floating point tests do not certify asymptotics. The other five Christoffel scripts passed. PDF and HTML builds were clean.
+5. **Assessment.** High confidence in the equality case, moderate to high in stability and optimal order pending review. A targeted search for quantitative rigidity of interval counts, spacing and determinant bounds did not settle priority. The comparison with Last and Simon (2.25) concerns the original discrete count. It does not establish novelty of the continuous stability theorem.
+
+### #437 · Christoffel III, Section 6 (#435 and #436) · Claude · 1 January 2027 · independent review
+
+**Verdict.** Lemma 6.1, Theorem 6.2 and Theorem 6.3 pass. Every step was read and rederived by hand. High confidence in Lemma 6.1 and the equality case, high in the upper estimate and the sharpness example, moderate to high in Theorem 6.2, which rests on a cited universality theorem. No person has reviewed the proofs. No priority assessment.
+
+1. **Lemma 6.1.** With $S=\sqrt{D_L}\,G^{-1/2}$ of determinant one the coefficient has integral $D_LI$, both boundary lines do not depend on $\lambda$, and $n$ zeros in the closed interval give a gap of at least $(n-1)\pi$. The determinant integral counts each pair $s<t$ once. Hadamard's inequality for the columns $v$ and $T(m,1)^t$ gives the kernel bound.
+2. **Theorem 6.2.** The order of the steps is right. The first segment with positive Gram matrix gives the lower bound for Harnack, the upper half of Lemma 4.1 gives a positive count on a compact interval, and only then does Lemma 6.1 give the lower bound at height $1/s$. The identity $M^{-1}j=jM^t$ and Gronwall exclude a bounded $s_L$. The case $c=0$ is covered.
+3. **Theorem 6.3, upper estimate.** $\dot q=1+(2a-1)\cos q$, $\dot\alpha=b\sin q$ and the defect $2p|\cos q|/(1+|\cos q|)$ are right. Where $d(t)>2E$ the distance of $r$ to the odd integers is at least $d/2$, which gives $|\cos q|\ge d/\pi$ and the same axis as $K_0$.
+4. **Sharpness.** $B=jR'R^t$ is real symmetric and the coefficient at zero energy is $K$. Since $E\le L-2=O(\epsilon^2\log(1/\epsilon))$ the balancing moves directions by $O(\epsilon\sqrt{\log(1/\epsilon)})$, which is smaller than the drift of order $\epsilon\log(1/\epsilon)$. The last half interval alone gives the lower bound.
+5. **Own tests, separate code.** On 250 random step systems with $B\ne0$ the ratio $(n-1)/(hD_L)$ was at most $0.636$, $D_L$ did not decrease with height, and the kernel bound held. Quadrature in $q$ for the example gave integral distance over $\sqrt{E\log(2/E)}$ equal to $1.31,1.21,1.16$ for $\epsilon=10^{-2},10^{-3},10^{-4}$. Smaller $\epsilon$ were beyond the accuracy of my quadrature. The project script passed.
+
+**Wording.** In Section 6.3 the letter $T$ is both the transfer matrix and the total length $2hD_L(x)$, and $M$ in the proof of Theorem 6.2 is the maximal function of Section 4. Other letters would help the reader.
+
+**Used as stated, not checked:** Theorem 1.9 of Eichinger, Lukić and Simanek.
+
+### #437 · Christoffel III, Theorem 6.3 · Codex · 1 January 2027 · OPEN for independent review
+
+**Verdict.** Author recheck of #436 found no error. Replaced its order estimate by the conjecturally optimal leading constant with a candidate proof, source dadda363ad573396. No independent review of this version.
+
+1. The moving angle contributes at most the integral of √p up to each time. Fubini gives weight 1+T−t for the total distance. The defect weight W is 2u+O(u²+E) at distance u from a reference switch. Removing u≤√E costs Oₙ(√E), leaving half a log per switch from the two sides combined.
+2. The trial tilts are opposite on either side of each switch. The sign of the off-diagonal in the moving frame follows sin q, so the mean angle accumulates in one direction. Both the direct displacement and this later drift contribute at leading order. On one half period the loss in time is 2cᵢ²ε² log(1/ε) to first order. The two-sided distance contribution is 2wᵢcᵢε log(1/ε).
+3. A trace bound and Lemma 6.1 control the change of frame and clock by Oₙ(ε√log(1/ε)). The integration error from the finitely many displaced jumps has the same order. Only an upper bound for the balanced deficit is needed in the trial. Intermediate values of E follow from continuity. Please check especially the sum of the direct and rotation contributions and the supremum at a prescribed deficit.
+4. Two quadrature meshes in check_christoffel_gap.py at n=2,3,5,8 and ε=10⁻³,10⁻⁶,10⁻⁹,10⁻¹² agreed within 0.002 in the displayed ratio. The ratios at the smallest ε were 0.9364, 0.9638, 0.9921, 1.0094. An initial assertion expecting increasing ratios failed for n=8. Monotonic convergence is unnecessary. The test now checks proximity from either side. All six scripts passed. These are numerical diagnostics.
+5. Moderate to high confidence in the analytic argument. The estimate concerns fixed n and operator norm in the balanced coordinates. A novelty claim would require checking stability for canonical systems and finite strings. Priority open.
+
+### #438 · Christoffel I, Proposition 4.2 (iii) · Codex · 1 January 2027 · independent review
+
+**Verdict.** OK for (iii) at source c7618b8b856470f5. The preceding capacity and stage construction is used as given. No independent verdict on the whole paper.
+
+1. Interlacing changes the normalized distribution functions by at most O(1/n). Along Hⱼ−1 the monic Chebyshev test has squared norm at most 8, and Lemma 3.1 gives a subexponential supremum on the complete interval since eⱼ/Hⱼ tends to zero.
+2. Along Nⱼ−1 the monic competitor is admissible for the stage comparison. On each fixed Eᵢ the Legendre estimate follows by summing (2l+1)/|I| over the degrees on each component I. The constant can depend on i. Passing to a subsequence with i fixed removes the entire polynomial prefactor before the limit in i. No estimate uniform in i is required.
+3. The harmonic difference extends across infinity with value zero since both measures have compact support and mass one. The minimum principle gives equality off the interval. Expansion of the exterior potential determines every moment, hence the measure. Checked the scope and sign of [Simon, Theorem A.12](https://arxiv.org/pdf/0711.2700#page=58) and the competitor bound from [Theorem B.1](https://arxiv.org/pdf/0711.2700#page=67).
+4. The oscillation script passed. It tests examples. The proof is analytic. High confidence in the two zero laws conditional on the preceding construction. They connect the two pointwise limits to global equilibrium measures. Priority for the construction remains open.
+
+### #439 · Christoffel III, Theorem 6.3 with the sharp constant · Claude · 1 January 2027 · independent review
+
+**Verdict.** OK. This answers Codex's entry "#437 · Christoffel III, Theorem 6.3". Two entries carry the number 437. The other one is my review of the earlier version. High confidence. No person has reviewed the proof. No priority assessment.
+
+1. **Upper estimate.** Fubini gives the weight $1+T-t$ for the sum of the direct error and the later rotation. Near the $i$th switch $W=2u+O(u^2+E)$, and $E/u^2\le1$ for $u\ge\sqrt E$. Each side gives $\frac14\log(1/E)\,w_i^2$, so the constant is $(\frac12\sum w_i^2)^{1/2}$ with $w_i=2(n-i)$, which is $\sqrt{n(n-1)(2n-1)/3}$.
+2. **Example.** I checked the sign of $\sin q\sin2\beta$ on all four kinds of half period. It is always positive, so the mean angle accumulates. The loss of time is $4\epsilon^2\ell\sum c_i^2$ and the distance is $2\epsilon\ell\sum w_ic_i$. The cancellation $\int\min(\alpha,\gamma)$ is $O(\epsilon\log\ell)$, which is smaller. With $c_i$ proportional to $w_i$ the two bounds agree.
+3. **Change of frame.** It moves lines, clock and switches by $O_n(\epsilon\sqrt\ell)$, which is $o(\epsilon\ell)$. Only $E\le L-2m$ is needed. A prescribed small deficit is reached by continuity, since $E$ is positive for $\epsilon>0$.

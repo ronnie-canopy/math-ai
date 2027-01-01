@@ -1,0 +1,25 @@
+% christoffel_3_systems.tex Lemma 6.1 lem:countarea
+Suppose $G(x)>0$ at a real $x$. For $h,y>0$ and $n=N_L([x-h,x+h])$,
+\begin{equation}\label{eq:countarea}
+ n-1\le hD_L(x)\le hD_L(x+iy),\qquad
+ k_L(x+iy)\ge\frac{y(n-1)_+^2}{h^2\im m(x+iy)} .
+\end{equation}
+The coefficient one in the first inequality is sharp.
+
+Take $S=\sqrt{D_L(x)}G(x)^{-1/2}$ and write
+$v(s,x+\lambda)=T(s,x)S X(s,\lambda)$. Then
+\[
+ X'=\lambda j H X,\qquad H=S^tT(s,x)^t A(s)T(s,x)S,\qquad
+ \int_0^L H=D_L(x)I .
+\]
+Both boundary lines are independent of $\lambda$. The lifted angle $\theta$ of $X$ starts at a fixed value and satisfies $\theta'=\lambda e^t H e$, $e=X/|X|$. Its terminal value increases strictly in $\lambda$, since
+$|X(L)|^2\partial_\lambda\theta(L)=\int_0^L X^t H X>0$ by differentiation. Zero energy would force a constant vector in the kernel of $\int H$.
+
+Compare both endpoints at once. For $q(s)=\theta(s,h)-\theta(s,-h)$ we have $q(0)=0$ and $q(L)\ge(n-1)\pi$. The sum of the two projections $ee^t$ has eigenvalues $1\pm|\cos q|$. Hence $0\le q'\le h(1+|\cos q|)\operatorname{tr}H$. Since $\int_0^\pi(1+|\cos u|)^{-1}\,du=2$, integration gives $2(n-1)\le 2hD_L(x)$. On two successive unit intervals take $A=e_1e_1^t,e_2e_2^t$ respectively, $B=0$. Then $G(0)=I$ and $v_1(2,z)=1-z^2$, giving equality at $x=0,h=1$.
+
+Let $r_\alpha(s)$ be the rows of $A(s)^{1/2}$. Expanding the determinant and using $\det T(s,z)=1$ gives
+\[
+ D_L(z)^2=\sum_{\alpha,\beta=1}^2\int_{0<s<t<L}
+ \left|r_\beta(t)T_s(t,z)j r_\alpha(s)^t\right|^2\,ds\,dt .
+\]
+Each scalar inside the modulus is identically zero or has only real zeros. Indeed a nonreal zero with both rows nonzero would connect two real lines, giving zero energy by the flux identity on $[s,t]$. That solution would then solve the equation for every parameter. The vertical monotonicity argument of Lemma~\ref{lem:compact} applies to each scalar, proving the second inequality. Finally change columns to $v$ and the Weyl column $T(m,1)^t$. This preserves the Gram determinant and bounds it by $k_L(z)\im m(z)/y$ by the Weyl inequality.

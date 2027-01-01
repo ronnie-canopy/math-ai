@@ -1,0 +1,71 @@
+% christoffel_3_systems.tex Theorem 6.3 thm:countstability
+With $n\ge2$ as in Lemma~\ref{lem:countarea} put $E=T-2(n-1)$ and $\mathcal D=\int_0^T\|K(t)-K_0(t)\|\,dt$ in operator norm. For fixed $n$, taking the supremum over systems with that count and deficit,
+\[
+ \lim_{E\downarrow0}\ \sup\frac{\mathcal D}{\sqrt{E\log(2/E)}}
+ =\sqrt{\frac{n(n-1)(2n-1)}3}.
+\]
+At equality in the count, $K=K_0$ almost everywhere and the terminal line in the $X$ coordinates is the initial one rotated by $(n-1)\pi/2$. Conversely these lines and the indicated alternating sequence of $n$ pieces of lengths $1,2,\ldots,2,1$ give equality.
+
+Let $\alpha$ be the mean of the two lifted angles and $q$ their difference as before. Write $K$ in the frame at angle $\alpha$ as
+$\left(\begin{smallmatrix}a&b\\b&1-a\end{smallmatrix}\right)$.
+Then
+\[
+ \dot q=1+(2a-1)\cos q,\qquad \dot\alpha=b\sin q .
+\]
+Take $p=1-a$ for $\cos q\ge0$ and $p=a$ otherwise. This is the mass in the direction perpendicular to the maximizing line. Put $F(v)=\int_0^v(1+|\cos u|)^{-1}\,du$ and $r=F(q)$. Thus
+\[
+ 1-\dot r=\frac{2p|\cos q|}{1+|\cos q|},\qquad
+ 0\le t-r(t)\le T-r(T)\le E .
+\]
+The last inequality uses $q(T)\ge(n-1)\pi$. The maximizing line switches at odd integers of $r$. If $E=0$ then $r=t$, $p=0$ almost everywhere and $b=0$ since $b^2\le p(1-p)$. Hence $\alpha$ is constant. Strict energy monotonicity forces both endpoints onto the terminal line. Conversely the stated alternating projections give $\alpha$ constant and $r=t$ by uniqueness on each piece, so both endpoints hit the required line with exactly $n-2$ hits between them.
+
+We determine the leading constant. Write $m=n-1$, $t_i=2i-1$ and $w_i=1+2m-t_i=2(n-i)$ for $1\le i\le m$. The distance to the maximizing projection in the moving frame is $\sqrt{p^2+b^2}\le\sqrt p$. The accumulated rotation is bounded by $\int_0^t\sqrt p$ since $|\dot\alpha|\le\sqrt p$. The choices of axis for $r$ and $t$ can disagree only within $E$ of a switch. Thus, with $W=2|\cos q|/(1+|\cos q|)$,
+\[
+ \mathcal D\le O_n(E)+\int_0^T(1+T-t)\sqrt p\,dt,\qquad \int_0^T Wp\,dt\le E .
+\]
+Omit $|t-t_i|\le\sqrt E$ at a cost $O_n(\sqrt E)$. On the remainder $J$, Cauchy--Schwarz bounds the integral by
+\[
+ \sqrt E\left(\int_J\frac{(1+T-t)^2}{W}\,dt\right)^{1/2},\qquad
+ \int_J\frac{(1+T-t)^2}{W}\,dt
+ =\tfrac12\log(1/E)\sum_{i=1}^m w_i^2+O_n(1).
+\]
+Indeed $F'((i-1/2)\pi)=1$, so near $t_i$, with $u=|t-t_i|\ge\sqrt E$, we have $W=2u+O(u^2+E)$ and $W^{-1}=(2u)^{-1}+O(1)$. Away from these neighborhoods $W$ is bounded below. This proves the upper estimate.
+
+\smallskip\noindent
+\emph{Attainment to leading order.}
+First work in the original time $s$ at $x=0,h=1$ with a trace-one coefficient $K_*$ and initial direction $e_1$. Use the angle difference $0\le q\le m\pi$ as parameter. Around the $i$th switch $q_i=(i-1/2)\pi$, for $|q-q_i|<\pi/2$, put
+\[
+ c_i=\frac{w_i}{8n},\qquad u=|q-q_i|,\qquad
+ \gamma=\frac{c_i\epsilon}{\epsilon+u},\qquad 0<\epsilon<1/10 .
+\]
+Let $\beta_0=0$ for $\cos q>0$ and $\beta_0=\pi/2$ for $\cos q<0$. Set $\beta=\beta_0+\gamma$ before the switch and $\beta=\beta_0-\gamma$ after it. Values at the break points are immaterial. Take $K_*$ to project onto the direction $\alpha+\beta$, defining
+\[
+ \frac{ds}{dq}=\frac1{1+|\cos q|\cos(2\gamma)},\qquad
+ \frac{d\alpha}{dq}=\tfrac12|\sin q|\sin(2\gamma)\frac{ds}{dq},
+ \qquad s(0)=\alpha(0)=0 .
+\]
+These are the two angle equations since $\sin q\sin(2\beta)=|\sin q|\sin(2\gamma)$. At $L=s(m\pi)$ both endpoint solutions hit the line at angle $\alpha(m\pi)+m\pi/2$. To realize the prescribed terminal condition take a smooth rotation $R(s)$ from the identity to rotation by $\pi/2-\alpha(m\pi)-m\pi/2$, set $A=RK_*R^t$, $B=jR'R^t$, and extend by the free system after $L$. The transfer at zero is $R$. The Gram matrix $G(0)=\int_0^L K_*\,ds$ is positive definite since the directions span the plane. Strict angular monotonicity therefore gives exactly $n$ hits.
+
+Put $\ell=\log(1/\epsilon)$. On either half of the $i$th period,
+\[
+ \int(ds-F'(q)\,dq)=2c_i^2\epsilon^2\ell+O_n(\epsilon^2),\qquad
+ \int d\alpha=c_i\epsilon\ell+O_n(\epsilon).
+\]
+Indeed the respective integrands in $q$ are $2u\gamma^2+O(u^2\gamma^2+u\gamma^4)$ and $\gamma+O(u\gamma+\gamma^3)$. In particular
+$L-2m=4\epsilon^2\ell\sum_i c_i^2+O_n(\epsilon^2)$.
+
+Compare first with the unrotated projections at angles $\beta_0$. The distance is $|\sin(\alpha\pm\gamma)|$. Its integral equals $\int(\alpha+\gamma)\,ds+o(\epsilon\ell)$. To see this, $\sup\alpha=O_n(\epsilon\ell)$ and the cubic error integrates to $o(\epsilon\ell)$. Cancellation costs at most $2\int\min(\alpha,\gamma)\,ds$, which is $o(\epsilon\ell)$ by splitting at $u=1/\ell$. Also $\int\gamma\,ds=2\epsilon\ell\sum_i c_i+O_n(\epsilon)$. By integration by parts,
+\[
+ \int\alpha\,ds=\int (L-s)\,d\alpha
+ =2\epsilon\ell\sum_i (2m-t_i)c_i+o(\epsilon\ell),
+\]
+since $s=F(q)+O_n(\epsilon^2\ell)$ and $\int u\,d\alpha=O_n(\epsilon)$ on each half.
+
+Finally $\operatorname{tr}G(0)=L$ and $\det G(0)\ge m^2$ by Lemma~\ref{lem:countarea}. The eigenvalue difference is at most $\sqrt{L^2-4m^2}$, hence $S=I+O_n(\epsilon\sqrt\ell)$. Balancing changes the initial line, the coefficient after trace normalization and the time derivative $dt/ds$ from their original values by $O_n(\epsilon\sqrt\ell)$. The switch times in $t$ differ from $t_i$ by the same order. Thus
+\[
+ \mathcal D=2\epsilon\ell\sum_i w_i c_i+o(\epsilon\ell),\qquad
+ 0<E\le L-2m .
+\]
+Positivity follows from rigidity. Since $E\log(2/E)$ increases near zero, the limiting lower bound for the ratio is
+$(\sum_i w_i c_i)/\sqrt{2\sum_i c_i^2}=(\tfrac12\sum_i w_i^2)^{1/2}$.
+The example covers every sufficiently small positive deficit by continuity of $E$ in $\epsilon$ down to zero.

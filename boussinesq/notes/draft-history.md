@@ -6135,3 +6135,51 @@ Finally let $\mathcal Pf(x)=f(-x)$. Since $\mathcal PH\mathcal P=-(H_0-\widetild
 ## IV.5.3 · 28 December 2026 · #366
 
 Former open question before 5.4. “Under integrability alone eigenvalues can accumulate at zero, and we do not know whether (ii) can hold then.” The counterexample in 5.4 concerns purely absolutely continuous spectrum. Behavior in the presence of an infinite point spectrum remains separate.
+
+
+## 1 January 2027 · Christoffel III, earlier stability estimate and one-switch proof, #436
+
+Replaced by the sharp leading constant for fixed n in #437.
+
+With $n\ge2$ as in Lemma~\ref{lem:countarea} put $E=T-2(n-1)$. For $0<E<1/4$,
+\[
+ \int_0^T\|K(t)-K_0(t)\|\,dt\le C_n\sqrt{E\log(2/E)} .
+\]
+The order is sharp already for $n=2$. At equality in the count, $K=K_0$ almost everywhere and the terminal line in the $X$ coordinates is the initial one rotated by $(n-1)\pi/2$. Conversely these lines and the indicated alternating sequence of $n$ pieces of lengths $1,2,\ldots,2,1$ give equality.
+
+For $E>0$, set $d(t)=\operatorname{dist}(t,1+2\mathbb Z)$. On $d(t)>2E$ we have
+\[
+ |\cos q|\ge (2/\pi)\operatorname{dist}(r,1+2\mathbb Z)\ge d(t)/\pi
+\]
+since $F$ is $1$-Lipschitz and maps the zeros of cosine to odd integers. Thus $\int_{d>2E}p d\,dt\le\pi E$. The omitted set has length $O_n(E)$, and $\int_{d>2E}dt/d=O_n(\log(2/E))$. Cauchy--Schwarz now gives
+\[
+ \int_0^T\sqrt p\,dt\le C_n\sqrt{E\log(2/E)} .
+\]
+This bounds the total variation of $\alpha$ since $|b|\le\sqrt p$. The operator norm distance to the maximizing projection in this moving frame is $\sqrt{p^2+b^2}\le\sqrt p$. Outside the omitted set the choice of axis agrees with that of $K_0$ up to the rotation $\alpha(t)-\alpha(0)$. Integrating gives the bound.
+
+\smallskip\noindent
+\emph{Sharpness.}
+First construct an unbalanced trace-one system at $x=0,h=1$ with initial direction $e_1$. Use $0\le q\le\pi$ as parameter. For $0<\epsilon<1/10$ let
+\[
+ \beta(q)=
+ \begin{cases}
+ 0&0\le q<\pi/4,\\
+ \epsilon/(\epsilon+\pi/2-q)&\pi/4\le q<\pi/2,\\
+ \pi/2&\pi/2\le q\le\pi .
+ \end{cases}
+\]
+Take $K$ to project onto the direction at angle $\alpha+\beta$, defining the original time $s$ and mean angle by
+\[
+ \frac{ds}{dq}=\frac1{1+\cos q\cos(2\beta)},\qquad
+ \frac{d\alpha}{dq}=\tfrac12\sin q\sin(2\beta)\frac{ds}{dq},
+ \qquad s(0)=\alpha(0)=0 .
+\]
+These are exactly the two angle equations, so at $L=s(\pi)$ the endpoint angles are $\alpha(\pi)\pm\pi/2$. Use their common line as terminal condition. To realize the original boundary convention take a smooth rotation $R(s)$ from the identity to rotation by $-\alpha(\pi)$, set $A=RKR^t$, $B=jR'R^t$, and extend by the free system after $L$. The transfer at zero is $R$, and the count is two.
+
+On the middle interval write $u=\pi/2-q$. There $ds/dq$ is bounded above and below by positive constants, and $\sin(2\beta)$ is comparable to $\beta$. Outside it $ds/dq=F'(q)$. Hence
+\[
+ \alpha(\pi)\asymp\epsilon\log(1/\epsilon),\qquad
+ 0\le L-2\le C\int_0^{\pi/4}u\left(\frac{\epsilon}{\epsilon+u}\right)^2du
+ \le C\epsilon^2\log(1/\epsilon).
+\]
+Now $G(0)=\int K\,ds$ has trace $L$ and determinant at least one by Lemma~\ref{lem:countarea}. Its eigenvalues differ by at most $\sqrt{L^2-4}$, so $S=I+O(\epsilon\sqrt{\log(1/\epsilon)})$. Balancing changes both the initial line and the final projection direction by $o(\alpha(\pi))$, and $dt/ds=1+o(1)$ uniformly. On the last half of the final unit interval $K_0$ projects perpendicular to the balanced initial line, whereas the balanced coefficient projects onto a line differing from that perpendicular by $\alpha(\pi)+o(\alpha(\pi))$. The integral distance is therefore at least $c\epsilon\log(1/\epsilon)$. Since $0\le E\le L-2$, equality is excluded by rigidity and this lower bound is at least a constant times $\sqrt{E\log(2/E)}$.

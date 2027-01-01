@@ -1,0 +1,38 @@
+% christoffel_3_systems.tex Theorem 6.2 thm:anyscale
+Let $\log w\in L^1_{\rm loc}(J)$ and let $r_L>0$ tend to infinity along $N$. The following are equivalent along these lengths.
+\begin{enumerate}
+\item[(i)] $N_L/r_L$ converges vaguely on $\R$.
+\item[(ii)] $(2r_L)^{-1}\log k_L$ converges locally uniformly in $\C_+$ to a finite function.
+\item[(iii)] $k_L(x)/r_L$ has finite limits on a set of admissible points accumulating in $J$.
+\end{enumerate}
+Either all three limits vanish or the first limit has positive real analytic density $\rho$ on $J$, given by the inward normal derivative of the second limit divided by $\pi$. In both cases $k_L(x)/r_L\to\rho(x)/w(x)$ at every admissible point, taking $\rho=0$ in the first case. The local uniformity assertion of Theorem~\ref{thm:counts} still holds.
+
+\emph{Intrinsic scale.}
+Put $H=T(\cdot,0)^t A T(\cdot,0)$ and $M=T(\cdot,0)^{-1}T(\cdot,z)$, so $M'=zjHM$ and $\int_0^\infty\operatorname{tr}H=\infty$. Some initial segment has positive definite $\int H$. Otherwise nesting gives a common real null direction, a constant solution for $M$ belonging projectively to every Weyl disk. This contradicts $\im m>0$. On that segment $G(z)>0$ for every $z$, since any column of zero energy in these coordinates would be constant. Hence $k_L$ is bounded below on compact sets by a fixed positive constant for large $L$.
+
+We claim $s_L=\tfrac12\log k_L(i)\to\infty$. Otherwise at $z=i$ both the first and the Weyl columns have finite energy, so $\int_0^\infty\operatorname{tr}(M^*HM)<\infty$. But $P=M^{-1}$ satisfies $P'=-i j M^t HM P$ since $\det M=1$. The coefficient norm is at most $\operatorname{tr}(M^*HM)$ by factoring through $H^{1/2}$. Gronwall bounds $P$, contradicting the infinite trace integral since $H=P^*M^*HM P$.
+
+\smallskip\noindent
+\emph{Compactness and counts.}
+Write $s=s_L$, $g_L=(2s)^{-1}\log k_L$ and
+\[
+ u_L=s^{-1}\log|a_L|+(2s)^{-1}\log\im Q_L(i).
+\]
+By \eqref{eq:flux} and Harnack, $u_L-g_L=O_K(1/s)$ on each compact $K\subset\C_+$. The harmonic functions $u_L$ equal one at $i$. On each relatively compact connected subdomain containing $i$ they are eventually bounded below by $-1$ by the fixed segment estimate. Harnack applied to $u_L+2$ gives local upper bounds. Vertical monotonicity and reflection extend the upper bounds for both functions to plane compacts. Thus the extraction in Lemma~\ref{lem:compact} gives on a subsequence
+\[
+ g_L\longrightarrow U\quad\text{locally uniformly in }\C_+,\qquad
+ N_L/s\longrightarrow \nu=(2\pi)^{-1}\Delta U_{\rm even}\quad\text{vaguely},
+\]
+where $U$ is positive harmonic with $U(i)=1$.
+
+Apply only the upper bound in Lemma~\ref{lem:local} to $g_L-(\log s)/(2s)$, with $s$ replacing the scale and $L$ still the endpoint. Its proof needs only Lemma~\ref{lem:norm} and the upper bounds just obtained. At fixed height this gives $0\le U(x+iy)\le Cy$ locally over $J$. Reflection and the boundary point lemma give $\nu=\rho_*\,dx$ on $J$, with $\pi\rho_*=\partial_y U>0$ real analytic. Thus for every nondegenerate compact interval $I\subset J$, $N_L(I)/s\to\nu(I)>0$ on this subsequence.
+
+\smallskip\noindent
+\emph{Lower bound and change of scale.}
+On a working compact subinterval take $h$ fixed so that every $[x-h,x+h]$ contains $I$. Now \eqref{eq:countarea} at $y=1/s$ gives
+\[
+ k_L(x+i/s)\ge\frac{c s}{1+(P_{1/s}*\mu)(x)} .
+\]
+This supplies the missing lower bound of Lemma~\ref{lem:local} by vertical monotonicity. Proposition~\ref{prop:sysheight} and the sine kernel argument using \cite[Theorem 1.9]{ELS} in the proof of Theorem~\ref{thm:counts} now apply with scale $s$, giving $k_L(x)/s\to\rho_*(x)/w(x)$ with the stated uniformity.
+
+Under any of (i)--(iii), $s/r_L$ is bounded. Otherwise extract as above from a sequence where it diverges, and test respectively on a continuous compactly supported majorant of the indicator of $I$, at $i$, or at one admissible test point. Pass further to $s/r_L\to c\ge0$. The three limits are $c\nu,cU,c\rho_*/w$. Any one determines the other two by the uniqueness arguments at the end of the proof of Theorem~\ref{thm:counts}, also for $c=0$. This proves the theorem.

@@ -530,3 +530,7 @@ I compared [step and dominant](../python/check_ergodic_odd.py) with a temporary 
 ### 31 December 2026 · Codex · Origin values from power moments
 
 In [log_periodic_controls](../python/check_christoffel_switch.py) the even Hankel system for cutoff 256 gave an indeterminate ball at 1600 and 2048 bits despite positive density. A different size even reported a singular matrix at 2048 bits. Rebuild the entries from the exact rationals inside the higher precision context. At 3072 bits the 256 case gave over 800 relative accuracy bits. Check relative accuracy before reporting any value. A smaller problem can fail at a precision where a larger case passed.
+
+### Christoffel III, small count deficit, 1 January 2027
+
+For the balanced rotating examples in Theorem 6.3 subtracting 2(n−1) from twice the Gram area loses the signal. Integrate the excess of the clock over the reference clock directly and subtract the anisotropy correction (λ₊−λ₋)²/(trace + 2√det) using the two Gram eigenvalues. The scaled distances can approach the limiting coefficient from either side. Compare quadrature meshes before judging the asymptotics.
