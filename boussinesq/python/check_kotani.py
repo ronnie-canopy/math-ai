@@ -23,6 +23,7 @@ delta = 1 - B(v, v) B(u, u) / |B(v, u)|^2 in [0, 1) measures how far the two lin
 
 import itertools
 
+import julia_transfer as jt
 import numpy as np
 from check_ergodic import BETA, make_pot
 from check_thouless_real import periodic_pot, qr_t
@@ -70,8 +71,10 @@ def part_a() -> None:
 
 # ---------------------------------------------------------------- periodic
 def monodromy(z: complex, pot) -> np.ndarray:
-    s = solve_ivp(rhs, (0.0, 1.0), np.eye(3, dtype=complex).ravel(), args=(-1j * z, pot), rtol=1e-12, atol=1e-14,
-                  method="DOP853")
+    one = np.eye(3, dtype=complex)
+    if (eq := jt.equation(pot)) is not None:
+        return jt.step(eq, z, one, 0.0, 1.0, rtol=1e-12)
+    s = solve_ivp(rhs, (0.0, 1.0), one.ravel(), args=(-1j * z, pot), rtol=1e-12, atol=1e-14, method="DOP853")
     return s.y[:, -1].reshape(3, 3)
 
 
@@ -115,10 +118,13 @@ def dominant_line(z: complex, x_from: float, pot) -> tuple[np.ndarray, np.ndarra
     y = np.array([1.0, 0.3 + 0.2j, -0.4 + 0.1j], dtype=complex)
     step = 25.0 if x_from < 0 else -25.0
     edges = np.arange(x_from, 0.0, step).tolist() + [0.0]
+    xs = np.linspace(0.0, 50.0, 2501)
+    if (eq := jt.equation(pot)) is not None:
+        y = jt.line(eq, z, y, edges, rtol=1e-11)[0][-1]
+        return y, xs, jt.samples(eq, z, y[:, None], xs, rtol=1e-11)[:, :, 0].T
     for lo, hi in itertools.pairwise(edges):
         s = solve_ivp(rhs, (lo, hi), y, args=(-1j * z, pot), rtol=1e-11, atol=1e-13, method="DOP853")
         y = s.y[:, -1] / np.linalg.norm(s.y[:, -1])
-    xs = np.linspace(0.0, 50.0, 2501)
     s = solve_ivp(rhs, (0.0, 50.0), y, args=(-1j * z, pot), rtol=1e-11, atol=1e-13, method="DOP853", t_eval=xs)
     return y, xs, s.y
 

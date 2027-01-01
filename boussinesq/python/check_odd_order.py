@@ -29,7 +29,9 @@ and |phi(x)|^2 = (1/n) |lam|^(-(n-1)/n) (1 + o(1)) when |B(phi, phi)| = 1.
 
 import math
 from collections.abc import Callable
+from functools import cached_property
 
+import julia_transfer as jt
 import numpy as np
 from scipy.integrate import solve_ivp
 
@@ -64,6 +66,16 @@ class Operator:
         self.coeff = coeff  # coeff(j, r) -> callable, the r-th derivative of h_j
         self.parts: dict[str, Trig] = parts or {}  # the real coefficient functions the operator was built from
 
+    @cached_property
+    def equation(self) -> jt.Trig | None:
+        """The equation for the Julia backend, or None without it or for coefficients of another form."""
+        if not jt.ENABLED:
+            return None
+        try:
+            return jt.periodic_fit(lambda x: self.companion(x, 0.0)[-1], sizes=(4, 16))
+        except ValueError:
+            return None
+
     def companion(self, x: float, lam: complex) -> np.ndarray:
         n = self.n
         a = np.zeros((n, n), dtype=complex)
@@ -89,6 +101,12 @@ class Operator:
     def transfer(self, lam: complex, a: float, b: float, jets: np.ndarray, t_eval=None):
         n = self.n
         k = jets.shape[1]
+        if self.equation is not None and (t_eval is None or t_eval[0] == a):
+            if a == b:
+                return jets.astype(complex)
+            if t_eval is None:
+                return jt.step(self.equation, lam, jets, a, b, rtol=1e-12)
+            return jt.samples(self.equation, lam, jets, t_eval, rtol=1e-12).transpose(1, 2, 0)
 
         def rhs(x, v):
             return (self.companion(x, lam) @ v.reshape(n, k)).ravel()

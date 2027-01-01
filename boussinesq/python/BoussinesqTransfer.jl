@@ -2,7 +2,7 @@
 module BoussinesqTransfer
 
 using LinearAlgebra
-export JetEquation, third_order, fifth_order, propagate, transfer_matrix, sample_jets, qr_flow
+export JetEquation, third_order, fifth_order, trig_equation, bump_equation, table_equation, propagate, transfer_matrix, sample_jets, qr_flow, line_flow
 
 include("dop853_table.jl")
 
@@ -38,6 +38,74 @@ function fifth_order(kind::Symbol)
         (-im * λ - (a3 + b1) / 2, -1.5 * a2 - b0, -1.5 * a1, -a0, 0.0)
     end
     JetEquation(5, row)
+end
+
+"""Equation of order N whose lower coefficients are trigonometric sums. Coefficient i is
+sum over k of C[i, k] cos(w[k] x) + S[i, k] sin(w[k] x), and -iλ is added to the first one, as for
+H = i dᴺ + ... with real spectral parameter λ. The frequencies w need not be commensurable.
+"""
+trig_equation(w, C, S) = trig_equation(Val(size(C, 1)), collect(Float64, w), ComplexF64.(C), ComplexF64.(S))
+function trig_equation(::Val{N}, w::Vector{Float64}, C::Matrix{ComplexF64}, S::Matrix{ComplexF64}) where {N}
+    size(C) == size(S) == (N, length(w)) || throw(DimensionMismatch("expected one column per frequency"))
+    c, s = similar(w), similar(w)  # scratch space, so one equation serves one task
+    function row(x, λ)
+        @inbounds for k in eachindex(w)
+            s[k], c[k] = sincos(w[k] * x)
+        end
+        ntuple(Val(N)) do i
+            total = i == 1 ? -im * λ : 0.0im
+            @inbounds for k in eachindex(w)
+                total += C[i, k] * c[k] + S[i, k] * s[k]
+            end
+            total
+        end
+    end
+    JetEquation(N, row)
+end
+
+"""The third-order equation for q₁ = Σ a β((x-m)/h) and p = Σ b β((x-m)/h) with β(t) = exp(1 - 1/(1-t²)) on |t| < 1.
+Each column of terms is (m, h, a, b).
+"""
+function bump_equation(terms::Matrix{Float64})
+    size(terms, 1) == 4 || throw(DimensionMismatch("expected four numbers per bump"))
+    function row(x, λ)
+        q = dq = p = 0.0
+        @inbounds for k in axes(terms, 2)
+            m, h, a, b = terms[1, k], terms[2, k], terms[3, k], terms[4, k]
+            t = (x - m) / h
+            abs(t) < 1 || continue
+            s = 1 - t * t
+            v = exp(1 - 1 / s)
+            q += a * v
+            dq -= a / h * v * 2t / s^2
+            p += b * v
+        end
+        (-im * (λ + p) - dq / 2, complex(-q), 0.0im)
+    end
+    JetEquation(3, row)
+end
+
+"""Equation of order N with coefficients given by Chebyshev series on equal panels of [a, b]: C[d+1, i, k] is the
+coefficient of degree d of coefficient i on panel k. As in trig_equation, -iλ is added to the first one.
+"""
+table_equation(a, b, C::Array{ComplexF64,3}) = table_equation(Val(size(C, 2)), Float64(a), Float64(b), C)
+function table_equation(::Val{N}, a::Float64, b::Float64, C::Array{ComplexF64,3}) where {N}
+    panels, top = size(C, 3), size(C, 1)
+    slack = 1e-12 * (b - a)
+    function row(x, λ)
+        a - slack <= x <= b + slack || throw(DomainError(x, "outside the table [$a, $b]"))
+        s = (x - a) / (b - a) * panels
+        k = clamp(floor(Int, s) + 1, 1, panels)
+        t = 2 * (s - (k - 1)) - 1
+        ntuple(Val(N)) do i
+            u = w = 0.0im
+            @inbounds for d in top:-1:2
+                u, w = 2t * u - w + C[d, i, k], u
+            end
+            (i == 1 ? -im * λ : 0.0im) + t * u - w + C[1, i, k]
+        end
+    end
+    JetEquation(N, row)
 end
 
 function stage!(K, j, eq::JetEquation{N}, λ, x, y) where {N}
@@ -153,6 +221,32 @@ transfer_matrix(eq::JetEquation{N}, λ, a, b; kw...) where {N} =
 
 """Unnormalized solution at each grid point. Dimensions are order × columns × points."""
 sample_jets(eq, λ, frame, grid; kw...) = trajectory(eq, λ, frame, grid, false, true; kw...).history
+
+"""Follow one solution along a monotone grid and divide by its norm at every point. Return the unit
+jets (order × points) and the principal logarithms of y(x[j+1]) / y(x[j]) before normalization. The phase of the
+solution is kept, so the sum of the logarithms is a continuous branch of log y if the grid resolves the phase.
+"""
+function line_flow(eq::JetEquation{N}, λ, jet, grid; rtol=1e-10, atol=rtol / 100, maxsteps=100000) where {N}
+    xs = collect(Float64, grid)
+    length(jet) == N || throw(DimensionMismatch("expected a jet of length $N"))
+    length(xs) >= 2 && (issorted(xs; lt=(<=)) || issorted(xs; lt=(<=), rev=true)) ||
+        throw(ArgumentError("grid must be strictly monotone"))
+    z = ComplexF64(λ)
+    y = Matrix{ComplexF64}(reshape(collect(jet), N, 1))
+    isfinite(z) && all(isfinite, xs) && all(isfinite, y) && norm(y) > 0 || throw(ArgumentError("invalid input"))
+    y ./= norm(y)
+    b, K = similar(y), Matrix{ComplexF64}(undef, N, 13)
+    jets, logs = Matrix{ComplexF64}(undef, N, length(xs)), Vector{ComplexF64}(undef, length(xs) - 1)
+    jets[:, 1] = y
+    for j in eachindex(logs)
+        first = y[1]
+        integrate!(eq, z, y, b, K, xs[j], xs[j+1], rtol, atol, maxsteps)
+        logs[j] = log(y[1] / first)
+        y ./= norm(y)
+        jets[:, j+1] = y
+    end
+    (; jets, logs)
+end
 
 """QR after every grid interval in either direction. Return frame, rates in column
 order and optional history. Discard initial intervals from rates only. Rates are

@@ -30,6 +30,7 @@ The second-order transfers and the quartic integrals int_cell y^4 are Chebyshev 
 import time
 from math import comb
 
+import julia_transfer as jt
 import numpy as np
 from check_cell_stress import B0, DEG, bump, cells, taylor, weyl_lines
 from scipy.integrate import solve_ivp
@@ -73,6 +74,12 @@ def second_order(cheb: list[np.ndarray], left: np.ndarray, right: np.ndarray) ->
 
     The sums are carried with the backward (right) and forward (left) recursions P_j = Q(a_j, u_j) + P_{j+1} / n_j^4,
     so that nothing grows."""
+    if jt.ENABLED:  # the far cells first
+        r, v = (jt.quartic_lines(cheb, a[:, ::-1], back) for a, back in ((right, True), (left, False)))
+        m_plus, m_minus = r[:, 1] / r[:, 0], v[:, 1] / v[:, 0]
+        n_plus, n_minus = r[:, 2] / r[:, 0] ** 4, v[:, 2] / v[:, 0] ** 4
+        return (m_minus - m_plus, n_minus + n_plus, r[:, :2], r[:, 3] / r[:, 0] ** 4,
+                (m_minus, m_plus, n_minus, n_plus))
     s = left.shape[0]
     u, p = np.tile([1.0, 0.0], (s, 1)), np.zeros(s)
     for j in range(right.shape[1] - 1, -1, -1):

@@ -24,6 +24,7 @@ Run from python. About 5 minutes.
 
 from __future__ import annotations
 
+import julia_transfer as jt
 import numpy as np
 from lax3 import lagrange_form
 
@@ -42,6 +43,8 @@ def lines_H(E, th, K, Kp, X=40.0, h=0.01, seed=0):
         p = Kp * (np.sin(2 * np.pi * x) + np.cos(2 * np.pi * R2 * x + th + 0.3))
         return np.stack([v[1], v[2], (z - 1j * p - q1x / 2) * v[0] - q1 * v[1]])
 
+    if jt.ENABLED:
+        return _julia(f, 3, z, E.shape, X, h, rng)
     return _integrate(f, 3, E.shape, X, h, rng)
 
 
@@ -54,7 +57,28 @@ def lines_S(E, th, K, X=40.0, h=0.01, seed=0):
         V = K * (np.cos(2 * np.pi * x) + np.cos(2 * np.pi * R2 * x + th))
         return np.stack([v[1], (V - E) * v[0]])
 
+    if jt.ENABLED:
+        return _julia(f, 2, -E, E.shape, X, h, rng, real=True)
     return _integrate(f, 2, E.shape, X, h, rng, real=True)
+
+
+def _julia(f, n, free, shape, X, h, rng, real=False):
+    """The same lines from the adaptive solver in Julia, where the step h only sets the tolerance. The last component
+    of f is the highest derivative, with the constant `free` on the undifferentiated solution."""
+    def coefficients(x):  # solutions x coefficients, without `free`
+        unit = [f(x, np.repeat(np.eye(n)[j][:, None], free.size, 1))[-1] for j in range(n)]
+        return np.array([unit[0] - free, *unit[1:]]).T
+
+    waves = (2 * np.pi, 2 * np.pi * R2)
+    eqs = [jt.trig_fit(lambda x, i=i: coefficients(x)[i], waves) for i in range(free.size)]
+    grid = np.linspace(-X, 0, round(5 * X) + 1)
+    out = []
+    for sign in (1, -1):
+        v = rng.normal(size=(n, *shape)) + (0 if real else 1j * rng.normal(size=(n, *shape)))
+        # the bridge adds -i lam, so lam = i free
+        out.append(np.array([jt.line(eq, 1j * c, v[:, i], sign * grid, rtol=1e-7 * h**2)[0][-1]
+                             for i, (eq, c) in enumerate(zip(eqs, free, strict=True))]).T)
+    return out
 
 
 def _integrate(f, n, shape, X, h, rng, real=False):

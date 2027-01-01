@@ -135,7 +135,7 @@ The layout is the same in every project of math-ai ([shared rules](../AGENTS.md#
 | [Recovery III](papers/recovery_3_continuous.pdf) | [check_sign_gaps.py](python/check_sign_gaps.py) | Sign products across gaps, root sums and four-cell integral equations | 0.3 s |
 | [Recovery III](papers/recovery_3_continuous.pdf) | [check_continuous_parity.py](python/check_continuous_parity.py) | KdV, orders 2–16, fourth-order boundary problem, offset cost, skew square and sampling nodes | 0.7 s |
 
-The [Julia transfer library and timings](notes/julia-transfer.md) cover six fifth-order checks. Run `python tools/run_checks.py --julia` for all six. They took 30.7 seconds in total on 31 December, compared with 2482.3 seconds summed over the earlier Python records. Julia needs only its standard library. The default Python path and Julia path keep separate pass records.
+The [Julia transfer library and timings](notes/julia-transfer.md) cover 58 checks. Run `python tools/run_checks.py --julia` for all of them. They took 622 seconds in total on 31 December, compared with 7423 seconds in Python, with other work running during both. Julia needs only its standard library. The default Python path and Julia path keep separate pass records.
 
 Every formula in the papers is tested by a script in `python/`, or [notes/checks.md](notes/checks.md) says that it is not. The tests support the proofs and do not replace them.
 

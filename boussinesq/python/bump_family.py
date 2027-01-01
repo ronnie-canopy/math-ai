@@ -2,6 +2,7 @@
 
 from functools import lru_cache
 
+import julia_transfer as jt
 import numpy as np
 from check_boundary_xi import Potential
 from check_scattering import bump, unused
@@ -26,4 +27,5 @@ def bump_family(c: np.ndarray, centers, widths) -> Potential:
                 p += b * v
         return q, dq, p
 
-    return (lambda x: values(x)[0], lambda x: values(x)[1], lambda x: values(x)[2], unused)
+    pot = (lambda x: values(x)[0], lambda x: values(x)[1], lambda x: values(x)[2], unused)
+    return jt.attach_bumps(pot, [(m, h, a, b) for m, h, a, _, b in terms])

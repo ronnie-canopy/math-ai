@@ -18,7 +18,7 @@ This script differs from check_compact_weyl.py (Codex) in method:
       case 2 (c2 != 0, h = -c1/c2 complex): m2# - h m1# = m2 - h m1;
       at four spectral parameters each; and q# - q is not identically zero near 0 (pairs distinct).
 
-Run from python. About 10 minutes (the ODE evaluates large lambdified expressions).
+Run from python. Most of the time goes into building the symbolic expressions.
 In the nonreal case the window residual is about 1e-17/x^2 at any working precision: some step (not located)
 runs in double precision. The test is therefore relative to the 1/x^2 size of the terms: a wrong sign or constant
 would give order one.
@@ -26,10 +26,13 @@ would give order one.
 
 from __future__ import annotations
 
+import cmath
+
 import numpy as np
 import sympy as sp
 from scipy.integrate import quad, solve_ivp
 
+SCALAR = [{"exp": cmath.exp, "log": cmath.log}, "math"]  # for lambdify: functions of one complex number
 X = sp.Symbol("x", real=True)
 T = sp.Function("T")(X)
 
@@ -86,12 +89,15 @@ def build(lam0: complex, jet: tuple, t: float):
 
     exprs = [subsT(e) for e in exprs]
     Ts = sp.Symbol("Ts")
-    funcs = [sp.lambdify((X, Ts), e.subs(T, Ts), "numpy") for e in exprs]
+    # Scalar functions with shared subexpressions are about 300 times as fast as NumPy functions of the same
+    # formulas. Sharing adds rounding errors near 1e-12 of the size of a coefficient, so main compares with `plain`.
+    plain = [sp.lambdify((X, Ts), e.subs(T, Ts), SCALAR) for e in exprs]
+    funcs = [sp.lambdify((X, Ts), e.subs(T, Ts), SCALAR, cse=True) for e in exprs]
     mpfuncs = [sp.lambdify((X, Ts), exprs[i].subs(T, Ts), "mpmath") for i in (0, 2)]
     # in the free window (chi = 1) only the transformation terms remain: q# = -3 g0', p# = -3 (v0 g0)'
     window = [subsT(e) for e in (-3 * sp.diff(g0, X), -3 * sp.diff(g0, X, 2), -3 * sp.diff(v0 * g0, X))]
-    wfuncs = [sp.lambdify((X, Ts), e.subs(T, Ts), "numpy") for e in window]
-    Fn = sp.lambdify(X, F, "numpy")
+    wfuncs = [sp.lambdify((X, Ts), e.subs(T, Ts), SCALAR, cse=True) for e in window]
+    Fn = sp.lambdify(X, F, SCALAR, cse=True)
     Fmp = sp.lambdify(X, F, "mpmath")
 
     def tau_of(x):
@@ -114,7 +120,7 @@ def build(lam0: complex, jet: tuple, t: float):
         tau = t + mp.quad(Fmp, [xm, 0])
         return [abs(fn(xm, tau)) for fn in mpfuncs]
 
-    return {"coeffs": coeffs, "window_qp": window_qp, "tau_of": tau_of, "F": lambda x: Fn(x).real,
+    return {"coeffs": coeffs, "plain": lambda x: [complex(fn(x, tau_of(x))) for fn in plain], "window_qp": window_qp, "tau_of": tau_of, "F": lambda x: Fn(x).real,
             "alpha": float(alpha), "nu": float(nu)}
 
 
@@ -171,8 +177,9 @@ def main() -> None:
         assert worst < 1e-15, worst
         # also inside the cutoff the coefficients are real
         for x in (-0.3, -0.2, -0.12):
-            cf = m["coeffs"](x)
-            assert max(abs(complex(v).imag) for v in cf) < 1e-9
+            cf = m["plain"](x)
+            assert max(abs(v.imag) for v in cf) < 1e-9
+            assert np.max(np.abs(np.subtract(m["coeffs"](x), cf))) < 1e-10 * max(map(abs, cf))
         # 3. Weyl data
         err = 0.0
         for lam in lams:

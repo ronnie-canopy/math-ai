@@ -26,6 +26,9 @@ C. Statement (ii) with an embedded eigenvalue and compact support:
 Run from python. About 3 minutes (part C uses all cores).
 """
 
+from functools import cache
+
+import julia_transfer as jt
 import numpy as np
 from check_embedded import Prescribed
 from check_scattering import (
@@ -139,13 +142,19 @@ def part_b() -> None:
 LAM0_C: float = -8.0
 
 
+@cache
 def potential_c():
     return Prescribed(lam0=LAM0_C, b_s=0.0, b_t=0.0).potential()
 
 
 def d_and_derivative(lam: float, pot) -> tuple[complex, complex]:
     """D(lam) and D'(lam) for support [-a, a]: psi and d psi / d lam integrated together (L_3 psi_l = z psi_l - i
-    psi)."""
+    psi). The Julia backend has no joint integration: there both come from Cauchy's formula on a small circle."""
+    if jt.equation(pot) is not None:
+        turn = np.exp(2j * np.pi * np.arange(12) / 12)
+        r = 0.05 * abs(lam)  # D is analytic within abs(lam)
+        vals = np.array([jost(lam=lam + r * t, pot=pot)[0] for t in turn])
+        return complex(np.mean(vals)), complex(np.mean(vals / turn) / r)
     zeta = zeta_plus(lam)
     dz = -1j / (3 * zeta**2)  # d zeta / d lam, from zeta^3 = -i lam
 

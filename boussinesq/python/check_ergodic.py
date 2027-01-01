@@ -24,6 +24,7 @@ p = sin 2 pi x + 0.7 cos(2 pi beta x + 0.3), beta = sqrt 2 (not periodic). E[.] 
 
 import itertools
 
+import julia_transfer as jt
 import numpy as np
 from check_boundary_xi import rhs
 from lax3 import zeta_plus
@@ -45,11 +46,12 @@ def make_pot(beta: float, amp: float = 1.0, shift: float = 0.0):
 
     def p(x):
         return amp * (np.sin(TWO_PI * x) + 0.7 * np.cos(TWO_PI * beta * x + 0.3))
-    return q1, dq1, p, None
+    return jt.attach((q1, dq1, p, None), (TWO_PI, TWO_PI * beta))
 
 
 def b_form(u: np.ndarray, v: np.ndarray, q1: float) -> complex:
-    """B(u, v) of Lemma 2.2 on jets: u'' conj v - u' conj v' + u conj v'' + q_1 u conj v."""
+    """B(u, v) of Lemma 2.2 on jets: u'' conj v - u' conj v' + u conj v'' + q_1 u conj v. Arrays of jets have the
+    derivatives in the first axis."""
     return u[2] * np.conj(v[0]) - u[1] * np.conj(v[1]) + u[0] * np.conj(v[2]) + q1 * u[0] * np.conj(v[0])
 
 
@@ -64,6 +66,11 @@ def run(z: complex, x_from: float, x_to: float, grid: np.ndarray, pot) -> tuple[
     pts = np.sort(grid) if forward else np.sort(grid)[::-1]
     # warm up from x_from to the first grid point, in segments
     edges = np.arange(x_from, pts[0], 1.0 if forward else -1.0).tolist() + [pts[0]]
+    if (eq := jt.equation(pot)) is not None:
+        y = jt.line(eq, z, y, edges, rtol=1e-11)[0][-1]
+        jets, dlog = jt.line(eq, z, y, pts, rtol=1e-11)
+        assert np.max(np.abs(dlog.imag)) < 2.0, "steps too long for the argument"
+        return (jets, dlog) if forward else (jets[::-1], -dlog[::-1])
     for lo, hi in itertools.pairwise(edges):
         s = solve_ivp(rhs, (lo, hi), y, args=(zz, pot), rtol=1e-11, atol=1e-13, method="DOP853")
         y = s.y[:, -1] / np.linalg.norm(s.y[:, -1])
@@ -98,7 +105,7 @@ def orbit(args: tuple) -> tuple[complex, complex]:
         return w, 0j
     chi, _ = run(np.conj(z), length + warm, 0.0, grid, pot)  # dominant backwards at conj z: spans N_+(conj z)
     q1 = pot[0](grid)
-    g = np.array([1j * psi[k, 0] * np.conj(chi[k, 0]) / b_form(psi[k], chi[k], q1[k]) for k in range(grid.size)])
+    g = 1j * psi[:, 0] * np.conj(chi[:, 0]) / b_form(psi.T, chi.T, q1)
     mean_g = complex(np.trapezoid(g, grid)) / length
     return w, mean_g
 
@@ -112,8 +119,7 @@ def endpoint_check() -> None:
         psi, _ = run(z, -40., length, grid, pot)
         chi, _ = run(z.conjugate(), length+40., 0., grid, pot)
         q = pot[0](grid)
-        g = np.array([1j*u[0]*v[0].conjugate()/b_form(u, v, a)
-                      for u, v, a in zip(psi, chi, q)])
+        g = 1j * psi[:, 0] * np.conj(chi[:, 0]) / b_form(psi.T, chi.T, q)
         derivatives = []
         for delta in (h, -h, 1j*h, -1j*h):
             u, logs = run(z+delta, -40., length, grid, pot)
@@ -148,9 +154,9 @@ def part_a() -> None:
 def circle_eigenvalues(n_max: int, free: bool = False) -> np.ndarray:
     n = np.arange(-n_max, n_max + 1)
     k = TWO_PI * n / L_C
-    h = np.diag(k**3).astype(complex)
     if free:
-        return np.linalg.eigvalsh(h)
+        return k**3  # increasing in n
+    h = np.diag(k**3).astype(complex)
     m1, m2 = L_C, round(BETA_C * L_C)  # 408 and 577: the Fourier indices of cos 2 pi x and cos 2 pi beta_c x
     q_hat = {m1: 1.0, -m1: 1.0, m2: 0.75, -m2: 0.75}
     p_hat = {m1: -0.5j, -m1: 0.5j, m2: 0.35 * np.exp(0.3j), -m2: 0.35 * np.exp(-0.3j)}
@@ -187,6 +193,8 @@ def exponents(args: tuple) -> np.ndarray:
     lam, length, beta, amp, shift = args
     pot = make_pot(beta, amp, shift)
     y = np.eye(3, dtype=complex)
+    if (eq := jt.equation(pot)) is not None:
+        return np.sort(jt.flow(eq, lam, y, np.arange(length + 1), rtol=1e-11)[1])[::-1]
     acc = np.zeros(3)
     for x0 in np.arange(0.0, length, 1.0):
         s = solve_ivp(rhs, (x0, x0 + 1.0), y.ravel(), args=(-1j * lam, pot), rtol=1e-11, atol=1e-13, method="DOP853")

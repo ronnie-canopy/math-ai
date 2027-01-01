@@ -41,6 +41,7 @@ proof and possible tail behavior. Run time 243 s on the Mac (2026-12-18).
 
 import time
 
+import julia_transfer as jt
 import numpy as np
 import sympy as sp
 from scipy.integrate import solve_ivp
@@ -162,14 +163,11 @@ def test_zero_energy() -> None:
 
 
 def cantor(n: tuple[int, ...]) -> np.ndarray:
-    # Bound temporary memory even for millions of amplitudes.
-    out = np.empty(int(np.prod(n)))
-    weights = 3.0 ** -np.arange(1, 31)
-    for offset in range(0, out.size, 65536):
-        part = out[offset:offset+65536]
-        digits = RNG.integers(0, 2, (part.size, 30))
-        part[:] = 4 * (digits * weights).sum(-1) - 1
-    return out.reshape(n)
+    """4 sum_j d_j 3^-j - 1 with 30 random binary digits d_j, from tables for the first and the last 15 digits."""
+    bits = np.arange(2 ** 15)[:, None] >> np.arange(15) & 1
+    table = bits @ 3.0 ** -np.arange(1, 16)
+    draw = RNG.integers(0, 2 ** 30, n)
+    return 4 * (table[draw >> 15] + table[draw & 2 ** 15 - 1] * 3.0 ** -15) - 1
 
 
 def to_ball(x: np.ndarray) -> np.ndarray:
@@ -183,6 +181,8 @@ def from_ball(w: np.ndarray) -> np.ndarray:
 
 def push(coef: np.ndarray, amps: np.ndarray, w: np.ndarray) -> np.ndarray:
     """Image in the ball of the null line (1, w) under the cells with the given amplitudes (rows = samples)."""
+    if jt.ENABLED:
+        return to_ball(jt.cell_lines(coef, amps, from_ball(w), unit=False))
     vec = np.broadcast_to(from_ball(w), (amps.shape[0], 3)).astype(complex)
     for j in range(amps.shape[1]):
         vec = np.einsum("sij,sj->si", cells(coef, amps[:, j]), vec)
@@ -219,13 +219,15 @@ def test_sublevel(energy: float, samples: int) -> None:
 def weyl_lines(coef: np.ndarray, left: np.ndarray, right: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     """Left Weyl jet at 0 (forward through the cells left of 0) and right one (backward through the cells right of
     0)."""
+    # F(conj z)^-1 = B0 F(z)^* B0 by the mixed Lagrange identity.
+    inverse = B0 @ coef.conj().transpose(0, 2, 1) @ B0
+    if jt.ENABLED:  # the far cells first
+        return tuple(jt.cell_lines(c, a[:, ::-1], QB[:, 0], unit=True) for c, a in ((coef, left), (inverse, right)))
     psi = np.broadcast_to(QB[:, 0], (left.shape[0], 3)).astype(complex)
     for j in range(left.shape[1] - 1, -1, -1):  # cell -j-1 .. -1: the far ones first
         psi = np.einsum("sij,sj->si", cells(coef, left[:, j]), psi)
         psi /= np.linalg.norm(psi, axis=1, keepdims=True)
     chi = np.broadcast_to(QB[:, 0], (right.shape[0], 3)).astype(complex)
-    # F(conj z)^-1 = B0 F(z)^* B0 by the mixed Lagrange identity.
-    inverse = B0 @ coef.conj().transpose(0, 2, 1) @ B0
     for j in range(right.shape[1] - 1, -1, -1):
         chi = np.einsum("sij,sj->si", cells(inverse, right[:, j]), chi)
         chi /= np.linalg.norm(chi, axis=1, keepdims=True)

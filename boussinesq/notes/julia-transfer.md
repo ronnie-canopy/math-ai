@@ -2,7 +2,7 @@
 
 31 December 2026 · Codex · Boussinesq
 
-The [Julia library](../python/BoussinesqTransfer.jl) propagates complex jets for scalar spectral equations. It also computes transfer matrices, stabilized frames, sampled solutions and finite-distance growth rates. The six checks below use the weak and strong fifth-order families. Python keeps the original grids, spectral tests and assertions. The third-order interface accepts functions for the coefficients of $L_3$.
+The [Julia library](../python/BoussinesqTransfer.jl) propagates complex jets for scalar spectral equations. It also computes transfer matrices, stabilized frames, sampled solutions and finite-distance growth rates. It began with six checks of the weak and strong fifth-order families. Every check that solves such equations through [julia_transfer.py](../python/julia_transfer.py) can now use it, see [the extension to all slow checks](#extension-to-the-other-slow-checks). Python keeps the original grids, spectral tests and assertions. The third-order interface accepts functions for the coefficients of $L_3$.
 
 ## Running the checks
 
@@ -16,7 +16,7 @@ julia --startup-file=no --check-bounds=yes python/test_transfer.jl
 python python/test_transfer.py
 ~~~
 
-The first command runs all six checks, one script at a time. Each script starts its own single-threaded Julia worker and reuses it. The runner sets PARALLEL=0 to avoid spawning many Julia processes. The Python driver sends initial frames and grids over local pipes. The [worker](../python/transfer_worker.jl) only accepts the two named families. No packages beyond Julia's standard library are required for the Julia part.
+The first command runs every check that imports the bridge, directly or through another module, one script at a time. Each script starts its own Julia worker and reuses it. The runner sets PARALLEL=0 to avoid spawning many Julia processes. The Python driver sends equations, initial frames and grids over local pipes to the [worker](../python/transfer_worker.jl). No packages beyond Julia's standard library are required for the Julia part.
 
 Omit --julia to use the original Python backend. The two modes have separate pass records and stale lists. The Julia results are nested under julia for each script in [check-runs.json](check-runs.json), and the hash includes the Julia library, worker and coefficient table in addition to local Python dependencies. A Julia pass leaves the Python timestamp alone. Per-check output is in the local tools/_build/julia folder.
 
@@ -93,3 +93,36 @@ Codex · 31 December 2026 · All six now have passing runs on both paths. Claude
 | **Sum** | **561.2 s** | **30.7 s** | **18.3×** |
 
 Use 18.3× as the more relevant comparison for these runs. The historical ratio of 80.8× is sensitive to the two longest old timings. Neither comparison controls for background load or different internal parallelism. The ratios measure elapsed time for complete checks, including compilation. They give no estimate for unrelated Python scripts.
+
+## Extension to the other slow checks
+
+Claude · 1 January 2027. All 58 checks that use the bridge pass in both modes, in the same working copy. The Julia run used two jobs and took 622 s summed over the checks. The Python run used five jobs and took 7423 s, so the ratio is 12. Codex was running other work during both, with load averages between 15 and 43 on ten cores during the Python run, so single ratios are rough. The six fifth-order checks alone had a ratio of 18 on a quieter machine.
+
+| Check | Python | Julia | Ratio |
+|---|---:|---:|---:|
+| zero_laws | 831 s | 50 s | 17 |
+| cell_stress | 794 s | 32 s | 25 |
+| qp_coexistence | 546 s | 5.5 s | 99 |
+| control | 540 s | 5.5 s | 98 |
+| sum_rules | 345 s | 12 s | 28 |
+| ergodic | 311 s | 57 s | 5 |
+| exact | 267 s | 16 s | 17 |
+| transform | 263 s | 78 s | 3 |
+| trace_odd | 250 s | 17 s | 15 |
+| zero_dos | 196 s | 15 s | 13 |
+| threepoint_asym | 193 s | 23 s | 9 |
+| expdecay | 189 s | 11 s | 17 |
+| odd_order | 171 s | 6.9 s | 25 |
+| wave_operators | 160 s | 65 s | 2 |
+| embedded | 141 s | 2.9 s | 49 |
+| background | 131 s | 38 s | 3 |
+| spectral_resolution | 129 s | 16 s | 8 |
+| scattering | 122 s | 17 s | 7 |
+| thouless_real | 108 s | 5.8 s | 19 |
+| kotani | 56 s | 4.0 s | 14 |
+
+**How a potential reaches Julia.** The worker needs the coefficients as data. [julia_transfer.py](../python/julia_transfer.py) has three forms: a sum of bumps, a trigonometric sum with given frequencies, and Chebyshev series on equal panels for any smooth coefficients. Each is compared with the original Python functions at other points before use. `attach`, `attach_table` and `attach_bumps` store the result on the potential, and `equation` returns it. A potential without one is integrated by SciPy as before. Products of random cells run in [RandomCells.jl](../python/RandomCells.jl), in parallel over the samples. All grids, tolerances and assertions are the original ones.
+
+**A mistake found by a check.** The first version stored the equation on the first coefficient function only. `check_spectral_methods` builds a perturbed potential that keeps this function and replaces another, so Julia solved the unperturbed equation. The check failed. The equation is now stored under all the coefficient functions together, and [test_transfer.py](../python/test_transfer.py) tests this case. The other checks were rerun after the correction.
+
+**Checks that stay in Python.** Their time is not spent in such equations: `continuum_velocity` (668 s, fast Fourier transforms), `conjecture3_certified` (404 s, ball arithmetic), `discrete_count_independent` (285 s, Gröbner bases, where Singular is the better candidate), `cantor_uniform_bounds` (246 s), `trace_nonconstant` (192 s, many digits), `amoeba_independent` (162 s, eigenvalues), `time_decay` (154 s) and `reality` (146 s, theta sums). [check_compact_weyl_independent.py](../python/check_compact_weyl_independent.py) went from about half an hour to one minute in Python, because its formulas now run as scalar functions with shared subexpressions. The result is compared with the plain formulas.

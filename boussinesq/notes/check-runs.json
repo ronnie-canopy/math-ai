@@ -1,13 +1,23 @@
 {
  "python/check_acmult.py": {
   "status": "PASS",
-  "seconds": 85.8,
-  "date": "2026-12-31T22:08",
-  "commit": "e6083ac+uncommitted",
+  "seconds": 70.2,
+  "date": "2027-01-01T00:01",
+  "commit": "833730a+uncommitted",
   "last_line": "ALL PASS",
-  "pass_hash": "017cef9c3bd3da05",
-  "pass_date": "2026-12-31T22:08",
-  "pass_commit": "e6083ac+uncommitted"
+  "pass_hash": "ceb58c88989a2cb3",
+  "pass_date": "2027-01-01T00:01",
+  "pass_commit": "833730a+uncommitted",
+  "julia": {
+   "status": "PASS",
+   "seconds": 8.0,
+   "date": "2026-12-31T23:34",
+   "commit": "833730a+uncommitted",
+   "last_line": "ALL PASS",
+   "pass_hash": "39d43ed49ea66f5f",
+   "pass_date": "2026-12-31T23:34",
+   "pass_commit": "833730a+uncommitted"
+  }
  },
  "python/check_acmult_odd.py": {
   "status": "PASS",
@@ -111,13 +121,23 @@
  },
  "python/check_background.py": {
   "status": "PASS",
-  "seconds": 93.3,
-  "date": "2026-12-31T22:08",
-  "commit": "e6083ac+uncommitted",
+  "seconds": 130.6,
+  "date": "2027-01-01T00:01",
+  "commit": "833730a+uncommitted",
   "last_line": "ALL PASS",
-  "pass_hash": "8a1d5f57e9387eeb",
-  "pass_date": "2026-12-31T22:08",
-  "pass_commit": "e6083ac+uncommitted"
+  "pass_hash": "a05e89b6f959d6e4",
+  "pass_date": "2027-01-01T00:01",
+  "pass_commit": "833730a+uncommitted",
+  "julia": {
+   "status": "PASS",
+   "seconds": 38.3,
+   "date": "2026-12-31T23:34",
+   "commit": "833730a+uncommitted",
+   "last_line": "ALL PASS",
+   "pass_hash": "ab1e450550f198d4",
+   "pass_date": "2026-12-31T23:34",
+   "pass_commit": "833730a+uncommitted"
+  }
  },
  "python/check_background_scattering.py": {
   "status": "PASS",
@@ -241,13 +261,23 @@
  },
  "python/check_cell_stress.py": {
   "status": "PASS",
-  "seconds": 690.2,
-  "date": "2026-12-31T22:08",
-  "commit": "e6083ac+uncommitted",
-  "last_line": "ALL PASS (689 s)",
-  "pass_hash": "8e15acc720640e08",
-  "pass_date": "2026-12-31T22:08",
-  "pass_commit": "e6083ac+uncommitted"
+  "seconds": 793.7,
+  "date": "2027-01-01T00:01",
+  "commit": "833730a+uncommitted",
+  "last_line": "ALL PASS (792 s)",
+  "pass_hash": "0431b873cf709e0f",
+  "pass_date": "2027-01-01T00:01",
+  "pass_commit": "833730a+uncommitted",
+  "julia": {
+   "status": "PASS",
+   "seconds": 31.5,
+   "date": "2026-12-31T23:34",
+   "commit": "833730a+uncommitted",
+   "last_line": "ALL PASS (31 s)",
+   "pass_hash": "63dabedd35596bbc",
+   "pass_date": "2026-12-31T23:34",
+   "pass_commit": "833730a+uncommitted"
+  }
  },
  "python/check_center.py": {
   "status": "PASS",
@@ -281,13 +311,23 @@
  },
  "python/check_chiral.py": {
   "status": "PASS",
-  "seconds": 24.1,
-  "date": "2026-12-31T22:08",
-  "commit": "e6083ac+uncommitted",
+  "seconds": 41.3,
+  "date": "2027-01-01T00:01",
+  "commit": "833730a+uncommitted",
   "last_line": "ALL PASS",
-  "pass_hash": "aa4296e57c98a3e7",
-  "pass_date": "2026-12-31T22:08",
-  "pass_commit": "e6083ac+uncommitted"
+  "pass_hash": "6ce8c82e8f16d0cf",
+  "pass_date": "2027-01-01T00:01",
+  "pass_commit": "833730a+uncommitted",
+  "julia": {
+   "status": "PASS",
+   "seconds": 3.7,
+   "date": "2026-12-31T23:34",
+   "commit": "833730a+uncommitted",
+   "last_line": "ALL PASS",
+   "pass_hash": "d1aa7ffd6c9a036d",
+   "pass_date": "2026-12-31T23:34",
+   "pass_commit": "833730a+uncommitted"
+  }
  },
  "python/check_chiral_beats.py": {
   "status": "PASS",
@@ -311,13 +351,23 @@
  },
  "python/check_chiral_expansion.py": {
   "status": "PASS",
-  "seconds": 1.2,
-  "date": "2026-12-31T22:08",
-  "commit": "e6083ac+uncommitted",
+  "seconds": 2.9,
+  "date": "2027-01-01T00:01",
+  "commit": "833730a+uncommitted",
   "last_line": "ALL PASS",
-  "pass_hash": "1a2e5eb6d037bd02",
-  "pass_date": "2026-12-31T22:08",
-  "pass_commit": "e6083ac+uncommitted"
+  "pass_hash": "f8b651ef78a290a6",
+  "pass_date": "2027-01-01T00:01",
+  "pass_commit": "833730a+uncommitted",
+  "julia": {
+   "status": "PASS",
+   "seconds": 2.0,
+   "date": "2026-12-31T23:34",
+   "commit": "833730a+uncommitted",
+   "last_line": "ALL PASS",
+   "pass_hash": "aa5c43df102e0461",
+   "pass_date": "2026-12-31T23:34",
+   "pass_commit": "833730a+uncommitted"
+  }
  },
  "python/check_christoffel_dirac.py": {
   "status": "PASS",
@@ -481,13 +531,13 @@
  },
  "python/check_compact_weyl_independent.py": {
   "status": "PASS",
-  "seconds": 1789.3,
-  "date": "2026-12-31T22:08",
-  "commit": "e6083ac+uncommitted",
+  "seconds": 65.3,
+  "date": "2027-01-01T00:01",
+  "commit": "833730a+uncommitted",
   "last_line": "ALL PASS",
-  "pass_hash": "38861247f1e19022",
-  "pass_date": "2026-12-31T22:08",
-  "pass_commit": "e6083ac+uncommitted"
+  "pass_hash": "1d15e3a649f1cf4d",
+  "pass_date": "2027-01-01T00:01",
+  "pass_commit": "833730a+uncommitted"
  },
  "python/check_conic_residual.py": {
   "status": "PASS",
@@ -541,13 +591,23 @@
  },
  "python/check_constant_cn.py": {
   "status": "PASS",
-  "seconds": 2.9,
-  "date": "2026-12-31T22:08",
-  "commit": "e6083ac+uncommitted",
+  "seconds": 7.5,
+  "date": "2027-01-01T00:01",
+  "commit": "833730a+uncommitted",
   "last_line": "ALL PASS",
-  "pass_hash": "6d90d6f8ce17cac2",
-  "pass_date": "2026-12-31T22:08",
-  "pass_commit": "e6083ac+uncommitted"
+  "pass_hash": "f829047c7e699473",
+  "pass_date": "2027-01-01T00:01",
+  "pass_commit": "833730a+uncommitted",
+  "julia": {
+   "status": "PASS",
+   "seconds": 2.2,
+   "date": "2026-12-31T23:34",
+   "commit": "833730a+uncommitted",
+   "last_line": "ALL PASS",
+   "pass_hash": "512f65988fb77ea2",
+   "pass_date": "2026-12-31T23:34",
+   "pass_commit": "833730a+uncommitted"
+  }
  },
  "python/check_contact_branching.py": {
   "status": "PASS",
@@ -691,13 +751,23 @@
  },
  "python/check_control.py": {
   "status": "PASS",
-  "seconds": 605.8,
-  "date": "2026-12-31T22:08",
-  "commit": "e6083ac+uncommitted",
+  "seconds": 540.1,
+  "date": "2027-01-01T00:01",
+  "commit": "833730a+uncommitted",
   "last_line": "ALL PASS",
-  "pass_hash": "5563f7d601af7ac9",
-  "pass_date": "2026-12-31T22:08",
-  "pass_commit": "e6083ac+uncommitted"
+  "pass_hash": "cba9bfa671451cca",
+  "pass_date": "2027-01-01T00:01",
+  "pass_commit": "833730a+uncommitted",
+  "julia": {
+   "status": "PASS",
+   "seconds": 5.5,
+   "date": "2026-12-31T23:34",
+   "commit": "833730a+uncommitted",
+   "last_line": "ALL PASS",
+   "pass_hash": "3dd935aabe6db9de",
+   "pass_date": "2026-12-31T23:34",
+   "pass_commit": "833730a+uncommitted"
+  }
  },
  "python/check_cores_bridge.py": {
   "status": "PASS",
@@ -791,13 +861,23 @@
  },
  "python/check_cubic_dos.py": {
   "status": "PASS",
-  "seconds": 4.3,
-  "date": "2026-12-31T22:08",
-  "commit": "e6083ac+uncommitted",
+  "seconds": 3.3,
+  "date": "2027-01-01T00:01",
+  "commit": "833730a+uncommitted",
   "last_line": "ALL PASS",
-  "pass_hash": "cc94ee888e9b82f5",
-  "pass_date": "2026-12-31T22:08",
-  "pass_commit": "e6083ac+uncommitted"
+  "pass_hash": "914184f6b4ff7234",
+  "pass_date": "2027-01-01T00:01",
+  "pass_commit": "833730a+uncommitted",
+  "julia": {
+   "status": "PASS",
+   "seconds": 0.9,
+   "date": "2026-12-31T23:34",
+   "commit": "833730a+uncommitted",
+   "last_line": "ALL PASS",
+   "pass_hash": "f97563176fe70e99",
+   "pass_date": "2026-12-31T23:34",
+   "pass_commit": "833730a+uncommitted"
+  }
  },
  "python/check_cubic_forms.py": {
   "status": "PASS",
@@ -951,13 +1031,23 @@
  },
  "python/check_density_center.py": {
   "status": "PASS",
-  "seconds": 1.8,
-  "date": "2026-12-31T22:08",
-  "commit": "e6083ac+uncommitted",
+  "seconds": 0.9,
+  "date": "2027-01-01T00:01",
+  "commit": "833730a+uncommitted",
   "last_line": "ALL PASS",
-  "pass_hash": "19b53c75f05bb4fc",
-  "pass_date": "2026-12-31T22:08",
-  "pass_commit": "e6083ac+uncommitted"
+  "pass_hash": "57f58daef83818fb",
+  "pass_date": "2027-01-01T00:01",
+  "pass_commit": "833730a+uncommitted",
+  "julia": {
+   "status": "PASS",
+   "seconds": 0.3,
+   "date": "2026-12-31T23:34",
+   "commit": "833730a+uncommitted",
+   "last_line": "ALL PASS",
+   "pass_hash": "6977de221feb9a9f",
+   "pass_date": "2026-12-31T23:34",
+   "pass_commit": "833730a+uncommitted"
+  }
  },
  "python/check_density_speed.py": {
   "status": "PASS",
@@ -1181,13 +1271,23 @@
  },
  "python/check_divisor.py": {
   "status": "PASS",
-  "seconds": 13.0,
-  "date": "2026-12-31T22:08",
-  "commit": "e6083ac+uncommitted",
+  "seconds": 13.9,
+  "date": "2027-01-01T00:01",
+  "commit": "833730a+uncommitted",
   "last_line": "ALL PASS",
-  "pass_hash": "bc020cc11ee29b43",
-  "pass_date": "2026-12-31T22:08",
-  "pass_commit": "e6083ac+uncommitted"
+  "pass_hash": "cfd1d13b2d867bce",
+  "pass_date": "2027-01-01T00:01",
+  "pass_commit": "833730a+uncommitted",
+  "julia": {
+   "status": "PASS",
+   "seconds": 7.6,
+   "date": "2026-12-31T23:34",
+   "commit": "833730a+uncommitted",
+   "last_line": "ALL PASS",
+   "pass_hash": "9300b77718b82ead",
+   "pass_date": "2026-12-31T23:34",
+   "pass_commit": "833730a+uncommitted"
+  }
  },
  "python/check_divisor_loop.py": {
   "status": "PASS",
@@ -1201,13 +1301,23 @@
  },
  "python/check_divisor_slopes.py": {
   "status": "PASS",
-  "seconds": 1.4,
-  "date": "2026-12-31T22:08",
-  "commit": "e6083ac+uncommitted",
+  "seconds": 2.9,
+  "date": "2027-01-01T00:01",
+  "commit": "833730a+uncommitted",
   "last_line": "ALL PASS: qx gap (20) 1.86506, mixed gap at t=0 > 2.37, flow error 6.44e-09",
-  "pass_hash": "eb40ab24fa7bbb2b",
-  "pass_date": "2026-12-31T22:08",
-  "pass_commit": "e6083ac+uncommitted"
+  "pass_hash": "3db88a5ac3abc438",
+  "pass_date": "2027-01-01T00:01",
+  "pass_commit": "833730a+uncommitted",
+  "julia": {
+   "status": "PASS",
+   "seconds": 0.9,
+   "date": "2026-12-31T23:34",
+   "commit": "833730a+uncommitted",
+   "last_line": "ALL PASS: qx gap (20) 1.86506, mixed gap at t=0 > 2.37, flow error 6.44e-09",
+   "pass_hash": "7caf389ccd570965",
+   "pass_date": "2026-12-31T23:34",
+   "pass_commit": "833730a+uncommitted"
+  }
  },
  "python/check_dn_normalization.py": {
   "status": "PASS",
@@ -1341,13 +1451,23 @@
  },
  "python/check_eigen_count.py": {
   "status": "PASS",
-  "seconds": 6.5,
-  "date": "2026-12-31T22:08",
-  "commit": "e6083ac+uncommitted",
+  "seconds": 10.5,
+  "date": "2027-01-01T00:01",
+  "commit": "833730a+uncommitted",
   "last_line": "ALL PASS",
-  "pass_hash": "4d346a375b2f373b",
-  "pass_date": "2026-12-31T22:08",
-  "pass_commit": "e6083ac+uncommitted"
+  "pass_hash": "36362c071e5849fc",
+  "pass_date": "2027-01-01T00:01",
+  "pass_commit": "833730a+uncommitted",
+  "julia": {
+   "status": "PASS",
+   "seconds": 4.4,
+   "date": "2026-12-31T23:34",
+   "commit": "833730a+uncommitted",
+   "last_line": "ALL PASS",
+   "pass_hash": "4f742f65c41b506d",
+   "pass_date": "2026-12-31T23:34",
+   "pass_commit": "833730a+uncommitted"
+  }
  },
  "python/check_eigen_gluing.py": {
   "status": "PASS",
@@ -1391,52 +1511,82 @@
  },
  "python/check_embedded.py": {
   "status": "PASS",
-  "seconds": 158.6,
-  "date": "2026-12-31T22:08",
-  "commit": "e6083ac+uncommitted",
+  "seconds": 140.7,
+  "date": "2027-01-01T00:01",
+  "commit": "833730a+uncommitted",
   "last_line": "ALL PASS",
-  "pass_hash": "a86d1e098c19307a",
-  "pass_date": "2026-12-31T22:08",
-  "pass_commit": "e6083ac+uncommitted"
+  "pass_hash": "3f5ae64d44d23918",
+  "pass_date": "2027-01-01T00:01",
+  "pass_commit": "833730a+uncommitted",
+  "julia": {
+   "status": "PASS",
+   "seconds": 2.9,
+   "date": "2026-12-31T23:34",
+   "commit": "833730a+uncommitted",
+   "last_line": "ALL PASS",
+   "pass_hash": "184f60e71caa4f7f",
+   "pass_date": "2026-12-31T23:34",
+   "pass_commit": "833730a+uncommitted"
+  }
  },
  "python/check_embedded_certified.py": {
   "status": "PASS",
-  "seconds": 13.1,
-  "date": "2026-12-31T22:08",
-  "commit": "e6083ac+uncommitted",
+  "seconds": 13.4,
+  "date": "2027-01-01T00:01",
+  "commit": "833730a+uncommitted",
   "last_line": "ALL PASS: for p = 2 beta and for p = 0 there are s for which lam is an eigenvalue of H (fo",
-  "pass_hash": "62057777405a9995",
-  "pass_date": "2026-12-31T22:08",
-  "pass_commit": "e6083ac+uncommitted"
+  "pass_hash": "ea56c5be2c0747b3",
+  "pass_date": "2027-01-01T00:01",
+  "pass_commit": "833730a+uncommitted",
+  "julia": {
+   "status": "PASS",
+   "seconds": 9.2,
+   "date": "2026-12-31T23:34",
+   "commit": "833730a+uncommitted",
+   "last_line": "ALL PASS: for p = 2 beta and for p = 0 there are s for which lam is an eigenvalue of H (fo",
+   "pass_hash": "9d3464d7d0a60a64",
+   "pass_date": "2026-12-31T23:34",
+   "pass_commit": "833730a+uncommitted"
+  }
  },
  "python/check_ergodic.py": {
   "status": "PASS",
-  "seconds": 374.6,
-  "date": "2026-12-31T22:08",
-  "commit": "e6083ac+uncommitted",
+  "seconds": 311.3,
+  "date": "2027-01-01T00:01",
+  "commit": "833730a+uncommitted",
   "last_line": "ALL PASS",
-  "pass_hash": "e3fdceb7fab32319",
-  "pass_date": "2026-12-31T22:08",
-  "pass_commit": "e6083ac+uncommitted"
+  "pass_hash": "7e2c56d8d40c89d4",
+  "pass_date": "2027-01-01T00:01",
+  "pass_commit": "833730a+uncommitted",
+  "julia": {
+   "status": "PASS",
+   "seconds": 57.4,
+   "date": "2026-12-31T23:34",
+   "commit": "833730a+uncommitted",
+   "last_line": "ALL PASS",
+   "pass_hash": "7d99149e8826d6a9",
+   "pass_date": "2026-12-31T23:34",
+   "pass_commit": "833730a+uncommitted"
+  }
  },
  "python/check_ergodic_odd.py": {
   "status": "PASS",
-  "seconds": 514.2,
-  "date": "2026-12-31T22:08",
-  "commit": "e6083ac+uncommitted",
+  "seconds": 514.5,
+  "date": "2027-01-01T00:01",
+  "commit": "833730a+uncommitted",
   "last_line": "ALL PASS",
-  "pass_hash": "fb34f6e98e75a1cb",
-  "pass_date": "2026-12-31T22:08",
-  "pass_commit": "e6083ac+uncommitted",
+  "pass_hash": "fd006f79abb4aaf2",
+  "pass_date": "2027-01-01T00:01",
+  "pass_commit": "833730a+uncommitted",
   "julia": {
    "status": "PASS",
-   "seconds": 9.3,
-   "date": "2026-12-31T16:06",
-   "commit": "3422688+uncommitted",
+   "seconds": 12.9,
+   "date": "2026-12-31T23:34",
+   "commit": "833730a+uncommitted",
    "last_line": "ALL PASS",
-   "pass_hash": "032f014e8e978024",
-   "pass_date": "2026-12-31T16:06",
-   "pass_commit": "3422688+uncommitted"
+   "pass_hash": "e13e99612b26bf12",
+   "pass_date": "2026-12-31T23:34",
+   "pass_commit": "833730a+uncommitted"
   }
  },
  "python/check_ergodic_systems.py": {
@@ -1501,23 +1651,43 @@
  },
  "python/check_exact.py": {
   "status": "PASS",
-  "seconds": 315.8,
-  "date": "2026-12-31T22:08",
-  "commit": "e6083ac+uncommitted",
+  "seconds": 266.9,
+  "date": "2027-01-01T00:01",
+  "commit": "833730a+uncommitted",
   "last_line": "ALL PASS",
-  "pass_hash": "04d53c1caf97b9d9",
-  "pass_date": "2026-12-31T22:08",
-  "pass_commit": "e6083ac+uncommitted"
+  "pass_hash": "b2d33f26ed946d4e",
+  "pass_date": "2027-01-01T00:01",
+  "pass_commit": "833730a+uncommitted",
+  "julia": {
+   "status": "PASS",
+   "seconds": 15.6,
+   "date": "2026-12-31T23:34",
+   "commit": "833730a+uncommitted",
+   "last_line": "ALL PASS",
+   "pass_hash": "7ebb88cf7fa78d3b",
+   "pass_date": "2026-12-31T23:34",
+   "pass_commit": "833730a+uncommitted"
+  }
  },
  "python/check_expdecay.py": {
   "status": "PASS",
-  "seconds": 270.2,
-  "date": "2026-12-31T22:08",
-  "commit": "e6083ac+uncommitted",
+  "seconds": 189.0,
+  "date": "2027-01-01T00:01",
+  "commit": "833730a+uncommitted",
   "last_line": "ALL PASS",
-  "pass_hash": "5c92b97b78214b34",
-  "pass_date": "2026-12-31T22:08",
-  "pass_commit": "e6083ac+uncommitted"
+  "pass_hash": "fef2ca459d6732d4",
+  "pass_date": "2027-01-01T00:01",
+  "pass_commit": "833730a+uncommitted",
+  "julia": {
+   "status": "PASS",
+   "seconds": 11.2,
+   "date": "2026-12-31T23:34",
+   "commit": "833730a+uncommitted",
+   "last_line": "ALL PASS",
+   "pass_hash": "de5496036e807625",
+   "pass_date": "2026-12-31T23:34",
+   "pass_commit": "833730a+uncommitted"
+  }
  },
  "python/check_fibre_decay.py": {
   "status": "PASS",
@@ -1591,13 +1761,23 @@
  },
  "python/check_fixed_transfer.py": {
   "status": "PASS",
-  "seconds": 2.6,
-  "date": "2026-12-31T22:08",
-  "commit": "e6083ac+uncommitted",
+  "seconds": 2.7,
+  "date": "2027-01-01T00:01",
+  "commit": "833730a+uncommitted",
   "last_line": "ALL PASS (full transfer error 2e-12, min sampled gamma 0.01)",
-  "pass_hash": "3d5ac48b1c8f92d2",
-  "pass_date": "2026-12-31T22:08",
-  "pass_commit": "e6083ac+uncommitted"
+  "pass_hash": "4c48d16da605d3f0",
+  "pass_date": "2027-01-01T00:01",
+  "pass_commit": "833730a+uncommitted",
+  "julia": {
+   "status": "PASS",
+   "seconds": 1.6,
+   "date": "2026-12-31T23:34",
+   "commit": "833730a+uncommitted",
+   "last_line": "ALL PASS (full transfer error 2e-12, min sampled gamma 0.01)",
+   "pass_hash": "db5f87225ee07343",
+   "pass_date": "2026-12-31T23:34",
+   "pass_commit": "833730a+uncommitted"
+  }
  },
  "python/check_flat_dispersion.py": {
   "status": "PASS",
@@ -1991,13 +2171,23 @@
  },
  "python/check_green_jets.py": {
   "status": "PASS",
-  "seconds": 1.2,
-  "date": "2026-12-31T22:08",
-  "commit": "e6083ac+uncommitted",
+  "seconds": 1.5,
+  "date": "2027-01-01T00:01",
+  "commit": "833730a+uncommitted",
   "last_line": "ALL PASS: 8 choices, 4 pairs, third derivative separates",
-  "pass_hash": "8d3d279fbafeca2d",
-  "pass_date": "2026-12-31T22:08",
-  "pass_commit": "e6083ac+uncommitted"
+  "pass_hash": "d5ea4a3661d8fb83",
+  "pass_date": "2027-01-01T00:01",
+  "pass_commit": "833730a+uncommitted",
+  "julia": {
+   "status": "PASS",
+   "seconds": 0.9,
+   "date": "2026-12-31T23:34",
+   "commit": "833730a+uncommitted",
+   "last_line": "ALL PASS: 8 choices, 4 pairs, third derivative separates",
+   "pass_hash": "3497ee4b3bbea772",
+   "pass_date": "2026-12-31T23:34",
+   "pass_commit": "833730a+uncommitted"
+  }
  },
  "python/check_green_m2.py": {
   "status": "PASS",
@@ -2011,13 +2201,23 @@
  },
  "python/check_green_profile.py": {
   "status": "PASS",
-  "seconds": 0.6,
-  "date": "2026-12-31T22:08",
-  "commit": "e6083ac+uncommitted",
+  "seconds": 0.7,
+  "date": "2027-01-01T00:01",
+  "commit": "833730a+uncommitted",
   "last_line": "ALL PASS",
-  "pass_hash": "04ae109883615068",
-  "pass_date": "2026-12-31T22:08",
-  "pass_commit": "e6083ac+uncommitted"
+  "pass_hash": "b09037624531d82e",
+  "pass_date": "2027-01-01T00:01",
+  "pass_commit": "833730a+uncommitted",
+  "julia": {
+   "status": "PASS",
+   "seconds": 0.5,
+   "date": "2026-12-31T23:34",
+   "commit": "833730a+uncommitted",
+   "last_line": "ALL PASS",
+   "pass_hash": "5eeda514185dd699",
+   "pass_date": "2026-12-31T23:34",
+   "pass_commit": "833730a+uncommitted"
+  }
  },
  "python/check_green_referee.py": {
   "status": "PASS",
@@ -2441,32 +2641,42 @@
  },
  "python/check_kotani.py": {
   "status": "PASS",
-  "seconds": 52.9,
-  "date": "2026-12-31T22:08",
-  "commit": "e6083ac+uncommitted",
+  "seconds": 55.7,
+  "date": "2027-01-01T00:01",
+  "commit": "833730a+uncommitted",
   "last_line": "ALL PASS",
-  "pass_hash": "21411d7b3e95c2fe",
-  "pass_date": "2026-12-31T22:08",
-  "pass_commit": "e6083ac+uncommitted"
+  "pass_hash": "b15d7ca54fd82eab",
+  "pass_date": "2027-01-01T00:01",
+  "pass_commit": "833730a+uncommitted",
+  "julia": {
+   "status": "PASS",
+   "seconds": 4.0,
+   "date": "2026-12-31T23:34",
+   "commit": "833730a+uncommitted",
+   "last_line": "ALL PASS",
+   "pass_hash": "10bb8f4fe80e8496",
+   "pass_date": "2026-12-31T23:34",
+   "pass_commit": "833730a+uncommitted"
+  }
  },
  "python/check_kotani_odd.py": {
   "status": "PASS",
-  "seconds": 263.3,
-  "date": "2026-12-31T22:08",
-  "commit": "e6083ac+uncommitted",
+  "seconds": 355.7,
+  "date": "2027-01-01T00:01",
+  "commit": "833730a+uncommitted",
   "last_line": "ALL PASS",
-  "pass_hash": "aca0f5a33d43233c",
-  "pass_date": "2026-12-31T22:08",
-  "pass_commit": "e6083ac+uncommitted",
+  "pass_hash": "d8843a43f4700679",
+  "pass_date": "2027-01-01T00:01",
+  "pass_commit": "833730a+uncommitted",
   "julia": {
    "status": "PASS",
-   "seconds": 3.7,
-   "date": "2026-12-31T16:06",
-   "commit": "3422688+uncommitted",
+   "seconds": 6.0,
+   "date": "2026-12-31T23:34",
+   "commit": "833730a+uncommitted",
    "last_line": "ALL PASS",
-   "pass_hash": "5239bf95863b90b5",
-   "pass_date": "2026-12-31T16:06",
-   "pass_commit": "3422688+uncommitted"
+   "pass_hash": "f1cb760cda012bec",
+   "pass_date": "2026-12-31T23:34",
+   "pass_commit": "833730a+uncommitted"
   }
  },
  "python/check_lame_bands.py": {
@@ -2611,13 +2821,23 @@
  },
  "python/check_localized_slopes.py": {
   "status": "PASS",
-  "seconds": 1.3,
-  "date": "2026-12-31T22:08",
-  "commit": "e6083ac+uncommitted",
+  "seconds": 1.5,
+  "date": "2027-01-01T00:01",
+  "commit": "833730a+uncommitted",
   "last_line": "ALL PASS",
-  "pass_hash": "3c8e9ac63a946636",
-  "pass_date": "2026-12-31T22:08",
-  "pass_commit": "e6083ac+uncommitted"
+  "pass_hash": "e89a6625dea6121c",
+  "pass_date": "2027-01-01T00:01",
+  "pass_commit": "833730a+uncommitted",
+  "julia": {
+   "status": "PASS",
+   "seconds": 1.0,
+   "date": "2026-12-31T23:34",
+   "commit": "833730a+uncommitted",
+   "last_line": "ALL PASS",
+   "pass_hash": "4ef5b04651e3b956",
+   "pass_date": "2026-12-31T23:34",
+   "pass_commit": "833730a+uncommitted"
+  }
  },
  "python/check_lyapunov_threshold.py": {
   "status": "PASS",
@@ -2641,13 +2861,23 @@
  },
  "python/check_many_fibres.py": {
   "status": "PASS",
-  "seconds": 3.3,
-  "date": "2026-12-31T22:08",
-  "commit": "e6083ac+uncommitted",
+  "seconds": 3.5,
+  "date": "2027-01-01T00:01",
+  "commit": "833730a+uncommitted",
   "last_line": "ALL PASS: exceptional energies, cancellation and a missed complex sample",
-  "pass_hash": "2b5cb592fe3feaf3",
-  "pass_date": "2026-12-31T22:08",
-  "pass_commit": "e6083ac+uncommitted"
+  "pass_hash": "fe82f6fdd4beabe8",
+  "pass_date": "2027-01-01T00:01",
+  "pass_commit": "833730a+uncommitted",
+  "julia": {
+   "status": "PASS",
+   "seconds": 2.3,
+   "date": "2026-12-31T23:34",
+   "commit": "833730a+uncommitted",
+   "last_line": "ALL PASS: exceptional energies, cancellation and a missed complex sample",
+   "pass_hash": "f2b0908083b740f3",
+   "pass_date": "2026-12-31T23:34",
+   "pass_commit": "833730a+uncommitted"
+  }
  },
  "python/check_math_methods.py": {
   "status": "PASS",
@@ -2721,13 +2951,23 @@
  },
  "python/check_meanflux_limit.py": {
   "status": "PASS",
-  "seconds": 0.8,
-  "date": "2026-12-31T22:08",
-  "commit": "e6083ac+uncommitted",
+  "seconds": 1.0,
+  "date": "2027-01-01T00:01",
+  "commit": "833730a+uncommitted",
   "last_line": "ALL PASS",
-  "pass_hash": "71df45c0e5543503",
-  "pass_date": "2026-12-31T22:08",
-  "pass_commit": "e6083ac+uncommitted"
+  "pass_hash": "783ef7e21f2739d0",
+  "pass_date": "2027-01-01T00:01",
+  "pass_commit": "833730a+uncommitted",
+  "julia": {
+   "status": "PASS",
+   "seconds": 0.6,
+   "date": "2026-12-31T23:34",
+   "commit": "833730a+uncommitted",
+   "last_line": "ALL PASS",
+   "pass_hash": "121426a5361a2b92",
+   "pass_date": "2026-12-31T23:34",
+   "pass_commit": "833730a+uncommitted"
+  }
  },
  "python/check_mixed_cost.py": {
   "status": "PASS",
@@ -2841,22 +3081,22 @@
  },
  "python/check_multichannel.py": {
   "status": "PASS",
-  "seconds": 91.3,
-  "date": "2026-12-31T22:08",
-  "commit": "e6083ac+uncommitted",
+  "seconds": 112.8,
+  "date": "2027-01-01T00:01",
+  "commit": "833730a+uncommitted",
   "last_line": "ALL PASS",
-  "pass_hash": "03676240dab3f32f",
-  "pass_date": "2026-12-31T22:08",
-  "pass_commit": "e6083ac+uncommitted",
+  "pass_hash": "b8312c83c0b96b2e",
+  "pass_date": "2027-01-01T00:01",
+  "pass_commit": "833730a+uncommitted",
   "julia": {
    "status": "PASS",
-   "seconds": 2.6,
-   "date": "2026-12-31T16:06",
-   "commit": "3422688+uncommitted",
+   "seconds": 4.5,
+   "date": "2026-12-31T23:34",
+   "commit": "833730a+uncommitted",
    "last_line": "ALL PASS",
-   "pass_hash": "c3157f022e4e999d",
-   "pass_date": "2026-12-31T16:06",
-   "pass_commit": "3422688+uncommitted"
+   "pass_hash": "07f6436b86aa537d",
+   "pass_date": "2026-12-31T23:34",
+   "pass_commit": "833730a+uncommitted"
   }
  },
  "python/check_multiplicity_even.py": {
@@ -2951,13 +3191,23 @@
  },
  "python/check_normal_slopes.py": {
   "status": "PASS",
-  "seconds": 0.7,
-  "date": "2026-12-31T22:08",
-  "commit": "e6083ac+uncommitted",
+  "seconds": 0.5,
+  "date": "2027-01-01T00:01",
+  "commit": "833730a+uncommitted",
   "last_line": "ALL PASS",
-  "pass_hash": "8d82fddefa0ebcba",
-  "pass_date": "2026-12-31T22:08",
-  "pass_commit": "e6083ac+uncommitted"
+  "pass_hash": "6a19ff78095adfe6",
+  "pass_date": "2027-01-01T00:01",
+  "pass_commit": "833730a+uncommitted",
+  "julia": {
+   "status": "PASS",
+   "seconds": 2.3,
+   "date": "2026-12-31T23:34",
+   "commit": "833730a+uncommitted",
+   "last_line": "ALL PASS",
+   "pass_hash": "f6ad0fb0925bab96",
+   "pass_date": "2026-12-31T23:34",
+   "pass_commit": "833730a+uncommitted"
+  }
  },
  "python/check_npoint.py": {
   "status": "PASS",
@@ -3171,13 +3421,23 @@
  },
  "python/check_odd_order.py": {
   "status": "PASS",
-  "seconds": 138.3,
-  "date": "2026-12-31T22:08",
-  "commit": "e6083ac+uncommitted",
+  "seconds": 171.1,
+  "date": "2027-01-01T00:01",
+  "commit": "833730a+uncommitted",
   "last_line": "ALL PASS",
-  "pass_hash": "d3a2ff68c7b0216f",
-  "pass_date": "2026-12-31T22:08",
-  "pass_commit": "e6083ac+uncommitted"
+  "pass_hash": "66747b8701a0d301",
+  "pass_date": "2027-01-01T00:01",
+  "pass_commit": "833730a+uncommitted",
+  "julia": {
+   "status": "PASS",
+   "seconds": 6.9,
+   "date": "2026-12-31T23:34",
+   "commit": "833730a+uncommitted",
+   "last_line": "ALL PASS",
+   "pass_hash": "b37e3e6cb5524124",
+   "pass_date": "2026-12-31T23:34",
+   "pass_commit": "833730a+uncommitted"
+  }
  },
  "python/check_odd_parity_criterion.py": {
   "status": "PASS",
@@ -3371,13 +3631,23 @@
  },
  "python/check_ordinary_jets.py": {
   "status": "PASS",
-  "seconds": 1.2,
-  "date": "2026-12-31T22:08",
-  "commit": "e6083ac+uncommitted",
+  "seconds": 1.4,
+  "date": "2027-01-01T00:01",
+  "commit": "833730a+uncommitted",
   "last_line": "ALL PASS: genus four, equality through order 2, p third derivative gap 18.00000000",
-  "pass_hash": "edebdb3c9530b8bd",
-  "pass_date": "2026-12-31T22:08",
-  "pass_commit": "e6083ac+uncommitted"
+  "pass_hash": "08ebb3472803ae99",
+  "pass_date": "2027-01-01T00:01",
+  "pass_commit": "833730a+uncommitted",
+  "julia": {
+   "status": "PASS",
+   "seconds": 0.8,
+   "date": "2026-12-31T23:34",
+   "commit": "833730a+uncommitted",
+   "last_line": "ALL PASS: genus four, equality through order 2, p third derivative gap 18.00000000",
+   "pass_hash": "425ab23b4c95bcad",
+   "pass_date": "2026-12-31T23:34",
+   "pass_commit": "833730a+uncommitted"
+  }
  },
  "python/check_oscillating_potential.py": {
   "status": "PASS",
@@ -3741,13 +4011,23 @@
  },
  "python/check_qp_coexistence.py": {
   "status": "PASS",
-  "seconds": 350.7,
-  "date": "2026-12-31T22:08",
-  "commit": "e6083ac+uncommitted",
+  "seconds": 546.4,
+  "date": "2027-01-01T00:01",
+  "commit": "833730a+uncommitted",
   "last_line": "ALL PASS",
-  "pass_hash": "d470f1ea8a3d734d",
-  "pass_date": "2026-12-31T22:08",
-  "pass_commit": "e6083ac+uncommitted"
+  "pass_hash": "31e6c9500595701d",
+  "pass_date": "2027-01-01T00:01",
+  "pass_commit": "833730a+uncommitted",
+  "julia": {
+   "status": "PASS",
+   "seconds": 5.5,
+   "date": "2026-12-31T23:34",
+   "commit": "833730a+uncommitted",
+   "last_line": "ALL PASS",
+   "pass_hash": "8c85108d0d7078ad",
+   "pass_date": "2026-12-31T23:34",
+   "pass_commit": "833730a+uncommitted"
+  }
  },
  "python/check_qp_operator.py": {
   "status": "PASS",
@@ -4151,13 +4431,23 @@
  },
  "python/check_scattering.py": {
   "status": "PASS",
-  "seconds": 108.3,
-  "date": "2026-12-31T22:08",
-  "commit": "e6083ac+uncommitted",
+  "seconds": 122.2,
+  "date": "2027-01-01T00:01",
+  "commit": "833730a+uncommitted",
   "last_line": "  r = _umath_linalg.det(a, signature=signature)",
-  "pass_hash": "b7737ebf51d13c09",
-  "pass_date": "2026-12-31T22:08",
-  "pass_commit": "e6083ac+uncommitted"
+  "pass_hash": "c3fbb41e13377e0b",
+  "pass_date": "2027-01-01T00:01",
+  "pass_commit": "833730a+uncommitted",
+  "julia": {
+   "status": "PASS",
+   "seconds": 17.0,
+   "date": "2026-12-31T23:34",
+   "commit": "833730a+uncommitted",
+   "last_line": "  r = _umath_linalg.det(a, signature=signature)",
+   "pass_hash": "c17ec796d4d0b185",
+   "pass_date": "2026-12-31T23:34",
+   "pass_commit": "833730a+uncommitted"
+  }
  },
  "python/check_schr_reflection.py": {
   "status": "PASS",
@@ -4231,13 +4521,23 @@
  },
  "python/check_sheets.py": {
   "status": "PASS",
-  "seconds": 7.3,
-  "date": "2026-12-31T22:08",
-  "commit": "e6083ac+uncommitted",
+  "seconds": 6.2,
+  "date": "2027-01-01T00:01",
+  "commit": "833730a+uncommitted",
   "last_line": "ALL PASS",
-  "pass_hash": "5c8796eae41ac32d",
-  "pass_date": "2026-12-31T22:08",
-  "pass_commit": "e6083ac+uncommitted"
+  "pass_hash": "6e07e95091560728",
+  "pass_date": "2027-01-01T00:01",
+  "pass_commit": "833730a+uncommitted",
+  "julia": {
+   "status": "PASS",
+   "seconds": 4.6,
+   "date": "2026-12-31T23:34",
+   "commit": "833730a+uncommitted",
+   "last_line": "ALL PASS",
+   "pass_hash": "185b567f5d229279",
+   "pass_date": "2026-12-31T23:34",
+   "pass_commit": "833730a+uncommitted"
+  }
  },
  "python/check_sigma.py": {
   "status": "PASS",
@@ -4432,12 +4732,22 @@
  "python/check_slope_window.py": {
   "status": "PASS",
   "seconds": 0.9,
-  "date": "2026-12-31T22:08",
-  "commit": "e6083ac+uncommitted",
+  "date": "2027-01-01T00:01",
+  "commit": "833730a+uncommitted",
   "last_line": "ALL PASS",
-  "pass_hash": "b16a20f336ddca86",
-  "pass_date": "2026-12-31T22:08",
-  "pass_commit": "e6083ac+uncommitted"
+  "pass_hash": "cd455a35b80cbdb9",
+  "pass_date": "2027-01-01T00:01",
+  "pass_commit": "833730a+uncommitted",
+  "julia": {
+   "status": "PASS",
+   "seconds": 1.9,
+   "date": "2026-12-31T23:34",
+   "commit": "833730a+uncommitted",
+   "last_line": "ALL PASS",
+   "pass_hash": "99cb8f6db37d3007",
+   "pass_date": "2026-12-31T23:34",
+   "pass_commit": "833730a+uncommitted"
+  }
  },
  "python/check_slow_correction.py": {
   "status": "PASS",
@@ -4551,13 +4861,23 @@
  },
  "python/check_soliton_zero.py": {
   "status": "PASS",
-  "seconds": 15.2,
-  "date": "2026-12-31T22:08",
-  "commit": "e6083ac+uncommitted",
+  "seconds": 11.0,
+  "date": "2027-01-01T00:01",
+  "commit": "833730a+uncommitted",
   "last_line": "ALL PASS",
-  "pass_hash": "166b60c24cf4371b",
-  "pass_date": "2026-12-31T22:08",
-  "pass_commit": "e6083ac+uncommitted"
+  "pass_hash": "ee04aede4420991d",
+  "pass_date": "2027-01-01T00:01",
+  "pass_commit": "833730a+uncommitted",
+  "julia": {
+   "status": "PASS",
+   "seconds": 6.4,
+   "date": "2026-12-31T23:34",
+   "commit": "833730a+uncommitted",
+   "last_line": "ALL PASS",
+   "pass_hash": "d1709763fe09a071",
+   "pass_date": "2026-12-31T23:34",
+   "pass_commit": "833730a+uncommitted"
+  }
  },
  "python/check_space_345.py": {
   "status": "PASS",
@@ -4951,13 +5271,23 @@
  },
  "python/check_spectral_methods.py": {
   "status": "PASS",
-  "seconds": 9.6,
-  "date": "2026-12-31T22:08",
-  "commit": "e6083ac+uncommitted",
+  "seconds": 8.5,
+  "date": "2027-01-01T00:01",
+  "commit": "833730a+uncommitted",
   "last_line": "PASS",
-  "pass_hash": "c428ff442e0890d2",
-  "pass_date": "2026-12-31T22:08",
-  "pass_commit": "e6083ac+uncommitted"
+  "pass_hash": "f73dc98e31029f34",
+  "pass_date": "2027-01-01T00:01",
+  "pass_commit": "833730a+uncommitted",
+  "julia": {
+   "status": "PASS",
+   "seconds": 6.4,
+   "date": "2026-12-31T23:34",
+   "commit": "833730a+uncommitted",
+   "last_line": "PASS",
+   "pass_hash": "03d3dc885c116d96",
+   "pass_date": "2026-12-31T23:34",
+   "pass_commit": "833730a+uncommitted"
+  }
  },
  "python/check_spectral_recovery.py": {
   "status": "PASS",
@@ -4981,13 +5311,23 @@
  },
  "python/check_spectral_resolution.py": {
   "status": "PASS",
-  "seconds": 315.7,
-  "date": "2026-12-31T22:08",
-  "commit": "e6083ac+uncommitted",
+  "seconds": 128.7,
+  "date": "2027-01-01T00:01",
+  "commit": "833730a+uncommitted",
   "last_line": "ALL PASS",
-  "pass_hash": "1519d6b5020aa81c",
-  "pass_date": "2026-12-31T22:08",
-  "pass_commit": "e6083ac+uncommitted"
+  "pass_hash": "55ae86a1de54e819",
+  "pass_date": "2027-01-01T00:01",
+  "pass_commit": "833730a+uncommitted",
+  "julia": {
+   "status": "PASS",
+   "seconds": 16.0,
+   "date": "2026-12-31T23:34",
+   "commit": "833730a+uncommitted",
+   "last_line": "ALL PASS",
+   "pass_hash": "deb0511540fd86cd",
+   "pass_date": "2026-12-31T23:34",
+   "pass_commit": "833730a+uncommitted"
+  }
  },
  "python/check_speed_envelope.py": {
   "status": "PASS",
@@ -5041,22 +5381,22 @@
  },
  "python/check_strip_odd.py": {
   "status": "PASS",
-  "seconds": 172.2,
-  "date": "2026-12-31T22:08",
-  "commit": "e6083ac+uncommitted",
+  "seconds": 86.4,
+  "date": "2027-01-01T00:01",
+  "commit": "833730a+uncommitted",
   "last_line": "ALL PASS",
-  "pass_hash": "ea5cfba9fcfc799d",
-  "pass_date": "2026-12-31T22:08",
-  "pass_commit": "e6083ac+uncommitted",
+  "pass_hash": "5e2959189854b9d5",
+  "pass_date": "2027-01-01T00:01",
+  "pass_commit": "833730a+uncommitted",
   "julia": {
    "status": "PASS",
-   "seconds": 5.5,
-   "date": "2026-12-31T16:06",
-   "commit": "3422688+uncommitted",
+   "seconds": 7.8,
+   "date": "2026-12-31T23:34",
+   "commit": "833730a+uncommitted",
    "last_line": "ALL PASS",
-   "pass_hash": "c515780f1e8ccf8d",
-   "pass_date": "2026-12-31T16:06",
-   "pass_commit": "3422688+uncommitted"
+   "pass_hash": "6ac5914e279d3cc0",
+   "pass_date": "2026-12-31T23:34",
+   "pass_commit": "833730a+uncommitted"
   }
  },
  "python/check_strip_odd7.py": {
@@ -5081,13 +5421,23 @@
  },
  "python/check_sum_rules.py": {
   "status": "PASS",
-  "seconds": 389.9,
-  "date": "2026-12-31T22:08",
-  "commit": "e6083ac+uncommitted",
+  "seconds": 344.7,
+  "date": "2027-01-01T00:01",
+  "commit": "833730a+uncommitted",
   "last_line": "ALL PASS",
-  "pass_hash": "7225f386a91e1c43",
-  "pass_date": "2026-12-31T22:08",
-  "pass_commit": "e6083ac+uncommitted"
+  "pass_hash": "3ac2ff52c5768eb0",
+  "pass_date": "2027-01-01T00:01",
+  "pass_commit": "833730a+uncommitted",
+  "julia": {
+   "status": "PASS",
+   "seconds": 12.3,
+   "date": "2026-12-31T23:34",
+   "commit": "833730a+uncommitted",
+   "last_line": "ALL PASS",
+   "pass_hash": "62046067d18aa7e8",
+   "pass_date": "2026-12-31T23:34",
+   "pass_commit": "833730a+uncommitted"
+  }
  },
  "python/check_sym_power.py": {
   "status": "PASS",
@@ -5141,33 +5491,63 @@
  },
  "python/check_thouless_real.py": {
   "status": "PASS",
-  "seconds": 145.8,
-  "date": "2026-12-31T22:08",
-  "commit": "e6083ac+uncommitted",
+  "seconds": 108.1,
+  "date": "2027-01-01T00:01",
+  "commit": "833730a+uncommitted",
   "last_line": "ALL PASS",
-  "pass_hash": "51e656c67a239634",
-  "pass_date": "2026-12-31T22:08",
-  "pass_commit": "e6083ac+uncommitted"
+  "pass_hash": "af56d2ec049d0d62",
+  "pass_date": "2027-01-01T00:01",
+  "pass_commit": "833730a+uncommitted",
+  "julia": {
+   "status": "PASS",
+   "seconds": 5.8,
+   "date": "2026-12-31T23:34",
+   "commit": "833730a+uncommitted",
+   "last_line": "ALL PASS",
+   "pass_hash": "e654cb4c9abf2d89",
+   "pass_date": "2026-12-31T23:34",
+   "pass_commit": "833730a+uncommitted"
+  }
  },
  "python/check_threepoint_asym.py": {
   "status": "PASS",
-  "seconds": 227.6,
-  "date": "2026-12-31T22:08",
-  "commit": "e6083ac+uncommitted",
+  "seconds": 193.2,
+  "date": "2027-01-01T00:01",
+  "commit": "833730a+uncommitted",
   "last_line": "ALL PASS",
-  "pass_hash": "aea48d99ef54a64c",
-  "pass_date": "2026-12-31T22:08",
-  "pass_commit": "e6083ac+uncommitted"
+  "pass_hash": "4a25693d2d8e6c5c",
+  "pass_date": "2027-01-01T00:01",
+  "pass_commit": "833730a+uncommitted",
+  "julia": {
+   "status": "PASS",
+   "seconds": 22.5,
+   "date": "2026-12-31T23:34",
+   "commit": "833730a+uncommitted",
+   "last_line": "ALL PASS",
+   "pass_hash": "c5612e383a8069cc",
+   "pass_date": "2026-12-31T23:34",
+   "pass_commit": "833730a+uncommitted"
+  }
  },
  "python/check_threepoint_collision.py": {
   "status": "PASS",
-  "seconds": 7.7,
-  "date": "2026-12-31T22:08",
-  "commit": "e6083ac+uncommitted",
+  "seconds": 2.2,
+  "date": "2027-01-01T00:01",
+  "commit": "833730a+uncommitted",
   "last_line": "ALL PASS",
-  "pass_hash": "4aea9f608b40ed2e",
-  "pass_date": "2026-12-31T22:08",
-  "pass_commit": "e6083ac+uncommitted"
+  "pass_hash": "7bfd5d5621502fc2",
+  "pass_date": "2027-01-01T00:01",
+  "pass_commit": "833730a+uncommitted",
+  "julia": {
+   "status": "PASS",
+   "seconds": 2.2,
+   "date": "2026-12-31T23:34",
+   "commit": "833730a+uncommitted",
+   "last_line": "ALL PASS",
+   "pass_hash": "a76928e8674e089c",
+   "pass_date": "2026-12-31T23:34",
+   "pass_commit": "833730a+uncommitted"
+  }
  },
  "python/check_threshold_channels.py": {
   "status": "PASS",
@@ -5181,23 +5561,43 @@
  },
  "python/check_threshold_converse.py": {
   "status": "PASS",
-  "seconds": 5.7,
-  "date": "2026-12-31T22:08",
-  "commit": "e6083ac+uncommitted",
+  "seconds": 2.1,
+  "date": "2027-01-01T00:01",
+  "commit": "833730a+uncommitted",
   "last_line": "ALL PASS",
-  "pass_hash": "c3b7de01fc2f64f6",
-  "pass_date": "2026-12-31T22:08",
-  "pass_commit": "e6083ac+uncommitted"
+  "pass_hash": "25bc9d963683f900",
+  "pass_date": "2027-01-01T00:01",
+  "pass_commit": "833730a+uncommitted",
+  "julia": {
+   "status": "PASS",
+   "seconds": 1.5,
+   "date": "2026-12-31T23:34",
+   "commit": "833730a+uncommitted",
+   "last_line": "ALL PASS",
+   "pass_hash": "b27e1b55300af7a2",
+   "pass_date": "2026-12-31T23:34",
+   "pass_commit": "833730a+uncommitted"
+  }
  },
  "python/check_threshold_cost.py": {
   "status": "PASS",
-  "seconds": 1.9,
-  "date": "2026-12-31T22:08",
-  "commit": "e6083ac+uncommitted",
+  "seconds": 1.2,
+  "date": "2027-01-01T00:01",
+  "commit": "833730a+uncommitted",
   "last_line": "ALL PASS",
-  "pass_hash": "a406f64aa8f134aa",
-  "pass_date": "2026-12-31T22:08",
-  "pass_commit": "e6083ac+uncommitted"
+  "pass_hash": "84975a1b1353a610",
+  "pass_date": "2027-01-01T00:01",
+  "pass_commit": "833730a+uncommitted",
+  "julia": {
+   "status": "PASS",
+   "seconds": 0.7,
+   "date": "2026-12-31T23:34",
+   "commit": "833730a+uncommitted",
+   "last_line": "ALL PASS",
+   "pass_hash": "935b6d831c06db7a",
+   "pass_date": "2026-12-31T23:34",
+   "pass_commit": "833730a+uncommitted"
+  }
  },
  "python/check_threshold_density.py": {
   "status": "PASS",
@@ -5311,23 +5711,43 @@
  },
  "python/check_trace_odd.py": {
   "status": "PASS",
-  "seconds": 264.5,
-  "date": "2026-12-31T22:08",
-  "commit": "e6083ac+uncommitted",
+  "seconds": 250.0,
+  "date": "2027-01-01T00:01",
+  "commit": "833730a+uncommitted",
   "last_line": "ALL PASS",
-  "pass_hash": "da332ffd4744b9ea",
-  "pass_date": "2026-12-31T22:08",
-  "pass_commit": "e6083ac+uncommitted"
+  "pass_hash": "342469ce9a9b6c20",
+  "pass_date": "2027-01-01T00:01",
+  "pass_commit": "833730a+uncommitted",
+  "julia": {
+   "status": "PASS",
+   "seconds": 17.1,
+   "date": "2026-12-31T23:34",
+   "commit": "833730a+uncommitted",
+   "last_line": "ALL PASS",
+   "pass_hash": "1ca9d68e752c3fa7",
+   "pass_date": "2026-12-31T23:34",
+   "pass_commit": "833730a+uncommitted"
+  }
  },
  "python/check_trace_odd7.py": {
   "status": "PASS",
-  "seconds": 59.9,
-  "date": "2026-12-31T22:08",
-  "commit": "e6083ac+uncommitted",
+  "seconds": 47.4,
+  "date": "2027-01-01T00:01",
+  "commit": "833730a+uncommitted",
   "last_line": "ALL PASS",
-  "pass_hash": "e5dfc845655454a1",
-  "pass_date": "2026-12-31T22:08",
-  "pass_commit": "e6083ac+uncommitted"
+  "pass_hash": "3879b0f21e407d75",
+  "pass_date": "2027-01-01T00:01",
+  "pass_commit": "833730a+uncommitted",
+  "julia": {
+   "status": "PASS",
+   "seconds": 14.9,
+   "date": "2026-12-31T23:34",
+   "commit": "833730a+uncommitted",
+   "last_line": "ALL PASS",
+   "pass_hash": "1f1ea5a046d9e67e",
+   "pass_date": "2026-12-31T23:34",
+   "pass_commit": "833730a+uncommitted"
+  }
  },
  "python/check_trace_periodic.py": {
   "status": "PASS",
@@ -5361,33 +5781,63 @@
  },
  "python/check_transform.py": {
   "status": "PASS",
-  "seconds": 221.9,
-  "date": "2026-12-31T22:08",
-  "commit": "e6083ac+uncommitted",
+  "seconds": 262.5,
+  "date": "2027-01-01T00:01",
+  "commit": "833730a+uncommitted",
   "last_line": "ALL PASS",
-  "pass_hash": "94fec7b64fa1f305",
-  "pass_date": "2026-12-31T22:08",
-  "pass_commit": "e6083ac+uncommitted"
+  "pass_hash": "bf12aa1189d70cbd",
+  "pass_date": "2027-01-01T00:01",
+  "pass_commit": "833730a+uncommitted",
+  "julia": {
+   "status": "PASS",
+   "seconds": 77.7,
+   "date": "2026-12-31T23:34",
+   "commit": "833730a+uncommitted",
+   "last_line": "ALL PASS",
+   "pass_hash": "a6e4b383b6c13017",
+   "pass_date": "2026-12-31T23:34",
+   "pass_commit": "833730a+uncommitted"
+  }
  },
  "python/check_transmission_conventions.py": {
   "status": "PASS",
-  "seconds": 4.9,
-  "date": "2026-12-31T22:08",
-  "commit": "e6083ac+uncommitted",
+  "seconds": 8.3,
+  "date": "2027-01-01T00:01",
+  "commit": "833730a+uncommitted",
   "last_line": "ALL PASS",
-  "pass_hash": "71663ee8753c357a",
-  "pass_date": "2026-12-31T22:08",
-  "pass_commit": "e6083ac+uncommitted"
+  "pass_hash": "be7b8f46138e0f77",
+  "pass_date": "2027-01-01T00:01",
+  "pass_commit": "833730a+uncommitted",
+  "julia": {
+   "status": "PASS",
+   "seconds": 2.3,
+   "date": "2026-12-31T23:34",
+   "commit": "833730a+uncommitted",
+   "last_line": "ALL PASS",
+   "pass_hash": "67d5213054235863",
+   "pass_date": "2026-12-31T23:34",
+   "pass_commit": "833730a+uncommitted"
+  }
  },
  "python/check_transmission_integral.py": {
   "status": "PASS",
-  "seconds": 2.8,
-  "date": "2026-12-31T22:08",
-  "commit": "e6083ac+uncommitted",
+  "seconds": 4.5,
+  "date": "2027-01-01T00:01",
+  "commit": "833730a+uncommitted",
   "last_line": "ALL PASS",
-  "pass_hash": "92a46e6b9dc9bb6b",
-  "pass_date": "2026-12-31T22:08",
-  "pass_commit": "e6083ac+uncommitted"
+  "pass_hash": "8b8d8b53fbc260e7",
+  "pass_date": "2027-01-01T00:01",
+  "pass_commit": "833730a+uncommitted",
+  "julia": {
+   "status": "PASS",
+   "seconds": 2.2,
+   "date": "2026-12-31T23:34",
+   "commit": "833730a+uncommitted",
+   "last_line": "ALL PASS",
+   "pass_hash": "187bd68d96d3b995",
+   "pass_date": "2026-12-31T23:34",
+   "pass_commit": "833730a+uncommitted"
+  }
  },
  "python/check_two_budgets.py": {
   "status": "PASS",
@@ -5531,13 +5981,23 @@
  },
  "python/check_velocity.py": {
   "status": "PASS",
-  "seconds": 0.8,
-  "date": "2026-12-31T22:08",
-  "commit": "e6083ac+uncommitted",
+  "seconds": 1.1,
+  "date": "2027-01-01T00:01",
+  "commit": "833730a+uncommitted",
   "last_line": "ALL PASS",
-  "pass_hash": "07f18db7a07ece01",
-  "pass_date": "2026-12-31T22:08",
-  "pass_commit": "e6083ac+uncommitted"
+  "pass_hash": "3a2a191a6d2e4fa1",
+  "pass_date": "2027-01-01T00:01",
+  "pass_commit": "833730a+uncommitted",
+  "julia": {
+   "status": "PASS",
+   "seconds": 0.4,
+   "date": "2026-12-31T23:34",
+   "commit": "833730a+uncommitted",
+   "last_line": "ALL PASS",
+   "pass_hash": "7acf1a74a39b74e2",
+   "pass_date": "2026-12-31T23:34",
+   "pass_commit": "833730a+uncommitted"
+  }
  },
  "python/check_velocity_audit.py": {
   "status": "PASS",
@@ -5621,13 +6081,23 @@
  },
  "python/check_wave_operators.py": {
   "status": "PASS",
-  "seconds": 198.8,
-  "date": "2026-12-31T22:08",
-  "commit": "e6083ac+uncommitted",
+  "seconds": 160.2,
+  "date": "2027-01-01T00:01",
+  "commit": "833730a+uncommitted",
   "last_line": "ALL PASS (largest relative difference 2.1e-06)",
-  "pass_hash": "6bbc25f552be3395",
-  "pass_date": "2026-12-31T22:08",
-  "pass_commit": "e6083ac+uncommitted"
+  "pass_hash": "f36c9b0583e1ac95",
+  "pass_date": "2027-01-01T00:01",
+  "pass_commit": "833730a+uncommitted",
+  "julia": {
+   "status": "PASS",
+   "seconds": 65.4,
+   "date": "2026-12-31T23:34",
+   "commit": "833730a+uncommitted",
+   "last_line": "ALL PASS (largest relative difference 2.1e-06)",
+   "pass_hash": "a00984ae00461706",
+   "pass_date": "2026-12-31T23:34",
+   "pass_commit": "833730a+uncommitted"
+  }
  },
  "python/check_weierstrass_green.py": {
   "status": "PASS",
@@ -5861,22 +6331,22 @@
  },
  "python/check_weyl_split.py": {
   "status": "PASS",
-  "seconds": 290.8,
-  "date": "2026-12-31T22:08",
-  "commit": "e6083ac+uncommitted",
+  "seconds": 261.9,
+  "date": "2027-01-01T00:01",
+  "commit": "833730a+uncommitted",
   "last_line": "ALL PASS",
-  "pass_hash": "9fa9d794fcaa7b22",
-  "pass_date": "2026-12-31T22:08",
-  "pass_commit": "e6083ac+uncommitted",
+  "pass_hash": "30303ee0d4e97e7a",
+  "pass_date": "2027-01-01T00:01",
+  "pass_commit": "833730a+uncommitted",
   "julia": {
    "status": "PASS",
-   "seconds": 6.8,
-   "date": "2026-12-31T16:06",
-   "commit": "3422688+uncommitted",
+   "seconds": 9.0,
+   "date": "2026-12-31T23:34",
+   "commit": "833730a+uncommitted",
    "last_line": "ALL PASS",
-   "pass_hash": "84bdd038757ea916",
-   "pass_date": "2026-12-31T16:06",
-   "pass_commit": "3422688+uncommitted"
+   "pass_hash": "d16d1762f98205d2",
+   "pass_date": "2026-12-31T23:34",
+   "pass_commit": "833730a+uncommitted"
   }
  },
  "python/check_weyl_zero.py": {
@@ -5891,22 +6361,22 @@
  },
  "python/check_window_odd.py": {
   "status": "PASS",
-  "seconds": 80.5,
-  "date": "2026-12-31T22:08",
-  "commit": "e6083ac+uncommitted",
+  "seconds": 64.5,
+  "date": "2027-01-01T00:01",
+  "commit": "833730a+uncommitted",
   "last_line": "ALL PASS",
-  "pass_hash": "9e6b11e9eaf052b0",
-  "pass_date": "2026-12-31T22:08",
-  "pass_commit": "e6083ac+uncommitted",
+  "pass_hash": "3a06ebe1fb3b3621",
+  "pass_date": "2027-01-01T00:01",
+  "pass_commit": "833730a+uncommitted",
   "julia": {
    "status": "PASS",
-   "seconds": 2.8,
-   "date": "2026-12-31T16:06",
-   "commit": "3422688+uncommitted",
+   "seconds": 3.9,
+   "date": "2026-12-31T23:34",
+   "commit": "833730a+uncommitted",
    "last_line": "ALL PASS",
-   "pass_hash": "be8e56c3768dd7e2",
-   "pass_date": "2026-12-31T16:06",
-   "pass_commit": "3422688+uncommitted"
+   "pass_hash": "b8a613848bcddae4",
+   "pass_date": "2026-12-31T23:34",
+   "pass_commit": "833730a+uncommitted"
   }
  },
  "python/check_window_projection.py": {
@@ -5991,13 +6461,23 @@
  },
  "python/check_zero_average.py": {
   "status": "PASS",
-  "seconds": 1.6,
-  "date": "2026-12-31T22:08",
-  "commit": "e6083ac+uncommitted",
+  "seconds": 2.2,
+  "date": "2027-01-01T00:01",
+  "commit": "833730a+uncommitted",
   "last_line": "ALL PASS",
-  "pass_hash": "b3ab5c44d94d4dd6",
-  "pass_date": "2026-12-31T22:08",
-  "pass_commit": "e6083ac+uncommitted"
+  "pass_hash": "01adb1ceb580314a",
+  "pass_date": "2027-01-01T00:01",
+  "pass_commit": "833730a+uncommitted",
+  "julia": {
+   "status": "PASS",
+   "seconds": 0.7,
+   "date": "2026-12-31T23:34",
+   "commit": "833730a+uncommitted",
+   "last_line": "ALL PASS",
+   "pass_hash": "c8ef18836ed44eff",
+   "pass_date": "2026-12-31T23:34",
+   "pass_commit": "833730a+uncommitted"
+  }
  },
  "python/check_zero_disorder.py": {
   "status": "PASS",
@@ -6011,23 +6491,43 @@
  },
  "python/check_zero_dos.py": {
   "status": "PASS",
-  "seconds": 214.4,
-  "date": "2026-12-31T22:08",
-  "commit": "e6083ac+uncommitted",
-  "last_line": "ALL PASS (213 s)",
-  "pass_hash": "d751bd87d4b22ba0",
-  "pass_date": "2026-12-31T22:08",
-  "pass_commit": "e6083ac+uncommitted"
+  "seconds": 196.0,
+  "date": "2027-01-01T00:01",
+  "commit": "833730a+uncommitted",
+  "last_line": "ALL PASS (195 s)",
+  "pass_hash": "9e43bd51919a9dd4",
+  "pass_date": "2027-01-01T00:01",
+  "pass_commit": "833730a+uncommitted",
+  "julia": {
+   "status": "PASS",
+   "seconds": 14.9,
+   "date": "2026-12-31T23:34",
+   "commit": "833730a+uncommitted",
+   "last_line": "ALL PASS (14 s)",
+   "pass_hash": "c0305399b97ef3aa",
+   "pass_date": "2026-12-31T23:34",
+   "pass_commit": "833730a+uncommitted"
+  }
  },
  "python/check_zero_laws.py": {
   "status": "PASS",
-  "seconds": 603.7,
-  "date": "2026-12-31T22:08",
-  "commit": "e6083ac+uncommitted",
-  "last_line": "ALL PASS (603 s)",
-  "pass_hash": "49ab6030f8152016",
-  "pass_date": "2026-12-31T22:08",
-  "pass_commit": "e6083ac+uncommitted"
+  "seconds": 831.1,
+  "date": "2027-01-01T00:01",
+  "commit": "833730a+uncommitted",
+  "last_line": "ALL PASS (830 s)",
+  "pass_hash": "3b6251b27aa3d12b",
+  "pass_date": "2027-01-01T00:01",
+  "pass_commit": "833730a+uncommitted",
+  "julia": {
+   "status": "PASS",
+   "seconds": 49.8,
+   "date": "2026-12-31T23:34",
+   "commit": "833730a+uncommitted",
+   "last_line": "ALL PASS (49 s)",
+   "pass_hash": "396ac799b5a846c7",
+   "pass_date": "2026-12-31T23:34",
+   "pass_commit": "833730a+uncommitted"
+  }
  },
  "python/check_zero_laws_prescribed.py": {
   "status": "PASS",
@@ -6071,23 +6571,43 @@
  },
  "python/check_zero_support.py": {
   "status": "PASS",
-  "seconds": 2.2,
-  "date": "2026-12-31T22:08",
-  "commit": "e6083ac+uncommitted",
+  "seconds": 2.9,
+  "date": "2027-01-01T00:01",
+  "commit": "833730a+uncommitted",
   "last_line": "ALL PASS",
-  "pass_hash": "b5a4e43d96802719",
-  "pass_date": "2026-12-31T22:08",
-  "pass_commit": "e6083ac+uncommitted"
+  "pass_hash": "3b27824d3ed80c47",
+  "pass_date": "2027-01-01T00:01",
+  "pass_commit": "833730a+uncommitted",
+  "julia": {
+   "status": "PASS",
+   "seconds": 1.5,
+   "date": "2026-12-31T23:34",
+   "commit": "833730a+uncommitted",
+   "last_line": "ALL PASS",
+   "pass_hash": "f023142b61d98958",
+   "pass_date": "2026-12-31T23:34",
+   "pass_commit": "833730a+uncommitted"
+  }
  },
  "python/check_zero_tail.py": {
   "status": "PASS",
-  "seconds": 4.3,
-  "date": "2026-12-31T22:08",
-  "commit": "e6083ac+uncommitted",
+  "seconds": 7.1,
+  "date": "2027-01-01T00:01",
+  "commit": "833730a+uncommitted",
   "last_line": "ALL PASS",
-  "pass_hash": "7dd97239182a58ff",
-  "pass_date": "2026-12-31T22:08",
-  "pass_commit": "e6083ac+uncommitted"
+  "pass_hash": "d31e624a358838db",
+  "pass_date": "2027-01-01T00:01",
+  "pass_commit": "833730a+uncommitted",
+  "julia": {
+   "status": "PASS",
+   "seconds": 5.5,
+   "date": "2026-12-31T23:34",
+   "commit": "833730a+uncommitted",
+   "last_line": "ALL PASS",
+   "pass_hash": "3198980953da267e",
+   "pass_date": "2026-12-31T23:34",
+   "pass_commit": "833730a+uncommitted"
+  }
  },
  "python/check_zigzag_bound.py": {
   "status": "PASS",

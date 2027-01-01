@@ -21,6 +21,7 @@ the new point is the max with the inverse, since gamma_1 alone is not symmetric 
     eps -> 0 against gamma(E) by QR at real E; also for the shifted family with small measured growth near 0.
 """
 
+import julia_transfer as jt
 import numpy as np
 import sympy as sp
 from check_ergodic import BETA, make_pot, orbit
@@ -60,14 +61,18 @@ def periodic_pot(amp: float = 1.0, shift: float = 0.0):
 
     def p(x):
         return amp * (np.sin(TWO_PI * x) + 0.7 * np.cos(2 * TWO_PI * x + 0.3))
-    return q1, dq1, p, None
+    return jt.attach((q1, dq1, p, None), (TWO_PI, 2 * TWO_PI))
 
 
 def monodromy_t(z: complex, amp: float = 1.0, shift: float = 0.0) -> tuple[float, float]:
     """(T(z), log of the largest |multiplier|) for the period-one coefficients."""
-    s = solve_ivp(rhs, (0.0, 1.0), np.eye(3, dtype=complex).ravel(), args=(-1j * z, periodic_pot(amp, shift)),
-                  rtol=1e-12, atol=1e-14, method="DOP853")
-    mods = np.abs(np.linalg.eigvals(s.y[:, -1].reshape(3, 3)))
+    pot, one = periodic_pot(amp, shift), np.eye(3, dtype=complex)
+    if (eq := jt.equation(pot)) is not None:
+        mono = jt.step(eq, z, one, 0.0, 1.0, rtol=1e-12)
+    else:
+        mono = solve_ivp(rhs, (0.0, 1.0), one.ravel(), args=(-1j * z, pot), rtol=1e-12, atol=1e-14,
+                         method="DOP853").y[:, -1].reshape(3, 3)
+    mods = np.abs(np.linalg.eigvals(mono))
     return float(max(np.log(mods.max()), -np.log(mods.min()))), float(np.log(mods.max()))
 
 
@@ -100,6 +105,9 @@ def qr_t(args: tuple) -> float:
     z, length, amp, shift = args
     pot = make_pot(BETA, amp, shift)
     y = np.eye(3, dtype=complex)
+    if (eq := jt.equation(pot)) is not None:
+        rates = jt.flow(eq, z, y, np.arange(-20.0, length + 1), discard=20, rtol=1e-11)[1]
+        return float(max(rates.max(), -rates.min()))
     acc = np.zeros(3)
     for x0 in np.arange(-20.0, length, 1.0):
         s = solve_ivp(rhs, (x0, x0 + 1.0), y.ravel(), args=(-1j * z, pot), rtol=1e-11, atol=1e-13, method="DOP853")

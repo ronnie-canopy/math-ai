@@ -4,7 +4,7 @@ Usage (from the repository root):
     python tools/run_checks.py                  # every check_*.py in python/, and the self-test of lax3.py
     python tools/run_checks.py ergodic sheets   # only scripts whose name contains one of these words
     python tools/run_checks.py --jobs 3 --timeout 1800 --skip-slow
-    python tools/run_checks.py --julia         # six checks with Julia jet propagation
+    python tools/run_checks.py --julia         # the checks that can use Julia, see notes/julia-transfer.md
 
 Each script runs in its own folder (the scripts import each other), with the Python interpreter that runs this file.
 A script passes if it exits with status 0. Several scripts use all cores themselves (python/parallel.py), so
@@ -31,16 +31,15 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 FOLDERS = [ROOT / "python"]
-# Scripts that take more than about five minutes on an M-series Mac (skipped with --skip-slow).
-SLOW = {"check_trace_odd.py", "check_trace_periodic.py", "check_trace_nonconstant.py", "check_divisor.py",
-        "check_background.py", "check_zero_laws.py",
-        "check_compact_weyl_independent.py"}
+# Scripts that take more than about five minutes in Python when other work is running (skipped with --skip-slow).
+# With --julia only the two without a Julia path stay slow: check_continuum_velocity.py, check_conjecture3_certified.py.
+SLOW = {"check_zero_laws.py", "check_cell_stress.py", "check_continuum_velocity.py", "check_qp_coexistence.py",
+        "check_control.py", "check_ergodic_odd.py", "check_conjecture3_certified.py", "check_kotani_odd.py",
+        "check_sum_rules.py", "check_ergodic.py"}
 
 
 RECORD = ROOT / "notes" / "check-runs.json"
-JULIA_CHECKS = {f"check_{name}.py" for name in (
-    "ergodic_odd", "kotani_odd", "multichannel", "strip_odd", "weyl_split", "window_odd"
-)}
+JULIA_FILES = ("transfer_worker.jl", "BoussinesqTransfer.jl", "RandomCells.jl", "dop853_table.jl")
 
 
 def inputs(script: Path) -> list[Path]:
@@ -63,7 +62,7 @@ def input_hash(script: Path, julia: bool = False) -> str:
     for p in inputs(script):
         h.update(p.name.encode() + p.read_bytes())
     if julia:
-        for name in ("transfer_worker.jl", "BoussinesqTransfer.jl", "dop853_table.jl"):
+        for name in JULIA_FILES:
             h.update(name.encode() + (script.parent / name).read_bytes())
     return h.hexdigest()[:16]
 
@@ -105,10 +104,9 @@ def run(script: Path, timeout: float, julia: bool = False) -> tuple[Path, str, f
     try:
         out = subprocess.run([sys.executable, script.name], cwd=script.parent, capture_output=True, text=True,
                              timeout=timeout, check=False, env=env)
-        if julia:
-            logs = ROOT / "tools" / "_build" / "julia"
-            logs.mkdir(parents=True, exist_ok=True)
-            (logs / (script.stem + ".log")).write_text(out.stdout + out.stderr)
+        logs = ROOT / "tools" / "_build" / ("julia" if julia else "python")
+        logs.mkdir(parents=True, exist_ok=True)
+        (logs / (script.stem + ".log")).write_text(out.stdout + out.stderr)
         status = "PASS" if out.returncode == 0 else f"FAIL ({out.returncode})"
         text = (out.stdout + out.stderr).strip().splitlines()
         last = text[-1] if text else ""
@@ -122,7 +120,7 @@ def main() -> int:
     ap.add_argument("words", nargs="*", help="run only scripts whose name contains one of these")
     ap.add_argument("--jobs", type=int)
     ap.add_argument("--julia", action="store_true",
-                    help="use Julia for the supported transfer checks, one job by default")
+                    help="use Julia in the checks that import julia_transfer.py, one job by default")
     ap.add_argument("--timeout", type=float, default=3600)
     ap.add_argument("--skip-slow", action="store_true")
     ap.add_argument("--stale", action="store_true",
@@ -134,7 +132,7 @@ def main() -> int:
 
     scripts = all_scripts()
     if args.julia:
-        scripts = [p for p in scripts if p.name in JULIA_CHECKS]
+        scripts = [p for p in scripts if p.with_name("julia_transfer.py") in inputs(p)]
         if args.words and not any(w in p.name for w in args.words for p in scripts):
             ap.error("no supported Julia check matches the requested filters")
     if args.stale or args.list_stale:

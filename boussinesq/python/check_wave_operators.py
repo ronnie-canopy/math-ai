@@ -26,14 +26,11 @@ POINTS: int = 6144
 def hamiltonian(x: np.ndarray, k: np.ndarray) -> np.ndarray:
     """The matrix of H in the grid basis (Fourier differentiation, Hermitian by construction)."""
     q1, _, p, _ = POT
-    n = len(x)
-    f = np.fft.fft(np.eye(n), axis=0)
-    finv = np.fft.ifft(np.eye(n), axis=0)
-    deriv = finv @ np.diag(1j * k) @ f
-    h0 = finv @ np.diag(k**3) @ f
-    qm = np.diag([q1(t) for t in x])
-    pm = np.diag([p(t) for t in x])
-    h = h0 + 0.5j * (qm @ deriv + deriv @ qm) - pm
+    f = np.fft.fft(np.eye(len(x)), axis=0)
+    deriv = np.fft.ifft(1j * k[:, None] * f, axis=0)
+    h0 = np.fft.ifft(k[:, None] ** 3 * f, axis=0)
+    q = np.array([q1(t) for t in x])
+    h = h0 + 0.5j * (q[:, None] * deriv + deriv * q) - np.diag([p(t) for t in x])
     return 0.5 * (h + h.conj().T)
 
 

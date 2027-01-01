@@ -20,6 +20,7 @@ Then q_1 and p are smooth and real with support in [-a, a], H phi = lam_0 phi, a
 
 import math
 
+import julia_transfer as jt
 import numpy as np
 import sympy as sp
 from check_boundary_xi import Potential
@@ -127,7 +128,7 @@ class Prescribed:
         return -self.lam0 - 2 * s**2 * t - 2 * t**3 - 3 * s * dt - ds * t - ddt
 
     def potential(self) -> Potential:
-        return self.q1, self.dq1, self.p, unused
+        return jt.attach_table((lambda x: self.q1(x), self.dq1, self.p, unused), -A_SUPPORT, A_SUPPORT, 200)
 
     def phi(self, grid: np.ndarray) -> np.ndarray:
         """exp(int (s + i t)) on an equidistant grid with an odd number of points, at every second point (Simpson)."""

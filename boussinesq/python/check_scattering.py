@@ -33,6 +33,7 @@ for x >= a:  psi = D exp(zeta x) + alpha exp(i k x) + beta exp(-conj(zeta) x).
 import itertools
 import math
 
+import julia_transfer as jt
 import numpy as np
 import sympy as sp
 from check_boundary_xi import Potential, lagrange_form, rhs, zeta_plus
@@ -67,33 +68,45 @@ def unused(x: float) -> float:
     return 0.0 * x
 
 
-POT: Potential = (q1, dq1, p, unused)
+POT: Potential = jt.attach_bumps((q1, dq1, p, unused), [(0.2, 1.2, 3, 0), (-0.5, 0.8, -2, 0), (-0.1, 1.3, 0, 2.5),
+                                                        (0.6, 0.7, 0, 1.5)])
 
 
 def even_family(s: float, t: float) -> Potential:
     """q_1 = s bump(x / a) and p = t bump(x / a): both even, with support [-a, a]."""
-    return (lambda x: s * bump(x / A_SUPPORT), lambda x: s / A_SUPPORT * dbump(x / A_SUPPORT),
-            lambda x: t * bump(x / A_SUPPORT), unused)
+    pot = (lambda x: s * bump(x / A_SUPPORT), lambda x: s / A_SUPPORT * dbump(x / A_SUPPORT),
+           lambda x: t * bump(x / A_SUPPORT), unused)
+    return jt.attach_bumps(pot, (0, A_SUPPORT, s, t))
+
+
+def jets_from(x0: float, points: np.ndarray, lam: complex, start: np.ndarray, pot: Potential) -> np.ndarray:
+    """Jets (3 x points) of the solution with jet `start` at x0. The points are monotone and lead away from x0."""
+    points = np.asarray(points, float)
+    if (eq := jt.equation(pot)) is not None:
+        first = int(points[0] != x0)  # the bridge starts at the first point of its grid
+        if first + len(points) == 1:
+            return start[:, None].copy()
+        return jt.samples(eq, lam, start[:, None], np.r_[[x0] * first, points], rtol=1e-12)[first:, :, 0].T
+    return solve_ivp(rhs, (x0, points[-1]), start, args=(-1j * lam, pot), rtol=1e-12, atol=1e-14, method="DOP853",
+                     t_eval=points).y
 
 
 def jost(lam: complex, grid: np.ndarray | None = None, pot: Potential = POT) -> tuple[complex, np.ndarray]:
     """D(lam), and the jets on `grid` (inside [-a, a]) of the solution that is exp(zeta (x + a)) for x <= -a."""
     zeta = zeta_plus(lam)
     start = np.array([1.0, zeta, zeta**2], dtype=complex)
-    s = solve_ivp(rhs, (-A_SUPPORT, A_SUPPORT), start, args=(-1j * lam, pot), rtol=1e-12, atol=1e-14, method="DOP853",
-                  t_eval=grid)
-    end = s.y[:, -1] if grid is None else jost(lam=lam, pot=pot)[1][:, 0]
+    end = jets_from(-A_SUPPORT, [A_SUPPORT], lam, start, pot)
+    jets = end if grid is None else jets_from(-A_SUPPORT, grid, lam, start, pot)
+    end = end[:, 0]
     d = (end[2] + zeta * end[1] + zeta**2 * end[0]) / (3 * zeta**2) * np.exp(-2 * A_SUPPORT * zeta)
-    return complex(d), (s.y[:, -1:] if grid is None else s.y)
+    return complex(d), jets
 
 
 def jost_right(lam: complex, grid: np.ndarray, pot: Potential = POT) -> np.ndarray:
     """Jets on `grid` of the solution at conj(lam) that is exp(-conj(zeta) (x - a)) for x >= a."""
     zc = -np.conj(zeta_plus(lam))
     start = np.array([1.0, zc, zc**2], dtype=complex)
-    s = solve_ivp(rhs, (A_SUPPORT, -A_SUPPORT), start, args=(-1j * np.conj(lam), pot), rtol=1e-12, atol=1e-14,
-                  method="DOP853", t_eval=grid[::-1])
-    return s.y[:, ::-1]
+    return jets_from(A_SUPPORT, grid[::-1], np.conj(lam), start, pot)[:, ::-1]
 
 
 def right_coefficients(lam: float, pot: Potential = POT) -> np.ndarray:
@@ -437,9 +450,7 @@ def symmetric_conditions(v: np.ndarray, t: float) -> list[float]:
 def jet_at_zero(lam: float, pot: Potential) -> np.ndarray:
     """The jet at x = 0 of the solution that is exp(zeta (x + a)) for x <= -a."""
     zeta = zeta_plus(lam)
-    sol = solve_ivp(rhs, (-A_SUPPORT, 0.0), np.array([1.0, zeta, zeta**2], dtype=complex), args=(-1j * lam, pot),
-                    rtol=1e-12, atol=1e-14, method="DOP853")
-    return sol.y[:, -1]
+    return jets_from(-A_SUPPORT, [0.0], lam, np.array([1.0, zeta, zeta**2], dtype=complex), pot)[:, 0]
 
 
 def part_h() -> None:

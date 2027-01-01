@@ -20,6 +20,7 @@ import math
 from fractions import Fraction
 from itertools import pairwise
 
+import julia_transfer as jt
 import numpy as np
 import odd_resolvent as orv
 from parallel import pmap
@@ -206,6 +207,8 @@ def _c_subspace(lam: float, start: float, end: float, take: str) -> np.ndarray:
     zeta = abs(lam) ** 0.2
     nseg = max(4, int(abs(end - start) * zeta / 4) + 1)
     y = np.linalg.qr(cols)[0]
+    if op.equation is not None:
+        return jt.flow(op.equation, lam, y, np.linspace(start, end, nseg + 1), rtol=1e-13)[0]
     for lo, hi in pairwise(np.linspace(start, end, nseg + 1)):
         kk = y.shape[1]
 

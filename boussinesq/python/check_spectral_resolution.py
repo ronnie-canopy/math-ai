@@ -24,6 +24,7 @@ The two examples of check_commuting.py (genus 4 and genus 1, with W = wp(x + ome
 import itertools
 import time
 
+import julia_transfer as jt
 import numpy as np
 import sympy as sp
 from check_commuting import (
@@ -58,6 +59,15 @@ class Numerics:
         self.edges = sorted(float(r) for r in disc.nroots(n=30, maxsteps=200) if abs(sp.im(r)) < 1e-12)
         self.q1, self.dq1, self.p = (sp.lambdify((w, wp), f.subs(subs), "numpy") for f in (ex.q1, d(ex.q1), ex.p))
 
+        if jt.ENABLED:  # the coefficients of the equation as a table on the interval used below
+            def row(x):
+                w0, w1 = path(x)
+                return -1j * self.p(w0, w1) - 0.5 * self.dq1(w0, w1), -self.q1(w0, w1), 0.0
+            path = solve_ivp(lambda x, v: [v[1], 6 * v[0] ** 2 - G2 / 2], (0, PERIOD), [E3, 0.0], rtol=1e-13,
+                             atol=1e-14, method="DOP853", dense_output=True).sol
+            cell = jt.table(row, 0.0, PERIOD, 16, tol=1e-10)
+            self.eq = jt.Table(-2 * PERIOD, 3 * PERIOD, np.tile(cell.series, (5, 1, 1)))
+
     def state(self, x0: float) -> tuple[float, float]:
         """W(x0), W'(x0), with W(0) = e_3, W'(0) = 0."""
         if x0 == 0:
@@ -77,6 +87,10 @@ class Numerics:
         w0, w1 = self.state(x0=a)
         if a == b:
             return jets
+        if jt.ENABLED:
+            grid = (a, b) if t_eval is None else t_eval
+            out = jt.samples(self.eq, lam0, jets, grid, rtol=1e-12).transpose(1, 2, 0)
+            return out[:, :, -1] if t_eval is None else out
         v0 = np.concatenate([[w0, w1], jets.astype(complex).ravel()])
         s = solve_ivp(self.rhs, (a, b), v0, args=(-1j * lam0,), rtol=1e-12, atol=1e-14, method="DOP853", t_eval=t_eval)
         k = jets.shape[1]
@@ -230,10 +244,14 @@ def part_c(num: Numerics, windows: list[tuple[float, float]], copies: int, kmax:
         cols = rows - shift
         h[rows, cols] += -0.5 * (k[rows] + k[cols]) * q_hat[j + harmonics] - p_hat[j + harmonics]
     assert np.max(np.abs(h - h.conj().T)) < 1e-9
-    energies, vectors = np.linalg.eigh(h)
     xs = np.linspace(-length / 2, length / 2, 16 * n_max, endpoint=False)
     f_coeff = np.exp(-1j * np.outer(k, xs)) @ test_function(xs) * (xs[1] - xs[0]) / np.sqrt(length)
-    weight = np.abs(vectors.conj().T @ f_coeff) ** 2
+    # The coefficients have period one, so modes couple only within a class modulo `copies` (a Bloch momentum).
+    blocks = [np.arange(r, size, copies) for r in range(copies)]
+    assert sum(np.count_nonzero(h[np.ix_(r, r)]) for r in blocks) == np.count_nonzero(h)
+    solved = [(r, *np.linalg.eigh(h[np.ix_(r, r)])) for r in blocks]
+    energies = np.concatenate([e for _, e, _ in solved])
+    weight = np.concatenate([np.abs(vec.conj().T @ f_coeff[r]) ** 2 for r, _, vec in solved])
     print(f"   C. circle of length {copies} periods, {size} modes (|k| <= {kmax}); |f|^2 = {np.sum(np.abs(f_coeff) ** 2):.9f}"
           f"   ({time.time() - t0:.0f} s)")
     errors = []

@@ -59,7 +59,9 @@ Run from python: python check_threepoint_asym.py   (about 60 s on 7 cores)
 
 import itertools
 import math
+from functools import cache
 
+import julia_transfer as jt
 import mpmath as mp
 import numpy as np
 import sympy as sp
@@ -264,6 +266,13 @@ def _gs(f: np.ndarray) -> np.ndarray:
     return np.column_stack([a, c / np.linalg.norm(c)])
 
 
+@cache
+def equation(fns) -> jt.Trig:
+    """The equation for the Julia backend. The key is the functions, since part F changes the examples."""
+    fq1, fq1x, fq0 = fns
+    return jt.periodic_fit(lambda s: (-0.5 * fq1x(s) - fq0(s), -fq1(s), 0.0))
+
+
 def _plane(lam: complex, x0: float, x1: float, ex: int, nsub: int = 10) -> np.ndarray:
     fq1, fq1x, fq0 = funs(ex)
     z = -1j * lam
@@ -274,6 +283,10 @@ def _plane(lam: complex, x0: float, x1: float, ex: int, nsub: int = 10) -> np.nd
 
     f = np.array([[0, 0], [1, 0], [0, 1]], dtype=complex)
     xs = np.linspace(x0, x1, nsub + 1)
+    if jt.ENABLED:
+        for a, c in itertools.pairwise(xs):
+            f = _gs(jt.step(equation(funs(ex)), lam, f, a, c, rtol=1e-13))
+        return f
     for a, c in itertools.pairwise(xs):
         f = _gs(solve_ivp(rhs, (a, c), f.ravel(), method="DOP853", rtol=1e-13, atol=1e-16).y[:, -1].reshape(3, 2))
     return f
@@ -286,6 +299,8 @@ def three_point_f(lam: complex, x: float, ex: int) -> complex:
 
 
 def transfer(lam: complex, x0: float, x1: float, ex: int) -> np.ndarray:
+    if jt.ENABLED:
+        return jt.step(equation(funs(ex)), lam, np.eye(3), x0, x1, rtol=1e-13)
     fq1, fq1x, fq0 = funs(ex)
     z = -1j * lam
 

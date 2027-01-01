@@ -16,6 +16,9 @@ B. Numerical, coefficients without closed forms: q_1 = 2 sech^2 x, p = sech x ta
    (c) log D at large lam against the expansion through zeta^-5 with A_k = int a_k dx by quadrature.
 """
 
+from functools import cache
+
+import julia_transfer as jt
 import numpy as np
 import sympy as sp
 from scipy.integrate import quad, solve_ivp
@@ -129,11 +132,24 @@ XM = np.array([[0, 0, 0], [1, 0, 0], [0, 1, 0]], dtype=complex)
 YM = np.array([[0, 0, 0], [0, 0, 0], [1j, 0, 0]], dtype=complex)
 
 
+@cache
+def equation() -> jt.Table:
+    """The coefficients of the third derivative -i (lam + p) u - q u' - q' u / 2 on [-40, 40]."""
+    def row(x):
+        return -1j * pf(x) + 2 * np.tanh(x) / np.cosh(x) ** 2, -q1f(x), 0.0
+    return jt.table(row, -40.0, 40.0, 160)
+
+
 def jet_at_zero(zeta: complex, lam: complex, theta: complex, start: float) -> np.ndarray:
     """w = v e^(-theta x) at x = 0 for the solution of H u = lam u with w = e(theta) at x = start (canonical jets)."""
     def rhs(x, w):
         return (EM - lam * YM - 0.5 * q1f(x) * XM - pf(x) * YM - theta * np.eye(3)) @ w
     w0 = np.array([1, theta, theta**2], dtype=complex)
+    if jt.ENABLED:  # the plain jet, in short steps: w = v e^(-theta x), and u'' + q u / 2 is canonical
+        grid = np.linspace(start, 0.0, int(abs(start) * (1 + abs(theta))) + 1)
+        jets, logs = jt.line(equation(), lam, w0, grid, rtol=1e-12)
+        u = jets[-1] / jets[-1, 0] * np.exp(np.sum(logs - theta * np.diff(grid)))
+        return u + np.array([0, 0, q1f(0.0) / 2 * u[0]])
     return solve_ivp(rhs, (start, 0.0), w0, rtol=1e-12, atol=1e-14, method="DOP853").y[:, -1]
 
 
