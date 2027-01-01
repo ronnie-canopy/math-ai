@@ -1,0 +1,8 @@
+cff-version: "1.2.0"
+message: "Use this citation for the math-ai collection. For an individual draft, cite the title and authors as listed in that draft and identify the version you used."
+title: "Mathematics written with AI models"
+authors:
+  - family-names: "Dickson"
+    given-names: "Ronnie"
+repository-code: "https://github.com/ronnie-canopy/math-ai"
+url: "https://ronnie-canopy.github.io/math-ai/"
