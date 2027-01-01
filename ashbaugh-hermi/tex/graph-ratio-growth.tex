@@ -1,0 +1,519 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\arccot}{\operatorname{arccot}}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\title[Eigenvalue ratios on metric graphs]{Eigenvalue ratios on metric graphs and a deficit of torsional rigidity}
+\date{Draft of 1 January 2027, prepared for Lotfi Hermi}
+\begin{document}
+\begin{abstract}
+Let $S$ be the supremum of the ratio $\lambda_k/\lambda_1$ of Laplacian eigenvalues over compact metric graphs with $N$ Neumann leaves, $\beta$ independent cycles and at least one Dirichlet leaf. Put $s=N+3\beta$ and $T=2k-2+s$. We show that $S=T^2$ for $s=1$, and that for $s\ge2$ the difference $T^2-S$ lies between $s^3/(4T)$ and $16s^3/T$. The proof compares the first eigenfunction with an interval that carries a mass at its end. For fixed $N,\beta$ we prove that $T(T^2-S)$ tends to $\zeta(2)\bigl((N+5\beta)^3-N-77\beta\bigr)$. This number measures how much less the free end of a good graph yields under a uniform load than an interval of the same length. If every cycle is attached at one point, we find the leading term of the deficit also when $N$ and $\beta$ grow more slowly than $k$.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+A string with one end fixed and the other free has the frequencies $1,3,5,\dots$ times the lowest one, so $\lambda_k/\lambda_1=(2k-1)^2$. Now replace the free end by a bunch of strings, some with free ends and some closed to loops. How large can the ratio become? It helps to count lengths in quarter waves. At the frequency of $\lambda_k$ a graph with $N$ free ends and $\beta$ cycles has room for at most
+\[
+ T=2(k-1)+N+3\beta
+\]
+quarter waves, by the length bound of Berkolaiko, Kennedy, Kurasov and Mugnolo~\cite{BKKM}, if just one end is fixed. If the whole length were one string, its lowest frequency would fit one quarter wave, and the ratio would be $T^2$. But the strings at the free end lie side by side. At the lowest frequency they move almost rigidly, like a mass at the end of one long string, and such a mass is not as good as the string itself. We estimate the loss, and for a fixed number of ends and cycles we find its exact size for large $k$.
+
+We consider the Laplacian on a compact connected metric graph, with Kirchhoff conditions at the inner vertices, $N$ Neumann leaves, $\beta$ independent cycles and at least one Dirichlet leaf. Eigenvalues are counted with multiplicity from $\lambda_1$. Bounds on their ratios in terms of $N$ and $\beta$ are asked for by Harrell, Kennedy and Ramos in \cite[Open Problem~1.12(4)]{HKR}. For $n\ge1$ and $k\ge2$ let $\rho_n(k)=1/q$ with the least $q>0$ such that
+\begin{equation}\label{rho}
+ \cot\bigl((k-1)\pi q\bigr)=n\tan(\pi q/2).
+\end{equation}
+On trees with $N\ge1$ Neumann leaves the maximum of $\lambda_k/\lambda_1$ is $\rho_N(k)^2$, see~\cite{Trees}. With cycles there is no such formula in general, and we compare with the following interval instead.
+
+\begin{theorem}\label{many}
+Let $k\ge2$ and put
+\[
+ M=k-1,\qquad R=\pi M,\qquad s=N+3\beta,\qquad W=\tfrac\pi2s,\qquad T=2M+s.
+\]
+Write $A(R,W)=\omega^{-2}$, where $\cot(R\omega)=W\omega$ and $0<R\omega\le\pi/2$. On graphs with at least one Dirichlet leaf, writing $A=A(R,W)$,
+\begin{equation}\label{manybound}
+ \frac{\lambda_k}{\lambda_1}\le A+\frac{RW}{A-1}+\frac{\pi^2}{M}
+ \le 4M^2+\frac{\pi^2}2M(N+3\beta)+1+\frac{\pi^2}{M}.
+\end{equation}
+With just one Dirichlet leaf the terms $\pi^2/M$ may be omitted. If $n=N+2\beta\ge1$, the supremum $S$ with $N,\beta$ prescribed and any positive number of Dirichlet leaves satisfies
+\begin{equation}\label{starerror}
+ 0\le S-\rho_n(k)^2\le \tfrac{\pi^2}2 M\beta+\frac{RW}{A-1}+\frac{\pi^2}{M}.
+\end{equation}
+For $s=1$ we have $S=T^2$. For $s\ge2$,
+\begin{equation}\label{highindex}
+ \frac{s^3}{4T}\le T^2-S\le \frac{16s^3}{T}.
+\end{equation}
+These bounds hold also for the supremum with any prescribed number $D\ge1$ of Dirichlet leaves.
+\end{theorem}
+Thus for fixed $N,\beta$ with $s\ge2$ the supremum approaches $T^2$ from below with a deficit of order $1/k$. When $N=\beta=0$ the supremum with no condition on $D$ is $k^2$ by \cite[Corollary~1.2]{Trees}.
+
+For $n\ge1$ we have $S\sim\rho_n(k)^2$ whenever $M+N\to\infty$ and $\beta=o(M+N)$. For fixed $k,\beta$ we get $S=\tfrac{\pi^2}2(k-1)N+O(1)$ as $N\to\infty$.
+
+\begin{theorem}\label{loopdensity}
+Keep the notation of Theorem~\ref{many}. A loop here is a circle meeting the rest of the graph at just one point. Let $S_b$ be the supremum with at least $b$ such loops, $0\le b\le\beta$. As $s\to\infty$ with $s=o(M)$,
+\begin{equation}\label{density}
+ \frac{T(T^2-S_\beta)}{s^3}=\zeta(2)\left(1+\frac{2\beta}{s}\right)^3
+ +O\left(\frac1s+\frac\beta T+\frac{s^2}{T^2}\right).
+\end{equation}
+The estimate holds uniformly for each prescribed number of Dirichlet leaves. More generally, $T(T^2-S_b)/s^3$ is bounded below by $\zeta(2)(1+2b/s)^3-C(1/s+b/T+s^2/T^2)$ for an absolute $C$.
+\end{theorem}
+For example, when there are no Neumann leaves and every cycle is a loop, the limiting coefficient is $125\zeta(2)/27$. For general graphs the coefficient is $\zeta(2)$ if $\beta=o(s)$, by Remark~\ref{trace}. For fixed $N$ and $\beta$ we need no restriction on the cycles.
+
+\begin{theorem}\label{fixed}
+Fix $N,\beta$ with $N+\beta\ge1$ and put $\kappa=(N+5\beta)^3-N-77\beta$. As $k\to\infty$,
+\begin{equation}\label{kappa}
+ T(T^2-S)\to\zeta(2)\,\kappa ,
+\end{equation}
+uniformly for all prescribed numbers $D\ge1$ of Dirichlet leaves. Cycles of every kind are admitted.
+\end{theorem}
+For $\beta=0$ this is $\kappa=N^3-N$, and for $N=0$, $\beta=1$ it is $\kappa=48$. The number $\zeta(2)\kappa$ is a deficit of torsional rigidity. At the higher frequency the far end of a good graph is made of quarter waves, and $N+5\beta$ of them are used by the free arms and the lassos. At the lower frequency this end moves almost rigidly, and what counts is how much less it yields under a uniform load than an interval of the same length. As $\kappa/s^3\to(1+2\beta/s)^3$ for large $N+\beta$, the coefficient agrees with \eqref{density}. We do not know whether \eqref{density} holds for $S$ itself when $N$ and $\beta$ grow together with $M$.
+
+For $\beta=o(s)$ the deficit has a second term with $\zeta(4)$, given in Remark~\ref{trace}. Corollary~\ref{higherlasso} computes two further orders in $1/T$ for a family of graphs that includes the maximizers for trees and for one cycle.
+
+\emph{Method.} For Theorem~\ref{many} we replace the level $u$ of the first eigenfunction by a coordinate in which $u$ lives on an interval with the same energy. The length bound, applied after the part of the graph below a level is replaced by intervals, controls the length above each level. A lasso tree with one long arm gives the bound from the other side. For Theorem~\ref{loopdensity} we weigh the length lost on short loops against the eigenvalues used up by long ones. For Theorem~\ref{fixed} we show that a graph with nearly the best ratio is an interval except near its two ends, and we identify the possible far ends by cutting the cycles.
+
+\emph{Earlier work.} Serio~\cite{Serio} studies graphs for which the length bounds are sharp and introduces the lasso trees used below. Torsional rigidity on metric graphs is studied by Mugnolo and Pl\"umer~\cite{MP}. The traces of inverse powers on an interval, from which our values of $\zeta$ come, are in the papers of Ashbaugh, Gesztesy, Hermi, Kirsten, Littlejohn and Tossounian~\cite{AGHKLT,AGHKLT2}. A preprint by Z.~He~\cite{He} announces a bound on the ratios in terms of $N$ and $\beta$, see Remark~\ref{marks}.
+
+\subsection*{Results used from the companion paper}
+The supremum $S$ satisfies $S\ge\rho_{N+2\beta}(k)^2$ if $N+2\beta\ge1$, by \cite[Theorem~1.6]{Trees}. On trees the maximum $\rho_N(k)^2$ is attained by a star with one Dirichlet arm of length $k-1$ and $N$ Neumann arms of length $1/2$, by \cite[Theorem~1.5(i)]{Trees}. For $N=0$ and $\beta=1$ the maximum is $(\pi/x-1)^2$, where $x$ is the least positive root of $\cot((k-1)x)=2\tan x$. It is attained by a Dirichlet arm of length $k-1$ that ends at a loop of length $2$, by \cite[Theorem~1.7]{Trees}.
+
+Eigenvalues on a tree are counted by phases. Root the tree at a leaf with a Dirichlet condition and fix a frequency $t>0$. A branch starts with phase $0$ at a Dirichlet leaf and $\pi/2$ at a Neumann leaf. Along an edge of length $\ell$ the phase grows by $t\ell$. Two branches with phases $a,b>0$ outside $\pi\mathbb Z$ join to the phase
+\begin{equation}\label{join}
+ B(a,b)=\pi\fl{a/\pi}+\pi\fl{b/\pi}+\arccot(\cot a+\cot b),\qquad 0<\arccot<\pi,
+\end{equation}
+extended by limits from the right. A point strength $\alpha\ge0$ adds $\alpha/t$ to the cotangent and keeps the phase in the same interval $(j\pi,(j+1)\pi)$. If $\Theta(t)$ is the phase at the root, then by \cite[Lemma~2.1 and (2.2)]{Trees}
+\begin{equation}\label{counting}
+ \#\{i:\lambda_i\le t^2\}=\fl{\Theta(t)/\pi}.
+\end{equation}
+Moreover
+\begin{equation}\label{B}
+ a+b-\pi\le B(a,b)\le a+b ,
+\end{equation}
+and the upper bound is strict unless $a,b\in\pi\mathbb Z$, see \cite[(6.4)]{Trees}.
+
+Finally let $\phi$ be the continuous increasing function with $\phi(0)=0$ and $\tan\phi(u)=2\tan u$. Then $\phi(u+\pi)=\phi(u)+\pi$ and $\phi'=2/(1+3\sin^2u)$. For functions that are even on a loop of length $2a$, the loop acts at frequency $t$ like a Neumann arm with phase $\pi/2+\phi(ta)$ instead of $\pi/2+ta$.
+
+\section{An interval comparison}\label{sec:interval}
+\begin{proof}[Proof of Theorem~\ref{many}]
+Scale to $\lambda_k=1$ and let $u>0$ in the interior be a first eigenfunction. On each edge $u''=-\lambda_1u<0$. Thus there are only finitely many monotone pieces. We omit the finitely many vertex and critical levels in integrations.
+
+\smallskip\noindent
+\emph{The level coordinate.}
+On the whole graph, or a connected sublevel component $K$ with range $[0,b]$, set
+\[
+ F_K(s)=\sum_{x\in K,\ u(x)=s}|u'(x)|,\qquad y_K(t)=\int_0^t\frac{ds}{F_K(s)} .
+\]
+For a regular level $s$, $1/F_K(s)\le\sum_{u=s,\ x\in K}1/|u'(x)|$. Substitution on the monotone pieces gives $y_K(b)\le |K|$ and
+\begin{equation}\label{level}
+ \int_K|(g\circ y_K\circ u)'|^2=\int_0^{y_K(b)}|g'|^2,\qquad
+ \int_K|g\circ y_K\circ u|^2\ge\int_0^{y_K(b)}|g|^2 .
+\end{equation}
+First take piecewise smooth Lipschitz $g$. The coordinate has derivative of absolute value at most one along the edges. Approximation in $H^1$ gives the formulas for every $H^1$ function on the interval, since it also gives uniform convergence.
+
+Write $F,y$ for the whole graph. Take $a$ such that $y(a)=\min(R,y(\max u))$, and put $v=\min(u,a)$, $z=u-v$, $V=\int |v'|^2$ and $Z=\int|z'|^2$. Then
+\begin{equation}\label{cutoff}
+ \int z^2\le Z,\qquad V+Z=\int |u'|^2 .
+\end{equation}
+Indeed if the first inequality failed it would also fail for $(u-a-\epsilon)_+$ for some small $\epsilon>0$. Then $a<\max u$ and $y(a+\epsilon)>R$. Below this level there is room in the coordinate $y$ for $M$ disjoint intervals longer than $\pi$. Pull back their first Dirichlet modes by \eqref{level} and extend by zero. Together with the truncated excess they contradict $\lambda_k=1$ by min--max.
+
+\smallskip\noindent
+\emph{Replacing the components below a level.}
+Fix a regular $0<t<a$. Each component $K_i$ of $\{u\le t\}$ contains a Dirichlet leaf. Otherwise integrating $u''$ and using Kirchhoff gives a positive sum of outward derivatives at level $t$, whereas $\int_{K_i}u''<0$. Write $l$ for the number of components and $Y_i=y_{K_i}(t)$. Contract each $K_i$ to a vertex and attach there an interval of length $Y_i$ with its other end Dirichlet. In particular all the contacts of a given component are identified. The graph stays connected, its cycle rank cannot increase, and it has $l$ Dirichlet leaves and at most $N$ Neumann leaves. Each contracted vertex has at least two incident ends, counting the new interval.
+
+A function in the new form domain lifts to the old graph by \eqref{level} on each $K_i$, unchanged above $t$. The traces agree at every contact. The lift preserves energy and does not decrease the norm, so it is injective and the new $k$th eigenvalue is at least one. The graph is not a circle. The length bound of Berkolaiko, Kennedy, Kurasov and Mugnolo~\cite[Theorem~4.9, (4.9)]{BKKM} gives
+\[
+ |\{u>t\}|+\sum_i Y_i\le\pi(k-2+l+N/2+3\beta/2)=R+W+\pi(l-1).
+\]
+Here it is useful to keep \emph{all} the replacement lengths. Since $\sum_i F_{K_i}(s)=F(s)$ for almost every $s<t$, Cauchy's inequality gives
+\[
+ \sum_iY_i\ge l^2y(t).
+\]
+Write $h=\pi/2$. Maximizing $2h(l-1)-(l^2-1)y$ over real $l\ge1$ now gives
+\begin{equation}\label{length}
+ |\{u>t\}|\le R-y(t)+W+\frac{(h-y(t))_+^2}{y(t)} .
+\end{equation}
+For one Dirichlet leaf $l=1$ and the last term is unnecessary. If $z\ne0$ then $y(a)=R>h$, so in all cases $|\{u>a\}|\le W$ by passage to the limit.
+
+\smallskip\noindent
+\emph{The weighted interval.}
+Let $g$ on $[0,R]$ be the inverse of $y$ up to $y(a)$ and constant $a$ thereafter. Since $F$ is bounded above, $g$ is Lipschitz. We have $g(0)=0$, $g(R)=a$ and $\int_0^R|g'|^2=\int_0^a F(t)\,dt=V$ by substitution. Put $w(x)=\max(1,h^2/x^2)$. Since
+\[
+ \int_{y(t)}^R w(x)\,dx=R-y(t)+(h-y(t))_+^2/y(t),
+\]
+integration of \eqref{length} against $2t\,dt$ gives
+\begin{equation}\label{layer}
+ \int v^2\le\int_0^R wg^2+Wa^2.
+\end{equation}
+One may take $w=1$ for a single Dirichlet leaf.
+
+For comparison, $A(R,W)$ is the optimal constant for
+\[
+ \int_0^R f^2+Wf(R)^2\le A(R,W)\int_0^R|f'|^2,\qquad f(0)=0 .
+\]
+Indeed subtract $\omega^2$ times the left side from the energy to get $\int_0^R|f'-\omega\cot(\omega x)f|^2$, with equality for $f=\sin(\omega x)$. The boundary term vanishes at zero since $f(x)^2/x\le\int_0^x|f'|^2$. The sine at $W=0$, the linear trial and Cauchy's inequality at $R$ give
+\begin{equation}\label{mass}
+ \max(4M^2,R^2/3+RW)\le A\le 4M^2+RW,\qquad
+ A(R,W+b)\le A+Rb\quad(b\ge0).
+\end{equation}
+
+\smallskip\noindent
+\emph{Cost of the weight.}
+For any $B\ge0$ and $C\ge A(R,B)+\pi^2/M$ we claim
+\begin{equation}\label{hardy}
+ \int_0^R wg^2+Bg(R)^2\le C\int_0^R|g'|^2 .
+\end{equation}
+We have $C\ge\pi^2$ by \eqref{mass}, treating $M=1$ separately. Put $p=1-2h^2/C$. Then $p\ge1/2$ and $Cp(1-p)\ge h^2$. Expanding $\int_0^h |g'-pg/x|^2$, first away from zero and then passing to the limit, gives
+\[
+ C\int_0^h |g'|^2-\int_0^h wg^2\ge Cp\,g(h)^2/h .
+\]
+Replace this initial segment by a line from zero to $g(h)$ of length $h/p$. Its energy is $p\,g(h)^2/h$. Thus \eqref{hardy} follows from the unweighted comparison on the longer interval, dropping the squared norm of this line, provided $A(R+d,B)\le C$ for $d=h(1/p-1)$. Rescaling the interval gives $A(R+d,B)\le (1+d/R)^2 A(R,B)$ because $B\ge0$. Finally
+\[
+ C\bigl(1-(1+d/R)^{-2}\bigr)\le 2Cd/R
+ =4h^3/(pR)\le\pi^2/M .
+\]
+This proves the claim. For $w=1$ the comparison already holds with $C=A(R,B)$.
+
+\smallskip\noindent
+\emph{Conclusion.}
+Let $C=A+RW/(A-1)+\pi^2/M$, omitting the last term for one Dirichlet leaf. Put $B=W+W/(C-1)$. By \eqref{mass} the chosen $C$ suffices in \eqref{hardy} with this $B$. On the support of $z$ use $2az\le (C-1)z^2+a^2/(C-1)$. Since this set has length at most $W$, \eqref{cutoff} and \eqref{layer} give
+\[
+ \int u^2\le\int v^2+C Z+Wa^2/(C-1)
+ \le\int_0^R wg^2+Ba^2+CZ\le C(V+Z).
+\]
+This yields the first inequality of \eqref{manybound}, and \eqref{mass} yields the second since $RW/(A-1)\le1$.
+
+For $n=N+2\beta\ge1$ put $W_0=\pi n/2$. At $q=1/\rho_n(k)$, \eqref{rho} gives $\cot(Rq)\ge W_0 q$ by $\tan x\ge x$, so $A(R,W_0)\le\rho_n(k)^2$. Apply \eqref{mass} with mass increment $\pi\beta/2$ and use $S\ge\rho_n(k)^2$ for the lower bound. This proves \eqref{starerror}. The relative assertion follows from $\rho_n(k)^2\ge R^2/3+RW_0$. The fixed-index assertion follows from \eqref{mass}.
+
+\smallskip\noindent
+\emph{A strict deficit.}
+For $s=1$ the single free arm gives $T^2$ by \cite[Theorem~1.5(i)]{Trees}. Suppose $s\ge2$ and set
+\[
+ C=T^2-\frac{s^3}{4T},\quad r=\sqrt C,\quad B=\frac{WC}{C-1}.
+\]
+We have $C\ge3T^2/4\ge3(s+2)^2/4\ge12$. It suffices by the same argument with $z$ to prove \eqref{hardy} for this $C,B$. For $s=2$ we are on a tree, so by \cite[Theorem~1.5(i)]{Trees} it suffices to treat the maximizing star with one Dirichlet leaf. In this case take $d=0$ and $w=1$. For $s\ge3$ use the square on $[0,h]$ above with
+\[
+ p=1-3/C,\qquad d=h(1/p-1)=3h/(C-3).
+\]
+Indeed $C\ge75/4$ implies $Cp(1-p)=3-9/C\ge h^2$. In both cases it remains to show $A(R+d,B)\le C$.
+
+Put $\eta=T-r+d/h$. Since $C(T-r)=Cs^3/(4T(T+r))\le s^3/8$ and $Cd/h\le4$ (zero for $s=2$), we have
+\[
+ \eta\le s/6,\qquad C\eta+\frac{sC}{C-1}\le\frac{17}{40}s^3
+ \le\frac{h^2}3(s-\eta)^3 .
+\]
+For the first estimate use $s^3+32\le s(s+2)^2$ for $s\ge3$. For the second use $4+12s/11\le3s^3/10$ for $s\ge3$, using $s^3$ and $12s/11$ on the respective left sides for $s=2$. The last step uses $h^2/3>3/4$.
+
+Now $x=h(s-\eta)/r=h-(R+d)/r$ lies in $(0,h)$. Integrating $\tan' x=1+\tan^2 x\ge1+x^2$ gives
+\[
+ r\cot((R+d)/r)=r\tan x
+ \ge h(s-\eta)+\frac{h^3(s-\eta)^3}{3C}\ge B .
+\]
+This proves the desired comparison by the defining equation for $A$, hence the lower bound on $T^2-S$.
+
+\smallskip\noindent
+\emph{An upper bound on the deficit.}
+When $M\le\beta$ we have $T\le5s/3$, so $T^2\le16s^3/T$. Otherwise put $L=R+W=hT$ and $H=h(N+5\beta)$. We use the lasso construction of Serio~\cite[Lemmas~3.1 and~3.3]{Serio}. From one vertex run a Dirichlet arm of length $\pi(M-\beta)=L-H$ and $N+\beta$ arms of length $\pi/2$. Leave $N$ of their tips free and attach a loop of length $2\pi$ at each of the other $\beta$ tips.
+
+Here $\lambda_k=1$. To check the count, impose a Dirichlet condition at the centre. The long arm then has $M-\beta-1$ eigenvalues strictly below one, the free arms have none and each arm with a loop has one. Indeed the odd modes on the loop start at frequency one. For an even mode at frequency $0<q<1$ the arm is proportional to $\sin(qx)$ from the centre, and the loop is proportional to the cosine measured from its midpoint. Continuity and Kirchhoff give the determinant
+\[
+ \cos(\pi q/2)\cos(\pi q)-2\sin(\pi q/2)\sin(\pi q)
+ =\cos(\pi q/2)\bigl(1-6\sin^2(\pi q/2)\bigr),
+\]
+with a single simple zero there. Releasing the centre adds at most one eigenvalue below one, giving at most $M$ altogether. The length bound of~\cite[Theorem~4.9]{BKKM} at length $L$ gives $\lambda_k\le1$.
+
+Continuing any interval trial on the long arm constantly over the remaining length $H$ gives $S\ge A(L-H,H)$. In particular take $\sin(\pi x/(2L))$ from the Dirichlet tip. Its energy is at most $\pi^2/(8L)$. The loss in squared norm relative to the full interval is
+\[
+ \int_0^H\!\left(\sin^2(cH)-\sin^2(cx)\right)dx
+ \le \int_0^H c^2(H^2-x^2)\,dx=\frac{\pi^2H^3}{6L^2},\qquad c=\frac{\pi}{2L},
+\]
+by $\sin(2cx)\le2cx$. Hence $T^2-S\le4H^3/(3L)\le16s^3/T$, using $H\le5hs/3$ and $\pi^2<10$.
+
+\smallskip\noindent
+\emph{Prescribing the Dirichlet leaves.}
+Both lower constructions start with one Dirichlet leaf. At that leaf remove the constraint and attach $D$ arms of length $\epsilon$ with Dirichlet tips. Each eigenvalue can only decrease by zero extension. To bound the change, scale the old graph of length $P$ so that $\lambda_k=1$. A unit vector $f$ in the first $k$ modes of the enlarged graph has energy at most one. By Cauchy's inequality from the new tips its norm on all new arms is at most $\epsilon$, and its value $c$ at their common vertex satisfies $D|c|^2\le\epsilon$. Restrict to the old graph and subtract $c$. This linear map restores the old boundary condition, does not increase energy and leaves norm at least $1-\epsilon-\sqrt{P\epsilon/D}$. For small $\epsilon$ it is injective on this subspace. Thus by min--max the new $k$th eigenvalue is at least $(1-\epsilon-\sqrt{P\epsilon/D})^2$. The new ratio is at least this factor times the old ratio. This proves the lower estimates on $S$ for each $D$, including the case $s=1$.
+\end{proof}
+
+\begin{remark}[The interval trace]\label{trace}
+If $s\to\infty$, $s=o(M)$ and $\beta=o(s)$, then
+\begin{equation}\label{zeta}
+ \frac{T(T^2-S)}{s^3}
+ =\zeta(2)-\frac94\zeta(4)\left(\frac{s}{T}\right)^2
+ +O\left(\left(\frac{s}{T}\right)^3+\frac{\beta}s+\frac1{s^2}\right).
+\end{equation}
+In particular the left side tends to $\pi^2/6$. The second term is resolved when $\beta/s+1/s^2=o((s/T)^2)$.
+
+To see the spectral origin of the constant, write $r_a^2=A(h(T-a),ha)$ for $0<a<T$, where $h=\pi/2$. Put $y=\arctan(ha/r_a)$ and $v=y/\pi$. The defining equation gives $h(T-a)/r_a+y=h$, hence $T-r_a=a(1-y\cot y)$. For the Dirichlet Laplacian $D_1$ on $(0,1)$, Ashbaugh, Gesztesy, Hermi, Kirsten, Littlejohn and Tossounian~\cite[p.~239, (2.35)--(2.36)]{AGHKLT} give
+\[
+ \operatorname{Tr}(D_1-z)^{-1}
+ =-\frac{d}{dz}\log\frac{\sin\sqrt z}{\sqrt z},\qquad
+ \operatorname{Tr}D_1^{-1}=\frac{\zeta(2)}{\pi^2}=\frac16 .
+\]
+At $z=y^2$ this yields $1-y\cot y=2y^2\operatorname{Tr}(D_1-y^2)^{-1}$. Scaling to $(0,\pi)$ gives the exact identity
+\[
+ \frac{T(T^2-r_a^2)}{a^3}
+ =\frac{2T(T+r_a)v^2}{a^2}\sum_{m=1}^\infty\frac1{m^2-v^2}.
+\]
+The inverse-power traces of the same operator give all the coefficients~\cite[p.~37, (4.10)]{AGHKLT2}. Indeed, expanding the resolvent for $0\le v<1/2$,
+\[
+ \sum_{m=1}^\infty\frac1{m^2-v^2}
+ =\sum_{j=0}^\infty v^{2j}\pi^{2j+2}\operatorname{Tr}D_1^{-(j+1)}
+ =\sum_{j=0}^\infty v^{2j}\zeta(2j+2).
+\]
+Thus the trace is $\zeta(2)+v^2\zeta(4)+O(v^4)$, with remainder bounded by $4v^4\zeta(6)/3$.
+
+Put $b=a/T$, $q=r_a/T$. As $b\to0$, $1-b\le q\le1$ gives $v=O(b)$ and hence $1-q=O(b^3)$ by the identity above. Now $v=\pi^{-1}\arctan(hb/q)=b/2-\pi^2b^3/24+O(b^4)$. The prefactor $2(1+q)(v/b)^2$ is $1-\zeta(2)b^2+O(b^3)$. Multiplication gives
+\[
+ \frac{1-q^2}{b^3}=\zeta(2)+\left(\tfrac14\zeta(4)-\zeta(2)^2\right)b^2+O(b^3)
+ =\zeta(2)-\tfrac94\zeta(4)b^2+O(b^3).
+\]
+The lasso bound gives $S\ge r_{s+2\beta}^2$ and \eqref{manybound} gives $S\le r_s^2+O(s/T)$ by \eqref{mass}. Applying this expansion at the two endpoints costs $O(\beta/s)$ from the change of $a$ and $O(1/s^2)$ from the upper estimate. This proves \eqref{zeta} using~\cite[Eq.~25.6.1]{DLMF}.
+
+For fixed $s$ the coefficient is that of Theorem~\ref{fixed}. In the case $N=0$, $\beta=1$ it follows directly from the exact maximum \cite[Theorem~1.7]{Trees}. There $Mx+\arctan(2\tan x)=\pi/2$ and $\arctan(2\tan x)=2x-2x^3+O(x^5)$, so $S=(\pi/x-1)^2=(2M+3)^2-4\pi^2/M+O(M^{-2})$, in agreement with $\kappa=48$.
+\end{remark}
+
+\begin{remark}\label{marks}
+For $\lambda_k/\lambda_1$ the supremum $S$ with unrestricted positive Dirichlet count is unchanged if $N,\beta$ are upper bounds and we also allow Dirichlet conditions at interior points, as in the last record of~\cite{He}. Indeed split each Dirichlet point into separate Dirichlet ends. This gives a direct sum. Take a component realizing $\lambda_1$. Its $k$th eigenvalue is at least that of the sum, while its Neumann count and cycle rank cannot have increased. In particular, attainment under the two upper bounds would transfer to graphs with Dirichlet conditions only at leaves.
+
+To recover the prescribed counts for the supremum, attach the missing Neumann arms and loops of length $\epsilon$ at a common interior point. Each eigenvalue decreases weakly by constant extension. For a fixed index $j$, unit vectors in the first $j$ modes have energy bounded by the old $\lambda_j$. On the original component they are uniformly bounded by integration from a fixed end, and the same holds on the new edges by Cauchy's inequality. Restriction therefore loses $O(\epsilon)$ in squared norm and cannot increase energy. Min--max gives convergence at each fixed index. This transfers suprema to exact counts without asserting attainment there.
+\end{remark}
+
+\section{How attached loops change the deficit}\label{sec:loops}
+Serio~\cite[Definition~3.5 and Theorem~3.6]{Serio} shows that a sharp eigenvalue in the two-sided sense requires a lasso tree, with each loop at a vertex of degree three. We allow arbitrary degrees and several loops at one vertex. The proof below balances two effects. Short loops reduce the available length. Long loops already supply negative directions, leaving fewer for the interval comparison.
+
+\begin{proof}[Proof of Theorem~\ref{loopdensity}]
+Use $\lambda_k=1$, the level coordinate $y$ of Section~\ref{sec:interval} and $h=\pi/2$, $L=hT=R+W$. Select $b$ loops of lengths $2a_i$ and write
+\[
+ d_i=(\pi-a_i)_+,\qquad P=\sum_{i=1}^b d_i,\qquad
+ E=\sum_{i=1}^b(2d_i-\phi(d_i)).
+\]
+The function $2d-\phi(d)$ increases from zero to $\pi$ on $[0,\pi]$, with derivative $6\sin^2 d/(1+3\sin^2 d)$. Since $\sin d\ge d/2$ up to $\pi/2$, integration to $d/2$ gives
+\begin{equation}\label{looploss}
+ \tfrac1{64}\sum_i d_i^3\le E\le\pi b.
+\end{equation}
+
+\smallskip\noindent
+\emph{Length lost on short loops.}
+We claim that \eqref{length} holds with $W-E$ in place of $W$, for every regular level below $\max u$. First consider a graph with $\lambda_k\ge1$, $l$ Dirichlet leaves and the given counts $N,\beta$. At a generic frequency $w<1$, write $wa_i=m_i\pi+r_i$ with $0<r_i<\pi$. Replace each selected loop by a Neumann arm of length $\phi(wa_i)/w$. This removes exactly $m_i$ eigenvalues below $w^2$ per loop. Indeed the odd modes give $m_i$. In the even subspace the half-loop has doubled energy and mass. With the base pinned, its count equals that of the arm since $\phi$ preserves the half-period thresholds $\pi/2+j\pi$. For prescribed base value the two solutions give the same boundary coefficient $-2w\tan(wa_i)=-w\tan\phi(wa_i)$ in the shifted form. Splitting off the pinned spaces as in \cite[Lemma~2.1]{Trees} proves the assertion, even at a shared base.
+
+Apply the length inequality~\cite[Theorem~4.9]{BKKM} to the new graph at index $k-\sum_i m_i\ge1$. It has $N+b$ free leaves and rank $\beta-b$. On returning to the original lengths, the saving in the bound on $w$ times total length per loop is
+\[
+ \pi+m_i\pi-2wa_i+\phi(wa_i)
+ =\pi-2r_i+\phi(r_i)=2(\pi-r_i)-\phi(\pi-r_i).
+\]
+For $a_i<\pi$ this is at least $2d_i-\phi(d_i)$, and otherwise nonnegativity suffices. Let $w\uparrow1$.
+
+Apply this refinement to the replacement graph at level $t$ in Section~\ref{sec:interval}. On a selected loop the positive ground state is symmetric and increases from the base to its midpoint, by the edge equation and equal endpoint values. Thus the loop either survives, possibly shortened by contraction, or disappears. Shortening only increases its guaranteed saving. The lost loops are independent cycles in the contracted pieces, so the drop in rank saves at least $3h$ per loop against a required saving at most $\pi$. This proves the claim.
+
+\smallskip\noindent
+\emph{Directions supplied by long loops.}
+Put $Y=y(\max u)$. We prove
+\begin{equation}\label{looprange}
+ Y\le R-\pi b+2\pi+4P.
+\end{equation}
+On every selected loop with $d_i<\pi/4$ remove the open central arc of length $2(\pi-d_i)$. Let $m$ be the number of these arcs. The remainder is connected and its maximum value of $u$ is denoted by $u_*$. Write $Y_*=y(u_*)$, still using the original flux. Then $Y-Y_*\le\pi$ by the edgewise Lipschitz bound on $y\circ u$ and the distance from any removed midpoint to an endpoint.
+
+Pull a Dirichlet test $f$ on $[0,Y_*]$ back to the remainder by $y\circ u$. Its energy is at most $\int|f'|^2$ and its squared norm is at least $\int f^2$. Indeed the retained flux is at most the original flux, and at least one retained point crosses almost every level below $u_*$. Its reciprocal slope alone is at least $1/F$. Each removed arc has equal endpoint values $f(x_i)$ in this test. Fill it with $f(x_i)\cos x/\cos(\pi-d_i)$, measuring $x$ from its midpoint. Its contribution to energy minus squared norm is $2\tan(d_i)f(x_i)^2$. It is orthogonal for this form to all functions vanishing at both ends, including the first Dirichlet mode, which gives a strictly negative direction. This remains true at $d_i=0$, even though the second mode is at threshold.
+
+Consequently the Dirichlet interval with point strengths $2\tan d_i$ at the $x_i$ has at most $M-m$ eigenvalues below one. Endpoint terms vanish and coincident strengths add. At frequency $w<1$ each phase loss is at most $2\tan(d_i)/w$ because $\arccot$ is $1$-Lipschitz. By \eqref{counting}, letting $w\uparrow1$ gives
+\[
+ Y_*\le\pi(M-m+1)+\sum_{d_i<\pi/4}2\tan d_i.
+\]
+Now $\tan d_i\le2d_i$ on this range and each skipped loop has $4d_i\ge\pi$. This proves \eqref{looprange}.
+
+\smallskip\noindent
+\emph{Comparison at the shorter length.}
+Put $X_0=R-\pi b$ and $X=\min(R,X_0+2\pi+4P)$. In the stated limit $X_0\sim R$ and $L-X-E\ge W-\pi b\ge0$. We obtain
+\begin{equation}\label{loopcompare}
+ \frac{\lambda_k}{\lambda_1}\le A(X,L-X-E)+O(s/T).
+\end{equation}
+Indeed if $X=R$ repeat the proof of \eqref{manybound} with $W-E$. If $X<R$ then $Y\le X$. Extend the inverse function constantly to $X$ and integrate the improved \eqref{length}. Now \eqref{layer} holds on $[0,X]$ with terminal mass $L-X-E$ and there is no excess $z$. The proof of \eqref{hardy} applies with the real parameter $X/\pi>1$, costing $O(1/T)$.
+
+For $X_0\le x\le R$, $0\le B\le L-X_0$, put $r^2=A(x,B)$. Differentiating $x/r+\arctan(B/r)=h$ gives
+\[
+ \partial_B A(x,B)=\frac{2r^2}{x(1+B^2/r^2)+B}\ge cT,\qquad
+ \frac{d}{dx} A(x,L-x)=\frac{2(L-x)^2}{L+x(L-x)^2/r^2}\le C s^2/T ,
+\]
+where the second formula uses $B=L-x$. The constants are absolute since $x\asymp r\asymp T$ and $L-X_0=O(s)$. Thus \eqref{looploss} and \eqref{loopcompare} give, with new absolute constants,
+\[
+ \frac{\lambda_k}{\lambda_1}
+ \le A(X_0,L-X_0)+O(s^2/T)+
+ \sum_{i=1}^b\left(C\frac{s^2}T d_i-cT d_i^3\right)
+ \le A(X_0,L-X_0)+O(s^2/T+b s^3/T^2).
+\]
+The last step uses boundedness above of $Cz-cz^3$ for $z=Td_i/s\ge0$.
+
+Here $A(X_0,L-X_0)=r_{s+2b}^2$ in Remark~\ref{trace}. For $b=\beta$ the lasso trial in Section~\ref{sec:interval} gives the reverse bound $S_\beta\ge r_{s+2\beta}^2$, also for each prescribed Dirichlet count. Applying the interval expansion in that remark proves the result.
+\end{proof}
+
+\section{The deficit for fixed numbers of leaves and cycles}\label{sec:fixed}
+Let $U$ be a connected graph with a root leaf $v$ and free other leaves. Let $\varphi$ solve $-\varphi''=1$ with $\varphi(v)=0$ and Kirchhoff conditions elsewhere. Its torsional rigidity is $J(U)=\int\varphi=\int|\varphi'|^2$, see~\cite{MP}. Put
+\[
+ K(U)=\tfrac13|U|^3-J(U).
+\]
+The flux of $\varphi$ through a level is the length above it. So if $\ell(x)$ is the length above the level with coordinate $y=x$, then $J(U)=\int\ell(x)^2dx$. Lengthening the edge at $v$ does not change $K$. If branches $U_i$ meet at the outer end of this edge, then
+\begin{equation}\label{Kjoin}
+ K(U)=\sum_iK(U_i)+\tfrac13\Bigl(\bigl(\textstyle\sum|U_i|\bigr)^3-\sum|U_i|^3\Bigr).
+\end{equation}
+
+Let $h=\pi/2$. In the next lemma the root leaf of $U$ is Dirichlet, with the remaining leaves free. Only equality in the \emph{upper} length bound is assumed. Serio's sharpness condition in~\cite[Theorem~3.6]{Serio} involves both ends of an eigenvalue cluster. We give the argument for our one-sided hypothesis.
+
+\begin{lemma}\label{blob}
+Suppose $U$ has $N$ free leaves and rank $\beta$, with $N+\beta>0$, and
+\begin{equation}\label{phaselength}
+ \lambda_j(U)\ge1,\qquad |U|=(j-1)\pi+h(N+3\beta).
+\end{equation}
+Then $K(U)\ge h^3\big((N+5\beta)^3-N-77\beta\big)/3$. The bound on $K$ persists after shortening the root edge by any amount less than its length.
+\end{lemma}
+\begin{proof}
+Cut $\beta$ edges at one end to produce a tree with $n=N+\beta$ free leaves. At each step detach one end of a cycle edge at a vertex of degree at least three, leaving the detached end free. The cycle has such a vertex since the graph is connected and has a Dirichlet leaf. The original form domain imposes $\beta$ matching constraints on the cut tree. For $Q=\int(|f'|^2-|f|^2)$ the tree therefore has at most $j+\beta-1$ negative directions. Its length is $(j+\beta-1)\pi+hn$. By~\cite[Theorem~4.9]{BKKM} it has exactly this negative index and eigenvalue one at index $j+\beta$.
+
+Root the tree at the Dirichlet end and pass to frequency one from below. The $n$ initial phases $h$, the edge lengths and the $n-1$ losses of at most $\pi$ in \eqref{B} give final phase at least $(j+\beta)\pi$. By the count this is equality. A join loses $\pi$ in the limit only if both incoming remainders approach $\pi$: apply the upper bound in \eqref{B} to the complementary remainders, with strict inequality for two interior arguments, or take the one-sided limits in \eqref{join}. Thus after suppressing degree-two vertices the edges to free leaves have lengths $h$ modulo $\pi$ and the remaining edges have lengths zero modulo $\pi$. For $n=1$ the whole interval has length $h$ modulo $\pi$.
+
+One can prescribe arbitrary values at the free tips of a frequency-one eigenfunction. Each pendant cosine vanishes at its first branch point. Continue inward by sines vanishing at both ends, fixing the derivatives by Kirchhoff. At any interior point the value is either zero or a linear combination with nonzero coefficients of \emph{all} descendant tip values, since each derivative passes through a whole number of half waves up to sign.
+
+All these eigenfunctions satisfy the matching constraints. Otherwise on the sum of the negative space and the nullspace of $Q$ the constraints would consume at most $\beta-1$ dimensions of the negative space after allowing nullspace corrections. This would leave at least $j$ negative directions on $U$. Hence the tip made by each cut must match a point on its own pendant path, at distance a positive multiple of $2\pi$ by the cosine formula. This turns that end into a loop of length at least $4h$. The remaining handle up to the first branch, or up to the root in the interval case, has length at least $h$.
+
+A branch with $N'$ free ends and $\beta'$ loops therefore has length at least $h(N'+5\beta')$. We show by induction that it satisfies the stated bound for $K$. A free arm has $K=0$. A loop of length $2a$ has $K=\frac13(2a)^3-\frac23a^3=2a^3\ge16h^3$, and $\frac13(5^3-77)=16$. Lengthening a branch at its root does not change $K$. By \eqref{Kjoin}, used for two branches at a time, joining branches of lengths $b,b'$ adds $bb'(b+b')$. This increases in $b$ and $b'$, and for the least lengths it is what the cube $(N'+5\beta')^3$ gains. For the graph described in the lemma all these estimates are equalities.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{fixed}]
+\emph{Upper bound for the deficit.} Take the lasso graph of Section~\ref{sec:interval}. Let $H=h(N+5\beta)$ be the length of its part $U$ beyond the long arm. A solution on $U$ that equals $1$ at the centre at frequency $\omega\to0$ is $1+\omega^2\varphi+O(\omega^4)$, and its flux at the centre is $\omega^2H+\omega^4J(U)+O(\omega^6)$. So $\omega=\sqrt{\lambda_1}$ satisfies
+\[
+ \tfrac\pi2-\omega(L-H)=\arctan\bigl(\omega H+\omega^3J(U)+O(\omega^5)\bigr)=\omega H-\omega^3K(U)+O(\omega^5).
+\]
+With $L=hT$ this gives $1/\lambda_1=T^2-2K(U)/(hT)+O(T^{-2})$, and $2K(U)/h=\frac23h^2\kappa=\zeta(2)\kappa$. Short arms give every $D$ as in Section~\ref{sec:interval}.
+
+\smallskip\noindent
+\emph{An identity.} For the converse let $M\to\infty$ along graphs with $\lambda_k=1$ and $T(T^2-1/\lambda_1)\le C_0$. Constants $C$ depend on $N,\beta,C_0$ only. Use $u,F,y$ from Section~\ref{sec:interval} with $\max u=1$, and let $Y=y(1)$. For $0\le x\le Y$ put
+\[
+ e(x)=L-x-\bigl|\{y\circ u>x\}\bigr| .
+\]
+If $n(x)$ points lie on a level, then the sum of $1/|u'|$ over them is at least $n^2/F$. Hence $e$ has slope at least $n^2-1$, and it does not decrease. By \eqref{length}, $e\ge0$ for $x\ge h$ and $e(x)\ge-(h-x)^2/x$ for $x<h$. In particular $Y\le L$. Let $g$ be the inverse of $y$, extended by $1$ to $[0,L]$. With $\mathcal E=\int|u'|^2=\int_0^L|g'|^2$,
+\begin{equation}\label{twoparts}
+ \mathcal E\Bigl(T^2-\frac1{\lambda_1}\Bigr)=\Phi+\Psi,\qquad
+ \Phi=T^2\int_0^L|g'|^2-\int_0^Lg^2\ge0,\qquad \Psi=\int_0^Y2gg'e\,dx .
+\end{equation}
+The integral of the negative part in $\Psi$ is bounded by
+\[
+ 2h^2\int_0^h gg'/x\,dx\le4h^2\int_0^h|g'|^2
+\]
+by Cauchy's and Hardy's inequalities, also following from the square in Section~\ref{sec:interval} with exponent $1/2$. In particular $\mathcal E/\lambda_1\le L+4h^2\mathcal E$, so $1/L\le\mathcal E\le C/T$. Write $g=c\sin(x/T)+p$ with $p$ orthogonal to the first mode. Then $|c|\le2$ and the next frequency gives $\Phi\ge\frac89T^2\int|p'|^2$. Thus the negative part is at most $C/T^2+C\Phi/T^2$. Absorbing this in \eqref{twoparts} gives $\Phi+\int_0^Y2gg'e_+\,dx\le C/T^2$. In particular $\int|p'|^2\le C/T^4$, $\sup|p|\le CT^{-3/2}$ and $c\to1$. On $[Y,L]$ we have $p'=-c\cos(x/T)/T$, so $L-Y$ is bounded. Now
+$1-g(L-d)\ge d^2/(CT^2)-C\sqrt d/T^2$ by integrating $p'$ from $L-d$ to $L$. Monotonicity gives $e(L-d)(1-g(L-d)^2)\le C/T^2$, hence
+\begin{equation}\label{esmall}
+ e(L-d)\le C/d^2\qquad(C\le d\le L-h).
+\end{equation}
+
+\smallskip\noindent
+\emph{A single cut near the Dirichlet ends.}
+At any regular level $X\ge h$ with just one point, replace the entire part below $X$ by a Dirichlet interval of length $X$, using the coordinate $y\circ u$ to lift tests as in \eqref{level}. The new graph has $\lambda_k\ge1$ and length $L-e(X)$. If $e(X)<h$, the length inequality forces all $N$ free ends and $\beta$ cycles to be above the cut.
+
+By \eqref{esmall} the increase of $e$ on $[h,3h/2]$ is $O(T^{-2})$, so the slope bound gives such a cut $X$ there, with $e(X)=O(T^{-2})$. Below the cut, length in the coordinate is $dx+de$. Put
+\[
+ I=\int_0^X \frac{\sin^2 x}{\sin^2 X}\,de(x),\qquad
+ \cot X'=\cot X-I,\quad X\le X'<\pi .
+\]
+Even an interval of length $X'$ leaves $\lambda_k\ge1$. Indeed for fixed cut value $b$ its least shifted form $Q$ is $b^2\cot X'$, since the interval with both ends pinned has first eigenvalue greater than one. The old test $b\sin(y\circ u)/\sin X$ below the cut gives exactly this value by \eqref{level}. This linear substitution is injective on any strictly negative subspace, proving the assertion. The length bound now yields $X'-X\le e(X)$, so $I=O(T^{-2})$ since $X\le3\pi/4$.
+
+In returning to the replacement of length $X$, the loss of squared norm of the first mode is $\int_0^Xg^2\,de=O(T^{-4})$. Indeed the sine component has this bound since $\int x^2\,de\le C I$. For the remainder use $p(x)^2\le(\int_0^x |p'|)^2$ and $e(X)-e(x)\le C+(h-x)_+^2/x$. Integration by parts and the preceding Hardy estimate give $\int_0^X p^2\,de\le C\int_0^X|p'|^2$. The energy is unchanged by substitution on $[0,X]$. Since $\mathcal E\ge1/L$, the original reciprocal first eigenvalue is at most the new one plus $O(T^{-3})$.
+
+\smallskip\noindent
+\emph{A bounded graph at the far end.}
+Choose a sufficiently large fixed $d_0$. By \eqref{esmall} and the slope bound there is another single-point cut at $L-d'$ with $d'\in[d_0,2d_0]$ and $e(L-d')<h$. Between the cuts there are no cycles or leaves, so this portion is an interval. Its length equals its coordinate increment and $e$ is constant there. Fix an integer $j$ with $d=j\pi+hs-h>2d_0+1$. After the first replacement we thus have a Dirichlet stem of length $L-d=(M-j)\pi+h$ and a rooted part $U$ of length $d-e(X)$, with at least one unit of initial straight edge.
+
+Shorten the stem to $h$. The negative index drops by $M-j$: with the junction pinned, the deleted half waves account for this difference, and the boundary coefficient $\cot((M-j)\pi+h)=\cot h$ is unchanged. Thus $\lambda_{j+1}\ge1$ on the shortened graph. Its length tends to $j\pi+hs$. There are boundedly many edges after suppressing degree-two vertices, by the degree sum with $N,\beta$ fixed. Pass to a subsequence with fixed combinatorics and converging lengths, contracting edges of limiting length zero. No negative subspace on the limit is lost on lifting to the sequence: rescale linearly along the positive limiting edges and extend constantly on the shrinking ones. Norms and forms converge on each finite-dimensional subspace. Hence the limit still has $\lambda_{j+1}\ge1$. Its Dirichlet end survives, and neither the free count nor the cycle rank can increase in total weight $N+3\beta$: a contracted tree component creating a new leaf contains an old leaf, and a contracted component containing a cycle can create at most one leaf per lost cycle. Thus the length bound forces both counts unchanged. Lemma~\ref{blob} applies.
+
+For clarity, $J(U)$ converges under these contractions. Use the variational maximum of $2\int f-\int|f'|^2$ over functions vanishing at the root. The same lift gives the lower limit. Maximizers have bounded energy and supremum by integration from the root, so they converge along a subsequence uniformly on the retained edges and have vanishing oscillation on shrinking ones. Lower semicontinuity gives the upper limit. Since $K$ is unchanged by the extra stem of length $h$, we conclude $\liminf K(U)\ge h^3\kappa/3$.
+
+The low-frequency expansion at the start of the proof is uniform on these bounded parts: the pinned inverse has norm at most $|U|^2$ by integration from the root, so its resolvent series has a uniform remainder. Using the actual total length $L-e(X)$, the reciprocal first eigenvalue after replacement is
+\[
+ \big(T-e(X)/h\big)^2-\frac{2K(U)}{hT}+O(T^{-2}).
+\]
+Since $e(X)\ge0$ and the cost of the first replacement is $O(T^{-3})$, this gives the claimed lower limit for the deficit.
+\end{proof}
+
+\subsection*{A higher order bound from the lasso family}
+The following calculation gives a lower bound on $S$ beyond the order settled by Theorem~\ref{fixed}. It keeps the long arm of length $\pi(M-\beta)$ and the $N$ free arms of length $h$. For the other $\beta$ arms, take handle length $h+\phi(d_i)$ and loop length $2(\pi-d_i)$, with $0\le d_i<h$. This is the variation in \cite[Remark~7.1]{Trees} applied to all loops.
+
+\begin{corollary}\label{higherlasso}
+For fixed $N,\beta$ as in Theorem~\ref{fixed}, let $P_k$ be the largest ratio in this family for sufficiently large $k$. Put $a=N+5\beta$ and $B=3a^5-5a^2(N+77\beta)+2N+2170\beta$. Then $S\ge P_k$, also with a prescribed number of Dirichlet leaves, and
+\[
+ P_k=T^2-\frac{\zeta(2)\kappa}{T}
+ +\frac{96\beta\zeta(2)}{T^2}
+ +\frac{\tfrac34\zeta(4)B-144\beta\zeta(2)}{T^3}
+ +O_{N,\beta}(T^{-4}).
+\]
+For $\beta=0$ this expands the exact star value $\rho_N(k)^2$. For $N=0,\beta=1$ it expands the exact maximum of \cite[Theorem~1.7]{Trees}.
+\end{corollary}
+
+\begin{proof}
+Pin the centre. Each lasso has one eigenvalue below one and a mode at one. Indeed the odd modes start at frequency $\pi/(\pi-d_i)\ge1$ and the even phase at one is $h+\phi(d_i)+\phi(\pi-d_i)=3h$. Thus the pinned count below one is $M-1$ and there are at least two modes at one, counting the long arm. Releasing the centre gives $\lambda_k=1$ by interlacing.
+
+At the ground frequency $q$ the input coefficient of a lasso, divided by $q$, is the tangent of
+\[
+ \theta(q,d)=q(h+\phi(d))+\phi(q(\pi-d)).
+\]
+All these angles are below $h$ for large $M$, uniformly in $d$, since $q\le h/(\pi(M-\beta))$ by constant extension of the first mixed mode on the long arm. For fixed $q$ the derivative in $d$ is $q(\phi'(d)-\phi'(q(\pi-d)))$, positive before $d=\pi q/(1+q)$ and negative after. Maximizing each angle minimizes the first frequency: the sum of the input tangents increases with $q$ while the cotangent of the long arm decreases. The envelope is continuous and increasing, and its first intersection is attained by this common choice of $d$. When $N=0,\beta=1$ the two straight pieces then have combined length $M(\pi-d)$ by the phase equation, giving the optimizer in \cite[Theorem~1.7]{Trees}.
+
+For this choice put $x=hq$ and $\theta=x+(1+q)\phi(2x/(1+q))$. The frequency equation is
+\[
+ h=\pi(M-\beta)q+\arctan(N\tan x+\beta\tan\theta).
+\]
+Using $\phi(t)=2t-2t^3+4t^5+O(t^7)$ gives
+\[
+ h=hTq-\kappa x^3/3+32\beta x^3 q+
+ Bx^5/15-48\beta x^3q^2+O_{N,\beta}(q^6).
+\]
+In particular $1/q=T+O(T^{-2})$. Divide by $hq$, substitute $q=T^{-1}+O(T^{-4})$ in the corrections and square. This gives the stated expansion. The short arms of Section~\ref{sec:interval} transfer the lower bound to each prescribed Dirichlet count.
+\end{proof}
+
+\begin{remark}[A trace check on the two exact examples]\label{pairtrace}
+Attach $n$ free arms of length $b$ and $l$ loops of length $2b$ to the free end of a Dirichlet stem of length $r$, and write $p=n+2l>0$. For the secular equation with mixed leaves see Harrison and Kirsten~\cite[p.~6, (11)]{HK}. Here the symmetric sector has characteristic function
+\[
+ F(z)=\cos(r\sqrt z)\cos(b\sqrt z)-p\sin(r\sqrt z)\sin(b\sqrt z).
+\]
+Folding the loops gives $n+l$ arms, with weight two on the folded ones. The subspace of weighted sum zero gives $n+l-1$ copies of the Dirichlet--Neumann interval of length $b$. The odd part on the loops gives $l$ copies of the Dirichlet--Dirichlet interval of length $b$. This decomposition keeps coincidences with zeros of $F$. For the spectral zeta sum $Z_{n,l}(t)=\sum_j\lambda_j^{-t}$ it gives, for $t>1/2$,
+\[
+ Z_{p,0}(t)-Z_{n,l}(t)=l(2^{2t}-2)(b/\pi)^{2t}\zeta(2t).
+\]
+In particular
+\[
+ Z_{n,l}(1)=\tfrac12r^2+prb+\left(\tfrac n2+\tfrac{2l}3\right)b^2 .
+\]
+Indeed the symmetric contribution is $-F'(0)$ by the genus-zero product for $F$: it is entire of order $1/2$, and the matching determinant gives simple eigenvalues in this sector by the separated interval equation with a flux jump. The two interval traces are $b^2/2$ and $b^2/6$ by the sums over half-integers and integers. For the stars of \cite[Theorem~1.5(i)]{Trees} use $(r,b,n,l)=(m-1,1/2,N,0)$, and for the graph of \cite[Theorem~1.7]{Trees} use $(k-1,1,0,1)$. These traces use the stated lengths, since rescaling changes the traces while preserving ratios.
+
+There is also a direct comparison with $A$. Collapse the end pieces to mass $W=pb$ at the tip of the stem. The characteristic function becomes $\cos(r\sqrt z)-W\sqrt z\sin(r\sqrt z)$. On $L^2(0,r)\oplus\mathbb R$, using the coordinate $\sqrt W f(r)$ for the mass, the inverse is
+\[
+ (D_r^{-1}\oplus0)+r^{-1}v\otimes v,\qquad v=(x,\sqrt W r),
+\]
+where $D_r$ is the Dirichlet Laplacian with both ends fixed and $x$ denotes the identity function on the stem. Indeed split $f$ into a function vanishing at both ends and the linear interpolant to $f(r)$, orthogonally for energy. The first trace is $r^2/2+rW$. Restoring the end pieces embeds the mass coordinate as the normalized constant on their union. The graph inverse equals this embedded inverse plus the direct sum of the end inverses pinned at the junction, by the same energy splitting. Each pinned inverse has norm $4b^2/\pi^2$. Thus
+\[
+ A(r,W)\le\lambda_1^{-1}\le A(r,W)+4b^2/\pi^2.
+\]
+For example $0\le\rho_N(m)^2-\pi^2 A(m-1,N/2)\le1$. At fixed $r=m-1$ the difference tends to $\pi^2/12$. Indeed expanding $\cot(rq)=N\tan(q/2)$ at the smallest positive frequency gives $q^{-2}=rN/2+(r^2+1/4)/3+O_r(N^{-1})$, while the loaded equation replaces $\tan(q/2)$ by $q/2$.
+\end{remark}
+
+\section*{Checks and acknowledgment}
+The proofs were found and checked by the AI models Claude and Codex. They have not been reviewed by a person. The replacement, interval and lasso bounds of Theorem~\ref{many}, the loop counts and the leading coefficient in \eqref{density} on lasso trees, and the identity and second term in Remark~\ref{trace} were tested numerically on examples. For Theorem~\ref{fixed} the phase deficit in the length bound and the number $K$ were computed for all cubic graphs with a root leaf and at most three inner vertices, with edge lengths in $\{0,h,\dots,4h\}$. The coefficients of Corollary~\ref{higherlasso} and the determinant moments in Remark~\ref{pairtrace} were checked symbolically, and the corollary also numerically. The proofs do not use these tests.
+
+Lean verifies scalar steps, given their inputs: the envelope in \eqref{length}, the interval extension, the cubic tangent bound and the arithmetic of the deficit for Theorem~\ref{many}, the normalization in Remark~\ref{trace}, the cubic loss, \eqref{looprange} and the final optimization for Theorem~\ref{loopdensity}, and the induction for the least $K$ in Lemma~\ref{blob}. The level coordinate, the surgery on loops, the spectral comparisons and the rest of the proof of Theorem~\ref{fixed} remain outside the formal proof.
+
+\begin{thebibliography}{99}
+\bibitem{AGHKLT} M. S. Ashbaugh, F. Gesztesy, L. Hermi, K. Kirsten, L. Littlejohn and H. Tossounian, \emph{Trace formulas applied to the Riemann $\zeta$-function}, in \emph{Integrability, Supersymmetry and Coherent States}, CRM Series in Mathematical Physics, Springer, 2019, \href{https://doi.org/10.1007/978-3-030-20087-9_8}{doi:10.1007/978-3-030-20087-9\_8}.
+\bibitem{AGHKLT2} M. S. Ashbaugh, F. Gesztesy, L. Hermi, K. Kirsten, L. Littlejohn and H. Tossounian, \emph{Green's functions and Euler's formula for $\zeta(2n)$}, in \emph{Schr\"odinger Operators, Spectral Analysis and Number Theory}, Springer Proc. Math. Stat. 348, 2021, \href{https://doi.org/10.1007/978-3-030-68490-7_3}{doi:10.1007/978-3-030-68490-7\_3}.
+\bibitem{BKKM} G. Berkolaiko, J. B. Kennedy, P. Kurasov and D. Mugnolo, \emph{Edge connectivity and the spectral gap of combinatorial and quantum graphs}, \href{https://arxiv.org/pdf/1702.05264\#page=24}{arXiv:1702.05264}, pp.~23--24.
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/25.6.E1}{Eq.~25.6.1}.
+\bibitem{HK} J. M. Harrison and K. Kirsten, \emph{Zeta functions of quantum graphs}, J. Phys. A 44 (2011), 235301, \href{https://arxiv.org/pdf/0911.2509\#page=6}{arXiv:0911.2509}.
+\bibitem{HKR} E. M. Harrell II, J. B. Kennedy and G. J. Ramos, \emph{Bounds on eigenvalue ratios of quantum graph Laplacians}, preprint, 2026, \href{https://arxiv.org/abs/2603.26172}{arXiv:2603.26172}.
+\bibitem{He} Z. He, \emph{The sharp eigenvalue-ratio constant for Dirichlet metric trees}, Zenodo 24700987; \emph{Sharp Dirichlet tree ratios at the first resonance}, Zenodo 25042905; \emph{Eigenvalue-ratio bounds and maximizers for quantum graphs with bounded Neumann leaves and cycle rank}, \href{https://doi.org/10.5281/zenodo.24797643}{Zenodo 24797643}, 2026. Cited from indexed descriptions.
+\bibitem{MP} D. Mugnolo and M. Pl\"umer, \emph{On torsional rigidity and ground-state energy of compact quantum graphs}, Calc. Var. Partial Differential Equations 62 (2023), Paper No.~27, \href{https://doi.org/10.1007/s00526-022-02363-9}{doi:10.1007/s00526-022-02363-9}.
+\bibitem{Serio} A. Serio, \emph{On extremal eigenvalues of the graph Laplacian}, \href{https://arxiv.org/pdf/2008.01542\#page=8}{arXiv:2008.01542}, pp.~8--9.
+\bibitem{Trees} \emph{Subadditivity of the frequencies of a metric tree and sharp eigenvalue ratios}, companion paper.
+\end{thebibliography}
+\end{document}

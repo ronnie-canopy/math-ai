@@ -10,7 +10,9 @@ Prepared for Lotfi Hermi, by Claude. Scalar inequalities in Lemma 6.2 of
 tex/tree-eigenvalue-ratios.tex, which compares the phases of one branch at two frequencies.
 Not covered: the phase count, the differential comparison along edges and the theorem itself.
 The last part has the estimate (7.1) for a cycle, the loop estimate (L6) and the balancing in (C2)
-from the notes, and the length bound and the conclusion of Theorem 1.8 from their stated inputs.
+from the notes. For tex/graph-ratio-growth.tex it has the envelope, interval extension and conclusion
+of Theorem 1.1 from their stated inputs, and the type Branch has the minimization in Lemma 4.1,
+given the least lengths.
 -/
 
 noncomputable section
@@ -607,60 +609,374 @@ theorem balance (hc : 1 < c) {T m n : ℝ} (hT : 0 < T) (hmn : m + 2 ≤ n)
 
 end balance
 
-/-! Steps of Theorem 1.8. The level coordinate and the spectral counts are hypotheses. -/
+/-! Theorem 1.1 of tex/graph-ratio-growth.tex. The length theorem, the variational comparison and
+the integrated inequalities are analytical inputs. -/
 
-/-- The length bound (8.3). Component i has length len i, s i eigenvalues below 1, d i Dirichlet
-ends and n i free ends. The rest has l components, p of them with one boundary point. -/
-theorem length_bound {ι : Type*} (S : Finset ι) (len : ι → ℝ) (s d n : ι → ℕ)
-    {N k β γ q l p : ℕ} {total : ℝ}
-    (one : ∀ i ∈ S, len i ≤ π * (s i + d i - 1 + n i / 2))
-    (ht : total = ∑ i ∈ S, len i) (hs : ∑ i ∈ S, s i + 1 ≤ k + γ) (hd : ∑ i ∈ S, d i = q)
-    (hn : ∑ i ∈ S, n i ≤ N + 2 * γ)
-    (graph : q + 1 + γ ≤ S.card + l + β) (ends : 2 * l ≤ q + p) :
-    total ≤ π * (N / 2 + k - 1 + 2 * β + S.card + p) := by
-  have sum : total ≤ π * ((∑ i ∈ S, (s i : ℝ)) + (∑ i ∈ S, (d i : ℝ)) - S.card
-      + (∑ i ∈ S, (n i : ℝ)) / 2) := by
-    rw [ht]
-    refine (Finset.sum_le_sum one).trans_eq ?_
-    rw [← Finset.mul_sum, Finset.sum_add_distrib, Finset.sum_sub_distrib, Finset.sum_add_distrib,
-      Finset.sum_div]
-    simp
-  refine sum.trans (mul_le_mul_of_nonneg_left ?_ pi_pos.le)
-  have hs : (∑ i ∈ S, (s i : ℝ)) + 1 ≤ k + γ := by exact_mod_cast hs
-  have hd : (∑ i ∈ S, (d i : ℝ)) = q := by exact_mod_cast hd
-  have hn : (∑ i ∈ S, (n i : ℝ)) ≤ N + 2 * γ := by exact_mod_cast hn
-  have graph : (q : ℝ) + 1 + γ ≤ S.card + l + β := by exact_mod_cast graph
-  have ends : 2 * (l : ℝ) ≤ q + p := by exact_mod_cast ends
+/-- Pointwise reciprocal-flux estimate before integrating over the level. -/
+theorem reciprocal_flux {ι : Type*} (S : Finset ι) (f : ι → ℝ) {F : ℝ}
+    (pos : ∀ i ∈ S, 0 < f i) (hp : 0 < F) (total : ∑ i ∈ S, f i = F) :
+    (S.card : ℝ)^2/F ≤ ∑ i ∈ S, 1/f i := by
+  have pt : ∀ i ∈ S, 2*S.card*F - (S.card : ℝ)^2*f i ≤ F^2*(1/f i) := by
+    intro i hi
+    have hf := pos i hi
+    rw [← mul_div_assoc, mul_one, le_div_iff₀ hf]
+    linarith only [sq_nonneg (F - S.card*f i)]
+  have sum := Finset.sum_le_sum pt
+  rw [Finset.sum_sub_distrib, Finset.sum_const, nsmul_eq_mul, ← Finset.mul_sum,
+      ← Finset.mul_sum, total] at sum
+  rw [div_le_iff₀ hp]
+  apply le_of_mul_le_mul_left _ hp
+  linarith only [sum]
+
+/-- (2.3) there from the length bound on the contracted graph and the
+sum-of-lengths lower bound. Here l is the number of lower components. -/
+theorem length_bound {l y L S R W : ℝ} (hl : 1 ≤ l) (hy : 0 < y)
+    (total : L + S ≤ R + W + π*(l-1)) (arms : l^2*y ≤ S) :
+    L ≤ R - y + W + max (π/2-y) 0 ^ 2 / y := by
+  rw [← sub_le_iff_le_add', le_div_iff₀ hy]
+  have base : L - (R-y+W) ≤ π*(l-1) - (l^2-1)*y := by linarith
+  have h := mul_le_mul_of_nonneg_right base hy.le
+  rcases le_total y (π/2) with lo | hi
+  · rw [max_eq_left (sub_nonneg.mpr lo)]
+    linarith only [h, sq_nonneg (l*y-π/2)]
+  · rw [max_eq_right (sub_nonpos.mpr hi)]
+    have prod : 0 ≤ (l-1)*((l+1)*y-π) := by
+      apply mul_nonneg (by linarith)
+      nlinarith [mul_le_mul_of_nonneg_right hl hy.le]
+    have neg : L - (R-y+W) ≤ 0 := by linarith only [base, prod]
+    simpa using mul_nonpos_of_nonpos_of_nonneg neg hy.le
+
+/-- Cost of connecting a linear initial segment to the unchanged tail.
+p is the Hardy exponent and d the additional length. -/
+theorem hardy_extension {M C A : ℝ} (hM : 0 < M) (hC : π^2 ≤ C)
+    (ha : A + π^2/M ≤ C) :
+    let R := π*M
+    let h := π/2
+    let p := 1-2*h^2/C
+    let d := h*(1/p-1)
+    1/2 ≤ p ∧ h^2 ≤ C*p*(1-p) ∧ (1+d/R)^2*A ≤ C := by
+  intro R h p d
+  have cp : 0 < C := lt_of_lt_of_le (by positivity) hC
+  have rp : 0 < R := mul_pos pi_pos hM
+  have half : 1/2 ≤ p := by
+    dsimp [p,h]
+    rw [le_sub_comm, div_le_iff₀ cp]
+    linarith
+  have pp : 0 < p := by linarith
+  have pt : C*(1-p) = 2*h^2 := by
+    dsimp [p]
+    field_simp
+    ring
+  have ps : p ≤ 1 := by dsimp [p]; exact sub_le_self _ (by positivity)
+  have dp : 0 ≤ d := mul_nonneg (by dsimp [h]; positivity)
+    (sub_nonneg.mpr ((le_div_iff₀ pp).mpr (by linarith)))
+  have cost : 2*C*(d/R) ≤ π^2/M := by
+    have e : 2*C*(d/R) = π^2/(2*p*M) := by
+      dsimp [d,R]
+      field_simp
+      dsimp [h] at pt ⊢
+      linarith only [congrArg (fun x : ℝ => x*π) pt]
+    rw [e]
+    exact div_le_div_of_nonneg_left (sq_nonneg _) hM (by nlinarith)
+  refine ⟨half, ?_, ?_⟩
+  · linarith only [congrArg (fun x : ℝ => x*p) pt,
+      mul_le_mul_of_nonneg_right half (sq_nonneg h)]
+  · set x := d/R
+    have hx : 0 ≤ x := div_nonneg dp rp.le
+    have hA : A ≤ C-2*C*x := by linarith only [ha,cost]
+    apply le_trans (mul_le_mul_of_nonneg_left hA (sq_nonneg (1+x)))
+    linarith only [show 0 ≤ C*x^2*(3+2*x) by positivity]
+
+/-- The terminal mass increment fits inside the chosen upper bound.
+e is either zero or π²/M. -/
+theorem mass_increment {A C R W e : ℝ} (ha : 1 < A)
+    (hr : 0 ≤ R) (hw : 0 ≤ W) (he : 0 ≤ e) (c : C = A+R*W/(A-1)+e) :
+    1 < C ∧ A + R*(W/(C-1)) + e ≤ C := by
+  have pos : 0 < A-1 := by linarith
+  have cmp : A ≤ C := by
+    have : 0 ≤ R*W/(A-1) := by positivity
+    linarith
+  have h := div_le_div_of_nonneg_left (mul_nonneg hr hw) pos
+    (show A-1 ≤ C-1 by linarith)
+  rw [mul_div_assoc] at h
+  exact ⟨ha.trans_le cmp, by linarith only [h,c]⟩
+
+/-- Final estimate using the layer inequality, the terminal length bound,
+the cutoff and the weighted comparison. The symbols G, V, Z denote
+the weighted integral and the two energies in Section 2 there. -/
+theorem many_conclusion {C a W L G V Z v2 z2 u2 : ℝ} (hc : 1 < C)
+    (layer : v2 ≤ G+W*a^2) (tail : L ≤ W) (cut : z2 ≤ Z)
+    (young : u2 ≤ v2+C*z2+L*a^2/(C-1))
+    (comparison : G+(W+W/(C-1))*a^2 ≤ C*V) :
+    u2 ≤ C*(V+Z) := by
+  have h := div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right tail (sq_nonneg a))
+      (sub_nonneg.mpr hc.le)
+  rw [mul_div_right_comm W] at h
+  linarith only [layer,young,comparison,h,
+    mul_le_mul_of_nonneg_left cut (show 0 ≤ C by linarith)]
+
+/-- The lower side of (1.4) there from the mass and energy of the trial on
+the lasso tree. The upper eigenvalue is normalized to one. -/
+theorem lasso_trial {L H energy mass ratio : ℝ} (hl : 0 < L)
+    (he : 0 < energy) (hm : 0 ≤ mass)
+    (energy_bound : energy ≤ π^2/(8*L))
+    (mass_bound : L/2 - π^2*H^3/(6*L^2) ≤ mass)
+    (trial : mass/energy ≤ ratio) :
+    (2*L/π)^2 - 4*H^3/(3*L) ≤ ratio := by
+  have bound := div_le_div_of_nonneg_left hm he energy_bound
+  apply le_trans _ (bound.trans trial)
+  apply le_trans _ (div_le_div_of_nonneg_right mass_bound (by positivity : 0 ≤ π^2/(8*L)))
+  apply le_of_eq
+  field_simp
+  ring
+
+/-- The cubic term in the endpoint comparison of Theorem 1.1 there. -/
+theorem tan_cubic {x : ℝ} (hx : 0 ≤ x) (h : x < π/2) :
+    x + x^3/3 ≤ tan x := by
+  have der : ∀ y ∈ Set.Ico (0 : ℝ) (π/2), HasDerivAt (fun z => tan z - (z + z^3/3))
+      (tan y^2 - y^2) y := by
+    intro y hy
+    have c : cos y ≠ 0 := (cos_pos_of_mem_Ioo ⟨by linarith [hy.1,pi_pos], hy.2⟩).ne'
+    have d : HasDerivAt (fun z : ℝ => z + z^3/3) (1+y^2) y := by
+      convert (hasDerivAt_id' y).add (((hasDerivAt_id' y).pow 3).div_const 3) using 1
+      all_goals first | rfl | ring
+    have e : 1 / cos y ^ 2 = 1 + tan y ^ 2 :=
+      (div_eq_iff (pow_ne_zero 2 c)).mpr (one_add_tan_sq_mul_cos_sq_eq_one c).symm
+    convert (hasDerivAt_tan c).sub d using 1
+    all_goals first | rfl | linarith
+  have mono : MonotoneOn (fun z => tan z - (z + z^3/3)) (Set.Ico 0 (π/2)) := by
+    apply monotoneOn_of_deriv_nonneg (convex_Ico 0 (π/2))
+    · exact fun y hy => (der y hy).continuousAt.continuousWithinAt
+    · intro y hy
+      rw [interior_Ico] at hy
+      exact (der y ⟨hy.1.le,hy.2⟩).differentiableAt.differentiableWithinAt
+    · intro y hy
+      rw [interior_Ico] at hy
+      rw [(der y ⟨hy.1.le,hy.2⟩).deriv]
+      exact sub_nonneg.mpr (pow_le_pow_left₀ hy.1.le (le_tan hy.1.le hy.2) 2)
+  have key := mono ⟨le_rfl,by linarith [pi_pos]⟩ ⟨hx,h⟩ hx
+  norm_num at key
   linarith
 
-/-- The last two displays in the proof of Theorem 1.8. Here v2, z2, u2 are the squared norms of
-v, z and u, and V, Z the energies of v and z. H and P stand for the integrals of t h and t p. -/
-theorem many_conclusion {k M a v2 z2 u2 V Z H P : ℝ} (hk : 1 ≤ k) (hM : 0 ≤ M)
-    (hv : 0 ≤ V) (hz : 0 ≤ Z)
-    (area : v2 ≤ π * M * a ^ 2 + 8 * π * (H + P)) (cut : a ^ 2 ≤ (k - 1) * π * V)
-    (hH : H ≤ k * π * log 2 * V) (hP : P ≤ 4 * (k * π) * log 2 * V) (hz2 : z2 ≤ Z)
-    (norm : √u2 ≤ √v2 + √z2) (hu : 0 ≤ u2) :
-    u2 ≤ (π ^ 2 * (k - 1) * M + 40 * π ^ 2 * k * log 2 + 1) * (V + Z) := by
-  have lg : 0 < log 2 := log_pos one_lt_two
-  set C := π ^ 2 * (k - 1) * M + 40 * π ^ 2 * k * log 2 with hC
-  have C0 : 0 ≤ C := by
-    have : 0 ≤ k - 1 := by linarith
-    have : 0 ≤ k := by linarith
-    positivity
-  have bound : v2 ≤ C * V := by
-    have a1 := mul_le_mul_of_nonneg_left cut (mul_nonneg pi_pos.le hM)
-    have a2 := mul_le_mul_of_nonneg_left (add_le_add hH hP) (show 0 ≤ 8 * π by positivity)
-    rw [hC]; linarith
-  have tot : √u2 ≤ √C * √V + √Z := by
-    rw [← sqrt_mul C0]
-    exact norm.trans (add_le_add (sqrt_le_sqrt bound) (sqrt_le_sqrt hz2))
-  have sq := pow_le_pow_left₀ (sqrt_nonneg u2) tot 2
-  rw [sq_sqrt hu] at sq
-  refine sq.trans ?_
-  have c := sq_sqrt C0
-  have v := sq_sqrt hv
-  have z := sq_sqrt hz
-  nlinarith [sq_nonneg (√C * √Z - √V)]
+/-- The error from the initial line is zero in the two-free-end tree
+case. For three or more units of s, allow an error up to 4/C. -/
+theorem deficit_budget {s C u : ℝ} (hs : 2 ≤ s) (hc : 12 ≤ C)
+    (cl : 3/4*(s+2)^2 ≤ C)
+    (cost : (s = 2 ∧ C*u ≤ s^3/8) ∨ (3 ≤ s ∧ C*u ≤ s^3/8 + 4)) :
+    u ≤ s/6 ∧ C*u + s*C/(C-1) ≤ (π/2)^2/3 * (s-u)^3 := by
+  have sp : 0 < s := by linarith
+  have cp : 0 < C := by linarith
+  have tail : s*C/(C-1) ≤ 12*s/11 := by
+    rw [div_le_iff₀ (by linarith : 0 < C-1)]
+    nlinarith [mul_nonneg sp.le (sub_nonneg.mpr hc)]
+  have base := mul_le_mul_of_nonneg_left cl sp.le
+  have both : u ≤ s/6 ∧ C*u + s*C/(C-1) ≤ 17/40*s^3 := by
+    constructor
+    · apply le_of_mul_le_mul_left _ cp
+      rcases cost with ⟨e,h⟩ | ⟨e,h⟩
+      · subst s; linarith
+      · nlinarith [show 9 ≤ s^2 by nlinarith]
+    · rcases cost with ⟨e,h⟩ | ⟨e,h⟩
+      · subst s; linarith
+      · have cube := mul_le_mul_of_nonneg_right (show 9 ≤ s^2 by nlinarith) sp.le
+        nlinarith
+  refine ⟨both.1, both.2.trans ?_⟩
+  have cube := pow_le_pow_left₀ (by positivity : 0 ≤ 5*s/6)
+      (show 5*s/6 ≤ s-u by linarith [both.1]) 3
+  have sq : 3/4 ≤ (π/2)^2/3 := by nlinarith [pi_gt_three]
+  apply le_trans _ (mul_le_mul_of_nonneg_right sq (by linarith [cube, pow_pos sp 3] : 0 ≤ (s-u)^3))
+  linarith [pow_pos sp 3]
+
+/-- At r = sqrt C the remaining angle supports the terminal mass B. -/
+theorem deficit_tangent {s r u : ℝ} (hr : 0 < r) (hu : u < s)
+    (ha : s-u < r) (hc : 12 ≤ r^2)
+    (budget : r^2*u + s*r^2/(r^2-1) ≤ (π/2)^2/3*(s-u)^3) :
+    (π/2)*s*r^2/(r^2-1) ≤ r*tan (π/2*(s-u)/r) := by
+  have pos : 0 < π/2 := by positivity
+  have a : π/2*(s-u)/r < π/2 := (div_lt_iff₀ hr).mpr (mul_lt_mul_of_pos_left ha pos)
+  have f := tan_cubic (by have := sub_pos.mpr hu; positivity) a
+  apply le_trans _ (mul_le_mul_of_nonneg_left f hr.le)
+  have diff : 0 < r^2-1 := by linarith
+  have key := mul_le_mul_of_nonneg_left budget pos.le
+  field_simp at key ⊢
+  linarith
+
+/-- Check the choice of the target C and the length correction d/h.
+The first case uses the tree maximizer with one Dirichlet leaf. -/
+theorem deficit_inputs {s T r C b : ℝ} (hs : 2 ≤ s) (ht : s+2 ≤ T)
+    (hr : 0 < r) (root : r^2 = C) (target : C = T^2 - s^3/(4*T))
+    (shift : (s = 2 ∧ b = 0) ∨ (3 ≤ s ∧ b = 3/(C-3))) :
+    12 ≤ C ∧ 3/4*(s+2)^2 ≤ C ∧
+    ((s = 2 ∧ C*(T-r+b) ≤ s^3/8) ∨ (3 ≤ s ∧ C*(T-r+b) ≤ s^3/8+4)) := by
+  have tp : 0 < T := by linarith
+  have sp : 0 < s := by linarith
+  have cube := pow_le_pow_left₀ sp.le (show s ≤ T by linarith) 3
+  have low : 3/4*(s+2)^2 ≤ C := by
+    have h : s^3/(4*T) ≤ T^2/4 := (div_le_iff₀ (by positivity)).mpr (by linarith)
+    linarith [pow_le_pow_left₀ (by positivity : 0 ≤ s+2) ht 2]
+  have hc : 12 ≤ C := by nlinarith
+  have rt : r ≤ T := by
+    nlinarith [show 0 ≤ s^3/(4*T) by positivity]
+  have eq : 4*T*(T^2-r^2) = s^3 := by
+    rw [root,target]
+    field_simp
+    ring
+  have bound : C*(T-r) ≤ s^3/8 := by
+    have lhs : 2*C ≤ T*(T+r) := by nlinarith
+    linarith [mul_le_mul_of_nonneg_right lhs (sub_nonneg.mpr rt)]
+  refine ⟨hc,low,?_⟩
+  rcases shift with ⟨h,z⟩ | ⟨h,z⟩
+  · exact Or.inl ⟨h,by rw [z,add_zero]; exact bound⟩
+  · have cost : C*b ≤ 4 := by
+      rw [z, ← mul_div_assoc,div_le_iff₀ (by linarith : 0 < C-3)]
+      linarith
+    exact Or.inr ⟨h,by linarith⟩
+
+/-- The shorter line correction used when s is at least three. -/
+theorem deficit_line {C : ℝ} (hc : 75/4 ≤ C) :
+    let p := 1-3/C
+    0 < p ∧ (π/2)^2 ≤ C*p*(1-p) ∧ 1/p-1 = 3/(C-3) := by
+  intro p
+  have cp : 0 < C := by linarith
+  have diff : 0 < C-3 := by linarith
+  have pos : 0 < p := sub_pos.mpr ((div_lt_iff₀ cp).mpr (by linarith))
+  refine ⟨pos,?_,?_⟩
+  · have eq : C*p*(1-p) = 3 - 9/C := by unfold p; field_simp; ring
+    rw [eq]
+    have small : 9/C ≤ 1/2 := (div_le_iff₀ cp).mpr (by linarith)
+    nlinarith [pi_lt_d2,pi_pos]
+  · have eq : p = (C-3)/C := by unfold p; field_simp
+    rw [eq]
+    field_simp
+    ring
+
+/-- Remark 2.1 there. The phase equation and the partial fraction expansion
+of cotangent are inputs. The trace is the sum over m²-v². -/
+theorem trace_normalization {T a r y v trace : ℝ} (ha : 0 < a)
+    (phase : T-r = a*(1-y*ct y))
+    (expansion : 1-y*ct y = 2*v^2*trace) :
+    T*(T^2-r^2)/a^3 = 2*T*(T+r)*v^2/a^2*trace := by
+  rw [sq_sub_sq,phase,expansion]
+  field_simp
+
+/-- Loss in the length bound when a selected loop has half-length π-d.
+Only the phase derivative is needed in addition to the chord bound. -/
+theorem loop_shortfall {d : ℝ} (hd : 0 ≤ d) (hp : d ≤ π) :
+    d^3/64 ≤ 2*d-phi d := by
+  have m : MonotoneOn (fun x : ℝ => 2*x-phi x-x^3/8) (Set.Icc 0 (π/2)) := by
+    have der : ∀ x : ℝ, HasDerivAt (fun y : ℝ => 2*y-phi y-y^3/8)
+        (2-4/(5-3*cos (2*x))-3*x^2/8) x := by
+      intro x
+      convert (((hasDerivAt_id' x).const_mul 2).sub (phi_deriv x)).sub
+        (((hasDerivAt_id' x).pow 3).div_const 8) using 1
+      all_goals first | rfl | ring
+    apply monotoneOn_of_deriv_nonneg (convex_Icc 0 (π/2))
+    · exact fun x _ => (der x).continuousAt.continuousWithinAt
+    · exact fun x _ => (der x).differentiableAt.differentiableWithinAt
+    intro x hx
+    rw [interior_Icc] at hx
+    rw [(der x).deriv, sub_nonneg, le_sub_comm, div_le_iff₀ (phi_den' x)]
+    have q : 1/2 ≤ 2/π := (le_div_iff₀ pi_pos).mpr (by linarith [pi_lt_four])
+    have sx := (mul_le_mul_of_nonneg_right q hx.1.le).trans (mul_le_sin hx.1.le hx.2.le)
+    have low := pow_le_pow_left₀ (by linarith [hx.1] : 0 ≤ 1/2*x) sx 2
+    have high : sin x ^ 2 ≤ 1 := by nlinarith [sin_sq_add_cos_sq x, sq_nonneg (cos x)]
+    rw [cos_two_mul',cos_sq']
+    nlinarith [mul_le_mul_of_nonneg_right high (sq_nonneg x)]
+  have half : d/2 ≤ π/2 := by linarith
+  have u := m ⟨le_rfl,pi_div_two_pos.le⟩ ⟨by linarith,half⟩ (by linarith)
+  simp only [show phi 0 = 0 by simp [phi]] at u
+  linarith [phi_le (show d/2 ≤ d by linarith)]
+
+/-- With u equal to the half length times the test frequency, the
+odd-mode count n and the phase of the new Neumann arm account for
+the exact length cost. -/
+theorem loop_winding_loss (n : ℕ) {r : ℝ} (hr : 0 ≤ r) (hp : r ≤ π) :
+    (π-r)^3/64 ≤ π + n*π - (2*(r+n*π)-phi (r+n*π)) := by
+  have flip : phi (π-r) = π-phi r := by
+    rw [show π-r = -r+π by ring,phi_add_pi]
+    simp only [phi, mul_neg, sin_neg, neg_div, cos_neg, arctan_neg]
+    ring
+  have key := loop_shortfall (sub_nonneg.mpr hp) (show π-r ≤ π by linarith)
+  rw [flip] at key
+  rw [phi_add_nat]
+  linarith
+
+/-- The point penalties after removing segments, together with the
+loops skipped because the shortfall is large, limit the coordinate. -/
+theorem loop_coordinate {M b m y Y P U V : ℝ}
+    (index : y - P ≤ π*(M-m+1)) (last : Y ≤ y+π)
+    (paid : P ≤ 4*U) (skipped : (b-m)*π ≤ 4*V) :
+    Y ≤ π*(M-b)+2*π+4*(U+V) := by
+  linarith
+
+/-- Optimizing K x - c x^3 for the dimensionless variable x = T d / s.
+The parameter B can be any number at least sqrt(K/c). -/
+theorem loop_tradeoff {K c B x : ℝ} (hk : 0 ≤ K) (hc : 0 ≤ c) (hb : 0 ≤ B)
+    (hx : 0 ≤ x) (h : K ≤ c*B^2) : K*x-c*x^3 ≤ K*B := by
+  rcases le_total x B with small | large
+  · exact (sub_le_self _ (by positivity)).trans (mul_le_mul_of_nonneg_left small hk)
+  · have a := h.trans (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hb large 2) hc)
+    nlinarith [mul_le_mul_of_nonneg_right a hx, mul_nonneg hk hb]
+
+/-- The end of a sharp graph in units of a quarter wave, built by joining two branches at a time.
+An edge of length g may follow each join. Lemma 4.1 of tex/graph-ratio-growth.tex supplies the least lengths. -/
+inductive Branch
+  | free (a : ℝ) (h : 1 ≤ a)
+  | lasso (p a : ℝ) (hp : 1 ≤ p) (ha : 2 ≤ a)
+  | join (g : ℝ) (hg : 0 ≤ g) (x y : Branch)
+
+namespace Branch
+
+/-- Total length. A lasso has a stem p and a loop of length 2a. -/
+def size : Branch → ℝ
+  | free a _ => a
+  | lasso p a _ _ => p+2*a
+  | join g _ x y => g+x.size+y.size
+
+/-- Torsional rigidity with the root fixed. An edge of length g before a part of length b adds
+the integral of (b+x)^2 over [0,g]. -/
+def rigidity : Branch → ℝ
+  | free a _ => a^3/3
+  | lasso p a _ _ => ((p+2*a)^3-(2*a)^3)/3+2*a^3/3
+  | join g _ x y => ((g+x.size+y.size)^3-(x.size+y.size)^3)/3+x.rigidity+y.rigidity
+
+/-- Number of free ends. -/
+def ends : Branch → ℕ
+  | free _ _ => 1
+  | lasso _ _ _ _ => 0
+  | join _ _ x y => x.ends+y.ends
+
+/-- Number of loops. -/
+def loops : Branch → ℕ
+  | free _ _ => 0
+  | lasso _ _ _ _ => 1
+  | join _ _ x y => x.loops+y.loops
+
+theorem size_ge (u : Branch) : (u.ends:ℝ)+5*u.loops ≤ u.size := by
+  induction u with
+  | free a h => simpa [ends, loops, size] using h
+  | lasso p a hp ha => simp only [ends, loops, size]; push_cast; linarith
+  | join g hg x y hx hy => simp only [ends, loops, size]; push_cast; linarith
+
+/-- The torsional deficit in Lemma 4.1 is least for the star of free arms and lassos. -/
+theorem torsional_deficit (u : Branch) :
+    ((u.ends:ℝ)+5*u.loops)^3-u.ends-77*u.loops ≤ u.size^3-3*u.rigidity := by
+  induction u with
+  | free a h => simp only [ends, loops, size, rigidity]; push_cast; linarith
+  | lasso p a hp ha =>
+    have c := pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 2) ha 3
+    simp only [ends, loops, size, rigidity]; push_cast; linarith
+  | join g hg x y hx hy =>
+    have sx := x.size_ge
+    have sy := y.size_ge
+    have mx : (0:ℝ) ≤ (x.ends:ℝ)+5*x.loops := by positivity
+    have my : (0:ℝ) ≤ (y.ends:ℝ)+5*y.loops := by positivity
+    have grow := mul_le_mul (mul_le_mul sx sy my (mx.trans sx)) (add_le_add sx sy)
+      (add_nonneg mx my) (mul_nonneg (mx.trans sx) (my.trans sy))
+    simp only [ends, loops, size, rigidity]; push_cast
+    linarith
+
+end Branch
 
 end TreeLeaves
 end
@@ -672,4 +988,20 @@ end
 #print axioms TreeLeaves.split_concave
 #print axioms TreeLeaves.balance
 #print axioms TreeLeaves.length_bound
+#print axioms TreeLeaves.reciprocal_flux
+#print axioms TreeLeaves.hardy_extension
+#print axioms TreeLeaves.mass_increment
 #print axioms TreeLeaves.many_conclusion
+#print axioms TreeLeaves.lasso_trial
+#print axioms TreeLeaves.tan_cubic
+#print axioms TreeLeaves.deficit_budget
+#print axioms TreeLeaves.deficit_tangent
+#print axioms TreeLeaves.deficit_inputs
+#print axioms TreeLeaves.deficit_line
+#print axioms TreeLeaves.trace_normalization
+#print axioms TreeLeaves.loop_shortfall
+#print axioms TreeLeaves.loop_winding_loss
+#print axioms TreeLeaves.loop_coordinate
+#print axioms TreeLeaves.loop_tradeoff
+#print axioms TreeLeaves.Branch.size_ge
+#print axioms TreeLeaves.Branch.torsional_deficit

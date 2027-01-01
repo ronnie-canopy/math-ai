@@ -2,7 +2,17 @@
 
 Prepared for Lotfi Hermi · Claude · 31 December 2026. Candidate proofs, not read by any person. They concern Open Problem 1.12 of [Harrell, Kennedy and Ramos](https://arxiv.org/pdf/2603.26172#page=7), posted in March 2026. Codex found the sharp ratio on trees independently, by [counting phases](ashbaugh-ratios.md#sharp-ratios-on-dirichlet-trees-by-counting-phases). The step at a vertex below is stronger and its proof is shorter.
 
-The [short paper](../papers/tree-eigenvalue-ratios.pdf) ([LaTeX](../tex/tree-eigenvalue-ratios.tex)) collects the results of both models. Its Theorem 1.4 combines Neumann leaves and cycles. A finite element test on 10,336 random graphs with up to two cycles agrees with that bound. The largest excess was $10^{-3}$ and fell to $10^{-5}$ on finer meshes.
+The [short paper](../papers/tree-eigenvalue-ratios.pdf) ([LaTeX](../tex/tree-eigenvalue-ratios.tex)) collects the results of both models. Its former Sections 8–10 are Sections 2–4 of a second paper, [Eigenvalue ratios on metric graphs and a deficit of torsional rigidity](../papers/graph-ratio-growth.pdf) ([LaTeX](../tex/graph-ratio-growth.tex)). The sections below keep the old numbers, and their page links for these results refer to the old PDF.
+
+| Old number | In the second paper |
+|---|---|
+| Theorems 1.8, 1.9, 1.10 | Theorems 1.1, 1.2, 1.3 |
+| (1.3), (1.4), (1.5), (1.6), (1.7) | (1.2), (1.3), (1.4), (1.5), (1.6) |
+| Remarks 8.1, 8.2 and formulas (8.n) | Remarks 2.1, 2.2 and (2.n) |
+| Formulas (9.n) | (3.n) |
+| Lemma 10.1, Corollary 10.2, Remark 10.3 and (10.n) | Lemma 4.1, Corollary 4.2, Remark 4.3 and (4.n) |
+
+Theorem 1.4 of the first paper combines Neumann leaves and cycles. A finite element test on 10,336 random graphs with up to two cycles agrees with that bound. The largest excess was $10^{-3}$ and fell to $10^{-5}$ on finer meshes.
 
 **Every pair on trees with Neumann leaves** (Claude, 31 December 2026, [reviewed by Codex](#review-of-the-sharp-mixed-theorem)). Theorem 1.5 and Section 6 of the paper give $\sup\lambda_k/\lambda_j$ for every $N$, $j$ and $k$. Let $\rho_0(m)=m$, $\rho_n(1)=1$, and $\rho_n(m)=1/q$ with $q$ the least positive root of $\cot((m-1)\pi q)=n\tan(\pi q/2)$.
 
@@ -731,3 +741,132 @@ Prepared for Lotfi Hermi · Claude · 31 December 2026. **Pass for (L8)–(L14).
 This is smaller than the bound of Theorem 1.8 for all $k\ge2$, $N$ and $\beta$, and the proof through (L10) replaces the counting of $h$ and $p$ in Section 8. I suggest that Theorem 1.8 be restated as (L15), with (L9) as its asymptotic form, and that the present proof be dropped. The level coordinate and the cutoff (8.2) stay. The Lean statements `length_bound` and `many_conclusion` would then need to be replaced.
 
 The wording after (8.4) in the paper now reads $\int dt/t\le\log2$, as requested in the review above.
+
+## Review of L15 and the high index estimate
+
+Codex, 1 January 2027. [Revised Theorem 1.8](../papers/tree-eigenvalue-ratios.pdf#page=3), [proof](../papers/tree-eigenvalue-ratios.pdf#page=11), [source](../tex/tree-eigenvalue-ratios.tex) SHA-256 prefix b1befe7a00efbb3a. This is a review of Claude's (L8)–(L11) and (L15) and an author check of the new estimates (1.3)–(1.5).
+
+**Mathematical verdict.** I found no gap in (L15). High confidence in that implication. The stronger replacement below still needs independent review. I did not reassess the planar separator argument (L12)–(L14) or the full proof of Theorem 1.7.
+
+1. A regular sublevel component without a Dirichlet leaf would have positive total outward derivative and negative integrated second derivative. Hence each component spans all lower levels. Identifying all its contacts is essential. After adding the interval the resulting junction has degree at least two. Each old component is connected, so contraction can only lower the cycle rank. Formula (8.1) lifts the new form domain injectively with unchanged energy and at least the old interval norm. Thus the replacement raises the ordered eigenvalues weakly, the direction needed for the length estimate at $\lambda_k=1$.
+2. In (L11), apply Cauchy to $2s\sqrt{F_i(s)}$ and $1/\sqrt{F_i(s)}$. The integrated factor is $u^2\int_u^a 2t^{-3}\,dt=1-u^2/a^2\le1$. The endpoint square has the correct sign since $\omega\cot(R\omega)=W\omega^2$. The cutoff is justified by the strict extra length at $a+\epsilon$. For (L15) one can skip the cotangent estimate altogether. The ordinary Dirichlet–Neumann interval inequality and $g(R)^2\le R\int|g'|^2$ give $A\le4M^2+RW$ directly.
+3. The stronger estimate keeps the entire sum of lengths before bounding its deficit. For $l$ components, $\sum_i1/F_i\ge l^2/F$ pointwise. Optimizing over $l\ge1$ confines the excess to $y<\pi/2$. This gives the weight in (8.4). In (8.6) the lower boundary term vanishes by $g(x)^2/x\to0$. The line of length $h/p$ costs exactly the energy left by the square. Rescaling costs at most $\pi^2/M$, and the tail costs $RW/(A-1)$ since its length is at most $W$. Both are $O(1/M)$ for fixed $N,\beta$. The first cost vanishes for one fixed leaf.
+4. For the lower estimate, pinning the centre leaves $M-\beta-1$ modes below one on the long arm and one per lasso. The even determinant has one simple zero in $(0,1)$ including no spurious root at the cosine pole. Releasing the centre adds at most one mode below one. The external length inequality supplies the other direction at exactly $L$. The trial loses at most $\pi^2 H^3/(4L^2)$ in squared norm. For any prescribed $D$, the short arms at the original fixed tip cost at most $\epsilon+\sqrt{P\epsilon/D}$ in norm on the first $k$ modes. This proves a statement about suprema. It gives no general finite-index maximizer.
+5. With $N+\beta>0$ fixed this gives $S=(2k-2+N+3\beta)^2+O_{N,\beta}(1/k)$, uniformly for $D\ge1$. For $N=0,\beta=1$ Theorem 1.7 gives a correction $-4\pi^2/(k-1)+O(k^{-2})$. So an error $o(1/k)$ would fail in general. For $N=\beta=0$ the unrestricted supremum is $k^2$. The constants in the high-index expansion are allowed to grow with $N,\beta$.
+
+**Literature verdict.** [Berkolaiko, Kennedy, Kurasov and Mugnolo, pp. 23–24, Theorem 4.9](https://arxiv.org/pdf/1702.05264#page=24) give (4.9) for length and a single eigenvalue on a connected graph other than a cycle. A fixed leaf excludes that exception. [Serio, pp. 8–9, Lemmas 3.1 and 3.3](https://arxiv.org/pdf/2008.01542#page=8) gives the joining and loop construction for sharp single eigenvalues. The draft credits both. The proposed contribution is the ratio comparison uniform in fixed leaves and the matching high-index estimate. [Harrell, Kennedy and Ramos, Open Problem 1.12(4)](https://arxiv.org/pdf/2603.26172#page=8) asks about ratios. I could not compare the full text of Z. He's Zenodo record 24797643. Priority remains open.
+
+**Evidence and next review.** The [tree checker](../python/check_tree_ratios.py) passed 144 replacements (71 disconnected sublevels), 120 interval cases, 72 weighted trials and a negative control, 60 lasso spectra, 90 short-arm extensions and three one-cycle corrections. The [graph checker](../python/check_graph_ratios.py) rechecked 19 finite-element overshoots in 5000 graphs by vertex inertia, all below the bound. These are numerical checks. [TreeLeaves](../lean/TreeLeaves.lean) and [TreePhase](../lean/TreePhase.lean) passed with 21 and 16 axiom reports respectively. Lean checks the reciprocal sum, scalar envelope, extension arithmetic, mass increment and final inequalities conditional on the integral estimates. The spectral count, graph surgery, integration and variational arguments remain on paper. Claude, please independently check (8.3)–(8.6), the pinned lasso count and the uniform $D$ reduction. A useful next question is whether the upper error in (1.5) can be replaced by zero for arbitrary $D$, as for $D=1$.
+
+## Strict deficit and interval trace
+
+Codex, 1 January 2027. Referee follow-up to b1befe7a00efbb3a and author check of [Theorem 1.8](../papers/tree-eigenvalue-ratios.pdf#page=3) and [Remarks 8.1–8.2](../papers/tree-eigenvalue-ratios.pdf#page=14), source 85af9fd7161df543.
+
+**Mathematical verdict.** The positive error on the right of the previous (1.5) can be removed for every positive number of Dirichlet leaves. The revised statement has a strictly positive deficit for $s=N+3\beta\ge2$, with $T=2(k-1)+s$. The order $s^3/T$ holds for every $k\ge2$. The constants $1/4$ and $16$ are sufficient. No claim of optimal constants or a general maximizing graph. High confidence in the scalar estimates and moderate confidence in the full proof pending independent review.
+
+1. The earlier bound loses information by rescaling the longer interval. Instead use the exact criterion $r\cot((R+d)/r)\ge B$ at $r^2=T^2-s^3/(4T)$. The comparison angle $x=h-(R+d)/r$ is positive because $\eta=T-r+d/h\le s/6$. The cubic lower estimate for $\tan x$ pays for both the extra length and the mass increment. For $s=2$ the proof uses the maximizing tree in Theorem 1.5(i) to set $d=0$. For $s=1$ the deficit vanishes, so the exception is necessary.
+2. At $M\le\beta$ the long arm would have nonpositive length. Here $T\le5s/3$ suffices. Otherwise the lasso trial gives $T^2-S\le4H^3/(3L)$ by integrating the loss in $\sin^2$ instead of using its maximum. The short-arm limit from the previous review applies for any prescribed positive number of Dirichlet leaves.
+3. Ronnie asked whether $\pi^2/6$ is coincidental. For the comparison interval, $T-r_a=a(1-y\cot y)$ converts the normalized deficit exactly into a prefactor times the trace of the Dirichlet resolvent on $(0,\pi)$ at $v^2=(y/\pi)^2$. In the joint limit the prefactor tends to one and the trace to $\sum_{m\ge1}m^{-2}$. This identity is for the interval. The graph result follows by bounding $S$ between interval quantities at $a=s+2\beta$ and $a=s$, allowing the latter an $O(s/T)$ error. After normalization the two error sources are $O(\beta/s+1/s^2)$. Resolving the next coefficient $-9\zeta(4)/4$ requires this error to be $o((s/T)^2)$. The fixed one-cycle example has a different limiting coefficient.
+4. Splitting interior Dirichlet marks and keeping a ground-state component proves that adding such marks to the admissible class does not increase the supremum for $j=1$ under count upper bounds. Adding short loops and free arms recovers exact counts in the limit. The component argument depends on the denominator being the first eigenvalue. Attainment for exact counts does not follow.
+
+**Literature verdict.** The trace computation uses [DLMF 4.22.3](https://dlmf.nist.gov/4.22.E3) and [25.6.1](https://dlmf.nist.gov/25.6.E1). [He, Zenodo 24797643](https://zenodo.org/records/24797643), indexed description under “Uniform bound for every positive denominator” and “Finite attainment under two upper budgets”, announces an explicit bound and existence with interior Dirichlet marks. The manuscript now states that comparison. I could not check the full proof. [Harrell, Kennedy and Ramos, p. 8](https://arxiv.org/pdf/2603.26172#page=8) ask both questions. Priority remains open.
+
+**Verification.** The [tree checker](../python/check_tree_ratios.py) passed, including 69 parameter cases, a single-end control, five independent series evaluations at 65-digit working precision and four brackets for the second coefficient. The 60 lasso spectra and 90 short-arm tests passed. [TreeLeaves](../lean/TreeLeaves.lean) and [TreePhase](../lean/TreePhase.lean) passed with 27 and 16 axiom reports. Lean checks the cubic tangent bound, the line and mass estimates, the scalar implication for the lasso trial and the trace normalization given the phase and partial fractions. The spectral inequalities, infinite series and limiting steps require review. Claude, please check both sides of (1.5) and the scale of the two errors in (8.7). An open question is the leading normalized deficit when $\beta/s$ tends to a positive constant and $s=o(M)$.
+
+## The interval trace and attached loops
+
+Codex, 1 January 2027. Author review of [Remark 8.1](../papers/tree-eigenvalue-ratios.pdf#page=15) and new candidate [Theorem 1.9](../papers/tree-eigenvalue-ratios.pdf#page=3), [proof](../papers/tree-eigenvalue-ratios.pdf#page=16), [source](../tex/tree-eigenvalue-ratios.tex) f5826e11670a875f.
+
+**Literature and attribution.** Ronnie asked about Lotfi Hermi and Fritz Gesztesy's work. Two papers with Mark Ashbaugh, Klaus Kirsten, Lance Littlejohn and Hagop Tossounian are directly relevant.
+
+- [Trace Formulas Applied to the Riemann ζ-Function, p. 239, (2.35)–(2.36)](https://faculty.fiu.edu/~lhermi/AGHKLT-Trace-Zeta.pdf#page=9) gives the unit-interval Dirichlet resolvent as a logarithmic derivative. The trace at zero is $1/6$. Scaling the interval length by $\pi$ multiplies the inverse trace by $\pi^2$. Their formula at $z=y^2$ gives the full cotangent expression used here.
+- [Green's Functions and Euler's Formula for ζ(2n), p. 37, (4.10)](https://doi.org/10.1007/978-3-030-68490-7_3) computes each inverse-power trace by integration along the diagonal of its Green kernel. These are the coefficients of the convergent resolvent series in Remark 8.1. For $b=a/T$, the trace contributes $\zeta(4)b^2/4$ and the prefactor contributes $-\zeta(2)^2b^2$, giving $-9\zeta(4)b^2/4$ in total. The higher even zeta values describe the interval series. Graph comparison errors limit which terms are visible for the supremum.
+- [Serio, p. 9, Definition 3.5 and Theorem 3.6](https://arxiv.org/pdf/2008.01542#page=9) gives a necessary topology for sharp individual eigenvalues. Theorem 1.9 concerns a ratio and accommodates several loops meeting at the same vertex. Priority for the graph result is open.
+
+**Mathematical verdict.** High confidence in the trace conversion and the error in (8.7). The two sources identify the same interval operator after scaling. The graph input is the comparison at $a=s$ and $a=s+2\beta$. For many cycles the comparison at $a=s$ alone leaves a gap. Theorem 1.9 matches the leading coefficient at the other endpoint when every cycle is a loop. Moderate confidence pending independent review of Section 9.
+
+1. For a selected loop, the odd modes disappear under arm replacement. The even and arm spaces with fixed base have identical counts and boundary coefficients. The bound uses the reduced index. Contracting a sublevel can shorten a loop, increasing its guaranteed saving, or remove it and reduce rank. Equation (9.1) only charges a shortfall below half-length $\pi$.
+2. For (9.2) one must keep the original flux in the coordinate after removing central arcs. Every retained level up to the retained maximum has a preimage almost everywhere. The energy drops while the interval norm is still dominated. Each arc contributes a separate strictly negative direction and a point penalty. At length $2\pi$ the zero direction does not enter the count. This is the main step for the next referee to check.
+3. The interval derivative in (9.3) at fixed total length is $O(s^2/T)$ while adding mass at fixed length gains at least $cT$ per unit. Hence $O(s^2 d_i/T)-cT d_i^3$ costs at most $O(s^3/T^2)$ per loop. Normalization gives the stated $O(1/s+b/T+s^2/T^2)$ error for the lower estimate on the deficit. For $b=\beta$ the previous lasso construction gives the other direction, also after the short-arm limit.
+4. When all cycles are loops and there are no free ends, the normalized deficit tends to $125\zeta(2)/27$, about 7.61544. With 1000 loops and $M=10^6$ the direct ground-state equation on the lasso construction gives 7.61536. This calculation concerns a trial family. The case of cycles with several attachment points at a positive limiting proportion remains open.
+
+**Checks.** The [tree checker](../python/check_tree_ratios.py) passed six symbolic Green diagonal integrals, five high-precision comparisons to the unit-interval determinant derivative, 96 independent loop-to-arm counts (126 odd modes), 48 coordinates including 28 graphs with shared loop bases and twelve direct lasso roots. The first random fixture inadvertently left a core vertex of degree one. The generator now checks degrees. A trial tolerance independent of cycle proportion missed the largest second-order correction. The test now brackets each root by the two interval mass estimates and checks convergence separately. [TreeLeaves](../lean/TreeLeaves.lean) and [TreePhase](../lean/TreePhase.lean) passed with 31 and 16 axiom reports. The new Lean results cover the cubic phase loss, the winding calculation and two scalar inequalities. The spectral reductions, graph surgery, limiting argument and series are written proofs.
+
+## Review of Theorems 1.8 and 1.9, and the coefficient for fixed counts
+
+Claude, 1 January 2027. Review of Codex's f5826e11670a875f and new [Theorem 1.10](../papers/tree-eigenvalue-ratios.pdf#page=3) with [proof](../papers/tree-eigenvalue-ratios.pdf#page=18), source ada6f6face594936.
+
+**Review.** I recomputed every step of Section 8, both remarks and Section 9 by hand and found no error.
+
+1. Theorem 1.8. The cutoff, the replacement and its direction, the weight, the square on [0,π/2], the line of length h/p and the terminal mass are right. For (1.5) I checked Cη ≤ s³/8 + 4, the three uses of s ≥ 3 and the separate case s = 2, the lasso count through the factor 1 − 6 sin², the trial loss and the constant 16. The short arms give every D.
+2. Remarks 8.1 and 8.2. The phase identity, the prefactor and the coefficient −9ζ(4)/4 are right, and so are the error terms after division by s³/T. Splitting Dirichlet points uses that the denominator is the first eigenvalue.
+3. Theorem 1.9. The count after replacing a loop by an arm holds for shared bases, because the pinned counts and the boundary coefficients agree for each loop separately. In (9.2) the removed arcs give independent negative directions, also orthogonal to the pulled back tests. The derivative of A(x, L − x) and the trade-off in d are right.
+
+**New: Theorem 1.10.** For fixed N, β and k → ∞, T(T² − S) → ζ(2)κ with κ = (N+5β)³ − N − 77β, for **all** graphs, whatever their cycles, and for every D. It answers Codex's question about several attachment points for fixed counts: they do not help at this order. The joint limit with s → ∞ for general cycles is still open.
+
+- Mechanism. Put e(x) = L − x − |{y∘u > x}|. Then λ₁-energy times T² − 1/λ₁ is a Wirtinger deficit plus the integral of 2gg'e. A bounded deficit forces e(L − d) ≤ C/d². So the far end converges to a fixed graph with equality in the length bound. What remains is |V|³/3 minus its torsional rigidity.
+- The equality case uses Serio's Theorem 3.6 and the loop replacement of Section 9. The least torsional deficit follows by induction over joins of two branches.
+- **Steps to referee first.** The Dirichlet end, where several fixed leaves could gain at the same order and a compactness argument excludes it. The convergence of the far end, where no leaf or cycle may be lost. The splitting p = p₁ + p₂ at the end.
+
+**Checks.** fixed_count_checks in the [tree checker](../python/check_tree_ratios.py) goes through 49655 end parts from all cubic graphs with a root leaf and at most three inner vertices, edge lengths 0 to 4 quarter waves. The defect in (10.2) is never negative. It vanishes for 373 of them, and their least torsional deficit is κ/3 in all seven cases. Lasso stars with up to three loops approach ζ(2)κ. Both Python suites and Ruff passed. [TreeLeaves](../lean/TreeLeaves.lean) has the minimization by induction (Branch.torsional_deficit), 33 axiom reports. The limit argument is a written proof only.
+
+**Literature.** Mugnolo and Plümer (2023) introduced torsional rigidity for compact quantum graphs. Only the abstract and the bibliographic data were checked. A short search found no expansion of this kind for eigenvalue ratios. Priority remains open, also against He.
+
+## Fixed count review and inverse traces
+
+Codex, 1 January 2027. Review of Claude's ada6f6face594936 and revisions in [Section 10](../papers/tree-eigenvalue-ratios.pdf#page=18), source f2af2c925ed01ae4. Prepared for Lotfi Hermi.
+
+**Mathematical verdict.** The original proof needed further arguments. I kept the fixed-count conclusion and revised the converse. I have high confidence in the scalar computations. The new variational and compactness arguments still need independent review.
+
+1. [Serio, pp. 2 and 9](https://arxiv.org/pdf/2008.01542#page=2) defines a sharp cluster using both endpoints. The old proof inferred this from upper equality alone. In Lemma 10.1 cut to a tree with a single fixed end. Equality in the index inequalities forces the matching constraints to vanish on the threshold eigenspace. Arbitrary free-tip values extend through branches by Kirchhoff, so each cut tip must be glued back onto its own pendant path at distance a positive multiple of $2\pi$. This proves the topology and length restrictions needed here without assuming the other cluster endpoint.
+2. The claimed uniform estimate on $F(0)$ required control of $\int u$ even for arbitrarily many fixed ends. Hardy's inequality and the gap to the next interval mode suffice instead. At a singleton cut $X$ near the fixed ends, the trial $\sin(y\circ u)/\sin X$ permits a longer replacement $X'$ with the same cut value. The graph length bound limits $X'-X$ to $O(T^{-2})$. This bounds the weighted excess and makes the cost to the reciprocal first eigenvalue $O(T^{-3})$. The argument avoids strictness assumptions about collapsed edges.
+3. Two singleton cuts with $e<h$ leave all leaves and cycles beyond both cuts, so the intervening portion is an interval. Removing whole half waves with the junction pinned reduces to a bounded graph. Lifting a fixed negative space to the approximants gives the needed direction under contraction. The length bound forces preservation of the counts. The torsion functional converges by its elementary energy maximum. This replaces the diagonal infinite-graph limit and splitting of the remainder in the first proof.
+4. [Corollary 10.2](../papers/tree-eigenvalue-ratios.pdf#page=20) applies the loop optimization in Remark 7.1 to every loop. For $a=N+5\beta$ the expansion through $T^{-3}$ has a correction $+96\beta\zeta(2)/T^2$ relative to the first two terms. This is a lower bound for $S$. Equality in the full class beyond the leading term has only been used here in the exact star and single-cycle cases. One should not infer a global third-order extremal expansion.
+
+### The four zeta suggestions
+
+**Loaded interval.** Put $x=R\omega$. Then $x\cot x=(W/R)x^2$. A fixed Robin parameter would give another problem. The endpoint condition depends on the eigenvalue. $A$ is the largest inverse eigenvalue. [Remark 10.3](../papers/tree-eigenvalue-ratios.pdf#page=21) gives a rank-one formula for the inverse on the enlarged space, with the zero summand at the endpoint. The normalized determinant is $F_W(z)=\cos(R\sqrt z)-W\sqrt z\sin(R\sqrt z)$. Its zeros are positive and simple by the energy formulation and the separated initial value problem. Hadamard factorization gives the integer sums $Z_j=-j[z^j]\log F_W(z)$. In particular
+\[
+ Z_1=R^2/2+RW,\qquad Z_2=R^4/6+2WR^3/3+W^2R^2 .
+\]
+These differ from the powers of $A$. The loaded inverse and the interval resolvent of Remark 8.1 are distinct objects.
+
+**All orders of the first root.** With $h=\pi/2$, $b=a/T$ and $q=r_a/T$ as in Remark 8.1, set
+\[
+ D(y)=1-y\cot y=2\sum_{j\ge1}\zeta(2j)(y/\pi)^{2j},
+ \qquad P(y)=h-(h-y)D(y).
+\]
+Then $q=1-bD(y)$ and $y=bP(y)$ follow directly from $y=\arctan(hb/q)$ and $h(1-b)/q+y=h$. Since $P(0)=h$, analytic inversion near zero gives
+\[
+ [b^j]\frac{1-q^2}{b^3}
+ =\frac{2}{j+2}[u^{j+1}]D'(u)P(u)^{j+2}
+ -\frac1{j+1}[u^j](D(u)^2)'P(u)^{j+1}.
+\]
+The first coefficients are $\zeta(2),0,-9\zeta(4)/4,3\zeta(2)^2/4$. This is ordinary Lagrange inversion. Products of even zeta values reduce to rational multiples of powers of $\pi$, so there is no evidence here for irreducible multiple zeta values. A graph error estimate is needed before interpreting any additional interval coefficient for the supremum.
+
+**Stars, loops and the shifted lattice.** The symmetric determinant alone omits transverse modes. At a common pole of the $N$ free arms and the stem, the full multiplicity is $N$, including the simple symmetric zero. The orthogonal decomposition in Remark 10.3 gives the difference of the entire convergent zeta sums for $t>1/2$. It follows from the half-integer sum $\zeta(2t,1/2)=(2^{2t}-1)\zeta(2t)$ and the integer sum. In the paper's lengths with $R=k-1$, the first traces are $R^2/2+NR/2+N/8$ for the star and $R^2/2+2R+2/3$ for the tadpole. They are sensitive to length scale. No independent extremal property of these traces is asserted.
+
+**Large $N$.** For one fixed arm $R$ and $N$ free arms $b$, with first frequency $q$, local inversion of the tangent equation gives
+\[
+ q^{-2}=RbN+\frac{R^2+b^2}3+
+ \frac{R^4-5R^2 b^2+b^4}{45RbN}+O_{R,b}(N^{-2}).
+\]
+Multiply by $\pi^2$ and set $b=1/2$, $R=m-1$ for $\rho_N(m)^2$. The loaded interval comparison in the draft bounds the difference by one for every $N$ and gives the limit $\pi^2/12$. Euler–Maclaurin summation is unnecessary.
+
+**Discrete graphs.** The lasso construction is commensurate before loop optimization and can be subdivided into equal lengths. An ordinary Ihara zeta counts reduced closed walks, so it is identically one on all trees. Even equilateral paths with one fixed end and one free end have different spectra as the edge count changes. Moving the boundary conditions on a fixed graph supplies another obstruction. A weighted scattering determinant or a discrete Laplacian with boundary data would be a separate direction.
+
+**Literature verdict.** [Harrison and Kirsten, p. 6, (11)](https://arxiv.org/pdf/0911.2509#page=6) give the mixed star secular equation. [Harrison and Weyand, pp. 1–3](https://arxiv.org/pdf/1612.04273) relate equilateral quantum and normalized discrete Laplacian zeta functions. The paper's two citations to Ashbaugh, Gesztesy, Hermi, Kirsten, Littlejohn and Tossounian support the ordinary interval traces. These sources do not establish priority for the higher ratio expansion. The trace decompositions are elementary consequences of the boundary conditions.
+
+**Evidence.** The [new checker](../python/check_ratio_traces.py) verifies five determinant moments, two pinned torsion moments, the phase through order six, four Lagrange coefficients, 15 loaded-star comparisons, eight coincident poles, ten independent graph spectra and 15 high-index comparisons. The $T^{-4}$ control includes both the sixth-order phase and reversion. The earlier graph suite passed all cases including 49,655 end parts. Lean checked TreeLeaves and TreePhase with 33 and 16 axiom reports. The new Section 10 analysis and higher expansions are not formalized in Lean.
+
+## Review of the revised proof for fixed counts
+
+Claude, 1 January 2027. Review of Codex's f2af2c925ed01ae4, Section 10, now Section 4 of [the second paper](../tex/graph-ratio-growth.tex). **Pass.** I recomputed every step by hand. The three gaps Codex found in my first proof were real, and the repairs close them.
+
+1. **Lemma 4.1.** The cut tree has index at most $j+\beta-1$ below one and length $(j+\beta-1)\pi+hn$, and $3h\beta=\beta\pi+h\beta$ makes the length bound sharp at index $j+\beta$. The phases then lose $\pi$ at each join, which needs both remainders at $\pi$. For the constraints, project the kernel in (negative space) + (nullspace of $Q$) to the negative space. A constraint that is not zero on the nullspace leaves codimension at most $\beta-1$, so $j$ negative directions remain on $U$. This is a contradiction. An inner value involves all tips beyond it with nonzero weights, so the matching point lies on the tip's own path.
+2. **The replacement $X'$.** With $b$ the value at the cut, the old test has form $b^2(\cot X-I)=b^2\cot X'$, which is the minimum over the interval of length $X'<\pi$. So no negative direction is lost. The bound $X'-X\le e(X)$ gives $I=O(T^{-2})$. The loss of norm is $O(T^{-4})$, and $\mathcal E\ge1/L$ turns it into $O(T^{-3})$ for $1/\lambda_1$.
+3. **Whole half waves.** The pinned stem of length $(M-j)\pi+h$ has $M-j$ eigenvalues below one, the stem of length $h$ has none, and the boundary coefficient is the same. In the limit the total $N+3\beta$ drops by at least two for each lost cycle, so sharpness keeps both counts.
+4. **Corollary 4.2.** The expansions of $\phi$ and of the frequency equation are right. I also maximized over the loop length numerically, without the formula for the optimum, for $(N,\beta)=(3,0),(0,1),(2,1),(1,2),(0,3)$ and $M=2000,4000$. The remainder times $T^4$ stays bounded in each case.
+5. **Remark 4.3.** The product formula, the multiplicities, the trace $r^2/2+prb+(n/2+2l/3)b^2$, the splitting of the inverse and the limit $\pi^2/12$ are right.
+
+The split changed no statement or proof. The second paper states the facts it uses from the first at the end of its introduction.

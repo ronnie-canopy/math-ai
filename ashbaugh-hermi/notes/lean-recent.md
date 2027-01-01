@@ -37,8 +37,8 @@ Twenty-six files compile against the shared Mathlib, twenty-three in [lean](../l
 | [Trees and graphs](../papers/tree-eigenvalue-ratios.pdf) | [TreePhase](../lean/TreePhase.lean) | Lemma 3.1 with its poles, the phase recursion for free edges, and the bounds of Theorems 1.1 and 1.4 for free trees, mostly by Codex | The counting formula (2.2) |
 | | [TreeLeaves](../lean/TreeLeaves.lean) | The inequalities at the joins in Lemma 6.2 and the identity used along edges | The phase count and the comparison along edges |
 | | [TreeLeaves](../lean/TreeLeaves.lean) | `loop_estimate`. Inequality (7.1) for every length of the cycle | Nothing |
-| | [TreeLeaves](../lean/TreeLeaves.lean) | `length_bound`. The length bound (8.3) for Theorem 1.8 | The bound for each component, the eigenvalue count and the two counts of boundary points |
-| | [TreeLeaves](../lean/TreeLeaves.lean) | `many_conclusion`. The constant of Theorem 1.8 | (8.2) and the integrals of (8.3) and (8.4) over the levels |
+| [Graphs with cycles](../papers/graph-ratio-growth.pdf) | [TreeLeaves](../lean/TreeLeaves.lean) | `length_bound`. The length bound (2.3) for Theorem 1.1 | The bound for each component, the eigenvalue count and the two counts of boundary points |
+| | [TreeLeaves](../lean/TreeLeaves.lean) | `many_conclusion`. The constant of Theorem 1.1 | (2.2) and the integrals of (2.3) and (2.4) over the levels |
 | [Notes on trees](tree-eigenvalue-ratios.md) | [TreeLeaves](../lean/TreeLeaves.lean) | `loop_budget`, `budget_superadd`. The loop estimate (L6) and the superadditivity used in (L7) | The smallness of K and qu stated there |
 | | [TreeLeaves](../lean/TreeLeaves.lean) | `split_concave`, `balance`. Moving a leaf to a branch with fewer leaves raises the sum in [(C2)](ashbaugh-ratios.md#consecutive-indices) | The range of the phases |
 | | [TreeLeaves](../lean/TreeLeaves.lean) | The algebra of [(C3)–(C5)](ashbaugh-ratios.md#consecutive-neumann-ratios-with-distinct-nodal-cuts), by Codex | The differential equation and the bounds on the loads |

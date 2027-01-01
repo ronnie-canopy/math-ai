@@ -1,10 +1,11 @@
 """Prepared for Lotfi Hermi. Numerical controls for the lifted phase proof.
 
 Integer edge lengths allow an independent spectral computation by subdivision.
+The growth paper is tex/graph-ratio-growth.tex. The others are in tex/tree-eigenvalue-ratios.tex.
 Run python/check_tree_ratios.py from ashbaugh-hermi. No finite grid is a proof.
 """
 from functools import cache
-from itertools import pairwise
+from itertools import pairwise, permutations, product
 from math import atan, atan2, ceil, cos, floor, gcd, pi, sin, sqrt, tan
 from random import Random
 
@@ -864,10 +865,502 @@ def separator_checks():
     print(f"Separator: 80 graphs, {zero} nonnegative, {multiple} with multiple bags, lasso control")
 
 
+def interval_constant(k, mass):
+    """Optimal squared norm on length R with point mass at the free end."""
+    radius = (k-1)*pi
+    lo, hi = 0., pi/2
+    for _ in range(60):
+        mid = (lo+hi)/2
+        if cos(mid) > (mass/radius)*mid*sin(mid):
+            lo = mid
+        else:
+            hi = mid
+    return (radius/hi)**2
+
+
+def lasso_tests():
+    """Independent vertex counts on Serio's lasso trees from (1.4) of the growth paper."""
+    tests = pin_tests = 0
+    for tips in (0, 1, 3, 7):
+        for beta in (0, 1, 2, 4):
+            if tips+beta == 0:
+                continue
+            for m in (beta+1, beta+4, beta+15, beta+31):
+                # Origin fixed. Vertex 1 is the common centre, even at degree two.
+                free = list(range(2, 2+tips))
+                loops = list(range(2+tips, 2+tips+beta))
+                edges = [(0, 1)]+[(1, i) for i in free+loops]+[(i, i) for i in loops]
+                lengths = pi*np.array([m-beta]+[.5]*(tips+beta)+[2.]*beta)
+                eig = free_graph_spectrum(edges, 2+tips+beta, lengths, free, m+1)
+                assert eig[-2] < 1-1e-7 and abs(eig[-1]-1) < 2e-8
+                L = pi*(m+(tips+3*beta)/2)
+                H = pi*(tips+5*beta)/2
+                assert abs(L-lengths.sum()) < 1e-10
+                target = (2*m+tips+3*beta)**2
+                ratio = eig[-1]/eig[0]
+                lower = interval_constant(m-beta+1, H)
+                assert target-4*H**3/(3*L) <= lower+1e-7*target
+                assert lower <= ratio+1e-7*target
+                s = tips+3*beta
+                if s >= 2:
+                    assert target-ratio >= s**3/(4*sqrt(target))-1e-7*target
+                assert ratio <= target*(1+1e-7)
+                tests += 1
+                if m == beta+4:
+                    size = 2+tips+beta
+                    for pins in (2, 11):
+                        extended = edges+[(0, size+i) for i in range(pins)]
+                        prev = np.zeros_like(eig)
+                        for eps in (1e-2, 1e-4, 1e-6):
+                            trial = free_graph_spectrum(extended, size+pins,
+                                np.r_[lengths, np.full(pins, eps)], free, m+1)
+                            loss = eps+sqrt(L*eps/pins)
+                            assert loss < 1
+                            assert np.all(prev <= trial+1e-8)
+                            assert np.all(trial <= eig+1e-8)
+                            assert np.all(trial+1e-8 >= (1-loss)**2*eig)
+                            assert trial[-1]/trial[0] >= (1-loss)**2*ratio-1e-7
+                            prev = trial
+                            pin_tests += 1
+                        assert np.max(abs(prev/eig-1)) < 1e-5
+    # Recover the nonzero first correction independently from the exact
+    # one-cycle equation. Rearrange the difference of two large squares.
+    for m in (100, 500, 2000):
+        f = loop_bound(m+1)
+        defect = m*(2*m+3-f)*(2*m+3+f)
+        assert abs(defect-4*pi**2) < 100/m
+        assert defect > 30
+    print(f"{tests} lasso spectra, {pin_tests} fixed-end extensions and three high-index one-cycle corrections")
+
+
+def deficit_checks():
+    """Check both sides of (1.4) of the growth paper, including s=2 and M at or below beta."""
+    h = pi/2
+    cases = 0
+    for tips, beta in ((2, 0), (3, 0), (0, 1), (1, 1), (0, 2), (0, 9),
+                       (1000, 0), (10, 100), (1000, 500), (100000, 1000)):
+        for m in sorted({1, 2, 3, max(1, beta-1), max(1, beta), beta+1, 10, 100, 1000}):
+            s = tips+3*beta
+            T = 2*m+s
+            C = T*T-s**3/(4*T)
+            r = sqrt(C)
+            # Stable even when the correction is tiny relative to T.
+            shift = 0. if s == 2 else 3/(C-3)
+            eta = s**3/(4*T*(T+r))+shift
+            x = h*(s-eta)/r
+            assert C >= 12 and 0 < x < h
+            assert eta <= s/6
+            assert C*eta+s*C/(C-1) <= 17*s**3/40 <= h*h*(s-eta)**3/3
+            assert r*tan(x) >= h*s*C/(C-1)
+            assert rho(tips+2*beta, m+1)**2 <= C*(1+1e-10)
+            if m > beta:
+                H = h*(s+2*beta)
+                lower = interval_constant(m-beta+1, H)
+                assert T*T-lower <= 4*H**3/(3*h*T)+1e-12*T*T
+                assert lower <= C*(1+1e-12)
+            else:
+                assert T**3 <= 16*s**3
+            cases += 1
+    # A single free end has zero deficit, so s >= 2 is necessary.
+    assert abs(rho(1, 3)**2 - 25) < 1e-10
+    # In the joint limit beta=o(s), s=o(M), bound the rescaled deficit
+    # independently on both sides using interval roots.
+    for j in (10, 30, 100, 300):
+        m, s, beta = j**4, j**3, j
+        T = 2*m+s
+        A = interval_constant(m+1, h*s)
+        low = interval_constant(m-beta+1, h*(s+2*beta))
+        high = A+pi*m*h*s/(A-1)+pi**2/m
+        scale = T/s**3
+        a, b = (T*T-high)*scale, (T*T-low)*scale
+        assert 0 < a <= b
+        assert max(abs(a-pi**2/6), abs(b-pi**2/6)) < 15/j**2
+    print(f"{cases} deficit bounds, single-end control and four joint limits")
+
+
+def trace_checks():
+    """Growth paper, Remark 2.1. Compare the interval root with a sum over Dirichlet modes."""
+    import mpmath as mp
+
+    # AGHKLT (2021), (4.10). Integrate six Green kernel diagonals exactly.
+    x = sp.Symbol("x")
+    for n in range(1, 7):
+        diagonal = ((-1)**(n-1)*2**(2*n-1)*(sp.bernoulli(2*n)-sp.bernoulli(2*n, x))
+                    / sp.factorial(2*n))
+        assert sp.integrate(diagonal, (x, 0, 1))*sp.pi**(2*n) == sp.zeta(2*n)
+    with mp.workdps(65):
+        h = mp.pi/2
+
+        def root(b):
+            return mp.findroot(lambda q: h*(1-b)/q+mp.atan(h*b/q)-h,
+                               (1-b/2, mp.mpf(1)))
+
+        for b in map(mp.mpf, ("1e-6", ".02", ".2", ".6", ".9")):
+            q = root(b)
+            v = mp.atan(h*b/q)/mp.pi
+            scaled = (1-q*q)/b**3
+            trace = mp.nsum(lambda m: 1/(m**2-v**2), [1, mp.inf])
+            assert abs(2*(1+q)*(v/b)**2*trace-scaled) < mp.mpf("1e-40")
+            # Unit-interval log determinant, AGHKLT (2.35), rescaled to (0, pi).
+            unit = -mp.diff(lambda z: mp.log(mp.sin(mp.sqrt(z))/mp.sqrt(z)), (mp.pi*v)**2)
+            assert abs(mp.pi**2*unit-trace) < mp.mpf("1e-50")
+            rest = trace-mp.zeta(2)-v**2*mp.zeta(4)
+            assert 0 < rest <= 4*v**4*mp.zeta(6)/3
+            assert trace > mp.zeta(2)  # a positive shift is essential
+        # s=j^4, beta=1 so both errors are smaller than the second term.
+        target = -9*mp.zeta(4)/4
+        for j in (10, 100, 1000, 10000):
+            m, s = j**5, j**4
+            T = 2*m+s
+            b = mp.mpf(s)/T
+            A = (T*root(b))**2
+            low = (T*root(mp.mpf(s+2)/T))**2
+            high = A+mp.pi*m*h*s/(A-1)+mp.pi**2/m
+            coeffs = [((T*T-x)*T/s**3-mp.zeta(2))/b**2 for x in (high, low)]
+            assert coeffs[0] <= coeffs[1]
+            assert max(abs(c-target) for c in coeffs) < 10/j
+    print("Six exact Green traces, five resolvent identities and four second-order brackets")
+
+
+
+def interval_checks():
+    """Check the scalar bounds and the two endpoint regimes of Theorem 1.1 of the growth paper."""
+    count = 0
+    for k in (2, 3, 4, 10, 100, 10000):
+        for tips in (0, 1, 5, 100, 10**5):
+            for beta in (0, 1, 20, 1000):
+                m = k-1
+                radius = m*pi
+                mass = (tips+3*beta)*pi/2
+                A = interval_constant(k, mass)
+                cost = radius*mass/(A-1)
+                c = A + cost + pi**2/m
+                assert cost < 1
+                assert c <= 4*m**2+radius*mass+1+pi**2/m
+                assert A >= max(4*m**2, radius**2/3+radius*mass)*(1-1e-13)
+                p = 1 - pi**2/(2*c)
+                d = pi/2*(1/p - 1)
+                assert c*p*(1-p) >= (pi/2)**2*(1-1e-6)
+                assert (1+d/radius)**2*(A+radius*mass/(c-1)) <= c*(1+1e-13)
+                n = tips+2*beta
+                if n:
+                    star = rho(n, k)**2
+                    assert interval_constant(k, n*pi/2) <= star*(1+1e-13)
+                    assert star <= c*(1+1e-13)
+                    assert c <= (star+pi*radius*beta/2+cost+pi**2/m)*(1+1e-13)
+                count += 1
+    # A direct test of the weighted interval estimate on powers x^b.
+    # When b decreases to 1/2 the norm-to-energy ratio tends to pi^2.
+    h = pi/2
+    for k in (2, 3, 10):
+        radius = (k-1)*pi
+        for b in (.50001, .501, .6, 1., 1.5, 2.):
+            r = h/radius
+            norm = radius*(r**(2*b+1)/(2*b-1)+(1-r**(2*b+1))/(2*b+1))
+            energy = b*b/((2*b-1)*radius)
+            for mass in (0., h, 5*h, 200*h):
+                A = interval_constant(k, mass)
+                assert norm+mass <= (A+pi**2/(k-1))*energy
+                if k == 2 and b == .50001 and mass == 0:
+                    assert norm > A*energy  # dropping the weight cost would fail
+    print(f"{count} interval comparisons, 72 weighted trials and a negative control")
+
+
+def replacement(edges, lengths, free, k, mass, u, t):
+    """Collapse each low component of the polygonal interpolant independently.
+
+    Split each edge at its highest mesh point. Both pieces are monotone.
+    Keep the upper portions, then add one Dirichlet interval per component.
+    """
+    size = int(np.max(edges))+1
+    parent = list(range(size))
+
+    def find(i):
+        while parent[i] != i:
+            i = parent[i]
+        return i
+
+    for (i, j), row in zip(edges, u, strict=True):
+        if row.max() < t:
+            parent[find(i)] = find(j)
+    low, upper = {}, []
+    mesh = u.shape[1]-1
+    for (i, j), length, row in zip(edges, lengths, u, strict=True):
+        peak = int(row.argmax())
+        span = length
+        for node, part in ((i, row[:peak+1]), (j, row[peak:][::-1])):
+            assert np.all(np.diff(part) >= -1e-12)
+            if part[0] < t:
+                segments = low.setdefault(find(node), [])
+                for a, b in pairwise(part):
+                    if a >= t:
+                        break
+                    if b > a:
+                        slope = (b-a)*mesh/length
+                        segments.append((a, min(t, b), slope))
+                        span -= (min(t, b)-a)/slope
+                    else:
+                        span -= length/mesh
+        if row[peak] > t:
+            assert span > 0
+            upper.append((find(i), find(j), span))
+    # Compute each reciprocal flux integral by a sweep of the breakpoints.
+    def coordinate(pieces):
+        events = {}
+        for a, b, slope in pieces:
+            events[a] = events.get(a, 0.)+slope
+            events[b] = events.get(b, 0.)-slope
+        assert min(events) == 0 and max(events) == t
+        y = flux = 0.
+        for a, b in pairwise(sorted(events)):
+            flux += events[a]
+            assert flux > 0
+            y += (b-a)/flux
+        return y
+
+    y = coordinate([piece for pieces in low.values() for piece in pieces])
+    arms = [(i, size+j, coordinate(pieces)) for j, (i, pieces) in enumerate(low.items())]
+    l = len(arms)
+    sub = sum(b for _, _, b in arms)
+    top = sum(b for _, _, b in upper)
+    radius = pi*(k-1)
+    assert sub+1e-8 >= l*l*y
+    assert top+sub <= radius+mass+pi*(l-1)+1e-7
+    assert top <= radius+mass-y+max(0., pi/2-y)**2/y+1e-7
+    graph = upper+arms
+    # Keep only original surviving free tips. Newly attached ends are fixed.
+    surviving = [i for i in free if i not in low and find(i) == i]
+    spectrum = free_graph_spectrum([(i, j) for i, j, _ in graph], size+l,
+                                   np.array([b for _, _, b in graph]), surviving, k)
+    assert spectrum[-1] >= 1-2e-6
+    return l
+
+
+def spectral_coordinate(edges, size, length, free, w):
+    """Compute the flux coordinate from the ground-state vertex values."""
+    form = np.zeros((size, size))
+    for (i, j), angle in zip(edges, w*length, strict=True):
+        form[i, i] += 1/tan(angle)
+        form[j, j] += 1/tan(angle)
+        form[i, j] -= 1/sin(angle)
+        form[j, i] -= 1/sin(angle)
+    keep = [0, 1, 2]+free
+    values = np.zeros(size)
+    roots, modes = np.linalg.eigh(form[np.ix_(keep, keep)])
+    assert abs(roots[0]) < 1e-7
+    values[keep] = abs(modes[:, 0])
+    assert np.linalg.norm((form@values)[keep]) < 1e-7
+    left, right = values[np.array(edges)].T
+    mesh = 256
+    angle = w*length[:, None]
+    grid = np.linspace(0, 1, mesh+1)*angle
+    u = (left[:, None]*np.sin(angle-grid)+right[:, None]*np.sin(grid))/np.sin(angle)
+    # For the polygonal interpolant the flux is constant between sample heights.
+    levels, idx = np.unique(u, return_inverse=True)
+    slope = abs(np.diff(u))*mesh/length[:, None]
+    lo = np.minimum(idx[:, :-1], idx[:, 1:])
+    hi = np.maximum(idx[:, :-1], idx[:, 1:])
+    flux = np.zeros_like(levels)
+    np.add.at(flux, lo, slope)
+    np.add.at(flux, hi, -slope)
+    flux = np.cumsum(flux)[:-1]
+    assert min(flux) > 0
+    y = np.r_[0, np.cumsum(np.diff(levels)/flux)]
+    return u, levels, y
+
+
+def loop_density_checks():
+    """Test loop-to-arm counts, coordinate loss, and growing cycle density."""
+    import mpmath as mp
+
+    rng = np.random.default_rng(715)
+    arcs = odd = shared = 0
+    for j in range(48):
+        fixed, tips, b = 1+j % 4, 2+j % 3, 1+j % 5
+        size = 3+fixed+tips
+        free = list(range(3+fixed, size))
+        edges = [(0, 1), (1, 2)]+[(i % 3, i+3) for i in range(fixed+tips)]
+        # A cycle through three distinct vertices tests the partial count b.
+        if j % 2:
+            edges.append((2, 0))
+        bases = rng.integers(0, 3, b).tolist()
+        shared += int(len(set(bases)) < b)
+        edges.extend((i, i) for i in bases)
+        length = rng.uniform(.3, 1.7, len(edges))
+        length[-b:] *= rng.uniform(1., 8., b)
+        k = 6+j % 10
+        freq = np.sqrt(free_graph_spectrum(edges, size, length, free, k))
+        length *= freq[-1]
+        w = freq[0]/freq[-1]
+        assert np.all(np.bincount(np.array(edges).ravel())[:3] >= 2)
+        mass = pi*(tips+3*(b+j % 2))/2
+        half = length[-b:]/2
+        d = np.maximum(0., pi-half)
+        loss = sum(2*x-loop_phase(x) for x in d)
+        assert loss >= sum(d**3)/64-1e-10
+        assert length.sum()+loss <= pi*(k+fixed-2)+mass+1e-7
+        assert spectral_coordinate(edges, size, length, free, w)[-1][-1] <= (
+            pi*(k-1-b)+2*pi+4*sum(d)+1e-4)
+        arcs += int(np.sum(d < pi/4))
+        arms = edges[:-b]+[(i, size+n) for n, i in enumerate(bases)]
+        for t in (.57, .94):
+            moved = length.copy()
+            moved[-b:] = [loop_phase(t*x)/t for x in half]
+            altered = free_graph_spectrum(arms, size+b, moved, free+list(range(size, size+b)), k)
+            modes = sum(floor(t*x/pi) for x in half)
+            odd += modes
+            assert np.sum(freq < t*freq[-1]) == modes+np.sum(altered < t*t)
+    assert arcs and odd and shared
+    print(f"96 loop-to-arm counts ({odd} odd modes), 48 coordinates, {shared} shared bases")
+
+    # Solve the ground-state equation on the extremizing family directly.
+    with mp.workdps(55):
+        h = mp.pi/2
+        for n0, b0 in ((0, 1), (1, 1), (3, 1), (4, 0)):
+            previous = mp.inf
+            for j in (10, 100, 1000):
+                n, beta, m = n0*j, b0*j, j*j
+                s = n+3*beta
+                T = 2*m+s
+
+                def secular(q):
+                    x = h*q/T
+                    phase = x+mp.atan(2*mp.tan(2*x))
+                    return mp.cot(2*(m-beta)*x)-n*mp.tan(x)-beta*mp.tan(phase)
+
+                root = mp.findroot(secular, (1, 1+mp.mpf(1)/j))
+                assert 1 < root < mp.mpf(T)/(2*(m-beta))
+                gap = (1-1/root**2)*(mp.mpf(T)/s)**3
+                expected = mp.zeta(2)*(1+mp.mpf(2)*beta/s)**3
+                # Bound the exact family by two interval masses. The load
+                # divided by frequency increases up to the first pole.
+                stem = 2*h*(m-beta)
+                H = h*(n+5*beta)
+                a = mp.findroot(lambda r: stem/r+mp.atan(H/r)-h, T)
+                t = h/a
+                mass = a*(n*mp.tan(t)+beta*mp.tan(t+mp.atan(2*mp.tan(2*t))))
+                assert a**2 <= (T/root)**2 <= a**2+stem*(mass-H)
+                error = abs(gap/expected-1)
+                assert error < previous
+                previous = error
+            assert previous < mp.mpf("0.00003")
+    print("12 direct lasso roots at four limiting cycle proportions")
+
+
+
+def rooted_cubic_graphs(free, rank):
+    """Connected cubic multigraphs with one root leaf and the given numbers of free leaves and cycles, up to
+    isomorphism, as (root vertex, vertices of the free leaves, inner edges)."""
+    size = 2*(rank-1)+free+1
+    found = set()
+
+    def label(root, tips, inner):
+        return min((q[root], tuple(sorted(q[v] for v in tips)),
+                    tuple(sorted(tuple(sorted((q[a], q[b]))) for a, b in inner)))
+                   for q in permutations(range(size)))
+
+    def extend(half, root, tips, inner):
+        if not half:
+            reached = {0}
+            for _ in range(size):
+                reached |= {v for e in inner if set(e) & reached for v in e}
+            if root is not None and len(tips) == free and len(reached) == size:
+                found.add(label(root, tips, inner))
+            return
+        v, rest = half[0], half[1:]
+        if root is None:
+            extend(rest, v, tips, inner)
+        if len(tips) < free:
+            extend(rest, root, (*tips, v), inner)
+        for w in set(rest):
+            i = rest.index(w)
+            extend(rest[:i]+rest[i+1:], root, tips, (*inner, (v, w)))
+
+    extend([v for v in range(size) for _ in range(3)], None, (), ())
+    return sorted(found)
+
+
+def end_part(edges, t):
+    """Phase at the root 0 at frequency t, total length and torsional rigidity J. Lengths in quarter waves.
+    Edges of length zero are contracted."""
+    parent = list(range(1+max(max(e[:2]) for e in edges)))
+
+    def top(v):
+        while parent[v] != v:
+            v = parent[v]
+        return v
+
+    for a, b, length in edges:
+        if not length:
+            parent[max(top(a), top(b))] = min(top(a), top(b))
+    kept = [(top(a), top(b), length) for a, b, length in edges if length]
+    index = {v: i for i, v in enumerate(sorted({v for e in kept for v in e[:2]}))}
+    form, laplace = np.zeros((2, len(index), len(index)))
+    load, modes, rigidity, total = np.zeros(len(index)), 0, 0, 0
+    for a, b, length in kept:
+        i, j, angle = index[a], index[b], t*length*pi/2
+        modes += floor(angle/pi)
+        for matrix, diagonal, mixed in ((form, 1/tan(angle), -1/sin(angle)), (laplace, 1/length, -1/length)):
+            matrix[i, i] += diagonal
+            matrix[j, j] += diagonal
+            matrix[i, j] += mixed
+            matrix[j, i] += mixed
+        load[[i, j]] += length/2 if i != j else 0
+        load[i] += length if i == j else 0
+        rigidity += length**3/12
+        total += length
+    inner = form[1:, 1:]
+    modes += int((np.linalg.eigvalsh(inner) < 0).sum())
+    flux = form[0, 0]-form[0, 1:]@np.linalg.solve(inner, form[1:, 0])
+    rigidity += load[1:]@np.linalg.solve(laplace[1:, 1:], load[1:])
+    return 2*modes+atan2(1, flux)*2/pi, total, rigidity
+
+
+def fixed_count_checks():
+    """Growth paper, Theorem 1.3: the defect in the length bound and 3K over all end parts of a small size, and the lasso roots."""
+    graphs = sharp = 0
+    for free, rank in ((2, 0), (3, 0), (4, 0), (0, 1), (1, 1), (2, 1), (0, 2)):
+        kappa = (free+5*rank)**3-free-77*rank
+        least = None
+        for root, tips, inner in rooted_cubic_graphs(free, rank):
+            size = 2+max((root, *tips, *(v for e in inner for v in e)))
+            ends = [(v+1, size+i) for i, v in enumerate(tips)]
+            links = [(a+1, b+1) for a, b in inner]+ends
+            for lengths in product(range(5), repeat=len(links)):
+                edges = [(0, root+1, 1)]+[(a, b, x) for (a, b), x in zip(links, lengths, strict=True)]
+                phase_end, total, rigidity = end_part(edges, 1-1e-5)
+                defect = phase_end-total-2+free+3*rank
+                assert defect > -1e-3
+                graphs += 1
+                if defect < 0.05:
+                    sharp += 1
+                    value = total**3-3*rigidity
+                    assert value > kappa-1e-6
+                    least = value if least is None else min(least, value)
+        assert abs(least-kappa) < 1e-6
+    for free, rank in ((2, 0), (0, 1), (1, 1), (0, 2), (1, 2), (0, 3)):
+        kappa = (free+5*rank)**3-free-77*rank
+        errors = []
+        for m in (100, 400):
+            t = 2*m+free+3*rank
+
+            def residual(q, m=m, free=free, rank=rank):
+                end = atan(2*tan(pi*q))+pi*q/2
+                return cos(pi*(m-rank)*q)/sin(pi*(m-rank)*q)-free*tan(pi*q/2)-rank*tan(end)
+
+            low, high = 0.9/t, 1.1/t
+            for _ in range(60):
+                middle = (low+high)/2
+                low, high = (middle, high) if residual(middle) > 0 else (low, middle)
+            errors.append(abs(t*(t*t-1/low**2)*6/pi**2-kappa)/kappa)
+        assert errors[1] < errors[0]/3 and errors[1] < 0.02
+    print(f"{graphs} end parts, {sharp} of them sharp, least torsional deficits and 12 lasso roots as in Theorem 1.3 of the growth paper")
+
+
 def many_leaf_checks():
-    """Test (L1) and the level cutoff (L3) by independent vertex interpolation."""
+    """Check Theorem 1.1 of the growth paper, including the cutoff and the replacement spectra."""
     rng = np.random.default_rng(514)
-    tails = 0
+    tails = multiple = 0
     for trial in range(36):
         beta, k = trial % 3, 2+(trial//3) % 4
         edges = [(0, 1), (1, 2)]+[(0, 2), (1, 1)][:beta]
@@ -882,43 +1375,27 @@ def many_leaf_checks():
         length *= freq[-1]
         w = freq[0]/freq[-1]
         cap = pi*(k-1)
-        assert w**-2 <= cap*pi*(tips/2+k-1+2*beta)+40*pi**2*k*np.log(2)+1
-        form = np.zeros((size, size))
-        for (i, j), angle in zip(edges, w*length, strict=True):
-            form[i, i] += 1/tan(angle)
-            form[j, j] += 1/tan(angle)
-            form[i, j] -= 1/sin(angle)
-            form[j, i] -= 1/sin(angle)
-        keep = [0, 1, 2]+free
-        values = np.zeros(size)
-        roots, modes = np.linalg.eigh(form[np.ix_(keep, keep)])
-        assert abs(roots[0]) < 1e-7
-        values[keep] = abs(modes[:, 0])
-        assert np.linalg.norm((form@values)[keep]) < 1e-7
-        left, right = values[np.array(edges)].T
-        mesh = 256
-        angle = w*length[:, None]
-        grid = np.linspace(0, 1, mesh+1)*angle
-        u = (left[:, None]*np.sin(angle-grid)+right[:, None]*np.sin(grid))/np.sin(angle)
-        # For the polygonal interpolant the flux is constant between sample heights.
-        levels, idx = np.unique(u, return_inverse=True)
-        slope = abs(np.diff(u))*mesh/length[:, None]
-        lo = np.minimum(idx[:, :-1], idx[:, 1:])
-        hi = np.maximum(idx[:, :-1], idx[:, 1:])
-        flux = np.zeros_like(levels)
-        np.add.at(flux, lo, slope)
-        np.add.at(flux, hi, -slope)
-        flux = np.cumsum(flux)[:-1]
-        assert min(flux) > 0
-        y = np.r_[0, np.cumsum(np.diff(levels)/flux)]
+        s = tips+3*beta
+        T = 2*(k-1)+s
+        assert T*T-w**-2 >= s**3/(4*T)-1e-8
+        mass = pi*s/2
+        A = interval_constant(k, mass)
+        assert w**-2 <= A + cap*mass/(A-1) + (pi**2/(k-1) if fixed > 1 else 0)
+        u, levels, y = spectral_coordinate(edges, size, length, free, w)
+        mesh = u.shape[1]-1
         assert y[-1] <= k*pi+1e-4
         a = np.interp(cap, y, levels)
+        for frac in (.11, .41, .73, .94):
+            count = replacement(edges, length, free, k, mass, u, frac*a)
+            assert 1 <= count <= fixed
+            multiple += int(count > 1)
         v, z = np.minimum(u, a), np.maximum(u-a, 0)
         step = length[:, None]/mesh
         assert a*a <= cap*np.sum(np.diff(v)**2/step)+2e-4
         assert np.sum(step*((z[:, 1:]+z[:, :-1])/2)**2) <= np.sum(np.diff(z)**2/step)+2e-4
         tails += int(a < levels[-1]-1e-5)
-    assert tails > 0
+    assert tails > 0 and multiple > 0
+    print(f"144 replacement spectra ({multiple} disconnected sublevels)")
     for k in range(2, 10):
         for n in (10000, 1000000):
             main_term = pi**2*(k-1)*n/2
@@ -966,6 +1443,12 @@ def main():
     distributed_checks()
     neumann_star_checks()
     separator_checks()
+    interval_checks()
+    deficit_checks()
+    trace_checks()
+    loop_density_checks()
+    fixed_count_checks()
+    lasso_tests()
     many_leaf_checks()
     cluster_checks()
     distinct_cut_checks()
