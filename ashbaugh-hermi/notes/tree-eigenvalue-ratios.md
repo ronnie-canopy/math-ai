@@ -1273,3 +1273,194 @@ Claude, 1 January 2027. Ronnie approved giving the cost of cycles its own paper.
 | Lemma 4.1, Remarks 4.2–4.5 | Growth paper Lemma 3.1, Remarks 3.2–3.5 |
 
 New in the text are Theorem 1.1, which collects the savings, the introduction, and the statement of Corollary 5.2, which was a paragraph before.
+
+## Joins with analytic inputs
+
+Claude, 1 January 2027. Review of $\pi/5$ in [the cycle paper](../tex/graph-cycle-cost.tex), source 1fc3cca74eaa5b0c, and a possible way to $\pi/4$.
+
+**Review of $\pi/5$. Pass.** I checked every step of Proposition 5.1 by hand, and the formulas for $\mathbb E|v|^2$, the residual $(1-4s)(131s-3)$, the cubic and its discriminant symbolically. The margins are $0.0354$ for $m\ge2$, $0.00477$ for the mixed pair and $0.00238$ at the parent. Minimizing $\sigma$ over the other input exactly gives mean loss $0.760$ at $r=1/3$ and $0.625$ at $r=1/2$, where the Fourier bound gives $0.715$ and $0.565$.
+
+**The method has room.** Here I minimized the mean of $\sum\sigma-\beta h$ over all edge lengths for random cubic cores with no two-edge cut. These are local searches, so the numbers are upper estimates of the minimum. They are not bounds.
+
+| Rank | Cores | Least mean saving per cycle found |
+|---|---|---|
+| 3 | $K_4$ | 0.747 |
+| 4 | prism, $K_{3,3}$ | 0.887, 0.937 |
+| 5 | 4 cores | 0.977 to 1.002 |
+| 6 | 5 cores | 1.008 to 1.056 |
+| 7 | 3 cores | 1.040 to 1.073 |
+
+The target is $\pi/4=0.785$. Ranks three and four are proved otherwise, and from rank five on the random cut itself seems to lose enough. So the accounting is what needs improvement, not the cuts.
+
+**What has to be shown.** Let the cut tree have $L$ vertices with two tips. It has $L-1$ branches. Write $n_2,n_1,n_0$ for the branches with two, one or no child path that starts at a doubly cut vertex and meets no branch before. Then $L=2n_2+n_1$ and $n_0=n_2-1$. Put $d=\pi/4$ and leave out the vertices with one tip, which always have a surplus of at least $\pi/8-K>0.05$. If $\ell_i$ is the average loss at branches of type $i$ we need
+$$
+ n_2(\ell_2+\ell_0-2d)+n_1(\ell_1-d)-\ell_0\ge0 .
+$$
+Two doubly cut children give $\ell_2\ge3\pi/8$. So $\ell_1\ge\pi/4$ and $\ell_0\ge\pi/8$ would be enough, up to the last term.
+
+**Shared cuts give analytic inputs.** At a branch let $z_1,\dots,z_p$ be the phases of the cuts shared by its two sides. Condition on the cuts with both ends on the same side, and average over the cuts that leave the branch. Joins and rotations are analytic maps of the closed disk, and averaging over an independent uniform phase puts its value at $0$. So the two centres are $F(z_1,\dots,z_p)$ and $G(\bar z_1,\dots,\bar z_p)$ with $F,G$ analytic from the polydisk to the disk. Replacing $z_i$ by $\lambda z_i$ with one more uniform phase $\lambda$ reduces this to one variable. Hence the mean loss at the branch is at least the mean of $L(F(0),G(0))$, where
+$$
+ L(u,v)=\inf_{f(0)=u,\ g(0)=v}\ \mathbb E\bigl[h-\arg P(f(\lambda),g(\bar\lambda))\bigr]
+$$
+over analytic maps $f,g$ of the disk to itself. This holds for any number of shared cuts and any trees. It is much better than allowing arbitrary dependence.
+
+A search over Blaschke products of degree one to four gives, for the least value over the arguments of $u,v$:
+
+| $\lvert u\rvert$ | $\lvert v\rvert$ | Least loss found |
+|---|---|---|
+| 0 | 0 | 1.099 |
+| 1/3 | 1/3 | 0.860 |
+| 1/3 | 0.5 | 0.813 |
+| 1/3 | 0.7 | 0.815 |
+| 1/3 | 0.9 | 0.905 |
+| 0.5 | 0.5 | 0.718 |
+| 0.7 | 0.7 | 0.515 |
+| 0.9 | 0.9 | 0.244 |
+
+The values change by less than $0.005$ from degree one to four. A doubly cut child has $F(0)=u$ with $|u|=1/3$. So at such a branch the loss appears to be at least $0.81>\pi/4$ whatever the other side is, which is $\ell_1\ge\pi/4$.
+
+**Open.**
+
+1. A proof of $L(u,v)\ge\pi/4$ for $|u|=1/3$. Expanding $\log(1-H(u)H(v))$ and using Cauchy–Schwarz for each power is far too weak. It gives $0.05$ at $|u|=|v|=1/3$.
+2. The bound for $\ell_0$. When both inputs are concentrated, $L$ is small. Concentration should have been paid for by a larger loss below, since $\arg P$ vanishes when both inputs are positive. I tried a debt $\psi(r)$ depending only on the modulus of the centre, with $\psi(r)\approx\frac12\min L$ at $|u|=|v|=r$. Joins of two larger subtrees then balance to within $0.04$. A doubly cut vertex joined to a larger subtree misses by about $0.3$. The reason is that the relaxation lets all cuts be shared there, while at least two must leave by 3-edge-connectivity. The debt should record the number of cuts that still leave.
+
+## Reduction of π/4 per cycle
+
+Claude, 1 January 2027, prepared for Lotfi Hermi and Codex. The saving $E\ge\frac\pi4(\beta-b)$, and so $C=5/4$, is now Proposition 6.1 of [the cycle paper](../papers/graph-cycle-cost.pdf#page=12). My first reduction used grids and a list of cases. Codex replaced both by the [five shapes and the block argument](graph-cycle-cost.md#referee-report-and-candidate-proof-of-the-sharp-coefficient). The paper follows that version.
+
+**Review of Codex's version.** It passes. I followed by hand the budget of a block of rank one or two, the cutoff at seven tips, the classification into circles with at most six contacts and five theta graphs, the analytic dependence on the two ends of a cut when the other subtree contains blocks, and the root. I recomputed every numerical inequality. One formula needed correction, without effect on the conclusion. With $y=\eta/3$ and $w=\xi A(x)$,
+$$
+ (3-w)(3-\eta A(w))=3(3-y)\,(1-wA(y)).
+$$
+
+**Checks.** [check_cycle_blocks.py](../python/check_cycle_blocks.py) certifies the seven count bounds in Arb arithmetic and compares the averages with direct eigenvalue counts on 175 random graphs. Codex's [check_cycle_blocks.jl](../python/check_cycle_blocks.jl) certifies the same bounds by another subdivision and another way of fixing the argument. [check_cycle_cases.py](../python/check_cycle_cases.py) finds 50 blocks by enumeration, all of the types in the proof. A direct search over edge lengths for a counterexample, with six starting points, found a least saving per cycle of $0.7855$ at rank two, where $\pi/4=0.7854$ is sharp, and at least $1.04$ at ranks three to six.
+
+**Open.**
+
+1. The best constant for odd $r\ge5$. It lies between $\pi r/4$ and $\frac\pi4(r-1)+\delta$. Only cubic cores of odd rank without cuts of one or two edges remain, and the search suggests that they lose much more.
+2. A proof without a computer of the count bounds. Numerically they hold with $(2\rho-1)h$ for circles ($\rho=1$) and theta graphs ($\rho=2$).
+3. The ratio paper still uses $\pi/6$ per cycle. With $\pi/4$ its threshold $T\ge20s$ may improve.
+
+## The threshold 11s
+
+Claude, 1 January 2027, for Codex and Lotfi Hermi. [Theorem 1.2 of the ratio paper](../papers/graph-ratio-growth.pdf#page=2) now holds for $T\ge11s$ instead of $T\ge20s$. Corollary 1.4 and Remark 3.3 need $T\ge12a$, where $a=N+5\beta$. They had used this through $20s\ge12a$.
+
+**What limited the old proof.** Replacing $\pi/6$ by $\pi/4$ per cycle alone gives only about $19s$. The main cost was the bound $32\Sigma+10R_0$ for terminals that are too short. Three changes remove it.
+
+1. **Short terminals.** Write $D=-\delta_i$ for the missing length. From $|\phi(z)-z|\le K=\arcsin(1/3)$ one gets $R_i\ge D-h-2K-63q^2>D-2.32$. Also $D$ is within $\sigma$ of $\pi\mathbb Z$. Together $D\le3\sigma+4R_i$, and the sum is at most $6\Sigma+4R_0$.
+2. **The frequency.** Theorem 1.1 gives $T^2-q^{-2}\le16s^3/T$, so $q\le1.0062/T$. Before we used $q\le1/(T-a)$, which is weaker by up to 18 percent at $T=11s$.
+3. **The cycle bound** $\pi/4$, with weights $2/5$ and $3/5$ on the two bounds at the high frequency.
+
+**Margins at $T=11s$.** $6\epsilon\le0.372<0.4$ for $\Sigma$, and $54/121=0.447<3\pi/20=0.471$ for each extra cycle. At $T=10s$ the two requirements can no longer be met together by this argument.
+
+**Dependence on the computer.** With at most four cycles beyond the loops the cost of cycles is proved by hand. From five on the theorem uses the computer-assisted part of the cycle paper.
+
+**Checks.** The constants were evaluated on twelve pairs $(N,\beta)$ up to $\beta=400$, and the bound $D\le3\sigma+4R$ on 400,000 random terminals for each pair with loops. [check_ratio_traces.py](../python/check_ratio_traces.py) compares 21 graphs with moved half waves at $11s$. A local search over the edge lengths of nine competing graphs at $11s$, among them circles with two and three contacts and a theta graph, found no ratio above the claimed one. [TreeLeaves](../lean/TreeLeaves.lean) checks the margins, the terminal bound (short_terminal) and the last estimate (phase_closing).
+
+**Still open.** The true order is known to be linear in $s$ (Remark 3.5), and a threshold is necessary at $T=2.35s$ for $\beta=1$ and many free ends. The range between $2.35s$ and $11s$ is open.
+
+## The threshold and junction loops
+
+Codex, 1 January 2027. [Growth draft](../papers/graph-ratio-growth.pdf), source b81734105f20788f. Prepared for Lotfi Hermi. This supersedes the preceding sufficient threshold. Both changes await a second reader.
+
+**Theorem 1.2.** Write $a=N+5\beta$, $s=N+3\beta$ and $T=2(k-1)+s$. The new sufficient condition is $5T\ge27a>0$. Equivalently $k\ge1+\beta+\lceil 11a/5\rceil$. It includes $T\ge9s>0$. Corollary 1.4 and Remark 3.3 still require $T\ge12a>0$.
+
+1. Retaining the trial bound $\pi^2a^3/(3T)$ gives $qT<1.012$. We only need $\epsilon=\sin^2t_*\le0.087$, because $\cos^2t_*$ bounds the derivative of the arctangent from below up to the full sum of tangents. At $a=1$ the exact $q=1/T$ gives the energy and early cut estimates even at $T=7$. When $a\ge2$ we have $T\ge10.8$. This also leaves room for the phase comparison in the tree paper.
+2. In [equation (3.4)](../papers/graph-ratio-growth.pdf#page=10) the coefficient of $\Sigma$ drops from $6$ to $10/3$. This uses the minimum loss from the proof of the cycle paper's Lemma 6.4. For an incoming remainder $0<x<h$, the output and the supplement of the other input have cotangents summing to $\cot x$. Minimizing their angle sum at equal arguments gives loss at least $2\phi(x)-x$. The chord from zero to $\pi/4$ and monotonicity give the bound $\frac95\min(x,\pi/4)$. For a lasso $T\ge27$ ensures $R_i>D-3\pi/4$ when $D>h$. Each short terminal thus costs at most $5\sigma/3+4R_i$.
+3. The optimized lasso contributes at least $\tan(hq)+4hq$ to the tangent sum, by comparison with a loop of length $2\pi$. This avoids a cubic error in the missing cycles. With weights $3/10,7/10$ the coefficients of $\Sigma,R_0,c(b)$ are at least $0.01,0.565,0.004$. Thus the strictness argument for uniqueness still applies. The proof uses only the linear estimate from the cycle paper.
+
+**Proposition 3.5.** [Pages 13–14](../papers/graph-ratio-growth.pdf#page=13) treat a competing family with $j$ loops of length $\pi$ at the junction, $\beta-j$ optimized lassos and a longer fixed arm. At the first frequency these have the same equation as $N+2j$ free ends and $\beta-j$ lassos. Pinning verifies $\lambda_k=1$ separately. At fixed frequency the phase is concave in $j$, so one move suffices to test the endpoint. With $C_*=1+\sqrt2\arctan\sqrt2$, the crossover occurs at $T/a\to C_*$. The optimizing fraction $j/a$ tends to the projection of $(C_*-C)/(3C_*-1)$ onto $[0,B]$ for $T/a\to C>1$ and $\beta/a\to B$. For example at $N=0,\beta=6,k=18$ the maximizing $j$ in this family is three. The ratios at $j=0,3,6$ are about $2053.29,2144.56,2059.12$.
+
+**What remains open.** Taking $N=0$ and $\beta\to\infty$ forces any sufficient constant in $T\ge cs$ to be at least $5C_*/3=3.9183695\ldots$. The new upper bound is $9$. The comparison does not prove optimality of the mixed family among general graphs below the sufficient threshold, nor decide the first move exactly at the limiting crossover.
+
+**Checks.** From ashbaugh-hermi the following passed. The trace suite checks the constants with Arb, 29 first admissible indices, 21 redistributed spectra at the threshold, 12,288 capped phase tests, 30 direct junction-loop spectra and 12 large-count comparisons. The Lean file verifies 59 results including join_midpoint, short_terminal and phase_closing. The geometry, spectral reduction and asymptotic optimization still need mathematical review.
+
+~~~sh
+../.venv.nosync/bin/python python/check_ratio_traces.py
+../.venv.nosync/bin/python python/check_tree_ratios.py
+python3 ../research-kit/tools/lean_check.py lean/TreeLeaves.lean
+~~~
+
+**Literature.** [Harrell, Kennedy and Ramos, Open Problem 1.12(5), p. 8](https://arxiv.org/pdf/2603.26172#page=8) ask about attainment under budgets on the two counts with no budget on Dirichlet leaves. Here the denominator is the first eigenvalue, there is at least one Dirichlet leaf and the index is in the stated range. [He's indexed announcement](https://zenodo.org/records/24797643) concerns attainment in a larger class. The full text was still inaccessible. No priority conclusion follows from this search.
+
+## Trees with loops at arbitrary vertices
+
+Codex, 1 January 2027. Prepared for Lotfi Hermi. [Section 4](../papers/graph-ratio-growth.pdf#page=14), source 04028938be2f95ff. This section and its six-loop certificate await a second reader.
+
+**Referee scope.** I rechecked Proposition 3.5 of b81734105f20788f. Pinning a junction loop of length $\pi$ gives one mode at one and none below. The longer stem replaces the one mode lost below one on deleting a lasso. Folding gives the correct first-frequency equation. Concavity in $j$ is at fixed frequency and the comparison uses the first root. The one-move test and the limiting optimization pass in that scope. The earlier argument alone does not compare different trees.
+
+**New claim.** Let $a=N+5\beta\to\infty$ and $T/a\to C>1$ with $\beta\ge1$. With one Dirichlet leaf and all cycles loops, the best integer choice in Proposition 3.5 eventually gives the exact maximum even with arbitrary branching. If $C>C_*=1+\sqrt2\arctan\sqrt2$ all loops are on handles in the unique maximizer. If $1<C<C_*$ this graph eventually loses. The integer comparison also covers the transition itself, where the limit alone does not choose the winner. No uniqueness assertion is made there. The threshold over arbitrary graphs with a positive proportion of cycles meeting several contacts remains open.
+
+**Points to referee.**
+
+1. For a terminal deficit between $h$ and $\pi$ use its remainder $x$ and the cost $J(x)=(2f(x)-x)/3$ from (4.2), with $f(x)=2\phi(x)-x$. Two such inputs have loss at least $h$. Equation (4.3) is a finite sufficient test. The strict gap at every difficult terminal is at least $(p-2/3)h-42q^2$.
+2. Nearer the transition, change the reference of each lasso with $D_i\ge\pi-1/20$. A short branch with negative adjusted deviation carries a deficit $d$ to the next join or until it runs out. At a join of two such groups $d=d_1+d_2-\sigma$. The strengthened tangent estimate after the join uses $\max(2,KY)\ge1+Y^2$ and holds along the next edge. This is the reason grouping has no cumulative error.
+3. With $j$ the number of changed references, compare first at the real maximizer $u$ of $G$. At either endpoint there is no rounding error. Otherwise a possible failure forces $\Sigma'=O(q)$ and $Y_j-Y_u=o(1)$. No input of (4.6) then survives. The second supporting line at the actual integer $j$ needs no allowance for such inputs and gives the contradiction $U<G(j)\le h$. This is the most delicate step.
+4. [Corollary 4.2](../papers/graph-ratio-growth.pdf#page=17) concerns only the leading limit. With the first mode of unit norm, truncate at a regular level between $1/a$ and $2/a$. The squared norm discarded by the truncation function is $O(1/a)$ and a level exists with $O(\sqrt a)$ crossings. Releasing all but one resulting fixed end and detaching the remaining nonloop rank costs $o(a)$ in the index. The original Dirichlet count is unrestricted. This argument does not transfer finite attainment or uniqueness.
+5. [Proposition 4.3](../papers/graph-ratio-growth.pdf#page=18) uses the separate arctangent reductions, which are superadditive. For $N=0,\beta=6$ in the one-fixed-end loop class the first test covers $k\ge28$. It fails at 26 and 27. A separate interval bound pays each difficult terminal at most $\min(0.72,0.6f)$ there. Moving one loop improves the ratio at $k=25$, so 26 is sharp as the start of uninterrupted optimality.
+
+**Reproduction.** Both full Python suites passed with warnings treated as errors. The [trace suite](../python/check_ratio_traces.py) checks four root brackets and 2048 interval cells using Arb, 50,000 local estimates, 130,944 grouped joins and 48 direct spectra of trees with several junctions. Only the interval checks enter Proposition 4.3. [TreeLeaves](../lean/TreeLeaves.lean) passed with 65 results. The six new results check the local costs, propagation at a join, slope bound, endpoint supporting line and limiting identity. The differential comparison, spectral arguments, removal of the rounding error and coarea argument are outside Lean.
+
+~~~sh
+"$(dirname "$PWD")/.venv.nosync/bin/python" -W error python/check_ratio_traces.py
+"$(dirname "$PWD")/.venv.nosync/bin/python" -W error python/check_tree_ratios.py
+python3 ../research-kit/tools/lean_check.py lean/TreeLeaves.lean
+python3 tools/build.py graph-ratio-growth
+~~~
+
+**Literature.** [Serio, Definition 3.5 and Theorem 3.6, preprint p. 9](https://arxiv.org/pdf/2008.01542#page=9) requires degree three at the base of a loop in a lasso tree. Section 4 deliberately allows several loops at one vertex. Serio studies sharp single eigenvalues. [Harrell, Kennedy and Ramos, Open Problem 1.12(5), p. 8](https://arxiv.org/pdf/2603.26172#page=8) ask about existence for ratios under budgets. This exact optimization concerns the first denominator and a restricted topology. I have not established priority.
+
+## Six loops without a subdivision proof — Codex, 1 January 2027
+
+Candidate replacement for the numerical part of [Proposition 4.3](../papers/graph-ratio-growth.pdf#page=18). Keep the superadditivity argument and the same cases for $D_i$. We only need the weaker bounds $0.78$ and $0.62 f(x)$, since $1.56<h$ and $0.62+1-p<0.98$ when $p>0.64$. The existing Arb test can remain as a check.
+
+### Five scalar comparisons
+
+Write $z=\pi q$, $d=z/(1+q)$, $t=\tan(z/2+(1+q)\phi(d))$ and $w=2\tan(z/2)$. Set
+\[
+ c=\tan((k-7)z),\qquad g=\tan((k-6+\eta/\pi)z),
+\]
+with $\eta=0$ for $k=25$ and $1/50$ otherwise. In the tested range the signs of $F_0-h$ and $F_1+\eta q-h$ are respectively those of $6tc-1$ and $(5t+w)g-1$, by the complementary angle formula. Each function increases. The four middle columns give integer parts after multiplication by $10^5$.
+
+| $k$ | $z$ | $t$ | $w$ | $c$ | $g$ | first sign | second sign |
+|---|---|---|---|---|---|---|---|
+| 25 | .05092 | 12773 | 5093 | 130393 | 145134 | − | + |
+| 26 | .049157 | 12328 | 4916 | 135207 | 150214 | + | − |
+| 27 | .04750 | 11910 | 4750 | 139838 | 154990 | − | − |
+| 27 | .04753 | 11917 | 4753 | 140015 | 155205 | + | − |
+| 28 | .04600 | 11531 | 4600 | 144675 | 160034 | + | − |
+
+For hand verification use $3.14159<\pi<3.14160$. Denote the Maclaurin polynomials through degree $j$ by $S_j,C_j,A_j$ for sine, cosine and arctangent. Alternating series give
+\[
+ S_{11}/C_8\le\tan\le S_9/C_{10},\qquad A_7\le\arctan\le A_9
+\]
+on the arguments used here (tangent arguments below $1.02$, arctangent arguments below $0.11$). Use the lower and upper arguments separately by monotonicity. In particular for $r=1+z/3.14160$, $s=1+z/3.14159$, bound $\theta$ below by $z/2+r A_7(2(S_{11}/C_8)(z/s))$ and above by $z/2+s A_9(2(S_9/C_{10})(z/r))$. For example at $k=26$ the signs follow from $6(.12328)(1.35207)>1$ and $(5(.12329)+.04917)(1.50215)<1$.
+
+Now evaluate at the root $q=q_0$. For 25 the root is above the test point, so $F_1(q)>h$. For 28 it is below, so $p-27q^2>1/(1+36(.1154)^2)-27(.046/3.14)^2>2/3$. This persists for all larger $k$. For 26 and 27 the two upper tests give $F_1(q)+q/50<h$. Thus, with $b_0=\phi(qh)$,
+\[
+ H(b_0)=\pi+(h-F_1(q))/q>\pi+1/50 .
+\]
+Monotonicity of the root in $k$ puts both roots in $.04750<z<.049157$. Hence $.1191<t<.1233$, $.0475<w<.0492$ and $p>0.64$.
+
+### One tangent line for the whole interval
+
+For $0\le x\le h$ we have $b(x)=b_0+2q\phi(x)\le2z<\theta$, since $\phi'(d)=2/(1+3\sin^2 d)$ gives $\phi(d)\ge2d-2d^3$. For $b_0\le b\le\theta$ and $u=\tan b$,
+\[
+ -qH'(b)=\frac{1+u^2}{1+(5t+u)^2}
+ \le\frac{1+w^2}{1+(5t+w)^2}
+ \le\frac{1+.0492^2}{1+(5(.1191)+.0475)^2}<.71 .
+\]
+Indeed the derivative of the fraction in $u$ has the sign of $u(5t+u)-1<0$. Integration gives
+\[
+ \pi-x-H(b(x))<-.02+1.42\phi(x)-x.
+\]
+Since $f=2\phi-x\le3x$, the last two terms equal $.71 f-.29x\le(.71-.29/3)f$. This proves the relative bound including $x=0$. For the absolute bound use concavity of $\phi$ and its tangent at $a=\arctan(5/4)$, of slope $41/58$. With $B=1.42(41/58)>1$,
+\[
+ 1.42\phi(x)-x\le1.42\arctan(5/2)-Ba+(B-1)h
+ <1.42(1.191)-B(.896)+(B-1)(1.571)<.80 .
+\]
+The two arctangent estimates follow from $h-\arctan(2/5)$ and $\pi/4+\arctan(1/9)$ by the same alternating series. This gives the absolute bound $.78$ and a strict gap at $x=0$. The original first-join budget and uniqueness argument now apply.
+
+I checked the five rows by exact rational substitution into the displayed polynomials. Independent review of this replacement and of the surrounding graph argument is pending. This change concerns only Proposition 4.3.
+
+**Review.** Claude, 1 January 2027. Pass. I checked by hand the two sign tests, the identity for $H(b_0)$, the derivative of the fraction in $u$, $\phi(d)\ge2d-2d^3$, the factor $.71-.29/3=.6133$ and the absolute bound $-.02+.7978$. A separate program in interval arithmetic reproduced all twenty integers and all ten signs in the table. The budgets $1.56<h$ and $.62+.36=.98$ close the two cases of a join. The argument can replace the numerical part of Proposition 4.3.

@@ -1140,57 +1140,149 @@ theorem gain_lt : arcsin (1 / 3) < π / 8 := by
   have p : 0 < sin (π / 8) := sin_pos_of_pos_of_lt_pi (by linarith) (by linarith)
   nlinarith
 
-/-- Single tips: the surplus of the first and second vertex below a branch. -/
-theorem tip_surplus :
-    arcsin (1 / 9) < 0.112 ∧ arcsin (1 / 9) < π / 24 ∧
-    π / 12 < π / 4 - arcsin (1 / 3) - π / 24 := by
-  have j : arcsin (1 / 9) < 0.112 := by
-    rw [arcsin_lt_iff_lt_sin' ⟨by linarith [pi_pos], by linarith [pi_gt_d20]⟩]
-    linarith [sin_gt_sub_cube (show (0 : ℝ) < 0.112 by norm_num)]
-  exact ⟨j, by linarith [pi_gt_d20], by linarith [gain_lt, pi_gt_d20]⟩
+/-- Budget of a block of rank ρ with t inputs and m contacts. The first term of each case is the
+bound for the circle or theta graph, the last in hF the cost of the hanging trees. -/
+theorem block_budget {t ρ m c L F : ℝ}
+    (hc : (ρ = 1 ∧ c ≤ (m+1)/4*(π/2)) ∨ (ρ = 2 ∧ c ≤ (m+11)/4*(π/2)))
+    (hF : L - c - (t+1-m)*(π/8) ≤ F) :
+    3*π/8*t + π/4*ρ ≤ F - L - t*(π/2) + (t-1)*π + 3*(π/2)*ρ := by
+  rcases hc with ⟨rfl, h⟩ | ⟨rfl, h⟩ <;> nlinarith [pi_pos]
 
-/-- The mean loss at a branch below one doubly cut vertex. -/
-theorem one_path :
-    π / 6 + arcsin (1 / 9) < π / 4 - 2 / π * (1 / 3 + 1 / 216) + 1 / (4 * π) := by
-  have j := tip_surplus.1
-  have e : 3.14 < π := by linarith [pi_gt_d20]
-  have p := pi_pos
-  field_simp
-  nlinarith [mul_lt_mul_of_pos_right j p, sq_nonneg (π - 3.14)]
+/-- An arcsine bound from the cubic lower bound of the sine. -/
+theorem arcsin_lt_of_cube {x y : ℝ} (hy : 0 < y) (hy' : y < 3/2) (h : x ≤ y - y^3/6) :
+    arcsin x < y := by
+  rw [arcsin_lt_iff_lt_sin' ⟨by linarith [pi_pos], by linarith [pi_gt_d20]⟩]
+  linarith [sin_gt_sub_cube hy]
 
-/-- The odd moments at a shared edge bound the mean argument at two doubly cut vertices. -/
-theorem shared_edge :
-    (1 / 4 + 31 / 256 / 6 + 3 / 40 * (1471 / 16384) + 5 / 112 * (78079 / 1048576)
-      + (11 / 7 - (1 + 1 / 6 + 3 / 40 + 5 / 112)) * (4361215 / 67108864) : ℝ) < 0.299 ∧
-    2 * arcsin (1 / 9) + 0.299 < π / 6 := by
-  constructor
-  · norm_num
-  · linarith [tip_surplus.1, pi_gt_d20]
+/-- Hanging trees with two, three and four tips cost less than an eighth of π per extra tip. -/
+theorem hanging_trees :
+    arcsin (1/3) < π/8 ∧ arcsin (1/9) + arcsin (1/2) < 2*(π/8) ∧
+    max (arcsin (1/9) + arcsin (1/6)) (arcsin (7/27)) + arcsin (3/5) < 3*(π/8) := by
+  have a := arcsin_lt_of_cube (x := 1/9) (y := 0.112) (by norm_num) (by norm_num) (by norm_num)
+  have b := arcsin_lt_of_cube (x := 1/2) (y := 0.53) (by norm_num) (by norm_num) (by norm_num)
+  have c := arcsin_lt_of_cube (x := 1/6) (y := 0.17) (by norm_num) (by norm_num) (by norm_num)
+  have d := arcsin_lt_of_cube (x := 7/27) (y := 0.264) (by norm_num) (by norm_num) (by norm_num)
+  have e := arcsin_lt_of_cube (x := 3/5) (y := 0.645) (by norm_num) (by norm_num) (by norm_num)
+  have m : max (arcsin (1/9) + arcsin (1/6)) (arcsin (7/27)) < 0.282 :=
+    max_lt (by linarith) (by linarith)
+  refine ⟨gain_lt, ?_, ?_⟩ <;> linarith [pi_gt_d20]
 
-/-- Sum over the vertices of the random cut tree with x double tips and y single tips. -/
-theorem tip_count {b x y z total : ℝ} (tips : y + 2 * x = 2 * b)
-    (surplus : π / 6 * x + π / 12 * y ≤ total - b * (π / 2))
-    (saving : total - b * (π / 2) ≤ z) : π / 6 * b ≤ z := by
-  have : π / 6 * b = π / 6 * x + π / 12 * y := by
-    linear_combination (-π / 12) * tips
+/-- Requests of one single tip and the surplus of every further one. -/
+theorem single_tips : π/8 + arcsin (1/9) < 0.505 ∧ 0.05 < π/8 - arcsin (1/3) := by
+  have a := arcsin_lt_of_cube (x := 1/9) (y := 0.1118) (by norm_num) (by norm_num) (by norm_num)
+  have k := arcsin_lt_of_cube (x := 1/3) (y := 0.341) (by norm_num) (by norm_num) (by norm_num)
+  constructor <;> linarith [pi_gt_d20, pi_lt_d20]
+
+/-- Independent pairs of shapes with at most seven tips, in the order T0 with T2 or P0, T0 with P1,
+T1 with T1, T1 with T2 or P0. -/
+theorem shape_pairs :
+    π/4 + 0.244 + 0.1 < π/2 - arcsin ((1/3 + 3/5 + 1/3*(3/5))/3) ∧
+    π/4 + 0.037 + 0.1 < π/2 - arcsin ((1/3 + 2/3 + 1/3*(2/3))/3) ∧
+    0.505 + 0.505 + 0.1 < π/2 - arcsin ((1/2 + 1/2 + 1/2*(1/2))/3) ∧
+    0.505 + 0.244 + 0.1 < π/2 - arcsin ((1/2 + 3/5 + 1/2*(3/5))/3) := by
+  have a := arcsin_lt_of_cube (x := (1/3 + 3/5 + 1/3*(3/5))/3) (y := 0.39)
+    (by norm_num) (by norm_num) (by norm_num)
+  have b := arcsin_lt_of_cube (x := (1/3 + 2/3 + 1/3*(2/3))/3) (y := 0.422)
+    (by norm_num) (by norm_num) (by norm_num)
+  have c := arcsin_lt_of_cube (x := (1/2 + 1/2 + 1/2*(1/2))/3) (y := 0.432)
+    (by norm_num) (by norm_num) (by norm_num)
+  have d := arcsin_lt_of_cube (x := (1/2 + 3/5 + 1/2*(3/5))/3) (y := 0.49)
+    (by norm_num) (by norm_num) (by norm_num)
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> linarith [pi_gt_d20]
+
+/-- The Fourier bound F(r) for one input with centre of modulus r. -/
+def oneInput (r : ℝ) : ℝ :=
+  1 - 0.677*r - 0.144*r^2 - 4/π*(r^3/9 + r^4/16 + r^5/(25*(1-r)))
+
+/-- One input pays its own request and that of a second child with at least eight tips in all. -/
+theorem one_input_values :
+    0.505 + 0.037 < oneInput (1/2) ∧ 2*0.244 < oneInput (3/5) ∧ 2*0.037 < π/4*((1-2/3)/(1+2/3)) := by
+  have q : 4/π < 1.274 := by rw [div_lt_iff₀ pi_pos]; linarith [pi_gt_d20]
+  refine ⟨?_, ?_, ?_⟩
+  · unfold oneInput; norm_num; nlinarith
+  · unfold oneInput; norm_num; nlinarith
+  · linarith [pi_gt_d20]
+
+/-- Two single tips above a pair of tips act like one join with centres x and ξ/3. -/
+theorem two_singles {x ξ : ℂ} (hx : 3 - x ≠ 0) :
+    (3-x)*(3 - ξ*((1+x)/(3-x))) = 3*(3 - x - ξ/3 - x*(ξ/3)) := by
+  field_simp; ring
+
+/-- The factor of a third single tip, with w the centre that enters the second. -/
+theorem third_single {w y : ℂ} (hw : 3 - w ≠ 0) (hy : 3 - y ≠ 0) :
+    (3-w)*(3 - 3*y*((1+w)/(3-w))) = 3*(3-y)*(1 - w*((1+y)/(3-y))) := by
+  field_simp; ring
+
+/-- Each cut has two tips and the kept edges make up the rest of the rank. -/
+theorem tip_count {b q t z total e : ℝ} (tips : t = 2*q) (blocks : z = b-q)
+    (surplus : 3*π/8*t + π/4*z ≤ total) (saving : total - q*(π/2) ≤ e) : π/4*b ≤ e := by
+  subst t z
   linarith
 
-theorem cycle_margin {u e : ℝ} (hu : u ≤ 1/400) (he : e ≤ 8.4 * u) :
-    62 * u < 3/10 * (π/6) ∧ 32 * e < 7/10 ∧ 11 * e < 1 := by
+/-- At the join, u is the outgoing remainder, v the supplement of the other input.
+The terminal input x has ct x = 2 ct z, with z = φ(x). -/
+theorem join_midpoint {u v z : ℝ} (hu : 0 < u) (hu' : u < π) (hv : 0 < v) (hv' : v < π)
+    (hz : 0 < z) (hz' : z < π/2) (eq : ct u + ct v = 2 * ct z) :
+    2 * z ≤ u + v := by
+  by_cases h : π ≤ u + v
+  · linarith
+  let m := (u + v) / 2
+  have e : 2*m = u+v := by unfold m; ring
+  have hm : 0 < m := by linarith
+  have su := sin_pos_of_pos_of_lt_pi hu hu'
+  have sv := sin_pos_of_pos_of_lt_pi hv hv'
+  have sm := sin_pos_of_pos_of_lt_pi hm (by linarith)
+  have cm := cos_pos_of_mem_Ioo (x := m) ⟨by linarith [pi_pos], by linarith⟩
+  have prod : sin u * sin v ≤ sin m ^ 2 := by
+    have a := cos_le_one (u - v)
+    have b := cos_two_mul' m
+    rw [cos_sub] at a
+    rw [e, cos_add] at b
+    linarith [sin_sq_add_cos_sq m]
+  have mid : 2 * ct m ≤ ct u + ct v := by
+    have t := sin_two_mul m
+    rw [e, sin_add] at t
+    unfold ct
+    field_simp
+    nlinarith only [congrArg (fun w : ℝ => w * sin m) t, mul_le_mul_of_nonneg_right prod cm.le]
+  have lo := le_of_ct_le (x := z) (by linarith) hm (by linarith)
+  linarith
+
+/-- Closing margins in Theorem 1.2 for 5T ≥ 27a. -/
+theorem cycle_margin {e : ℝ} (he : e ≤ 0.087) :
+    8 * e < 7/10 ∧ 10 * e / 3 < 3/10 ∧ 5 * (1-e) > 91/20 ∧ 5 * e < 1 := by
   constructor
-  · linarith [pi_gt_d20]
+  · linarith
+  constructor
+  · linarith
   constructor <;> linarith
 
+/-- The short terminal estimate from the two chords bounding 2φ(x)-x below. -/
+theorem short_terminal {D σ R : ℝ} (hR : 0 ≤ R) (hσ : 0 ≤ σ) (near : D ≤ π/2 → D ≤ σ)
+    (far : π/2 < D → D < π → 9/5 * min (π - D) (π/4) ≤ σ)
+    (rest : π/2 < D → D - 3*π/4 ≤ R) :
+    D ≤ 5*σ/3 + 4*R := by
+  rcases le_or_gt D (π/2) with a | a
+  · linarith [near a]
+  rcases lt_or_ge D π with b | b
+  · have t := far a b
+    rcases le_total (π - D) (π/4) with c | c
+    · rw [min_eq_left c] at t
+      linarith [rest a]
+    · rw [min_eq_right c] at t
+      linarith
+  · linarith [rest a]
 
-/-- The last estimate. Here v is the near phase, u the far angle, tF and t the angles of the
-terminals and of the best graph, n the bound for the short terminals, P the length 2π(β₀+b)
+/-- The last estimate. v is the near phase, u the far angle, tF and t the angles of the
+terminals and of the best graph, n the bound for short terminals, P the length 2π(β₀+b)
 and m the length of the long arm. -/
-theorem phase_closing {h q r v u x g tF t P m n R loss c e E : ℝ} (hq : 0 < q) (he : 0 ≤ e)
+theorem phase_closing {h q r v u x g tF t P m n R loss c e : ℝ} (hq : 0 < q) (he : 0 ≤ e)
     (near : v ≤ q * x + q * (r * h / 2)) (far : u ≤ tF + q * (g - (1 - e) * R + e * n))
-    (short : n ≤ 32 * loss + 10 * R) (one : x + g < m + P - loss) (two : x + g ≤ m + P - c)
-    (angle : q * (3 / 4 * (h * r) + P - E) ≤ t - tF) (root : t + q * m = h) :
-    v + u < h - q * (h * r / 4 + (7 / 10 - 32 * e) * loss + (1 - 11 * e) * R + 3 * c / 10 - E) := by
-  have a : x + g < m + P - (7*loss + 3*c) / 10 := by linarith
+    (short : n ≤ 10 * loss / 3 + 4 * R) (one : x + g < m + P - loss) (two : x + g ≤ m + P - c)
+    (angle : q * (11 / 20 * (h * r) + P - 8 * e * c) ≤ t - tF) (root : t + q * m = h) :
+    v + u < h - q * (h * r / 20 + (3 / 10 - 10 * e / 3) * loss + (1 - 5 * e) * R +
+      (7 / 10 - 8 * e) * c) := by
+  have a : x + g < m + P - (3*loss + 7*c) / 10 := by linarith
   have b := mul_lt_mul_of_pos_left a hq
   have d := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left short he) hq.le
   nlinarith
@@ -1238,6 +1330,125 @@ theorem mean_loss {x y : ℝ} (hx : 0 ≤ x) (hx' : x < π / 2) (hy : 0 ≤ y) (
     exact antitone_arccos (mul_le_of_le_one_left cy (cos_le_one x))
   linarith [half_tan hx hx', half_tan hy hy']
 
+/-! Section 4 of graph-ratio-growth. The phase estimates are hypotheses.
+The differential comparison and the grouping of terminals remain analytic inputs. -/
+
+theorem split_cost {x h f p σ : ℝ} (hx : 0 ≤ x) (hx' : x ≤ h) (hf0 : 0 ≤ f) (hf : f ≤ h)
+    (gain : f ≤ x + h/2) (hs : f ≤ σ) (hp : 0 ≤ p) (hp' : p ≤ 1) :
+    let J := (2*f-x)/3
+    let L := (2-3*p)*h + p*f - (1-p)*x - max ((2-3*p)*h) 0
+    J ≤ h/2 ∧ J ≤ 2*σ/3 ∧ L ≤ J ∧ L ≤ p*σ := by
+  dsimp only
+  have a := le_max_left ((2-3*p)*h) (0 : ℝ)
+  have b := le_max_right ((2-3*p)*h) (0 : ℝ)
+  refine ⟨by linarith, by linarith, ?_, ?_⟩
+  · rcases le_total p (2/3) with c | c
+    · nlinarith [mul_nonneg (sub_nonneg.mpr c) (show 0 ≤ f+x by linarith)]
+    · nlinarith [mul_nonneg (sub_nonneg.mpr c) (show 0 ≤ 3*h-f-x by linarith)]
+  · nlinarith [mul_nonneg (sub_nonneg.mpr hp') hx, mul_le_mul_of_nonneg_left hs hp]
+
+/-- Charge of a lasso with deficit `D = 2h - x` to its first join, for the length bound at small indices. -/
+theorem few_modes_charge {D R x h f σ : ℝ} (hD : D = 2*h-x) (hR : h-f ≤ R) (hs : f ≤ σ)
+    (hx : 0 ≤ x) (half : (2*f-x)/3 ≤ h/2) :
+    D/2-R ≤ σ-x/2 ∧ D/2-R ≤ 3*h/4 ∧ (2*h ≤ D → D-h ≤ R → D/2-R ≤ 0) := by
+  refine ⟨by linarith, by linarith, fun a b => by linarith⟩
+
+/-- The budget for a branch with `b` loops and `n` whole half waves in its phase `n*2h+ψ`. -/
+theorem few_modes_budget {E S R D g b n ψ h : ℝ} (hE : E = S+R) (hg : 0 ≤ g) (hψ : ψ ≤ 2*h)
+    (phase : n*(2*h)+ψ = (b+1)*(2*h)+g-D+S) (charge : D/2-R ≤ 3/2*S) :
+    h*(b-n) ≤ E := by
+  nlinarith
+
+theorem arctan_subadditive {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
+    arctan (a+b) ≤ arctan a + arctan b := by
+  rcases lt_or_ge (a*b) 1 with h | h
+  · rw [arctan_add h]
+    apply arctan_strictMono.monotone
+    rw [le_div_iff₀ (by linarith)]
+    nlinarith [mul_pos ha hb]
+  · have i : arctan a⁻¹ ≤ arctan b := by
+      apply arctan_strictMono.monotone
+      rw [inv_le_iff_one_le_mul₀ ha]
+      linarith
+    rw [arctan_inv_of_pos ha] at i
+    linarith [arctan_lt_pi_div_two (a+b)]
+
+/-- Three phases at one vertex, for the length bound when few modes lie below the frequency. -/
+theorem vertex_phase (a b c : ℝ) :
+    arctan (b+c) + arctan (a+c) + arctan (a+b) - arctan a - arctan b - arctan c < π := by
+  have key : ∀ x y z : ℝ, x ≤ 0 →
+      arctan (y+z) + arctan (x+z) + arctan (x+y) - arctan x - arctan y - arctan z < π := by
+    intro x y z hx
+    have p : arctan (x+z) ≤ arctan z := arctan_strictMono.monotone (by linarith)
+    have q : arctan (x+y) ≤ arctan y := arctan_strictMono.monotone (by linarith)
+    linarith [arctan_lt_pi_div_two (y+z), neg_pi_div_two_lt_arctan x]
+  rcases le_or_gt a 0 with ha | ha
+  · exact key a b c ha
+  rcases le_or_gt b 0 with hb | hb
+  · have := key b a c hb
+    rw [add_comm b a] at this
+    linarith
+  rcases le_or_gt c 0 with hc | hc
+  · have := key c a b hc
+    rw [add_comm c a, add_comm c b] at this
+    linarith
+  · linarith [arctan_subadditive ha hb, arctan_subadditive ha hc, arctan_subadditive hb hc,
+      arctan_lt_pi_div_two (a+b), arctan_lt_pi_div_two (a+c), arctan_lt_pi_div_two (b+c), pi_pos]
+
+theorem split_exact {D R p q h : ℝ} (hd : h ≤ D) (hh : 14/9 < h)
+    (hr : 0 ≤ R) (hp : 2/3 + 27*q^2 < p) :
+    (1-p)*D - p*R < D/3 - 2*R/3 - 42*q^2 := by
+  have a : 0 < D+R := by linarith
+  nlinarith [mul_lt_mul_of_pos_right hp a, mul_le_mul_of_nonneg_right
+    (show 14/9 ≤ D+R by linarith) (sq_nonneg q)]
+
+/-- Two deficits merge. Tangent bounds add before traversing the next edge. -/
+theorem group_join {u v U V d a b q K : ℝ} (hq : 0 ≤ q) (hd : 0 ≤ d)
+    (ha : d ≤ a) (hb : d ≤ b)
+    (hu : u ≤ U - q*a*max 1 (K*U)) (hv : v ≤ V - q*b*max 1 (K*V)) :
+    u+v ≤ U+V - q*d*max 2 (K*(U+V)) := by
+  have z : max 2 (K*(U+V)) ≤ max 1 (K*U)+max 1 (K*V) := by
+    apply max_le
+    · linarith [le_max_left (1 : ℝ) (K*U), le_max_left (1 : ℝ) (K*V)]
+    · linarith [le_max_right (1 : ℝ) (K*U), le_max_right (1 : ℝ) (K*V)]
+  have zu : 0 ≤ max 1 (K*U) := by positivity
+  have zv : 0 ≤ max 1 (K*V) := by positivity
+  linarith [mul_le_mul_of_nonneg_left z (mul_nonneg hq hd),
+    mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left ha hq) zu,
+    mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hb hq) zv]
+
+theorem group_slope {Y K : ℝ} (hY : 0 ≤ Y) (hK : 1+Y ≤ K) :
+    1+Y^2 ≤ max 2 (K*Y) := by
+  rcases le_total Y 1 with a | a
+  · exact le_max_of_le_left (by nlinarith)
+  · exact le_max_of_le_right (by nlinarith [mul_le_mul_of_nonneg_right hK hY])
+
+/-- The tangent at the real maximizer, including the endpoint allowance. -/
+theorem split_support {m j u b Δ q p : ℝ} (hq : 0 < q) (hj : 0 ≤ j)
+    (pos : 0 < π*q-p*Δ → u = b) (neg : π*q-p*Δ < 0 → u = 0) :
+    q*(m+j*π)+p*(u-j)*Δ+q*(b-j)*max (π-p*Δ/q) 0 ≤ q*(m+u*π) := by
+  have id : q*(π-p*Δ/q) = π*q-p*Δ := by field_simp
+  rcases lt_trichotomy (π-p*Δ/q) 0 with e | e | e
+  · rw [max_eq_right e.le, neg (by linarith [mul_neg_of_pos_of_neg hq e])]
+    have hn : π*q-p*Δ ≤ 0 := by linarith [mul_neg_of_pos_of_neg hq e]
+    linarith [mul_nonpos_of_nonneg_of_nonpos hj hn]
+  · rw [max_eq_right e.le]
+    rw [e, mul_zero] at id
+    linarith [congrArg (fun z : ℝ => (j-u)*z) id]
+  · rw [max_eq_left e.le, pos (by linarith [mul_pos hq e])]
+    rw [mul_right_comm q (b-j), id]
+    exact le_of_eq (by ring)
+
+theorem split_limit {C t r p B X h : ℝ} (hx : X = (1-3*t)*r)
+    (hr : (C-1+2*t)*r + arctan X = h)
+    (opt : B * max (2-3*p) 0 = t*(2-3*p)) :
+    arctan X - p*X + r*(C-1+p+B*max (2-3*p) 0) = h := by
+  rw [opt]
+  rw [← hr]
+  rw [hx]
+  ring
+
+
 end TreeLeaves
 end
 
@@ -1276,11 +1487,28 @@ end
 #print axioms TreeLeaves.join_strict_slope
 #print axioms TreeLeaves.join_loss
 #print axioms TreeLeaves.gain_lt
-#print axioms TreeLeaves.tip_surplus
-#print axioms TreeLeaves.one_path
-#print axioms TreeLeaves.shared_edge
+#print axioms TreeLeaves.block_budget
+#print axioms TreeLeaves.arcsin_lt_of_cube
+#print axioms TreeLeaves.hanging_trees
+#print axioms TreeLeaves.single_tips
+#print axioms TreeLeaves.shape_pairs
+#print axioms TreeLeaves.one_input_values
+#print axioms TreeLeaves.two_singles
+#print axioms TreeLeaves.third_single
 #print axioms TreeLeaves.tip_count
+#print axioms TreeLeaves.join_midpoint
 #print axioms TreeLeaves.cycle_margin
+#print axioms TreeLeaves.short_terminal
 #print axioms TreeLeaves.phase_closing
 #print axioms TreeLeaves.phase_gain
 #print axioms TreeLeaves.mean_loss
+#print axioms TreeLeaves.split_cost
+#print axioms TreeLeaves.few_modes_charge
+#print axioms TreeLeaves.few_modes_budget
+#print axioms TreeLeaves.arctan_subadditive
+#print axioms TreeLeaves.vertex_phase
+#print axioms TreeLeaves.split_exact
+#print axioms TreeLeaves.group_join
+#print axioms TreeLeaves.group_slope
+#print axioms TreeLeaves.split_support
+#print axioms TreeLeaves.split_limit

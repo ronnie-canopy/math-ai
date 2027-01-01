@@ -15,7 +15,7 @@
 \date{Draft of 1 January 2027, prepared for Lotfi Hermi}
 \begin{document}
 \begin{abstract}
-A metric graph with $D\ge1$ Dirichlet leaves, $N$ Neumann leaves and $\beta$ independent cycles has total length at most $\pi(k-2+D+N/2+3\beta/2)/\sqrt{\lambda_k}$, by a theorem of Berkolaiko, Kennedy, Kurasov and Mugnolo. Loops, which meet the rest of the graph at a single point, can attain this bound. We show that other cycles cannot, and measure what they lose at $\lambda_k=1$. One, two, three and four of them lose at least $\arcsin(7/9)$, $\pi/2$, $\pi/2+\arcsin(7/9)$ and $\pi$, and these values are sharp. Any number $r$ of them loses at least $\pi r/6$. So on graphs without loops the best factor of $\beta$ in the bound is between $5/4$ and $4/3$ instead of $3/2$. Reflecting the edge lengths gives the same gains in the lower bound for $\lambda_k$. For the linear bound we cut the cycles at random phases.
+A metric graph with $D\ge1$ Dirichlet leaves, $N$ Neumann leaves and $\beta$ independent cycles has total length at most $\pi(k-2+D+N/2+3\beta/2)/\sqrt{\lambda_k}$, by a theorem of Berkolaiko, Kennedy, Kurasov and Mugnolo. Loops, which meet the rest of the graph at a single point, can attain this bound. We show that other cycles cannot, and measure what they lose at $\lambda_k=1$. If there are $r$ independent cycles beyond the loops, the sharp total loss is $\pi/2$ for each pair plus $\arcsin(7/9)$ if $r$ is odd. On graphs without loops the optimal coefficient of $\beta$ is therefore $5/4$. Reflecting the edge lengths gives the same gains in the lower bound for $\lambda_k$. For large $r$ we cut the cycles at random phases and keep a few short ones. This part uses interval arithmetic.
 \end{abstract}
 \maketitle
 
@@ -29,25 +29,23 @@ Each free end allows one more quarter wave and each cycle three.
 Which cycles use all three? A \emph{loop}, a circle that meets the rest of the graph at just one point, can do so. The odd waves on it vanish at this point and do not notice the rest of the graph, while the even ones see only a folded string. Serio~\cite{Serio} builds graphs with loops that attain the bound. If a cycle meets the rest at two points or more, a wave on it has to fit at all of them at once, and this costs length. We ask how much. Let $b$ be the number of loops and $r=\beta-b$. We write $h=\pi/2$ and $\delta=\arcsin(7/9)$, which is $0.567$ quarter waves.
 
 \begin{theorem}\label{main}
-Let $D\ge1$ and $k\ge1$.
-\begin{enumerate}
-\item[(i)] $E\ge\delta$, $h$, $h+\delta$ and $\pi$ if $r=1$, $2$, $3$ and $r\ge4$ respectively. These bounds are sharp for $r=1,2,3,4$.
-\item[(ii)] $E\ge\pi r/6$ for every $r$.
-\end{enumerate}
-\end{theorem}
-The number $7/9$ comes from the reflection of waves. A wave that arrives at a Kirchhoff vertex of degree three is reflected with amplitude $-1/3$, and $\delta=\pi/2-2\arcsin(1/3)$ has one such term for each of the two contacts, see Section~\ref{sec:four}. Two cycles together lose less than twice as much as one. The sharp examples for two cycles have three parallel edges, and examples for more cycles hang several such pieces on a common vertex. This suggests the question whether
+Let $D\ge1$ and $k\ge1$. If $r=\beta-b=2q+p$ with $p\in\{0,1\}$, then
 \begin{equation}\label{quarter}
- E\ge\tfrac h2\,r
+ E\ge qh+p\delta=\tfrac{\pi}4r+p(\delta-\tfrac\pi4).
 \end{equation}
-is always true. By Theorem~\ref{main} it holds for $r\le4$. Numerical searches with up to five linked cycles and on periodic chains found no counterexample.
+For each $r$ equality is possible.
+\end{theorem}
+The proof is computer-assisted for $r\ge5$. At the first four ranks the savings are $\delta,h,h+\delta,\pi$.
 
-In \cite[Remark~4.10(b)]{BKKM} the authors discuss whether the factor $3/2$ of $\beta$ in their bound can approach $1$ for large $\beta$. On graphs without loops the best factor is between $5/4$ and $4/3$ by Corollary~\ref{coefficient}, and \eqref{quarter} would give $5/4$.
+The number $7/9$ comes from the reflection of waves. A wave that arrives at a Kirchhoff vertex of degree three is reflected with amplitude $-1/3$, and $\delta=\pi/2-2\arcsin(1/3)$ has one such term for each of the two contacts, see Section~\ref{sec:four}. Two cycles together lose less than twice as much as one. The sharp examples for two cycles have three parallel edges, and examples for more cycles hang several such pieces on a common vertex. The theorem says that no arrangement improves on pairing the cycles, even when they share edges. The odd ranks require an extra $\delta-\pi/4=0.105724\ldots$ over the linear estimate.
+
+In \cite[Remark~4.10(b)]{BKKM} the authors discuss whether the factor $3/2$ of $\beta$ in their bound can approach $1$ for large $\beta$. On graphs without loops the best factor that holds for all $k$ is $5/4$ by Corollary~\ref{coefficient}.
 
 There is a lower bound for $\lambda_k$ of the same kind, \cite[Theorem~4.7]{BKKM}. Replace each edge length $x$ by $2\pi j-x$ with an integer $j$. This exchanges the two bounds, and every saving in one of them is a saving in the other, see Corollary~\ref{reflect}.
 
-\emph{Method.} On a tree the eigenvalues are counted by a phase that runs from the leaves to a root, and length is lost only where two branches join. One or two cycles are treated by following the phase around a circle, once their attached trees are replaced by point interactions. Savings add when a graph is cut at a bridge or at two edges. This leaves cubic graphs that are still connected after the removal of any two edges. There is one of rank three and there are two of rank four. For these we delete an edge and estimate traces of two by two matrices. For (ii) we cut all cycles at random phases. Each cut makes two new ends and costs a quarter wave. At a join with one random incoming phase the mean loss is at least $h-\arcsin(1/3)$, more than the half of a quarter wave that one end has to pay.
+\emph{Method.} On a tree the eigenvalues are counted by a phase that runs from the leaves to a root, and length is lost only where two branches join. One or two cycles are treated by following the phase around a circle, once their attached trees are replaced by point interactions. Savings add when a graph is cut at a bridge or at two edges. This leaves cubic graphs that are still connected after the removal of any two edges. There is one of rank three and there are two of rank four. For these we delete an edge and estimate traces of two by two matrices. For larger ranks we cut cycles at random phases. Each cut makes two new ends and costs a quarter wave, so each end has to recover three eighths of a half wave. A single end meeting an independent phase always does, since its mean loss is at least $h-\arcsin(1/3)$. The difficulty is two ends at one vertex, and the phases that the two ends of a cut carry to a common join. We treat it by a correction of mean zero, by following the centre of each random phase along the tree, and by keeping the cycles in clusters with at most seven ends. To obtain the extra saving for odd ranks we track the few clusters whose losses barely cover the linear estimate.
 
-The companion paper~\cite{Ratios} uses (ii) to find the graph with the largest ratio $\lambda_k/\lambda_1$ for given $N$ and $\beta$ if $k$ is large. Serio~\cite[Theorem~3.7]{Serio} shows that in the presence of a leaf an eigenvalue for which the upper and lower bounds are both attained requires a lasso tree, that is, a tree with loops at some of its tips.
+The companion paper~\cite{Ratios} uses the linear part of \eqref{quarter} to find the graph with the largest ratio $\lambda_k/\lambda_1$ for given $N$ and $\beta$ if $k$ is large. Serio~\cite[Theorem~3.7]{Serio} shows that in the presence of a leaf an eigenvalue for which the upper and lower bounds are both attained requires a lasso tree, that is, a tree with loops at some of its tips.
 
 \section{Phases and the loss at a join}\label{sec:joins}
 Eigenvalues on a tree are counted by phases. Root the tree at a leaf with a Dirichlet condition and fix a frequency $t>0$. A branch starts with phase $0$ at a Dirichlet leaf and $\pi/2$ at a Neumann leaf. Along an edge of length $\ell$ the phase grows by $t\ell$. Two branches with phases $a,b>0$ outside $\pi\mathbb Z$ join to the phase
@@ -321,12 +319,14 @@ Thus for original strict count $n$ the new count is at most $n-f+m$. Apply the b
 \end{proof}
 
 \begin{corollary}\label{cubic}
-To prove \eqref{quarter} it suffices to treat a single bridgeless cubic core of rank at least three which stays connected on deletion of any two edges. Subdivisions with attached trees are allowed.
+To prove \eqref{quarter} it suffices to treat a single bridgeless cubic core of rank at least three which stays connected on deletion of any two edges. Subdivisions are allowed, with a single attached tree, which contains a Dirichlet leaf.
 \end{corollary}
 \begin{proof}
-Take a counterexample of least rank. Trivalent resolution preserves a strict violation. There can be no bridge separating cycles. Otherwise ranks and loop counts add across it and the bridge argument would give a smaller counterexample. Suppress degree-two vertices within the cyclic piece, ignoring attached trees. The resulting core is cubic and bridgeless, with rank at least three by Proposition~\ref{twocycle}. It has no loops.
+The right side of \eqref{quarter} is subadditive in $r$ since $2\delta>h$. Take a counterexample of least rank. Trivalent resolution preserves a strict violation. There can be no bridge separating cycles. Otherwise ranks and loop counts add across it and the bridge argument would give a smaller counterexample. Suppress degree-two vertices within the cyclic piece, ignoring attached trees. The resulting core is cubic and bridgeless, with rank at least three by Proposition~\ref{twocycle}. It has no loops.
 
 Suppose two edges disconnect it. There are two connected sides, each meeting the cut at distinct vertices, since otherwise the third edge at their common end would be a bridge. Each side has positive rank, since all its degrees are three except for the two ends of degree two. Keep both cut paths with their attached trees in $R$ and choose the other side $H$ so that $R$ retains a Dirichlet leaf. The two ends on $H$ are $U,V$. In $H^+$ the new arms keep both contacts. In $R^+$ the new edge restores a bridgeless cubic core after suppression, of rank at least two. Neither operation creates a loop. The two ranks are smaller and sum to the original rank, so Proposition~\ref{twoterm} contradicts minimality.
+
+Keep one attached tree containing a Dirichlet leaf. Remove each other attached tree by taking it with a short interval about its contact as $H$ in Proposition~\ref{twoterm}. Then $H^+$ saves at least zero and $R^+$ restores the same core with one fewer contact. This last step reduces the number of contacts at fixed rank and can be repeated until only the chosen tree remains.
 \end{proof}
 
 For example, take $m\ge1$ disjoint pairs of parallel edges, joining the second endpoint of each pair to the first of the next, cyclically. Allow subdivisions and attached trees, with at least one Dirichlet leaf. The rank is $m+1$ and
@@ -340,106 +340,6 @@ The coefficient $\delta=\arcsin(7/9)$ is optimal as $m\to\infty$. In each pair t
  \sqrt2-\tan\vartheta=0,\qquad\sqrt2+\cot\vartheta>0 .
 \]
 Thus $\lambda_{m+1}=\cdots=\lambda_{2m}=1$. The length $m(\pi+4\vartheta)+h$ gives $E=m\delta+\pi$ at $k=m+1$, so the infimum of $E/m$ tends to $\delta$.
-
-\section{A saving for every cycle}\label{sec:linear}
-Cutting a cycle gives two new tips and costs $h$. We pay this cost from the mean losses at the first joins of the tips. Where two tips meet immediately there is nothing left over, so we follow the outgoing phase to the next joins.
-
-\begin{proposition}\label{linear}
-We have $E\ge\frac\pi6(\beta-b)$.
-\end{proposition}
-\begin{proof}
-The proof of Corollary~\ref{cubic} applies unchanged to this weaker linear bound, since savings add and Propositions~\ref{onecycle} and~\ref{twocycle} cover ranks one and two. The remaining cubic core is simple, since a parallel pair would give a two-edge cut at rank at least three. Keep the tree containing a fixed Dirichlet leaf, with contact $c$. Remove each other attached tree by taking it with a short interval about its contact as $H$ in Proposition~\ref{twoterm}. Then $H^+$ saves at least zero and $R^+$ restores the same core with one fewer contact. Thus it suffices to treat the core subdivided just at $c$, with one attached tree.
-
-\smallskip\noindent
-\emph{Random cuts.}
-Take a breadth-first spanning tree of the core from $c$. The ends of a remaining edge have distances from $c$ that differ by at most one. Neither end can be a descendant of the other, since it would be its child and the edge parallel to a tree edge.
-
-Cut each of the $\beta$ remaining edges at a point close to one end. Attach Dirichlet arms of lengths $a$ and $\pi-a$ at this point, $0<a<\pi$. Their coefficients $\cot a$ and $\cot(\pi-a)$ cancel and they have no pinned mode below one, so the strict count does not change. Now separate the two sides, leaving one arm on each. The count increases by at most one. The result is a tree of length $|G|+\pi\beta$ with $N$ free and $D+2\beta$ Dirichlet leaves, and at most $k+\beta-1$ eigenvalues below one. As in \eqref{cuttree}, now with $N+D+2\beta-2$ joins, this gives
-\begin{equation}\label{randomcut}
- E\ge\sum\sigma-\beta h .
-\end{equation}
-Choose the numbers $a$ independently and uniformly in $(0,\pi)$ and take the mean.
-
-\smallskip\noindent
-\emph{Averaging a join.}
-Represent phases $a,b$ by $z=e^{2ia},w=e^{2ib}$. With $P(z,w)=3-z-w-zw$ the cotangent rule gives
-\[
- e^{2iB}=\frac{1+z+w-3zw}{P(z,w)},\qquad
- \sigma=h-\arg P(z,w).
-\]
-The argument is principal, as one sees by continuity from $a=b=h$ on $(0,\pi)^2$. Say that a random point $z$ on the circle has centre $u$ if its moments are $\mathbb E z^j=u^j$ for $j\ge1$. For $|u|<1$ this is harmonic measure, with density $(1-|u|^2)/|z-u|^2$ relative to uniform measure, by Fourier expansion. Passing along an edge rotates the centre.
-
-For independent inputs with centres $u,v$ the two formulas give the output centre and the mean loss on substituting $u,v$ for $z,w$. Indeed the quotient is bounded by one on the bidisk and $\Re P>0$ there. Apply the mean value formula successively to powers of the quotient and to the bounded argument, taking radial limits. This works also with one fixed input, apart from the null event $z=w=1$. Thus with one uniform input the output centre and mean loss are
-\[
- A(v)=\frac{1+v}{3-v},\qquad h-\arg(3-v)\ge h-K .
-\]
-
-\smallskip\noindent
-\emph{From tips to branches.}
-Root the cut tree at the fixed Dirichlet leaf. Each core vertex has zero, one or two cut tips. Call the vertices without tips branches, including $c$ since its two neighbours are in the spanning tree. At a vertex with one tip the other input is independent of it by the descendant property above. With two tips the inputs are independent too. Charge each tip $h/2$ for the cut and aim to save another $\pi/12$ per tip. A single tip gives a mean surplus after the charge of at least $\pi/4-K>\pi/8$, since $\sin^2(\pi/8)>1/9$. Two tips at the same vertex give mean loss $h$ and centre $1/3$, leaving $\pi/6$ to find.
-
-From each such vertex go up to the first branch. The $m$ intervening vertices have one tip each and are used by no other path. For $m\ge1$ the first of them receives a centre of modulus $1/3$, so its surplus is at least $\pi/4-J$ with $J=\arcsin(1/9)<0.112$. After its own $\pi/12$ this leaves only $J$ to find. If $m\ge2$ the second has more than $\pi/24>J$ to spare. Thus each branch need only supply $\pi/6$ for each path with $m=0$ and $J$ for each with $m=1$. There are at most two paths. We estimate the mean loss at this branch.
-
-\smallskip\noindent
-\emph{No path with $m=0$.}
-If a path with $m=1$ ends here its incoming centre has modulus at most $(1+1/3)/(3-1/3)=1/2$. Its density is at least $1/3$, so Lemma~\ref{joins} gives mean loss at least $\pi/12>2J$ regardless of the other input.
-
-\smallskip\noindent
-\emph{One path with $m=0$.}
-Its incoming phase $a$ has centre of modulus $1/3$. By the cosine series of distance to $\pi\mathbb Z$,
-\begin{equation}\label{meandistance}
- \mathbb E\|a\|_\pi\ge\frac\pi4-\frac2\pi\sum_{n\ \mathrm{odd}}\frac1{n^23^n}
- \ge\frac\pi4-\frac2\pi\left(\frac13+\frac1{216}\right).
-\end{equation}
-For $0<a<h$ we can add $2\kappa(a)$ to the bound $\sigma\ge\|a\|_\pi$. Indeed $\partial_b\sigma$ has the sign of $-\cot a(\cot a+2\cot b)$, so the minimum is $2\arctan(2\tan a)-a$. Since
-\[
- \kappa(a)\ge\sin\kappa(a)=\frac{\sin a\cos a}{\sqrt{1+3\sin^2 a}}
- \ge\tfrac12\sin a\cos a
-\]
-and the density is at least $1/2$, this adds at least $1/(4\pi)$ in the mean. Together these bounds exceed $\pi/6+J$.
-
-\smallskip\noindent
-\emph{Two paths with $m=0$.}
-We need mean loss at least $\pi/3$. If the two vertices share no cut edge, the inputs are independent with centres $u,v$ of modulus $1/3$. Then $\arg P(u,v)\le\arcsin(7/27)<\pi/6$. Otherwise they share just one edge. Condition on its uniform phase $z$ on the circle. The two other tips are independent, so the conditional centres have the form
-\[
- u=\xi A(z),\qquad v=\eta A(\tau/z),\qquad |\xi|=|\eta|=|\tau|=1 .
-\]
-Here the reciprocal comes from the complementary arm lengths. Factor
-\[
- P(u,v)=\tfrac13(3-u)(3-v)(1-H(u)H(v)),\qquad H(u)=\frac{2u}{3-u}.
-\]
-The arguments add by continuity from the origin. The first two have means at most $J$ each by the mean value formula, since $A(0)=1/3$. For the last we have
-\[
- \mathbb E\arg(1-H(u)H(v))\le\mathbb E\arcsin|H(u)H(v)|
- \le\mathbb E\arcsin Q,\qquad Q=|H(A(z))|^2 .
-\]
-Indeed for each positive integer $j$ the Taylor coefficients of $H(\xi A(z))^j$ are bounded in modulus by those for $\xi=1$, by positivity. Parseval gives $\mathbb E|H(u)|^{2j}\le\mathbb E Q^j$ and the same for $v$. Apply Cauchy--Schwarz termwise to the positive series for arcsine.
-
-For $z=e^{it}$ we have $Q=|(1+z)/(4-2z)|^2=1/(1+9\tan^2(t/2))$. Integrating with $x=\tan(t/2)$ and using partial fractions gives, for $0<s<1$,
-\[
- \mathbb E(1-sQ)^{-1}=1+\frac{s}{\sqrt{1-s}(3+\sqrt{1-s})}.
-\]
-Thus the moments of orders $1,3,5,7,9$ are
-\[
- \frac14,\quad\frac{31}{256},\quad\frac{1471}{16384},\quad
- \frac{78079}{1048576},\quad\frac{4361215}{67108864}.
-\]
-With $p(x)=x+x^3/6+3x^5/40+5x^7/112$, positivity gives
-$\arcsin Q\le p(Q)+(11/7-p(1))Q^9$. The displayed moments give a mean below $0.299$. Hence $\mathbb E\arg P(u,v)<2(0.112)+0.299<\pi/6$, as required. Here $J<0.112$ follows from $\sin x\ge x-x^3/6$.
-
-All other losses are nonnegative. Summing over the $2\beta$ tips in \eqref{randomcut} gives $E\ge\pi\beta/6$ on this core.
-\end{proof}
-
-\begin{corollary}\label{coefficient}
-On graphs without loops and with a Dirichlet leaf let $C$ be the least number for which
-\[
- \sqrt{\lambda_k}\,|G|\le\pi(k-2+D+N/2+C\beta)
-\]
-always holds. Then $5/4\le C\le4/3$. If \eqref{quarter} is true, then $C=5/4$.
-\end{corollary}
-\begin{proof}
-The upper bounds follow by rescaling from Proposition~\ref{linear} and \eqref{quarter}. For the lower bound put $p=0$ in Corollary~\ref{blocks}. Then $\beta=2q$, $k=q+2$ and $E=\pi\beta/4$ for every $q\ge1$. The same saving occurs at every $k\ge q+2$. Indeed lengthen the common Dirichlet arm from $\pi$ to $j\pi$, $j\ge1$ integral. Pinning the junction gives $q+j-1$ modes below one and at least $q+1$ at one. Hence $\lambda_{q+j+1}=1$ by interlacing, and the extra length cancels the increase in index.
-\end{proof}
 
 \section{Three and four cycles}\label{sec:four}
 The first cubic core left by Corollary~\ref{cubic} is the complete graph on four vertices. Removing one edge leaves three paths with common endpoints. We shall estimate their combined length by looking at the two endpoint values.
@@ -566,7 +466,7 @@ By \eqref{pathprices} this gives $|G|\le(n+4)\pi$ again. Pass to the limit in th
 Let $r=\beta-b$. For $r=3$ we have $E\ge h+\delta=\pi-2K$, and for $r\ge4$ we have $E\ge\pi$. Both bounds are sharp at the first rank stated.
 \end{theorem}
 \begin{proof}
-Use the savings $0,\delta,h,h+\delta,2h$ at $r=0,1,2,3,\ge4$. Since $2\delta>h$, the sum of the savings on two pieces is at least the proposed saving at the sum of their ranks. By the least-rank argument of Corollary~\ref{cubic} we may take a single cubic core of rank $r\ge3$ with no one- or two-edge cut. As in Proposition~\ref{linear} retain just one attached tree with a Dirichlet leaf.
+Use the savings $0,\delta,h,h+\delta,2h$ at $r=0,1,2,3,\ge4$. Since $2\delta>h$, the sum of the savings on two pieces is at least the proposed saving at the sum of their ranks. By the least-rank argument of Corollary~\ref{cubic} we may take a single cubic core of rank $r\ge3$ with no one- or two-edge cut. One attached tree with a Dirichlet leaf is enough.
 
 Choose a core edge whose subdivided path carries a tree with a Dirichlet leaf. Take that path with its attached trees for $R$ in Proposition~\ref{twoterm}, leaving all other edges and their trees in $H$. The graph $R^+$ has saving at least zero by the original length bound. In $H^+$ the two new arms preserve the contacts, and the rank is $r-1$ with no loops. Indeed the original cubic core is simple, since parallel edges would give a two-edge cut or exhaust a rank-two core. Deleting one edge leaves it bridgeless, and the ends of the deleted edge regain degree three through the new arms. Thus for $r>4$ minimality gives the required saving on $H^+$.
 
@@ -578,13 +478,303 @@ If $ab$ was removed, the remainder is a subdivided $K_4$ with fixed arms on adja
 
 Corollary~\ref{blocks} gives equality at rank three with $p=q=1$ and at rank four with $p=0$, $q=2$. These examples have bridges.
 \end{proof}
-Together with Propositions~\ref{onecycle}, \ref{twocycle} and~\ref{linear} this proves Theorem~\ref{main}.
 
-If the bridge and two-edge reductions end in pieces of ranks at most four beyond their loops, then
+\section{A saving for every cycle}\label{sec:linear}
+Cutting a cycle gives two new tips and costs $h$. Each end then meets the rest of the tree at a join, and there length is lost. We cut at random phases and average these losses. Most ends recover their share at the first or second join. In a few small clusters they may not, because the two ends of one cut arrive at the same join with opposite phases. There we keep the cycles and count on them directly.
+
+\begin{proposition}\label{linear}
+The bound \eqref{quarter} holds for every $r$.
+\end{proposition}
+We prove the proposition in this section. Put $d=h/2$ and $\epsilon_0=\delta-d$, so $0<\epsilon_0<0.106$. The proof uses interval arithmetic for eight counts in Lemma~\ref{small} and two integrals in Lemma~\ref{oneinput}.
+
+\smallskip\noindent
+\emph{Choosing the tree.}
+Ranks up to three are covered by Propositions~\ref{onecycle} and~\ref{twocycle} and Theorem~\ref{rankthree}, since $\delta>d$. By Corollary~\ref{cubic} there remains a cubic core of rank $\beta\ge4$ that stays connected on deletion of any two edges, subdivided at one contact $c$ by an attached tree with a Dirichlet leaf. The core is simple, since a parallel pair would give a two-edge cut.
+
+Take a breadth-first spanning tree of the core from $c$. Both neighbours of $c$ are its children. The ends of an edge outside the tree differ in depth by at most one. Neither is a descendant of the other, since then the edge would be parallel to a tree edge. Call the ends of the $\beta$ edges outside the tree \emph{tips}. Each core vertex has two children, counting tips. A tip at a vertex is a \emph{single} if the other child is a vertex. Its edge does not end below that vertex.
+
+\smallskip\noindent
+\emph{Accounting for lengths.}
+We shall keep some of the edges outside the tree. They lie in disjoint \emph{blocks}. A block consists of a vertex other than $c$, all its descendants and the kept edges among them. Its rank $\rho$ is the number of kept edges, its $t$ inputs are the remaining tips, and its output is at the top vertex.
+
+Cut the other $q$ edges outside the tree, each near one end. Add Dirichlet arms of lengths $a$ and $\pi-a$ at the cut, then separate the sides, leaving one arm on each. The additions have cancelling coefficients and no pinned modes below one. Separation costs at most one in the strict count. Choose the $a$ independently and uniformly on $(0,\pi)$. Thus every remaining tip has uniform phase modulo $\pi$, and tips from different cuts are independent.
+
+For a block with internal length $L$ and input phases $\psi_i$, write $\Phi=n\pi+\arccot C$ where $n$ is its pinned count at the output and $C$ its residual coefficient. Thus the block acts as a branch of phase $\Phi$, by eliminating its interior variables at frequency one. In particular, a whole turn $\pi$ in any input adds $\pi$ to $\Phi$. Put
 \[
- E\ge h\fl{r/2}+\delta\bigl(r-2\fl{r/2}\bigr),\qquad r=\beta-b .
+ S=\Phi-L-\sum_{i=1}^t\psi_i+(t-1)\pi+3h\rho .
 \]
-Indeed this bound adds in the same direction since $2\delta>h$. The examples of Corollary~\ref{blocks} attain it for each positive $r$ by using $\fl{r/2}$ theta graphs and at most one two-contact cycle.
+Summing phases as in \eqref{cuttree} gives
+\begin{equation}\label{randomcut}
+ E\ge\sum_{\rm ordinary\ joins}\sigma+\sum_{\rm blocks} S-qh .
+\end{equation}
+Indeed the length is now $|G|+q\pi$, with $D+2q$ fixed leaves and strict count at most $k+q-1$. Counting each block as $t-1$ joins gives $D+2q+N-2$ joins altogether, and the ranks of the blocks add to $\beta-q$. As in Section~\ref{sec:joins}, we work at generic frequencies just below one and pass to the limit.
+
+All terms $\sigma$ are nonnegative. We ask the mean losses to provide $3h/4$ for each of the $2q$ remaining tips and $d$ for each kept edge. This gives $\beta d$ in \eqref{randomcut}, since $2q\cdot3h/4-qh=qd$. We call the excess over these charges the \emph{surplus}. On the remaining cubic cores we shall obtain a surplus of at least $\epsilon_0$, even when the rank is even.
+
+\smallskip\noindent
+\emph{Averaging a join.}
+Represent phases $a,b$ by $z=e^{2ia},w=e^{2ib}$. With $P(z,w)=3-z-w-zw$ the cotangent rule gives
+\[
+ e^{2iB}=\frac{1+z+w-3zw}{P(z,w)},\qquad
+ \sigma=h-\arg P(z,w).
+\]
+The argument is principal, as one sees by continuity from $a=b=h$ on $(0,\pi)^2$. Say that a random point $z$ on the circle has centre $u$ if its moments are $\mathbb E z^j=u^j$ for $j\ge1$. For $|u|<1$ this is harmonic measure, with density $(1-|u|^2)/|z-u|^2$ relative to uniform measure, by Fourier expansion. Passing along an edge rotates the centre.
+
+For independent inputs with centres $u,v$ the two formulas give the output centre and the mean loss on substituting $u,v$ for $z,w$. Indeed the quotient is bounded by one on the bidisk and $\Re P>0$ there. Apply the mean value formula successively to powers of the quotient and to the bounded argument, taking radial limits. This works also with one fixed input, apart from the null event $z=w=1$. Thus with one uniform input the output centre and mean loss are
+\begin{equation}\label{single}
+ A(v)=\frac{1+v}{3-v},\qquad h-\arg(3-v)\ge h-K .
+\end{equation}
+Two uniform inputs give the centre $1/3$ and the mean loss $h$. For centres of modulus at most $r,s$ the mean loss is at least
+\begin{equation}\label{pairloss}
+ h-\arcsin\frac{r+s+rs}3 .
+\end{equation}
+
+\begin{lemma}\label{small}
+Put independent uniform phases at the $m$ contacts of a circle or theta graph, adding strength $\cot\psi$ for a phase $\psi$. Let $L_0$ be its length and $N_*$ the strict count below one. Then $\pi\mathbb E N_*\ge L_0-c_m$ with the following values.
+\[
+\begin{array}{c|c|c}
+ &m&c_m/h\\\hline
+ \text{circle}&3,4&1\\
+ \text{circle}&5,6&(m+1)/4-1/8\\
+ \text{theta graph}&3,4&(m+11)/4-3/32
+\end{array}
+\]
+For the theta graphs the numbers of contacts inside the three paths are $(1,1,1),(0,1,2),(1,1,2),(0,2,2)$ or $(0,1,3)$.
+On a triangle replace the load at one contact by a pendant edge with the sum of three independent cotangent loads at its far end. Including this edge in $L_0$, one can take $c_m=73h/64$.
+\end{lemma}
+\begin{proof}
+First take generic lengths $x_j$ of the edges between the indicated vertices, avoiding arc poles and fixed modes at one. Let $M$ be the real symmetric matrix obtained by adding the two-end matrices of the edges, with diagonals $\cot x_j$ and off-diagonals $-\csc x_j$. Let $J$ be diagonal with entry one at each contact and zero elsewhere. In the pendant case the far end has entry three and the near end zero. Then
+\[
+ \pi\mathbb E N_*=\pi\sum_j\fl{x_j/\pi}+\arg\det(M+iJ),
+\]
+where the determinant argument is lifted as the sum of the arguments in $[0,\pi]$ of the eigenvalues. Indeed the remaining count is the negative index of $M+\operatorname{diag}(\cot\psi_j)$. The lifted argument of its determinant after adding $i\epsilon I$, $\epsilon>0$, tends to $\pi$ times this index at nonsingular inputs, and gives an extra $\pi/2$ per zero eigenvalue otherwise. It is bounded and harmonic in each added diagonal variable in the upper half-plane, since the imaginary part of the matrix is positive definite there. The Cauchy density of $\cot\psi_j$ is harmonic measure at $i$. Average successively, including all three loads at the far end when present, then let $\epsilon\downarrow0$. At arbitrary lengths the lower bound follows by approach from below.
+
+\smallskip\noindent
+\emph{Circles with three or four contacts.}
+Here we prove the bound with $h$ on the right. Set $z_j=e^{2ix_j}$ and $Z=e^{iL_0}$. Direct expansion for $m=3,4$ gives
+\[
+ 2^m e^{-iL_0}\det(M+iI)\prod_j\sin x_j=\overline{D_m},
+ \qquad D_m=\operatorname{Tr}\prod_{j=1}^m
+ \begin{pmatrix}z_j&z_j\\-1&3\end{pmatrix}-2^{m+1}Z .
+\]
+In fact, with cyclic subscripts,
+\begin{align*}
+ D_3&=27-3\sum z_j-\sum z_jz_{j+1}+Z^2-16Z,\\
+ D_4&=81-9\sum z_j-3\sum z_jz_{j+1}+z_1z_3+z_2z_4
+ -\sum z_jz_{j+1}z_{j+2}+Z^2-32Z .
+\end{align*}
+Both have nonnegative real part. Compare with the value zero at $z_j=Z=1$ and use $1-\Re(uv)\le2(1-\Re u)+2(1-\Re v)$ for unit $u,v$, on the positive product terms, including $Z^2$. In particular $D_m\ne0$ away from arc poles by the determinant identity. Thus $\pi\mathbb E N_*-L_0=-\arg D_m$ modulo $2\pi$. This holds as an equality for short equal arcs, since one eigenvalue of $M$ tends to zero and the others to $+\infty$. It continues across each single arc pole, where one eigenvalue jumps from $-\infty$ to $+\infty$ and the extra floor compensates. The other eigenvalues have common limits from the two sides by compression off the pole direction. This fixes the lift and proves the bound.
+
+\smallskip\noindent
+\emph{The other eight cases.}
+Adding $\pi$ to an edge raises its floor by one and flips its off-diagonal sign. Vertex sign changes leave one relative sign on a circle and two on a theta graph. Thus each length need only run over a shifted period with all relative signs allowed. We can translate lengths upwards by multiples of $2\pi$ first.
+
+Use boxes open on the lower faces and closed on the upper faces. In coordinates on $[0,1]$ the edge part of the form at one is
+$x_j^{-1}\int|u'|^2-x_j\int|u|^2$. All point terms are unchanged. Moving from the lower corner to any point of the box strictly increases every length, so the whole nonpositive subspace becomes negative. Thus even half weight at a corner zero is safe. Subtract the sum of the side lengths from the corner bound on $\pi\mathbb E N_*-L_0$.
+
+At the corners eliminate the interior contacts of the paths, and the pendant end if present, whose pivots have imaginary part at least one. Pivot arguments add by continuity from $iI$ on matrices with positive imaginary part, since Schur complements preserve this property. Pass to the limit from $i\epsilon I$ added to the matrix. At the two remaining vertices one program adds the two scalar pivot arguments, checking exclusion of zero. The other uses the determinant angle in $[0,2\pi)$ as a lower bound for their sum, using zero in case of ambiguity. Both programs use adaptive subdivision and interval arithmetic. The Arb program starts at $1/10$ modulo $\pi$ and bisects one longest side at a time. The Julia program starts at $\pi/96$ and halves all sides at once.
+\end{proof}
+
+\smallskip\noindent
+\emph{A triangle with two inputs.}
+With two uniform inputs, let the phase at the third vertex have centre $u$. This exists since the output is a bounded analytic function of the two input points in the bidisk, as proved below in Lemma~\ref{oneinput}. Denote by $s=\pi\mathbb E N_*-L_0+h\ge0$ the excess with a third uniform load. Instead attach the pendant edge of length $y$ from Lemma~\ref{small}. The sum of the three independent cotangents has the phase of two successive joins. The phase $x$ arriving along the edge has mean $h+y$ by symmetry and centre $e^{2iy}/2$ by \eqref{single}. If $\Phi$ is the output phase of the triangle, the count times $\pi$ is $\pi\fl{(\Phi+x)/\pi}$. The mean remainder modulo $\pi$ is
+\[
+ h-\sum_{j\ge1}\frac{\Im\bigl((u e^{2iy}/2)^j\bigr)}{j}
+ = h+\arg(1-u e^{2iy}/2),
+\]
+by the sawtooth Fourier series and independence. Thus $\pi$ times the expected count less the new length is $s-h-\arg(1-u e^{2iy}/2)$. Maximizing this argument in $y$ and using the pendant estimate gives
+\begin{equation}\label{triangleradius}
+ \arcsin(|u|/2)\le s+9h/64.
+\end{equation}
+In particular $s<\epsilon_0$ implies $|u|<2/3$. Replacing the third load by an edge ending at just two tips changes $1/2$ to $1/3$, so the same bound $73h/64$ holds for that replacement.
+
+\begin{lemma}\label{blocklemma}
+Let a vertex have two vertex children and at most seven original tips below it. Suppose neither child subtree contains both ends of an edge outside the spanning tree. If some outside edge joins these two subtrees, keep all such edges. The block has nonnegative surplus $\mathbb ES-\frac34ht-d\rho$. It has surplus at least $\epsilon_0$ except possibly for a triangle with two tips. In that case its surplus is $s$ in \eqref{triangleradius}.
+\end{lemma}
+\begin{proof}
+The vertex is not $c$, which has $2\beta\ge8$ tips below it. The edge to its parent and its $t$ inputs separate the block from the rest of the core, so $t\ge2$. Since $2\rho+t\le7$, we have $\rho\le2$. The inputs belong to different cuts and are independent.
+
+Remove the hanging trees of the block. What remains is the union of the cycles formed by the kept edges. Each fundamental cycle passes through the top vertex and its two child edges. So it is a circle if $\rho=1$. If $\rho=2$ it has no bridge and no vertex of degree four, and the two cycles share an edge, so it is a theta graph. Its $m$ vertices of degree two, which include the top vertex, are its contacts. One edge leads out of it at each contact, hence $3\le m\le t+1$. In a theta graph at most one of the three paths has no contact, as the core is simple. Since $m\le4$ there, only the five types in Lemma~\ref{small} occur. On a circle $m\le6$.
+
+Put an independent uniform phase $a$ at the output. The count increases from the pinned count by one just when $C+\cot a<0$, an event of probability $\arccot C/\pi$. Thus its mean over $a$ is $\Phi/\pi$. If no tree hangs from the block, then $\mathbb E\Phi$ is bounded by Lemma~\ref{small}, taking all input phases modulo $\pi$ since whole turns cancel in $S$.
+
+Now let a tree with $j\ge2$ tips hang at a contact. Its phase $x$ there replaces a uniform one. The mean of $x$ is the length of the tree plus $h$ less the mean arguments of $P$ at its joins. For fixed other inputs the count times $\pi$ depends on $x$ through $\pi\fl{(x+\gamma)/\pi}$ for a fixed $\gamma$, by pinning there. If $x$ has a centre of modulus $r$, the mean remainder differs from $h$ by at most $\arcsin r$, by the sine series of the sawtooth, since $|\sum_{i\ge1}\Im(u^i)/i|\le\arcsin|u|$ for $|u|<1$. Since $m\ge3$ and $t\le5$, we have $j\le4$. By \eqref{single} and \eqref{pairloss} the tree costs for $j=2,3,4$ at most
+\[
+ K,\qquad \arcsin\tfrac19+\arcsin\tfrac12,\qquad
+ \max\bigl\{\arcsin\tfrac19+\arcsin\tfrac16,\ \arcsin\tfrac7{27}\bigr\}+\arcsin\tfrac35 .
+\]
+The radii are those in Table~\ref{shapes} below. Each of these numbers is less than $(j-1)h/4$. Restore the trees one at a time. Together they cost at most $(t+1-m)h/4$. Since $\mathbb E\sum\psi_i=th$, we have
+\[
+ \mathbb ES\ge th+(3\rho-2)h-c_m-(t+1-m)h/4 .
+\]
+Thus the surplus is at least $(m+1)h/4-c_m$ on a ring and $(m+11)h/4-c_m$ on a theta graph. Except on a triangle these are at least $3h/32>\epsilon_0$.
+
+On a triangle each double extension ($j=2$) saves $h/4-K=\epsilon_0/2$ over its allowance. Each extension with $j=3,4$ saves more than $\epsilon_0$ by the bounds above. With just one double extension use $73h/64$ for the entire extended triangle, giving surplus at least $5h/4-73h/64>\epsilon_0$. Without extensions the surplus equals $s$.
+\end{proof}
+
+\begin{lemma}\label{oneinput}
+Let the first input phase $a$ of a join have a centre of modulus $r<1$. Then, whatever the other input,
+\[
+ \mathbb E\sigma\ge F(r)=1-0.677r-0.144r^2-\frac4\pi\Bigl(\frac{r^3}9+\frac{r^4}{16}+\frac{r^5}{25(1-r)}\Bigr),
+ \qquad
+ \mathbb E\sigma\ge\frac{\pi}4\cdot\frac{1-r}{1+r}.
+\]
+If the first input comes from a vertex with two tips, then $\mathbb E\sigma>0.79>d$.
+If neither subtree has any outside edge within it and both centres have modulus at most $3/5$, then $\mathbb E\sigma>0.597$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{joins} the loss dominates $\|a\|_\pi$. The density is at least $(1-r)/(1+r)$, which gives the second bound. For $0<a<h$ add $2\kappa(a)$ to $\|a\|_\pi$. Indeed $\partial_b\sigma$ has the sign of $-\cot a(\cot a+2\cot b)$, so the minimum is $2\arctan(2\tan a)-a$. The resulting periodic minorant $f$ has mean greater than one and first two harmonic amplitudes below $0.677$ and $0.144$. To see this use $\kappa(a)=\sum_{j\ge1}3^{-j}\sin(2ja)/j$ on $(0,h)$. The mean is $\pi/4+(2/\pi)\sum_{j\ {\rm odd}}3^{-j}/j^2$. At frequency $2n$ the sine and cosine coefficients are
+\[
+ \frac{3^{-n}}n,\qquad
+ -\frac{2{\bf1}_{n\ {\rm odd}}}{\pi n^2}
+ +\frac4\pi\sum_{j+n\ {\rm odd}}\frac{3^{-j}}{j^2-n^2}.
+\]
+Keep $j=1,3$ in the mean and the first two terms in each cosine sum. The omitted sums are positive and below $\sum_{j\ge5}3^{-j}=1/162$, leaving both coefficients negative. Thus the two absolute cosine coefficients are at most $(2-4/27-4/1215)/\pi$ and $4(1/9-1/135)/\pi$. For $n\ge3$ the amplitude is at most $4/(\pi n^2)$ by two integrations by parts, since $f'$ decreases from $3$ to $-1$ with total variation eight around the circle. This proves the first bound.
+
+\smallskip\noindent
+\emph{Two tips at a vertex.}
+Here we use how the other input depends on the first. Write $Z,W$ for the two inputs on the unit circle, and $x,y$ for the two tips that feed $Z$. They come from different cuts. Fix the phases of all other cuts. Then $Z$ is the boundary value of an analytic function of $x,y$ on the bidisk, bounded by one, whose value $u$ at $x=y=0$ has modulus $1/3$. The opposite ends of these two cuts carry rotations of $\bar x,\bar y$. We claim that $\overline W$ is analytic in $x,y$ in the same sense, even if the other subtree contains blocks. Indeed an input point $z$ in the open disk gives strength $i(z+1)/(z-1)$ with negative imaginary part. Eliminating the interior of the subtree with output value one, the imaginary part of $C$ is the sum of those of the strengths times squared absolute values, so it has the same sign. Thus the output, a M\"obius image of $C$, stays in the closed disk. An interior system that is singular for some such input has a null vector vanishing at the varying inputs. This does not happen at generic lengths for almost every choice of the other phases, since the same vector would be a pinned mode independently of the varying strengths. Equivalently one can first add a small negative imaginary diagonal to the interior and then take bounded limits of the output $(C+i)/(C-i)$ at generic real inputs.
+
+Consequently $\mathbb E Z^j\overline W^l=u^j\,\mathbb E\overline W^l$ for $j,l\ge0$. So we may subtract from $\sigma$ the real part of $Q(Z,W)-Q(u,W)$ for any
+\[
+ Q(z,w)=\sum_{j,l=1}^2c_{jl}z^j\bar w^l
+\]
+without changing the mean. Take
+\[
+ (c_{jl})=\frac1{1000}\begin{pmatrix}20-195i&10-45i\\-50-180i&-30-15i\end{pmatrix}.
+\]
+Minimize the corrected loss over $w$ for each $z$ and integrate over the harmonic measure of $u$. This is a lower bound for $\mathbb E\sigma$ that depends only on $\arg u$. A lower sum gives more than $0.79$ for every $u$. Divide both phases into $2048$ equal parts and cover $\arg u$ by adaptive arcs. Use the lower left corner for $B$, the upper right for $a+b$, and bound the change of each monomial from the centre by the sum of its angular half-widths times the corresponding exponents and modulus. Add one to the row minima to make them nonnegative before applying lower Poisson weights, then subtract one. The logarithmic derivative of the density in the relative angle is bounded by $2|u|/(1-|u|^2)=3/4$.
+
+\smallskip\noindent
+\emph{Two subtrees without internal chords.}
+Write $u,v$ for the two centres. The same mean value argument gives $\mathbb E Z\overline W=u\bar v$, since each cut variable appears at most once on each side and the two orientations are opposite. Put
+\[
+ g(z)=\frac{334+\Re\sum_{j=1}^5\overline{a_j}z^j}{1000},
+\quad (a_j)=(-214+269i,-34-164i,-45-18i,-34-i,-12-9i).
+\]
+We use two inequalities, verified with outward rounding,
+\begin{align*}
+ \sigma(a,b)&\ge g(Z)+g(W)+0.384(1-\Re(Z\overline W)),\\
+ g(z)&>0.176\qquad (|z|\le3/5).
+\end{align*}
+For the first use the same phase grid as above, bounding $1-\Re(Z\overline W)$ by its midpoint value plus $2\pi/2048$. For the second use the minimum principle and $2048$ equal arcs at radius $3/5$. At radius $r$ the angular derivative of $g$ is bounded in modulus by $\sum j|a_j|r^j/1000$. Since $\mathbb E g(Z)=g(u)$ and $\mathbb E g(W)=g(v)$, the mean loss exceeds
+$2(0.176)+0.384(1-9/25)>0.597$.
+\end{proof}
+The coefficients of these corrections were chosen by numerical optimization. The proof only uses their displayed values.
+
+\smallskip\noindent
+\emph{Passing requests to the parent.}
+We go up the tree and compare the mean losses collected so far with the $3h/4$ per tip and $d$ per kept edge that are needed. We mark a subtree \emph{finished} once our rule certifies a nonnegative surplus, recording whether it reaches $\epsilon_0$. For an unfinished subtree the request is the charge less the expected loss. This is signed. We keep the five shapes below unfinished even if the request happens to be nonpositive. All decisions can be made before sampling the phases.
+
+Two tips at a vertex collect $h$ and request $d$. A single tip above a centre $v$ leaves $h/4-\arg(3-v)$ after its own charge, which is at least $h/4-K>0.05$. We shall leave only the five shapes in Table~\ref{shapes} unfinished, each with no outside edge within it. Thus all their inputs are independent and the output has a centre. At a single above such a shape, independence from the new tip holds because its opposite end cannot be a descendant.
+
+\begin{table}[ht]
+\begin{tabular}{llccc}
+&Shape&Tips&$|\text{centre}|\le$&Request $\le$\\\hline
+$T_0$&two tips at a vertex&$2$&$1/3$&$d$\\
+$T_1$&a single tip above $T_0$&$3$&$1/2$&$0.505$\\
+$T_2$&a single tip above $T_1$&$4$&$3/5$&$0.244$\\
+$P_0$&two shapes $T_0$, independent&$4$&$3/5$&$0.244$\\
+$P_1$&a single tip above $P_0$&$5$&$2/3$&$0.037$
+\end{tabular}
+\medskip
+\caption{Subtrees that may not have collected enough.}\label{shapes}
+\end{table}
+
+The radii follow from $|A(v)|\le(1+r)/(3-r)$ for $|v|\le r$. For $P_0$ note that $(1+w)/(1-w)$ turns the join into addition and maps the disk of radius $1/3$ to the disk of real diameter $[1/2,2]$. The sum disk of diameter $[1,4]$ is the image of a disk inside that of radius $3/5$.
+
+For the requests we need three inequalities. For $|x|=|y|=1/3$,
+\begin{equation}\label{angles}
+\begin{aligned}
+ &|\arg P(x,y)|<0.244,\qquad
+ |\arg P(x,y)|+\arcsin\frac{|1+x+y-3xy|}{3|P(x,y)|}<\frac h4+0.037,\\
+ &|\arg(3-x)|+|\arg(3-y)|+\arcsin|A(x)A(y)|<\frac h4 .
+\end{aligned}
+\end{equation}
+Here is a direct check. In the first two inequalities put $3x=z e^{iu},3y=z e^{-iu}$ with $|z|=1$. For the respective right sides $\theta$ we need
+\[
+ \sin\theta\Re P-\cos\theta|\Im P|>|N|/3,
+ \qquad N=0\quad\text{or}\quad 1+x+y-3xy .
+\]
+The difference is concave in $\cos u$, since $P,N$ are affine in it. Thus $x=y$ suffices. In the third inequality we may also take $x=y$, by $2|A(x)A(y)|\le|A(x)|^2+|A(y)|^2$ and convexity of the arcsine.
+
+Put $c=\Re(3x)$ and $s=\sqrt{1-c^2}$. Expanding $9P$ in the first two cases and $(9-3x)^2$ in the third gives the sufficient inequalities $aX-bYs>W$ in the following rows. Here $a\le\sin\theta$ and $b\ge\cos\theta$ by the Taylor bounds through degrees three and four.
+\[
+\begin{array}{c|cc|ccc|c}
+\theta&a&b&X&Y&W&t\\\hline
+0.244&.241&.971&28-6c-2c^2&6+2c&0&4\\
+h/4+.037&.416&.910&28-6c-2c^2&6+2c&\sqrt{(10-6c)(2+2c)}&4\\
+h/4&.382&.924&80-18c+2c^2&18-2c&10+6c&9
+\end{array}
+\]
+Replace $bYs$ by its upper bound $t(1-c^2)+(bY)^2/(4t)$ and, in the middle row, $W$ by $(W^2+81/4)/9$. In each row the resulting difference is a quadratic with positive leading coefficient and negative discriminant.
+
+The request of $T_1$ is $h/4+\arg(3-x)\le h/4+\arcsin(1/9)<0.505$. For two and three single tips above $T_0$ with centre $x$, and rotations $\xi,\eta$ along the edges, put $y=\eta/3$. Then
+\begin{align*}
+ (3-x)(3-\xi A(x))&=3P(x,\xi/3),\\
+ (3-x)(3-\xi A(x))(3-\eta A(\xi A(x)))&=3(3-x)(3-y)(1-\xi A(x)A(y)).
+\end{align*}
+The arguments on the left add without a whole turn, since each is at most $K$. By the first line of \eqref{angles} $T_2$ requests at most $0.244$. By the second a third single tip finishes the subtree. The four tips of $P_0$ need $3h$. Their own vertices give $2h$ and the join $h-\arg P(x,y)$, which leaves the request $\arg P(x,y)$. That of $P_1$ follows from the second inequality. A second single tip above $P_0$ finishes it.
+
+We will need a margin when using $T_1$ against a second request. For $r=|A(x)|\in[1/5,1/2]$,
+\begin{equation}\label{singleextra}
+ F(r)>h/4+|\arg(3-x)|+0.143 .
+\end{equation}
+Indeed $F(r)\ge1.03-0.88r$ by concavity and the endpoints. Since $\Re A(x)=(10r^2+1)/7$ and $3-x=4/(1+A(x))$,
+\[
+ |\arg(3-x)|\le\frac{\sqrt{(25r^2-1)(1-4r^2)}}{8+10r^2}
+ \le\frac{(25r^2-1)/5+5(1-4r^2)}{2(8+10r^2)} .
+\]
+The last quantity is below $0.494-0.88r$. After multiplication by $8+10r^2$ the difference is $8.8v^3-0.76v^2+1.2v+0.042$ with $v=1/2-r\in[0,0.3]$.
+
+\smallskip\noindent
+\emph{Surplus at a finished subtree.}
+We prove by induction that every finished subtree has surplus at least $\epsilon_0$, with just the following possible exceptions.
+\begin{enumerate}
+\item A triangle with two remaining tips, hence four original tips.
+\item Three successive singles above $T_0$, or a join of independent $T_0,T_1$. These have five original tips and no internal chord.
+\end{enumerate}
+In every exception with surplus less than $\epsilon_0$ the output has a centre of modulus at most $2/3$. For the triangle this follows from \eqref{triangleradius}. For the other two use $A$ and the addition of disks as in Table~\ref{shapes}, with diameters $[1/2,2]$ and $[1/3,3]$ for $T_0,T_1$.
+
+A single above $P_1$ or above an exception with small surplus leaves at least $h/4-\arcsin(2/9)-0.037>\epsilon_0$. A single above any other finished subtree adds nonnegative surplus, by independence of its own tip. The remaining single steps were dealt with above. We consider a vertex with two subtrees as children.
+
+\smallskip\noindent
+(a) \emph{One finished child already has surplus at least $\epsilon_0$.}
+The other child, if unfinished, is paid by Lemma~\ref{oneinput}. Indeed $0.79>d$, $F(1/2)>0.505$, $F(3/5)>0.488$ and $F(2/3)>0.4$.
+
+\smallskip\noindent
+(b) \emph{Both children are unfinished, with at least eight tips together.}
+For two four-tip children the last bound of Lemma~\ref{oneinput} gives more than $0.597>2(0.244)+\epsilon_0$. Otherwise one is $P_1$ and the other has at least three tips. Against $T_1$ use \eqref{singleextra} and $0.143>0.037+\epsilon_0$. In all other cases $F(2/3)>0.244+0.037+\epsilon_0$ suffices.
+
+\smallskip\noindent
+(c) \emph{Both are unfinished with at most seven tips together.}
+If some outside edge joins the children, retain all such edges and use Lemma~\ref{blocklemma} in place of the contributions inside. Only the triangle can have small surplus.
+
+Otherwise the inputs are independent. Two shapes $T_0$ form $P_0$. For $T_0$ with centre $x$ and $T_1$ above a centre $y$, the join has $P(x,\xi A(y))=(3-x)(1-\xi A(x)A(y))$. The single tip and the join leave at least
+\[
+ \frac h4+h-|\arg(3-x)|-|\arg(3-y)|-\arcsin|A(x)A(y)|>h=2d
+\]
+for the two requests $d$ by \eqref{angles}. This is the second possible exception. In all other cases \eqref{pairloss} exceeds the sum of requests by more than $\epsilon_0$. These are $T_0$ with $T_2$, $P_0$ or $P_1$, and $T_1$ with $T_1$, $T_2$ or $P_0$.
+
+\smallskip\noindent
+(d) \emph{One child is a finished exception with small surplus.}
+Its radius gives $F(2/3)>0.244+\epsilon_0$, enough even with a request of $0.244$. Against $T_1$ use \eqref{singleextra}. Only $T_0$ remains. Without a shared cut, \eqref{pairloss} gives $h-\arcsin(11/27)>d+\epsilon_0$.
+
+With a shared cut the combined subtree has six or seven original tips. For the five-tip exception use Lemma~\ref{blocklemma} on the combined subtree. It cannot be the four-tip exception. For a triangle retain its edge and all crossing edges. Only one can cross, since at least two tips must remain. The new cycle runs from the parent through $T_0$ to a contact of the triangle and back through the top of the triangle. The cycles share an edge, giving a theta graph with three contacts and two inputs. Its surplus reaches $\epsilon_0$ by the same block calculation. In either case this replaces the previous accounting on the entire subtree.
+
+The choices of retained chords are deterministic. Each time a block is formed all its exterior tips belong to distinct cuts. Their laws are therefore unchanged by later decisions outside the subtree. No ancestor replaces a block except in (d), where all earlier contributions inside it are discarded. At $c$ there are $2\beta\ge8$ original tips. Neither an unfinished shape nor an exception is possible. Thus the surplus reaches $\epsilon_0$, giving $E\ge\beta d+\epsilon_0$ on the reduced core. This proves Proposition~\ref{linear}.\hfill$\square$
+
+\begin{corollary}\label{coefficient}
+On graphs without loops and with a Dirichlet leaf let $C$ be the least number for which
+\[
+ \sqrt{\lambda_k}\,|G|\le\pi(k-2+D+N/2+C\beta)
+\]
+always holds. Then $C=5/4$.
+\end{corollary}
+\begin{proof}
+The upper bound follows by rescaling from Proposition~\ref{linear}. For the lower bound put $p=0$ in Corollary~\ref{blocks}. Then $\beta=2q$, $k=q+2$ and $E=\pi\beta/4$ for every $q\ge1$. The same saving occurs at every $k\ge q+2$. Indeed lengthen the common Dirichlet arm from $\pi$ to $j\pi$, $j\ge1$ integral. Pinning the junction gives $q+j-1$ modes below one and at least $q+1$ at one. Hence $\lambda_{q+j+1}=1$ by interlacing, and the extra length cancels the increase in index.
+\end{proof}
+For sharpness in Theorem~\ref{main} take the examples of Corollary~\ref{blocks} with $q$ theta graphs and, if $p=1$, one cycle with two contacts. For $r=0$ a Dirichlet interval gives equality. This completes the proof of Theorem~\ref{main}.
 
 \section{Lower bounds}\label{sec:lower}
 The length reflection $x\mapsto2\pi j-x$ on each edge uses the torus inversion of Alon, Band and Berkolaiko~\cite[Lemma~3.13, (34)]{ABB}. Their lemma concerns the nodal surplus on standard graphs. We give the index relation for mixed leaf conditions.
@@ -594,7 +784,7 @@ Let $G$ have $D\ge1$ Dirichlet leaves, $N$ Neumann leaves and cycle rank $\beta$
 \[
  \sqrt{\lambda_k}\,|G|\ge\pi\Bigl(k-\frac{N+\beta}2\Bigr)+E_0,\qquad k\ge1 .
 \]
-In particular one may take $\arcsin(7/9)$, $h$, $h+\arcsin(7/9)$ and $\pi$ if $\beta-b$ is at least $1$, $2$, $3$ and $4$, sharp at these four ranks, or $\pi(\beta-b)/6$.
+In particular one may take $E_0=qh+p\delta$ for $\beta-b=2q+p$, $p=0,1$, sharp for every $\beta-b$.
 \end{corollary}
 With $E_0=0$ this follows from \cite[Theorem~4.7, (4.8)]{BKKM}, which gives the stronger $k\pi/2$ for $k<N+\beta$. In that range take the larger of the two lower bounds.
 \begin{proof}
@@ -608,9 +798,9 @@ Normalize $\lambda_k(G)=1$ and take $J$ large. Then $k^*=2J+2-\beta-D-k$ is posi
 \end{proof}
 
 \section*{Checks and acknowledgment}
-This draft was prepared by the AI models Claude and Codex. Each model checked the proofs of the other. No person has reviewed the proofs. We tested \eqref{cuttree} on all cut trees of random graphs with up to five inner vertices. We cut $2000$ random cubic cores of rank three to six, with up to three attached arms, at random phases and compared \eqref{randomcut} with direct counts. We checked the five odd moments in Proposition~\ref{linear} symbolically and tested $512$ choices of rotations at a shared edge. Direct matrix counts tested Lemma~\ref{ring} and \eqref{thetaineq} on $16\,384$ circles, $4096$ theta graphs and the sharp examples, and the identity behind Corollary~\ref{reflect} on $141$ graphs. We tested $16\,384$ replacements with symmetric exterior matrices, $4096$ cyclic chains and $32$ examples of the limiting construction. For Lemma~\ref{twopaths} and Theorem~\ref{rankthree} we tested $8192$ matrix triples, $16\,384$ path phases, the junction phases, $8192$ rank-one changes, both matrix inequalities, and direct counts on $8192$ theta graphs, $8192$ subdivided $K_4$ graphs, $16\,384$ three-arm graphs and $24\,576$ graphs with a prism or $K_{3,3}$ core. The proofs do not use these tests.
+This draft was prepared by the AI models Claude and Codex. The models cross-checked both the linear estimate and the extra saving at odd ranks. The proofs await human review. We tested \eqref{cuttree} on all cut trees of random graphs with up to five inner vertices. We cut $2000$ random cubic cores of rank three to six, with up to three attached arms, at random phases and compared \eqref{randomcut} with direct counts. On $384$ more cores we kept selected cycles intact. Two independent programs in interval arithmetic, \texttt{check\_cycle\_blocks.py} and \texttt{check\_cycle\_blocks.jl}, verify the eight interval bounds of Lemma~\ref{small}. We compared the averaged counts there with direct counts on $200$ random graphs. In \texttt{check\_cycle\_cases.py} we checked the shape classification and tested the sharp examples and their reflections at ranks 1 to 25. In \texttt{check\_ratio\_traces.py} we verified both mean corrections of Lemma~\ref{oneinput} by interval arithmetic, checked the quadratics in \eqref{angles} by rational arithmetic, verified the determinant identities symbolically and tested the lifted phases on $8192$ circles, the count averages on $32$ circles and the first Fourier coefficients. Direct matrix counts tested Lemma~\ref{ring} and \eqref{thetaineq} on $16\,384$ circles, $4096$ theta graphs and the sharp examples, and the identity behind Corollary~\ref{reflect} on $141$ graphs. We tested $16\,384$ replacements with symmetric exterior matrices, $4096$ cyclic chains and $32$ examples of the limiting construction. For Lemma~\ref{twopaths} and Theorem~\ref{rankthree} we tested $8192$ matrix triples, $16\,384$ path phases, the junction phases, $8192$ rank-one changes, both matrix inequalities, and direct counts on $8192$ theta graphs, $8192$ subdivided $K_4$ graphs, $16\,384$ three-arm graphs and $24\,576$ graphs with a prism or $K_{3,3}$ core.
 
-Lean verifies scalar steps, given their inputs: Lemma~\ref{joins}, the symmetric cosine bound and the estimate for $\tan\kappa$ in Lemma~\ref{ring}, the polynomial inequality for odd parity in Proposition~\ref{twocycle}, the singularity, positivity and length arithmetic in Proposition~\ref{twoterm}, the numerical margins from the stated moments and the final count in Proposition~\ref{linear}, the open junction coefficient, the folded sine estimate, the rational step in the rank-one comparison, the trace bound and the final arithmetic in Lemma~\ref{twopaths}, and the complementary index calculation in \eqref{reflectcount}. The cutting of cycles and the spectral comparisons remain outside the formal proof.
+Lean verifies scalar steps, given their inputs: Lemma~\ref{joins}, the symmetric cosine bound and the estimate for $\tan\kappa$ in Lemma~\ref{ring}, the polynomial inequality for odd parity in Proposition~\ref{twocycle}, the singularity, positivity and length arithmetic in Proposition~\ref{twoterm}, scalar steps of the linear estimate in Section~\ref{sec:linear} including the original block budgets and path products, the open junction coefficient, the folded sine estimate, the rational step in the rank-one comparison, the trace bound and the final arithmetic in Lemma~\ref{twopaths}, and the complementary index calculation in \eqref{reflectcount}. The cutting of cycles and the spectral comparisons remain outside the formal proof.
 
 \begin{thebibliography}{9}
 \bibitem{ABB} L. Alon, R. Band and G. Berkolaiko, \emph{Nodal statistics on quantum graphs}, Comm. Math. Phys. 362 (2018), 909--948, \href{https://arxiv.org/pdf/1709.10413}{arXiv:1709.10413}.

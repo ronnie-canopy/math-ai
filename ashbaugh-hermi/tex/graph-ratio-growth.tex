@@ -15,7 +15,7 @@
 \date{Draft of 1 January 2027, prepared for Lotfi Hermi}
 \begin{document}
 \begin{abstract}
-Let $S$ be the supremum of the ratio $\lambda_k/\lambda_1$ of Laplacian eigenvalues over compact metric graphs with $N$ Neumann leaves, $\beta$ independent cycles and at least one Dirichlet leaf. Put $s=N+3\beta$ and $T=2k-2+s$. We show that $S=T^2$ for $s=1$, and that for $s\ge2$ the difference $T^2-S$ lies between $s^3/(4T)$ and $16s^3/T$. The proof compares the first eigenfunction with an interval that carries a mass at its end. If $T\ge20s>0$ we find $S$ exactly. Up to scaling it is attained by a single graph, in which one Dirichlet arm meets $N$ free arms and $\beta$ equal lassos at a common vertex. If $s$ tends to infinity more slowly than $k$, then $T^2-S$ is asymptotic to $\zeta(2)(N+5\beta)^3/T$. For fixed $N,\beta$ with $s>0$ the difference $T^2-S$ has an expansion in powers of $1/T$ with leading coefficient $\zeta(2)\bigl((N+5\beta)^3-N-77\beta\bigr)$. This number measures how much less the free end of the best graph yields under a uniform load than an interval of the same length.
+Let $S$ be the supremum of the ratio $\lambda_k/\lambda_1$ of Laplacian eigenvalues over compact metric graphs with $N$ Neumann leaves, $\beta$ independent cycles and at least one Dirichlet leaf. Put $s=N+3\beta$ and $T=2k-2+s$. We show that $S=T^2$ for $s=1$, and that for $s\ge2$ the difference $T^2-S$ lies between $s^3/(4T)$ and $16s^3/T$. We compare the graph with an interval carrying an end mass. If $5T\ge27(N+5\beta)>0$ we find $S$ exactly. Up to scaling it is attained by a single graph, in which one Dirichlet arm meets $N$ free arms and $\beta$ equal lassos at a common vertex. For one fixed end and only loops, we optimize the number of junction loops exactly for large graphs when $T/(N+5\beta)$ tends to a constant above one. With six loops and no free ends, the last index where a junction loop helps is $25$. If $s$ tends to infinity more slowly than $k$, then $T^2-S$ is asymptotic to $\zeta(2)(N+5\beta)^3/T$. For fixed $N,\beta$ with $s>0$ the difference $T^2-S$ has an expansion in powers of $1/T$ with leading coefficient $\zeta(2)\bigl((N+5\beta)^3-N-77\beta\bigr)$. This number measures how much less the free end of the best graph yields under a uniform load than an interval of the same length.
 \end{abstract}
 \maketitle
 
@@ -59,16 +59,16 @@ For $n\ge1$ we have $S\sim\rho_n(k)^2$ whenever $M+N\to\infty$ and $\beta=o(M+N)
 By a \emph{loop} we mean a circle that meets the rest of the graph at just one point, and by a \emph{lasso} a loop at the end of an edge, its handle. Let $\phi$ be the continuous function with $\tan\phi(u)=2\tan u$ and $\phi(0)=0$.
 
 \begin{theorem}\label{eventual}
-Let $T\ge20s>0$. Then $S=q^{-2}$, where $h=\pi/2$ and $q$ is the first positive solution of
+Let $5T\ge27(N+5\beta)>0$. Then $S=q^{-2}$, where $h=\pi/2$ and $q$ is the first positive solution of
 \[
  (M-\beta)\pi q+\arctan\big(N\tan(hq)+\beta\tan\theta\big)=h,\qquad
  \theta=hq+(1+q)\phi(d),\quad d=\frac{\pi q}{1+q}.
 \]
 Up to scaling and subdivision only one graph has the ratio $S$. It has one Dirichlet arm of length $(M-\beta)\pi$ ending at a common junction. From it run $N$ free arms of length $h$ and $\beta$ lassos with handles of length $h+\phi(d)$ and loops of length $2(\pi-d)$. For each prescribed number $D>1$ of Dirichlet leaves the supremum is the same and is not attained.
 \end{theorem}
-At the frequency of $\lambda_k$ the long arm of this graph carries half waves and every free arm a quarter wave. The condition is sufficient. In this range $S$ increases strictly with either count at fixed $k$. Indeed start from the maximizer for the smaller pair of counts and attach to its junction a free arm of length $h$ or a loop of length $\pi$. Pinning the junction adds a mode at one and none below one, so interlacing as in Lemma~\ref{higherlasso} keeps $\lambda_k=1$. Extending the positive first mode constantly over the addition strictly lowers its Rayleigh quotient. The smaller pairs satisfy the same threshold whenever $s>0$, and for the zero pair $k^2<(2k-1)^2\le S$ by Theorem~\ref{many} and \eqref{rho}. So the maximum is also attained in the class where $N$ and $\beta$ are upper bounds, as asked in \cite[Open Problem~1.12(5)]{HKR}, for these $k$ and the denominator $\lambda_1$.
+At the frequency of $\lambda_k$ the long arm of this graph carries half waves and every free arm a quarter wave. Since $N+5\beta\le5s/3$, the simpler condition $T\ge9s>0$ suffices. In this range $S$ increases strictly with either count at fixed $k$. Indeed start from the maximizer for the smaller pair of counts and attach to its junction a free arm of length $h$ or a loop of length $\pi$. Pinning the junction adds a mode at one and none below one, so interlacing as in Lemma~\ref{higherlasso} keeps $\lambda_k=1$. Extending the positive first mode constantly over the addition strictly lowers its Rayleigh quotient. The smaller pairs satisfy the same threshold whenever $s>0$, and for the zero pair $k^2<(2k-1)^2\le S$ by Theorem~\ref{many} and \eqref{rho}. So the maximum is also attained in the class where $N$ and $\beta$ are upper bounds, as asked in \cite[Open Problem~1.12(5)]{HKR}, for these $k$ and the denominator $\lambda_1$.
 
-The threshold has the right order in $s$, see Remark~\ref{order}. The formula for $S$ gives its size when the graphs grow with $k$ and when they do not. Put $a=N+5\beta$. This counts the quarter waves beyond the long arm in the construction with loops of length $2\pi$.
+Proposition~\ref{order} shows why the threshold must grow linearly in $s$. For trees with one fixed end and loops at arbitrary vertices, Theorem~\ref{split} gives the sharp asymptotic transition at $T/(N+5\beta)=1+\sqrt2\arctan\sqrt2$. The formula for $S$ gives its size when the graphs grow with $k$ and when they do not. Put $a=N+5\beta$. This counts the quarter waves beyond the long arm in the construction with loops of length $2\pi$.
 
 \begin{corollary}\label{loopdensity}
 As $a\to\infty$ and $a/T\to0$,
@@ -78,7 +78,7 @@ As $a\to\infty$ and $a/T\to0$,
 \end{corollary}
 
 \begin{corollary}\label{fixed}
-Let $T\ge20s>0$ and put
+Let $T\ge12a>0$ and put
 \[
  \kappa=a^3-N-77\beta,\qquad B=3a^5-5a^2(N+77\beta)+2N+2170\beta .
 \]
@@ -92,7 +92,7 @@ Uniformly in the counts,
 \end{corollary}
 Remark~\ref{allorders} gives all the coefficients. For $\beta=0$ we have $\kappa=N^3-N$, and for $N=0$, $\beta=1$ it is $48$. The number $\zeta(2)\kappa$ is a deficit of torsional rigidity, see Remark~\ref{torsion}. At the lower frequency the far end of the graph moves almost rigidly, and what counts is how much less it yields under a uniform load than an interval of the same length.
 
-\emph{Method.} For Theorem~\ref{many} we replace the level $u$ of the first eigenfunction by a coordinate in which $u$ lives on an interval with the same energy. The length bound, applied after the part of the graph below a level is replaced by intervals, controls the length above each level. A lasso tree with one long arm gives the bound from the other side. For Theorem~\ref{eventual} we use that every cycle with several contacts costs a fixed amount of length, on average at least $\pi/6$ at the frequency of $\lambda_k$, by the companion paper~\cite{Cycles}. We cut the remaining cycles and compare phases at two frequencies. Any length between the junctions, and any length of a terminal arm beyond that of the best graph, would do more good in the long arm.
+\emph{Method.} For Theorem~\ref{many} we replace the level $u$ of the first eigenfunction by a coordinate in which $u$ lives on an interval with the same energy. The length bound, applied after the part of the graph below a level is replaced by intervals, controls the length above each level. A lasso tree with one long arm gives the bound from the other side. For Theorem~\ref{eventual} we use that every cycle with several contacts costs a fixed amount of length, on average at least $\pi/4$ at the frequency of $\lambda_k$, by the companion paper~\cite{Cycles}. For five and more such cycles that bound is computer-assisted. We cut the remaining cycles and compare phases at two frequencies. Any length between the junctions, and any length of a terminal arm beyond that of the best graph, would do more good in the long arm.
 
 \emph{Earlier work.} Serio~\cite{Serio} studies graphs for which the length bounds are sharp and introduces the lasso trees used below. Torsional rigidity on metric graphs is studied by Mugnolo and Pl\"umer~\cite{MP}. The traces of inverse powers on an interval, from which our values of $\zeta$ come, are in the papers of Ashbaugh, Gesztesy, Hermi, Kirsten, Littlejohn and Tossounian~\cite{AGHKLT,AGHKLT2}. The indexed description of a preprint by Z.~He~\cite{He} announces bounds and attainment under upper bounds on $N,\beta$ with interior Dirichlet marks allowed. See Remark~\ref{marks}. We could not check the full text.
 
@@ -119,7 +119,7 @@ Put $h=\pi/2$. At a join we lose the length
 \]
 By \cite[Lemma~2.1]{Cycles} the distances of $a$, $b$ and $B(a,b)$ to $\pi\mathbb Z$ are at most $\sigma(a,b)$. Let $G$ have $D\ge1$ Dirichlet leaves, and let exactly $b$ of its cycles be loops. If $\lambda_k(G)\ge1$, then
 \begin{equation}\label{cyclebound}
- |G|\le\pi\bigl(k-2+D+\tfrac N2+\tfrac{3\beta}2\bigr)-\tfrac\pi6(\beta-b)
+ |G|\le\pi\bigl(k-2+D+\tfrac N2+\tfrac{3\beta}2\bigr)-\tfrac\pi4(\beta-b)
 \end{equation}
 by \cite[Theorem~1.1]{Cycles}. Without the last term this is the length bound \cite[Theorem~4.9]{BKKM}.
 
@@ -302,10 +302,10 @@ To recover the prescribed counts for the supremum, attach the missing Neumann ar
 \end{remark}
 
 \section{The best graph for large \texorpdfstring{$T$}{T}}\label{sec:fixed}
-Put $h=\pi/2$, $a=N+5\beta$ and $L=hT$, so that $T-a=2(M-\beta)$. Since $a\le5s/3$, the condition of Theorem~\ref{eventual} gives $M-\beta\ge9s$. We first study the graphs of Theorem~\ref{eventual} with arbitrary loop lengths. From a common centre run a Dirichlet arm of length $\pi(M-\beta)$, $N$ free arms of length $h$ and $\beta$ lassos with handles of length $h+\phi(d_i)$ and loops of length $2(\pi-d_i)$, where $0\le d_i<h$. This is the variation in \cite[Remark~7.1]{Trees} applied to all loops.
+Put $h=\pi/2$, $a=N+5\beta$ and $L=hT$, so that $T-a=2(M-\beta)$. The condition of Theorem~\ref{eventual} gives $M-\beta\ge11a/5$. We first study the graphs of Theorem~\ref{eventual} with arbitrary loop lengths. From a common centre run a Dirichlet arm of length $\pi(M-\beta)$, $N$ free arms of length $h$ and $\beta$ lassos with handles of length $h+\phi(d_i)$ and loops of length $2(\pi-d_i)$, where $0\le d_i<h$. This is the variation in \cite[Remark~7.1]{Trees} applied to all loops.
 
 \begin{lemma}\label{higherlasso}
-Let $M-\beta\ge7s>0$. These graphs have $\lambda_k=1$. The least value of $\sqrt{\lambda_1}$ is the number $q$ of Theorem~\ref{eventual}, and it is attained only if every $d_i$ is the number $d$ given there.
+Let $M-\beta\ge11a/5>0$. These graphs have $\lambda_k=1$. The least value of $\sqrt{\lambda_1}$ is the number $q$ of Theorem~\ref{eventual}, and it is attained only if every $d_i$ is the number $d$ given there.
 \end{lemma}
 \begin{proof}
 Pin the centre. Each lasso has one eigenvalue below one and a mode at one. Indeed the odd modes start at frequency $\pi/(\pi-d_i)\ge1$ and the even phase at one is $h+\phi(d_i)+\phi(\pi-d_i)=3h$. Thus the pinned count below one is $M-1$ and there are at least two modes at one, counting the long arm. Releasing the centre gives $\lambda_k=1$ by interlacing.
@@ -314,19 +314,19 @@ At the ground frequency $q$ the input coefficient of a lasso, divided by $q$, is
 \[
  \theta(q,d)=q(h+\phi(d))+\phi(q(\pi-d)).
 \]
-By constant extension of the first mixed mode on the long arm we have $q\le1/(T-a)\le1/(14s)$. All these angles are at most $5hq<h$ by $\phi'\le2$. For fixed $q$ the derivative in $d$ is $q(\phi'(d)-\phi'(q(\pi-d)))$, positive before $d=\pi q/(1+q)$ and negative after. Maximizing each angle minimizes the first frequency: the sum of the input tangents increases with $q$ while the cotangent of the long arm decreases. The envelope is continuous and increasing, and its first intersection is attained by this common choice of $d$.
+By constant extension of the first mixed mode on the long arm we have $q\le1/(T-a)\le1/6$, since $M-\beta$ is an integer. All these angles are at most $5hq<h$ by $\phi'\le2$. For fixed $q$ the derivative in $d$ is $q(\phi'(d)-\phi'(q(\pi-d)))$, positive before $d=\pi q/(1+q)$ and negative after. Maximizing each angle minimizes the first frequency: the sum of the input tangents increases with $q$ while the cotangent of the long arm decreases. The envelope is continuous and increasing, and its first intersection is attained by this common choice of $d$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{eventual}]
 By Lemma~\ref{higherlasso} the graph in the theorem has ratio $q^{-2}$. Consider any graph whose ratio is at least $q^{-2}$ and normalize it by $\lambda_k=1$. We show that $\lambda_1\ge q^2$, with equality only for the same graph. Put
 \[
- t_*=\arctan\big(N\tan(hq)+\beta\tan\theta\big),\qquad \epsilon=\tan^2t_* .
+ t_*=\arctan\big(N\tan(hq)+\beta\tan\theta\big),\qquad \epsilon=\sin^2t_* .
 \]
-From $2x-2x^3\le\phi(x)\le2x$ for $x\ge0$ and $q\le1/(T-a)$ we get
+The trial in Section~\ref{sec:interval} for the lasso tree with $d_i=0$ gives $T^2-q^{-2}\le4(ha)^3/(3L)=\pi^2a^3/(3T)<0.021T^2$ by Lemma~\ref{higherlasso}. With $2x-2x^3\le\phi(x)\le2x$ for $x\ge0$ we get
 \begin{equation}\label{scales}
- q\le\frac1{18s},\qquad 5h-63q^2\le\frac\theta q\le5h,\qquad t_*\le ahq,\qquad \epsilon\le8.4(s/T)^2\le0.021.
+ q\le\frac{1.012}T,\quad 5h-63q^2\le\frac\theta q\le5h,\quad t_*\le ahq<0.295,\quad \epsilon\le0.087.
 \end{equation}
-For the last bound use $ahq\le(5h/3)(12/11)s/T<0.143$ and $\tan x\le x/(1-x^2/2)$ on this interval.
+Indeed $\theta=hq+(1+q)\phi(d)$, and adding positive angles up to $ahq$ increases the tangent by at least the sum of their tangents. Use $\sin^2 t_*\le(1.012\cdot5h/27)^2$.
 
 \smallskip\noindent
 \emph{An early cut.}
@@ -339,19 +339,23 @@ If $n(x)$ points lie on a level, then the sum of $1/|u'|$ over them is at least 
  \mathcal E\Bigl(T^2-\frac1{\lambda_1}\Bigr)=\Phi+\Psi,\qquad
  \Phi=T^2\int_0^L|g'|^2-\int_0^Lg^2\ge0,\qquad \Psi=\int_0^Y2gg'e\,dx .
 \end{equation}
-Put $\Delta=T^2-1/\lambda_1$. The trial of Section~\ref{sec:interval} for the lasso tree with $d_i=0$ gives $\Delta\le16s^3/T$. Write $g=c\sin(x/T)+p$ with $p$ orthogonal to the first mode. Since $2h^2\int_0^hgg'/x\,dx\le4h^2\int_0^h|g'|^2$ by Cauchy's and Hardy's inequalities, and by the next frequency for $p$,
+Put $\Delta=T^2-1/\lambda_1$. Since $1/\lambda_1\ge q^{-2}$ we have $\Delta\le\pi^2a^3/(3T)$. Write $g=c\sin(x/T)+p$ with $p$ orthogonal to the first mode. Since $2h^2\int_0^hgg'/x\,dx\le4h^2\int_0^h|g'|^2$ by Cauchy's and Hardy's inequalities, and by the next frequency for $p$,
 \[
  \mathcal E\le\frac{L}{T^2-\Delta-4h^2}\le\frac2T,\qquad
  |c|\le4/\pi,\qquad
  \int|p'|^2\le9\Phi/(8T^2).
 \]
-Here $|c|$ follows by projection since $0\le g\le1$. Integration by parts, then Hardy's inequality for $p$, bound the negative contribution to $\Psi$ by
+For the energy bound, $T\ge10.8$ if $a\ge2$, while $a=1$ gives $T\ge7$ and $\Delta\le0$ by $q=1/T$. The bound on $|c|$ follows by projection since $0\le g\le1$. Integration by parts, then Hardy's inequality for $p$, bound the negative contribution to $\Psi$ by
 \[
  \int_0^h g^2(h^2/x^2-1)\,dx
  \le\frac{4c^2h^3}{3T^2}+8h^2\int|p'|^2
  \le\frac{9+23\Phi}{T^2}.
 \]
-Since $\mathcal E\Delta\le32s^3/T^2$ and $g(T/4)^2\le\frac T4\mathcal E\le\frac12$, the monotonicity of $e$ and \eqref{twoparts} give $e(T/4)\le2(32s^3+9)/T^2\le82s^3/T^2$. This is below $0.21s\le0.0105T$. By the slope bound there is a regular level $X\in[T/8,T/4]$ with just one point. Cut the graph there into a near part $P$, which contains all Dirichlet leaves, and a far part of length $L-X-e(X)$. Both are connected. As in \eqref{level} the first eigenfunction plays no further role.
+Since $g(T/4)^2\le\frac T4\mathcal E\le\frac12$, we have $Y>T/4$. By monotonicity of $e$ and \eqref{twoparts},
+\[
+ e(T/4)\le2(\mathcal E\Delta+9/T^2)\le2(6.6a^3+9)/T^2 .
+\]
+For $a\ge2$ this is below $0.1T$. For $a=1$ use $18/T^2<0.053T$ instead. In both cases $e(T/4)<3(T/4-h)$, so the slope bound gives a regular level $X\in[h,T/4]$ with just one point. Cut the graph there into a near part $P$, which contains all Dirichlet leaves, and a far part of length $L-X-e(X)$. Both are connected. As in \eqref{level} the first eigenfunction plays no further role.
 
 Let $P$ contain $N_0$ free leaves and $\beta_0$ independent cycles, and put $r=N_0+\beta_0$. Of the far cycles let $l$ be loops, and let $b=\beta-\beta_0-l$ be the remaining rank. Cut all cycles of $P$, including its loops. Then cut the $b$ remaining independent cycles on the far side using edges outside its $l$ loops. Each cut makes a free tip and cannot increase $\lambda_1$. So it is enough to bound the first eigenvalue of the graph $G'$ obtained after all $\beta_0+b$ cuts. At the high frequency we also use the graph before the last $b$ cuts.
 
@@ -359,9 +363,9 @@ Let $P$ contain $N_0$ free leaves and $\beta_0$ independent cycles, and put $r=N
 \emph{The near part.}
 Take generic $w<1$ close to one. Let $\alpha$ and $\alpha'$ be the phases of the cut near tree at the level $X$, at the frequencies $w$ and $qw$. Replacing this tree by a Dirichlet interval of length $\alpha/w$ preserves the number of eigenvalues below $w^2$, by \eqref{counting} on the near tree and since the boundary coefficient $w\cot\alpha$ is the same. This number is at most $k+\beta_0-1$. The length bound for one Dirichlet leaf gives
 \[
- \alpha\le(1-w)L+w(X+e(X))-hr<0.27\,T .
+ \alpha\le(1-w)L+w(X+e(X))-hr<0.351\,T .
 \]
-Hence $q\alpha<0.30$ and $r\tan(hq)<0.09$. We claim
+Hence $q\alpha<0.36$ and $r\tan(hq)\le\tan(ahq)<0.31$. We claim
 \begin{equation}\label{lowstem}
  \alpha'\le q\alpha+\tfrac12rhq ,
 \end{equation}
@@ -392,23 +396,32 @@ Let $\Sigma=\sum\sigma$ be the sum over the joins of the far cut tree, and put $
 \[
  H<(M-\beta)\pi+2\pi(\beta_0+b)-\Sigma .
 \]
-For the second bound keep the $b$ cycles. Replace the near tree by an interval of length $\alpha$ and each loop by a free arm of length $\phi(z_i)$. This removes exactly $\sum j_i$ modes below the threshold. On each loop the odd modes account for $j_i$. For the even modes pin the base. The folded half-loop and replacement arm have the same pinned count since $\phi$ preserves the thresholds $h+j\pi$, and for a given base value they give the same coefficient $-2\tan z_i=-\tan\phi(z_i)$ in the shifted form at unit frequency. The new graph has one Dirichlet leaf, $N-N_0+l$ free leaves, rank $b$ and no loops. Its length is $\alpha+g_0+\sum A_i-\pi\sum j_i$. This length is unchanged by detaching the $b$ edges, and the replacement arms preserve the contacts of the remaining cycles. With $c(b)=\pi b/6$, \eqref{cyclebound} gives
+For the second bound keep the $b$ cycles. Replace the near tree by an interval of length $\alpha$ and each loop by a free arm of length $\phi(z_i)$. This removes exactly $\sum j_i$ modes below the threshold. On each loop the odd modes account for $j_i$. For the even modes pin the base. The folded half-loop and replacement arm have the same pinned count since $\phi$ preserves the thresholds $h+j\pi$, and for a given base value they give the same coefficient $-2\tan z_i=-\tan\phi(z_i)$ in the shifted form at unit frequency. The new graph has one Dirichlet leaf, $N-N_0+l$ free leaves, rank $b$ and no loops. Its length is $\alpha+g_0+\sum A_i-\pi\sum j_i$. This length is unchanged by detaching the $b$ edges, and the replacement arms preserve the contacts of the remaining cycles. With $c(b)=\pi b/4$, \eqref{cyclebound} gives
 \[
  H\le(M-\beta)\pi+2\pi(\beta_0+b)-c(b).
 \]
-We take the two bounds with weights $7/10$ and $3/10$, saving $(7\Sigma+3c(b))/10$.
+We take the two bounds with weights $3/10$ and $7/10$, saving $(3\Sigma+7c(b))/10$.
 
 \smallskip\noindent
 \emph{Short terminals.}
 If there are at least two terminals, we claim
 \begin{equation}\label{shortterm}
- \sum_i(-\delta_i)_+\le32\Sigma+10R_0 .
+ \sum_i(-\delta_i)_+\le\tfrac{10}3\Sigma+4R_0 .
 \end{equation}
-For $\delta_i<0$ charge the terminal to its first join, which has two inputs. Always $\delta_i\ge-3h$. So a join with $\sigma\ge0.3$ pays by $3h\le16\sigma$. Let $\sigma<0.3$. By \cite[Lemma~2.1]{Cycles} $\delta_i$ is within $\sigma$ of $\pi\mathbb Z$. If it is near zero, then $-\delta_i\le\sigma$. Otherwise the terminal is a lasso with $\delta_i$ near $-\pi$. Then $A_i\le h+0.3$, so $j_i=0$, and $z_i\le h+0.6$ by $\phi'\ge1/2$. Since $2z-\phi(z)$ has derivative in $[0,3/2]$ and a lasso requires $s\ge3$, \eqref{scales} gives
+Let $D=-\delta_i>0$ and let $\sigma$ be the loss at the first join of this terminal. We prove $D\le5\sigma/3+4R_i$. Each join is charged at most twice. For $D\le h$ we have $D\le\sigma$ by \cite[Lemma~2.1]{Cycles}. This includes all free arms.
+
+Otherwise the terminal is a lasso with $z_i<\pi$, since $z_i\ge\pi$ gives $A_i\ge4h$. Put $K=\arcsin(1/3)$. Since $\tan(\phi(z)-z)=\tan z/(1+2\tan^2z)$, we have $\phi(z)\ge z-K$ on $[0,\pi]$. Now $\phi(z_i)\le A_i=3h-D$ and $T\ge27$ since $a\ge5$. Thus \eqref{scales} gives
 \[
- R_i\ge\frac\theta q-3h-(2z_i-\phi(z_i))\ge2h-63q^2-(h+0.9)>\tfrac12 ,
+ R_i\ge\frac\theta q-3h-2z_i+\phi(z_i)\ge D-h-2K-63q^2>D-3\pi/4.
 \]
-and $10R_i>3h$.
+This suffices when $D\ge\pi$.
+
+For $h<D<\pi$ the terminal enters with remainder $x=\pi-D\in(0,h)$. We use the minimum loss from the proof of \cite[Lemma~6.4]{Cycles}. Write $y$ for the other input remainder and $u$ for the output remainder. Then $\cot u+\cot(\pi-y)=\cot x>0$. Hence $u+\pi-y<\pi$. At fixed sum below $\pi$ the sum of cotangents is least at equal arguments, by the sine addition formula. Thus $u+\pi-y\ge2\phi(x)$ and
+\[
+ \sigma=u+\pi-y-x\ge2\phi(x)-x
+ \ge\tfrac95\min(x,\pi/4).
+\]
+Indeed $2\phi(x)-x$ is concave and increasing on $[0,h]$, vanishes at zero and exceeds $9\pi/20$ at $\pi/4$ since $\arctan(1/3)>1/3-1/81>\pi/10$. For $x\ge\pi/4$ this gives $5\sigma/3\ge3\pi/4\ge D$. For $x<\pi/4$ add $5\sigma/3\ge3x$ to $4R_i\ge4D-3\pi$.
 
 \smallskip\noindent
 \emph{The low phase of the far part.}
@@ -416,7 +429,7 @@ At $qw$ no odd mode is missed, since $z_i\le L/2$ and $qL/2<\pi$. Write a phase 
 \[
  U=\arctan\Bigl(\sum\tan C_i\Bigr)+\sum(B_i-C_i)+qg_0 ,
 \]
-provided that $U<h$, since the same bound for each subtree then keeps its $\gamma$ below $h$. In each variable $C_i$ the first term has derivative at least $1-\epsilon$ up to $t_i$. With $B_i-t_i=q(\delta_i-R_i)$ and $(t_i-B_i)_+\le q(R_i+(-\delta_i)_+)$ this gives
+provided that $U<h$, since the same bound for each subtree then keeps its $\gamma$ below $h$. In each variable $C_i$ the first term has derivative at least $\cos^2t_*=1-\epsilon$ up to $t_i$, since the sum of tangents is at most $\tan t_*$. With $B_i-t_i=q(\delta_i-R_i)$ and $(t_i-B_i)_+\le q(R_i+(-\delta_i)_+)$ this gives
 \[
  U\le t_F+\sum(B_i-t_i)+\epsilon\sum(t_i-B_i)_+ +qg_0
  \le t_F+q\Bigl(g_0+\sum\delta_i-(1-\epsilon)R_0+\epsilon\sum(-\delta_i)_+\Bigr).
@@ -425,16 +438,20 @@ With one terminal $U=B_1$ and this estimate is exact with $\epsilon$ replaced by
 
 \smallskip\noindent
 \emph{Conclusion.}
-In $t_F$ the near leaves and cycles are missing, and $b$ cycles are replaced by free arms. So by \eqref{scales}
+In $t_F$ the near leaves and cycles are missing, and $b$ cycles are replaced by free arms. The maximizing choice in Lemma~\ref{higherlasso} does at least as well as $d_i=0$, so
 \[
- \frac{t_*-t_F}q\ge(1-\epsilon)\bigl(hN_0+(5h-63q^2)\beta_0+(4h-63q^2)b\bigr)
- \ge\tfrac34hr+2\pi(\beta_0+b)-62(s/T)^2b .
+ \tan\theta\ge\tan(hq+\phi(\pi q))\ge\tan(hq)+2\tan(\pi q)\ge\tan(hq)+4hq .
 \]
-For the last term, if $b>0$ then $s\ge3$ and $4h\epsilon+63q^2\le (33.6h+63(12/11)^2/9)(s/T)^2<62(s/T)^2$. Add \eqref{lowstem} and the bound on $U$, and use the weighted mean of the two bounds on $H$, \eqref{shortterm} and $t_*+q(M-\beta)\pi=h$. This gives
+Using the minimum derivative of the arctangent up to $\tan t_*$ we obtain
 \[
- \alpha'+U<h-q\Bigl(\tfrac14hr+(\tfrac7{10}-32\epsilon)\Sigma+(1-11\epsilon)R_0+\tfrac3{10}c(b)-62(s/T)^2b\Bigr).
+ \frac{t_*-t_F}q\ge(1-\epsilon)h(N_0+5\beta_0+4b)
+ \ge\tfrac{11}{20}hr+2\pi(\beta_0+b)-4h\epsilon b .
 \]
-Here $32\epsilon\le0.672<7/10$, and the net coefficient of $b$ is positive since $62(s/T)^2\le62/400<\pi/20$. So $\alpha'+U<h$, in particular $U<h$ as needed. The phases on the two sides of the level $X$ add up to less than $\pi$ at the frequency $qw$. Hence $\lambda_1(G)\ge\lambda_1(G^\prime)\ge q^2w^2$, and $w\uparrow1$ gives $\lambda_1(G)\ge q^2$.
+Here $5(1-\epsilon)>4.55$. Add \eqref{lowstem} and the bound on $U$, and use the weighted mean of the two bounds on $H$, \eqref{shortterm} and $t_*+q(M-\beta)\pi=h$. This gives
+\[
+ \alpha'+U<h-q\Bigl(\tfrac{hr}{20}+(\tfrac3{10}-\tfrac{10}3\epsilon)\Sigma+(1-5\epsilon)R_0+(\tfrac7{10}-8\epsilon)c(b)\Bigr).
+\]
+Here $10\epsilon/3\le0.29$ and $8\epsilon\le0.696$. So $\alpha'+U<h$, in particular $U<h$ as needed. The phases on the two sides of the level $X$ add up to less than $\pi$ at the frequency $qw$. Hence $\lambda_1(G)\ge\lambda_1(G^\prime)\ge q^2w^2$, and $w\uparrow1$ gives $\lambda_1(G)\ge q^2$.
 
 Let equality hold. Then $q$ is also the first frequency on $G^\prime$. Both limiting phases at the cut are positive and their sum is at most $\pi$. Thus neither side has a pinned mode there, and matching the first eigenfunction forces the two cotangents to cancel. The sum tends to $\pi$. So $r$, $b$, $\Sigma$ and $R_0$ vanish in the limit, and there is one Dirichlet leaf by the strict form of \eqref{lowstem}. If there are at least two terminals, \eqref{shortterm} gives $B_i\ge t_i>0$ in the limit. Since $\alpha^\prime$ has positive limit, $U$ stays strictly below $h$. The partial derivatives of $F$ are strictly below one where the other variable is positive and strictly positive throughout this smaller square. So an edge between joins or an excess $B_i>t_i$ would leave a gap when it is moved. Hence there is one junction, all $B_i=t_i$ and all $z_i=\pi-d$, which are the lengths in the theorem. The length of the remaining arm follows from the first frequency. With one terminal only the total straight length matters, and it follows in the same way. The short arms of Section~\ref{sec:interval} give the same supremum for each prescribed $D$.
 \end{proof}
@@ -468,7 +485,7 @@ With $\theta(z)$ as in Theorem~\ref{eventual}, put
 \[
  C(z)=1+az-h^{-1}\arctan\big(N\tan(hz)+\beta\tan\theta(z)\big).
 \]
-Throughout the range $T\ge20s>0$ we have the convergent expansion
+For $T\ge12a>0$ we have the convergent expansion
 \[
  S=T^2-\sum_{r\ge1}\frac{2}{rT^r}[z^{r+2}]C(z)^r .
 \]
@@ -481,7 +498,7 @@ To prove this use the branches analytic at zero. On $|z|\le1/(6a)$ we have $|hz|
  |N\tan(hz)+\beta\tan\theta(z)|\le(6/5)h|z|(N+7\beta)<1/2,
  \qquad |C(z)|\le1+a|z|+(6/5)^2|z|(N+7\beta)<5/3 .
 \]
-For $|v|<1/(10a)$, Rouch\'e's theorem gives a unique simple root of $z=vC(z)$ inside this circle. It depends analytically on $v$ and at $v=1/T$ is $q$, since $T\ge12a$ and $q\le1/(T-a)$. As $C(z)=1+O(z^3)$, the inverse square of this root is $v^{-2}+O(v)$ near zero. For $r\ge1$ its coefficient of $v^r$ is the residue of $q^{-2}v^{-r-1}\,dv$. Integration by parts gives the residue of $-(2/r)q^{-3}v^{-r}\,dq$, as claimed. The Cauchy estimate gives $|[z^{r+2}]C(z)^r|\le36a^2(10a)^r$, and summing the geometric majorant proves the error bound. Since the tangent and arctangent series are odd with rational coefficients and $\pi=2h$, each coefficient is a polynomial in $N,\beta,h^2$ over the rationals. Each positive power $h^{2j}$ is a rational multiple of $\zeta(2j)$ by Euler's formula. For instance the coefficient of $T^{-4}$ is
+For $|v|<1/(10a)$, Rouch\'e's theorem gives a unique simple root of $z=vC(z)$ inside this circle. It depends analytically on $v$ and at $v=1/T$ is $q$, since $q\le1/(T-a)\le1/(11a)$. Theorem~\ref{eventual} applies since $T\ge12a$. As $C(z)=1+O(z^3)$, the inverse square of this root is $v^{-2}+O(v)$ near zero. For $r\ge1$ its coefficient of $v^r$ is the residue of $q^{-2}v^{-r-1}\,dv$. Integration by parts gives the residue of $-(2/r)q^{-3}v^{-r}\,dq$, as claimed. The Cauchy estimate gives $|[z^{r+2}]C(z)^r|\le36a^2(10a)^r$, and summing the geometric majorant proves the error bound. Since the tangent and arctangent series are odd with rational coefficients and $\pi=2h$, each coefficient is a polynomial in $N,\beta,h^2$ over the rationals. Each positive power $h^{2j}$ is a rational multiple of $\zeta(2j)$ by Euler's formula. For instance the coefficient of $T^{-4}$ is
 \[
  \beta\big(128h^2+(576-64a^2)h^4\big)-3\big(\kappa h^2/3\big)^2 .
 \]
@@ -514,23 +531,241 @@ where $D_r$ is the Dirichlet Laplacian with both ends fixed and $x$ denotes the 
 For example $0\le\rho_N(m)^2-\pi^2 A(m-1,N/2)\le1$. At fixed $r=m-1$ the difference tends to $\pi^2/12$. Indeed expanding $\cot(rq)=N\tan(q/2)$ at the smallest positive frequency gives $q^{-2}=rN/2+(r^2+1/4)/3+O_r(N^{-1})$, while the loaded equation replaces $\tan(q/2)$ by $q/2$.
 \end{remark}
 
-\begin{remark}[The order of the threshold]\label{order}
-The threshold must grow at least linearly in $s$. Take $\beta=1$ and $N\to\infty$ with $M/N\to\mu>0$. Compare the lasso of Theorem~\ref{eventual} with a star having an arm of length $\pi M$, $N$ free arms of length $h$ and a loop of length $\pi$ at its centre. At the pinned centre both have $M-1$ modes below one and at least two at one, giving $\lambda_k=1$ by interlacing. For the lasso use the count in Lemma~\ref{higherlasso}, which needs only $M>1$. Write $X=N\tan(hq)$ and $\theta$ as in Theorem~\ref{eventual}. The two ground frequencies solve respectively
+\begin{proposition}[How many loops to put at the junction]\label{order}
+Suppose $\beta\ge1$ and $M-\beta\ge3$. In the construction of Lemma~\ref{higherlasso} replace $j$ lassos by $j$ loops of length $\pi$ at the common junction and lengthen the Dirichlet arm by $j\pi$, where $0\le j\le\beta$. Optimize the remaining handles and loops as in that lemma. Put
 \[
- \pi(M-1)q+\arctan(X+\tan\theta)=h,\qquad
- \pi Mq+\arctan(X+2\tan(hq))=h .
+ C_*=1+\sqrt2\arctan\sqrt2=2.35102\ldots .
 \]
-For either root $q=O(1/N)$ and $Nhq\to r$, where $2\mu r+\arctan r=h$. Since $\theta=5hq+O(q^2)$, the first left side minus the second at the same $q$ is
+Suppose $a=N+5\beta\to\infty$ and $T/a\to C>1$.
+\begin{enumerate}
+\item If $C<C_*$, moving one loop to the junction in this way eventually improves the ratio. If $C>C_*$, the graph with all lassos eventually wins against every $j>0$ in this family.
+\item If $\beta/a\to B$, every maximizing choice in this family satisfies
 \[
- q\left(-2h+\frac{3h}{1+X^2}\right)+O(q^2).
+ \frac ja\longrightarrow\min\left\{B,\frac{(C_*-C)_+}{3C_*-1}\right\}.
 \]
-If $\mu<\arctan(\sqrt2)/\sqrt2$ then $r>1/\sqrt2$. The difference is negative for large $N$, so the lasso has the larger ground frequency and the smaller ratio.
-\end{remark}
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Pin the common junction. A new loop has no mode below one and one at one. The longer Dirichlet arm compensates for the $j$ deleted modes below one on the lassos. There are still $M-1$ modes below one and at least two at one. Thus $\lambda_k=1$. At the ground frequency the new loop contributes $2\tan(hq)$, the same as the two arms. The proof of Lemma~\ref{higherlasso} uses only $M-\beta\ge3$ to keep $5hq<h$. Hence the best ratio for this $j$ is $q_j^{-2}$ with $q_j$ the first positive solution of $F_j(q)=h$, where
+\[
+ F_j(q)=\pi(M-\beta+j)q+
+ \arctan\big((N+2j)\tan(hq)+(\beta-j)\tan\theta(q)\big).
+\]
+Here $\theta(q)$ is as in Theorem~\ref{eventual}. In particular the optimal parameter for the remaining lassos is $\pi q_j/(1+q_j)$, which can change with $j$. On $0<q\le1/(T-a)$ each $F_j$ increases in $q$ and at fixed $q$ is concave in $j$, since the argument of the arctangent is positive and affine in $j$. Thus $F_1(q_0)-F_0(q_0)$ decides whether a move helps. A positive sign gives $q_1<q_0$ and a negative sign gives $q_j>q_0$ for all $j>0$.
+
+Along any subsequence with $j/a\to t$, we have $ahq_j\to r(t)$, the unique positive solution of
+\[
+ (C-1+2t)r+\arctan((1-3t)r)=h .
+\]
+Indeed $q_j\le1/(T-a)=O(1/a)$, and substitution of $\theta(q)=5hq+O(q^3)$ gives this equation at every limit point. Since $0\le t\le1/5$, the left side is strictly increasing in $r$. At $q=q_0$ the mean value theorem gives
+\[
+ \frac{F_1(q_0)-F_0(q_0)}{hq_0}\longrightarrow
+ 2-\frac3{1+r(0)^2}.
+\]
+This is positive precisely when $r(0)>1/\sqrt2$, or $C<C_*$.
+
+To minimize $r(t)$ on $[0,B]$, differentiate the left side at fixed $r$. Its derivative is $r(2-3/(1+(1-3t)^2r^2))$. At the root this is positive precisely when $(1-3t)r>1/\sqrt2$, equivalently $C-1+2t<(C_*-1)(1-3t)$. Thus $r(t)$ decreases up to the stated minimizer and increases thereafter. Every point of $[0,B]$ is approximable by admissible $j/a$, so every subsequential limit of maximizing choices must be that minimizer.
+\end{proof}
+In particular any constant $c$ for which $T\ge cs$ always suffices in Theorem~\ref{eventual} must satisfy
+\[
+ c\ge\tfrac53 C_*=3.91836\ldots .
+\]
+Indeed take $N=0$ and $\beta\to\infty$, so $a/s=5/3$, and choose $M$ by rounding to make $T/a$ approach any value in $(1,C_*)$. Theorem~\ref{eventual} gives $c=9$ as a sufficient value. The comparison within this family does not determine the optimal threshold over all graphs.
+
+\section{Trees with loops at arbitrary vertices}\label{sec:split}
+Does splitting the common junction improve the ratio? Here we allow an arbitrary tree with one Dirichlet leaf and attach loops at any vertices, including several at one vertex. Every cycle must be a loop. This includes the lasso trees of Serio~\cite{Serio}, where each loop has a base of degree three. Let $S_{\rm loop}$ be the supremum in this class with the given $N,\beta$. We show that the competitors of Proposition~\ref{order} give the exact answer eventually whenever $T/a$ tends to a constant above one.
+
+\begin{theorem}\label{split}
+Suppose $\beta\ge1$, $a=N+5\beta\to\infty$, $T/a\to C>1$. Then for all sufficiently large $a$,
+\[
+ S_{\rm loop}=\max_{j=0,\ldots,\beta} q_j^{-2}
+\]
+with the frequencies of Proposition~\ref{order}, indexed by the number of junction loops. If also $\beta/a\to B$, put
+\[
+ t=\min\{B,(C_*-C)_+/(3C_*-1)\},\qquad
+ (C-1+2t)r+\arctan((1-3t)r)=h,\quad r>0 .
+\]
+Then
+\[
+ S_{\rm loop}/a^2\longrightarrow h^2/r^2 .
+\]
+If $C>C_*$, for all sufficiently large $a$ the unique maximizer up to scaling and subdivision is the graph of Theorem~\ref{eventual}, without any condition on $\beta/a$. If $1<C<C_*$, that graph eventually fails to maximize, even if $B=0$.
+\end{theorem}
+
+\begin{proof}
+Normalize $\lambda_k=1$, root the tree at its Dirichlet leaf and take a generic $w<1$ close to one. We use the terminal notation of Section~\ref{sec:fixed} on the entire tree, with no cuts. Resolve multiple joins in any binary order at the same point. In this proof $q$ is a test frequency relative to $w$. At the high frequency the count at the root gives
+\begin{equation}\label{splitbudget}
+ g_0+\sum_i\delta_i+\Sigma<(M-\beta)\pi=:m .
+\end{equation}
+At the low frequency we bound the angle above $h$ at the root. A bound strictly below $h$ for this angle implies $\lambda_1\ge q^2w^2$. As before we cap terminal angles, add their tangents and take the arctangent, then add all positive excesses and intervening edge angles. This bounds every partial angle as well, since the join $F$ increases in both variables and its partial derivatives are at most one. Thus the procedure is valid whenever the final bound is below $h$. In particular each $\phi(qz_i)$ is then below $h$, so no odd mode intervenes.
+
+\smallskip\noindent
+\emph{Two terminals at one join.}
+Write $D_i=-\delta_i$. We call a terminal difficult if it is a lasso with $h<D_i<\pi$. For such a terminal write $x=\pi-D_i$ and
+\[
+ f(x)=2\phi(x)-x,\qquad 0<x<h .
+\]
+Its input remainder is $x$, and its first join has loss $\sigma\ge f(x)$ as in the proof of \eqref{shortterm}. Since $\phi(z_i)\le h+x$, we have $z_i\le h+\phi(x)$ by the tangent formula. The function $2z-\phi(z)$ increases, so
+\begin{equation}\label{splitloss}
+ B_i/q\le v_i+2z_i\le 2h+2\phi(x),\qquad
+ 5h-B_i/q\ge D_i+h-f(x).
+\end{equation}
+For $D_i\ge\pi$ we have $z_i\le h$ and $\phi(z_i)\ge z_i$, so $B_i/q\le2(3h-D_i)$.
+
+Put $J(x)=(2f(x)-x)/3$. We have
+\[
+ J(x)\le 2\sigma/3,\qquad J(x)\le h/2 .
+\]
+Indeed $f(x)\le h$ suffices for $x\ge h/2$. Below $h/2$ use $f(x)\le x+2\arcsin(1/3)$ and $4\arcsin(1/3)<h$. The second inequality is strict with a uniform margin by continuity and $f(h/2)<h$. If two difficult terminals meet, then $\sigma\ge h$ since both remainders are below $h$, by the proof of \cite[Lemma~2.1]{Cycles}. Thus the join covers both.
+
+\smallskip\noindent
+\emph{Exact maximum above the transition.}
+Take $q=q_0$ from Proposition~\ref{order}, $t_*$ as in Theorem~\ref{eventual}'s proof and $p=\cos^2t_*$. For $M-\beta\ge3$ and at least two terminals, the following condition suffices for the unique maximum at the all-lasso graph.
+\begin{equation}\label{splittest}
+ p>2/3+27q^2 .
+\end{equation}
+Indeed the cap estimate of Section~\ref{sec:fixed} with caps $t_i$ bounds the root angle above $h$ by
+\[
+ t_*+q\Big(g_0+\sum_i\delta_i+\sum_i L_i\Big),\qquad
+ L_i=(1-p)(D_i)_+-pR_i .
+\]
+If $D_i\le h$, then $L_i\le\sigma/3$ by the distance bound at the first join. For $D_i>h$, $R_i\ge0$ and \eqref{splittest} give
+\[
+ L_i<D_i/3-2R_i/3-42q^2 .
+\]
+For a difficult terminal $R_i\ge h-f(x)-63q^2$ by \eqref{splitloss} and $\theta/q\ge5h-63q^2$, so $L_i<J(x)$. For $D_i\ge\pi$ we have $R_i\ge D_i-h-63q^2$, hence $L_i<0$. Thus $\sum L_i\le\Sigma$, and \eqref{splitbudget} gives a bound strictly below $t_*+qm=h$. Let $w\uparrow1$.
+
+In equality no $D_i>h$ can persist along a subsequence, by the strict margin $(p-2/3)h-42q^2>0$. The other terminals together use at most $2\Sigma/3-p\sum R_i$. Thus $\Sigma$ and all $R_i$ tend to zero. Now all limiting $B_i$ are at least $t_i>0$. The strict transfer argument of Theorem~\ref{eventual} applies at every join, since the final edge to the fixed leaf has positive length. All joins coincide and the lengths are the claimed ones. Finally $ahq_0\to r(0)$ in the notation of Proposition~\ref{order}, and $p\to1/(1+r(0)^2)>2/3$ when $C>C_*$. This proves the exact assertion. The opposite strict comparison for $C<C_*$ follows from that proposition.
+
+\smallskip\noindent
+\emph{The best integer choice of loops.}
+We prove that the best member of the family remains optimal among all the trees under consideration, even when there is a near tie between two choices. In the rest of this proof take
+\[
+ q=\min_{0\le j\le\beta,\ j\ {\rm integral}} q_j,\qquad
+ Y_j=N\tan(hq)+\beta\tan\theta-j\Delta,\qquad
+ \Delta=\tan\theta-2\tan(hq)=3hq+O(q^3).
+\]
+Here $\theta=\theta(q)$ as in Proposition~\ref{order}. We have $q\le1/(T-a)=O(1/a)$, so the $Y_j$ are uniformly bounded. In particular $\Delta>0$ for large $a$. Now
+\[
+ G(j)=q(m+j\pi)+\arctan Y_j=F_j(q)
+\]
+has integer maximum $h$. Allow real $j\in[0,\beta]$ temporarily, write $u$ for its maximizer and $p=1/(1+Y_u^2)$. If $0<u<\beta$, then $p=\pi q/\Delta=2/3+O(q^2)$. At $u=0$ the slope $p$ is at least $\pi q/\Delta$, and at $u=\beta$ it is at most this number. If $u=0$ and \eqref{splittest} holds we are done, since then $q=q_0$. Otherwise
+\begin{equation}\label{sloperange}
+ 0<p_{\min}\le p\le2/3+O(q^2),\qquad
+ G(u)\le h+O(q^2)
+\end{equation}
+for a fixed $p_{\min}>0$. The last estimate follows by rounding the interior maximizer and using $|G''|\le 2\Delta^2$. There is no rounding error at an endpoint.
+
+\smallskip\noindent
+\emph{Choosing a reference for each loop.}
+A lasso is compared to a junction loop if $D_i\ge\pi-1/20$. Give it reference angle $t_i'=\phi(qh)$ and adjusted deviation $\delta'_i=\delta_i+\pi$. All other terminals retain $t_i'=t_i$ and $\delta'_i=\delta_i$. Write $j$ for the number changed. The sum of the reference tangents is $Y_j$, and the right side of \eqref{splitbudget} increases by $j\pi$ with the adjusted deviations. This is just a choice of comparison. All high remainders and losses are unchanged.
+
+A terminal with original $\delta_i\ge0$ has $B_i\le t_i+q\delta_i$, so use cap $t_i$ and add $q\delta_i$ at the root. For the difficult terminals use the following upper bounds on their low tangents:
+\begin{align}
+ 0<x\le1/20:\quad &\tan B_i\le\tan t'_i+4.1qx,\qquad \delta'_i=x,\label{smallx}\\
+ 1/20<x<h:\quad &\tan B_i\le\tan t'_i-q(D_i+h-f(x)-63q^2),\qquad \delta'_i=-D_i.\label{largex}
+\end{align}
+For the first line, $\phi(qz)-q\phi(z)$ increases on $[0,h]$, so $B_i\le\phi(qh)+qx$ if $z_i\le h$. Otherwise $B_i\le\phi(qh)+q(v_i+2z_i-2h)\le\phi(qh)+4qx$ by \eqref{splitloss}. Use $\tan'=1+O(q^2)$ on this range. For the second line use \eqref{splitloss}, $\theta/q\ge5h-63q^2$ and $\tan'\ge1$.
+
+\smallskip\noindent
+\emph{Grouping short terminals.}
+The remaining inputs have $\delta'_i=-d_i$, $0\le d_i\le h$, high remainder $\pi-d_i$ and $B_i\le t'_i-qd_i$. For the changed ones this follows from $z_i\le h$ and the same monotonicity on $[0,h]$. For the others use $R_i\ge0$. Follow each positive deficit up the tree until it disappears or meets an input outside this procedure. Along an edge it decreases by the edge length in high frequency units. Stop at zero, leaving the rest of the edge outside the group. At a join of two active groups the output remainder is $\pi-d$ with
+\[
+ 0<d\le\min(d_1,d_2),\qquad d=d_1+d_2-\sigma .
+\]
+Hence in a completed group the sum of adjusted deviations, internal lengths and internal losses is exactly $-d$, including $d=0$ for a group stopped on an edge.
+
+Write $Y=\sum\tan t_i'$ in a group. We claim that its low angle $\gamma$ above $h$ satisfies
+\begin{equation}\label{groupcap}
+ \tan\gamma\le Y-qd .
+\end{equation}
+Choose a constant $K>1+\sup Y_0$. Prove the stronger bound $Y-qd\max(1,KY)$ at the tips and immediately before each join. It holds at the tips by $\tan'\ge1$, since each tip has $KY<1$ for large $a$. At a join the tangents add, giving the bound $Y-qd\max(2,KY)$ because both incoming deficits are at least $d$. Now $\max(2,KY)\ge1+Y^2$. As the edge after this join is traversed, the deficit decreases at unit speed while the tangent increases at rate at most $q(1+Y^2)$ as long as it is at most $Y$. Thus even this stronger bound persists until the next join or until $d=0$. This proves \eqref{groupcap}, since the original tip angles already include their incident edges up to the first join. In particular the group never reaches angle $h$.
+
+\smallskip\noindent
+\emph{Summing the costs.}
+Let $Z$ be the sum of the upper bounds on tangents just obtained, using $Y-qd$ for a completed group and the reference tangent for $\delta_i\ge0$. Let $\Sigma'$ denote the loss outside the groups. After moving the excesses and remaining edge lengths to the root, the upper bound on the low angle is
+\[
+ U=\arctan Z+q\left(g_{\rm out}+\sum_{\delta_i\ge0}\delta_i\right),
+\]
+where $g_{\rm out}$ is the intervening length outside groups. For a slope $v>0$, set $A_v=(\pi-v\Delta/q)_+$. We claim that for $v=p$, or for any $v=2/3+o(1)$, there is a constant $\eta>0$ such that
+\begin{equation}\label{splitsum}
+ U< q(m+j\pi)+\arctan Z-v(Z-Y_j)+q(\beta-j)A_v-\eta q\Sigma' .
+\end{equation}
+
+To see this, use \eqref{splitbudget} with the adjusted deviations. Beyond its net deviation $-d$, a group needs $(1-v)d$ from the loss of its next join since its tangent was reduced by $qd$. Here $d\le\sigma$, and at most one such group reaches a join outside the groups. If a group reaches the root with positive deficit, it contains the whole tree and \eqref{groupcap} alone gives a bound below $h$. We may exclude this case.
+
+Allocate $A_v$ to each unchanged lasso. A difficult terminal then needs at most the following amount from its first join, in the two cases of \eqref{smallx} and \eqref{largex}:
+\[
+ (4.1v-1)x,\qquad (2-3v)h+vf(x)-(1-v)x+63vq^2-A_v.
+\]
+Both are bounded by $(v-\eta)\sigma$ and by $(1/2-\eta)h$ for some uniform $\eta>0$. Indeed in the first case $f(x)\ge3x-4x^3\ge2.9x$ and $v\le2/3+o(1)$. In the second $A_v=(2-3v)_+h+O(q^2)$, so the amount is at most $vf(x)-(1-v)x+O(q^2)$ and at most $J(x)+O(q^2)$, since after subtracting the positive part the maximum in $v$ occurs at $2/3$. Use $x\ge1/20$, $\sigma\le\pi$, the positive lower bound for $v$ and the uniform margin in $J$. Two difficult terminals at a join have $\sigma\ge h$. These estimates leave at least $\eta\sigma$ at every outside join, decreasing $\eta$ if necessary. The strict inequality in \eqref{splitbudget} now gives \eqref{splitsum}.
+
+\smallskip\noindent
+\emph{Removing the rounding error.}
+With $v=p$, the tangent inequality at $Y_u$ and the endpoint conditions give
+\[
+ q(m+j\pi)+\arctan Y_u+p(Y_j-Y_u)+q(\beta-j)A_p\le G(u).
+\]
+Indeed the affine part has slope $\pi q-p\Delta$, which is positive only if $u=\beta$ and negative only if $u=0$. Thus $U<h$ at either endpoint.
+
+If the bound failed for arbitrarily large $a$ in the interior case, take a sequence with $U\ge h$. By \eqref{sloperange} and \eqref{splitsum}, $\Sigma'=O(q)$ and the tangent gap $\arctan Y_u+p(Z-Y_u)-\arctan Z$ is $O(q^2)$. All tangent sums are bounded, so strict concavity implies $Z-Y_u=o(1)$. Also $Z-Y_j=O(q\Sigma')$, since the group deficits sum to at most $\Sigma'$, the small $x$ are bounded by their join losses and $f(x)$ is bounded away from zero in \eqref{largex}. Consequently $v=1/(1+Y_j^2)=2/3+o(1)$.
+
+Use \eqref{splitsum} again with this $v$, now omitting the term $q(\beta-j)A_v$. Indeed the only use of $A_v$ was in \eqref{largex}, and no such input remains since $\Sigma'\to0$. The tangent inequality at $Y_j$ gives $U<G(j)\le h$, a contradiction. This proves the bound for all sufficiently large $a$, uniformly in the tree and generic $w$ near one. Taking $w\uparrow1$ gives the exact maximum. The limit follows from Proposition~\ref{order}.
+\end{proof}
+
+\begin{corollary}\label{manyends}
+The same limit for the supremum holds with any prescribed positive number of Dirichlet leaves, even varying with $a$, or with their number unrestricted. One may also allow up to $b_a=o(a)$ independent cycles beyond the loops.
+\end{corollary}
+\begin{proof}
+The lower bound uses the same examples, with the short Dirichlet arms of Section~\ref{sec:interval} if needed. For the upper bound normalize $\lambda_k=1$. We need only consider sequences with $\lambda_1=O(a^{-2})$, since a violation of the limiting upper bound would give such a subsequence. Normalize the positive first mode by $\int u^2=1$, so $\mathcal E=\int|u'|^2=\lambda_1$.
+
+Take $s_0=1/a$. In the coordinate of Section~\ref{sec:interval} we have $y(s)\ge s^2/\mathcal E$ for $0<s\le\max u$ by Cauchy--Schwarz. Thus \eqref{length} gives $|\{u>s_0\}|=O(a)$. Also
+\[
+ \int\min(u,2s_0)^2\le 4s_0^2 L+4h^2\mathcal E=O(1/a),\qquad L=hT .
+\]
+Indeed integrate \eqref{length} against $2s\,ds$ up to the smaller of $2s_0$ and $\max u$. For the last term use $2h^2\int gg'/x\le4h^2\mathcal E$ for the inverse $g$ of $y$, as in Section~\ref{sec:fixed}. In particular $\max u>2s_0$ for large $a$. By coarea,
+\[
+ \int_{s_0}^{2s_0}\#\{u=s\}\,ds
+ \le\int_{\{u>s_0\}}|u'|
+ \le\sqrt{|\{u>s_0\}|\mathcal E}=O(a^{-1/2}).
+\]
+Choose a regular level $s$ there with $O(\sqrt a)$ points. Impose Dirichlet conditions at those points and keep a component of $\{u>s\}$ on which $(u-s)_+$ has Rayleigh quotient at most $\lambda_1(1+o(1))$. Such a component exists by the norm estimate and truncation of the energy. Its $k$th eigenvalue is at least one by zero extension.
+
+The component has $D'=O(\sqrt a)$ Dirichlet leaves. Release all but one of them. Detach one end of each of $b'$ edges outside a spanning tree, excluding loops, to leave a tree with loops. Here $b'\le b_a$ since the cycles that survive belong to the original graph, and no surviving loop gains a contact. Each detachment makes one free leaf. These relaxations cannot increase the first eigenvalue, and by codimension the eigenvalue at index $k'=k+D'-1+b'$ is at least one. There are at most $N'=N+D'-1+b'$ free leaves and at most $\beta$ loops. We may use the supremum with exactly $N',\beta$ by the short additions of Remark~\ref{marks}. Both $k'-k$ and $N'-N$ are $o(a)$, so Theorem~\ref{split} has the same limiting parameters. This proves the upper bound.
+\end{proof}
+
+\begin{proposition}[Six loops]\label{six}
+Among trees with six loops at arbitrary vertices, one Dirichlet leaf and no Neumann leaf, the graph of Theorem~\ref{eventual} is the unique maximizer up to scaling and subdivision for every $k\ge26$. At $k=25$ it is beaten by the graph with one junction loop of Proposition~\ref{order}.
+\end{proposition}
+\begin{proof}
+This proof uses interval arithmetic. Put $q=q_0$, $Y=6\tan\theta(q)$ and $p=(1+Y^2)^{-1}$. The root of $F_0(q)=h$ decreases with $k$, so $p$ increases. At $k=28$ the finite test \eqref{splittest} holds, hence it holds thereafter. At $k=25$ we have $F_1(q)>h$. The remaining cases are $k=26,27$.
+
+Use the caps $C_i=\min(B_i,\theta)$ from Section~\ref{sec:fixed}. We can sharpen the bound there by crediting each reduction separately. Indeed $\arctan Y-\arctan(Y-z)$ is convex in $0\le z\le Y$ and vanishes at zero, hence is superadditive. For $D_i>0$ the amount required from the first join is therefore at most
+\[
+ D_i-H(B_i),\qquad
+ H(b)=\frac{\arctan Y-\arctan(5\tan\theta+\tan b)}{q},\qquad 0\le b\le\theta .
+\]
+For $D_i\le0$ the earlier nonpositive bound $-pR_i$ still applies. For $0<D_i\le h$ the earlier bound is at most $(1-p)\sigma-pR_i$. If $D_i\ge\pi$, then $B_i\le\phi(qh)-q(D_i-\pi)$ as in the grouping argument. Since $-H'(b)\ge p/q$, the amount is at most $\pi-H(\phi(qh))+(1-p)(D_i-\pi)$, with $D_i-\pi\le\sigma$.
+
+For $h<D_i<\pi$, the proof of \eqref{smallx} gives $B_i\le b(x):=\phi(qh)+2q\phi(x)$ for the whole range $0<x<h$. We check that $p>0.64$ and that throughout $[0,h]$
+\[
+ b(x)<\theta,\qquad
+ \pi-x-H(b(x))<\min\{0.72,0.6f(x)\}.
+\]
+The endpoint $x=0$ gives $\pi-H(\phi(qh))<0$ as needed above. A single difficult terminal and an ordinary one use at most $0.96\sigma$ together. Two difficult terminals use at most $1.44<h\le\sigma$. Thus the losses suffice by \eqref{splitbudget}. Equality forces $\Sigma\to0$, ruling out the difficult case except possibly as $x\to0$, where the cost is strictly negative. The case $D_i\ge\pi$ has the same strict gap. Hence all $R_i$ tend to zero and the uniqueness argument above applies.
+
+For reproducibility the brackets for $10^8q$ at $k=25,26,27,28$ respectively are
+\[
+ [1621204,1621205],\quad [1564650,1564652],\quad
+ [1512325,1512327],\quad [1463734,1463736].
+\]
+The function \texttt{split\_tree\_tests} in \texttt{check\_ratio\_traces.py} verifies the endpoint signs and the bounds with Arb. On each of $1024$ equal subintervals it uses the left endpoint for $x$ and $f(x)$ and the right endpoint for $b(x)$, since $f,b$ increase and $H$ decreases. It evaluates $\phi(z)=z+\arctan(\sin(2z)/(3-\cos(2z)))$ to include $z=h$.
+\end{proof}
 
 \section*{Checks and acknowledgment}
-This draft was prepared by the AI models Claude and Codex. Each model checked the proofs of the other. No person has reviewed the proofs. Numerical checks cover the replacement, interval and lasso bounds of Theorem~\ref{many} and Remark~\ref{trace}. We tested small rooted cubic graphs with lengths in $\{0,h,\ldots,4h\}$ for the length deficit and torsion of Remark~\ref{torsion}. We also tested extra half waves, split junctions and cycles with several contacts for Theorem~\ref{eventual}, checked the expansions numerically and verified the coefficients in Corollary~\ref{fixed} and Remark~\ref{allorders} and the traces in Remark~\ref{pairtrace} symbolically. The proofs do not use these tests.
+This draft was prepared by the AI models Claude and Codex. The models cross-checked the proofs. No person has reviewed them. Numerical checks cover the replacement, interval and lasso bounds of Theorem~\ref{many} and Remark~\ref{trace}. We tested small rooted cubic graphs with lengths in $\{0,h,\ldots,4h\}$ for the length deficit and torsion of Remark~\ref{torsion}. We tested the junction loops of Proposition~\ref{order} and also tested extra half waves, split junctions and cycles with several contacts for Theorem~\ref{eventual}, checked the expansions numerically and verified the coefficients in Corollary~\ref{fixed} and Remark~\ref{allorders} and the traces in Remark~\ref{pairtrace} symbolically. The proof of Proposition~\ref{six} uses a separate interval certificate. For Theorem~\ref{split} we tested the local bounds, the propagation of deficits and direct spectra of trees with several junctions.
 
-Lean verifies scalar steps, given their inputs: the envelope in \eqref{length}, the interval extension, the cubic tangent bound and the arithmetic of the deficit for Theorem~\ref{many}, the normalization in Remark~\ref{trace}, the derivative of $F$ and the last estimate for Theorem~\ref{eventual}. The level coordinate and the spectral comparisons remain outside the formal proof.
+Given their stated hypotheses, Lean verifies the envelope in \eqref{length}, the interval extension, the cubic tangent bound and the arithmetic of the deficit for Theorem~\ref{many}, the normalization in Remark~\ref{trace}, the derivative of $F$, the cotangent comparison at a join and the last estimate for Theorem~\ref{eventual}. For Theorem~\ref{split} it also checks the scalar estimates for grouping and the supporting line. The level coordinate and the spectral comparisons remain outside the formal proof.
 
 \begin{thebibliography}{99}
 \bibitem{AGHKLT} M. S. Ashbaugh, F. Gesztesy, L. Hermi, K. Kirsten, L. Littlejohn and H. Tossounian, \emph{Trace formulas applied to the Riemann $\zeta$-function}, in \emph{Integrability, Supersymmetry and Coherent States}, CRM Series in Mathematical Physics, Springer, 2019, \href{https://doi.org/10.1007/978-3-030-20087-9_8}{doi:10.1007/978-3-030-20087-9\_8}.

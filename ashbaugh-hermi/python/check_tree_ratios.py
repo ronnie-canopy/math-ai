@@ -1432,11 +1432,87 @@ def simple_core(rng, size):
             return edges
 
 
-def random_cut_checks(graphs=2000, samples=1500):
-    """Cycle paper, Proposition 5.1: cut outside a breadth-first tree at random phases.
+def intact_ring_checks(graphs=384, samples=512):
+    """Cycle paper, Proposition 5.1. Leave the specified short rings uncut.
 
-    Every sample must respect (5.1) with the true count, and the mean saving per cycle is at
-    least 3*pi/16. Attached trees are single arms of length below pi with a Dirichlet end.
+    Compute the outgoing phase from the pinned matrix on the entire cut graph,
+    independently of the local mean estimates. The core has a single fixed arm.
+    """
+    rng, draw = Random(1403), np.random.default_rng(1403)
+    used, least = [0, 0, 0], 100
+    for _ in range(graphs):
+        n = rng.choice((4, 6, 8, 10, 12, 14))
+        edges = simple_core(rng, n)
+        a, b = edges.pop()
+        edges.extend([(a, n), (b, n)])
+        parent, queue = {n: None}, [n]
+        children = [[] for _ in range(n+1)]
+        tree = set()
+        for v in queue:
+            for i, (j, k) in enumerate(edges):
+                w = j+k-v
+                if v in (j, k) and w not in parent:
+                    parent[w] = v
+                    children[v].append(w)
+                    tree.add(i)
+                    queue.append(w)
+        rank = len(edges)-n
+        off = set(range(len(edges)))-tree
+
+        def path(v):
+            out = [v]
+            while len(children[v]) == 1:
+                v = children[v][0]
+                out.append(v)
+            return out if not children[v] else []
+
+        cut = off.copy()
+        for pair in children:
+            if len(pair) != 2:
+                continue
+            u, v = sorted(map(path, pair), key=len)
+            if len(u) != 1 or not v or len(v) > 2:
+                continue
+            shared = [i for i in off if u[0] in edges[i] and sum(edges[i])-u[0] in v]
+            # A random simple core need not be three-edge-connected.
+            if len(shared) == 1:
+                i = shared[0]
+                cut.remove(i)
+                used[0 if len(v) == 1 else 1+v.index(sum(edges[i])-u[0])] += 1
+        x = draw.uniform(.02, 2*pi-.02, len(edges))
+        stem = rng.uniform(.01, pi-.01)
+        original = count_below_one(edges+[(n, n+1)], [*list(x/pi), stem/pi], n+1, 1)
+        M = np.zeros((samples, n+1, n+1))
+        poles = np.zeros(samples)
+        for i, (u, v) in enumerate(edges):
+            if i in cut:
+                tip = pi*draw.random(samples)
+                ends = (tip, pi-tip+x[i])
+            else:
+                ends = (x[i], x[i])
+                M[:, u, v] -= 1/np.sin(x[i])
+                M[:, v, u] -= 1/np.sin(x[i])
+            M[:, u, u] += 1/np.tan(ends[0])
+            M[:, v, v] += 1/np.tan(ends[1])
+            poles += np.floor(ends[1]/pi)
+        pinned, coupling = M[:, :n, :n], M[:, :n, n]
+        sol = np.linalg.solve(pinned, coupling[..., None])[..., 0]
+        residual = M[:, n, n]-(coupling*sol).sum(axis=1)
+        phase = pi*(poles+(np.linalg.eigvalsh(pinned) < 0).sum(axis=1))+np.arctan2(1, residual)
+        assert np.max(np.floor((phase+stem)/pi)) <= original+len(cut)
+        saving = phase-x.sum()-pi*(1+len(cut)-1.5*rank)
+        assert saving.max() <= pi*(original+1.5*rank)-x.sum()-stem+1e-7
+        least = min(least, saving.mean()/rank)
+    assert least > 3*pi/14
+    print(f"PASS {graphs} partially cut cores, retained rings {used}, least mean per cycle {least:.4f}")
+
+
+
+def random_cut_checks(graphs=2000, samples=1500):
+    """Earlier all-cut comparison: cut outside a breadth-first tree at random phases.
+
+    Every sample must respect the all-cut inequality. Test a mean saving per cycle of at
+    least pi/5. Attached trees are single arms of length below pi with a Dirichlet end.
     """
     grid = (np.arange(20000)+.5)*pi/20000
     for psi in (.3, 1.2, 2.2, pi/2+np.arctan(2**.5)):
@@ -1504,7 +1580,7 @@ def random_cut_checks(graphs=2000, samples=1500):
         deficit = pi*(count-1+len(marks)+3*rank/2-sum(length))
         saving = loss-rank*pi/2
         assert deficit > saving.max()-1e-6, (edges, length, deficit, saving.max())
-        assert saving.mean() > 3*pi*rank/16
+        assert saving.mean() > pi*rank/5
         least[rank] = min(least.get(rank, 99), float(saving.mean())/rank)
     print(f"{graphs} cores cut at random phases, least mean saving per cycle by rank",
           {k: round(v, 3) for k, v in sorted(least.items())})
@@ -1558,7 +1634,7 @@ def fixed_count_checks():
 
 
 def ring_checks(samples=40000):
-    """Cycle paper, Lemma 3.1 and Proposition 3.2, and growth paper, Remark 3.5: points on a circle, the sharp graph and the order of the threshold."""
+    """Cycle paper, Lemma 3.1 and Proposition 3.2, and growth paper, Proposition 3.5: points on a circle, the sharp graph and the order of the threshold."""
     rng, angle, worst = np.random.default_rng(79), atan(sqrt(2)), [-9, -9]
     for _ in range(samples):
         m = int(rng.integers(2, 6))
@@ -1751,6 +1827,7 @@ def main():
     loop_density_checks()
     fixed_count_checks()
     cycle_cost_checks()
+    intact_ring_checks()
     random_cut_checks()
     ring_checks()
     reflection_checks()
