@@ -78,7 +78,7 @@ The layout is the same in every project of math-ai ([shared rules](../AGENTS.md#
 
 | Paper | Script | Scope | Time |
 |---|---|---|---|
-| [Christoffel I](papers/christoffel_1_oscillation.pdf) | [check_christoffel_oscillation.py](python/check_christoffel_oscillation.py) | Constants of the proofs, a two-stage example by a high-precision recurrence, growth at x = 1, gaps between zeros; writes the figure with `--figure` | 26 s |
+| [Christoffel I](papers/christoffel_1_oscillation.pdf) | [check_christoffel_oscillation.py](python/check_christoffel_oscillation.py) | Constants of the proofs, a two-stage example by a high-precision recurrence, growth at x = 1, gaps between zeros, the lower end against equilibrium densities for finitely many intervals; writes the figure with `--figure` | 15 s |
 | [Christoffel III](papers/christoffel_3_systems.pdf) | [check_christoffel_dirac.py](python/check_christoffel_dirac.py) | Gram bounds, Weyl residues, alternating lengths and oscillatory Schrödinger potentials. [Lean estimates](lean/Boussinesq/ChristoffelBlocks.lean) | 0.6 s |
 | [Varying lengths and unbounded measures](notes/christoffel-endpoints.md#19-removing-both-coefficient-bounds) | [check_christoffel_sparse.py](python/check_christoffel_sparse.py) | Rectangle bound, half turns, three changes of time, Hermite and Laguerre counts and diagonal kernels | 0.4 s |
 | [Symmetric gap](notes/christoffel-gap.md), [unequal tails](notes/christoffel-gap-extension.md), [sharp counts](notes/christoffel-gap-real.md) and [literature](notes/christoffel-literature.md) | [check_christoffel_gap.py](python/check_christoffel_gap.py) | Parity, weighted zeros, interval counts, two gaps and shifted Laguerre through degree 20000 | 3.6 s |

@@ -9,7 +9,10 @@ The constants of Section 5.
 3. A two-stage example with point masses in place of the short intervals,
    by the three-term recurrence in high precision. This does not use the low-rank kernel formula of
    check_christoffel_switch.py and is compared with its values.
-4. The gaps between zeros next to 0 for the same example, from the Jacobi matrix in double precision.
+4. Proposition 4.2: the constants of its proof, and n lambda_n(x) for the arcsine law plus finitely many short intervals
+   against the ratio of the two equilibrium densities, with two very different outer masses. Also the share of the
+   zeros in [-1,1] against the equilibrium measure. Double precision, as a control.
+5. The gaps between zeros next to 0 for the same example, from the Jacobi matrix in double precision.
 
 The scales of the example are its own. It illustrates the mechanism and proves nothing about the limits.
 Traps: in the recurrence for the probes the old coefficient a_n goes with p_(n-1); the new one gives n/K_n constant.
@@ -119,6 +122,78 @@ def recurrence(stages: list, nmax: int, probes: tuple, bits: int = 6) -> tuple[n
     return np.array(values), np.array(jacobi)
 
 
+def equilibrium_density(intervals: list, x: np.ndarray) -> np.ndarray:
+    """Density of the equilibrium measure of finitely many disjoint intervals at points of their interior:
+    |q| / (pi sqrt|R|), where R has the ends as zeros and the monic q has mean zero in each gap for dt/sqrt|R|."""
+    ends = np.array(sorted(intervals)).ravel()
+    gaps = len(intervals) - 1
+    nodes = np.cos((2 * np.arange(400) + 1) * pi / 800)
+    rows = []
+    for k in range(gaps):
+        lo, hi = ends[2 * k + 1], ends[2 * k + 2]
+        t = (lo + hi) / 2 + (hi - lo) / 2 * nodes
+        rest = np.delete(ends, [2 * k + 1, 2 * k + 2])
+        weight = 1 / np.sqrt(np.abs(np.prod(np.subtract.outer(t, rest), axis=1)))
+        rows.append([(weight * t**i).mean() for i in range(gaps + 1)])
+    rows = np.array(rows).reshape(gaps, gaps + 1)
+    q = np.append(np.linalg.solve(rows[:, :gaps], -rows[:, gaps]), 1)
+    return np.abs(np.polyval(q[::-1], x)) / pi / np.sqrt(np.abs(np.prod(np.subtract.outer(x, ends), axis=1)))
+
+
+def fixed_stage(outer: list, mass: float, nmax: int, x: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """n lambda_n(x) for n <= nmax and the zeros of p_nmax, for the arcsine law of [-1,1] plus the given mass spread
+    evenly over the outer intervals (symmetric about 0). Lanczos with full reorthogonalization on Gauss nodes."""
+    t = [np.cos((2 * np.arange(nmax + 1) + 1) * pi / (2 * nmax + 2))]
+    w = [np.full(nmax + 1, 1 / (nmax + 1))]
+    nodes, weights = np.polynomial.legendre.leggauss(nmax + 1)
+    for a, b in outer:
+        t.append((a + b) / 2 + (b - a) / 2 * nodes)
+        w.append(mass / len(outer) * weights / 2)
+    t, root = np.concatenate(t), np.sqrt(np.concatenate(w))
+    norm = np.linalg.norm(root)
+    basis, px, jacobi = [root / norm], [np.full(len(x), 1 / norm)], []
+    for k in range(nmax - 1):
+        r, done = t * basis[-1], np.array(basis)
+        for _ in range(2):
+            r = r - done.T @ (done @ r)
+        jacobi.append(np.linalg.norm(r))
+        basis.append(r / jacobi[-1])
+        px.append((x * px[-1] - (jacobi[-2] * px[-2] if k else 0)) / jacobi[-1])
+    values = np.arange(1, nmax + 1)[:, None] / np.cumsum(np.square(px), axis=0)
+    return values, eigvalsh_tridiagonal(np.zeros(nmax), np.array(jacobi))
+
+
+def lower_end() -> None:
+    """Proposition 4.2."""
+    assert all(1 + 2 * sum(16**i for i in range(1, n)) <= 16**n for n in range(1, 40))
+    rates = [(log(64) + 6 * log(e) + e * log(2)) / (2 * (e**3 - 1)) for e in (32, 320, 3200)]  # log max|P| / deg P
+    assert rates[0] < 1e-3 and rates[1] < rates[0] / 50 and rates[2] < rates[1] / 50
+    x = np.array([0, 0.3, 0.7])
+    arcsine = equilibrium_density([(-1, 1)], x)
+    assert np.allclose(arcsine, 1 / pi / np.sqrt(1 - x * x), rtol=1e-12)
+    nmax, theta = 310, (2 * np.arange(2000) + 1) * pi / 4000
+    previous = np.ones(3)
+    upper = np.sqrt((4 - x * x) / (1 - x * x))
+    # The second set contains the first, and the third contains the second.
+    stages = ([1.5], 0.01), ([1.25, 1.5, 1.75], 0.01), ([1.125, 1.25, 1.375, 1.5, 1.625, 1.75, 1.875], 0.01)
+    for centres, d in stages:
+        outer = [(s * y - d, s * y + d) for y in centres for s in (1, -1)]
+        a = arcsine / equilibrium_density([(-1, 1), *outer], x)
+        assert (previous < a).all() and (a < upper).all()  # a_j increases and stays below the upper end
+        previous = a
+        inside = (equilibrium_density([(-1, 1), *outer], np.cos(theta)) * np.sin(theta)).mean() * pi
+        for mass in (1e-2, 1e-5):
+            u, zeros = fixed_stage(outer, mass, nmax, x)
+            # the error is about c/n, so the combination 2u(2n) - u(n) removes the main part
+            limit = 2 * u[289:310].mean(axis=0) - u[144:155].mean(axis=0)
+            share = (np.abs(zeros) < 1).mean()
+            print(f"{len(outer):2d} intervals, mass {mass:.0e}: limit {np.round(limit, 4)}, densities {np.round(a, 4)}; "
+                  f"zeros in [-1,1] {share:.3f}, equilibrium {inside:.3f}")
+            assert np.abs(limit / a - 1).max() < 0.006
+            assert abs(share - inside) < 0.02
+    print("Proposition 4.2: pass")
+
+
 def envelope(x: Q) -> float:
     return sqrt((4 - x * x) / (1 - x * x))
 
@@ -192,6 +267,7 @@ def figure(u: np.ndarray) -> None:
 def main() -> None:
     constants()
     endpoint()
+    lower_end()
     with ProcessPoolExecutor(3) as pool:
         long = pool.submit(recurrence, STAGES, NMAX, PROBES)
         short = [pool.submit(one_stage, Q(1, 1000), 16, *job) for job in ((1024, 6), (512, 9))]

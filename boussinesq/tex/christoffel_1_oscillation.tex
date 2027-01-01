@@ -15,14 +15,15 @@
 \newcommand{\eps}{\varepsilon}
 \title[Christoffel functions that do not converge]{Normalized Christoffel functions of an absolutely continuous measure need not converge}
 \author{Ronnie Dickson}
-\date{Draft, December 2026.}
+\date{Draft, January 2027.}
 \begin{document}
 \begin{abstract}
 Let $\lambda_n(x)$ be the Christoffel functions of a measure $\mu$ on the line. Barry Simon asked whether $n\lambda_n(x)$
 converges almost everywhere on the support when $\mu$ is absolutely continuous. We construct an absolutely continuous measure with support
 $[-2,2]$ for which it diverges at every point of $(-1,1)$, although the density is positive and
-analytic there. The limit points of $n\lambda_n(x)$ fill an interval, and we find its upper end exactly. The proof uses only
-Chebyshev polynomials and explicit trial polynomials. Together with a theorem of Eichinger, Luki\'c and Simanek it follows that at each of these points neighbouring zeros of the orthogonal
+analytic there. The proof uses only
+Chebyshev polynomials and explicit trial polynomials. The limit points of $n\lambda_n(x)$ fill an interval. Its upper end is explicit. For a suitable choice of the construction
+we also identify the lower end and the limits of the zero distributions at both ends, in terms of equilibrium measures. With a theorem of Eichinger, Luki\'c and Simanek it also follows that at each point of $(-1,1)$ neighbouring zeros of the orthogonal
 polynomials are asymptotically equally spaced, but $n$ times the spacing has no limit.
 \end{abstract}
 \maketitle
@@ -69,6 +70,13 @@ regular with support $[-2,2]$. We put the outer mass on very short intervals, in
 numerous that a polynomial cannot avoid them, and the outer part acts like a regular measure. Much later the degree
 exceeds the number of intervals by a large factor. The polynomial can then afford a zero of high order in each of them, at the cost of a small part of
 its degree. It no longer sees the outer mass, until the next stage appears. Figure~\ref{fig:two} shows two stages.
+The small part of the degree that is lost explains why the lower end is not $1$. If the degrees $N_j$ are taken late enough, it has the same form as the upper one, $a=\omega_1'/\omega'$,
+where $\omega$ is the limit of the equilibrium measures of the sets that the first stages occupy (Proposition~\ref{prop:lower}). The zeros are then distributed like $\omega_2$ for the degrees $H_j$ and like $\omega$ for the degrees $N_j$.
+
+Electrostatics gives a picture of both ends. The zeros of $p_n$ repel each other like equal charges with a logarithmic potential, and $\omega_K$ is the distribution of a unit charge on a conductor $K$. For large $n$ the density of the
+zeros on $(-1,1)$ is close to $\mu'(x)/(n\lambda_n(x))$ in the weak sense \cite[Theorem~1.5]{S09}, so $n\lambda_n(x)$ is large where charge is missing. At the degrees $H_j$ all of $[-2,2]$ acts as one conductor, and only the part
+$\omega_2([-1,1])=\frac13$ of the charge stays on $[-1,1]$. At the degrees $N_j$ only $[-1,1]$ and the short intervals conduct, and less charge leaks out \cite[p.~61]{S07}. Some always does, however short the intervals are, and therefore $a>1$.
+The shape of the conductor matters here and not the amount of mass on it. As the degree grows, each new stage first acts like a solid conductor and later like separate pieces.
 At $x=\pm1$ the same measure gives divergence of another kind, where $n\lambda_n(x)$ is unbounded (Proposition~\ref{prop:ends}).
 
 \begin{figure}[ht]
@@ -249,6 +257,72 @@ Fix $x$ and put $u_n=n\lambda_n(x)$. This sequence is bounded. Since $\lambda_{n
 between its lower and upper limits. Then $u_n\le v<u_{n+1}$ for infinitely many $n$, and for these $0\le v-u_n\le u_n/n\to0$. So $v$ is a limit point. By (i) and (ii) the upper limit is $A(x)$ and the lower limit is in $[1,1+\eps]$.
 \end{proof}
 
+The estimates above leave the lower end $a(x)$ open. To find it we use potential theory. Let $E_j$ be the union of $[-1,1]$ and the intervals of the stages $1,\dots,j$. This is a finite
+union of compact intervals. Write $\omega_E$ for the equilibrium measure of $E$, $C(E)$ for its capacity and
+$g_E(z)=\int\log|z-t|\,d\omega_E(t)-\log C(E)$ for the Green function of its complement with pole at infinity. So $\omega_R=\omega_{[-R,R]}$.
+
+\begin{proposition}\label{prop:lower}
+\begin{enumerate}
+\item[(i)] The measures $\omega_{E_j}$ converge weakly to a probability measure $\omega$. On $(-1,1)$ their densities decrease, locally uniformly, to the density $\omega'$ of $\omega$. It is real
+analytic, and $\omega_2'\le\omega'<\omega_1'$.
+\item[(ii)] If each $N_j$ is chosen large enough, depending on the stages $1,\dots,j$, then the lower end in Theorem~\ref{thm:main} is
+\[
+ a(x)=\frac{\omega_1'(x)}{\omega'(x)}>1 ,
+\]
+and $N_j\lambda_{N_j}(x)\to a(x)$ uniformly on compact subsets of $(-1,1)$.
+\item[(iii)] For such a choice the normalized counting measures of the zeros of $p_n$ converge weakly to $\omega$ along $n=N_j$. Along $n=H_j$ they converge weakly to $\omega_2$, for any choice.
+\end{enumerate}
+\end{proposition}
+
+For the degrees $H_j$ the measure thus behaves like a regular measure on its support, and for the degrees $N_j$ like one on the sets that carry its mass. In the situation of (ii) the limit
+points of $ng_n$ in Corollary~\ref{cor:zeros} form the interval $[1/\omega'(x),1/\omega_2'(x)]$. For any other choice of the $N_j$ the proof still
+gives $a(x)\ge\omega_1'(x)/\omega'(x)>1$.
+
+\begin{proof}
+(i) Put $g_j=g_{E_j}$ and $g_0=g_{[-1,1]}$. If a compact set $E\subset\R$ grows, then $C(E)$ increases, while $g_E$ and the density of $\omega_E$ on a fixed interval in $E$ decrease \cite[Theorem~A.15]{S07}. All our sets lie in $[-2,2]$, which has capacity one. So
+$C(E_j)$ has a limit $C\le1$, and $g_j$ decreases to a limit $g\ge0$. Off $[-2,2]$ the potentials $\int\log|z-t|\,d\omega_{E_j}(t)$ therefore converge to $g+\log C$. Every weak limit point
+of $\omega_{E_j}$ has this potential there, which determines it. Hence $\omega_{E_j}$ converges weakly to a measure $\omega$.
+
+The functions $g_j$ vanish on $(-1,1)$. Extend them from the upper half-plane across $(-1,1)$ by $g_j(\bar z)=-g_j(z)$. The extensions are harmonic, bounded in modulus by $g_0$ and monotone
+on each side, so they converge locally uniformly with all derivatives. The densities are the normal derivatives, $\pi\omega_{E_j}'(x)=\partial_yg_j(x+i0)$. They converge locally uniformly to a real analytic function, which is the density of
+$\omega$ on $(-1,1)$. It is at least $\omega_2'$ and at most $\omega_{E_1}'$. The function $g_0-g_1\ge0$ is harmonic in the upper half-plane. It is not zero, because $g_1=0<g_0$ on the intervals of stage $1$. So it is positive there, and by the Hopf boundary
+lemma its normal derivative on $(-1,1)$ is positive. This gives $\omega_{E_1}'<\omega_1'$.
+
+(ii) Let $\mu_j=\omega_1+\sum_{i\le j}\nu_i$ and $a_j=\omega_1'/\omega_{E_j}'$. The measure $\mu_j$ has support $E_j$ and a positive density there, so it is regular \cite[Theorem~5.1]{S09}, and by \cite[Theorem~17.3]{S08} $n\lambda_n(x,\mu_j)\to a_j(x)$ locally uniformly
+on $(-1,1)$. When $N_j$ is to be chosen, $\mu_j$ is known. Choose $N_j$ so large that
+\begin{equation}\label{eq:late}
+ |N_j\lambda_{N_j}(x,\mu_j)-a_j(x)|\le\frac1j\quad\Bigl(|x|\le1-\frac1{j+1}\Bigr),\qquad
+ \max_{E_j}|Q_j|\le\Bigl(C(E_j)+\frac1j\Bigr)^{N_j-1}
+\end{equation}
+for some monic polynomial $Q_j$ of degree $N_j-1$. The second condition holds for all large $N_j$ by the theorem of Fekete and Szeg\H{o} \cite[Theorem~B.1]{S07}.
+
+Let $N=N_j$ and $\deg P<N$. On $[-2,2]$ we have $|P|^2\le K_N^{(1)}(t,t)\int|P|^2d\omega_1$ and $K_N^{(1)}(t,t)\le1+2\sum_{0<i<N}16^i\le16^N$. The stages after the $j$th have mass at most $2\cdot2^{-10N}$. Hence
+\begin{equation}\label{eq:stage}
+ \int|P|^2\,d\mu_j\le\int|P|^2\,d\mu\le\bigl(1+2\cdot2^{-6N}\bigr)\int|P|^2\,d\mu_j .
+\end{equation}
+The minima in \eqref{eq:def} satisfy the same inequalities, and $a_j\to\omega_1'/\omega'$ locally uniformly by (i). So $N_j\lambda_{N_j}(x,\mu)\to\omega_1'(x)/\omega'(x)$. On the other hand $\mu\ge\mu_i$ for each $i$, and therefore
+$\liminf n\lambda_n(x,\mu)\ge a_i(x)$. Let $i\to\infty$.
+
+(iii) Let $P_n$ be the monic orthogonal polynomial of degree $n$ for $\mu$. Its zeros lie in $[-2,2]$. Let $\sigma_n$ be their normalized counting measure. The zeros of $P_{n-1}$ and $P_n$ interlace, so we may take $n=H_j-1$ and $n=N_j-1$. We use the
+Bernstein--Walsh inequality \cite[Theorem~A.12]{S07} for the sets $E=[-2,2]$ and $E=E_i$,
+\begin{equation}\label{eq:BW}
+ \int\log|z-t|\,d\sigma_n(t)=\frac1n\log|P_n(z)|\le g_E(z)+\frac1n\log\max_E|P_n|,\qquad z\notin[-2,2].
+\end{equation}
+
+Let $n=H_j-1$. The monic polynomial $2T_n(t/2)$ is at most $2$ in modulus on $[-2,2]$, so $\int|P_n|^2d\mu\le8$ by minimality. By Lemma~\ref{lem:sup} the maximum of $|P_n|^2$ on $[-2,2]$ is at most $64\,m_j2^{e_j}$. Since $H_j=e_j^3$ and $m_j=e_j^6$, the last term in \eqref{eq:BW}
+for $E=[-2,2]$ tends to zero. Hence every weak limit point $\sigma$ of these $\sigma_n$ satisfies $\int\log|z-t|\,d\sigma(t)\le g_{[-2,2]}(z)=\int\log|z-t|\,d\omega_2(t)$ off $[-2,2]$. The difference of the two sides is harmonic and nonnegative there and vanishes at infinity. By the minimum principle
+it is zero, and $\sigma=\omega_2$.
+
+Let $n=N_j-1$. By minimality, \eqref{eq:stage} and \eqref{eq:late}, $\int|P_n|^2d\mu\le\int|Q_j|^2d\mu\le4\,(C(E_j)+1/j)^{2n}$. Fix $i$. The density of $\mu_i$ is bounded below on $E_i$ by a positive constant. On an interval $I$ a polynomial of degree $n$ satisfies
+$\max_I|P|^2\le\frac{(n+1)^2}{|I|}\int_I|P|^2dt$, by the Legendre polynomials. So $\max_{E_i}|P_n|^2\le c_i(n+1)^2\int|P_n|^2d\mu$ with $c_i$ independent of $n$. For a weak limit point $\sigma$ of these $\sigma_n$, \eqref{eq:BW} with $E=E_i$ gives $\int\log|z-t|\,d\sigma(t)\le g_i(z)+\log C$. Let $i\to\infty$. The right side
+tends to $g+\log C$, the potential of $\omega$. As before, $\sigma=\omega$.
+\end{proof}
+
+\begin{status}
+Proposition 4.2. Parts (i) and (ii): Codex, 31 December 2026, notes/christoffel-endpoints.md, Section 2, passed by Claude (issue 398). Claude derived them again on 1 January 2027 and wrote this version, with a shorter comparison of the norms.
+Part (iii): Claude, 1 January 2027, needs an independent check. Script: check\_christoffel\_oscillation.py (constants; finitely many intervals against the equilibrium densities; share of the zeros). Not in Lean.
+\end{status}
+
 \section{The points \texorpdfstring{$\pm1$}{1 and -1}}\label{sec:ends}
 
 \begin{proposition}\label{prop:ends}
@@ -309,7 +383,7 @@ quasi-clock behaviour. It also gives $ng_n=(1+o(1))\,n\lambda_n(x)/w(x)$, where 
 
 \section*{Acknowledgments}
 This note was produced using OpenAI's ChatGPT/Codex and Anthropic's Claude, under the author's direction. Codex found the
-construction on a shorter interval. Claude extended it to $[-b,b]$ for every $b<1$, added the corollary and wrote the text, and Codex then obtained the whole interval $(-1,1)$ and the points $\pm1$. The models also searched the literature and wrote the numerical
+construction on a shorter interval. Claude extended it to $[-b,b]$ for every $b<1$, added the corollary and wrote the text, and Codex then obtained the whole interval $(-1,1)$, the points $\pm1$ and the lower end in Proposition~\ref{prop:lower}. Claude added the limits of the zeros there. The models also searched the literature and wrote the numerical
 checks. They also proved Theorem~\ref{thm:main} formally in Lean~4, with other constants in the construction. The author takes responsibility for the note and makes no claim to professional mathematical expertise. The work
 awaits independent expert review.
 
@@ -319,9 +393,9 @@ awaits independent expert review.
 \bibitem{LS} Y. Last and B. Simon, \emph{Fine structure of the zeros of orthogonal polynomials, IV. A priori bounds and clock behavior}, Comm. Pure Appl. Math. \textbf{61} (2008), 486--538, arXiv:math/0606038.
 \bibitem{MNT} A. M\'at\'e, P. Nevai and V. Totik, \emph{Szeg\H{o}'s extremum problem on the unit circle}, Ann. of Math. (2) \textbf{134} (1991), 433--453.
 \bibitem{S06} B. Simon, \emph{Fine structure of the zeros of orthogonal polynomials, III. Periodic recursion coefficients}, Comm. Pure Appl. Math. \textbf{59} (2006), 1042--1062, arXiv:math/0412336.
-\bibitem{S07} B. Simon, \emph{Equilibrium measures and capacities in spectral theory}, Inverse Probl. Imaging \textbf{1} (2007), 713--772, arXiv:0711.2700.
+\bibitem{S07} B. Simon, \emph{Equilibrium measures and capacities in spectral theory}, Inverse Probl. Imaging \textbf{1} (2007), 713--772, arXiv:0711.2700. Page and theorem numbers refer to the arXiv version.
 \bibitem{S08} B. Simon, \emph{The Christoffel--Darboux kernel}, in: Perspectives in PDE, Harmonic Analysis and Applications, Proc. Sympos. Pure Math. \textbf{79}, Amer. Math. Soc., 2008, 295--335, arXiv:0806.1528. Page numbers refer to the arXiv version.
-\bibitem{S09} B. Simon, \emph{Weak convergence of CD kernels and applications}, Duke Math. J. \textbf{146} (2009), 305--330, arXiv:0707.2578.
+\bibitem{S09} B. Simon, \emph{Weak convergence of CD kernels and applications}, Duke Math. J. \textbf{146} (2009), 305--330, arXiv:0707.2578. Theorem numbers refer to the arXiv version.
 \bibitem{ST} H. Stahl and V. Totik, \emph{General Orthogonal Polynomials}, Encyclopedia Math. Appl. \textbf{43}, Cambridge Univ. Press, 1992.
 \bibitem{T00} V. Totik, \emph{Asymptotics for Christoffel functions for general measures on the real line}, J. Anal. Math. \textbf{81} (2000), 283--303.
 \bibitem{TS} V. Totik, \emph{Asymptotics of Christoffel functions}, slides of a lecture at the conference OPSFA10, Leuven, \url{https://wis.kuleuven.be/events/archive/OPSFA/OPSFA10/files/presentations/totik.pdf}.

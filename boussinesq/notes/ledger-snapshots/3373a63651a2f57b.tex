@@ -1,0 +1,49 @@
+% christoffel_1_oscillation.tex Proposition 4.2 prop:lower
+\begin{enumerate}
+\item[(i)] The measures $\omega_{E_j}$ converge weakly to a probability measure $\omega$. On $(-1,1)$ their densities decrease, locally uniformly, to the density $\omega'$ of $\omega$. It is real
+analytic, and $\omega_2'\le\omega'<\omega_1'$.
+\item[(ii)] If each $N_j$ is chosen large enough, depending on the stages $1,\dots,j$, then the lower end in Theorem~\ref{thm:main} is
+\[
+ a(x)=\frac{\omega_1'(x)}{\omega'(x)}>1 ,
+\]
+and $N_j\lambda_{N_j}(x)\to a(x)$ uniformly on compact subsets of $(-1,1)$.
+\item[(iii)] For such a choice the normalized counting measures of the zeros of $p_n$ converge weakly to $\omega$ along $n=N_j$. Along $n=H_j$ they converge weakly to $\omega_2$, for any choice.
+\end{enumerate}
+
+(i) Put $g_j=g_{E_j}$ and $g_0=g_{[-1,1]}$. If a compact set $E\subset\R$ grows, then $C(E)$ increases, while $g_E$ and the density of $\omega_E$ on a fixed interval in $E$ decrease \cite[Theorem~A.15]{S07}. All our sets lie in $[-2,2]$, which has capacity one. So
+$C(E_j)$ has a limit $C\le1$, and $g_j$ decreases to a limit $g\ge0$. Off $[-2,2]$ the potentials $\int\log|z-t|\,d\omega_{E_j}(t)$ therefore converge to $g+\log C$. Every weak limit point
+of $\omega_{E_j}$ has this potential there, which determines it. Hence $\omega_{E_j}$ converges weakly to a measure $\omega$.
+
+The functions $g_j$ vanish on $(-1,1)$. Extend them from the upper half-plane across $(-1,1)$ by $g_j(\bar z)=-g_j(z)$. The extensions are harmonic, bounded in modulus by $g_0$ and monotone
+on each side, so they converge locally uniformly with all derivatives. The densities are the normal derivatives, $\pi\omega_{E_j}'(x)=\partial_yg_j(x+i0)$. They converge locally uniformly to a real analytic function, which is the density of
+$\omega$ on $(-1,1)$. It is at least $\omega_2'$ and at most $\omega_{E_1}'$. The function $g_0-g_1\ge0$ is harmonic in the upper half-plane. It is not zero, because $g_1=0<g_0$ on the intervals of stage $1$. So it is positive there, and by the Hopf boundary
+lemma its normal derivative on $(-1,1)$ is positive. This gives $\omega_{E_1}'<\omega_1'$.
+
+(ii) Let $\mu_j=\omega_1+\sum_{i\le j}\nu_i$ and $a_j=\omega_1'/\omega_{E_j}'$. The measure $\mu_j$ has support $E_j$ and a positive density there, so it is regular \cite[Theorem~5.1]{S09}, and by \cite[Theorem~17.3]{S08} $n\lambda_n(x,\mu_j)\to a_j(x)$ locally uniformly
+on $(-1,1)$. When $N_j$ is to be chosen, $\mu_j$ is known. Choose $N_j$ so large that
+\begin{equation}\label{eq:late}
+ |N_j\lambda_{N_j}(x,\mu_j)-a_j(x)|\le\frac1j\quad\Bigl(|x|\le1-\frac1{j+1}\Bigr),\qquad
+ \max_{E_j}|Q_j|\le\Bigl(C(E_j)+\frac1j\Bigr)^{N_j-1}
+\end{equation}
+for some monic polynomial $Q_j$ of degree $N_j-1$. The second condition holds for all large $N_j$ by the theorem of Fekete and Szeg\H{o} \cite[Theorem~B.1]{S07}.
+
+Let $N=N_j$ and $\deg P<N$. On $[-2,2]$ we have $|P|^2\le K_N^{(1)}(t,t)\int|P|^2d\omega_1$ and $K_N^{(1)}(t,t)\le1+2\sum_{0<i<N}16^i\le16^N$. The stages after the $j$th have mass at most $2\cdot2^{-10N}$. Hence
+\begin{equation}\label{eq:stage}
+ \int|P|^2\,d\mu_j\le\int|P|^2\,d\mu\le\bigl(1+2\cdot2^{-6N}\bigr)\int|P|^2\,d\mu_j .
+\end{equation}
+The minima in \eqref{eq:def} satisfy the same inequalities, and $a_j\to\omega_1'/\omega'$ locally uniformly by (i). So $N_j\lambda_{N_j}(x,\mu)\to\omega_1'(x)/\omega'(x)$. On the other hand $\mu\ge\mu_i$ for each $i$, and therefore
+$\liminf n\lambda_n(x,\mu)\ge a_i(x)$. Let $i\to\infty$.
+
+(iii) Let $P_n$ be the monic orthogonal polynomial of degree $n$ for $\mu$. Its zeros lie in $[-2,2]$. Let $\sigma_n$ be their normalized counting measure. The zeros of $P_{n-1}$ and $P_n$ interlace, so we may take $n=H_j-1$ and $n=N_j-1$. We use the
+Bernstein--Walsh inequality \cite[Theorem~A.12]{S07} for the sets $E=[-2,2]$ and $E=E_i$,
+\begin{equation}\label{eq:BW}
+ \int\log|z-t|\,d\sigma_n(t)=\frac1n\log|P_n(z)|\le g_E(z)+\frac1n\log\max_E|P_n|,\qquad z\notin[-2,2].
+\end{equation}
+
+Let $n=H_j-1$. The monic polynomial $2T_n(t/2)$ is at most $2$ in modulus on $[-2,2]$, so $\int|P_n|^2d\mu\le8$ by minimality. By Lemma~\ref{lem:sup} the maximum of $|P_n|^2$ on $[-2,2]$ is at most $64\,m_j2^{e_j}$. Since $H_j=e_j^3$ and $m_j=e_j^6$, the last term in \eqref{eq:BW}
+for $E=[-2,2]$ tends to zero. Hence every weak limit point $\sigma$ of these $\sigma_n$ satisfies $\int\log|z-t|\,d\sigma(t)\le g_{[-2,2]}(z)=\int\log|z-t|\,d\omega_2(t)$ off $[-2,2]$. The difference of the two sides is harmonic and nonnegative there and vanishes at infinity. By the minimum principle
+it is zero, and $\sigma=\omega_2$.
+
+Let $n=N_j-1$. By minimality, \eqref{eq:stage} and \eqref{eq:late}, $\int|P_n|^2d\mu\le\int|Q_j|^2d\mu\le4\,(C(E_j)+1/j)^{2n}$. Fix $i$. The density of $\mu_i$ is bounded below on $E_i$ by a positive constant. On an interval $I$ a polynomial of degree $n$ satisfies
+$\max_I|P|^2\le\frac{(n+1)^2}{|I|}\int_I|P|^2dt$, by the Legendre polynomials. So $\max_{E_i}|P_n|^2\le c_i(n+1)^2\int|P_n|^2d\mu$ with $c_i$ independent of $n$. For a weak limit point $\sigma$ of these $\sigma_n$, \eqref{eq:BW} with $E=E_i$ gives $\int\log|z-t|\,d\sigma(t)\le g_i(z)+\log C$. Let $i\to\infty$. The right side
+tends to $g+\log C$, the potential of $\omega$. As before, $\sigma=\omega$.

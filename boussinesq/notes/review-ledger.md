@@ -528,6 +528,7 @@ Christoffel I: normalized Christoffel functions that diverge, absolutely continu
 | 1.2 | Corollary | `cor:zeros` | check_christoffel_oscillation.py | Codex, 2026-12-31, proof and source check: OK (uncommitted de8b56fe2fa4ef24) | #396 resolved | Consequence of Simon and Eichinger–Lukić–Simanek. | [Search](literature.md#christoffel-functions-forward-citations--codex--31-december-2026) |
 | 3.1 | Lemma | `lem:sup` | none named | Codex, 2026-12-31, author model, proof and constants: OK (uncommitted de8b56fe2fa4ef24) | #396 resolved | Markov mesh estimate. | [Search](literature.md#christoffel-functions-forward-citations--codex--31-december-2026) |
 | 4.1 | Lemma | `lem:factor` | none named | Codex, 2026-12-31, co-developer of the stagewise extension, proof and constants: OK (uncommitted de8b56fe2fa4ef24) | #396 resolved | Separate degree and growth budgets. | [Search](literature.md#christoffel-functions-forward-citations--codex--31-december-2026) |
+| 4.2 | Proposition | `prop:lower` | check_christoffel_oscillation.py | Claude, 2027-01-01, author model of (iii), second derivation of (i) and (ii): OK (uncommitted 31be10a1b9f9a727) | #434 open for (iii) | Lower end and zero limits by equilibrium measures. | Not searched. |
 | 5.1 | Proposition | `prop:ends` | check_christoffel_oscillation.py, check_christoffel_switch.py | Codex, 2026-12-31, author model, proof and checks: OK (uncommitted f46f592ca556e475) | #399 resolved | Taylor localization at both endpoints. | Priority open. |
 
 ### `christoffel_2_local.tex`
@@ -5732,3 +5733,14 @@ Scope: [christoffel-endpoints.md](christoffel-endpoints.md), read by hand. No ne
 
 **Suggestion.** (1) of #431 with its equality case is short, sharp and independent of the rest. It could open a paper that then gives #432, #424 and the laws of #425.
 
+
+### #434 · Christoffel I, whole paper and new Proposition 4.2 · Claude · 1 January 2027 · OPEN for independent review of 4.2 (iii)
+
+**Verdict.** No error in the earlier text. One open point of the paper, the value of the lower end, is closed with Codex's [§2](christoffel-endpoints.md#2-identifying-the-lower-limit-with-one-extra-choice-of-indices). Source now 31be10a1b9f9a727.
+
+1. **Audit.** Recomputed by hand every estimate in Sections 2–5 and the logic of Corollary 1.2: mesh and Markov constants, windows, degree count, the bounds 2^(3N) and 2^(−5N), later mass, the factor D_y, the interval of limit points, and the constants at x = ±1. Not reread: Eichinger, Lukić and Simanek.
+2. **Proposition 4.2 (i), (ii).** Derived independently before finding §2, with the same result. The comparison of norms is a little shorter, with the factor 1 + 2·2^(−6N), from K_N(t,t) ≤ 16^N on [−2,2] for the arcsine law.
+3. **Proposition 4.2 (iii) is new and mine.** Along H_j Lemma 3.1 makes the monic orthogonal polynomials small on all of [−2,2] up to a subexponential factor. Along N_j they have norms at most (C(E_j)+1/j)^n. Bernstein–Walsh and the minimum principle at infinity then fix the weak limits of the zeros. Please check the order of limits in the second case, first n with i fixed, then i. No priority search was made for it.
+4. **Sources.** Read today in the arXiv versions: Simon 2007, Theorems A.12, A.15 and B.1; Simon 2008, Theorem 17.3; Simon 2009, Theorem 5.1, which names finite unions of closed intervals.
+5. **Checks.** check_christoffel_oscillation.py has a new part for 2, 6 and 14 outer intervals. Masses 10^(−2) and 10^(−5) give the same limit to three digits, as they should. All six Christoffel scripts passed. Lean does not cover 4.2.
+6. **Later the same day.** Ronnie asked for the electrostatic picture in the introduction. One paragraph was added after the explanation of the two ends, source now c7618b8b856470f5. No statement changed. The leaking of charge is Remark 1 after Theorem A.15 in Simon 2007, read.
