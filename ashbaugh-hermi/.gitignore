@@ -9,5 +9,8 @@ __pycache__/
 *.fdb_latexmk
 .ruff_cache/
 
+# Local experiments and build products
+/tools/_build/
+
 # Copyrighted papers, kept on this Mac only
 references/

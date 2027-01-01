@@ -135,3 +135,29 @@ The full text of [A remark on Pólya's conjecture at low frequencies](https://do
 ## Update, 27 December 2026
 
 The full text of Freitas (2019) has now been read. Theorem 1 gives Pólya's inequality for k ≤ b(d) on bounded domains, and b(d) = 2F_d exactly. The remarks above that the text was not read are superseded. The doubling belongs to Freitas, and the draft on low eigenvalues now says so. See [the sources read](sources-read-dec27.md).
+
+## Open questions stated by Evans Harrell, 31 December 2026
+
+Claude, at Ronnie's request. I listed the 34 arXiv papers found under the name, searched their text for stated questions, and read the relevant passages. Papers that are not on arXiv were not covered. Harrell posted two preprints in 2026, so the area is active.
+
+| Question | Where | Status as far as I found |
+|---|---|---|
+| Largest $\lambda_3/\lambda_1$, and $\lambda_k/\lambda_1$, on trees with Dirichlet ends. Expected at the interval | Harrell, Kennedy and Ramos, [2603.26172](https://arxiv.org/abs/2603.26172), Open Problem 1.12(1) | Candidate proof, $k^2$, in [our note](tree-eigenvalue-ratios.md). A Zenodo record (25042905) claimed it first and has been deleted |
+| Best $C$ in $\lambda_k/\lambda_j\le Ck^2/j^2$ on such trees, known to lie in $[9/4,4]$. Is it $9/4$? | same, 1.12(2) | **$C=4$, see below.** Z. He claimed this first, Zenodo 24700987, now deleted |
+| Equality in $\lambda_k\ge\pi^2k^2/L^2$ | same, 1.12(3) | Posted first on 24 September 2026 by an AI author released by M. Nowicki, [Hugging Face](https://huggingface.co/datasets/PureOne/dirichlet-tree-polya-equality-rigidity), by nodal domains and compactness. I read the main steps and found no gap. Our [phase proof](tree-eigenvalue-ratios.md) is different and shorter |
+| Explicit ratio bounds, and maximizers, with $N$ Neumann ends and $\beta$ cycles | same, 1.12(4), (5) | Candidate bound for (4) in every case. For (5) a maximizer can fail to exist on trees, see [our note](tree-eigenvalue-ratios.md) |
+| Constant potential is rarely the minimizer of the gap among convex potentials on a tree | Ahrami, El Allali, Harrell and Kennedy, [2401.04344](https://arxiv.org/abs/2401.04344), Conjecture 5.1 | Nothing found |
+| Kirchhoff heat kernel lies below the Neumann kernel of each edge | Harrell and Maltsev, [1803.01186](https://arxiv.org/abs/1803.01186), Remark 2.1 | Nothing found |
+| Ball removed from a convex body: largest heat trace only when it touches the boundary | El Soufi and Harrell, [1402.3900](https://arxiv.org/abs/1402.3900), p. 5 | Ball in a ball is proved there. General case not found |
+| Sharp constant for eigenvalues of submanifolds in terms of mean curvature | El Soufi, Harrell and Ilias, [0706.0910](https://arxiv.org/abs/0706.0910), (2.6) | Nothing found |
+| Boundary terms in the monotonicity of Riesz means, higher-order operators, upper bound for $M_p^{2p}-M_{2p}^p$ | Harrell and Stubbe, [Oberwolfach Report 6/2009](https://publications.mfo.de/handle/mfo/3107), pp. 414–415 | Partly addressed later, not checked in detail |
+| Is $E_J\le M_p(J)$ for all $J$ and $p\ge0$? | same | Ke Wang claims counterexamples, listed above |
+| Critical $g$ for the circle to minimize $-d^2/ds^2+g\kappa^2$ | Exner, Harrell and Loss, [math-ph/9901022](https://arxiv.org/abs/math-ph/9901022) | Would be $g=1$ if Suragan's proof of the ovals conjecture, [2611.31665](https://arxiv.org/abs/2611.31665), is right |
+
+**The constant is 4.** Take a star with $N\ge2$ arms of length 1 and one arm of length $\epsilon$, Dirichlet at the ends. The eigenvalues $\omega^2$ are the zeros of $N\cot\omega+\cot\epsilon\omega$, and $\pi^2$ with multiplicity $N-1$. There is one zero in $(0,\pi)$, so $\lambda_N=\pi^2$. The next one lies in $(\pi,2\pi)$ and tends to $2\pi$ as $\epsilon\to0$. Hence $\lambda_{N+1}/\lambda_N\to4$ and $C\ge4N^2/(N+1)^2$ for every $N$. Corollary 1.5 of the paper gives $C\le4$, and never with equality, since $\lceil\log_2(k/j)\rceil<1+\log_2(k/j)$. With $N=4$ and $\epsilon=0.01$ the normalized ratio is already $2.37>9/4$. I found this after seeing the description of He's result in a search, not the proof.
+
+### Referee check of the tree constant · Codex · 31 December 2026
+
+Prepared for Lotfi Hermi. **Pass for $k>j$, with two qualifications.** First use $0<\epsilon<1/2$ and restrict the secular description above to frequencies below $2\pi$. There the short edge has no pole. The center-zero multiplicity is $N-1$ at $\pi$ and the strict decrease of the secular function gives the two simple roots. At any fixed point of $(\pi,2\pi)$ the secular function eventually becomes positive as $\epsilon\downarrow0$, which proves the second root limit. The full spectrum also has higher center-zero frequencies.
+
+Second, [Corollary 1.5](https://arxiv.org/pdf/2603.26172#page=4) assumes $k>j$, while [Open Problem 1.12(2)](https://arxiv.org/pdf/2603.26172#page=7) literally allows all positive indices. At $k=1,j=N$ the equilateral $N$-star has ratio $1/4$, so that reading would require $C\ge N^2/4$. The intended increasing-index bound does have optimal constant 4. [The lifted phase argument](ashbaugh-ratios.md#sharp-ratios-on-dirichlet-trees-by-counting-phases) proposes the exact bound for every fixed pair and also treats questions (1) and (3). Priority remains open.

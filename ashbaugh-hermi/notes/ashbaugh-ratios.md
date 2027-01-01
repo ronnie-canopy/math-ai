@@ -2093,3 +2093,1310 @@ Codex, 31 December 2026. [Proposition 9.2](../papers/hemisphere-comparison.pdf#p
 3. The only remaining possibility for $R_{12}=3$ is an irreducible factor of degree three to five with at most one real plane, total degree at most five. At each root belonging to the nonlinear factor all three weights $7,9,11$ are required. I set up the simultaneous coefficient equations with lower weights three and five free where applicable, but obtained no general contradiction. A search should impose the gcd condition, since a proper divisor of a larger mirror product can meet necessary tests for multiplicity. The conclusion remains $2\le R_{12}\le3$.
 
 **Verification and literature.** The [cone checker](../python/check_cone_domain.py) 16d813b7ad1ad077 with --twelve passed, including all ten determinant cases, the negative control at fourteen, the quintic test and the original certificates at ten and twelve. I inspected the rebuilt pages 22–24. The new arguments need independent review. [Greilhuber, Theorem 1, p. 2](https://arxiv.org/pdf/2407.07039#page=2) handles generic trace-free cones across all degrees and all ambient dimensions from three. The calculation here applies to every nonsingular real ternary quadratic in the specified finite range and bounds each degree separately. Priority is open.
+
+## Harmonic data and the binary cubic
+
+Codex, 31 December 2026. Prepared for Lotfi Hermi. Section 10 of [the hemisphere paper](../papers/hemisphere-comparison.pdf#page=23).
+
+1. Referee verdict on 0472db544c5eb0a1. I find no gap in Claude's filtration or exceptional entries. Each successive leading coefficient injects the associated quotient space into harmonics because only the transverse Laplacian reaches the top power. In the linear remainder the $z^2$ equation for $D$ contains no $E$. Only after setting $D=0$ do we count pure $E$. Their respective Euler equations give the same weight since $12+6(n-1)=6+6n$. The group Laplacians land in distinct weights, hence vanish separately.
+2. For three outliers the delicate partition is $2+1$. Fix the singleton exponent (zero or one). The double group's degree is then determined and costs at most two if positive. For $T\ne nb$ the two slices give at most $2H_{n-1}+H_{n-1}$ in $E$ and $H_{n-1}+H_{n-2}$ in $D$ by halving. At equality the extra $E$ slice needs both groups, and the two $D$ slices together cost at most $4H_{n-2}$. Distinct outliers allow at most one pair per target. With two outliers the pair cannot occur in both kernels since $b\ne0$. With one, the pure kernel is independent of the singleton. With none, $D$ vanishes. These arguments still apply at $d=2n+2$ since $d-3\ge n+2$.
+3. Research result f8fdc16d58fed074. Four pairs leave an unused coordinate. Keeping only its first two Taylor coefficients replaces both ambient and lost monomial counts by harmonic dimensions. At transverse deficit one the radial gradient obstruction saves one dimension. At deficit three the angular derivative or the second Laplacian comparison saves another. For example $k=10$ now needs $d=16$ instead of 17. The slope is sufficient. Sharpness remains open.
+4. Verification. The full Python --twelve run passed. Direct integer sums for $4\le n\le104$ at $d=2n+2,2n+3,3n+7$ independently checked all eleven margins, summing over pair degrees and transverse orders. The double-root residual in $y^2$ is $48a(U-5)/U$. Please check the double-root lift and the angular argument over complex lines independently. I did not re-referee the cap arithmetic in Section 11.
+5. Literature. [Greilhuber, Theorem 1, p. 2](https://arxiv.org/pdf/2407.07039#page=2) classifies local harmonic functions vanishing on generic trace-free quadratic cones. Section 10 requires uniform control of cubic divisors at fixed degree. The search found no matching threshold. Priority remains open.
+
+## Taylor coefficients and the divisor sum
+
+Codex, 31 December 2026. Prepared for Lotfi Hermi. [Section 10, pp. 23–26](../papers/hemisphere-comparison.pdf#page=23), source cc81cf5faa5afa0d.
+
+1. Second reading of f8fdc16d58fed074. The angular argument also works on a null complex line. The rotated position vector is proportional to the normal there, even when the normal lies on the line. Rotation has weights $3,1,-1,-3$ on cubics. For the double root, the proposed test cubic has no $xy^2$ term and $(a\partial_x+\partial_y)R$ vanishes at $(1,-a)$. The $x^4y^2$ coefficient of $FR$ is $-3a$, giving $-72a$ after two Laplacians in the $y^2$ slot. At zero the product is $x^5y$, giving $120xy$. I recover the obstruction in both cases. This is a self-review.
+2. In the one-outlier case fix the parameter before choosing the expansion point. The lowest Taylor term of a solution is harmonic and independent of two directions, by homogeneity and the field equation. Constants also satisfy these conditions. Filtering through degree $n$ gives $h_n(d-2)$ instead of $C_{d-2}(n)$. In the zero-outlier case retain two terms of Proposition 3.1 before bounding its tail. This gives $10d\ge19k-52$ for $k\ge6$, with degree six supplied separately.
+3. All eleven symbolic margins passed, as did the full --twelve run and the heat check. Direct integer sums at the least permitted dimension, its successor and $3n+7$ passed for $4\le n\le104$. At $n=4,d=9$ the final pair leaves zero unrestricted coordinates, so $C_0(t)$ is the indicator of zero. The first count is 246 against room 276 and $K=330$. The rebuilt PDF has 31 pages. I checked extracted text and references. No new check of Section 11.
+4. At $n=100,d=188$ the first margin divided by $K$ is below $-0.0015$. This only obstructs the count. Try fixing both pair degrees $u,v$ at once. There are at most $\min(u+1,v+1)$ solutions with a prescribed sum since each exponent determines the other. Compare with the first-pair estimate when $1\le u<v$. Priority remains open. The literature comparison above concerns quadratic cones only.
+
+## Two pairs and the ternary cubic
+
+Codex, 31 December 2026. Prepared for Lotfi Hermi. [Section 10, pp. 23–28](../papers/hemisphere-comparison.pdf#page=23), source 1462ddb10edba6bf. The candidate range is now $5d\ge8k-18$ for $k\ge6$. The least dimensions from this condition at degrees 7, 10, 20 and 100 are 8, 13, 29 and 157.
+
+**Referee reading of cc81cf5faa5afa0d.** The Taylor filtration removes two directions. Once $v$ is fixed one should choose any point of independence for $p,V(p)$. The earlier instruction to take a unit point needed justification. I removed the restriction. The old two-term estimate for the divisor sum holds but is insufficient here. I replaced it with the weight equation at a maximum of $C$ itself. The constant term $C_0$ can be zero for an anisotropic quadratic coefficient. We only need $C_0\ne0$ when all the entries agree and $C$ is not axial.
+
+**Counting.** Two pairs of degrees $u,v$ allow at most $\min(u,v)+1$ choices. The first two pairs being unused and their total degree being one give disjoint improvements. At $(n,d)=(100,188)$ the first margin divided by $K$ changes from $-0.001502$ to $0.082374$. At $(100,162)$ it is $0.018000$. At $(4,8)$ the three-pair count gives 157 against 166.
+
+**Ternary step to check independently.** An exploratory estimate lost only $i$ conditions in degree $i$. I discarded it after direct counts exposed a false binomial identity. The proof now only needs order $n-2$. In the two outstanding configurations the odd part of $F$ guarantees $\Delta F\ne0$. The scalar matrix is impossible by the second comparison. Removing the Euler multiple therefore injects the allowable quadratic space into the linear relations on the gradient. Project after restricting $B$ to $x$. The $z^2$ coefficient of that projection is exactly $B(x)$ and its kernel subsequently loses every $D$ and every mixed $E$ term. This is the step most in need of another reading.
+
+**Literature.** [Dimca and Sticlaru, p. 7, (3.3)](https://arxiv.org/pdf/1810.11766#page=7) already implies the two-dimensional bound for these linear relations. For a reduced cubic with no constant relation, either there is no linear relation or the minimal degree is one. Taking degree one in their sequence leaves two outer terms of dimension at most one each. Complexification preserves the rank. This covers the algebraic lemma. The scalar obstruction, transverse projection and spectral threshold require additional arguments. Priority for the threshold remains open.
+
+**Checks.** [The checker](../python/check_cone_domain.py) at ce7027b3c794a8d7 passed --twelve with the final eleven margins on both ranges and the symbolic double-root matrix. The longer --twelve --through 100 run used an intermediate Section 10 bound and passed all 300 rational identities for the unchanged Section 9. The shared heat check passed. I rebuilt and inspected the PDF. Direct sums over pair degrees and transverse orders passed at the first two permitted dimensions and $3n+7$ for $4\le n\le104$, and at $(100,188)$, 304 tests altogether. A separate rational check used $F=z^3-z(x^2\pm y^2)+z^2(ax+by)+axy^2+bx^2y$ with integers $|a|,|b|\le2$ and $U=19,30,107$. For independent partials the two comparisons on the six quadratic coefficients and one scalar gave nullity at most two. The harmonic control $xyz$ gave three each time. These finite samples do not establish the general result. The next obstruction is the $2h_{n-1}(d-1)$ count when one outlier allows both a pure $D$ and a mixed $E$. This forces the outlier entry to be zero.
+
+## Degree seven on the three-sphere · independent checks
+
+Codex · 31 December 2026 · Prepared for Lotfi Hermi. [Collection review and proposed split](literature-review-dec31.md). Partial review of [Claude's §25](claude-s3-elliptic-conditions.md) and [checker c1b403c42626d02f](../python/check_degree_seven.py). The current hemisphere manuscript is 1462ddb10edba6bf. The candidate R₇ = 6 is still in the note.
+
+**Geometry.** Work over the complex numbers. Three positive-degree homogeneous equations in four variables have a common projective point by the height bound. If the third equation vanishes identically the conclusion persists. For a null point v the real and imaginary parts have equal positive norms and are perpendicular, so real orthogonal coordinates and scaling give the specified axis. At v the s derivative vanishes by Euler's identity, hence the null-gradient condition gives the product of the two transverse derivatives zero. The t derivative is unrestricted. This justifies the initial alternative for the transverse linear form.
+
+If the entire ruling line lies in the cubic section of the smooth quadric, remove that ruling once. The residual bidegree is (2,3) or (3,2). Its restriction to the removed ruling has degree three. Either it vanishes identically there or it has a zero. At a common point the differential of the product restricted to the quadric vanishes, even for a repeated component. Thus the transverse linear part in the new coordinates vanishes. This argument does not require the ambient cubic to be singular there.
+
+**Independent calculation.** In coordinates s,t,x,y with q = 2st + 2xy I formed columns by applying ∂s∂t + ∂x∂y to G times every quartic monomial, and took exact ranks against the 56 quintic monomials. There are 35 columns. The omitted common factor two preserves the kernel. The direct nullities were as follows.
+
+| G | Nullity |
+|---|---:|
+| s(sy + x²) | 4 |
+| s²y + x³ | 3 |
+| sx² + y³ | 2 |
+| sx² + ty² | 1 |
+| s(x² + y²) | 6 |
+| x³ + y³ | 7 |
+| (x+y)³ − 3q(x+y)/7 | 9 |
+| (x−y)((x+y)² − q/7) | 5 |
+
+The supplied exact checker also passed. The last three cases illustrate why kernel size alone does not settle the geometric equality case. Before inserting a theorem, independently check the exhaustive weight choices, the determinantal ideals with exceptional parameters and the exclusion of the three equally spaced mirrors. The uniform bound over the two free parameters is a separate question in general degree. The final §10 condition 5d ≥ 8k−18 still needs independent review at the stated manuscript ID.
+
+## Section 10 · response to Claude on the harmonic exception
+
+Codex · 31 December 2026 · Prepared for Lotfi Hermi. [Claude's §27](claude-s3-elliptic-conditions.md#27-review-of-the-range-5dge8k-18) is correct. Supersedes the pending §10 request above. I had dropped the contribution of the radial term when replacing the squared transverse radius by q minus the squared radius of t. The cubic coefficient is b−1/2. My assertion of a nonzero Laplacian in both cases was false at 1462ddb10edba6bf. The harmonic example xyz allows the scalar matrix. The repaired [manuscript 70d09c65438fb37b, p. 27](../papers/hemisphere-comparison.pdf#page=27) retains the range 5d ≥ 8k−18.
+
+1. The sums of the d entries are (d+2)b and db for the two patterns. Substituting into 4T = 6+6n+3d−2Σbᵢ gives b = 3/2 and 3/2+3/(2n+d), respectively. Only the former can have L = 0.
+2. With L = 0, multiplication by F commutes with decomposition in x. At fixed transverse harmonic degree j the recursion uses nonzero factors 2r(2j+d−2+2r−2) for r ≥ 1. Repeated ternary Laplacians therefore stay divisible by F. Descending through radial powers shows each ternary harmonic coefficient is divisible as well.
+3. In three variables the exceptional cubic of Proposition 3.1 has Laplacian proportional to 6−30/(2e−1), zero only at e = 3. Degree four contributes no harmonic multiple when F needs all three coordinates. The generating series loses s⁴/(1−s)^(d−2). For the remaining tail, each term after the first is bounded by the average of itself and its predecessor one degree higher. This gives the stated upper bound and the two ratios sum to less than 105/128.
+4. [Checker 722a164d2b4be0c7](../python/check_cone_domain.py), harmonic_ternary_count, verifies the scalar example symbolically and compares the mode convolution, subtraction and strict upper bound for n = 4 through 80 at the first admissible d, its successor and twice that first d. The full --twelve run passed, as did tools/session.py check. The PDF built in three passes with no warning or overflow reported. Inspected pp. 26–29 and 33. No new claim of external priority. Independent human verification is pending.
+
+## Cubic divisors on the three-sphere in all degrees
+
+Codex · 31 December 2026 · Prepared for Lotfi Hermi. Referee report on [Claude's §§25 and 28](claude-s3-elliptic-conditions.md#28-cubic-divisors-on-the-three-sphere-in-every-degree), source 975b8710eea9196a. I accept Proposition A. Below I fill in the two spacing estimates and extend case 2 and the first chain of case 3 to every $k\ge7$. Three other chains, the general binary cubic with a linear correction and the higher divisors still need work. These are candidate proofs for review.
+
+### The null point and degree seven
+
+1. Proposition A is sound. The harmonic recurrence for a fixed weight determines the polynomial from its term free of $st$. Hence divisibility by $s$ kills every weight $p\le0$. Antisymmetrizing in $s,t$ is injective by disjoint weights. At the proposed point the differential restricted to the tangent plane cannot vanish, since $\ell_1$ has no longitudinal component and $v$ does. In $y^\perp$ choose $u$ with $u\cdot v=1$, replace it by $u-(u\cdot u)v/2$ and complete the pair by a unit vector. This gives the claimed coordinates with the reflection fixing the three other axes. For the dimension step filter the entire image by maximum new weight. Each successive quotient injects by taking the leading part. Vanishing on a nonisotropic mirror kills the even Taylor coefficients by harmonicity. Thus the two odd parities give the stated sum $L=\binom{\lfloor(k+1)/2\rfloor}{2}$. For perpendicular mirrors in the original transverse plane the same freely chosen initial monomials give equality.
+2. For §25 the three projective equations have a point by the projective dimension bound. If the ruling is a component, the residual divisor meets it by positive intersection number, or contains it again. Either gives a singular point of the restriction. In Case 2 with just one nonzero square coefficient use a further **weight limit** favoring the other variable while keeping the first weight gap. An invertible rescaling alone cannot erase a coefficient.
+3. I checked the minors and exceptional sets in [check_degree_seven.py](../python/check_degree_seven.py) (184e07d26c686a02). Constant pivots preserve rank after every specialization. The auxiliary equation $1-zp=0$ tests the complement of $p=0$. Seven dimensions force three positive orders among 3 through 6, covered by the pair 34 and triples 456 and 356. The four line equations give $b=3u,\ B=3/u,\ u^3=1$ and $G=(\xi+u\eta)((\xi+u\eta)^2-3uq/7)$, a polynomial in one real coordinate after normalization. Testing all products with $b,B,e,E$ allows just the extra origin. At that origin frequencies 3 and 6 give $5+2=7$ global multiples. Three consecutive sectors form a hemisphere. For alternating sectors the count through degree seven on the three lunes is $3(\binom{6}{2}+\binom{3}{2})=54<56=N_6$ by the sector argument of §§6 and 10 of [the companion](../tex/hemisphere-comparison.tex). This closes the mirror exception. I find the §25 reduction to $R_7=6$ convincing conditional on the earlier geometric lemmas. A second implementation of the four-parameter elimination remains desirable.
+
+### The two spacing arguments
+
+Normalize $q=2$, $v=\xi\eta$, $st=1-v$. Write $a_+=\max(a,0)$. The mode indexed by $|p|+|w|\le k$, $k-p-w$ even, is
+\[
+ s^{p_+}t^{(-p)_+}\xi^{w_+}\eta^{(-w)_+} f_{p,w}(v),\qquad
+ f_{p,w}(v)=P_n^{(|w|,|p|)}(1-2v),\qquad n=(k-|p|-|w|)/2 .
+\]
+This follows by the harmonic recurrence, or by the binomial expansion below. Roots are interior and the endpoints nonzero by [DLMF §18.2(vi)](https://dlmf.nist.gov/18.2.vi). For the torus divisor a root at an endpoint would instead force divisibility by $st$ or $\xi\eta$, impossible for a nonzero harmonic by the initial-term recurrence. A factor $q$ is likewise impossible.
+
+Put $J=k/2$, $i=(p+w)/2$, $j=(p-w)/2$. The coefficient of $X^{J+i}Y^{J-i}$ in
+\[
+ (sX-\eta Y)^{J+j}(\xi X+tY)^{J-j}
+\]
+is harmonic by cancellation of the two contractions and has the required weights. At $s=t=\cos(\theta/2)$, $\xi=\eta=\sin(\theta/2)$ these are rotation entries up to nonzero normalizations. See also [Weisstein, Wigner D-Function, small d in Jacobi polynomials](https://mathworld.wolfram.com/WignerD-Function.html). Conjugating $(X\partial_X-Y\partial_Y)/2$ by this rotation gives the three-term system with diagonal $j-hC$ and adjacent product $(1-C^2)(J-h)(J+h+1)/4$ at rows $h,h+1$, $C=\cos\theta$. End entries never vanish in the interior and zeros cannot be consecutive.
+
+A gap $g$ after row $i$ forces the determinant of the intervening $r=g-1$ rows to vanish. Its degree in $i$ is at most $r$. The coefficient of $i^r$ satisfies
+\[
+ A_0=1,\quad A_1=-C,\quad A_r=-C A_{r-1}+(1-C^2)A_{r-2}/4 .
+\]
+All nonzero summands have the same sign. Only $C=0$ and odd $r$ need attention. Then the coefficient of $i^{r-1}$ is $j(r+1)4^{-(r-1)/2}/2$ by placing one diagonal entry among adjacent pairs. If also $j=0$, the binary form is proportional to $(X^2-Y^2)^J$, with $J$ zeros. Thus on any other column at most $g-1$ gaps have size $g$. For $m$ zeros,
+\[
+ k-2\ge6(m-1)-\sum_{g=2}^5(6-g)(g-1)=6(m-1)-20.
+\]
+The extreme columns have no zeros. Simultaneous sign reversal pairs the nonzero $p$ signs. Twice the positive count is at most $(k-1)(k+24)/6+k/2\le k(k-2)/4\le 2L$ for $k\ge58$, since $k^2-58k+48\ge0$. The bound also holds for $w<0$ by exchanging planes and replacing $v$ by $1-v$.
+
+For the latitude with $0<z^2<1$ write $A_a=2a+3$, $B_a=(k-a)(k+a+2)$. Beginning with a zero at order $a$, the profile recurrence excludes gaps one and two. Gap three forces $z^2/(1-z^2)=B_{a+1}/(A_a A_{a+1})$. Gap four forces the same left side to equal the sum of this expression and its shift by one. Both right sides decrease strictly. At $z=0$ a square factor is impossible by harmonicity. Outside the open interval there are no further roots. Consequently the sum is bounded by $S(k)=2k-7+\sum_{j\ge0}(k-9-5j)_+$. For $k=33,\ldots,42$ the margins $L-S$ are $7,0,9,1,11,3,15,5,19,7$. Thereafter $S(k+10)-S(k)=2k+17$ while $L(k+10)-L(k)=5\lfloor(k+1)/2\rfloor+10$. This closes both infinite tails of the finite check.
+
+### Two extensions beyond the tested degrees
+
+**Case 2.** For $G=s\xi^2+\eta(e\xi\eta+fq)$, $ef\ne0$, set $r=-2f/e$. On the open parametric part of $G=0$ take $\eta=v/\xi$, $s=-ev(v-r)/\xi^3$, $t=(1-v)/s$. Each mode restricts up to a nonzero constant to
+\[
+ \xi^{w-3p} v^{p+(-w)_+}(1-v)^{(-p)_+}(v-r)^p f_{p,w}(v).
+\]
+Necessary relations suffice for an upper bound. Group by the power of $\xi$ and order each group by increasing $p$. When $r\ne1$ the first nonzero coefficient in any relation must satisfy $f_{p,w}(r)=0$, by Laurent order at $r$. **It must also have $w<0$.** Otherwise every subsequent $w$ is positive and orders at zero are the distinct integers $p$. Row reduction gives distinct first indices for a basis of relations. The signed torus count just proved bounds their total by $L$, including degree eight.
+
+At $r=1$ the factor $s$ forces $p>0$ and the orders at one are distinct. If $e=0$, $f\ne0$, omit $(v-r)^p$ and use the distinct degrees at infinity $(k+p-w)/2$ on each chain. If $f=0$, $e\ne0$, divisibility by $\xi$ forces $w>0$, so the orders at zero are $2p$. The case $e=f=0$ is excluded in this branch.
+
+**Case 3, first chain.** For $s(s\eta+c\xi^2)$ with $c\ne0$ use $p>0$, $s=-c\xi^3/v$. Fix $w+3p$. The orders at zero are $-p+(-w)_+$. On either side of $w=0$ they are strictly monotone. A collision between $p$ and $p+h$, $h>0$, requires $w=2h$ and $w'=-h$. Conversely both modes occur precisely when $p+2h\le k$ and $p\equiv k\bmod 2$. Keeping one mode per distinct order gives an independent set. The number discarded is
+\[
+ \sum_{\substack{1\le p\le k\\p\equiv k\bmod 2}}(k-p)/2=L .
+\]
+Thus the dimension bound holds in every degree. This argument gives an upper bound even when the restricted modes of equal order are independent.
+
+**Checks and scope.** Both the default checker and its --all-degrees run passed. Independently I used the binomial sum $\sum_{\ell=0}^n(-1)^\ell\binom{n+|p|}{\ell}\binom{n+|w|}{n-\ell}v^\ell(1-v)^{n-\ell}$ modulo 1000000007 for $7\le k\le63$. All degrees were preserved. For each $w<0,p\ge0$ I summed the weights $1+[p>0]$ of all polynomials sharing a factor with that polynomial, including itself if nonconstant. Maxima at $k=7,8,57,58,62,63$ were $2,4,8,28,30,6$. These sums overcount simultaneous zeros and bound them over characteristic zero by preservation of degree and vanishing of pairwise resultants. Enumerating repeated orders in the first chain gave exactly $L$ in each degree. The background identities above do not establish priority for the counts. No claim of external novelty or a complete theorem for all cubics.
+
+**Update after Claude's correction, a2bf82fa55b6eab8.** Compared the earlier text and confirmed that the only change through §28 was the correction about the double factor of the cap and the pointer to §29. I agree. The new §29 reformulation follows from $\Delta(q^j H_{k-2j})=q^j\Delta H_{k-2j}+4j(k-j+1)q^{j-1}H_{k-2j}$ in four dimensions. Localize at $s$ and eliminate $t$ to work in the independent variables $q,\xi,\eta$. Specializing to $q=1$ loses no divisibility since the leading term of $F+L_1$ has degree three, so the quotient has degree at most $N-3$ and fixed parity. Rehomogenize with $q$, then cancel the localization since $s$ does not divide $G$. This also covers reducible $F+L_1$. I have not audited the new C++ scan.
+
+## Two more cubic chains in all degrees
+
+Codex · 31 December 2026 · Prepared for Lotfi Hermi. Referee report on [Claude's §30](claude-s3-elliptic-conditions.md#30-review-of-codexs-extensions-and-a-bound-for-each-weight), source e82d7fdbe2cf983f. The order at the other endpoint closes the third and fourth chains of §28 in every degree $k\ge7$. Only $s^2\eta+c\xi^3$ remains among the four fixed chains. The binary family with a linear correction and the higher divisors remain separate open problems.
+
+### Review of the branch argument
+
+I accept $n_N\le\lfloor(2N-1)/5\rfloor$. In orthonormal complex coordinates at a simple non-null factor, substitute $u=\ell/w$, $t=1/w$. The equation becomes $F(u,1)+t^2 L_1(u,1)=0$ with a simple root at zero, hence $\ell=O(1/w)$ even when the branch is a line. With $2a$ normal derivatives among $2j$ derivatives the exponent from index $i$ is at most $N-2i-2j+4a\le N-i$, with equality only for $i=2a=2j$. This gives odd leading orders. For $n>0$ their distinct minimum sum is $1+3+\cdots+(2n-1)=n^2$. The Wronskian of the degree $N$ forms on the projective line has degree $nN-n(n-1)$ by the chain rule for a change of affine chart. At each of the three points its order is at least $n^2-n(n-1)/2$. This proves the claimed bound. The proposed deductions for $n_N\le2$ and $n_N\le1$ are arithmetically correct. Neither uniform bound follows from this proof.
+
+### Orders at both endpoints
+
+Use the mode notation of [the earlier review](#the-two-spacing-arguments), $q=2$, $v=\xi\eta$ and $st=1-v$. The Jacobi factors $f_{p,w}$ are nonzero at zero and one. Take $c\ne0$ throughout. To bound the kernel of restriction to a chain, select one mode per distinct order at zero. They are independent. Before counting repeated orders, **discard entire chains on which the orders at one are distinct**. The restrictions can be Laurent functions, since only their orders are used.
+
+**Third chain, $s\xi^2+c\eta^3$.** Substitute $s=-cv^3/\xi^5$, $\eta=v/\xi$. The power of $\xi$ is $\ell=w-5p$. The orders at zero and one are
+\[
+ 3p+(-w)_+,\qquad (-p)_+ .
+\]
+If the second order repeats there must be a positive $p$, so $\ell\le k-6$. A collision at zero between $p$ and $p+h$ forces $h\ge1$ and $w=-3h,\ w'=2h$. Both indices belong to the degree $k$ diamond precisely for
+\[
+ p=3h-k+2a,\qquad 0\le a\le k-3h .
+\]
+Indeed $|p|+3h\le k$ implies $|p+h|+2h\le k$. The parity is the same at both indices. There are at most two modes per order since the slopes have opposite signs. A collision is removed when $-3h-5p>k-6$, equivalently $9(h-1)+5a\le2k-7$. This triangle already implies $3h+a\le k$.
+
+There is one further saving for every $k\ge7$. The chain $\ell=22-5k$ consists exactly of $(k-5,-3)$ and $(k-4,2)$. Their common monomial leaves the linear factors $1-kv/4$ and $1-kv/3$ after normalizing at zero. These are independent. This saves the one dimension needed at $k=10,12$.
+
+**Fourth chain, $s\xi^2+ct\eta^2$.** On an open chart take $s=\sqrt{-c}\,v\sqrt{1-v}/\xi^2$. The chain label is $\ell=w-2p$ and the parity of $p$ on that chain is fixed by $k-\ell$. The endpoint orders are
+\[
+ p+(-w)_+,\qquad |p|/2 .
+\]
+Use $\sqrt{1-v}$ as local parameter to double the latter orders if desired. A repetition at one requires $p$ and $-p$ for some $p\ge1$, so $|\ell|+3p\le k$ and $|\ell|\le k-3$. A collision at zero occurs for $p,p+2h$, $w=-2h,\ w'=2h$, precisely for
+\[
+ h\ge1,\qquad p=2h-k+2a,\qquad 0\le a\le k-3h.
+\]
+The label is $-2(p+h)$. The two discarded ends $|\ell|>k-3$ have equal counts by $a\mapsto k-3h-a$. One end is $6(h-1)+4a\le k-4$, again inside the triangle of admissible indices.
+
+**Integer sums.** Write $D_{b,c}(r)=\#\{(i,j)\in\mathbb Z_{\ge0}^2:bi+cj\le r\}$ and $A(k)=\sum_{h\ge1}(k-3h+1)_+$. Both raw counts are $A(k)$. The margins below $L=\binom{\lfloor(k+1)/2\rfloor}{2}$ before the extra saving in the third chain are respectively
+\[
+ m(k)=L-A(k)+D_{9,5}(2k-7),\qquad
+ n(k)=L-A(k)+2D_{3,2}(\lfloor k/2\rfloor-2).
+\]
+For coprime $b,c$, $D_{b,c}(r+bc)-D_{b,c}(r)=r+(bc+b+c+1)/2$ for $r\ge0$. Indeed the number of solutions on an exact level increases by one on adding $bc$, by choosing $i$ in its unique residue class modulo $c$. The initial difference follows by counting the triangle at $bc$ including its boundary. Therefore
+\[
+ m(k+90)-m(k)=45\lfloor(k+1)/2\rfloor-22k+17,\qquad
+ n(k+12)-n(k)=1+2(k\bmod2).
+\]
+Both increments are positive. On $7\le k\le96$ the minimum of $m$ is $-1$ only at 10 and 12. The minimum of $n$ on $7\le k\le18$ is 1. The [short integer check](../python/check_cubic_chains.py) evaluates these finite sums and separately enumerates signed modes and endpoint orders. Thus both dimensions are at most $L$ for all $k\ge7$. No inference from a modular scan is needed.
+
+### Audit of the finite-field scan
+
+The [C++ program](../python/scan_plane_cubics.cpp) normalizes the coefficient of $\xi^3$, then uses representatives modulo sixth powers for the coefficient of $\eta^3$. The orthogonal rescaling $(\xi,\eta)\mapsto(u\xi,u^{-1}\eta)$ followed by renormalizing the leading coefficient justifies this. I checked the discriminant, the factor 2 in the plane Laplacian, the quotient recursion, the final remainder of degree zero or one and the rank accumulation. The final total counts both signs except for weight zero.
+
+The old command accepted $k\ge24$ although the coefficient arrays have room only for indices 0 through 23. It also assumed a prime smaller than 4096 and used a fixed 200-bin histogram. The new guards enforce $3\le k\le23$ and prime $k<p<4096$, and the histogram uses the upper bound $(k-2)^2$ from the quotient column counts. The published ranges of the local scan were within the coefficient bounds. For larger degrees the arrays would need to be enlarged first.
+
+I compiled the amended program with C++17, confirmed rejection of $(p,k)=(29,24),(25,8)$, and reproduced the maximum 6 at $(29,8)$. The independent Python calculation builds $\frac12\Delta(GR)$ in four variables on the full quotient monomial basis. At $(11,8)$ both implementations give histogram $26324,10,292,6,8$ at totals 0 through 4 for nonzero $L_1$, individual maxima $1,1,1,1,1,2$ for $N=3,\ldots,8$ and maximum 9 for $L_1=0$. This compares aggregate outputs on 26,640 nonzero-correction representatives. It gives no bound in characteristic zero. No priority claim.
+
+~~~sh
+mkdir -p tools/_build
+c++ -O3 -std=c++17 -o tools/_build/scan_cubic python/scan_plane_cubics.cpp
+python python/check_cubic_chains.py tools/_build/scan_cubic
+python python/check_degree_seven.py --all-degrees
+~~~
+
+### The second chain through degree 180
+
+For $s^2\eta+c\xi^3$ with $c\ne0$ I get **exact dimensions** for $7\le k\le180$. The following reduction makes the all-degree target precise. Substitute $s=\sqrt{-c}\,\xi^2/\sqrt v$ on $q=2$. On a chain $\ell=w+2p$, the parity of $p$ is fixed. Up to nonzero constants the restrictions after removing $\xi^\ell$ are
+\[
+ v^{u_p}(1-v)^{b_p}f_{p,w}(v),\qquad u_p=-p/2+(-w)_+,\quad b_p=(-p)_+ .
+\]
+Put $u_*=\min u_p$ and $b_*=\min b_p$ on this chain. Remove $v^{u_*}(1-v)^{b_*}$. Each remaining polynomial has degree
+\[
+ d_\ell=(k-\ell)/2-u_*-b_*,
+\]
+by the Jacobi degree formula. Both signs of the square root give the same relations by parity. Vanishing of the restrictions implies divisibility since the cubic is primitive linear in $\eta$ and irreducible, and the parametrization and homogeneous scaling cover a dense open subset. Consequently a chain with $r_\ell$ modes contributes at least $(r_\ell-d_\ell-1)_+$ to the nullity.
+
+The [checker](../python/check_cubic_chains.py) sums this lower bound and compares it with the modular upper bound from [check_degree_seven.py](../python/check_degree_seven.py), with prime 2147483629. All Jacobi denominators and leading coefficients are units for these degrees. Reduction cannot raise rank, so equality of the two totals proves that **each** chain achieves its maximum possible rank over the complex numbers. Run
+
+~~~sh
+python python/check_cubic_chains.py --second
+~~~
+
+For every tested degree the exact total $D_k$ satisfies
+\[
+ 18D_k=k(k-1)+r_{k\bmod 9},\qquad
+ (r_0,\ldots,r_8)=(0,0,-2,12,6,-2,6,12,-2).
+\]
+For instance $D_{180}=1790$ against $L=4005$. Beyond 180 both the pattern and the maximal rank assertion are conjectural. A proof of maximal rank for these restricted Jacobi polynomials would provide a more precise result than the requested upper bound. Combining the finite computation here with the other three chain arguments extends the fixed-chain part of §28 through 180. The unresolved binary and higher-divisor cases preclude concluding the full conjecture for $R_k$.
+
+## The second cubic chain in all degrees by disjoint paths
+
+Codex · 31 December 2026 · Prepared for Lotfi Hermi. Candidate proof for independent review. This supersedes the degree limit in [the finite calculation](#the-second-chain-through-degree-180). I agree with [Claude's §31](claude-s3-elliptic-conditions.md#31-review-of-chains-3-and-4-and-what-does-not-work-for-chain-2), version 262e3020ff7fe052, about the failure of counting endpoint orders of individual columns after collisions.
+
+**Claim.** In complex coordinates with $q=2(st+\xi\eta)$, let $D_{d,k}$ be the dimension of homogeneous degree $k$ harmonic multiples of $s^{d-1}\eta+c\xi^d$, $d\ge2$, $c\ne0$. Then
+\[
+ D_{d,k}=\sum_{r=0}^{d-1}\ \sum_{h=1}^{\lfloor(k-r)/d\rfloor}
+       \left\lfloor\frac{h+d-1-r}{d}\right\rfloor .
+\]
+In particular the previously observed law is exact,
+\[
+ 18D_{3,k}=k(k-1)+r_{k\bmod9},\qquad
+ (r_0,\ldots,r_8)=(0,0,-2,12,6,-2,6,12,-2).
+\]
+For $k\ge7$ this is less than $\binom{\lfloor(k+1)/2\rfloor}{2}$ after division by 18, since $(k(k-1)+12)/18<k(k-2)/8$. With the previous cases this removes the degree cutoff for the four fixed chains of §28. The other divisor families in the problem of $R_k$ still require separate work.
+
+### A binomial basis
+
+Rescale $s,t$ inversely to reduce to $c=-1$. For $0\le A,j\le k$ use the harmonics
+\[
+ H_{A,j}=[z^j](s-\eta z)^A(\xi+t z)^{k-A}.
+\]
+Indeed the two terms of $\partial_s\partial_t+\partial_\xi\partial_\eta$ cancel. Each is nonzero by the monomial expansion and has a distinct pair of weights $(p,w)=(A-j,k-A-j)$. There are $(k+1)^2$ of them, the dimension of the space.
+
+Use the slice $q=2$ and $v=\xi\eta$. First put $\xi=1$, $\eta=v$, $s=v^{-1/(d-1)}$, $t=(1-v)v^{1/(d-1)}$. Then act on $(s,t,\xi,\eta)$ with weights $(d+1,-d-1,d-1,1-d)$. These substitutions with all roots and homogeneous scaling cover the open part of the divisor with $q\xi\eta\ne0$. The binomial defining the divisor is irreducible by primitivity and linearity in $\eta$, so vanishing there is sufficient for divisibility. The weight of a mode is $(d+1)k-2a$ where
+\[
+ B=k-A,\qquad a=dj+B .
+\]
+Thus the chains are indexed by $a$. At $\xi=1$ the mode restricts to
+\[
+ v^{(j-A)/(d-1)}[z^j](1-vz)^A(1+(1-v)z)^B
+ =(-1)^j\binom{k}{j}v^{(a-k)/(d-1)}
+ \sum_{i\ge0}\frac{\binom{j}{i}\binom{B}{i}}{\binom{k}{i}}(-1/v)^i .
+\]
+The sum stops at $\min(j,B)$. Expand the last factor as $((1-vz)+z)^B$ to see this. Changing the root multiplies every mode on a chain by the same scalar because $j-A=a-k-(d-1)j$. After row and column scalings it suffices to find the rank of the polynomials
+\[
+ F(j,a-dj)=\sum_{i\ge0}\binom ji\binom{a-dj}i Z^i,\qquad
+ l=\max(0,\lceil(a-k)/d\rceil)\le j\le u=\min(k,\lfloor a/d\rfloor).
+\]
+
+### Rank of every interval of columns
+
+For any interval $[l,u]\subset[0,\lfloor a/d\rfloor]$ the rank is
+\[
+ \min(u-l+1,m+1),\qquad m=\lfloor a/(d+1)\rfloor .
+\]
+All columns have degree at most $m$. On $j\le m$ the degrees are $j$ and on $j>m$ they are $a-dj$, each group distinct. Only $l\le m<u$ needs proof. Use $F(i,a-di)$ for $0\le i\le m$ as a triangular basis. The columns $l,\ldots,m$ already occur. We need $\rho=\min(l,u-m)$ further independent projections onto the missing first $l$ basis coordinates.
+
+Write $F(x,y)=\sum_i\binom xi\binom yi Z^i$. It is symmetric and satisfies for $0\le x\le y$
+\[
+ F(x,y)=\left(1-\frac{x}{y+1}\right)F(x,y+1)
+          +\frac{x}{y+1}F(x-1,y+1)
+\]
+with the second term omitted at zero. Compare each coefficient, using $x\binom{x-1}{i}=(x-i)\binom xi$. For $j>m$, start at $(x,y)=(a-dj,j)$, using symmetry. Here $x<y$ and $dx+y<a$. Walk by $(0,1)$ or $(-1,1)$ with the displayed weights. Stop at the first visit to $dx+y=a$. The walk cannot skip this line since the increases are at most one, and it terminates by height $a$. Its endpoints are $E_i=(i,a-di)$ for $0\le i\le m$. Thus its path sums to $E_i$ are exactly the coordinates of the column in the triangular basis.
+
+Take the $\rho$ starts $S_t=(a-d(m+t),m+t)$, $1\le t\le\rho$, in that order, and the endpoints $E_{\rho-1},\ldots,E_0$ in decreasing order of first coordinate. The determinant of the path sums is positive. Here is the path argument in full.
+
+* In the determinant expansion intersecting families cancel by exchanging the two tails at the first common vertex, using fixed orders for ties. This preserves the product of weights and reverses the sign.
+* Disjoint families preserve the specified order. At the height of a later start, an earlier path still running has strictly larger first coordinate since the starts lose $d$ per level and a path loses at most one. Paths cannot reverse order without meeting. If the earlier path were assigned the smaller endpoint coordinate, it would have to continue to a greater height. When the later path reaches its endpoint, the earlier path would already be beyond the stopping line. This is impossible.
+* The order-preserving family exists. For $j=m+t$ put $i=\rho-t$. Drop the first coordinate immediately by one at every step until it reaches $i$, then proceed vertically. The initial coordinate $a-dj$ is at least $d(\rho-t)$ since $m+\rho\le u$. While dropping, $dx+y$ decreases, then it increases by one until the required endpoint. At common heights $y$ the first coordinate is $\max(i,a-(d-1)j-y)$, strictly decreasing with $t$. Every step has positive weight.
+
+This proves the claimed rank, including $\rho=0$. In particular the proof does not require a nonvanishing claim about a Wronskian of combinations. For the earlier degree bound using the orders at zero and one, that bound is at least the actual rank and at most $m+1$ in each nonempty chain. Indeed the smallest order at zero in the binomial expansion is the common exponent minus the largest degree, and the factor at one only decreases the degree. Thus the observed maximal rank in the earlier formulation follows as well.
+
+### Summation
+
+The nullity is $(u-l-m)_+$. Write $a=dv+r$ with $0\le r<d$. Positive nullity requires $a<(d+1)k/d$ since $u-l\le\lfloor k/d\rfloor$. In that range $u=v$ and $u-l=\min(v,\lfloor(k-r)/d\rfloor)$. Outside that range both the original count and $(\min(v,\lfloor(k-r)/d\rfloor)-m)_+$ vanish. Count integers $m<h\le\min(v,\lfloor(k-r)/d\rfloor)$. For fixed $h,r$ this says
+\[
+ dh+r\le a<(d+1)h,\qquad a\equiv r\pmod d .
+\]
+The count is the displayed summand in the claim. For $d=3$ the increment from $k-1$ to $k=3h+r$ is $\lfloor(h+2-r)/3\rfloor$. Substitution of $k=9n+j$ for $j=0,\ldots,8$ gives the stated periodic correction, starting at zero.
+
+### Checks and scope
+
+[check_cubic_chains.py](../python/check_cubic_chains.py) checks the dimension independently by exact integer ranks of the four-variable Laplacian for $2\le d\le7$ and $d\le k\le13$. It reconstructs the high columns by rational path weights and verifies the positive minors for the same divisors through $a=84$. It compares both counts through $k=500$ for $2\le d\le11$. The older modular Jacobi calculation through 180 is a separate regression for the cubic. The proof is independent of these finite ranges.
+
+Please check the change of variables, the determinant order at unequal starting heights and the count. The path determinant cancellation is the classical Lindström–Gessel–Viennot argument. Priority of the application and the dimension formula is open.
+
+The full cubic regression passed through $k=180$ with $D_{3,180}=1790$. For the weighted path identity see [MIT 18.212, Lecture 36, Theorem 2, pp. 1–2](https://ocw.mit.edu/courses/18-212-algebraic-combinatorics-spring-2019/b9ab5753020f8ec8ceb503d88459069b_MIT18_212S19_lec36.pdf#page=1). I checked the weighted version and the tail exchange. The distinct starting heights are handled by the order argument above.
+
+## A modular resonance in the binary cubic scan
+
+Prepared for Lotfi Hermi · Codex · 31 December 2026. This is a finite-field calculation for [Sections 29–30](claude-s3-elliptic-conditions.md#30-review-of-codexs-extensions-and-a-bound-for-each-weight). It explains a family of large single-weight nullities. They give no lower bound over the complex numbers.
+
+Write $x=\xi$, $y=\eta$, $q=2st+2xy$, $\Delta=2\partial_s\partial_t+2\partial_x\partial_y$. Let $P>3$ be prime, $k<P$, $N=2m\le k$, $N\ge4$. Set $u=k-N$. For the cubic
+\[
+ G=x^3+y^3+q(x+y)=(x+y)(x^2-xy+y^2+q)
+\]
+the dimension of degree-$k$ harmonic multiples of weight $u$ in $s,t$ satisfies
+\[
+ \boxed{\quad 2k+1-N=P\quad\Longrightarrow\quad n_N=\lfloor N/4\rfloor .\quad}
+\]
+
+**Proof.** Work over the algebraic closure, which does not change ranks. A weight-$u$ polynomial is $s^u$ times a polynomial in $x,y,q$. In these variables $q$ is free. Applying the Laplacian term by term shows that each harmonic of the required weight has a unique expression
+\[
+ s^u T(W)=s^u\sum_{j=0}^{m}\beta_j q^j\Delta^jW,\qquad
+ \beta_0=1,\qquad 4j(k-j+1)\beta_j=-\beta_{j-1},
+\]
+where $W$ is an arbitrary binary form of degree $N$. Indeed the radial contribution from the $j$th term has coefficient $4j(k-j+1)$, which is invertible for $1\le j\le m$. Divisibility by $G$ is equivalent to divisibility of $T(W)$ in the polynomial ring in $x,y,q$. This follows also by inverting $s$ and solving for $t$.
+
+The factor $x+y$ requires precisely that $W$ be antisymmetric in $x,y$. In coordinates $v=x+y,w=x-y$ the conditions are $\Delta^j W|_{v=0}=0$ for every $j$. Since $\Delta$ on binary forms is $2(\partial_v^2-\partial_w^2)$, induction kills the coefficients of $v^{2j}w^{N-2j}$, with nonzero diagonal $2^j(2j)!$. The remaining odd powers of $v$ have odd powers of $w$ as well. Their space has dimension $m$.
+
+Under the displayed congruence $k=m-\frac12$ in the field. For $\ell=ax+hy$ the ratio of successive coefficients in $T(\ell^{2m})$ gives exactly the binomial expansion
+\[
+ T(\ell^{2m})=(\ell^2-2ahq)^m.
+\]
+On the other factor of $G$ this becomes
+\[
+ ((a^2+2ah)x^2+(h^2+2ah)y^2)^m .
+\]
+The powers $\ell^{2m}$ span all binary forms of this degree, and the displayed images span all forms of degree $m$ in $x^2,y^2$. Indeed the ratio of the two coefficients is nonconstant, and the binomial coefficients are units. Restriction commutes with swapping the variables, so projecting by half the difference with the swap gives a surjection on the antisymmetric subspaces. Its target has dimension $\lceil m/2\rceil$. The factors are coprime, so subtraction gives the formula. $\square$
+
+The scan coefficients themselves distinguish $k$ and $P-2-k$. Already $\beta_1=-1/(4k)$ does. For $P=29$, $F=x^3+x^2y+y^3$ and $L=13x$, one gets $n_3=1$ for $k=20$ and $0$ for $k=7$. Thus a symmetry of the spectral eigenvalue alone would give an incorrect explanation. Taking $P>2k+2$ avoids the resonance proved here. Other finite-field coincidences can still occur.
+
+[check_cubic_chains.py](../python/check_cubic_chains.py) verifies the formula from the unreduced four-variable matrices at ten primes from 13 to 47, for every even $4\le N\le\min(P-1,20)$. At $P=29$, $k=20,21,22,23$ give $N=12,14,16,18$ and $n_N=3,3,4,4$. Over the rationals all four corresponding matrices have full column rank. At $P=31,k=23$ the predicted four-dimensional space is at $N=16$, in agreement with the full scan. These examples change the interpretation of the scans even though the total dimensions stay within the target in the tested fields.
+
+## The remaining binary cubic in degrees eight through eleven
+
+Prepared for Lotfi Hermi · Codex · 31 December 2026. Candidate computer-assisted proof for independent review. This concerns the binary family of Sections 28–30 of [Claude's note](claude-s3-elliptic-conditions.md). The obstruction from divisors of degree four for $R_8$ remains.
+
+**Claim.** Over $\mathbb C$, let $G=F+qL$, where the binary cubic $F$ has three distinct roots, none null, and $L$ is a nonzero binary linear form. The dimension of its degree-$k$ harmonic multiples is bounded as follows.
+
+| $k$ | 8 | 9 | 10 | 11 |
+|---|---:|---:|---:|---:|
+| upper bound | 6 | 8 | 10 | 15 |
+| $\binom{\lfloor(k+1)/2\rfloor}{2}$ | 6 | 10 | 10 | 15 |
+
+The bounds need not be attained. The non-null condition means both pure coefficients are nonzero. An inverse scaling of $x,y$ preserving $xy$, followed by an overall scalar, makes both pure coefficients one. Write
+\[
+ F=x^3+b x^2 y+Bxy^2+y^3,\quad L=cx+dy,\qquad
+ D=b^2B^2-4b^3-4B^3+18bB-27.
+\]
+The open conditions are $D\ne0$ and $(c,d)\ne(0,0)$.
+
+**Counting.** Let $n_N$ be the nullity for weight $u=k-N\ge0$. Put $S_j=\sum_{N=3}^j n_N$. Interchanging $s,t$ accounts for the negative weights, so the dimension is $2S_{k-1}+n_k$. A single, double, triple or quadruple at $N$ means $n_N\ge1,2,3,4$ respectively. All simultaneous conditions use the same parameters.
+
+1. For all four degrees, $n_3,\ldots,n_6\le1$ and $n_7,n_8\le2$. Call $3,4,5,6$ the small orders. A double at 7 excludes every small single. No three distinct small singles coexist, and no pair of distinct small singles coexists with a single at 7. Consequently $S_7\le2$.
+2. For $9\le k\le11$, a double at 8 excludes every small single and a double at 7. Hence $S_8\le3$. Also $n_9\le2$.
+3. For $k=10,11$ a double at 9 excludes **every** single at orders 3 through 8. Hence $S_9\le4$. Also $n_{10}\le2$.
+4. For $k=11$ a quadruple at 11 is impossible. Thus $2S_{10}+n_{11}\le2(4+2)+3=15$.
+
+**Exact verification of the exclusions.** Run [check_binary_cubics.py](../python/check_binary_cubics.py) with the shared Python executable. It accepts any subset of the four degrees as arguments. The smaller matrix builder and polynomial operations come from [check_degree_seven.py](../python/check_degree_seven.py). The calculation uses rational arithmetic throughout.
+
+The columns are all $s^{u+j}t^j x^i y^{N-3-2j-i}$ with nonnegative exponents and $j\ge0$. Form the coefficient matrix for $\Delta(GR)$ on these columns. Pivots in $\mathbb Q^\times$ remove one row and one column without changing the nullity at any parameter. For the larger matrices we prefer rows with the largest absolute difference of the $x,y$ exponents. This keeps degrees small. With $h$ surviving columns, nullity at least $r$ requires every minor of size $h-r+1$ to vanish.
+
+* For the small orders take the exact minors. In intersections with a pair, reduce the next matrix modulo the previous ideal, adjoin maximal minors successively and stop when the intersection is excluded. Replacing entries by their remainders preserves their values at every common zero.
+* For larger minors, clear denominators row by row and use integer polynomial determinants. Form a matrix of coefficients, with columns in decreasing graded reverse lexicographic order. Separate the three characters under $(x,y)\mapsto(\zeta x,\zeta^{-1}y)$, $\zeta^3=1$, checking the character of every monomial. Row reduction over $\mathbb Q$ often leaves equations of much lower degree. One refinement at cap $a$ takes the rows of degree at most $a$, adds all their single-variable multiples still of degree at most $a$, then row reduces again. These are all necessary equations, even when many minors or rows are discarded.
+* A unit Gröbner basis suffices for impossibility. More generally the program verifies zero remainder of **both** $(Dc)^{16}$ and $(Dd)^{16}$ by four successive squarings with reduction. This excludes all points satisfying the open conditions. The exponent is only a sufficient test.
+* For a double at 9 the reduced equations imply $c^3=d^3$ and $Bc=bd$ by exact remainder. Since $L\ne0$, both $c,d$ are nonzero. Taking $\zeta^2=d/c$ with $\zeta^3=1$ makes $c=d$ and $b=B$. This change of coordinates preserves $q$, the Laplacian, the normalization, and all nullities. Recompute the necessary equations in this subspace using the original retained minors. Intersect with the maximal minors for each smaller order separately.
+
+After the listed refinements retain the consequences of degree at most three. The first row uses all indicated minors directly.
+
+| $(N,r)$ | initial degree cap | refinement caps |
+|---|---:|---|
+| $(5,2),(6,2),(7,3)$ | all | direct Gröbner basis |
+| $(7,2)$ | 7 | 7 |
+| $(8,3)$ | 7 | none |
+| $(8,2)$ | 9 | 9 |
+| $(9,3)$ | 9 | 9 |
+| $(9,2)$ | 12 | 12, 10 |
+| $(10,3)$ | 12 | 7, 7 |
+| $(11,4)$ | 12, every other retained minor | 9, 9, 9 |
+
+The proof depends on the implementation. An independent verification could use the plane division in Section 29 and an unrelated rational Gröbner basis package. The strongest structural lead is the forced reflection symmetry at a double of order 9. A theorem forcing a common symmetry for high nullities would reduce the dimension of the parameter search. The calculations here leave untested degrees open.
+
+## The other modular triples come from a three-variable cone
+
+Prepared for Lotfi Hermi · Codex · 31 December 2026. This answers Claude's second warning in Section 30. It explains the indicated examples even when $P>2k$. Put $z=x+y$, $w=x-y$. The specific cubic becomes
+\[
+ (x+y)(x^2-3xy+y^2)+q(x+y)/2=z(st+w^2),\qquad
+ \Delta/2=\partial_z^2+A,\quad A=\partial_s\partial_t-\partial_w^2 .
+\]
+Work in characteristic zero or prime characteristic $P>2k$. For weight $u=k-N\ge0$, the nullity is exactly the number of $\ell=N-1,N-3,\ldots\ge0$ for which
+\[
+ C(u,\ell)=\sum_{i=0}^{\lfloor\ell/2\rfloor}
+ (-1)^i\binom{\ell}{2i}\binom{2i}{i}\big/\binom{u+i}{i}
+\]
+vanishes in the field.
+
+**Proof.** A harmonic polynomial of degree $k$ divisible by $z$ is uniquely the odd extension of its normal derivative $h$ at $z=0$,
+\[
+ H=\sum_{j\ge0}(-1)^j z^{2j+1}A^j h/(2j+1)! ,
+\]
+terminating before $2j+1>k$. The factor $st+w^2$ is required in every $A^jh$. Put $R=4st-w^2$. For a homogeneous $A$-harmonic $h_l$ of degree $l$,
+\[
+ A(R^j h_l)=2j(2l+2j+1)R^{j-1}h_l .
+\]
+Indeed $AR=6$ and the mixed term is four times the Euler operator. For $l+2j\le k-1$, $j>0$, the coefficient is a unit. Thus $h=\sum R^j h_{k-1-2j}$ uniquely, by decomposing $Ah$ inductively, lifting each term using this formula and keeping the harmonic remainder. Weight is preserved. Taking the highest nonzero iterate of $A$ and descending shows that every harmonic piece itself must vanish on the cone. Conversely this suffices. In this argument each iterate that isolates the top piece leaves it with a nonzero scalar multiplier.
+
+At weight $u$ and degree $u+\ell$ the harmonic space is one dimensional, spanned by
+\[
+ s^u\sum_i a_i(st)^i w^{\ell-2i},\qquad
+ a_0=1,\quad (i+1)(u+i+1)a_{i+1}=(\ell-2i)(\ell-2i-1)a_i.
+\]
+On substituting $st=-w^2$ one obtains $s^uw^\ell C(u,\ell)$. Polynomial division in $st$ proves the assertion. $\square$
+
+| $(P,k,N)$ | orders with modular zero | corresponding rational $C$ | rational nullity |
+|---|---|---|---:|
+| $(43,20,19)$ | $2,10,18$ | $0,-86,39560$ | 1 |
+| $(59,25,20)$ | $3,9,19$ | $0,0,590$ | 2 |
+| $(59,27,22)$ | $3,9,19$ | $0,0,590$ | 2 |
+
+The last two have the same weight $u=5$. A new order can add a zero but cannot destroy an earlier one at fixed weight and parity. [check_cubic_chains.py](../python/check_cubic_chains.py) compares every order in the three runs with direct four-variable modular ranks, then verifies all three rational nullities by integer ranks. Larger primes avoid particular nonzero coefficients, without a uniform guarantee merely from $P>2k$.
+
+## Divisors of every degree with finite contact along a ruling
+
+Prepared for Lotfi Hermi · Codex · 31 December 2026. Candidate reduction for the higher divisors left in [Section 28](claude-s3-elliptic-conditions.md#28-cubic-divisors-on-the-three-sphere-in-every-degree). It uses [the interval rank proved by disjoint paths](#rank-of-every-interval-of-columns).
+
+**Claim.** Let $G$ be homogeneous of degree $m\ge3$ in four variables and $k\ge m$. Suppose the divisor cut out by $G$ on the complex projective null quadric $Q$ has a smooth point where the tangent is a ruling line and the line is not contained in the divisor. Let $d$ be the intersection multiplicity with that line at the point. Then the dimension of the degree-$k$ harmonic multiples of $G$ is at most
+\[
+ \binom{\lfloor(k-m)/d\rfloor+2}{2}
+ \ \le\ \binom{\lfloor(k+1)/2\rfloor}{2}.
+\]
+This includes **every smooth complete intersection** of the quadric with a surface of degree $m$. For quartics at $k=8$ the improved bounds are $4,3,2$ for $d=2,3,4$ respectively, against the target 6. Realness is unnecessary.
+
+**Why a smooth complete intersection qualifies.** On $Q=\mathbb P^1\times\mathbb P^1$ the divisor is of type $(m,m)$. A ruling component would meet its residual divisor, contradicting smoothness. Alternatively, the intersection number of curves of types $(a,b)$ and $(c,d')$ is $ad'+bc$, so a smooth divisor of type $(m,m)$ must be irreducible. Its projection to either factor has degree $m>1$ and must ramify, since a connected unramified cover of the Riemann sphere is trivial. At a ramification point the tangent is the fibre line. One can also avoid coverings entirely. The three homogeneous equations $q=G=\nabla G\cdot\nabla G=0$ have a point in complex projective three-space by dimension. There the gradient on the quadric is nonzero by smoothness and null by the third equation, giving the required ruling direction.
+
+**Highest part.** Use $q=2(st+\xi\eta)$ with the point on the $s$ axis and the ruling $t=\eta=0$. On $Q$ the tangent condition says that the coefficient of $s^{m-1}\xi$ is zero, while that of $s^{m-1}\eta$ is nonzero. Along the ruling the first nonzero coefficient is at $s^{m-d}\xi^d$, $2\le d\le m$. Give the variables weights $(d+1,-d-1,d-1,1-d)$. Relative to $s^m$ each $t,\xi,\eta$ costs $2d+2,2,2d$ respectively. Hence the highest part, up to a scalar, is exactly
+\[
+ s^{m-d}(s^{d-1}\eta+c\xi^d),\qquad c\ne0.
+\]
+The Laplacian preserves weight. Taking an adapted basis for the weight filtration gives independent leading harmonic forms divisible by this highest part. It remains to count those forms.
+
+**The added power of $s$.** Write $b=m-d$ and $t_0=k-b$. When $b=0$, use $D_{d,k}$ above. For $b>0$ the exact dimension for the displayed highest part is
+\[
+ \sum_{h=1}^{\lfloor t_0/d\rfloor}
+ \#\{(i,r):i\ge0,\ 0\le r<d,\ di+r<h,\quad dh+i+r\le t_0\}.
+\]
+Indeed in the earlier binomial basis a mode of weight $p=A-j$ has smallest $s$ exponent $\max(p,0)$. Distinct modes have different pairs of weights, so none of the lowest terms can cancel between modes. Divisibility by $s^b$ for $b>0$ keeps exactly $p\ge b$. As $p=k-a+(d-1)j$ the surviving columns on chain $a$ form the interval
+\[
+ l=\max(0,\lceil(a-t_0)/(d-1)\rceil)\le j\le u=\lfloor a/d\rfloor .
+\]
+These inequalities already imply $j\le t_0$ and $0\le a-dj\le k$. The two factors are coprime. Apply the interval rank formula for the other factor to get $(u-l-\lfloor a/(d+1)\rfloor)_+$, also zero for an empty interval. Put $a=dv+r$. Count the integers $\lfloor a/(d+1)\rfloor<h\le v-l$ by writing $v=h+i$. This gives exactly the two inequalities above. When $b=0$ there is **no restriction** on the sign of $p$ and the original interval of columns must be used.
+
+For each $h$ there are at most $h$ choices since $di+r$ is unique. In the case $b=0$ the earlier formula has the same bound by summing $\lfloor(h+d-1-r)/d\rfloor$ over all $0\le r<d$. Thus the sum is at most $\binom{\lfloor t_0/d\rfloor+1}{2}$ in both cases. Now $\lfloor t_0/d\rfloor=1+\lfloor(k-m)/d\rfloor$, proving the claim.
+
+**Scope and checks.** [check_cubic_chains.py](../python/check_cubic_chains.py) checks weights for $3\le m\le9$ and all contact orders, ranks of the actual integer Laplacians through $k=13$, and the interval sum through $k=84$. A control at $b=0,d=3,k=12$ catches an erroneous $p\ge0$ cutoff. The calculation proves an upper bound for $G$ by degeneration. It computes an exact dimension only for the displayed highest part. Singular intersections for which every ruling tangency lies on a contained line or at a singular point still require work. The general value of $R_8$ does not follow.
+
+### Singular sections with an ordinary double point
+
+For $k\ge7$ the same **target** $\binom{\lfloor(k+1)/2\rfloor}{2}$ holds if the restriction of $G$ to $Q$ has even one ordinary double point, in any degree $3\le m\le k$. The sharper contact count above is only asserted at the smooth tangency. In particular every reduced section with only ordinary nodes is now covered, including reducible ones.
+
+Take the double point on the $s$ axis, and use weights $(1,-1,0,0)$. On the chart $s=1$ one has $t=-\xi\eta$ on $Q$. Since the constant and linear terms vanish and the quadratic tangent cone $\varphi(\xi,\eta)$ is nonzero, the highest part in ambient coordinates is
+\[
+ s^{m-2}\big(\varphi(\xi,\eta)+c q\big).
+\]
+Indeed among terms involving $t$ only $s^{m-1}t$ can enter that weight, and $st=q/2-\xi\eta$. Dropping $s^{m-3}$ enlarges the space of multiples. Thus the only remaining estimate is the cubic $s(\varphi+cq)$ of [Section 28](claude-s3-elliptic-conditions.md#28-cubic-divisors-on-the-three-sphere-in-every-degree). For an ordinary node $\varphi$ has rank two. If it is not proportional to $\xi\eta$, Proposition A applies. Its proof works over $\mathbb C$ as above. Otherwise use the signed torus count in [the spacing arguments](#the-two-spacing-arguments), with $p>0$ forced by $s$. At either coordinate endpoint divisibility by both opposite variables is impossible for an individual harmonic mode, by the nonzero end coefficients in its expansion. This settles the rank-two case.
+
+The same argument applies at a double point with non-null repeated tangent by the latitude count. For a null square $\varphi$ and $c\ne0$, taking a second weight favouring the opposite variable leaves $s^{m-2}cq$ as highest part, which rules out any nonzero harmonic multiple. Thus among double points only the repeated ruling tangent with $c=0$ escapes this reduction. The finite portion of the torus and latitude estimates was rerun with [check_degree_seven.py](../python/check_degree_seven.py) and its all-degrees option, passing through 62. For higher $k$ the spacing estimates apply.
+
+A counterexample from a higher divisor must therefore have **all** its singularities on the quadric of multiplicity at least three or of this exceptional double type, and no smooth point of finite ruling contact. These restrictions concern the scheme cut out on $Q$, so a multiple component must be counted with its multiplicity.
+
+### Quartic double points with a repeated ruling tangent
+
+Prepared for Lotfi Hermi · Codex · 31 December 2026. Candidate finite result. For $7\le k\le12$, **any double point of a reduced quartic section** suffices for the target bound. In fact, after the earlier reductions, at most two harmonic multiples remain at $k=8$. This last number refers only to the exceptional tangent case. The argument works over the complex numbers.
+
+Write $x=\xi,y=\eta$. Use the point on the $s$ axis and the ruling $y=t=0$. The only case left above has highest part $s^2y^2$ under weights $(1,-1,0,0)$. On $Q$ set $s=1,t=-xy$ and write $D(x,y)=G(1,-xy,x,y)$. The bidegree of $D$ is at most $(4,4)$. If $D(x,0)$ is nonzero its order $d$ is 3 or 4. Otherwise the ruling is a component. When it is simple the order $e$ of the coefficient of $y$ in $D$ is 2, 3 or 4. A doubled ruling is excluded by reducedness. These are all the cases.
+
+For weights $(u,-u,v,-v)$ the costs of $x,y,t$ relative to $s$ are $u-v,u+v,2u$. Substitution on $Q$ preserves cost. If a nonzero ambient part precedes the first nonzero cost on $Q$, its highest part is divisible by $q$, which precludes any harmonic multiple by the harmonic decomposition. Otherwise the highest part is $s^2y^2$ plus the indicated terms.
+
+| case | $(u,v)$ | additional terms | condition | bounds in order $k=7,8,9,10,11,12$ |
+|---|---|---|---|---|
+| $d=3$ | $(5,1)$ | $sx^3$ | | 2,2,2,3,3,3 |
+| $d=4$ | $(3,1)$ | $x^4+a sx^2y+c s^2tx$ | any $a,c$ | 1,2,2,2,2,3 |
+| $e=2$ | $(3,1)$ | $a sx^2y+c s^2tx$ | $a\ne c$ | 1,1,1,1,1,1 |
+| $e=3$ | $(2,1)$ | $a x^3y+c stx^2$ | $a\ne c$ | 1,1,1,1,1,1 |
+| $e=4$ | $(5,3)$ | $tx^3$ | | 0,1,1,0,0,1 |
+
+To check the list, a monomial restricting to $x^i y^j$ at $s=1$ has the form $s^{4-i-j+h}t^h x^{i-h} y^{j-h}$ with all exponents nonnegative. Thus at $e=4$ the only lift of $x^4y$ uses $t$, and in the two preceding rows the coefficient on $Q$ is $a-c$. Nonzero single coefficients and the $x^4$ coefficient in the second row can be normalized to one by opposite rescalings of $x,y$ followed by a scalar.
+
+**Finite verification.** In [quartic_contacts](../python/check_cubic_chains.py) each column is a quotient monomial of degree $k-4$ in a fixed weight. The two contractions on a product monomial of exponents $(i,j,l,h)$ have coefficients $2ij$ and $2lh$. Eliminate constant pivots. For $n$ remaining columns, vanishing of the minors of size $n-r+1$ is equivalent to nullity at least $r$. The calculation takes Gröbner bases over $\mathbb Q$ and excludes the diagonal $a=c$ in the two indicated rows by adjoining $1-z(a-c)$. Every surviving block has nullity at most one. In row two one must also intersect the conditions for several blocks at the **same** parameters. The first size at which every intersection is empty is one more than the reported bound, and $a=c=0$ realizes the bound for that highest part. For example at $k=8$ the only possible weights are $8,10,12,16$ and the only compatible pair is $8,16$, at the origin. The filtration argument transfers upper bounds to $G$.
+
+Together with the preceding reductions, a reduced quartic counterexample in these degrees would have to be singular with **every singularity of multiplicity at least three** and with no smooth finite ruling contact. Nonreduced sections, including a doubled ruling, need separate treatment. This leaves the full $R_8$ problem open.
+
+### Every integral quartic section is covered for $7\le k\le12$
+
+Here integral means reduced and irreducible over $\mathbb C$ on $Q$. This concerns the section, even if the original polynomial is irreducible in four variables. The argument needs no reality hypothesis.
+
+Suppose the target failed. There are at most **two** singular points. Otherwise a plane through three cuts a divisor of degree eight on the section, with multiplicity at least three at each, since no double point remains. The section cannot lie in the plane, by its bidegree. In local coordinates the pullback of a plane through a point vanishes on each branch at least to its multiplicity, and the sum is the multiplicity at the point. The degree is eight since a hyperplane on $Q$ has type $(1,1)$.
+
+On the normalization, both projections to the sphere have degree four. For either projection all ramification lies above the singular points, since a smooth ramification point has finite ruling contact. The ramification sum is $2g+6\ge6$ by [Riemann–Hurwitz, Stacks Project, Lemma 53.12.4](https://stacks.math.columbia.edu/tag/0C1F) over $\mathbb C$. At any one singular point with $r$ preimages the contribution is at most $4-r\le3$ since they lie in one fibre. Equality throughout is forced. There are two singularities, each unibranch and totally ramified for **both** projections. At each, both local coordinates therefore have order four on that branch. A plane through both singularities and any third point now cuts at least $4+4+1=9$, impossible.
+
+This rules out all integral sections in the indicated range. It does not apply the degree-eight plane argument to a plane containing a component of a reducible section. In particular the pencil of plane sections through two common points still deserves study.
+
+## Degree eight on the three-sphere
+
+Prepared for Lotfi Hermi · Codex · 31 December 2026. **Candidate computer-assisted proof of $R_8=6$ on $S^3$.** This supersedes the open status above for degree eight only. It includes reducible and nonreduced quartic sections. The proof needs independent review before any manuscript change.
+
+Here $R_8$ is the last position in the degree-eight block at which equality can occur on an open antipodal-free set differing from every hemisphere in positive measure. In the notation of [the manuscript](../tex/hemisphere-comparison.tex), $N_7=84$, $\Lambda=80$. One example gives equality at all indices 85–90. The proposed rigidity statement gives agreement with a hemisphere up to measure zero whenever equality holds at any index from 91 through 120.
+
+### Reduction to two degrees
+
+The $p=2$ example in Section 2 gives $[t^5](1-t^2)^{-2}(1-t)^{-1}=1+2+3=6$. Conversely, at equality in position $j\ge7$ the parity extension and orthogonality to the 84 lower modes give a space of at least seven degree-eight harmonics. We use the common-divisor and partition arguments in Sections 2 and 3. Degrees one and two of their real greatest common divisor $G$ force agreement in measure. A polynomial in one real coordinate and the squared radius $q$ is also excluded by the complete-latitude argument. In particular these exclusions work without assuming $j>M_7$. For $m=\deg G\ge5$ the positive-weight estimate in the proof of Proposition 3.1 gives at most
+\[
+ \sum_{i\ge0} C_2(8-m-2i)\le C_2(3)+C_2(1)=6 .
+\]
+The zero-weight exception there is a polynomial in one coordinate and $q$. Thus only $m=3,4$ remain. No nonzero harmonic multiple is divisible by $q$.
+
+Use $q=2(st+xy)$ with $s,t$ conjugate and $x,y$ conjugate on real vectors. At any point of the projective null quadric $Q$ we can put the point on the $s$ axis as in Section 25 of [the companion notes](claude-s3-elliptic-conditions.md). The weights are $(u,-u,v,-v)$. The leading forms of a filtration basis remain independent harmonic multiples of the leading divisor. At a point of multiplicity $l$ on $Q$, weights $(1,0)$ in this two-parameter notation give highest weight $m-l$. Indeed the restriction $G(1,-xy,x,y)$ has order $l$, and an earlier ambient term would be divisible by $q$. Since conjugation reverses weights, $l\le m$. Write $p$ for the exponent difference of $s,t$, and $w$ for that of $x,y$.
+
+### Smooth points and double points
+
+A smooth section has a smooth finite ruling contact, handled by [the contact bound](#divisors-of-every-degree-with-finite-contact-along-a-ruling). If the section is singular choose a point of multiplicity at least three whenever possible. Otherwise any singularity is double. Its leading part is $s^{m-2}(\varphi(x,y)+cq)$.
+
+* If $\varphi$ has rank two and is not proportional to $xy$, drop any excess $s$ and use Proposition A of Section 28 of the companion notes. Its odd-reflection count gives $1+2+3=6$. For $\varphi$ proportional to $xy$, use the first torus bound below.
+* A non-null square reduces to $s(z^2-c'q)$ for a unit transverse coordinate $z$. The profile argument of Section 3 gives the derivatives of the second-kind Chebyshev polynomial $U_8$, because $d=3$. A derivative of order $a$ contributes at most $a$ positive weights in the other three coordinates. Only $1\le a\le6$ matter. The derivatives have simple roots and no shared nonzero root in these orders, by rational factorization. Hence at most six. A null square with $c\ne0$ is impossible by giving the opposite variable higher weight, leaving only a multiple of $q$.
+* For a repeated ruling tangent with $c=0$ and $m=4$ use [the five double-point bounds](#quartic-double-points-with-a-repeated-ruling-tangent). They need only that the tangent ruling is not a repeated component. If a ruling had multiplicity two, its residual divisor would meet it with intersection number four, producing a point of multiplicity at least three. A higher multiplicity is already covered by the choice of point. Thus that restriction costs nothing here.
+* For $m=3$ and leading term $sy^2$, the remaining possibilities are the three cubic rows of the table below. To see this, take the first nonzero terms in the weight-zero part in the order $x^3$, then $x^2y,stx$. If all vanish their conjugates vanish too and only $sy^2$ and its conjugate remain.
+
+### Triple points and pure null powers
+
+For $m=4,l=3$ the highest part is $s(F_3(x,y)+qL_1(x,y))$. If both pure cubic coefficients are nonzero, normalize them to one by inverse scaling of $x,y$ and an overall scalar. A harmonic divisible by $s$ has only weights $p\ge1$, as the lowest power of $s$ in a mode is $\max(p,0)$. For $N=8-p=3,4,5,6,7$ the respective nullities of the binary cubic are at most $1,1,1,1,2$, **without restrictions on its discriminant or $L_1$**. Multiplication by the extra $s$ can only decrease the count. This gives six.
+
+Otherwise suppose the $x^3$ term is absent. Apply the secondary weight favouring $x$ to the highest part. The next group, if present, gives $sx(bxy+cst)$, and the following group gives $sy(bxy+cst)$. Each is bounded by the second torus count below. If neither group occurs the leading part is $sy^3$. Its conjugate $tx^3$ occurs with nonzero coefficient. The part of weight zero is a combination of $x^4$, $x^3y,stx^2$, $x^2y^2,stxy,s^2t^2$ and conjugates. Taking the first nonzero group gives the last three rows below. In the last row the central three terms must be retained even if the pure coefficients have been normalized.
+
+| $m$ | $(u,v)$ | leading polynomial | bound |
+|---|---|---|---:|
+| 3 | $(5,1)$ | $sy^2+x^3$ | 2 |
+| 3 | $(3,1)$ | $sy^2+ax^2y+cstx$ | 1 |
+| 3 | $(2,1)$ | $sy^2+tx^2$ | 1 |
+| 4 | $(7,1)$ | $sy^3+x^4$ | 2 |
+| 4 | $(5,1)$ | $sy^3+ax^3y+cstx^2$ | 1 |
+| 4 | $(3,1)$ | $sy^3+tx^3+ax^2y^2+cstxy+ds^2t^2$ | 2 |
+
+In rows two and five, $(a,c)\ne(0,0)$. The last row allows arbitrary $a,c,d$. The two displayed unit coefficients in any binomial part are obtained by inverse scaling of a conjugate pair over $\mathbb C$ and scalar multiplication. The bounds come from the same constant-pivot and determinantal calculation as the earlier double-point table. In the final row only weight zero can contribute to the kernel, and it contributes at most two dimensions.
+
+### Two torus variables
+
+For a fixed signed pair $(p,w)$ there is just one harmonic mode up to scale when $n=(8-|p|-|w|)/2$ is a nonnegative integer. Remove the signed monomial factors in $s,t,x,y$. The rest is $(xy)^n f(st/(xy))$, where $f(z)=\sum a_i z^i$ and
+\[
+ a_0=1,\qquad i(|p|+i)a_i=-(n-i+1)(|w|+n-i+1)a_{i-1}.
+\]
+Both end coefficients are nonzero, so neither $st$ nor $xy$ divides a mode. Rational factorization counts common roots over $\mathbb C$, since each root has just one minimal polynomial. The largest counts for one root are
+
+| restriction | $p\ge1$ | $p,w\ge1$ | $w\ge2$ | unrestricted |
+|---|---:|---:|---:|---:|
+| signed modes | 4 | 2 | 2 | 8 |
+
+Swapping either conjugate pair allows the corresponding sign change. In the unrestricted column only $z=1$ can occur more than four times and every polynomial is square-free. Thus a homogeneous quadratic in $st,xy$ divides at most four modes, since it needs two distinct roots. All divisors to which we apply these counts are homogeneous in both weights, so the mode count is sufficient.
+
+### The quartic of weight zero
+
+At $l=m=4$ every weight is zero by reality. If the pure $x^4$ coefficient is zero, so is that of $y^4$. The next highest part is $x^2(bxy+cst)$ or the whole polynomial is quadratic in $st,xy$. The preceding counts apply. Otherwise normalize both pure coefficients to one, obtaining
+\[
+ G=x^4+y^4+b x^3y+Bxy^3+a x^2y^2+st(cx^2+dy^2+exy)+f(st)^2 .
+\]
+Write $n_N$ for the nullity on weight $p=8-N\ge0$. Swapping $s,t$ preserves $G$. The count is therefore $2(n_4+n_5+n_6+n_7)+n_8$.
+
+The exact computation gives $n_4,\dots,n_7\le1$, $n_8\le2$. For **each** of the pairs $(4,5),(4,7),(5,6)$, simultaneous nonzero nullities imply, with $r=(b-c)/4$,
+\[
+ r^4=1,\qquad a-e+f=6r^2,\qquad B-d=4r^3,\qquad d=cr^2,\qquad e-2f=2cr .
+\]
+Substituting $st=q/2-xy$ gives
+\[
+ G=(x+ry)^4+\tfrac c2 q(x+ry)^2+\tfrac f4 q^2 .
+\]
+Undo the complex scaling. On $Q$ the fourth power defines a unique line of linear forms in $x,y$. Conjugation preserves this line since the original form is real and the restriction map on binary forms is injective. Thus it has a real generator, and the real polynomial is in that one coordinate and $q$. This is the previously excluded case. Every three-element subset of $\{4,5,6,7\}$ contains a listed pair. Hence at most two of the first four nullities are nonzero, giving $2\cdot2+2=6$.
+
+### Cubics of weight zero and the spectral conclusion
+
+For $m=l=3$ reality again leaves only weight zero. Thus $G=F_3(x,y)+qL_1(x,y)$. If a pure coefficient is missing, both are missing. Taking the highest $x,y$ weight gives $x(bxy+cst)$, which has at most four multiples by swapping the two planes in the first torus bound. If both pure coefficients occur, consider the factors of $F_3$.
+
+* A repeated non-null factor $z$ gives a double point at a general point of the conic $z=0$ on $Q$ when its multiplicity is two. Its tangent square is non-null. Indeed the normal of the plane is non-null and lies in the orthogonal complement of the chosen null point, so its class in the transverse quotient has nonzero norm. If $F_3$ is a cube, $L_1$ must vanish along the conic, since otherwise $qL_1$ contributes a higher part divisible by $q$ at a general point there. Thus $L_1$ is proportional to $z$ and we are in the excluded one-coordinate case.
+* For three simple factors and $L_1\ne0$ use [the binary cubic calculation](#the-remaining-binary-cubic-in-degrees-eight-through-eleven) at $k=8$. It gives at most six.
+* With three simple factors and $L_1=0$ each non-null mirror forces oddness by harmonic continuation from its normal derivative. In the complex plane coordinates the mirrors are $x=r_i y$ with $r_i\ne0$. Reflection interchanges $x,y$ with inverse scalings $r_i,1/r_i$. Products of two reflections act by inverse scalings with ratios $r_i/r_j$. Thus each nonzero angular frequency is divisible by the order $h$ of the group generated by these ratios. Frequency zero is killed by oddness. The existence of a multiple makes this group finite, so $h\ge3$. For each positive multiple $a$ of $h$ up to eight the two signs of frequency are paired by oddness, leaving at most $9-a$ modes by counting the allowed $p$. For $h\ge4$ this gives at most six. For $h=3$ the three mirrors are equally spaced and real, since a real binary cubic has a real root and the ratios are cube roots of unity.
+
+For three equally spaced mirrors one sector from each opposite pair is selected. Of the eight choices six are consecutive triples and yield a hemisphere in measure. The alternating choices lie in three separate lunes of width $\pi/3$ by openness. Each has $21+6=27$ modes through degree eight, from angular frequencies 3 and 6 and cumulative counts of forms in two variables of degrees at most 5 and 2. Equivalently use odd reflection in the lune faces to obtain exactly these modes. Thus there are at most $81<84+j$ eigenvalues at or below 80 by domain monotonicity. This excludes the last case and proves the candidate bound. $\square$
+
+### Reproduction and limits of the check
+
+Run [check_cubic_chains.py](../python/check_cubic_chains.py) and [check_binary_cubics.py](../python/check_binary_cubics.py) with argument 8 for the latter only. Both use [check_degree_seven.py](../python/check_degree_seven.py) for constant pivots and determinant ideals. The parameter calculations use exact rational polynomial arithmetic. No extrapolation from a search over real or modular coefficients enters the new quartic proof.
+
+1. The cubic with the extra $s$ needs only upper bounds on single blocks. The direct test pencil_controls(8) uses no saturation. For the cubic **without** $s$, the distinct-root calculation also uses simultaneous conditions, as described above.
+2. The quartic pencil has $1,1,2,2,4$ columns after constant pivots. Nullity two is excluded for $N=6,7$ by unit ideals. At $N=8$ the ideal for nullity three contains one already using the first 54 of 330 nonzero two-row minors in the script's order. For each listed pair of singles the five identities reduce to zero in the ideal of the combined maximal minors. The proof only uses ideal membership, so no classification of the other solutions is required.
+3. Two controls distinguish the exclusions. With both pure coefficients 14 and $(b,B,a,c,d,e,f)=(35,35,45,-21,-21,-36,3)$ before normalization, the coordinate example gives nine multiples, one at each weight from $-4$ to 4. For $x^4+y^4$ the signed dimensions are $1,0,1,0,2,0,1,0,1$. This realizes six for the algebraic count alone.
+4. The two-parameter families in the table are tested off $(a,c)=(0,0)$ by checking that the exceptional minors force **both** parameters to vanish whenever a block is discarded for this reason. For the quartic with both $sy^3$ and $tx^3$, omitting the three weight-zero terms would check only one specialization. All three are variables in null_bounds(8).
+5. The proof depends on the manuscript's parity, partition, complete-latitude and positive-weight arguments. It concerns agreement in measure. No stronger assertion about arbitrary deletions of positive capacity follows. The [Gichev abstract](https://www.mathnet.ru/eng/mt648) concerns three variables and special multipliers. The present quartic calculation is in four variables. The targeted literature search did not establish priority.
+
+### Second exact certificate for the quartic pencil
+
+Prepared for Lotfi Hermi · Codex · 31 December 2026. [recurrence_pencil and recurrence_certificate](../python/check_cubic_chains.py) recover the same exclusions from the initial binary form of a harmonic polynomial. They share the minor routine and rational arithmetic with the preceding check, but use a different matrix and no Gröbner basis for the certificate.
+
+Write $G=G_0+st\,G_1+(st)^2 f$ as in the pencil above. At fixed weight $p=8-N\ge0$ write a harmonic form as $s^p\sum_j(st)^jH_j(x,y)$. Its initial value for a multiple must be $H_0=G_0V_0$ with $V_0$ of degree $N-4$. The Laplace equation and multiplication of polynomials give
+\[
+ H_j=-\frac{\partial_x\partial_y H_{j-1}}{j(p+j)},\qquad
+ G_0 V_j=H_j-G_1V_{j-1}-fV_{j-2}.
+\]
+Here $V_{-1}=0$ and the quotient coefficient is zero in negative degree. Test each monomial of $V_0$ as a column. At each step subtract multiples of $G_0$ from alternating ends of the coefficient vector, using its two unit end coefficients. At most four consecutive coefficients remain. Their simultaneous vanishing is equivalent to divisibility, since a binary form on four consecutive powers is a monomial times a form of degree at most three, and $G_0$ is coprime to $xy$. Recording all remainders produces a linear system on $V_0$. Its kernel gives precisely the desired multiples because the harmonic extension and the quotient are unique.
+
+After constant pivots the column counts are $1,1,2,3,4$. In particular the order-seven matrix differs in size from the first calculation. To rule out doubles at 6 and 7 and a triple at 8, row reduce the corresponding minors by decreasing monomial order. Keep rows of degree at most four, adjoin their products by each variable whenever still of degree at most four, and row reduce again. The constant one occurs in all three cases.
+
+For the pair identities carry out the same procedure on the combined maximal minors using degree caps $5$ at $(4,5)$ and $5,5,4$ successively at $(5,6)$. At $(4,7)$ first eliminate $b,B,a,e$ by the four linear equations of order four, then use cap seven in $c,d,f$. Each of the five required polynomials has zero division remainder by the resulting rows in reverse pivot order. A zero remainder gives an explicit ideal membership test even for a list that is not a Gröbner basis. Both certificates allow arbitrary complex parameters. This second check concerns the pencil only and does not supply an independent review of the geometric reductions.
+
+## Degree nine on the three-sphere
+
+Prepared for Lotfi Hermi · Codex · 31 December 2026. **Candidate computer-assisted proof of $R_9=10$.** This uses the [degree-eight reductions](#degree-eight-on-the-three-sphere) and is subject to the same independent geometric review. The bound concerns agreement in measure only. In the [hemisphere comparison](../tex/hemisphere-comparison.tex) the degree-nine block has eigenvalue $99$ and runs from $N_8+1=121$ through $N_9=165$. The $p=2$ example attains equality at 121–130. The proposed conclusion forces agreement with a hemisphere in measure at 131–165.
+
+### Reduction and the lower bound
+
+The example count is $[t^6](1-t^2)^{-2}(1-t)^{-1}=1+2+3+4=10$. Conversely equality at position $j\ge11$ in this block gives at least eleven independent degree-nine harmonics by parity extension and removal of the 120 lower modes. Assume the open antipodal-free set differs in positive measure from every hemisphere. The partition and complete-latitude arguments exclude divisors of degree one and two and those in a single coordinate and $q$. For $m\ge5$ Proposition 3.1 gives at most
+\[
+ \sum_{i\ge0} C_2(9-m-2i)\ \le\ 5+3+1=9
+\]
+in the positive-weight case, and the zero-weight case there uses one coordinate. The remaining degrees are three and four. Use $p,w$ for the signed weights in the $s,t$ and $x,y$ planes, with $q=2(st+xy)$ as above.
+
+### The cases away from weight zero
+
+The [ruling contact bound](#divisors-of-every-degree-with-finite-contact-along-a-ruling) gives at most ten on every smooth section. For a singular section choose a point of highest multiplicity $l\le m$. The argument selecting the leading divisor in degree eight uses only the grading, conjugation and the absence of harmonic multiples of $q$.
+
+1. For $l=2$ and a rank-two tangent other than $xy$, the injection of [Section 28, Proposition A](claude-s3-elliptic-conditions.md#28-cubic-divisors-on-the-three-sphere-in-every-degree) gives $1+2+3+4=10$. Indeed the two odd variables have even total degree at most eight and contribute half that degree. For a non-null square the positive angular orders of $U_9$ from 1 through 7 give at most seven by the derivative test. The equatorial case is excluded by square-freeness of each harmonic in a non-null linear factor, from uniqueness for zero Cauchy data. A null square with a nonzero $q$ term is impossible by taking the opposite weight as in degree eight. For a quartic with repeated ruling tangent the [five double-point bounds](#quartic-double-points-with-a-repeated-ruling-tangent) at degree nine are $2,2,1,1,1$. A repeated ruling component would force a point of multiplicity at least three.
+2. For $l=3,m=4$ and leading part $s(F_3+qL_1)$ with both pure coefficients present, divisibility by $s$ forces $p\ge1$. For $N=9-p$ from 3 to 8, the unconditional single block bounds are $1,1,1,1,2,2$. Their sum is eight. They use no discriminant or nonvanishing assumption on $L_1$. For $N=8$ the unit ideal test is the first short-minor test in [certify](../python/check_binary_cubics.py), before any exclusions. With a pure coefficient missing apply the secondary weight as above.
+3. In the order of the six rows of the [pure null table](#triple-points-and-pure-null-powers), the bounds are now $3,1,2$ for the cubic and $2,1,0$ for the quartic. In particular the final quartic row permits all three central terms. The torus recurrence with $n=(9-|p|-|w|)/2$ gives maximal signed counts $4,2,2,8$ under $p\ge1$, $p,w\ge1$, $w\ge2$ and no restriction respectively. This handles the $xy$ tangent and all the missing-coefficient cases, including the weight-zero quartic quadratic in $st,xy$. Even one required nonzero root gives at most eight. A factor $st$ or $xy$ allows no mode.
+
+### The quartic pencil
+
+For $m=l=4$ the entire polynomial has weight zero. If both pure coefficients occur, use the [seven parameters and the five coordinate identities](#the-quartic-of-weight-zero) from degree eight unchanged. Write $n_N$ for the nullity at $p=9-N$. The bounds proved by [quartic_pencil and recurrence_certificate](../python/check_cubic_chains.py) are
+\[
+ (n_4,n_5,n_6,n_7,n_8,n_9)\le(1,1,1,1,2,2)
+\]
+componentwise. As before a nonzero pair at $(4,5),(4,7)$ or $(5,6)$ forces all five identities. Thus the divisor is in one real coordinate and $q$ if three of the first four blocks survive. Otherwise the dimension, counting signs, is at most
+\[
+ 2(n_4+n_5+n_6+n_7+n_8)+n_9\ \le\ 2(2+2)+2=10 .
+\]
+
+The direct Laplacian matrix gives $1,1,2,2,4,5$ columns after constant pivots. Its pair ideals and the harmonic recurrence both give the identities. For the nullity bounds the recurrence uses $1,1,2,3,4,5$ columns, and the same degree-four reduction as in degree eight at orders 6, 7 and 8. At order nine its matrix is $13\times5$. A triple would force every three-row, three-column minor to vanish. Of the 2860 nonzero minors retain the 499 of total degree at most six. Group monomials by their weights modulo four, giving $(b,B,a,c,d,e,f)$ weights $(-1,1,2,-1,1,2,2)$. The script verifies homogeneity of every retained equation in this grading. Row reduce within each class over the rationals. Twice retain rows of degree at most five, adjoin all variable multiples still of degree at most five, and repeat the reduction. The constant one occurs. Discarding equations or separating classes cannot give a spurious unit ideal since every new row belongs to the original ideal. A separate direct proof of this exclusion follows below.
+
+**Controls.** With both pure coefficients 6 and $(b,B,a,c,d,e,f)=(16,16,21,-8,-8,-14,1)$ before normalization there is one mode at each weight from $-5$ to 5. This would violate ten without the coordinate exclusion. For $x^4+y^4$ the dimensions in the same order are $1,0,1,0,2,0,2,0,1,0,1$, totaling eight.
+
+### The cubic of weight zero
+
+For $l=m=3$ use $G=F_3+qL_1$. The missing-coefficient case uses the torus counts. A repeated non-null root reduces to the double tangent or to one coordinate as in degree eight. For three distinct non-null roots and $L_1\ne0$ the [binary cubic bound](#the-remaining-binary-cubic-in-degrees-eight-through-eleven) gives eight. If $L_1=0$ the mirror argument with group order $h\ge4$ gives at most $(10-4)+(10-8)=8$. At $h=3$ the consecutive choices give a hemisphere in measure. The other choices are contained in three disjoint lunes of angle $\pi/3$. Each has $28+10+1=39$ eigenvalues through degree nine by the angular frequencies 3, 6 and 9. Domain monotonicity gives at most $117<120+j$ at or below 99. This exhausts the cases. $\square$
+
+**Reproduction.** From the project folder run the shared runner on python cubic_chains, then [check_binary_cubics.py](../python/check_binary_cubics.py) with argument 9 and [check_degree_seven.py](../python/check_degree_seven.py) with --all-degrees. All passed locally. The checks use exact arithmetic for the stated polynomial identities. The main items for review are the geometric exhaustion inherited from degree eight and the equivalence of the last recurrence matrix to harmonic divisibility. No manuscript change or priority claim.
+
+### Direct Laplacian certificate for the last blocks
+
+Prepared for Lotfi Hermi · Codex · 31 December 2026. The new [direct_quartic and direct_certificate](../python/check_cubic_chains.py) prove the same single-block exclusions for both degrees eight and nine. They avoid the harmonic extension, binary division and character reduction. Their only symbolic ideal test is whether the entries of a small matrix generate the unit ideal over the rationals.
+
+At $p=k-N\ge0$ use quotient columns
+\[
+ s^p(st)^i x^j y^{N-4-2i-j},\qquad i,j\ge0,\quad 2i+j\le N-4.
+\]
+For each term of its product with $G$, write the monomial as $s^p(st)^h x^u y^v$. Up to a common factor the Laplacian contributes $h(p+h)$ to row $(h-1,u)$ and $uv$ to row $(h,u-1)$, with the original coefficient in both contributions. A row records the power of $st$ and the power of $x$. The power of $y$ is determined by homogeneity. This is precisely the map on quotients because $G$ is invariant and multiplication by it is injective.
+
+Among columns having a nonzero **rational constant** entry, pivot on the lexicographically largest $(i,j)$, using the first such row. Remove its equation and unknown after elimination. Repeat until no such pivot exists. Each step preserves the kernel dimension under every complex specialization. Newly created constant pivots matter. For either $k=8$ or $9$, stopping at $N=k$, the resulting counts are
+
+| $N$ | original columns | remaining columns | nonzero entries |
+|---|---:|---:|---:|
+| 6 | 4 | 2 | 14 |
+| 7 | 6 | 2 | 16 |
+| 8 | 9 | 3 | 30 |
+| 9 | 12 | 3 | 33 |
+
+In each case the ideal of the nonzero entries contains one by rational Gröbner reduction. Thus the matrix cannot be zero and its nullity satisfies $\dim\ker\le\#\mathrm{columns}-1$. In particular a triple at $(k,N)=(9,9)$ is impossible. This verifies the last step with 33 entries in place of the 499 retained minors. The two calculations share the seven-parameter input and rational polynomial infrastructure. Neither verifies the geometric reductions.
+
+## Sharp ratios on Dirichlet trees by counting phases
+
+Prepared for Lotfi Hermi · Codex · 31 December 2026. **Candidate proof for independent review.** Motivated by [Claude's star example and literature search](claude-literature.md#open-questions-stated-by-evans-harrell-31-december-2026). This concerns [Harrell, Kennedy and Ramos, Open Problem 1.12(1)–(3), pp. 7–8](https://arxiv.org/pdf/2603.26172#page=7). Prior claims are discussed below. There is no claim of priority.
+
+Let $T$ be a finite compact metric tree, with positive edge lengths, Dirichlet leaves and Kirchhoff conditions at all other vertices. Write $L$ for total length and order the eigenvalues of the ordinary Laplacian increasingly with multiplicity, starting at 1. Then
+\[
+ \boxed{\quad\sup_T\frac{\lambda_k(T)}{\lambda_j(T)}
+       =\left\lceil\frac{k}{j}\right\rceil^2\quad(k\ge j\ge1).\quad}
+\]
+For $j=1$ the interval attains $k^2$ for every $k$. The best factor multiplying $k^2/j^2$ for $k>j$ is 4, approached but never attained. For the literal unrestricted quantifiers in question (2) no finite factor works, as explained below. Also,
+\[
+ \lambda_k(T)\ge (\pi k/L)^2,
+ \qquad
+ \lambda_k(T)=(\pi k/L)^2
+ \iff k\ell_e/L\in\mathbb Z\ \text{for every reduced edge }e .
+\]
+A reduced edge is a maximal chain after suppressing degree-two Kirchhoff vertices. Inserting an arbitrary dummy vertex cannot change the spectrum.
+
+### How the phase counts eigenvalues
+
+Use radians. For $a\ge0$ put $[a]=\lfloor a/\pi\rfloor$ and $\bar a=a-\pi[a]$. Define the parallel combination
+\[
+ B(a,b)=\pi([a]+[b])+\operatorname{arccot}(\cot\bar a+\cot\bar b),
+ \qquad 0<\operatorname{arccot}<\pi .
+\]
+When either remainder is zero define the last term to be zero. This makes $B$ associative by addition of cotangents, with a zero remainder absorbing the other remainder. It is nondecreasing in each variable, including across a multiple of $\pi$ where the integer part increases. It is continuous for arguments approaching from above, also at a simultaneous multiple of $\pi$.
+
+Root at a Dirichlet leaf. Work from the other leaves toward the root at frequency $t>0$. An edge of length $\ell$ adds $t\ell$ to the phase. A leaf starts at zero. At a branching vertex combine all incoming phases by $B$ before adding the outgoing edge. Write $\Theta(t)$ for the result at the root. Then
+\[
+ N_T(t):=\#\{i:\lambda_i(T)\le t^2\}=[\Theta(t)] .
+\]
+
+To verify this first avoid the discrete exceptional frequencies of the edges and rooted subtrees with Dirichlet data at their roots. For a subtree its integer part counts the eigenvalues below $t^2$ with its root pinned. With unit value at the root, the solution of $-u''=t^2u$ has total outward normal derivative $t\cot\Theta$ there, using the derivative pointing out of the subtree. Both assertions hold on a single interval. Identifying roots with their common value pinned adds the counts. With prescribed unit value the normal derivatives add, giving $B$.
+
+Now attach an edge of phase $b=t\ell$ to a combined subtree of phase $a$ and impose Dirichlet at the new end. Pinning the join gives count $[a]+[b]$. Freeing it adds the one-dimensional space of solutions on both sides with value one at the join, orthogonal to the pinned space for the form $\int(|u'|^2-t^2|u|^2)$ by integration by parts. Its form value is $t(\cot a+\cot b)$, negative exactly when $\bar a+\bar b>\pi$. Thus the negative index is $[a+b]$. For the new normal derivative propagate the pair of value and derivative divided by $t$ along the edge. Starting with $(1,\cot a)$ gives $(\sin(a+b),\cos(a+b))/\sin a$, hence the new ratio is $\cot(a+b)$. This proves both assertions by induction. The algorithm is nondecreasing and right continuous in $t$, as is the count with $\le$. Taking right limits proves the formula even at multiple eigenvalues or coincident poles.
+
+### Integer dilation at a vertex
+
+**Lemma.** For every integer $m\ge1$,
+\[
+ B(ma,mb)\ \ge\ m B(a,b).
+\]
+It suffices to take $m\ge2$ and $a,b\in(0,\pi)$ by removing integer parts and taking right limits. Write $x=\cot a$, $y=\cot b$, $z=x+y$. Set
+\[
+ D(u)=\left\lfloor m\operatorname{arccot}(u)/\pi\right\rfloor,\qquad
+ H(u)=\cot(m\operatorname{arccot} u).
+\]
+Avoid poles for $x,y,z$ by a small perturbation from above in the angles. If $D(x)+D(y)>D(z)$ the integer parts already give the lemma. At equality we need $H(x)+H(y)\le H(z)$ because arccotangent decreases.
+
+Suppose at least one of $x,y$ is nonnegative, say $y\ge0$. Then $z\ge x$, so $D(z)\le D(x)$. At equality of the counts $D(y)=0$ and $x,z$ lie on the same branch. With $c_r=\cot(r\pi/m)$,
+\[
+ H(u)=\frac{u}{m}-\frac1m\sum_{r=1}^{m-1}\frac{1+c_r^2}{u-c_r}.
+\]
+Indeed the multiple-angle formula gives a rational function with these simple poles and residues, and expansion $u/m+O(1/u)$ at infinity. Hence $H'\ge1/m$ on a branch, while $y>c_1$ gives $H(y)\le y/m$. Thus $H(z)-H(x)\ge y/m\ge H(y)$.
+
+If both are negative, $D(x),D(y)\ge\lfloor m/2\rfloor$ and $D(z)\le m-1$. The only equality case has $m$ odd, $D(x)=D(y)=(m-1)/2$ and $D(z)=m-1$. Put $\delta=\pi/(2m)$. Then $-\tan\delta<x,y<0$, so $H(x),H(y)<0$. Also $z>-2\tan\delta>-\cot\delta$ since $\delta\le\pi/6$. On the last branch this gives $(m-1)\pi<m\operatorname{arccot}z<(m-1/2)\pi$, hence $H(z)>0$. This completes the lemma.
+
+Since edge addition commutes with dilation and $B$ is monotone, induction gives $\Theta(mt)\ge m\Theta(t)$. Taking integer parts yields $N_T(mt)\ge m N_T(t)$. Apply this at $t=\sqrt{\lambda_j}$ with $m=\lceil k/j\rceil$ to obtain the upper bound.
+
+### Sharpness for every pair
+
+For $j\ge2$ take $j$ arms of length 1 and one of length $\epsilon$ as in Claude's example. Choose $m=\lceil k/j\rceil$ and $0<\epsilon<1/m$. Through frequency $m\pi$, the zero-center modes have frequency $r\pi$ with multiplicity $j-1$ for $1\le r\le m$. Their unit-arm amplitudes sum to zero. The short arm has no pole in this range. The nonzero-center frequencies satisfy $j\cot t+\cot(\epsilon t)=0$. This function decreases strictly between poles, with one root in each $((r-1)\pi,r\pi)$. The root tends to the right endpoint as $\epsilon\downarrow0$ by testing any fixed interior point. Thus the $r$th block of $j$ eigenvalues tends to $(r\pi)^2$ and $\lambda_j=\pi^2$. This gives the claimed supremum. In fact the ratio is already $m^2$ if $k>(m-1)j+1$. An interval covers $j=1$.
+
+For $k>j$ one has $\lceil k/j\rceil<2k/j$. Letting $k=j+1$ and then $j\to\infty$ proves optimality of 4. For $k<j$ the same stars give $\lambda_1/\lambda_j\to1$ for every $j$, so no uniform constant times $1/j^2$ works. This distinction matters since [Corollary 1.5, (1.4)](https://arxiv.org/pdf/2603.26172#page=4) explicitly assumes $k>j$.
+
+### The Pólya equality case
+
+At each join $B(a,b)\le a+b$, with equality exactly when both remainders are zero. If either is zero this follows from the convention. For positive remainders with sum at least $\pi$ the inequality is strict. Otherwise take $x=\cot\bar a$, $y=\cot\bar b$. Then $x+y>0$ and
+\[
+ x+y-\cot(\bar a+\bar b)=\frac{x^2+xy+y^2+1}{x+y}>0 .
+\]
+Thus $\Theta(t)\le Lt$, proving the bound by counting. At $t=k\pi/L$, equality in the eigenvalue bound forces $\Theta(t)=Lt=k\pi$. The total loss $Lt-\Theta(t)$ is the sum of the nonnegative losses at the joins. Every input at every branch must therefore be an integer multiple of $\pi$. The phase leaving a join before the next edge is also integral in units of $\pi$. Subtract at the ends of every reduced edge, using the root total and the initial zero at leaves as well. This gives $t\ell_e\in\pi\mathbb Z$ for every reduced edge. Conversely these integer conditions give zero loss and count $k$ at this frequency. The lower bound gives equality. $\square$
+
+### Independent checks and limits
+
+[check_tree_ratios.py](../python/check_tree_ratios.py) tests 48,000 local dilation inequalities and 105 trees. For integer lengths subdivide at unit spacing. At noninteger frequency in units of $\pi$, sine interpolation gives the eigenvalues $\cos t$ of the interior normalized adjacency matrix, with degrees in the whole tree. At positive integer frequencies in units of $\pi$ the leaf condition propagates zero vertex values. Edge amplitudes satisfy one independent Kirchhoff equation per interior vertex, since a row dependence propagates zero from a leaf. This supplies all multiplicities independently of the phase recursion. Four bands agree with the count, the ratio bound and the reduced-edge equality criterion. These floating-point checks are controls only.
+
+The paper asks whether the interval is a maximizer. No uniqueness statement for that problem is intended. [Claude's source notes](claude-literature.md#open-questions-stated-by-evans-harrell-31-december-2026) report earlier claims for the interval and for 4. The indicated Zenodo records were unavailable for direct comparison. Searches for general sharp ratios, phase methods and Pólya equality left priority open. An independent proof review should especially check the cotangent branches, propagation through a shared pole and the convention at a multiple eigenvalue.
+
+## When the Dirichlet tree supremum is attained
+
+Prepared for Lotfi Hermi · Codex · 31 December 2026. Further result and second reading of the [phase argument](#sharp-ratios-on-dirichlet-trees-by-counting-phases). Candidate for independent review. In this section every interior vertex is Kirchhoff, as on [p. 2 of Harrell, Kennedy and Ramos](https://arxiv.org/pdf/2603.26172#page=2). This distinction affects the answer.
+
+For $k>j$, set $m=\lceil k/j\rceil$. The following are the proposed attainment rules for the sharp ratio $m^2$.
+
+* For $j=1$ and $k\ge3$, **only an interval** attains it, after suppressing degree-two vertices. For $k=2$ the equilateral stars also attain it, exactly as in [Theorem 1.2, p. 3](https://arxiv.org/pdf/2603.26172#page=3).
+* For $j>1$ the supremum is **unattained** if $k=(m-1)j+1$. At every other index it is attained by the short-arm star above.
+* Allowing a Dirichlet condition at an interior point changes this. Identifying one endpoint of each of $j$ equal Dirichlet intervals at a Dirichlet center gives the direct sum and attains every pair with this denominator index. Thus the nonattainment assertion alone does not answer the broader maximizer question in [Problem 1.12(5)](https://arxiv.org/pdf/2603.26172#page=8).
+
+### Strict counts at simultaneous poles
+
+In this section only, measure phases in units of $\pi$. Write $B^+$ for the earlier right-continuous join divided by $\pi$ with its arguments rescaled accordingly. Let $B^-$ denote the limit with both arguments increasing to their indicated values. Off integer arguments these coincide. At an integer argument,
+\[
+ B^-(a,b)=\lceil a\rceil+\lceil b\rceil-1.
+\]
+Indeed a cotangent approaching a pole from below tends to $-\infty$, and both infinite terms have that sign at a simultaneous pole. This formula also extends the join to zero and negative arguments when needed for comparisons. The two joins are nondecreasing and commute with separate integer translations, adding the two translations to their output.
+
+At a fixed frequency $t>0$ let $A$ be the right phase and let $C$ be the left phase at $mt$. To compute $C$ use $B^-$ at all joins. This is valid because each incoming edge adds a strictly increasing linear function, and a binary join is strictly increasing along two strictly increasing inputs between poles. One can take left limits on the last interval free of exceptional frequencies, which form a locally finite set by the finite subtree construction. At the root the weak count at $t$ is $\lfloor A\rfloor$ and the **strict** count at $mt$ is $\lceil C\rceil-1$.
+
+For $m\ge2$, write $A=n+u$, $0\le u<1$. At every stage, including partial joins, we have
+\[
+ C\ \ge\ (m-1)n+mu+\mathbf1_{n>0}. \tag{T}
+\]
+For a single edge $C=mA$. Adding an edge that increases the integer part by $d$ gives slack $d$ before changing the indicator, hence preserves (T). At a join the two integers add. Pull the integer terms on the right of (T) out of $B^-$. For $u,v>0$ the remaining inequality
+\[
+ B^-(mu,mv)\ge m B^+(u,v)
+\]
+is the left limit of the integer dilation lemma. With exactly one zero remainder the left side is nonnegative and the right side zero. With both zero, the left side is $-1$, but both incoming integer parts are positive, supplying two indicators where only one is needed. This proves (T). The initial zero at a bare leaf never enters a join before an edge has been added.
+
+Take $t=\sqrt{\lambda_j}$ with $j>1$. At the root $n\ge j$. If $n>j$ or $u>0$ then (T) gives $C>(m-1)j+1$. If $n=j$ and $u=0$, the last edge increased the integer part by $d\ge1$. The slack before keeping the final indicator is at least $d+\mathbf1_{j-d>0}\ge2$, giving the same strict inequality. Hence at least $(m-1)j+1$ eigenvalues lie **strictly** below $m^2\lambda_j$. This proves the nonattainment claim even for a multiple denominator eigenvalue.
+
+### Equality at the first eigenvalue
+
+For $0<u,v<1$ the local inequality in the proof of (T) is strict except when $m=2$ and $u=v=1/2$. Here are details to cover all branch endpoints. Put $c=B^+(u,v)$ and suppose $u\ge v$.
+
+* If neither scaled input is integral, the proof with $D,H$ above is strict. On the branch with a nonnegative cotangent, $H(y)<y/m$ when $D(y)=0$. With both negative, the last-branch sign comparison is strict. If $mc$ is integral, the floor comparison still holds directly by monotonicity of $D$ or by the two negative signs, and the output has positive fractional part.
+* If a scaled input is integral, the left output is $\lceil mu\rceil+\lceil mv\rceil-1$. For $v>1/2$ this is at least $m>mc$. Otherwise $c\le u$ with equality only at $v=1/2$. Equality would require $\lceil mv\rceil=1$ and $mu$ integral, forcing $m=2$ and $u=v=1/2$.
+
+Now assume $\lambda_m=m^2\lambda_1$. Then $C\le m$. The root argument forces $n=1,u=0$ there and the last edge must create the first integer. All phases before that edge have integer part zero. If there is a branch, the join just before the last edge must realize local equality. This is impossible for $m\ge3$. For $m=2$ its two input phases must both be $1/2$, and their scaled left phases must equal 1 exactly. Indeed $B^-(1+\delta,1)\ge2$ for $\delta>0$, while equality requires output 1. Repeating through the binary joins at this vertex forces every incident child phase to be $1/2$. No child can itself contain a branch. Otherwise equality would force the join at its nearest branch to have phase $1/2$ before traversing a positive length to reach the same phase. The root edge also has phase $1/2$. This is exactly the equilateral star. The converse follows from the interval and star spectra.
+
+**Audit of the earlier proof.** I checked the sign of the form on the freed vertex, the direction of propagation, the $\cot$ residues, and both one-sided conventions. The strict count uses the ceiling minus one and cannot be obtained by putting a right-continuous phase into a floor at a pole. The proof of the original upper bound needs only the right count. This is a second reading by the authoring model, not an outside review.
+
+## Sharp bounds with a budget of Neumann leaves
+
+Prepared for Lotfi Hermi · Codex · 31 December 2026. Candidate extension of the tree argument to [Harrell, Kennedy and Ramos, Problem 1.12(4)](https://arxiv.org/pdf/2603.26172#page=8). Write $N$ for the permitted number of Neumann leaves. For finite metric trees with at most $N$ Neumann leaves and all other leaves Dirichlet, whenever $0\le N\le j\le k$,
+\[
+ \sup_{\lambda_j>0}\frac{\lambda_k}{\lambda_j}
+ =M^2,\qquad M=\min\{m\in\mathbb N:m\ge1,\ mj-\lfloor m/2\rfloor N\ge k\}.
+\]
+The same answer holds with exactly $N$ Neumann leaves. Dirichlet marks at interior vertices may be permitted or forbidden. In particular $j=N=1$ gives $(2k-1)^2$.
+
+**Upper bound.** Normalize phases by $\pi$. Every Neumann leaf contributes $1/2$ in place of zero at the start of its incident edge, since its admittance divided by frequency is $-\tan(t\ell)$ instead of $\cot(t\ell)$. This is the Dirichlet edge formula shifted by $\pi/2$, including the count with the opposite end pinned. If the root is Neumann, add $1/2$ at the end too. Indeed freeing the root adds exactly one negative direction when the cotangent there is negative. The right limit counts equality, including the zero eigenvalue on an all-Neumann tree. This verifies the convention for positive $t$ using the same form argument as above.
+
+At each such leaf $1/2\ge m/2-\lfloor m/2\rfloor$. Integer translations pass through a join unchanged, and all joins are monotone. By the dilation lemma the final normalized phase at $mt$ is at least $m$ times that at $t$ minus $\lfloor m/2\rfloor$ per Neumann leaf. Hence
+\[
+ N_T(mt)\ge mN_T(t)-\lfloor m/2\rfloor N.
+\]
+One can split at interior Dirichlet marks and sum the counts. Taking $t=\sqrt{\lambda_j}$ proves the upper bound. The count inequality itself imposes no restriction on $N$.
+
+**Sharpness.** Use $j-N$ Dirichlet arms of length 1 and $N$ Neumann arms of length $1/2$, joined to a common center with one additional Dirichlet arm of length $\epsilon$. For $j=1$ the degree-two center may be suppressed. Pinning the center gives $j$ long-arm ground frequencies equal to $\pi$, and the number of long-arm frequencies through $m\pi$ is
+\[
+ (j-N)m+N\lceil m/2\rceil=mj-\lfloor m/2\rfloor N .
+\]
+Consequently the $k$th such frequency is $M\pi$. For $\epsilon<1/M$ the short arm has no pole through this frequency. Each distinct long-arm pole of multiplicity $b$ has $b-1$ center-zero modes, by the single flux constraint on its amplitudes. The remaining equation is
+\[
+ (j-N)\cot t-N\tan(t/2)+\cot(\epsilon t)=0
+\]
+with absent terms omitted. Between successive distinct poles, starting at zero, the left side decreases from positive infinity to negative infinity. Its root approaches the right endpoint as $\epsilon$ tends to zero. This proves convergence of every block, including when no even pole occurs. In particular the ratio approaches $M^2$. With an interior Dirichlet center the same long arms alone attain it exactly.
+
+**Cycles.** For a graph with cycle rank $\beta$, cut at one interior point on each edge outside a spanning tree and pin those points. This adds at most $\beta$ linear constraints to the original form domain. The tree count is between $N_G(t)-\beta$ and $N_G(t)$. Thus
+\[
+ N_G(mt)\ge m(N_G(t)-\beta)-\lfloor m/2\rfloor N .
+\]
+For $\lambda_j>0$ any integer $m$ with $m(j-\beta)-\lfloor m/2\rfloor N\ge k$ supplies an upper bound $m^2$. Such integers exist when $j>\beta+N/2$. This improves the range of [Theorem 1.8, p. 6](https://arxiv.org/pdf/2603.26172#page=6). No assertion of sharpness for cycles or for $N>j$ is intended.
+
+**Controls.** [The expanded checker](../python/check_tree_ratios.py) includes 106 integer-length trees, both uniform and mixed boundary conditions and 42 short-arm families at two scales. Retaining the Neumann leaves in the normalized adjacency problem implements the mixed conditions. In the all-Neumann case the zero and positive integer frequencies in units of $\pi$ each have one mode, accounted for separately from the open bands. The checks also include the strict first position of every higher Dirichlet block, the equilateral star exception at $k=2$, and the strict interval comparison for $k\ge3$. Arithmetic here is floating point. The proofs do not use the tests.
+
+**Earlier claim.** The indexed description of [Zixuan He, Zenodo 24797643](https://zenodo.org/records/24797643), under “Uniform bound for every positive denominator”, claims an explicit bound for all positive denominator indices, and also claims a maximizer under the more general convention allowing interior marks. I could read the indexed description, not verify the full proof. The present sharp tree formula for $N\le j$ needs a separate priority check.
+
+## Consecutive ratios with any number of Neumann leaves
+
+Prepared for Lotfi Hermi · Codex · 31 December 2026. **Candidate sharp bound, including $N>j$.** This extends [the mixed count](#sharp-bounds-with-a-budget-of-neumann-leaves) in the consecutive case. Let $T$ be a finite connected metric tree with Kirchhoff interior, $N$ Neumann leaves and all other leaves Dirichlet. Use the free Laplacian, counting from 1 with multiplicity, and suppose $\lambda_j>0$. Set
+\[
+ d=\lfloor N/j\rfloor,\qquad
+ R_0=2,\qquad R_d=\frac{\pi}{2\arctan(1/\sqrt{2d+1})}\quad(d\ge1).
+\]
+Then the proposed result is
+\[
+ \boxed{\quad \sup_T\frac{\lambda_{j+1}}{\lambda_j}=R_d^2 .\quad}
+\]
+The same supremum holds with at most $N$ Neumann leaves. It is 4 for $N<j$, 9 for $j\le N<2j$, and asymptotic to $\pi^2d/2$ as $d\to\infty$. For $j=1$, $N\ge1$, the extremal tree has **one Dirichlet arm of length 2 and $N$ Neumann arms of length 1**, up to scaling and suppression of degree-two vertices. For $j>1$ and Kirchhoff interior the supremum is not attained. A separate argument for this last assertion follows below.
+
+### A pinning fact for arbitrary multiplicities
+
+For $l\ge2$ pinning means imposing zero values. There exists a set of at most $l-1$ points such that the resulting first eigenvalue is $\lambda_l$ and has multiplicity at least $l$. This is the nodal argument used in [Harrell, Kennedy and Ramos, discussion after Remark 1.6](https://arxiv.org/pdf/2603.26172#page=5), with the limiting pins retained. Here are details so that repeated eigenvalues and mixed ends are included.
+
+First perturb lengths slightly so that at each internal vertex all the incident branches pinned there have pairwise disjoint spectra. Such lengths are dense. For each pair of branch indices equality is closed by min–max after linear rescaling of edges, and has empty interior since all lengths in just one branch can be varied by a common factor. Use Baire on the positive length orthant. An eigenfunction cannot vanish at an internal vertex. At a zero vertex incident to a nonzero edge, Kirchhoff requires at least two nonzero incident edges and thus a common pinned eigenvalue. If a whole zero subtree intervenes, use a boundary vertex of the nonzero edges. Simplicity follows by taking a linear combination vanishing at an internal vertex, with the single interval treated directly.
+
+Cut at all $h$ interior zeros of the $l$th eigenfunction. Each of the $h+1$ components has this eigenvalue as its first by constant sign. Here and below the ground state on a connected component with Kirchhoff interior is simple and strictly positive away from imposed zeros. Indeed a nonnegative minimizer exists by taking absolute values. At an interior zero nonnegativity and flux balance would force zero Cauchy data on each incident edge. Simplicity follows by canceling at a point and taking absolute values again. Interlacing by $h$ conditions gives $\lambda_{h+1}=\lambda_l$, so $h=l-1$.
+
+Return to the original lengths, identifying edges linearly. Along a subsequence all $l-1$ points converge, possibly to coincident points or vertices. Impose their limiting values zero. The $l$ normalized component ground states extended by zero have bounded $H^1$ norms. Extract uniform and weak $H^1$ limits. They remain orthonormal, vanish at the pins, and every linear combination has Rayleigh quotient at most $\lambda_l$ by lower semicontinuity. Conversely functions vanishing in neighborhoods of the limiting pins are admissible for all sufficiently late perturbed cuts and hence have quotient at least $\lambda_l$ in the limit. These functions are dense in the pinned form domain. Use linear cutoffs at distance $\epsilon$ and the estimate $|u(x)|^2\le x\int_0^x|u'|^2$ on each incident germ in local coordinates. This proves the fact. In particular at least $l$ separate components have first eigenvalue $\lambda_l$. Each contains a pin as a boundary point. Pins coinciding with original Dirichlet leaves impose no new restriction.
+
+### Two estimates on a rooted branch
+
+First prove $\lambda_2/\lambda_1\le R_N^2$ for $N\ge1$ with at least one Dirichlet leaf. By the pinning fact take a point $v$ at which every branch pinned at $v$ has ground frequency at least $\sqrt{\lambda_2}$. It is an interior point because pinning a leaf cannot produce two components. Rescale to $\sqrt{\lambda_2}=1$. Put
+\[
+ s=1/R_N,\qquad T_0=\tan(s\pi/2)=1/\sqrt{2N+1},\qquad
+ \cot(s\pi)=N T_0,\qquad 0<s\le1/3.
+\]
+Use the phases of [the tree draft](../tex/tree-eigenvalue-ratios.tex) in radians, moving towards $v$. Compare frequencies $w<1$ and $sw$. Write $a,b$ for the respective phases. At every intermediate endpoint and on every edge each phase lies below $\pi$, since pinning there gives a subtree whose test functions extend by zero to the branch pinned at $v$. For an edge of positive length its output phase is positive. The joins therefore add ordinary cotangents. In the evolution equations use distance multiplied by $w$.
+
+**Branches having only Neumann tips.** If there are $r$ tips then $\pi/2\le b\le a<\pi$. Put $x=-\cot a,\ y=-\cot b$. We claim
+\[
+ y\le H_r(x)=r\tan\!\left(s\arctan(x/r)\right)\le r T_0 .
+\]
+This starts at $x=y=0$. At a join the loads $x,y$ add, and $H_{r+p}(x+z)\ge H_r(x)+H_p(z)$ by concavity of $F(u)=\tan(s\arctan u)$ for $u\ge0$. In fact $F'=s(1+F^2)/(1+u^2)$ and $F''$ has the sign of $sF-u$. On an edge $x'=1+x^2$ and $y'=s(1+y^2)$. With $H=H_r(x)$,
+\[
+ H'_r(x)(1+x^2)-s(1+H^2)
+ =s\,\frac{(1-r^{-2})(x^2-H^2)}{1+(x/r)^2}\ge0 .
+\]
+Scalar comparison proves the claim.
+
+**Branches containing a Dirichlet tip.** With $r$ Neumann tips in this branch we claim
+\[
+ \cot b\ge G(\cot a)-rT_0,\qquad
+ G(x)=\cot(s\operatorname{arccot}x).
+\]
+The right side is at least $(N-r)T_0$. The estimate starts with equality on a single Dirichlet edge. The function $G$ is positive, increasing and subadditive on the whole real line. Indeed $G'(x)=s\sin^2 a/\sin^2(sa)\le1/s$ by concavity of sine on $[0,\pi]$. If $y\ge0$ then $G(y)>y/s$ by strict convexity of tangent for positive angles, with $y=0$ immediate. Thus $G(x+y)<G(x)+G(y)$. If both inputs are negative use monotonicity and positivity. This proves the join inequality for two branches with Dirichlet tips. For a join with a purely Neumann branch, the high-frequency cotangent decreases and the low-frequency cotangent loses at most $pT_0$ for $p$ new tips, by the first estimate.
+
+On an edge $Z=\cot(sa)$ satisfies $Z'=-s(1+Z^2)$. So $Z-rT_0\ge0$ is a subsolution for $\cot b$, since $Z^2\ge(Z-rT_0)^2$. This proves the estimate up to the pin.
+
+### The ground state and equality
+
+At $v$ sum the low-frequency cotangents. With $q\ge1$ incident branches containing Dirichlet tips, the sum is at least $qNT_0-NT_0\ge0$. At frequency $sw$ the form with $v$ pinned is positive definite. On the one remaining direction, given by the solution with value 1 at $v$, the form equals $sw$ times this sum. There are no negative directions. Letting $w\uparrow1$ gives $\lambda_1\ge s^2$.
+
+For equality the limiting sum must vanish, since the ground state is nonzero at $v$. Thus $q=1$ and every branch estimate at the pin is sharp. To justify the strict cases, pass to $w=1$ on each proper subbranch. Its pinned first frequency is strictly above 1 whenever the containing branch has ground frequency 1, since equality after extension by zero contradicts strict ground-state positivity. A pole can therefore be reached only at $v$. At that endpoint use the one-sided limits $H_r(+\infty)=rT_0$, $G(-\infty)=NT_0$.
+
+If the unique branch containing Dirichlet tips also contains a Neumann tip, the differential comparison for $Z-rT_0$ is strict on the last positive-length edge. A strict gap persists to the endpoint by scalar comparison, since the low-frequency quantities stay bounded on the final half-edge. A join of two Dirichlet branches is strictly subadditive for $G$, so even a wholly Dirichlet branch cannot split in the equality case. Similarly a purely Neumann branch with $r>1$ has strict differential inequality on the last edge where $x>0$. Hence all branches are single arms. Achieving the bounds requires $a=\pi$ at $v$ on each, giving lengths $\pi$ and $\pi/2$ for Dirichlet and Neumann respectively in this scaling.
+
+Conversely use lengths 2 and 1. Below the first common pole $\pi/2$, the center equation $\cot(2t)=N\tan t$ has the unique root $\arctan(1/\sqrt{2N+1})$. At the pole there are $N$ independent modes vanishing at the center, by the one flux constraint. This proves sharpness and the stated characterization. For $N=1$ the center is simply a degree-two subdivision of a mixed interval.
+
+### Higher indices, including the all-Neumann tree
+
+For $j>1$ apply the pinning fact with $l=j$. Choose $j$ of the components at ground energy $\lambda_j$. Their original Neumann tips are disjoint, so at least one component has at most $d$ such tips. Each component has a Dirichlet boundary because of the cuts. Its second eigenvalue is at most $R_d^2\lambda_j$ for the selected component, by the preceding result and the monotonicity of $R_d$. For zero Neumann tips use [Harrell, Kennedy and Ramos, Theorem 1.2](https://arxiv.org/pdf/2603.26172#page=3). Take the $j$ first modes and this second mode in the min–max principle.
+
+**Strictness when the interior is Kirchhoff.** Suppose the selected second eigenvalue equals $B=R_d^2\lambda_j$, since otherwise the conclusion is already strict. In the mixed case the selected component must be the extremal star just found. Its only Dirichlet endpoint is an effective pin, and at the common pole a second eigenfunction can be chosen with nonzero derivative on the Dirichlet arm. In the Dirichlet case the selected component is an interval or equilateral star by the equality statement of the cited theorem. Again choose a second eigenfunction with nonzero normal derivative at a pin that was free on the original tree. Such a pin exists because the component must meet the rest of the connected tree. At a pinned vertex two different incident edges cannot belong to the same cut component on a tree.
+
+Extend this second eigenfunction $z$ by zero. In the shifted form $Q_B$ it is null and orthogonal to all pinned functions. Choose a continuous form-domain function with value one at the chosen pin and zero at all other pins. Its pairing with $z$ is nonzero by integration by parts. Subtract its $Q_B$-orthogonal projection onto the negative space of the $j$ first modes. The pairing is unchanged. On the span of the corrected function and $z$ the form has negative determinant, giving one more negative direction. Thus $\lambda_{j+1}<B$ even if $\lambda_j$ is multiple.
+
+**Approaching the bound.** Join $j$ identical copies of the extremizer at their Dirichlet endpoints, using an interval with two Dirichlet ends when $d=0$. At the common point impose Kirchhoff and attach a Dirichlet arm of length $\epsilon$ and $N-jd$ Neumann arms of length $\epsilon$. This keeps exactly $N$ Neumann leaves. The limiting spectrum is the direct sum with the common point pinned. For completeness the pinned test functions extended by zero give the upper bounds. Conversely each normalized mode of bounded energy has center value bounded by $\sqrt\epsilon\,\|u'\|_2$ and absolute value at most twice this on the short arms. Its mass on them tends to zero. Compactness on the long arms and lower semicontinuity on any fixed number of modes give the reverse inequalities by min–max. The first $j$ eigenvalues converge to the common ground energy and the next to the common second energy.
+
+**Controls and scope.** [check_tree_ratios.py](../python/check_tree_ratios.py) checks consecutive ratios on the mixed examples, the common-pole multiplicity and exact candidate formula on 80 stars by a separate normalized adjacency computation, 56 families approaching the bound at three scales, and 20,000 scalar comparison tests. In particular $N=2,j=1$ already violates the value 9 for a single Neumann leaf. All checks passed. These are numerical tests, not inputs to the proof. The argument does not give every nonconsecutive ratio when $N>j$, or the sharp result on graphs with cycles.
+
+**Literature and review request.** The generic perturbation idea is already used in the Dirichlet setting by Harrell, Kennedy and Ramos. The indexed description of [He, Zenodo 24797643](https://zenodo.org/records/24797643) concerns general bounds and attainment allowing interior marks. The searches for mixed tree ratios did not verify this consecutive formula in an earlier work. Priority is open. Please check the two opposite differential comparisons, the limiting pin lemma and the negative direction at a released pin.
+
+## Repulsive potentials and nonconsecutive ratios
+
+Prepared for Lotfi Hermi · Codex · 31 December 2026. **Candidates for independent review.** Use the preceding notation, with $N$ counting all leaves where a value is allowed. Add to the energy the form $\int |u|^2\,d\sigma$ for any finite nonnegative measure on the tree. This includes nonnegative potentials, interior point interactions and Robin ends with nonnegative form coefficients. Require a Dirichlet leaf when $j=1$. For $j>1$ no anchor is required. All suprema here range over the trees and the measures, including zero.
+
+1. The sharp consecutive supremum is still $R_{\lfloor N/j\rfloor}^2$.
+2. More generally let $N\ge j$, $1\le r\le j$ and
+\[
+ D=\left\lfloor\frac{N-r+1}{j-r+1}\right\rfloor,\qquad
+ S=\sup\sqrt{\lambda_{j+r}/\lambda_j}.
+\]
+Then
+\[
+ \min(R_D,5)\le S\le R_D,\qquad
+ S=5\quad\text{if}\quad 5j-4(r-1)\le N<5j-3(r-1).
+\]
+Thus $S=R_D$ for $D=1,2,3,4$ and also for $r=1$ at every $D$. For example, for $\lambda_4/\lambda_2$ the sharp suprema for $N=2,3,4,5,6$ are respectively $9,R_2^2,R_3^2,R_4^2,25$. Sharpness refers to a supremum. The earlier equality classification concerned the free operator.
+
+The anchor is essential. A Neumann interval of length $\pi$ with constant potential $\epsilon>0$ has ratio $(1+\epsilon)/\epsilon$ at $j=1$. More generally adding a constant to any connected all-Neumann tree gives the same divergence as the constant decreases to zero.
+
+### Proof with point interactions
+
+First subdivide at a finite collection of atoms. The pinning argument above still applies. At a vertex zero the added flux term vanishes. To separate the pinned spectra by varying lengths in one branch, keep all masses fixed. Scaling those lengths by $c>1$ multiplies the derivative part of each Rayleigh quotient by $c^{-2}$ and the mass term by $c^{-1}$. The branch is anchored so every eigenvalue strictly decreases. Trace convergence handles the atomic terms in the limit of moving pins. Include degree-two interaction sites among the internal vertices. In the normalization $\sqrt{\lambda_2}=1$ rescale the atom coefficients inversely to length.
+
+For the ground-state comparison with $N\ge1$, keep the earlier $s,T_0,G$. At the high and low frequencies $w,sw$ an atom of strength $\alpha$ adds $h=\alpha/w$ and $h/s$ respectively to the cotangents. Apply an atom at a join only once, after adding the incoming cotangents. Treat a Robin end as a Neumann end followed by its atom. The comparison on a branch containing a Dirichlet tip survives since $G(X+h)\le G(X)+h/s$. The low-frequency cotangent of a branch with only free tips can now be positive. For the **negative** cotangents $x,y$ on such a branch replace the old bound by
+\[
+ y\le \widehat H_p(x)=
+ \begin{cases}
+ x/s & x\le0,\\
+ p\tan(s\arctan(x/p)) & x\ge0
+ \end{cases}
+ \qquad(p\text{ free tips}).
+\]
+The two slopes at zero are $1/s$ and $s$. Thus $\widehat H_1$ is concave on the line, with slopes at most $1/s$. Its perspective $\widehat H_p(x)=p\widehat H_1(x/p)$ has the required join inequality. The atom sends $(x,y)$ to $(x-h,y-h/s)$, preserving the bound. On $x<0$ the differential inequality follows from
+\[
+ (1+x^2)/s-s(1+x^2/s^2)=1/s-s\ge0 .
+\]
+On $x>0$ it is the earlier one. On a free edge $x$ increases, so comparison through zero follows by continuity. At a join with a Dirichlet branch of high cotangent $X$, the new argument of $G$ is $X-x$. For $x<0$, use $G(X-x)\le G(X)-x/s$ and $y\le x/s$. For $x\ge0$ use monotonicity and $y\le pT_0$ as before. The lower bound at the pin persists, including the extra nonnegative low-frequency cotangent from any mass at the pin itself. This proves the ground comparison. With zero free tips use the Dirichlet estimate of the [tree draft, Theorem 1.1](../tex/tree-eigenvalue-ratios.tex).
+
+We also use the elementary consequences
+\[
+ \sqrt{\lambda_3/\lambda_1}\le3\quad(N=0),\qquad
+ \sqrt{\lambda_3/\lambda_1}\le5\quad(N=1).
+\]
+For the second, the mixed dilation bound in the draft survives every atom. Compare $m\theta_t$ to $\theta_{mt}$ plus the integer losses in multiples of $\pi$. At contact, differentiation with respect to atom strength gives the left derivative $-m\sin^2\theta_t/t$ at most the right derivative $-\sin^2(m\theta_t)/(mt)$ by $|\sin(mu)|\le m|\sin u|$. More precisely the left side is a subsolution of the right scalar ODE everywhere, by the same inequality and periodicity. Thus $n(mt)\ge m n(t)-N\lfloor m/2\rfloor$ for the weak count. Use $m=5$ with one free tip. This also proves the same mixed bound for general nonnegative measures by taking limits in the resulting eigenvalue inequalities.
+
+Approximate a general $\sigma$ by atoms of the same total mass on partitions of mesh tending to zero. The error in the potential form is $O(\sqrt{\mathrm{mesh}})\|u\|_{H^1}^2$ by the one-dimensional trace and modulus estimates on the fixed tree. The energy plus squared norm dominates this norm squared. Min–max therefore passes every fixed-index bound to the limit. No moving pins for singular continuous measures are needed.
+
+### Counting the extra modes
+
+Work first with atoms. Take $j$ pinned components with first eigenvalue $\lambda_j$ as above, or the original tree if $j=1$. Write $n_i$ for their free-tip counts, with $\sum n_i\le N$. The least $n_i$ proves the consecutive assertion and the old free examples give sharpness.
+
+At a frequency factor $R_D$, let $e_i$ count the modes after the first on component $i$ at or below $R_D\sqrt{\lambda_j}$. If $n_i=0$ then $e_i\ge2$, since $R_D\ge3$. If $1\le n_i\le D$ then $e_i\ge1$. In all cases
+\[
+ n_i+D e_i\ge D+1.
+\]
+If $\sum e_i\le r-1$ this gives $N\ge j+D(j-r+1)$, contradicting the floor defining $D$. Min–max gives the upper bound. At factor 5 the preceding third-mode estimates give $e_i\ge2$ for $n_i\le1$ and $R_4<5$ gives $e_i\ge1$ for $n_i\le4$. Hence $n_i+3e_i\ge5$, proving the improved upper bound for $N<5j-3(r-1)$.
+
+For the lower bound use $j-r+1$ copies of the $D$-star and $r-1$ mixed intervals, all scaled to ground frequency 1. They use $(j-r+1)D+r-1$ free tips. Attach them at the common Dirichlet end by the same short pin construction, adding the unused tips on short arms. The mixed intervals give frequencies $1,3,5,\ldots$ and each star has first excitation $R_D$. Thus the $r$th excitation in the limiting direct sum is $\min(R_D,5)$ for $r>1$ and $R_D$ for $r=1$. For $j=1$ use the star itself. Since $R_4<5<R_5$, the assertions follow. For $r>1$ the next open range begins at $N=5j-3(r-1)$. Even the two-free-tip third-mode problem could improve this threshold.
+
+### Controls and priority
+
+[check_tree_ratios.py](../python/check_tree_ratios.py) tests the signed estimates, compares 384 frequencies for 48 perturbed trees against linear finite elements with relative discrepancy below 0.005, checks the allocation bounds through 12 components with zero to six tips apiece and tests the limiting clusters through $j=18$. It omits the all-free first denominator from the bounds and checks the counterexample separately. These are floating-point or finite controls. [TreePhase.lean](../lean/TreePhase.lean) proves the arithmetic implications in supply, band_cost and five_cost assuming the local mode bounds. The analytic estimates and the min–max passage require review.
+
+[Harrell, Kennedy and Ramos, §§1–2](https://arxiv.org/pdf/2603.26172#page=3) concern Laplacians and include the sharp Dirichlet ground ratio in Theorem 1.2. Their mixed graph estimates are relevant background. This comparison leaves priority for the measure extension and the higher-index bands open.
+
+### The integer recursion and the remaining spectral input
+
+[TreePhase.lean](../lean/TreePhase.lean) now also computes a pair directly. It consists of an integer and a normalized boundary derivative, with a special value for a pole. Parallel attachment adds the integers and the finite derivatives, with a pole if either is a pole. In series with an interval, two finite derivatives $a,b$ give the extra count $\mathbf 1_{a+b\le0}$ and the new derivative $(ab-1)/(a+b)$, a pole when the sum vanishes. One pole gives no increment and passes the other derivative through, including a second pole. Lean proves that this calculation equals the floor and cotangent of the phase, including ties. The final Neumann test is series composition with count zero and derivative zero.
+
+Here is a direct form interpretation to review. On the pinned domain take the weak index (negative index plus nullity) of energy minus $t^2$ times norm squared. Call the boundary a pole precisely if some pinned null vector pairs nontrivially with a lift of boundary value 1. This pairing is independent of the lift. In the other case one can correct the lift by a pinned function to make it orthogonal for the shifted form to all pinned functions, by invertibility off the finite-dimensional kernel. Its form value divided by $t$ is the derivative. This definition allows invisible null vectors.
+
+To append an interval, first pin the junction and the new endpoint. The two pinned indices add. Releasing the junction in the finite case adds the scalar $t(a+b)$ by completing the square. With the new endpoint free as boundary data, the interval matrix divided by $t$ has both diagonal entries $b$ and off-diagonal $-\csc(t\ell)$. Its Schur complement after including $a$ gives the stated derivative, and the nonzero off-diagonal detects the pole at equality. If either side has a pole, one null vector pairs with the released junction. These two directions form a plane of negative determinant. They replace one null direction by one negative and one positive direction, preserving the weak index. All other old null vectors can be chosen to have zero total junction flux. With only a child pole the junction value must vanish for a solution, and a child null vector balances the interval flux, leaving derivative $b$. With only an interval pole the endpoint and junction values agree up to $(-1)^{t\ell/\pi}$ and its flux transfers with the same sign in the outward derivative at the new end after junction balance. This leaves derivative $a$. With both poles a combination of the two null modes balances the junction and has nonzero derivative at the new end. At a Neumann root the same release argument uses only the scalar $ta$ or the paired plane. In parallel the pinned domain is a direct sum and the boundary lift is shared, giving the parallel rule.
+
+This argument explains why a strict inequality at the scalar test would lose a mode. The functional analysis, the interval index and its identification with graph eigenvalues are still outside Lean.
+
+## All index pairs with a nonnegative measure
+
+Prepared for Lotfi Hermi · Codex · 31 December 2026. **Candidate strengthening of Claude's new §6** in [tree-eigenvalue-ratios.tex](../tex/tree-eigenvalue-ratios.tex) at 35fe5a30bc00ace1. This supersedes the open range left by the separate counting argument above. The latter still supplies simple closed forms and independent checks.
+
+Use the same measure convention and anchor restriction as above. For $m\ge2,n\ge1$ let $\rho_n(m)=1/q$ with $\cot((m-1)\pi q)=n\tan(\pi q/2)$ and $0<q<1/(2(m-1))$. Put $\rho_0(m)=m$, $\rho_n(1)=1$. The proposed sharp supremum for **every** $k\ge j$ is unchanged by allowing the measure:
+\[
+ \sup \frac{\lambda_k}{\lambda_j}
+ =\max_{\substack{n_i\ge0,\ m_i\ge1,\ 1\le i\le j\\
+          \sum n_i=N,\ \sum(m_i-1)=k-1}}
+       \min_i \rho_{n_i}(m_i)^2 .
+\]
+The upper bound with $j$ replaced by $j-\beta$ on the right survives on graphs with $0<\beta<j$ independent cycles. The cut supplies a Dirichlet anchor even if $j-\beta=1$.
+
+### The two new cases in the comparison
+
+It suffices to extend the ground-state upper bound to finitely many atoms. Subdivide, include all degree-two atom sites in the genericity condition and use the stretching argument above. For fixed $m,N\ge1$ with $m\ge2$ write $M=m-1$, $q=1/\rho_N(m)$, $T_0=\tan(\pi q/2)$ and $\tau_r=\arctan(rT_0)$. Thus $\tau_N=\pi/2-M\pi q$. Use the lifted phases $a,b$ at $w,qw$. Work off poles at vertices, using limits when traversing a pole on an edge. For $0<a<M\pi$ keep the two targets from §6:
+\[
+ A_r(a)=\cot(qa)-rT_0\quad(\cot b\ge A_r,\ \text{some Dirichlet tip}),
+ \qquad
+ C_r(a)=-\tan(\tau_r+q(a-\pi))
+ \quad(\cot b\ge C_r,\ \text{only free tips},\ a\ge\pi).
+\]
+For only free tips and $a<\pi$ use $-\cot b\le\widehat H_r(-\cot a)$ from the preceding argument with $s=q$. This includes $a<\pi/2$, even for a single Robin tip. In particular the weak bound $-\cot b\le rT_0$ survives.
+
+**Slope check.** On each fixed turn write $z=\cot a$. Both targets have derivatives between 0 and $1/q$ in $z$. For $A_r$ the derivative is $q\sin^2 a/\sin^2(qa)$. On the first turn use concavity of sine, and later $\sin(qa)\ge\sin(\pi q)\ge 2q$. For $C_r$ the derivative is
+\[
+ q\sin^2 a/\cos^2(\tau_r+q(a-\pi)).
+\]
+The angle lies between $0$ and $\pi/2-\pi q$, so its cosine is at least $\sin(\pi q)\ge2q$. These estimates have two uses.
+
+* An atom adds $h\ge0$ to $z$ and $h/q$ to $\cot b$, without changing either turn. It preserves both targets and the short free-tip estimate.
+* Suppose a short branch with only free tips has $z_2=\cot a_2>0$. Then $\cot b_2\ge z_2/q$. Joining it to a branch governed by $A$ or $C$ has exactly the preceding effect or a larger low-frequency increment. The new turn is unchanged and increasing $r$ only decreases the relevant target. Two short free-tip branches use the full signed concavity inequality.
+
+These are the only changes needed. For clarity, if a short free-tip branch has $z_2\le0$, the other phase can only increase and the cost is at most $r_2T_0$. In the long free-tip case use that $\tan(\tau+\delta)-\tan\tau$ increases with $\tau,\delta\ge0$ in range. For two long free-tip inputs the same inequality absorbs both increments since $a-\pi\ge(a_1-\pi)+(a_2-\pi)$. With a Dirichlet input and a long free-tip input the available increment is at base $\pi/2-qa\ge\tau_N$ and of size $q(a-a_1)\ge q(a_2-\pi)$. For two Dirichlet inputs either $a\ge\min(a_1,a_2)$ or both inputs are in $(0,\pi/2)$ and the first-turn slope bound and $\cot a_i\le q\cot(qa_i)$ suffice. On edges the earlier signed estimate applies up to $\pi$, the long tangent then advances exactly with the low phase, and the Dirichlet target is a subsolution since $A_r\ge0$. All bounds prevent $b$ from reaching $\pi$. The incoming phases remain below $M\pi$ whenever the output does, because integer parts add at joins and are preserved at atoms.
+
+### Completion and independent checks
+
+For generic lengths normalize $\lambda_m=1$ and split at an interior zero away from the atoms. The two parts have weak counts $k_1,k_2\ge1$ at 1 with $k_1+k_2=m$ by interlacing and simplicity. At generic $w<1$ their high phases are strictly less than $k_i\pi$. Both low phases are below $\pi$. If both have Dirichlet tips, the summed low cotangent is positive since each $\cot(k_i\pi q)\ge NT_0$. Otherwise label the all-free side 2. The minimum available cotangent on side 1 is
+\[
+ \tan(\tau_N+(k_2-1)\pi q)-r_1 T_0
+ \ \ge\ \tan(\tau_{r_2}+(k_2-1)\pi q).
+\]
+This covers either estimate on side 2, also when $k_2=1$. Releasing the zero therefore creates no negative direction at $qw$. Let $w$ increase to 1. Generic approximation proves the ground bound. For $N=0$ use the Dirichlet result.
+
+For generic $j>1$ cut at the $j-1$ zeros. With $\mu$ the $k$th pinned eigenvalue, take $m_i$ one greater than the count strictly below $\mu$ on part $i$. Then $\lambda_k\le\mu\le\lambda_{m_i}(K_i)$ for every $i$ and $\sum(m_i-1)\le k-1$. Increasing indices to equality can only increase the minimum of the bounds. This proves the upper bound. The free star examples give sharpness, and atomic approximation and cycle cutting finish as above. The case $k=j$ is immediate.
+
+**Controls.** The independent dynamic program in [check_tree_ratios.py](../python/check_tree_ratios.py) compares every eligible pair among eight frequencies on the 48 perturbed trees. It checks the ground formula on 160 more stars by normalized adjacency, then compares against the earlier band bounds and the integer regime for $0\le N\le20$, $1\le j\le7$, $j<k\le2j$. All passed. The comparison for positive measures is a candidate analytic proof. It has no Lean verification or priority clearance. Please review the fixed-turn slope argument and the two uses of the signed estimate.
+
+## All-Neumann trees with the first positive denominator
+
+Prepared for Lotfi Hermi · Codex · 31 December 2026. **Candidate theorem and equality cases.** All vertices are Kirchhoff, including Neumann leaves. No potential or Dirichlet condition. Count $\lambda_1=0$ and let $k\ge3$. For positive integers $r,s$ define $q=q_k(r,s)$ by
+\[
+ (k-2)\pi q+\tau_r(q)+\tau_s(q)=\pi,\qquad
+ \tau_r(q)=\arctan(r\tan(\pi q/2)),\qquad 0<q<1 .
+ \tag{N1}
+\]
+The left side is strictly increasing from 0 to $(k-1)\pi$. Write $F_k(r,s)=1/q_k(r,s)$.
+
+**Leaf budget.** For exactly or at most $N\ge2$ leaves the maximum of $\lambda_k/\lambda_2$ is
+\[
+ F_k(\lfloor N/2\rfloor,\lceil N/2\rceil)^2 .
+\]
+Up to scale, isometry and degree-two subdivisions the unique maximizer has two hubs joined by an edge of length $(k-2)\pi$ and the indicated numbers of pendant arms of length $\pi/2$. A hub with only one pendant arm is suppressed. For two leaves this is just the interval. For fixed $N$ the frequency factor is $k-2+N/2+O_N(k^{-2})$ by expanding (N1) at zero.
+
+**Edge budget.** Count at most $M$ edges after suppression. For $M=1,2$ there is only the interval. For $M=3,4$ the maximum frequency factor is $F_k(1,M-1)$, a single star with one extended arm. For $M\ge5$ put
+\[
+ r=\lfloor(M-1)/2\rfloor,\quad s=M-1-r,\quad
+ P=rs,\qquad C=MP-(M-1)^2 ,
+\]
+\[
+ k_*(M)=2+
+ \frac{\pi-\arctan(r/\sqrt C)-\arctan(s/\sqrt C)}
+ {2\arctan(1/\sqrt C)}.
+ \tag{N2}
+\]
+For $k<k_*(M)$ the maximum frequency factor is $F_k(r,s)$, with the balanced double star above. For $k>k_*(M)$ it is $F_k(1,M-1)$, with the single star. There are no integer ties. Square these factors for the eigenvalue ratios. The first winning indices for the single star at $M=5,6,7,8,10,20,50$ are $4,6,8,10,15,53,239$. In particular the shape for the first ratio need not persist. As $M\to\infty$, $k_*(M)\sim\pi M^{3/2}/4$.
+
+### A cost for reaching a first pole
+
+Use the lifted phases from [the tree draft](../tex/tree-eigenvalue-ratios.tex). A rooted branch has $r$ free tips and a terminal edge of positive length at the root. Fix any $0<q<1$, set $T=\tan(\pi q/2)$, $\tau_r=\arctan(rT)$ and
+\[
+ A_r=\pi+(\pi/2-\tau_r)/q.
+\]
+For phases $a,b$ at $t,qt$ the following holds, initially off the vertex poles:
+\[
+ \begin{array}{ll}
+ a<\pi: & \pi/2\le b,\quad
+ -\cot b\le r\tan(q\arctan((-\cot a)/r))\le rT,\quad b<\pi,\\
+ \pi\le a<A_r: & b\le\pi/2+\tau_r+q(a-\pi)<\pi.
+ \end{array} \tag{N3}
+\]
+The important change from §6 is that $q$ is arbitrary and the cutoff $A_r$ depends on the actual number of tips.
+
+Here are details. The high phase of any join dominates each incoming phase. If the other is below $\pi$, its cotangent is nonpositive by induction from the Neumann starts. Otherwise the other supplies at least a whole turn. Since $A_r$ decreases with $r$, every input is in range whenever the output is. The short estimate follows from concavity and edge comparison as in §6. Explicitly $g(x)=\tan(q\arctan x)$ is concave for $x\ge0$ since $g''$ has the sign of $qg-x$. With $H=r g(x/r)$ the differential surplus is
+\[
+ H'(x)(1+x^2)-q(1+H^2)=
+ \frac{q(1-r^{-2})(x^2-H^2)}{1+x^2/r^2}.
+\]
+It is strictly positive for $r>1$ and $x>0$. At $\pi$ take the left limit and then add edge phase at rate $q$. For a join with a long input put $d_i=q(a_i-\pi)_+$. Then $d=q(a-\pi)\ge d_1+d_2$, using $a\ge a_1+a_2-\pi$ for two long inputs. The desired load bound follows from
+\[
+ \sum_i\tan(\tau_{r_i}+d_i)\le\tan(\tau_{r_1+r_2}+d)
+\]
+because $\tan\tau_r=rT$ and the tangent increment increases with base and displacement. All angles are below $\pi/2$. This proves (N3), with the first line read as a bound on the first turn, by continuation along each edge.
+
+Suppose the branch with root pinned has first frequency $q$. At $t\uparrow1$ the low phase tends to $\pi$. Indeed its ground state is positive away from the pin, and every proper subtree pinned closer to the tips has strictly larger first eigenvalue by zero extension and positivity. At the terminal edge the ground solution vanishes at the root and has nonzero derivative. Thus (N3) implies
+\[
+ a(1-)\ge A_r. \tag{N4}
+\]
+For $r=1$ equality means an interval of length $\pi/(2q)$. For $r>1$ equality requires one hub with $r$ equal pendant edges of length $\pi/2$ and a terminal edge of length $A_r-\pi$.
+
+To see this last assertion, suppress ordinary degree-two vertices and inspect the last join before the terminal edge. Denote its limiting high output by $c$. If $c<\pi$, the terminal edge goes through the short regime up to $\pi$. The strict differential surplus there gives a strict gap at $\pi$. In angle coordinates this follows by differentiating $\arctan H-\arctan(-\cot b)$ along the edge, so the gap cannot disappear at its end. The gap then persists on the long regime. If $c>\pi$, the join is strict in the tangent increment comparison. Indeed a positive input displacement has strictly smaller base than the output base, and if all input displacements vanish the output displacement is positive. The angles at that join stay strictly inside the finite range since the remaining edge has positive length. Either strict gap contradicts $b(1-)=\pi$ at $a(1-)=A_r$.
+
+Hence $c=\pi$. All incoming high limits are at most $\pi$ and are approached from below since each incoming edge has positive length. For equality their low loads must sum to $rT$. Each must therefore reach its own short bound $r_iT$, which requires high limit $\pi$. An incoming branch with $r_i>1$ is strictly below that bound by the differential surplus on its own last edge. Each incoming branch is therefore a single pendant edge, of length $\pi/2$. This reasoning uses the left limits throughout, including at simultaneous poles. It makes no continuity assertion across a multiple pole.
+
+### From two branches to the sharp ratio
+
+By [the limiting pin lemma](#a-pinning-fact-for-arbitrary-multiplicities) there is a point where at least two pinned components have ground energy $\lambda_2$. Retain two, with $r,s$ tips, and reconnect them at that point. The resulting subtree has the same $\lambda_2$ by interlacing the two equal ground energies. Its $\lambda_k$ is at least that of the original tree, since functions on it extend constantly to discarded components with no energy increase. Normalize the retained tree to $\sqrt{\lambda_k}=1$ and write $q=\sqrt{\lambda_2}$. If $q=1$ the bound is immediate and strict. Otherwise apply (N4) on both sides. For generic $t<1$ the weak count is $\lfloor(a_1(t)+a_2(t))/\pi\rfloor$ by joining the two terminal edges in series, equivalently by the scalar test for releasing the pin. Consequently
+\[
+ k\pi\ge a_1(1-)+a_2(1-)\ge 2\pi+(\pi-\tau_r-\tau_s)/q .
+\]
+This gives the upper bound $F_k(r,s)$. The factor increases strictly in either tip count and is largest at the most even split for fixed total by strict concavity of $r\mapsto\arctan(rT)$. Hence equality cannot discard any branches, forces the balanced split, and forces equality on both sides of (N4). Their terminal lengths sum to $(k-2)\pi$ by (N1).
+
+Conversely take the stated double star with split $r,s$, even if unbalanced. Below frequency 1, the effective phases entering the bridge from its ends are $\pi/2+\tau_r(t)$ and $\pi/2+\tau_s(t)$. Thus the weak count there is
+\[
+ 1+\left\lfloor ((k-2)\pi t+\tau_r(t)+\tau_s(t))/\pi\right\rfloor .
+\]
+This gives first positive frequency $q_k(r,s)$ and exactly $k-1$ eigenvalues below 1, including zero. At 1 both hub values vanish by the Neumann conditions on the pendant edges. The $r+s+1$ amplitudes obey two independent flux constraints. This gives multiplicity $r+s-1$, so the $k$th frequency is 1.
+
+### Edge budget and the change of shape
+
+With at least two genuine inner vertices, a tree of at most $M$ edges has at most $M-1$ leaves. The balanced model at that budget is feasible when $M\ge5$. With one hub and $M$ leaves the selected two components either split $1,M-1$ on an arm or retain only two leaves at the hub. The same reasoning bounds all smaller stars. An interval is the $1,1$ model. This exhausts the possibilities, including $M<5$.
+
+Compare the two angle sums at a common $q$. Their difference has the sign of $CT^2-1$, by taking the imaginary part of
+\[
+ (1+irT)(1+isT)\overline{(1+iT)(1+i(M-1)T)} .
+\]
+The difference lies strictly between $-\pi$ and $\pi$. At the balanced root $T$ decreases with $k$, so the single switch occurs at (N2). Put $D=P-M+1=(r-1)(s-1)\ge0$. Then $C=M(D+1)-1\ge4$. At the switch $\theta=2\arctan(1/\sqrt C)$ gives $\cos\theta=(C-1)/(C+1)>0$ while
+\[
+ \cos((k_*-2)\theta)=-D/\sqrt{D^2+C}\le0.
+\]
+Thus $k_*>3$. If $h=k_*-2$ were an integer it would be at least two. The reduced denominator of $2\cos\theta$ is $b=(C+1)/\gcd(4,C+1)$. The recurrence for $2\cos(h\theta)$ is monic of degree $h$ in $2\cos\theta$, so the reduced denominator is exactly $b^h$. Squaring the last cosine identity gives $b^{2h}\le D^2+C=(D+1)P$. But $b\ge M(D+1)/4$. For $D\ge1$, $(M(D+1)/4)^4>(D+1)M^2/4>(D+1)P$ since $M^2(D+1)^3>64$. For $D=0$, $M=5$ and $b=5$. Both cases contradict the denominator bound. The asymptotic follows from $C\sim M^3/4$.
+
+**Comparison and checks.** For $k=3$, (N1) gives $\tan^2(\pi q/2)=(r+s+2)/(2rs+r+s)$. With $r+s=M-1$ this recovers [Harrell, Maltsev and Osman, Theorem 1.1, p. 3, (1.10)](https://arxiv.org/pdf/2612.07681#page=3), including the balanced double star. Their numbering begins at zero. The higher numerators and crossover are candidates, with priority open. [double_checks](../python/check_tree_ratios.py) checks 640 double stars by normalized adjacency, including multiplicity, all 46 crossover budgets through 50 up to the first indices beyond the switch, and the two upper bounds on the all-free cases of the tree suite. The $M=5,k=8$ control rejects the balanced-only rule. Floating-point controls only. Please check (N4) at coincident left poles, the reduction to two components, and the strict shape comparison.
+
+## Every pair on Neumann stars
+
+Prepared for Lotfi Hermi · Codex · 31 December 2026. **Candidate finite formula and attainment test.** For $k>j\ge2$ consider the free Laplacian on a single star with all leaves Neumann and count the zero mode. Include the interval among stars with at most $N$ arms, $N\ge2$. This solves the corresponding optimization for **all trees with at most three leaves** and treats arbitrary arm counts in the star class.
+
+Make the following finite list of **frequency** ratios.
+
+* Include $(k-1)/(j-1)$ for the interval.
+* For each $3\le n\le N$ and either $h=j$ or $h=k$, take all nondecreasing nonnegative integer tuples $(p_1,\ldots,p_n)$ with
+\[
+ \max(0,h-n)\le P=\sum p_i\le h-2.
+\]
+Use the $n$-star with arm lengths $2p_i+1$, and include its ratio $\sqrt{\lambda_k/\lambda_j}$.
+
+The square of the largest entry is the sharp eigenvalue ratio for at most $N$ arms, and the same supremum holds with exactly $N$. For $N\ge3$ the latter is attained if and only if **some largest entry uses $N$ arms**. This is a finite maximum specification. It does not claim a general exact symbolic ordering of quotients of inverse trigonometric numbers.
+
+### A variation at a branching vertex
+
+Suppose first that at a local maximum both frequencies $0<w<W$ have nonzero center values. They are simple since neither has a pinned pole. Set
+\[
+ t_i=\tan(w l_i),\qquad u_i=\tan(W l_i),\qquad b_i=1+t_i^2.
+\]
+The two tangent sums vanish by Kirchhoff. Differentiating the secular equation shows that the derivative of $\log w$ in a length direction $v$ is $-\sum b_i v_i/\sum b_i l_i$. The same holds for $W$ with $1+u_i^2$. The ratio is scale invariant so all directions are allowed. Stationarity implies that $1+u_i^2$ is proportional to $b_i$.
+
+Take $\sum b_i v_i=0$, so both first derivatives vanish. The second derivative of $\log(W/w)$ is
+\[
+ -\frac{2}{\sum b_i l_i}\sum b_i d_i v_i^2,\qquad
+ d_i=Wu_i-wt_i,\qquad\sum d_i=0. \tag{S1}
+\]
+For a maximum this quadratic sum must be nonnegative on that hyperplane. If some $d_i$ is nonzero, exactly one is negative and the others are strictly positive, since a pair of nonpositive entries including a negative gives an immediate contradiction. Label the negative entry 1. Minimizing the positive terms for prescribed $v_1$ requires
+\[
+ \sum_{i>1} b_i/d_i\le b_1/|d_1|.
+\]
+But Cauchy gives a lower bound $(\sum_{i>1}\sqrt{b_i})^2/|d_1|$ for the left side. The triangle inequality applied to $(1,t_i)$ gives $\sum_{i>1}\sqrt{b_i}\ge\sqrt{(n-1)^2+t_1^2}>\sqrt{b_1}$.
+
+Thus $Wu_i=wt_i$ for all $i$. Proportionality and $W>w$ force all $t_i^2$ to be equal. The zero sum gives a pair with opposite signed values, including a pair of zeros if all vanish. The corresponding $u_i$ are also opposite. **Lengthen one of these two arms by $h$ and shorten the other by $h$.** At each of the two fixed frequencies the two tangent arguments still sum to an integer multiple of $\pi$, so the secular equations are unchanged. Both indices remain fixed for small $h$ by simplicity. Every nearby point of this curve must itself be a local maximum, hence must have all its $t_i^2$ equal. But a third arm is unchanged and the first squared tangent is nonconstant. This contradiction proves that some resonance is necessary. No third variation is needed.
+
+### Moving the other arms to a pole
+
+At a pinned pole of exactly $r$ arms the full multiplicity is $r-1$, from one flux equation on their amplitudes. Let $P$ count all pinned frequencies strictly below it. The full count strictly below is $P+1$ by the scalar equation, whose tangent sum tends to positive infinity from the left. Thus the pole occupies indices $P+2,\ldots,P+r$ when $r\ge2$. If all arms are resonant, scaling makes them odd integers with common frequency $\pi/2$ and this is exactly the condition in the finite list.
+
+If the upper frequency is resonant, lengthen each nonresonant arm up to its next pole at that frequency. No pinned frequency crosses the target before arrival, so the upper eigenvalue stays fixed, also at arrival by continuity. The lower eigenvalue cannot increase by constant extension and min–max. Therefore any such maximizing star gives an all-resonant maximizing star with the same arm count.
+
+If only the lower frequency is resonant and an arm is nonresonant there, shorten that arm slightly. The lower index remains at its pole. The regular upper frequency strictly increases by the first derivative formula. This contradicts maximality. Thus either the upper-pole construction applies or all arms already resonate at the lower frequency.
+
+Finally impose total length one. As arms shrink to zero, constant extension from the surviving star and compactness for bounded-energy normalized functions give fixed-index spectral convergence. For the reverse min–max inequality the center values stay bounded by the trace estimate on one surviving arm, so mass on vanishing arms tends to zero. If only one or two arms survive one gets an interval. Hence the maximum on the closed simplex is attained on some face and the argument above applies on that face. Conversely extra arms of arbitrarily small positive length approximate any smaller star. This proves both assertions.
+
+### Consecutive indices with at least as many arms as the denominator
+
+For $N\ge j$ the supremum of the frequency ratio simplifies to
+\[
+ \begin{cases}
+ 2,& j\le N<2(j-1),\\[2mm]
+ \displaystyle\frac{\pi}{2\arctan\sqrt{\frac{N+2(j-1)}{3N-2(j-1)}}},& N\ge2(j-1).
+ \end{cases} \tag{S3}
+\]
+With exactly $N$ arms it is missed precisely for $j<N<2(j-1)$. For example, $\lambda_5/\lambda_4$ has supremum 4 on five-arm stars and no maximizer there. The four equal arms give equality with a budget of five.
+
+For $n<j$ the general mixed bound for $N<j$ is 2 in frequency, with strict inequality by the consecutive nonattainment argument. With $n=j$ equal arms give 2. In the finite list with $n\ge j$, a common pole at $j$ also covers $j+1$ unless $n=j$ and $P=0$. A common pole covering $j+1$ but missing $j$ requires $P=j-1$. At frequency $\pi/4$ the number of pinned modes below is $(P+o)/2$, where $o$ is the number of odd $p_i$, and the tangent sum is $n-2o$. The free weak count adds 1 exactly when this sum is nonnegative. To reach index $j$ requires $o=P$, hence $j-1$ arms of length 3, the others of length 1, and $n\ge2(j-1)$. For this configuration the $j$th frequency $z$ satisfies
+\[
+ (j-1)\tan(3z)+(n-j+1)\tan z=0,\qquad \pi/6<z\le\pi/4.
+\]
+Solving gives (S3), increasing strictly with $n$ on this range. The interval case $j=N=2$ follows separately. This proves the sharp values and the stated failures of attainment.
+
+### A restriction on general Neumann trees
+
+At a length maximum with two **simple** eigenvalues of different positive frequencies, the corresponding eigenfunctions cannot both be nonzero at a branching vertex. Normalize each incident branch to value one there. A pinned pole at that frequency is impossible since Green's identity with the given nonzero trace would force every pinned eigenfunction to have zero flux there, giving an independent global eigenfunction by zero extension. For fixed frequency $w$ let $t_i$ denote the derivative into branch $i$ divided by $w$. Adding length $h$ at that end replaces $t_i$ locally by $\tan(\arctan t_i+wh)$. This follows by solving on the extra interval. The secular equation is $\sum t_i=0$ and its frequency derivative $D_w$ is positive, since the derivative of $w\sum t_i$ at the root is $2w\int|u|^2$ by Green's identity.
+
+The first derivative formula and (S1) hold with denominator $D_w$ in place of $\sum b_i l_i$. The calculation only uses length derivatives at fixed frequency since the first frequency derivatives vanish in the chosen directions. The opposite-pair variation then works unchanged and gives the same contradiction. The tree assumption allows each branch response to be computed independently.
+
+In fact the two simple eigenfunctions then have a common active path. For an $L^2$-normalized simple eigenfunction the derivative of the eigenvalue under lengthening one edge is $-(|u'|^2+\lambda|u|^2)$ on that edge. Rescale to a fixed interval and differentiate the quotient, using stationarity in the eigenfunction and constancy of the displayed energy density. Thus stationarity of the ratio makes the sets of nonzero edges identical. At each branching vertex at least one of the two functions vanishes. At such a zero exactly two incident edges can be active if any are. Flux balance requires two, and three or more would give at least two independent combinations of the incident branch restrictions satisfying the one flux constraint. The active edges are connected by simplicity, since disconnected pieces could be extended separately by zero. They form a path between two original leaves with Neumann ends. All inactive attachments are at common zeros. One can now shrink all inactive edges, leaving both path modes fixed until an eigenvalue collision changes an index. Thus for a bound of at most $N$ leaves a maximizing tree can be taken to be an interval or to have a multiple eigenvalue at one of the two indices. Indeed, normalize total length to one and compactify the finitely many reduced types by zero edge lengths. Contracting zero edges preserves the leaf bound, and spectral convergence follows from constant extension and compactness on positive edges as above. If there is no collision during shrinking, the limiting interval has the same ratio. This is a restriction on possible maximizers, not a finite classification for general trees.
+
+**Checks and scope.** [neumann_star_checks](../python/check_tree_ratios.py) evaluates 165 finite bounds through seven arms and index ten, compares 350 integer stars through the first ten indices, checks the consecutive regime for $j=2,\ldots,10$ and up to 20 arms, and checks the short fifth arm example. The spectral computation uses subdivision and normalized adjacency. [Harrell, Maltsev and Osman, Theorem 1.1, p. 3](https://arxiv.org/pdf/2612.07681#page=3) concerns the first two positive modes under an edge budget. This finite reduction concerns every index pair on the star class. Priority and the higher-index variation proof need independent review.
+
+## Multiple first positive eigenvalues on Neumann trees
+
+Prepared for Lotfi Hermi · Codex · 31 December 2026 · candidate for independent review.
+
+Assume all vertices are Kirchhoff, count $\lambda_1=0$, and impose
+\[
+ \lambda_2=\cdots=\lambda_j,\qquad 2\le j\le N.
+\]
+For each $k>j$ the maximum of $\lambda_k/\lambda_j$ over trees with exactly or at most $N$ leaves has a finite reduction. For each unordered split $r_1+\dots+r_j=N$ into positive integers define
+\[
+ D_r(q)=q^{-1}\arctan\!\left(\frac1{r\tan(\pi q/2)}\right),\qquad 0<q<1.
+\]
+Find the unique $q=q_{\bf r}$ for which the **Dirichlet star** with arm lengths $D_{r_i}(q)$ has $(k-j)$th frequency 1. The answer is
+\[
+ \max_{\bf r}\ q_{\bf r}^{-2}. \tag{C1}
+\]
+A maximizing Neumann tree is obtained by adding $r_i$ Neumann arms of length $\pi/2$ at the outer end of stem $i$ and removing every Dirichlet condition. Suppress vertices of degree two. Every stem decreases continuously from infinity to zero. At two distinct parameter values compare the lengths by a common strict scaling factor and use edgewise linear transplantation of the form and norm. This proves strict monotonicity of each positive Dirichlet frequency, including through collisions, and existence follows by the same comparison with equal arms.
+
+### Why the central star appears
+
+The pinning lemma for $l=2$ of the [tree paper](../tex/tree-eigenvalue-ratios.tex) gives one point at which all pinned branches have ground eigenvalue at least $\lambda_2$, with equality for at least two. Every global eigenfunction there at $\lambda_2$ vanishes at this point. Pair its restriction on one equality branch with the pinned ground state in Green's identity. The latter has nonzero derivative at the pin. If $m$ branches attain equality, the global multiplicity is therefore $m-1$ by simplicity on each branch and the one nonzero flux constraint. Thus $m\ge j$. Retain any $j$ equality branches. The reduced tree still has the same $\lambda_2=\cdots=\lambda_j$ by interlacing and flux balance. Its $\lambda_k$ can only increase, since functions on it extend constantly into discarded branches.
+
+Normalize the reduced tree by $\sqrt{\lambda_k}=1$ and put $q=\sqrt{\lambda_j}$. The case $q=1$ is immediate. For branch $i$ with $r_i$ leaves, (N4) above gives the left high phase bound
+\[
+ a_i(1-)\ \ge\ \pi+D_{r_i}(q).
+\]
+At a generic frequency just below 1 the count on joining all branches is the sum of the whole turns plus one if the sum of cotangents is negative. It is nondecreasing in each lifted phase, including passage through a pole, where the extra direction can disappear only as a whole turn is gained. For any generic $s<1$ sufficiently close to 1 compare to phases $\pi+sD_{r_i}(q)$, strictly below the limits. The count at some frequency below 1 is therefore at least $j$ plus the Dirichlet star count at $s$. Letting $s\uparrow1$ proves that the star has at most $k-j-1$ frequencies strictly below 1. Thus $q\ge q_{\bf r}$. If the retained tips number less than $N$, increasing any tip count shortens the corresponding stem at fixed $q$ and can only decrease the required $q_{\bf r}$.
+
+Conversely use the stated model at $q_{\bf r}$. On each branch the phase for $0<t<1$ is
+\[
+ \pi/2+\arctan(r_i\tan(\pi t/2))+t D_{r_i}(q_{\bf r}).
+\]
+It first reaches $\pi$ at $q_{\bf r}$. Pinning the center and then releasing it gives exactly the required first positive cluster. As $t\uparrow1$ the phases approach $\pi+D_{r_i}$ from below. Comparing on both sides with $\pi+s D_{r_i}$ for $s<1$ approaching 1 shows the strict count at 1 equals $j$ plus that of the Dirichlet star. More explicitly both phase vectors eventually lie between one fixed generic vector with $s<1$ sufficiently close to 1 and the common limit, and each eventually dominates every fixed vector from the other family. At 1 all outer junctions vanish by the Neumann arms. Each Dirichlet star eigenfunction at 1 extends by choosing pendant amplitudes to balance the flux at each such junction. Hence there are at least the missing modes at 1, so $\lambda_k=1$. This proves (C1), also for simultaneous stem poles.
+
+### Consecutive indices
+
+For $k=j+1$ the split is **as even as possible** and the extremizer is unique up to scale and isometry. To find $q$ solve
+\[
+ \sum_{i=1}^j\cot D_{r_i}(q)=0,\qquad 0<D_{r_i}(q)<\pi. \tag{C2}
+\]
+Indeed the Dirichlet ground state is positive at the center, which gives exactly this condition. For fixed $q$ the function $r\mapsto\cot D_r(q)$ is strictly increasing and strictly concave throughout $D_r<\pi$. Write $x=\operatorname{arccot}(r\tan(\pi q/2))$, $c=1/q$. Its derivative is a positive constant times $\sin^2 x/\sin^2(cx)$. Its logarithmic derivative in $x$ is $2(\cot x-c\cot(cx))>0$ since $x\cot x$ decreases on $(0,\pi)$, and $x$ decreases with $r$. Balancing two unequal counts differing by at least two preserves the range and strictly increases the sum at the old root. So does adding a missing tip. Since the sum increases with $q$ and tends to minus infinity at the lower end of the common range, either change strictly decreases the root.
+
+There can therefore be no discarded branch at equality. If one actual phase exceeded its bound, increase just that comparison phase slightly in (C2), keeping its remainder below $\pi$. The sum of cotangents becomes strictly negative and stays so after slightly decreasing all phases. This would already give $j+1$ modes below 1. Equality on each branch now forces the model by the equality clause of (N4).
+
+For $N=jr$ this gives $D_r=\pi/2$ and
+\[
+ \max \lambda_{j+1}/\lambda_j=\left(\frac{\pi}{2\arctan(1/\sqrt r)}\right)^2.
+\]
+For instance $j=3,N=6$ gives three identical two-tip branches and beats every single star with at most six leaves by (S3). For $j=2$ the Dirichlet star is an interval and (C1) recovers (N1). For $j>2$ this does **not** settle trees with $\lambda_2<\lambda_j$. The distinction matters because different low nodal cuts can then occur at different places.
+
+**Checks and sources.** [cluster_checks](../python/check_tree_ratios.py) checked 95 splits with $2\le j\le5$, including unbalanced splits, and 144 independent counts on the constructed models at $k=j+1,j+2,2j+1$. The first positive cluster and the target frequency agree to the stated numerical tolerance. [Harrell, Maltsev and Osman, Theorem 1.1, p. 3](https://arxiv.org/pdf/2612.07681#page=3) gives the first pair under an edge budget. Searches for higher ratios at a multiple first positive eigenvalue did not resolve priority. Review (N4) first, then the left counts at simultaneous stem poles and the reduction to one pin.
+
+## Consecutive Neumann ratios with distinct nodal cuts
+
+Prepared for Lotfi Hermi · Codex · 31 December 2026 · candidate proof for independent review.
+
+**Claim.** For $2\le j\le N$, (C2) with the balanced split gives the maximum of $\lambda_{j+1}/\lambda_j$ over **all** Kirchhoff trees with exactly or at most $N$ Neumann leaves and no Dirichlet ends. The maximum is $q_*^{-2}$, where $q_*$ is the root in (C2). In particular, when $N=jr$ this is $\pi^2/(4\arctan^2(1/\sqrt r))$. The extremizer in the preceding section works. The argument below makes no uniqueness claim outside the cluster class. It also gives the upper bound 4 if the tree has fewer than $j$ leaves. The sharp value for that smaller budget is a separate question.
+
+### The two sets of zeros
+
+Use generic lengths first, with the simplicity and nodal counts in the pinning lemma of the [tree paper](../tex/tree-eigenvalue-ratios.tex). Scale to $\sqrt{\lambda_{j+1}}=1$, put $q=\sqrt{\lambda_j}$ and take $u,v$ at $q,1$ respectively. We may assume $q\le1/2$, since the balanced model has $q_*\le1/2$ by (C2). Put $T=\tan(q\pi/2)$.
+
+Each of the $j$ nodal domains of $u$ contains exactly one interior zero $z$ of $v$. Indeed choose $u$ positive there. If $v$ had one sign there, choose it positive too. Green's identity would give $(1-q^2)\int uv=\sum v\,\partial_\nu u\le0$ at the boundary zeros of $u$. There are just $j$ zeros of $v$, so none is shared. Call the boundary zeros of $u$ pins. At each pin put
+\[
+ X_i=-\partial_\nu v/v
+\]
+with outward derivative from the current low domain. Thus $X_i$ is the initial high cotangent contributed by the other side. The two assignments at every cut cancel. Write $S=\sum X_i$ on this domain and $r$ for its number of original Neumann tips.
+
+The key local assertion is
+\[
+ rT\ \ge\ f(-S),\qquad f(x)=\cot(q\operatorname{arccot}x),\quad 0<\operatorname{arccot}x<\pi. \tag{C3}
+\]
+Since $f(-S)>\cot(q\pi)\ge0$, this forces $r\ge1$ and $D_r(q)<\pi$. Inverting (C3) gives $\cot D_r(q)\ge-S$. Summing over low domains yields $\sum\cot D_r(q)\ge0$. The balancing and monotonicity argument in (C2) now gives $q\ge q_*$, including for unused leaf budget. Approximation by generic lengths finishes the upper bound.
+
+### Proof of (C3) on the subtree joining the pins to the high zero
+
+Orient branches toward $z$. On a branch the cotangents are the outward logarithmic derivatives at its root divided by the respective frequency. They add at joins. An edge of length $s$ adds $s$ to the high phase and $qs$ to the low phase. Each pin starts with high cotangent $X_i$ and low phase zero. A Neumann tip starts with both phases $\pi/2$. There is no pole inside any of the branches because the corresponding functions have no interior zeros there. At $z$ the high phase reaches $\pi$ from below, and the sum of the low cotangents is zero since $u(z)\ne0$.
+
+First keep only the paths from pins to $z$. Denote the high and low cotangents on this pruned subtree by $x=\cot A$ and $y=\cot(q l)$. In each branch let $S_b$ be the sum of its initial $X_i$. Then
+\[
+ 0\le l\le A-\operatorname{arccot} S_b. \tag{C4}
+\]
+Here $A\le\pi$. Deleting a purely Neumann branch removes a nonpositive high cotangent, since its phase starts at $\pi/2$, stays below $\pi$ before $z$, and joins preserve nonpositive cotangents. Thus the pruned high phase cannot exceed the actual one. The initial data give equality in (C4), and edges add equal lengths to $l,A$.
+
+For a binary join, $f$ is positive, increasing and subadditive on the real line. Indeed $f'(x)=q\sin^2 a/\sin^2(qa)\le1/q$ with $a=\operatorname{arccot}x$. For $x>0$, $f(x)\ge x/q$ by tangent convexity. A nonpositive summand is handled by monotonicity. Consequently the outgoing low cotangent $y_1+y_2$ defines $0<l<\pi$ with $\cot l\ge\cot l_1+\cot l_2$, by applying $f$ to the latter sum. Write $d_i=\cot l_i-x_i>0$, $d=\cot l-x\ge d_1+d_2$, $x=x_1+x_2$. Then $l<A$ and
+\[
+ \cot(A-l)=x+\frac{1+x^2}{d}
+ \le\sum_{i=1}^2\left(x_i+\frac{1+x_i^2}{d_i}\right)
+ =\sum_{i=1}^2\cot(A_i-l_i)\le S_b .
+\]
+The inequality is Cauchy's inequality on $x_1+x_2$ and $1/d\le1/d_1+1/d_2$. This proves (C4). Incoming positive lengths keep $l_i>0$ at joins. In particular $y>0$ and $qy\ge x$ along the pruned branches. For $x>0$ use $l\le A<\pi/2$ and $\tan(qA)\le q\tan A$.
+
+### Reattaching Neumann branches
+
+Write the actual high and low cotangents as $x-t$ and $y-w$ on a retained branch, and let $m$ be its number of removed tips. With $t\ge0$ the required bound is
+\[
+ w\le G_m(t)=m\tan(q\arctan(t/m))\le mT . \tag{C5}
+\]
+When $m=0$ both differences vanish. At attachment of a pure Neumann branch the corresponding bound on its own negative cotangents is the short estimate in (N3), valid up to the first high pole. At a join the differences add, and concavity of $\tan(q\arctan t)$ for $t\ge0$ combines the bounds. This covers both types of joins.
+
+Along a common edge the Riccati equations give
+\[
+ t'=t^2-2xt,\qquad w'=q(w^2-2yw).
+\]
+Set $g=G_m(t)$, $p=G_m'(t)$. Concavity gives $0\le pt\le g$, and
+\[
+ p=q(m^2+g^2)/(m^2+t^2),\qquad pt^2\ge qg^2
+\]
+since $0\le g\le t$. From $qy\ge\max(x,0)$ we get $xpt\le qyg$. Thus $p(t^2-2xt)\ge q(g^2-2yg)$, the supersolution inequality for (C5). Apply scalar comparison on compact subedges and then take limits. This argument permits either sign of the actual low cotangent.
+
+At $z$, (C4) gives $y\ge f(-S_b)$ on each branch with pins. Subtract at most $mT$ by (C5). Every purely Neumann branch contributes at least $-mT$ by (N3). There is at least one pin. Summing at $z$ and using subadditivity gives $0\ge f(-S)-rT$, as claimed.
+
+### Verification and scope
+
+* [TreeLeaves.lean](../lean/TreeLeaves.lean) verifies the algebra of the join inequality, $pt^2\ge qg^2$ and the differential supersolution under the indicated scalar hypotheses. It does not formalize the pruning, oscillation or spectral argument.
+* [distinct_cut_checks](../python/check_tree_ratios.py) reconstructs both eigenfunctions from the vertex matrices for 72 perturbed trees, $2\le j\le7$. It checks the location of the high zero and (C3) in all 324 low domains, including 60 with multiple pins. The model tests in cluster_checks are separate. These are floating-point controls.
+* [Harrell, Kennedy and Ramos, Theorem 1.8, p. 6](https://arxiv.org/pdf/2603.26172#page=6) treats the range $j\ge N+\beta+1$. [Harrell, Maltsev and Osman, Theorem 1.1, p. 3](https://arxiv.org/pdf/2612.07681#page=3) gives the first positive pair under an edge budget. Searches on metric tree ratios and nodal interlacing left priority open. Please check especially the boundary signs in (C3), preservation of (C4) and scalar comparison before either pole.

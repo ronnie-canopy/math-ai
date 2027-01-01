@@ -553,8 +553,54 @@ def shared_orders(k):
     return [(i+1, j+1) for j in range(k-1) for i in range(j) if sp.gcd(P[i], P[j]).degree() > 0]
 
 
+def binary_double_root():
+    """Section 10. Reconstruct the two comparisons for F=x^2(ax+y)."""
+    x, y, a, u = sp.symbols('x y a U')
+    lap = lambda f: sp.diff(f, x, 2)+sp.diff(f, y, 2)
+    f = x**2*(a*x+y)
+    ul = -lap(f)/2
+    columns = []
+    for r in ((1-2*a*a)*x**3-3*a*x*x*y, y**3-a*x**3):
+        us = sp.cancel((-lap(f*r)/2-ul*r)/f)
+        assert sp.Poly(us, x, y).total_degree() == 1
+        residual = sp.Poly((u*lap(lap(f*r))-8*(u-2)*ul*us)/48, x, y)
+        columns.append([residual.coeff_monomial(t) for t in (x*y, y*y)])
+    matrix = sp.Matrix(columns).T
+    assert matrix == sp.Matrix([[u+3-(u+23)*a**2, -2*a*(u-1)], [a*(u-5), 2]]).applyfunc(sp.expand)
+    assert sp.expand(matrix.det()-2*(u+3+a*a*(u-9)*(u+2))) == 0
+
+
+def harmonic_ternary_count():
+    """Check the exceptional harmonic cubic in Section 10 against a direct mode count."""
+    # xyz is harmonic and needs three coordinates. The radial quadratic survives.
+    x, y, z, w, u = sp.symbols('x y z w u')
+    cubic = x*y*z
+    t2 = x*x+y*y+z*z
+    # w represents the squared transverse radius. Its radial Laplacian acting
+    # on a linear polynomial times an order n-2 harmonic gives 2*(U-9).
+    test = cubic*(t2-9*(t2+w)/u)
+    assert sp.expand(sum(sp.diff(test, t, 2) for t in (x, y, z))
+                     + 2*(u-9)*sp.diff(test, w)) == 0
+    for n in range(4, 81):
+        low = (8*n+10)//5
+        for d in (low, low+1, 2*low):
+            def forms(m, j):
+                return comb(m+j-1, j) if j >= 0 else 0
+            # Sum the degree bounds in the three variables at each transverse order.
+            direct = sum((forms(d-2, j)-forms(d-2, j-2)) *
+                         sum((e-1)//2 for e in range(n+3-j, 2, -2) if e != 4)
+                         for j in range(n+1))
+            cap = forms(d-1, n)
+            tail = sum(forms(d-1, j) for j in range(n-2, -1, -2))
+            loss = forms(d-2, n-1)
+            assert direct == cap+tail-loss
+            assert 2*tail <= 2*forms(d-1, n-2)+forms(d, n-3) < 2*loss
+
+
 def dimension_margins():
-    """The eleven inequalities behind R_k = K for 3d >= 7k-19, k >= 7 (Section 10 of hemisphere-comparison)."""
+    """The eleven inequalities behind R_k = K for 5d >= 8k-18, k >= 7 (Section 10 of hemisphere-comparison)."""
+    binary_double_root()
+    harmonic_ternary_count()
     n, d, a, e = sp.symbols('n d a e')
     def fall(x, j):                                  # x!/(x-j)!, also for negative j
         o = sp.Integer(1)
@@ -566,18 +612,26 @@ def dimension_margins():
         assert C(b, j).subs({n: 7, d: 20}) == sp.Rational(comb(7-j+19+b, 19+b), comb(25, 18))
     h = lambda b, j: C(b, j)-C(b, j+2)
     room = 1-C(0, 2)-C(0, 3)
-    margins = [room-C(0, 0)-C(0, 1)+sum(C(-2*j, 1)+C(-2*j, 2) for j in range(4)),
+    # Two unequal pairs at once, then the empty and degree-one first block.
+    pair = lambda j: C(-2, j)-2*C(-5, j+1)-2*h(-4, j+3)
+    margins = [room-pair(0)-pair(1),
                room-h(0, 1), room-2*h(-1, 1), room-3*h(-2, 1), room-5*h(-3, 1),
-               room-C(-2, 0)-C(-1, 2), room-C(-2, 0)-h(-1, 2),
-               room-h(-2, 0)-2*h(-2, 2), room-h(-3, 0)-6*h(-3, 2),
-               1-h(1, 0)+h(-1, 0), 1-h(-1, 0)-h(1, 2)+h(-1, 2)]
-    shift = {n: 4+a, d: (7*(4+a)+2+e)/3}
+               room-C(-2, 0), room-h(-2, 0)-h(-1, 2),
+               room-h(-3, 0)-2*h(-2, 2), room-h(-3, 0)-6*h(-3, 2),
+               1-h(1, 1), 1+h(-1, 3)+h(-1, 4)-h(-1, 0)-h(1, 2)+h(-1, 2)]
     positive = lambda x: min(sp.Poly(x, a, e).coeffs()) > 0 and sp.Poly(x, a, e).eval((0, 0)) > 0
-    for x in margins:
-        num, den = sp.fraction(sp.together(x))
-        num, den = sp.expand(num.subs(shift)), sp.expand(den.subs(shift))
-        if den.subs({a: 0, e: 0}) < 0: num, den = -num, -den
-        assert positive(num) and positive(den)
+    for base in (4, 5):
+        if base == 4:
+            shift = {n: 4, d: 8+e}
+        else:
+            shift = {n: 5+a, d: (8*(5+a)+6+e)/5}
+        for index, x in enumerate(margins):
+            if base == 5 and index == 0:  # third pair unused, fourth pair has degree >= 2
+                x += 2*h(-6, 3)+2*h(-6, 4)
+            num, den = sp.fraction(sp.together(x))
+            num, den = sp.expand(num.subs(shift)), sp.expand(den.subs(shift))
+            if den.subs({a: 0, e: 0}) < 0: num, den = -num, -den
+            assert positive(num) and positive(den)
     return len(margins)
 
 
@@ -707,7 +761,7 @@ if __name__ == '__main__':
         print(f'PASS two multiples of degree eight with p = {float(box[0]):.8f}, r = {float(box[2]):.8f},')
         print(f'     and 28 trial functions strictly below 72 on {n} triangles. Level 28 there: {val[27]:.3f}.')
         print(f'PASS elimination for all even k >= 8, weight 3 determinant of degree {even.result()}.')
-        print(f'PASS {margins.result()} polynomial margins for the cap count when 3d >= 7k-19, k >= 7.')
+        print(f'PASS {margins.result()} polynomial margins for the cap count when 5d >= 8k-18, k >= 7.')
         assert shared_orders(10) == [] and shared_orders(12) == [] and shared_orders(14) == [(5, 10)]
         for check in checks:
             print(check.result(), flush=True)

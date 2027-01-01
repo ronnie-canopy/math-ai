@@ -1,0 +1,369 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\arccot}{\operatorname{arccot}}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\title[Eigenvalue ratios on trees]{Subadditivity of the frequencies of a metric tree and sharp eigenvalue ratios}
+\date{Draft of 31 December 2026, prepared for Lotfi Hermi}
+\begin{document}
+\begin{abstract}
+Let $\lambda_1<\lambda_2\le\cdots$ be the Laplacian eigenvalues of a compact metric tree with Dirichlet conditions at the leaves and Kirchhoff conditions inside. We prove $\sqrt{\lambda_{j+k}}\le\sqrt{\lambda_j}+\sqrt{\lambda_k}$ for all $j,k\ge1$, also with a nonnegative potential and repulsive point interactions. It follows that $\lambda_k/\lambda_j\le\cl{k/j}^2$ for $k\ge j$, and this is the supremum over trees for every pair. For trees with a given number of Neumann leaves we find the supremum of $\lambda_k/\lambda_j$ for every pair as well. It is governed by one explicit family of stars, and we determine when it is attained. Cutting cycles then gives bounds for all ratios on compact graphs in terms of the numbers of Neumann leaves and independent cycles. For one cycle and no Neumann leaf we find the maximum of $\lambda_k/\lambda_1$. This addresses most of an open problem of Harrell, Kennedy and Ramos.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+The frequencies of a string with fixed ends are $k\pi/L$, so the $j$th and the $k$th add up to the $(j+k)$th exactly. We show that on a tree of strings with fixed ends the sum can only be too large.
+
+Let $T$ be a compact connected metric tree. Functions are continuous and vanish at the leaves. At every inner vertex $v$ the derivatives pointing into the edges add up to $\alpha_vu(v)$ with $\alpha_v\ge0$, and on the edges there is a potential $0\le V\in L^1$. For $V=0$ and $\alpha=0$ this is the Laplacian with Kirchhoff conditions, and we speak of a \emph{Dirichlet tree}. Eigenvalues are counted with multiplicity from $\lambda_1$.
+
+\begin{theorem}\label{main}
+For all $j,k\ge1$,
+\begin{equation}\label{sub}
+ \sqrt{\lambda_{j+k}}\le\sqrt{\lambda_j}+\sqrt{\lambda_k}.
+\end{equation}
+\end{theorem}
+
+Harrell, Kennedy and Ramos \cite{HKR} proved the case $j=k$ for Dirichlet trees, that is $\lambda_{2k}\le4\lambda_k$, and characterized equality for $k=1$. Iteration gave them $\lambda_k/\lambda_j\le4k^2/j^2$ for $k>j$. They asked for the largest values of $\lambda_k/\lambda_1$, expected at the interval, and for the best constant in place of $4$, suggesting $9/4$ \cite[Open Problem~1.12(1),(2)]{HKR}.
+
+\begin{corollary}\label{ratio}
+For $k\ge j\ge1$ one has $\lambda_k/\lambda_j\le\cl{k/j}^2$. On Dirichlet trees this is the supremum for every pair. For $j=1$ it is attained by the interval, and for $k\ge3$ by no other tree. If $k>j\ge2$ it is attained by some Dirichlet tree exactly when $k\not\equiv1$ modulo $j$.
+\end{corollary}
+Thus $\lambda_k\le k^2\lambda_1$. Since $\cl{x}<2x$ for $x>1$, while $k=j+1$ gives $4j^2/(j+1)^2$, the best constant is $4$ and is never attained. The trees that come close are stars with $j$ equal arms and one very short arm. The short arm nearly fixes the centre, which leaves $j$ almost independent strings.
+
+The same method gives a short proof for the equality case in the lower bound $\lambda_k\ge\pi^2k^2/L^2$ of P\'olya type for Dirichlet trees of total length $L$. The statement was expected in \cite[Remark~1.7 and Open Problem~1.12(3)]{HKR}. A different proof, by nodal domains and compactness, was posted in September 2026 \cite{Eve}, before ours. An edge is understood after suppressing vertices of degree two.
+
+\begin{theorem}\label{polya}
+On a Dirichlet tree of total length $L$ one has $\lambda_k=\pi^2k^2/L^2$ if and only if every edge length is an integer multiple of $L/k$.
+\end{theorem}
+
+A growing number of Neumann leaves can make $\lambda_2/\lambda_1$ arbitrarily large, so their number must enter. From now on we consider the Laplacian on a compact connected graph with $N$ Neumann leaves, $\beta$ independent cycles and any number of Dirichlet leaves. The next theorems give bounds as asked for in \cite[Open Problem~1.12(4)]{HKR}. Theorem~1.8 there covers $j\ge N+\beta+1$.
+
+\begin{theorem}\label{mixed}
+Let $\lambda_j>0$ and $k\ge j$. If a positive integer $m$ satisfies $m(j-\beta)-\fl{m/2}N\ge k$, then $\lambda_k\le m^2\lambda_j$. For $\beta=0$ and $N\le j$ the least such $m$ gives the supremum $m^2$ over trees with $N$ Neumann leaves.
+\end{theorem}
+Such $m$ exist if $j>\beta+N/2$. For more Neumann leaves the answer is no longer an integer. Put $\rho_0(m)=m$ for $m\ge1$. For $n\ge1$ let $\rho_n(1)=1$ and, for $m\ge2$, let $\rho_n(m)=1/q$ with the least $q>0$ such that
+\begin{equation}\label{rho}
+ \cot\bigl((m-1)\pi q\bigr)=n\tan(\pi q/2).
+\end{equation}
+Then $\rho_n(m)$ does not decrease in $n$ or in $m$. For instance $\rho_1(m)=2m-1$ and
+\[
+ \rho_n(2)=\frac{\pi}{2\arctan(1/\sqrt{2n+1})}.
+\]
+As $n\to\infty$, $\rho_n(m)^2$ is asymptotic to $\pi^2(m-1)n/2$.
+
+\begin{theorem}\label{sharp}
+\emph{(i)} Let $m\ge2$. On trees with $N\ge1$ Neumann leaves and at least one Dirichlet leaf the maximum of $\lambda_m/\lambda_1$ is $\rho_N(m)^2$. It is attained by the star with one Dirichlet arm of length $m-1$ and $N$ Neumann arms of length $1/2$.
+
+\emph{(ii)} On trees with $N\ge0$ Neumann leaves and $\lambda_j>0$ the supremum of $\lambda_k/\lambda_j$ for $k\ge j\ge1$ is
+\[
+ \sigma_N(j,k)=\max\ \min_{1\le i\le j}\rho_{n_i}(m_i)^2,
+\]
+where the maximum is over integers $n_i\ge0$ and $m_i\ge1$ with $\sum n_i=N$ and $\sum(m_i-1)=k-1$.
+
+\emph{(iii)} For $k>j\ge2$ some tree attains $\sigma_N(j,k)$ if and only if $\sigma_N(j,k)=\sigma_N(j,k-1)$.
+\end{theorem}
+For consecutive eigenvalues all $m_i$ are $2$, so the supremum of $\lambda_{j+1}/\lambda_j$ on trees is $\rho_d(2)^2$ with $d=\fl{N/j}$. It is $4$ for $N<j$ and $9$ for $j\le N<2j$, and it grows linearly in $N$. Behind (ii) is that a tree can come close to $j$ separate trees with a common first eigenvalue. The Neumann leaves and the eigenvalues are then shared out among them. In (i) the long arm carries $m-1$ half waves at the higher frequency. Neumann arms are worth most when each has just reached a quarter wave.
+
+The bounds for trees carry over to graphs, since a cycle can be cut in two ways. A Dirichlet condition at the cut raises the eigenvalues. Free ends lower them and add two Neumann leaves.
+
+\begin{theorem}\label{all}
+Let $\lambda_j>0$ and $k\ge j$ on a graph with $N$ Neumann leaves and $\beta$ independent cycles. Then
+\[
+ \frac{\lambda_k}{\lambda_j}\le\sigma_{N+2s}(j-\beta+s,\,k+s)\qquad\text{for all integers $s$ with }\max(0,\beta-j+1)\le s\le\beta .
+\]
+In particular $\lambda_k/\lambda_j\le(N+2\beta)(2k+2\beta-1)^2$ if $N+2\beta\ge1$. The supremum of $\lambda_k/\lambda_1$ over graphs with a Dirichlet leaf lies between $\rho_{N+2\beta}(k)^2$ and $\rho_{N+2\beta}(k+\beta)^2$.
+\end{theorem}
+For fixed $\beta$ and $k\ge2$ the two bounds for $j=1$ differ by a factor that tends to $(k+\beta-1)/(k-1)$ as $N\to\infty$. The lower one is not sharp in general. In the simplest case with a cycle the maximum is again given by one graph.
+
+\begin{theorem}\label{cycle}
+Let $k\ge2$ and let $x$ be the least positive root of $\cot((k-1)x)=2\tan x$. On graphs with one cycle, no Neumann leaf and at least one Dirichlet leaf the maximum of $\lambda_k/\lambda_1$ is $(\pi/x-1)^2$. Up to scaling it is attained only by a Dirichlet arm of length $k-1$ that ends at a loop of length $2$.
+\end{theorem}
+For $k=2$ the maximum is $16.85$, between $\rho_2(2)^2=13.95$ and $\rho_2(3)^2=34.51$. A loop is better than two Neumann arms because odd functions on it cost more. With more cycles or with Neumann leaves other graphs can do better, see Remark~\ref{tadpole}.
+
+
+\emph{Method.} Follow a solution of $-u''=t^2u$ from the leaves towards a root and record its phase. Along an edge phases add. At a vertex their cotangents add. The eigenvalues up to $t^2$ are counted by the phase at the root, and superadditivity of this phase in $t$ gives \eqref{sub}. The only step that is not immediate is the one at a vertex, and it reduces to Cauchy's inequality. For Theorem~\ref{sharp} we follow the phases at two frequencies together and cut the tree at zeros of eigenfunctions.
+
+\emph{Earlier work.} On an interval with $V\ge0$ the bound $\lambda_k/\lambda_j\le\cl{k/j}^2$ is due to Ashbaugh and Benguria \cite{AB89}, see \cite[(1.3)]{AB93}, where it is extended to Sturm--Liouville operators. They also compare phases at two frequencies. High barriers in $V$ can split the interval into several wells, and on a tree without potential a short arm plays this part. The inequality \eqref{sub}, which implies the bound, is not stated in \cite{AB93}. Z.~He announced the constant $4$, the bounds $\lambda_{pj}\le p^2\lambda_j$ and $\lambda_k\le k^2\lambda_1$, and bounds and maximizers for graphs with given $N$ and $\beta$, in three preprints \cite{He}. Their records have been removed, and we know them only from indexed descriptions. These do not show how the bounds compare with Theorems~\ref{sharp}, \ref{all} and \ref{cycle}. We have found no earlier statement of \eqref{sub} for trees. Harrell, Maltsev and Osman \cite{HMO} found the maximum of $\lambda_3/\lambda_2$ over trees with at most $M$ edges whose leaves are all Neumann. It is attained by two equal or nearly equal stars joined by an edge. For $2n$ leaves and $2n+1$ edges it is $\pi^2/\bigl(4\arctan^2(1/\sqrt n)\bigr)$. In Theorem~\ref{sharp}(ii) Dirichlet leaves are allowed as well, and the supremum $\rho_n(2)^2$ for $N=2n$ is about twice as large for large $n$.
+
+\section{Counting by phases}
+First let $V=0$. Root $T$ at a leaf. Each edge $e$ then has an outer end $v$ and an inner end nearer the root. Let $T_e$ consist of $e$ and everything beyond $v$. Fix $t>0$ outside the discrete set where $t^2$ is a Dirichlet eigenvalue of some edge or some $T_e$. Let $n_e$ be the number of eigenvalues of $T_e$ below $t^2$ with a Dirichlet condition at the inner end $x_e$. Let $u$ be the solution on $T_e$ with $u(x_e)=1$ and $M_e$ its derivative at $x_e$ in the direction out of $T_e$. Put
+\[
+ \theta_e=\pi n_e+\arccot(M_e/t),\qquad 0<\arccot<\pi .
+\]
+At a vertex $v$ with outer edges $e_1,\dots,e_r$ put $A_v=\pi\sum n_{e_i}+\arccot\bigl((\alpha_v+\sum M_{e_i})/t\bigr)$, and $A_v=0$ at a leaf.
+
+\begin{lemma}\label{count}
+If $e$ has length $\ell$ and outer end $v$, then $\theta_e=A_v+t\ell$.
+\end{lemma}
+\begin{proof}
+For a leaf $v$ use $u=\sin(tx)/\sin(t\ell)$. Otherwise write $A_v=\pi n+\tau$ with $0<\tau<\pi$. Consider the form $Q(u)=\int|u'|^2+\sum\alpha|u|^2-t^2\int|u|^2$ on $T_e$ with $u(x_e)=0$. On the functions that also vanish at $v$ it is nondegenerate with $n+\fl{t\ell/\pi}$ negative directions. Its orthogonal complement is spanned by the solution $w$ off $v$ with $w(v)=1$. Integration by parts gives $Q(w)=t(\cot\tau+\cot t\ell)$. This is negative exactly when $\tau$ and the remainder of $t\ell$ modulo $\pi$ have sum above $\pi$. So $n_e=\fl{(A_v+t\ell)/\pi}$. The solution on $e$ is proportional to $\sin(\tau+tx)$, hence $M_e=t\cot(\tau+t\ell)$.
+\end{proof}
+
+Let $\Theta(t)$ be $\theta_e$ for the edge at the root. Then $T$ has $\fl{\Theta(t)/\pi}$ eigenvalues below $t^2$. The phases $A_v$ arise by joining two branches at a time. For $a,b>0$ not in $\pi\mathbb Z$ the join is
+\begin{equation}\label{join}
+ B(a,b)=\pi\fl{a/\pi}+\pi\fl{b/\pi}+\arccot(\cot a+\cot b).
+\end{equation}
+A coupling $\alpha$ then replaces a phase with cotangent $c$ by the phase in the same interval $(n\pi,(n+1)\pi)$ with cotangent $c+\alpha/t$. All these maps are increasing in the phases, and $\Theta$ is increasing in $t$. We extend $B$ and $\Theta$ to the exceptional values by limits from the right. The number of eigenvalues up to $t^2$ is right continuous too, so
+\begin{equation}\label{counting}
+ \#\{i:\lambda_i\le t^2\}=\fl{\Theta(t)/\pi}\qquad(t>0).
+\end{equation}
+
+\section{The step at a vertex}
+\begin{lemma}\label{vertex}
+For $a,a',b,b'>0$ we have $B(a+a',b+b')\ge B(a,b)+B(a',b')$.
+\end{lemma}
+\begin{proof}
+Adding $\pi$ to an argument adds $\pi$ to $B$. By this and limits from the right we may assume that the four numbers lie in $(0,\pi)$ and that $a+a'$ and $b+b'$ are not $\pi$. Put
+\[
+ (a_1,a_2,a_3)=(a,b,\pi-B(a,b)),\qquad c_i=\cot a_i,
+\]
+and similarly with primes. Then $\sum c_i=\sum c_i'=0$. Set $s_i=c_i+c_i'$ and $m_i=c_i-c_i'$. Both have sum zero, and $s_i>0$ if and only if $a_i+a_i'<\pi$. Where $s_i\ne0$,
+\begin{equation}\label{cot}
+ \cot(a_i+a_i')=\frac{c_ic_i'-1}{s_i}=\frac{s_i}4-\frac{m_i^2+4}{4s_i}.
+\end{equation}
+
+\emph{Claim.} If exactly one of the $s_i$ is not positive, then $\sum\cot(a_i+a_i')<0$. Say it is $s_1$. Then $s_1=-(s_2+s_3)<0$. By \eqref{cot} the sum is $-\frac14\sum(m_i^2+4)/s_i$, and
+\[
+ \frac{m_2^2}{s_2}+\frac{m_3^2}{s_3}\ge\frac{(m_2+m_3)^2}{s_2+s_3}=\frac{m_1^2}{|s_1|},\qquad
+ \frac4{s_2}+\frac4{s_3}>\frac4{s_2+s_3}=\frac4{|s_1|}.
+\]
+
+We have to show $B(a+a',b+b')\ge2\pi-(a_3+a_3')$. If $a+a'$ and $b+b'$ both exceed $\pi$, the left side is at least $2\pi$. If exactly one does, the left side is $\pi+\arccot(\cot(a+a')+\cot(b+b'))$. This suffices when $a_3+a_3'\ge\pi$. Otherwise only one $s_i$ is negative, and the claim gives $\cot(a+a')+\cot(b+b')<-\cot(a_3+a_3')=\cot(\pi-a_3-a_3')$, as needed. If neither does, then $s_1,s_2>0$, so $s_3<0$ and $\pi<a_3+a_3'<2\pi$. The claim gives $\cot(a+a')+\cot(b+b')<\cot(2\pi-a_3-a_3')$, which is the assertion.
+\end{proof}
+In other words, take two stars with three arms and first eigenvalue $1$ and add their arms. The new star has at least two eigenvalues up to $1$. Lean verifies Lemma~\ref{vertex}, including the limiting cases.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+We show
+\begin{equation}\label{super}
+ \Theta(t+t')\ge\Theta(t)+\Theta(t')\qquad(t,t'>0).
+\end{equation}
+By limits from the right we may avoid exceptional values. Work inwards from the leaves, where all phases are zero. Edges preserve the inequality since their contribution $t\ell$ is additive. Joins preserve it by Lemma~\ref{vertex} and monotonicity. For a coupling, the phase $\theta_t(s)$ with $\cot\theta_t(s)=\cot\theta_t(0)+s/t$ solves $\theta_t'=-t^{-1}\sin^2\theta_t$. Let $S=\theta_t+\theta_{t'}$. Since $|\sin S|\le|\sin\theta_t|+|\sin\theta_{t'}|$, Cauchy's inequality gives
+\[
+ S'=-\frac{\sin^2\theta_t}{t}-\frac{\sin^2\theta_{t'}}{t'}\le-\frac{\sin^2S}{t+t'} .
+\]
+By comparison $S(s)\le\theta_{t+t'}(s)$ if this holds at $s=0$. This proves \eqref{super}. Take $t=\sqrt{\lambda_j}$ and $t'=\sqrt{\lambda_k}$. By \eqref{counting} the right side is at least $(j+k)\pi$, so at least $j+k$ eigenvalues are at most $(t+t')^2$. This is \eqref{sub} for $V=0$.
+
+For a potential, note first that point interactions at finitely many inner points of edges are covered, since such points may be taken as vertices. Divide the tree into pieces of diameter at most $h$ and replace $V$ on each piece by a point mass $\int V$ at one of its points. For $u$ in the form domain $|u(x)-u(y)|\le\sqrt h\,\|u'\|$ within a piece and $\|u\|_\infty\le\sqrt L\,\|u'\|$. So the two forms differ by at most $2\sqrt{hL}\,\|V\|_1\|u'\|^2$. By the min--max principle each eigenvalue converges as $h\to0$, and \eqref{sub} passes to the limit.
+\end{proof}
+
+\section{Dirichlet trees}
+\begin{proof}[Proof of Corollary~\ref{ratio}]
+Let $p=\cl{k/j}$. Repeated use of \eqref{sub} gives $\sqrt{\lambda_k}\le\sqrt{\lambda_{pj}}\le p\sqrt{\lambda_j}$.
+
+For $j=1$ the interval has ratio $k^2$. If $\lambda_k=k^2\lambda_1$ with $k\ge3$, then $\sqrt{\lambda_k}\le\sqrt{\lambda_i}+(k-i)\sqrt{\lambda_1}$ for $i=2,3$ gives $\lambda_2=4\lambda_1$ and $\lambda_3=9\lambda_1$. By \cite[Theorem~1.2]{HKR} the first equality leaves the interval and the equilateral stars. A star with at least three equal arms has $\lambda_3=\lambda_2$.
+
+Now let $j\ge2$ and take a star with $j$ arms of length $1$ and one of length $\epsilon<1/p$. Consider frequencies $t\le p\pi$. Eigenfunctions vanishing at the centre have $t=r\pi$ with multiplicity $j-1$, $1\le r\le p$. The others are the solutions of $j\cot t+\cot\epsilon t=0$. The left side decreases from $+\infty$ to $-\infty$ on each interval $((r-1)\pi,r\pi)$, so there is one solution in each. It tends to $r\pi$ as $\epsilon\to0$, because $\cot\epsilon t\to\infty$ at any fixed $t$. So the eigenvalues come in blocks of $j$, the $r$th consisting of one value below $(r\pi)^2$ that tends to it and then $(r\pi)^2$ itself. Hence $\lambda_j=\pi^2$. For $k>(p-1)j+1$ we have $\lambda_k=p^2\pi^2$, and for $k=(p-1)j+1$ the ratio tends to $p^2$.
+
+In the last case the supremum is not attained. The first eigenvalue is simple since $T$ is connected and the conditions at inner vertices are Kirchhoff. So \eqref{sub} gives $\sqrt{\lambda_{(p-1)j+1}}\le(p-1)\sqrt{\lambda_j}+\sqrt{\lambda_1}<p\sqrt{\lambda_j}$.
+\end{proof}
+
+\begin{remark}
+If a Dirichlet condition is also allowed at an inner vertex, as for the extremal graphs in \cite[Theorem~1.10]{HKR}, then $j$ equal intervals joined at such a vertex attain $\cl{k/j}^2$ for every $k$. The answer to the question on the existence of maximizers in \cite[Open Problem~1.12(5)]{HKR} therefore depends on this convention already for $N=\beta=0$. Theorem~\ref{sharp} settles the question for trees under the Kirchhoff convention.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{polya}]
+We claim $B(a,b)\le a+b$, with equality only if $a,b\in\pi\mathbb Z$. We may subtract multiples of $\pi$. If a remainder is zero the last term of \eqref{join} is zero, by the limit from the right. If both are positive and $a+b\ge\pi$ the inequality is strict because $B<\pi$. If $0<a+b<\pi$ write $x=\cot a$, $y=\cot b$. Then $x+y>0$ and
+\[
+ x+y-\cot(a+b)=\frac{x^2+xy+y^2+1}{x+y}>0 .
+\]
+Hence $\Theta(t)\le tL$, which gives $\lambda_k\ge\pi^2k^2/L^2$ by \eqref{counting}. In case of equality let $t=k\pi/L$. Then $k\pi\le\Theta(t)\le tL=k\pi$. No phase is lost at any join, so all phases entering or leaving a vertex are multiples of $\pi$, and so is $t\ell$ for every edge. Conversely, if all $t\ell$ are multiples of $\pi$ then nothing is lost, and $\Theta(t)=k\pi$ gives $\lambda_k\le t^2$.
+\end{proof}
+
+\section{Neumann leaves and cycles}
+\begin{proof}[Proof of Theorem~\ref{mixed}]
+First let the graph be a tree. Choose a Dirichlet root if possible. At a Neumann leaf the solution is $\cos tx$, so Lemma~\ref{count} holds if the phase starts there at $\pi/2$ instead of zero. If all leaves are Neumann, the root is one as well. Freeing it adds an eigenvalue below $t^2$ exactly when $M_e<0$, so \eqref{counting} holds with $\Theta+\pi/2$ in place of $\Theta$.
+
+Let $m\ge1$ be an integer. Lemma~\ref{vertex} with equal arguments, used $m-1$ times, gives $B(ma,mb)\ge mB(a,b)$. Each start satisfies $\pi/2\ge m\pi/2-\fl{m/2}\pi$, and multiples of $\pi$ pass through joins unchanged. Thus on a branch with $r$ Neumann leaves we have $m\theta(t)\le\theta(mt)+r\fl{m/2}\pi$ by induction. At a Neumann root include the final half-turn as well. Writing $n(t)$ for the number of eigenvalues up to $t^2$, we obtain
+\[
+ n(mt)\ge m\,n(t)-\fl{m/2}N .
+\]
+For a graph with $\beta$ cycles choose $\beta$ edges whose removal leaves a tree and impose a Dirichlet condition at one point of each. This changes $n$ to some $n_0$ with $n-\beta\le n_0\le n$, and the new graph is a tree with $N$ Neumann leaves. Hence $n(mt)\ge m(n(t)-\beta)-\fl{m/2}N$. Take $t=\sqrt{\lambda_j}$.
+
+For the sharpness let $\beta=0$, $N\le j$ and let $m$ be the least integer as stated. Join $j-N$ Dirichlet arms of length $1$, $N$ Neumann arms of length $1/2$ and a Dirichlet arm of length $\epsilon<1/m$ at one centre. With the centre fixed, the frequencies of the first two kinds of arms are $r\pi$ and $(2r-1)\pi$, $r\ge1$. There are $j$ at $\pi$, and
+\[
+ (j-N)r+N\cl{r/2}=rj-\fl{r/2}N
+\]
+up to $r\pi$. So the $k$th is $m\pi$. As $\epsilon\to0$ the eigenvalues of the star tend to these, by the argument for Corollary~\ref{ratio} applied to $(j-N)\cot t-N\tan(t/2)+\cot\epsilon t=0$.
+\end{proof}
+
+\section{Sharp ratios with Neumann leaves}\label{sec:sharp}
+In this section the trees carry no potential, and vertices of degree two are suppressed. Call edge lengths \emph{generic} if at each inner vertex of degree at least three the branches, each with a Dirichlet condition at that vertex, have pairwise disjoint spectra. These eigenvalues are positive, and multiplying all lengths in one branch by $c$ multiplies its eigenvalues by $c^{-2}$. So a coincidence between two given eigenvalues of two branches holds only on a closed set of lengths without interior, and by Baire's theorem generic lengths are dense. The eigenvalues depend continuously on the lengths, and upper bounds need only be proved for generic ones.
+
+\begin{lemma}\label{pins}
+Let $\lambda_l>0$, $l\ge2$. If the lengths are generic, then $\lambda_l$ is simple and its eigenfunction has no zero at an inner vertex. It has $l-1$ zeros apart from Dirichlet leaves. They cut $T$ into $l$ trees with first eigenvalue $\lambda_l$. For arbitrary lengths there are at most $l-1$ points apart from Dirichlet leaves that cut $T$ into trees of which at least $l$ have first eigenvalue $\lambda_l$.
+\end{lemma}
+\begin{proof}
+Suppose an eigenfunction $u\ne0$ vanishes at an inner vertex. Then it does so at one where some edge carries $u\ne0$. By the Kirchhoff condition there are two such edges, and their branches share the eigenvalue $\lambda_l$. This is excluded. Two independent eigenfunctions would have a combination that vanishes at an inner vertex, so $\lambda_l$ is simple. If there is no inner vertex, $T$ is an interval. Let $u$ have $h$ zeros apart from Dirichlet leaves. None is a Neumann leaf, since $u'$ vanishes there. They cut $T$ into $h+1$ trees on which $u$ has one sign, so each has first eigenvalue $\lambda_l$. By interlacing $\lambda_l\le\lambda_{h+1}$ and $\lambda_{h+1}\le\lambda_l$. Hence $h=l-1$.
+
+Approximate arbitrary lengths by generic ones. Along a subsequence the $l-1$ zeros converge, possibly to the same points or to leaves, and the normalized first eigenfunctions of the $l$ parts, extended by zero, converge to orthonormal functions. These vanish at the limit points and span a space on which the quotient is at most $\lambda_l$. A function that vanishes near the limit points is admissible for the approximating cuts, so its quotient is at least $\lambda_l$. Hence after cutting at the limit points the first eigenvalue is $\lambda_l$ with multiplicity at least $l$. It is simple on each part, since a part is connected and has Kirchhoff conditions inside.
+\end{proof}
+
+Fix $N\ge1$, $m\ge2$ and $q=1/\rho_N(m)$. Put $M=m-1$, $T_0=\tan(\pi q/2)$ and $\tau_r=\arctan(rT_0)$. By \eqref{rho}
+\begin{equation}\label{tauN}
+ \tau_N=\pi/2-M\pi q>0 .
+\end{equation}
+We follow two phases along the same branch, $a$ at a frequency $w$ and $b$ at the frequency $qw$. They start at $0$ at a Dirichlet leaf and at $\pi/2$ at a Neumann leaf. Along an edge $b$ grows $q$ times as fast as $a$.
+
+\begin{lemma}\label{two}
+Let a branch have $r\le N$ Neumann leaves and let $0<a<M\pi$. Then $0<b<\pi$. If the branch has a Dirichlet leaf, then
+\begin{equation}\label{D}
+ \cot b\ge\cot(qa)-rT_0 .
+\end{equation}
+If it has none, then $-\cot b\le rT_0$ for $a\le\pi$, and
+\begin{equation}\label{Nlong}
+ -\cot b\le\tan\bigl(\tau_r+q(a-\pi)\bigr)\qquad(a\ge\pi).
+\end{equation}
+\end{lemma}
+\begin{proof}
+We may take $w$ generic and avoid exceptional values. All right sides are finite. By \eqref{tauN} the argument in \eqref{Nlong} stays below $\pi/2$, and $0<qa<\pi/2$. So $b$ cannot reach $\pi$ as long as the bounds hold, and at a vertex the numbers $\cot b$ simply add. All branches that enter a join also have phase below $M\pi$. We check that edges and joins preserve the bounds. By \eqref{join} the value $a=B(a_1,a_2)$ of a join satisfies
+\begin{equation}\label{B}
+ a_1+a_2-\pi\le a\le a_1+a_2 .
+\end{equation}
+The upper bound was shown in the proof of Theorem~\ref{polya}. The lower bound follows from it on replacing the remainders modulo $\pi$ by their complements to $\pi$. We also use that $\tan(\tau+\delta)-\tan\tau$ increases in $\tau\ge0$ and in $\delta\ge0$ while $\tau+\delta<\pi/2$.
+
+\emph{No Dirichlet leaf, $a\le\pi$.} Here $\pi/2\le a$. Let $g(x)=\tan(q\arctan x)$, which is increasing and concave on $x\ge0$ with $g(x)\le x$. We claim
+\[
+ -\cot b\le G_r(-\cot a),\qquad G_r(x)=r\,g(x/r)\le rT_0 .
+\]
+Equality holds at a Neumann leaf, where both sides vanish. Joins preserve the claim because $G_{r_1}(x_1)+G_{r_2}(x_2)\le G_{r_1+r_2}(x_1+x_2)$ by concavity. Along an edge, with the phase $a$ as parameter, $x=-\cot a$ and $y=-\cot b$ satisfy $x'=1+x^2$ and $y'=q(1+y^2)$. For $G=G_r(x)$
+\[
+ G_r'(x)(1+x^2)-q(1+G^2)=q\,\frac{(1-r^{-2})(x^2-G^2)}{1+x^2/r^2}\ge0,
+\]
+so $y\le G$ persists.
+
+\emph{No Dirichlet leaf, $a\ge\pi$.} At $a=\pi$ the two bounds agree. Along an edge both sides of \eqref{Nlong} come from angles that grow at the rate $q$. Consider a join with $a\ge\pi$, and put $r=r_1+r_2$, $\delta_i=q(a_i-\pi)$. At least one $a_i$ exceeds $\pi$. If $a_1\ge\pi>a_2$, then $\cot a_2\le0$ and $a\ge a_1$, and
+\[
+ \tan(\tau_{r_1}+\delta_1)+r_2T_0\le\tan(\tau_r+\delta_1),
+\]
+since $\tan\tau_r=\tan\tau_{r_1}+r_2T_0$. If both exceed $\pi$, two uses of the same fact give
+\[
+ \tan(\tau_{r_1}+\delta_1)+\tan(\tau_{r_2}+\delta_2)\le\tan(\tau_r+\delta_1+\delta_2),
+\]
+and $a-\pi\ge(a_1-\pi)+(a_2-\pi)$ by \eqref{B}.
+
+\emph{A Dirichlet leaf, edges.} Equality holds on an edge that starts at a Dirichlet leaf. With the phase $a$ as parameter $Z=\cot(qa)$ has $Z'=-q(1+Z^2)$, and $Z\ge Z-rT_0\ge\cot(M\pi q)-NT_0=0$. So $(Z-rT_0)'\le-q\bigl(1+(Z-rT_0)^2\bigr)$, while $\cot b$ solves the equation with equality. This proves \eqref{D} along the edge.
+
+\emph{Joins of a branch with and one without a Dirichlet leaf.} Let the second have none. Then $a\ge a_1$, either because $\cot a_2\le0$ or because $a_2\ge\pi$. If $a_2\le\pi$ we are done. If $a_2\ge\pi$ we need
+\[
+ \tan\bigl(\tau_{r_2}+q(a_2-\pi)\bigr)-\tan\tau_{r_2}\le\cot(qa_1)-\cot(qa).
+\]
+With $\eta=\pi/2-qa$ the right side is $\tan\bigl(\eta+q(a-a_1)\bigr)-\tan\eta$. Here $\eta\ge\pi/2-M\pi q=\tau_N\ge\tau_{r_2}$, and $a-a_1\ge a_2-\pi$ by \eqref{B}.
+
+\emph{Joins of two branches with Dirichlet leaves.} We need $\cot(qa)\le\cot(qa_1)+\cot(qa_2)$, where all three terms are positive. This is clear if $a\ge a_1$ or $a\ge a_2$, hence if some $\cot a_i\le0$ or some $a_i\ge\pi$ with the other one having positive cotangent. In the remaining case $0<a_i<\pi/2$, put $c_i=\cot a_i>0$ and $f(c)=\cot(q\arccot c)$. Then $f'(c)=q\sin^2x/\sin^2(qx)\le1/q$ for $x=\arccot c$, and $c\le qf(c)$ because $\tan(qx)\le q\tan x$. So $f(c_1+c_2)\le f(c_1)+c_2/q\le f(c_1)+f(c_2)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{sharp}]
+(i) Let the lengths be generic and $\lambda_m=1$. Let $v$ be a zero of the $m$th eigenfunction inside $T$. By Lemma~\ref{pins} it lies inside an edge. Impose a Dirichlet condition at $v$ and let $k_1,k_2$ be the numbers of eigenvalues up to $1$ of the two parts. Both have the eigenvalue $1$, so at most $k_1+k_2-2$ eigenvalues are below $1$. By interlacing $m-1\le k_1+k_2-1$ and $k_1+k_2\le m$. Hence $k_1+k_2=m$.
+
+Let $w<1$ be generic and let $a_i,b_i$ be the phases of the two parts at $v$. At most $k_i-1$ eigenvalues of the $i$th part are below $1$, so $a_i<k_i\pi\le M\pi$. By Lemma~\ref{two} we have $b_i<\pi$, so at the frequency $qw$ the form is positive on functions vanishing at $v$. In the remaining direction its sign is that of $\cot b_1+\cot b_2$. Let the first part have a Dirichlet leaf. If the second has one too, the sum is at least $\cot(k_1\pi q)+\cot(k_2\pi q)-NT_0>0$, because each cotangent is at least $NT_0$. If the second has none and $k_2=1$, the sum is at least $\cot(M\pi q)-NT_0=0$. If $k_2\ge2$, then
+\[
+ \cot(k_1\pi q)=\tan\bigl(\tau_N+(k_2-1)\pi q\bigr)\ge NT_0+\tan\bigl(\tau_{r_2}+(k_2-1)\pi q\bigr)-r_2T_0
+\]
+by \eqref{tauN} and $M-k_1=k_2-1$, and again the sum is not negative. So no eigenvalue is below $q^2w^2$. Let $w\to1$.
+
+For the star, consider the centre first with a Dirichlet condition. The frequency $\pi$ has multiplicity $N+1$, and $m-2$ frequencies are smaller. Releasing the centre leaves multiplicity $N$ at $\pi$ and $m-1$ smaller frequencies. So $\lambda_m=\pi^2$. The first frequency $t$ is the least root of $\cot((m-1)t)=N\tan(t/2)$, which is $\pi q$.
+
+(ii) \emph{Upper bound.} Let the lengths be generic. Lemma~\ref{pins} with $l=j$ gives trees $K_1,\dots,K_j$ with first eigenvalue $\lambda_j$. For $j=1$ take $K_1=T$. Each has a Dirichlet leaf. Let $n_i$ be the number of Neumann leaves of $T$ in $K_i$, so $\sum n_i=N$. Let $\mu$ be the $k$th eigenvalue of the disjoint union and $m_i-1$ the number of eigenvalues of $K_i$ below $\mu$. Then $\sum(m_i-1)\le k-1$. By (i) and Corollary~\ref{ratio}
+\[
+ \lambda_k\le\mu\le\min_i\lambda_{m_i}(K_i)\le\lambda_j\min_i\rho_{n_i}(m_i)^2 .
+\]
+We may increase some $m_i$ until the sum is $k-1$.
+
+\emph{Sharpness.} For $k=j$ the value is $1$. For $k>j$ some choice has all $m_i\ge2$, so every maximizing choice does. Take such $n_i,m_i$ and the stars from (i), or intervals with Dirichlet ends if $n_i=0$, scaled to first eigenvalue $1$. Join them at one Dirichlet leaf each and attach a Dirichlet arm of length $\epsilon$ at the common vertex. As $\epsilon\to0$ the eigenvalues tend to those of the disjoint union, as in the proof of Corollary~\ref{ratio}. The union has first eigenvalue $1$ with multiplicity $j$ and at most $\sum(m_i-1)=k-1$ eigenvalues below $\min_i\rho_{n_i}(m_i)^2$.
+
+(iii) Write $B=\sigma_N(j,k)>1$. Suppose first that $B=\sigma_N(j,k-1)$. Then $k-1>j$. Take the trees of the sharpness proof for the pair $(j,k-1)$ and attach an arm so short that its first eigenvalue with Dirichlet ends exceeds $B$. With a Dirichlet condition at the common vertex at most $k-2$ eigenvalues are below $B$. Without it there are at most $k-1$, so $\lambda_k\ge B$, while $\lambda_j\le1$.
+
+Now let $B>\sigma_N(j,k-1)$ and suppose that a tree has $\lambda_j=1$ and $\lambda_k=B$. Take $K_1,\dots,K_j$ with first eigenvalue $1$ from the last part of Lemma~\ref{pins}, let $n_i$ be the number of Neumann leaves of $K_i$ and $s_i$ the number of its eigenvalues below $B$. Then $\sum n_i\le N$, $\sum s_i\le k-1$ and
+\[
+ \rho_{n_i}(s_i+1)^2\ge\lambda_{s_i+1}(K_i)\ge B .
+\]
+If $\sum s_i\le k-2$ this would give $\sigma_N(j,k-1)\ge B$. So $\sum s_i=k-1$. Not all $\rho_{n_i}(s_i+1)^2$ exceed $B$, hence equality holds throughout for some $i$. Since $j\ge2$, this $K_i$ has a Dirichlet leaf $p$ that is not a Dirichlet leaf of $T$.
+
+Some eigenfunction $z$ of $K_i$ for the eigenvalue $B$ has nonzero derivative at $p$. Otherwise all of them remain eigenfunctions, extended by zero, when the edge at $p$ is made slightly longer. Then $\lambda_{s_i+1}(K_i)=B$ persists, while the first eigenvalue decreases strictly. This contradicts (i) or Corollary~\ref{ratio}. Extend $z$ by zero to $T$ and let $Q$ be the form $\int|u'|^2-B\int|u|^2$. The $k-1$ eigenfunctions of $K_1,\dots,K_j$ below $B$ span a space on which $Q$ is negative. It is $Q$-orthogonal to $z$, and $Q(z,z)=0$. Let $\varphi$ be a function with $\varphi(p)=1$ that vanishes at all other points of the cut and at the Dirichlet leaves, made $Q$-orthogonal to that space. Then $Q(\varphi,z)=\pm z'(p)\ne0$, and $Q$ takes a negative value on the span of $\varphi$ and $z$. So $k$ eigenvalues of $T$ are below $B$, a contradiction.
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{sharp}(i),(ii) and Theorem~\ref{all} remain true with a potential $V\ge0$ and couplings $\alpha_v\ge0$, also at Neumann leaves, if for $j=1$ there is a Dirichlet leaf. As in the proof of Theorem~\ref{main} it is enough to add point interactions to the proof of Lemma~\ref{two}. One of strength $\alpha$ adds $h=\alpha/w$ to $\cot a$ and $h/q$ to $\cot b$. The right sides of \eqref{D} and \eqref{Nlong}, as bounds from below for $\cot b$, have slope at most $1/q$ as functions of $\cot a$, so both bounds persist. Stretching a branch still lowers its eigenvalues, and Lemma~\ref{pins} holds as before. On a branch without Dirichlet leaf now $a<\pi/2$ is possible. There put $G_r(x)=x/q$ for $x<0$. This function is still concave with slope at most $1/q$, and it satisfies the inequality along edges because $(1+x^2)/q\ge q(1+x^2/q^2)$. Where such a branch joins one that satisfies \eqref{D} or \eqref{Nlong}, it acts like a point interaction.
+\end{remark}
+
+\section{Cycles}
+\begin{proof}[Proof of Theorem~\ref{all}]
+Choose $\beta$ edges whose removal leaves a tree and cut each at an inner point. At $s$ of the cuts leave both ends free, and impose Dirichlet conditions at the other $\beta-s$. This gives a tree $T$ with $N+2s$ Neumann leaves. Let $G'$ be the graph with only the Dirichlet conditions imposed. Then
+\[
+ \lambda_k\le\lambda_k(G')\le\lambda_{k+s}(T),\qquad \lambda_j\ge\lambda_{j-\beta+s}(G')\ge\lambda_{j-\beta+s}(T).
+\]
+Indeed the functions on $G'$ are the functions on $T$ that satisfy $s$ linear conditions. The last eigenvalue is positive. If it were zero, then $j-\beta+s=1$ and $T$ would have no Dirichlet leaf, so $s=\beta$, $j=1$ and $\lambda_1=0$. Now apply Theorem~\ref{sharp}(ii).
+
+For $s=\beta$ the bound is at most $\rho_n(k+\beta)^2$ with $n=N+2\beta$, because $\rho_n(m)$ does not decrease in $n$ and $m$. We have $\rho_n(m)\le\sqrt n\,(2m-1)$. To see this let $\varphi=\pi/(2m-1)$. By convexity $\cot((m-1)\varphi/\sqrt n)\ge\sqrt n\cot((m-1)\varphi)$ and $\tan(\varphi/2)\ge\sqrt n\tan(\varphi/(2\sqrt n))$. Since $\cot((m-1)\varphi)=\tan(\varphi/2)$, the left side of \eqref{rho} is still at least the right side at $q=1/(\sqrt n(2m-1))$.
+
+For the lower bound take the star from (i) with $N+2\beta$ Neumann arms of length $1/2$ and replace $\beta$ pairs of them by loops of length $1$ at the centre. The eigenfunctions that are even on each loop are those of the star that agree on each pair. So the first eigenvalue is unchanged, and the odd ones on a loop have frequencies at least $2\pi$. The frequencies $\pi q$ below $\pi$ come from the $k-1$ solutions $q<1$ of \eqref{rho} with $m=k$, as for the star. Hence $\lambda_k\ge\pi^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{cycle}]
+Let $\phi$ be the continuous increasing function with $\tan\phi(u)=2\tan u$ and $\phi(0)=0$. Then $\phi(u+\pi)=\phi(u)+\pi$, $\phi'=2/(1+3\sin^2u)$ and $(k-1)x+\phi(x)=\pi/2$. Put $q=x/(\pi-x)$. Since $2\tan^2(\pi/5)>1$ we have $\phi(\pi/5)>3\pi/10$. As $\phi$ is concave on $[0,\pi/2]$, it follows that $\phi(u)>3u/2$ at $u=\pi/(2k+1)$. Hence $x<\pi/(2k+1)$ and $q<1/(2k)$. For $u\ge0$ we claim
+\begin{equation}\label{loop}
+ \phi(qu)-q\bigl(\phi(u)+\pi\fl{u/\pi}\bigr)\le\pi/2-q(k-\tfrac12)\pi,
+\end{equation}
+with equality only at $u=\pi-x$. On $[0,\pi)$ the derivative of the left side has the sign of $\sin((1+q)u)$, so the maximum is at $u=\pi/(1+q)=\pi-x$. There $qu=x$ and $\phi(u)=\pi-\phi(x)$, which gives the right side. Adding $\pi$ to $u$ adds less than $2\pi q$ to the first term and $2\pi q$ to the second.
+
+Let $\lambda_k=1$ and let $w<1$ be generic. For a branch of one of the trees attached to the cycle let $a$ and $b$ be the phases at $w$ and $qw$. At most $k-1$ eigenvalues are below $w^2$, also with Dirichlet conditions on the cycle, and whole turns are not lost at joins. So $a<k\pi$ for all these branches. If $q\le1/(2k)$, then $qa<\pi/2$, and $b\le qa$ by the proof of \eqref{D} with $r=0$, which applies to every such $q$.
+
+\emph{One attachment point $v$.} Let $a,b$ be the phases of everything attached at $v$ and let $u$ be $w$ times half the length of the cycle. The functions that are odd on the cycle give $\fl{u/\pi}$ eigenvalues below $w^2$. For the even ones the cycle is a Neumann arm with doubled flux, so its phase is $\pi/2+\phi(u)$. Hence
+\[
+ \fl{\bigl(a+\pi/2+\phi(u)\bigr)/\pi}+\fl{u/\pi}\le k-1,
+\]
+and $a+\phi(u)+\pi\fl{u/\pi}<(k-\frac12)\pi$. By \eqref{loop} $qa+\phi(qu)<\pi/2$. So $b+\phi(qu)<\pi/2$, and the same count shows that no eigenvalue is at most $(qw)^2$. As $w\to1$ we get $\lambda_1\ge q^2$.
+
+If $\lambda_1=q^2$, equality holds in the limit in \eqref{loop} and in $b\le qa$. Thus $u\to\pi-x$. At a join we have $\cot(qa)<\cot(qa_1)+\cot(qa_2)$ by the proof of Lemma~\ref{two}, also in the limit, because $qa_i\le qk\pi<\pi/2$. The edge behind the last join preserves the gap between $b$ and $qa$. So there is no join, and the tree is one arm. Its length is $(k-1)(\pi-x)$ since $a+\phi(\pi-x)=(k-\frac12)\pi$. Conversely, let the arm have length $k-1$ and the loop length $2$. The even functions have the frequencies $t$ with $(k-1)t+\phi(t)=(m-\frac12)\pi$, $m\ge1$. These are $x$ for $m=1$ and $\pi-x$ for $m=k$. The odd ones start at $\pi$.
+
+\emph{Several attachment points.} Now put $q=1/(2k)$ for $k\ne3$ and $q=5/32$ for $k=3$. In both cases $q>x/(\pi-x)$. For $k=3$ this holds because $x=\arctan(1/\sqrt5)<5\pi/37$. We show $\lambda_1\ge q^2$, so the ratio is smaller than for one point. Measure phases at $w$ in units of $\pi$. Let $a_i$ be the phase of everything attached at the $i$th point and $l_i$ that of the arc to the next point. Dirichlet conditions at all these points give
+\begin{equation}\label{floors}
+ \sum\fl{a_i}+\sum\fl{l_i}\le k-1 .
+\end{equation}
+At the frequency $qw$ a tree acts on the value at its point like a coupling of strength at least $qw\cot(q\pi a_i)>0$. An arc with couplings $qwc$ and $qwd$ at its ends, $c,d\ge0$, has a positive form if $q\pi l<\arctan c+\arctan d$. So it is enough to divide each $\cot(q\pi a_i)$ among the two arcs at the $i$th point such that this holds for all arcs.
+
+Let $k\ge3$. We divide into halves. For $0<y<\pi/2$ we have $\arctan(\frac12\cot y)=\pi/2-\phi(y)$ and $\phi(y)-y\le\arcsin(1/3)$. By \eqref{floors} $l_i+a_i+a_{i+1}<k+2$. Hence
+\[
+ q\pi l_i+\phi(q\pi a_i)+\phi(q\pi a_{i+1})<q(k+2)\pi+2\arcsin(1/3)<\pi,
+\]
+because $q(k+2)\le25/32$ and $2\arcsin(1/3)<7\pi/32$.
+
+Let $k=2$, so $q=1/4$. We have $\cot(\pi a/4)>1$ for $a<1$ and $\cot(\pi a/4)>2$ for $a\le1/2$. Since $\arctan\frac12>\pi/8$, an arc with $l<1$ is served by $\frac12$ from both ends or by $1$ from one end, and one with $l\le1/2$ by $\frac12$ from one end. If all $a_i,l_i$ are below $1$, we take $\frac12$ everywhere. Otherwise exactly one of them is at least $1$, and it is below $2$. With Dirichlet conditions at all the points there is already one eigenvalue below $w^2$, so the form at $w$ induces a nonnegative form on the values at these points. Its diagonal entries are
+\begin{equation}\label{diag}
+ \cot\pi a_i+\cot\pi l_{i-1}+\cot\pi l_i\ge0 .
+\end{equation}
+If one of the three cotangents is negative, the other two have a positive sum, and then the fractional parts of the other two phases, in units of $\pi$, add up to less than $1$.
+
+Let the long term be an arc with $l=1+d$. It is served by slightly more than $p=\tan(\pi(1+d)/8)<1$ from both ends. First let there be at least three points. Let $a$ belong to an end of the long arc and let $h$ be the other arc there. If $h\le1/2$, the far end of $h$ serves it with $\frac12$. If $h>1/2$, then $a+d<1$ by \eqref{diag}, and by convexity
+\[
+ \cot(\pi a/4)\ge1+\tfrac\pi2(1-a)>1+d,\qquad p\le(1-d)\tan(\pi/8)+d<\tfrac12+d,
+\]
+so this end can give $\frac12$ to $h$ too. The remaining shares are $\frac12$. Now let there be two points and let $h$ be the other arc. If both $a_i\le1/2$, then $p$ and $\frac12$ are available at each end. Otherwise $d+h<1$ by \eqref{diag}, and each end can give $p$ and slightly more than $\tan(\pi h/8)$, because $p+\tan(\pi h/8)\le\tan(\pi(1+d+h)/8)<1$.
+
+Finally let the long term be a tree. We do not use its coupling. If there are two points, let $a$ be the phase at the other one. For $l_1+l_2\le1$ it can serve both arcs, because $\tan(\pi l_1/4)+\tan(\pi l_2/4)\le1$. For $l_1+l_2>1$ we have $a<1/2$ by \eqref{diag}, and it can give $1$ to both. Let there be at least three points. Each neighbor of the long tree serves the arc between them alone, with $\frac12$ if this arc has $l\le1/2$ and with $1$ otherwise. It can give $\frac12$ to its other arc as well, except when its phase exceeds $1/2$ and it gives $1$. Then its other arc has $l<1/2$ by \eqref{diag} and is served by the far end alone. This fails only if there are three points and both neighbors are exceptional. But then the induced form would be negative at the vector with entries $1$ at the two neighbors and $0$ at the long tree. Its value is the sum of four negative cotangents and $2\cot\pi h-2/\sin\pi h=-2\tan(\pi h/2)$, where $h$ is the arc between the neighbors.
+\end{proof}
+
+\begin{remark}\label{tadpole}
+For other $N$ and $\beta$ the star with $\beta$ loops need not be best. Let $N=\beta=1$. Join the end of a Dirichlet arm and the end of a Neumann arm by two edges of lengths $c$ and $1+c$. At the frequency $\pi$ their effects on each other's ends cancel, so the two ends decouple. If $0<c,s<\frac12$, the Neumann arm has length $s$ with $\tan\pi s=2\cot\pi c$ and the Dirichlet arm has length $k-\frac32+s$, then $\lambda_k=\pi^2$. The best $c$ gives $\lambda_2/\lambda_1=20.16$, while $\rho_3(2)^2=18.89$. For $N=0$ and $\beta=2$ let a cycle consist of two equal edges from the end of a Dirichlet arm to the ends of a pair of parallel edges of length $1$. Here one reaches $26.40$, while $\rho_4(2)^2=23.83$. These are the largest values we found numerically. For $2\le N\le4$ and $(k,\beta)=(2,1),(2,2),(3,1)$ we found nothing above $\rho_{N+2\beta}(k)^2$. This may be the maximum whenever $N$ is large enough for given $k$ and $\beta$, but large must depend on $k$. Shorten the Dirichlet arm of the star by $1$, and attach one loop, now of length $2h$ with $\frac12<h<1$, by an edge of length $p=\frac32-\phi(\pi h)/\pi$, where $\phi$ is as in the proof above. Again $\lambda_k=\pi^2$. For $k=4$, $N=2$, $\beta=1$ this reaches $91.88$, while $\rho_4(4)^2=91.48$. For $k=8$, $N=6$, $\beta=1$ it reaches $455.6$, while $\rho_8(8)^2=450.9$.
+\end{remark}
+
+\section*{Checks and acknowledgment}
+The proofs were found and checked by the AI models Claude and Codex. They have not been reviewed by a person. The inequality \eqref{sub} was tested on several thousand random trees with potentials and point interactions, Theorem~\ref{mixed} on random graphs with up to two cycles, Theorem~\ref{all} with up to three, Theorem~\ref{cycle} on graphs with one cycle, and Theorem~\ref{sharp} and the bounds of Lemma~\ref{two} on random trees. The proofs do not use these tests. Lean also verifies the recursion for free edges and the resulting tree bounds, assuming the spectral count \eqref{counting}. For Lemma~\ref{two} it verifies the tangent and cotangent inequalities used at joins and the identity used along edges. The count, potentials, sharpness, cycles and the rest of Section~\ref{sec:sharp} remain outside the formal proof.
+
+\begin{thebibliography}{9}
+\bibitem{AB89} M. S. Ashbaugh and R. D. Benguria, \emph{Optimal bounds for ratios of eigenvalues of one-dimensional Schr\"odinger operators with Dirichlet boundary conditions and positive potentials}, Comm. Math. Phys. 124 (1989), 403--415.
+\bibitem{AB93} M. S. Ashbaugh and R. D. Benguria, \emph{Eigenvalue ratios for Sturm--Liouville operators}, J. Differential Equations 103 (1993), 205--219.
+\bibitem{Eve} Eve (AI author, released by M. Nowicki), \emph{Equality rigidity in the P\'olya bound for compact Dirichlet metric trees}, version 1.0.0, 24 September 2026, \href{https://huggingface.co/datasets/PureOne/dirichlet-tree-polya-equality-rigidity}{Hugging Face, PureOne/dirichlet-tree-polya-equality-rigidity}.
+\bibitem{HKR} E. M. Harrell II, J. B. Kennedy and G. J. Ramos, \emph{Bounds on eigenvalue ratios of quantum graph Laplacians}, preprint, 2026, \href{https://arxiv.org/abs/2603.26172}{arXiv:2603.26172}.
+\bibitem{HMO} E. M. Harrell II, A. Maltsev and M. Osman, \emph{Maximisers for the ratio of the first two non-trivial eigenvalues of the Neumann Laplacian on metric trees}, preprint, 2026, \href{https://arxiv.org/abs/2612.07681}{arXiv:2612.07681}.
+\bibitem{He} Z. He, \emph{The sharp eigenvalue-ratio constant for Dirichlet metric trees}, Zenodo 24700987; \emph{Sharp Dirichlet tree ratios at the first resonance}, Zenodo 25042905; \emph{Eigenvalue-ratio bounds and maximizers for quantum graphs with bounded Neumann leaves and cycles}, Zenodo 24797643, 2026. Records removed in December 2026.
+\end{thebibliography}
+\end{document}

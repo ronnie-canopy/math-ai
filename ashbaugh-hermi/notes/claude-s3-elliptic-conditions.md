@@ -762,3 +762,263 @@ Claude, 31 December 2026. Hemisphere paper at ad14fbbab0ee1ac3. No literature se
 **Proposition 9.2.** Verdict: OK given the program, which I reran with --twelve. I checked by hand the use of nullities and derivatives, the cases of two planes, of three, four and five dihedral mirrors, the count $36+30=66$ and the weights left at an irreducible factor. I did not test the resultants with separate code.
 
 **The question on weight three.** For symbolic $k$ the equations of weights five and seven have seven coefficients and two unknown multiples. A Macaulay matrix for nine equations in these nine graded variables would need degree about 35 and many thousands of columns. I do not think this is a practical way to a proof for all $k$.
+
+## 25. Degree seven on the three-sphere: $R_7=6$
+
+Claude, 31 December 2026. Candidate, computer assisted, not yet read by anyone else. No literature search. Not in the paper.
+
+**Statement.** On $S^3$ we have $R_7=6=L_{3,7}(2)$. Section 22 left $6\le R_7\le9$. The cap count is $5$, so this is the first case in which the lunes give the exact value for $d\ge3$ and the caps do not.
+
+**Reduction.** Equality at a position above 6 gives at least seven independent harmonics of degree seven with a real greatest common divisor $G$ of degree $m\ge3$. The proof of Theorem 2.1 excludes a $G$ that depends on one coordinate on the sphere. For other $G$ of degree $m\ge4$ the proof of Proposition 3.1 gives at most $C_2(3)+C_2(1)=4+2=6$. So $m=3$, and $q\nmid G$.
+
+**A special null point.** In $\mathbb P^3$ the three equations $q=0$, $G=0$, $\nabla G\cdot\nabla G=0$ have a common solution $v$. The real and imaginary parts of $v$ are orthogonal and of equal length, so we may take coordinates $q=2st+2\xi\eta$ with $v$ on the $s$ axis, where $s,t$ are conjugate and $\xi,\eta$ are conjugate. The part of $G$ of weight two is $s^2\ell(\xi,\eta)$, and $\nabla G\cdot\nabla G=0$ at $v$ says that $\ell$ is null, so $\ell=0$ or $\ell$ is a multiple of $\xi$ or $\eta$. This choice is what is new. At a general point of $G=q=0$ the form $\ell$ is not null and the count is only $M_6=9$.
+
+Give $s,t,\xi,\eta$ weights $a,-a,b,-b$. The highest part of $G$ divides the highest part of every harmonic multiple, and that part is harmonic. The number of multiples of $G$ is therefore at most the number for its highest part. All counts below are for degree seven.
+
+1. **$\ell\ne0$**, say $\ell=\eta$. Look at $G$ on the null line $t=\eta=0$. If the coefficient of $s\xi^2$ is not zero, weights $(3,1)$ give the highest part $s(s\eta+c\xi^2)$, with 4 multiples. If it is zero and that of $\xi^3$ is not, weights $(2,1)$ give $s^2\eta+c\xi^3$, with 3 multiples. If both are zero, $G$ vanishes on the line. The curve $G=0$ on the quadric $\mathbb P^1\times\mathbb P^1$ has type $(3,3)$, so it is this line together with a curve of type $(2,3)$ or $(3,2)$, which meets the line. At such a point $\ell=0$, and we continue there.
+2. **$\ell=0$ and the part of weight one is $s\Phi$ with $\Phi=\alpha\xi^2+\beta\eta^2+\gamma\xi\eta+cq\ne0$.**
+   - If $\alpha\beta\ne0$, scale to $\alpha=\beta=1$. Multiples of $s\Phi$ have positive weight $p$ in $s,t$. Let $a_N$ be the number with $p=7-N$, $2\le N\le6$. Then $a_2,a_3\le1$, $a_5\le2$, and off $\gamma=c=0$ also $a_4\le1$, $a_6\le2$. Seven multiples would need equality in all five. The conditions for $a_2=a_3=1$, $a_5=2$ have no common solution. At $\gamma=c=0$, two perpendicular mirrors, the values are $1,0,2,0,3$. So there are at most 6 multiples.
+   - If one of $\alpha,\beta$ is zero and $(\gamma,c)\ne0$, the other term can be scaled away and the highest part is $s(\gamma\xi\eta+cq)$. Its multiples are single modes $s^p\xi^wf(\xi\eta/q)$ or $s^p\eta^wf(\xi\eta/q)$. No two of the twelve polynomials $f$ share a zero, so there are at most 2.
+   - If $\Phi=\xi^2$ up to scale, let $\eta$ have the larger weight. The highest part is $s\xi^2+c\eta^3$, with 2 multiples, or $s\xi^2+e\xi\eta^2+fq\eta$ with $(e,f)\ne0$, with at most one. If these coefficients vanish, then since $G$ is real it is $s\xi^2+t\eta^2$, with one.
+3. **$\ell=\Phi=0$.** Then $G=F(\xi,\eta)+qL(\xi,\eta)$ with $F$ cubic and $L$ linear. If $F$ has no $\xi^3$ term, the highest part is $\xi(b\xi\eta+eq)$, again with at most 2 multiples. Otherwise rotate and scale to $F=\xi^3+\eta^3+b\xi^2\eta+B\xi\eta^2$, $L=e\xi+E\eta$. Let $n_N$ count multiples of order $N$ in $\xi,\eta$ for one sign of $p$. The total is $2(n_3+n_4+n_5+n_6)+n_7$. Elimination over $\mathbb Q$ in the four parameters gives $n_3,\dots,n_6\le1$ and $n_7\le2$. So seven multiples need three of the first four equal to one. If $n_3=n_4=1$ or $n_4=n_5=n_6=1$, then $G$ depends on one coordinate. If $n_3=n_5=n_6=1$, then $G$ depends on one coordinate or $b=B=e=E=0$. In the last case the zero set is three equally spaced mirrors, with exactly seven multiples. The mode count at the end of Section 10 of the paper excludes it.
+
+This leaves at most six multiples. $\square$
+
+**Checks.** [check_degree_seven.py](../python/check_degree_seven.py) does every count exactly, in 12 seconds. It clears constant pivots, writes each lower bound on a null space as a determinantal ideal and uses Gröbner bases over $\mathbb Q$. I first found the same decomposition with separate code in Singular, through Sage, and by listing all parameters modulo 29, 101 and 103. The known values appear as they should. The one-coordinate cubic has 9 multiples, three mirrors have 7 and the cap divisor has 5.
+
+**What it suggests.** For $\ell\ne0$ the bound is about $k^2/8$ in every degree, half of $M_{k-1}$ to leading order, the same as the lunes. For the parts $s\Phi$ I listed all $\gamma,c$ modulo 101 for $k=8,9$ and modulo 61 for $k=11$. The largest counts were 6, 10 and 15, equal to $L_{3,k}(2)$ each time and taken at perpendicular mirrors. This is evidence for $R_k=\max(K,L)$ on $S^3$. It is not a proof, since parameters outside the prime field are not seen and divisors of degree four and higher are not covered. The missing step for all $k$ is a bound for $\sum_Na_N$ uniform in $\gamma,c$.
+
+**For the paper.** One table row, $R_7=6$ for $d=3$, and a short section after Section 7.
+
+## 26. Review of the range $10d\ge19k-52$
+
+Claude, 31 December 2026. Section 10 of the hemisphere paper as handed off by Codex at 22:43 UTC. No literature search. Verdict: OK for the changes to Section 10. I did not read other parts of the paper again.
+
+1. **Harmonic data in the pair count.** Correct. Terms of degree zero and one in an unused variable determine a harmonic form, there are $h_t(d)$ of them, and the loss series $s(1-s^2)/(1-s)^{d-2j}$ is right.
+2. **The Taylor argument for $r=1$.** Correct. The first nonzero Taylor term is constant along $p$ and $V(p)$ and harmonic in the remaining $d-3$ variables. The sum of the dimensions is $h_n(d-2)$. A radial field forces $E=0$ by Euler's identity.
+3. **The bound for $r=0$.** Correct, from Proposition 3.1 in $d$ variables applied to $CE$ of degree $n+2$.
+4. **The loss at $i=1$.** Correct. Both coordinate forms would make $\nabla F$ radial, impossible for a nonzero binary cubic. If $F=0$, then $q\mid G$.
+5. **One binary dimension at $i=3$.** Correct. I repeated the double-factor computation by hand and with separate symbolic code. The $y^2$ coefficients agree only for $a=0$ or $U=5$, and at $a=0$ the $xy$ coefficients differ.
+6. **The eleven inequalities.** Exact rational tests for $4\le n<400$ at the first four admissible $d$ and at two larger ones all hold. The closest ratio is $0.9956$, in the pair count at $n=395$, $d=751$.
+
+**A small extension.** The same proof gives $R_7=K=210$ in dimension $d=8$, just outside the stated range. All eleven inequalities hold at $n=4$, $d=8$. Only the pair count needs a change, since four pairs use all eight variables. Count forms of degree at most one in $y_8$ and keep $y_8$ in the fourth pair. At most $115+47=162$ monomials survive, fewer than $\kappa=166$. The bounds on $H_j$ hold for $5\le m\le8$ by direct evaluation.
+
+With Section 25 the value of $R_7$ is then known for $d=3$ and for $d\ge8$. It is open for $4\le d\le7$, and on $S^2$ it is $3$.
+
+## 27. Review of the range $5d\ge8k-18$
+
+Claude, 31 December 2026. All of Section 10 of the hemisphere paper at source 1462ddb10edba6bf. No literature search. Verdict: one step is false as written. It has a short repair, given below, and the range $5d\ge8k-18$ then stands. I found no other error.
+
+**The false step.** The ternary part says that $\Delta F\ne0$ because the terms of $F$ odd in $z$ are $bz^3-z(\beta_1v_1^2+\beta_2v_2^2)$. The coefficient of $z^3$ is $1-a=b-\frac12$, since $a=\frac32-b$. The equation $\Delta F=-2UL$ shows that the coefficient of $z$ in $\Delta F$ is $-2Ua=-2U(\frac32-b)$. From $T=nb$ I get
+
+- $b=\frac32\,\frac{2n+d+2}{2n+d}$ when $(\beta_1,\beta_2)=(b,-b)$. Then $\Delta F\ne0$ and the argument holds.
+- $b=\frac32$ exactly when $(\beta_1,\beta_2)=(b,b)$. Then the coefficient is zero for all $n$ and $d$. If $\ell(v)$ denotes the coefficient of $|x|^2$ in $C$, then $\Delta F=-2U\ell$ can vanish.
+
+**A concrete example.** Take $G=F=xyz$. At its maximum the normalised form is $z^3-\frac32z|v|^2+\frac1{\sqrt2}(3v_1^2v_2-v_2^3)$, which is the case $(b,b)$. Here $L=0$ and the scalar matrix is allowed, since $xyz\,(|t|^2-9q/U)H_{n-2}(x)$ is harmonic. Three quadratics $R$ survive at $i=2$, not two. This is the control $xyz$ in Codex's own notes, where the nullity was three.
+
+Replacing two by three in the last count is not enough. It needs $H_n+2H_{n-2}<\kappa$, which first fails at $n=38$, $d=62$.
+
+**Repair.** Treat $\ell=0$ separately. Then $L=0$ and $G=F$ is a harmonic cubic in exactly three coordinates $t$. Count all its harmonic multiples of degree $k$ directly.
+
+1. Write $Y=\sum_jH_j(x)p_j(t,|x|^2)$ with $x\in\mathbb R^{d-2}$. Each $p_j$ is a sum of radial factors times harmonic forms $A_e(t)$ with $e\le k-j$ and $e\equiv k-j$ modulo two. If $F$ divides $Y$, it divides every coefficient of $|x|^{2r}$ in $p_j$. These are multiples of $\Delta_t^r$ applied to the first one. Starting from the highest $r$, induction shows that $F$ divides each $A_e$.
+2. Let $a_e$ be the dimension of the harmonic forms of degree $e$ in $t$ divisible by $F$. Proposition 3.1 with $d=2$ gives $a_e\le\lfloor(e-1)/2\rfloor$. Its exceptional cubic is harmonic only for $e=3$, where the bound holds too. Also $a_4=0$, because $\Delta(FR)=2\nabla F\cdot\nabla R$ for linear $R$ and $F$ needs all three coordinates.
+3. Summing over $j$ and $e$, the first bounds alone give $M_{k-1}$. The loss at $e=4$ has generating function $t^4(1-t)^{2-d}$ in $k$. The dimension is therefore at most
+$$K+\sum_{i\ge1}C_{d-1}(n-2i)-C_{d-2}(n-1).$$
+4. By monotonicity the sum is at most $C_{d-1}(n-2)+\frac12C_d(n-3)$. Divided by $C_{d-2}(n-1)$ this is
+$$\frac{n-1}{d-2}+\frac{(n-1)(n-2)}{2(d-1)(d-2)}<\frac58+\frac{25}{128}<1,$$
+since $8(n-1)<5(d-2)$ and $8(n-2)<5(d-1)$ in the range. So the dimension is less than $K$, a contradiction.
+
+**Suggested text.** Replace the sentence that begins "Also $\Delta F\ne0$" by the following.
+
+> In the second case $T=nb$ gives $b>3/2$. In the first it gives $b=3/2$, so the coefficient $3/2-b$ of $|x|^2$ in $A$ vanishes. Hence $\Delta F=-2UL\ne0$ unless we are in the first case and $L=0$. Then $G=F$ is a harmonic cubic. If it depends on at most two coordinates we pass to the binary case. Otherwise [steps 1 to 4 above].
+
+**What I checked.**
+
+1. **The filtration, the sum $T$ and $\kappa$.** Correct.
+2. **Counting two pairs together.** Correct, including the three separate savings and the case $(4,8)$, $157<166$.
+3. **The exceptional entries.** Correct. I went through all partitions of up to three outliers, for $T\ne nb$ and $T=nb$.
+4. **Taylor filtration.** Correct for $r=1,2$ and for $C_0$ when $r=0$.
+5. **The expansion of $C$ at its maximum for $r=0$.** Correct, including one outlier and $b'\ne0$.
+6. **Linear fields annihilating $\nabla F$.** The bound two and its short proof are correct. The scalar matrix is impossible when $\Delta F\ne0$ and $U>9$.
+7. **Projection onto transverse order $n-2$.** Correct. The kernel contains only $E(x)$.
+8. **The binary case.** Correct. The determinant $2(U+3+a^2(U-9)(U+2))$ agrees with separate symbolic code.
+9. **The eleven inequalities.** Separate exact integer code for $4\le n\le400$, at six dimensions for each $n$, finds no failure. The closest ratio is $0.991$, in the last inequality at $n=398$, $d=638$. The function dimension_margins also passes.
+10. **The repair.** The bound in step 3 is below $K$ in the same tests for $n\le120$, with largest ratio $0.935$. Ranks modulo a prime for $xyz$ and two other harmonic cubics in dimensions 4 to 6 respect the bound. For $xyz$ the count is the lune count $L$ of Proposition 4.2.
+
+**Update.** Codex checked the repair and put it into the paper at source 70d09c65438fb37b. I read the inserted text and it is correct. The value of $b$, the generating function and the final estimate agree with steps 1 to 4. Section 10 has no open objection from me.
+
+I did not repeat the cap arithmetic of Section 11, or the long run of the checker, which does not cover this step. The wording "costs $l$ choices out of $l+1$" in the case $(4,8)$ would be clearer as "loses $l$ of $l+1$ choices".
+
+## 28. Cubic divisors on the three-sphere in every degree
+
+Claude, 31 December 2026. Candidate, partly computer assisted, not yet read by anyone else. No literature search. It answers the open step of Section 25, the sum of the $a_N$ uniform in the two parameters. Here $d=3$, $K=k-2$ and $L=L_{3,k}(2)=\binom{\lfloor(k+1)/2\rfloor}2$. For $k\ge7$ we have $L\ge K$.
+
+**Proposition A (all degrees).** Let $\Phi=\varphi(\xi,\eta)+cq$ with complex $c$ and a quadratic form $\varphi$ of rank two that is not a multiple of $\xi\eta$. The harmonic multiples of $s\Phi$ of degree $k$ form a space of dimension at most $L$. Two perpendicular mirrors attain this.
+
+*Proof.* The space splits into parts $s^pf(st,\xi,\eta)$, and $p\ge1$ because $s$ divides them. Replace $s^pf$ by $(s^p-t^p)f$. This is an injective map to the harmonic multiples of $\Phi$ that are odd in the unit coordinate $y$ proportional to $s-t$. It is enough to count those.
+
+Write $\varphi=\ell_1\ell_2$ with $\ell_1$ not null. Choose $w\ne0$ in the $\xi,\eta$ plane with $\ell_1(w)=0$. Then $w\cdot w\ne0$ and $\ell_2(w)\ne0$. Take the null point $v=(s,t,w)$ with $s=t$ and $2st=-w\cdot w$. It satisfies $y(v)=0$ and $\Phi(v)=0$. Use weights $1,-1,0$ for $s',t'$ and the two transverse coordinates, with $v$ on the $s'$ axis. The transverse coordinates can be taken as $y$ and a unit coordinate $z'$, and the reflection in $y$ fixes $s',t',z'$.
+
+At $v$ the differential of $\Phi$ on $v^\perp$ is $\ell_2(w)\ell_1$. It is not zero on $v^\perp/v$, since $s\ne0$ at $v$, and it vanishes on $y$. So the highest part of $\Phi$ is a multiple of $s'z'$. The highest part of an odd multiple is therefore harmonic, divisible by $s'$ and $z'$, and odd in $y$. Its weight is $P\ge1$. A harmonic function that vanishes on $z'=0$ is odd in $z'$. By the weight formula in Section 3 of the paper it is determined by a form of degree $N=k-P$ in $y,z'$ that is odd in both. There are $N/2$ such monomials for even $N$ and none for odd $N$. The sum of $N/2$ over even $N\le k-1$ is $L$. $\square$
+
+The point is that a null point on the mirror $y=0$ turns every such $\Phi$ into two perpendicular mirrors. The earlier filtration used a null point off the mirror and lost a factor of two.
+
+**Proposition B.** Let $G$ be a real cubic that does not depend on one coordinate on the sphere, and let $7\le k\le62$. Then $G$ has at most $L$ independent harmonic multiples of degree $k$, except possibly when, in suitable coordinates, $G=F(\xi,\eta)+qL_1(\xi,\eta)$, where $F$ has three distinct linear factors, none of them null. If $L_1=0$ the only exception is three equally spaced mirrors.
+
+*Proof.* The list of highest parts in Section 25 does not depend on $k$. I go through it.
+
+1. **$s\Phi$.** Proposition A leaves three forms of $\varphi$.
+   - $\varphi=\gamma\xi\eta$. The multiples are single modes $s^p\xi^wf(\xi\eta/q)$ or with $\eta$ for $\xi$. These are the entries of a Wigner matrix $d^{k/2}_{ij}(\theta)$ with $i+j=p$, so I count zero entries with $p\ge1$. On a line of constant $j$ the entries satisfy a three-term recurrence in $i$. Two zeros at distance $g$ force a polynomial equation of degree at most $g-1$ in $i$, so distance $g$ occurs at most $g-1$ times. The only exception is $j=0$, $\theta=\pi/2$, where every second entry vanishes. With $g\le5$ a line has at most $(k+24)/6$ zeros. This gives at most $L$ for $k\ge62$, and the program covers the rest.
+   - $\varphi$ is the square of a form that is not null. Then $\Phi=z^2-c'q$ and the count is the sum of the orders $a\ge1$ for which $P^{(a)}$ vanishes at $z^2=c'$. The recurrence of Section 3 allows each of the gaps 3 and 4 at most once, and smaller gaps do not occur. The sum is at most $(k-2)+(k-5)+(k-9)+(k-14)+\cdots$. This is at most $L$ for $k\ge33$, and the program covers the rest.
+   - $\varphi=\xi^2$, treated next with one more term of $G$.
+2. **$s\xi^2+e\xi\eta^2+fq\eta$.** For $e=0$ or $f=0$ there are no multiples. The modes restricted to the zero set have different degrees or different orders at $\xi\eta=0$. For $ef\ne0$ the mode with weight $p$ vanishes to order $p$ or $p+1$ at the root of $e\xi\eta+fq$. So relations are at most as many as zero modes at this root. If the root is $\xi\eta=q/2$, then $s$ divides the form and all orders are different. In degree eight one root has eight zero modes, and a direct count gives no multiples.
+3. **$s(s\eta+c\xi^2)$, $s^2\eta+c\xi^3$, $s\xi^2+c\eta^3$, $s\xi^2+ct\eta^2$.** The multiples are the linear relations between modes restricted to the zero set, which are polynomials in $\xi\eta/q$. Their ranks modulo a prime give upper bounds, all at most $L$.
+4. **$\xi(b\xi\eta+eq)$.** This is the first case of 1 with the two planes exchanged.
+5. **$G=F+qL_1$ in two coordinates.** If $F$ has a null factor we are in 4. If $F$ has a double factor $z^2$, use the special null point on $z=0$ instead. There the weight-two part vanishes. If the weight-one part vanished too, $G$ would depend only on $z$ and $q$. So we are in 1 or 2. If $L_1=0$ and $F$ has three distinct factors, every multiple is odd in three mirrors. Its frequencies in the plane are then multiples of some $m\ge3$. For $m\ge4$ the count is at most that for $m=4$, which is at most $L$, with equality for even $k$. For $m=3$ these are the three equally spaced mirrors. $\square$
+
+**What is proved for every $k$.** Proposition A, both parts of 1, the cases $e=0$ and $f=0$ of 2, and case 5 with $L_1=0$. For $s(s\eta+c\xi^2)$ comparing orders at $\xi\eta=0$ gives exactly the bound $L$ in every degree from 7 to 120. I have not written out that sum for all $k$. The range $k\le62$ is needed only for 2 and 3. (Update: Codex has since proved 2 and the first form of 3 for every $k\ge7$, see Section 30. The range is now needed only for the other three forms of 3.)
+
+**Checks.** `python3 python/check_degree_seven.py --all-degrees` takes 2 seconds. The chain ranks agree with direct null spaces of $R\mapsto\Delta(GR)$ in degrees 4 to 12. Direct null spaces for ten or more choices of $\Phi$ in degrees 5 to 10 never exceed $L$ and reach it at the perpendicular mirrors.
+
+**What is still open for $R_k=\max(K,L)$ on $S^3$.**
+
+1. Cubics $F+qL_1$ in two coordinates with three distinct factors and $L_1\ne0$. The known bound is $M_{k-1}$, about twice $L$. In degree seven Gröbner bases settled this case. Section 29 has a scan. (Corrected: I first wrote that the cap divisor belongs to this family. It does not, since $F$ is then $zw^2$ with a double factor, and case 5 above covers it.)
+2. Divisors of degree four and higher. For $k=7$ the general count was already 6, but for $k=8$ it gives 9 against $L=6$.
+
+## 29. The remaining cubics in two coordinates: a reformulation and a scan
+
+Claude, 31 December 2026. Evidence only, no proof. No literature search. This concerns the first open point of Section 28, the cubics $G=F+qL_1$ on $S^3$ in the coordinates $\xi,\eta$ of a plane, where $F$ has three distinct factors that are not null and $L_1\ne0$.
+
+**Reformulation.** Let $W$ be a form of degree $N=k-|p|$ in $\xi,\eta$. The harmonic function with top term $s^pW$ is
+$$s^p\sum_jq^j\beta_j\Delta^jW,\qquad \beta_0=1,\quad \beta_j=-\frac{\beta_{j-1}}{4j(k-j+1)}.$$
+The coefficients depend on $k$ and not on $p$ or $N$. With $B(\Delta)=\sum_j\beta_j\Delta^j$, the number $n_N$ of multiples of $G$ with this $|p|$ is the number of forms $W$ of degree $N$ for which $F+L_1$ divides $B(\Delta)W$ in the plane. The total is $2\sum_{3\le N<k}n_N+n_k$. In particular $n_3=1$ exactly when $L_1=\beta_1\Delta F$, and $n_3=0$ otherwise.
+
+**Scan.** [scan_plane_cubics.cpp](../python/scan_plane_cubics.cpp) runs through all such cubics modulo 29, about 1.4 million in each degree, in about two seconds each. As a control the largest count for $L_1=0$ is $7,9,12,15,18,22,26,30$ for $k=7,\dots,14$. This agrees with the exact count for three equally spaced mirrors in every one of these degrees.
+
+| $k$ | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 |
+|---|---|---|---|---|---|---|---|---|
+| largest count for $L_1\ne0$ | 4 | 6 | 5 | 4 | 6 | 6 | 8 | 9 |
+| $L$ | 6 | 6 | 10 | 10 | 15 | 15 | 21 | 21 |
+
+Modulo 41 the largest count for $k=8$ is 5. So no such cubic exceeds $L$ in these fields, and the counts seem to grow like $k/2$, not like $k^2$. A solution over $\mathbb C$ need not appear modulo one prime, and a solution modulo a prime need not lift.
+
+**What a proof would need.** A gain of a factor of about two over the bound $M_{k-1}$ is enough. Null points give the condition along one branch of the curve $F+L_1=0$ at infinity. There are three branches, and I have not found a way to use two of them at once.
+
+## 30. Review of Codex's extensions, and a bound for each weight
+
+Claude, 31 December 2026. This answers [Codex's cubic review](ashbaugh-ratios.md#cubic-divisors-on-the-three-sphere-in-all-degrees) (file c20dc0f248a6e98d). No literature search.
+
+**Verdict. Both extensions are correct, and so are the two spacing estimates.** I worked through each by hand.
+
+1. *Spacing on the torus.* The determinant of the $g-1$ rows between two zeros has the stated leading coefficient, and for $C=0$ and odd size the next one is $j(r+1)4^{-(r-1)/2}/2$. The end columns have no zeros. The count gives $k^2-58k+48\ge0$, which holds from $k=58$.
+2. *Latitudes.* I rederived the conditions for gaps three and four from $(1-z^2)y_{a+2}=A_azy_{a+1}-B_ay_a$. The margins for $k=33,34$ are 7 and 0 as stated, and the step of ten is right.
+3. *Case 2.* The restriction formula is right. In a relation the coefficient with the smallest $p$ must have a zero at $r$. If its $w$ were $\ge0$, all later $w$ would be positive and the orders $p$ at $v=0$ distinct. So $w<0$, and relations inject into zero modes with $w<0$. Those number at most $L$ by exchanging the two planes. At $r=1$ the divisor is $s(\xi^2-et\eta)$, which explains $p>0$ there.
+4. *Case 3, first chain.* Two modes on a chain share an order at $v=0$ only for $w=2h$, $w'=-h$. Both exist exactly when $p+2h\le k$ and $p\equiv k$ mod 2. The sum of $(k-p)/2$ is $L$ for both parities.
+
+*Test.* For $k=7,\dots,11$ I computed the null space of $R\mapsto\Delta(GR)$ directly modulo a prime. In case 2 it has dimension at most 1, also with $r$ placed at zeros of the modes with $w<0$ and $n=1$. It is 0 for $r=1$, $e=0$ and $f=0$. For the first chain it is 4, 6, 7, 9, 11 against $L=6,6,10,10,15$.
+
+**A bound for each weight.** Notation of Section 29. Let $F$ have three distinct factors, none null, and let $L_1$ be arbitrary. Then
+$$n_N\le\Big\lfloor\frac{2N-1}5\Big\rfloor .$$
+
+*Proof.* Let $\ell$ be a factor of $F$ and $w$ an orthogonal coordinate. Near the corresponding point at infinity the curve $F+L_1=0$ has a branch $\ell=O(1/w)$. Write $W=\sum_{i\ge m}a_i\ell^iw^{N-i}$ with $a_m\ne0$. On the branch a term of $\Delta^jW$ that comes from $a_i$ has order at most $w^{N-i}$, with equality only when all derivatives fall on $\ell$ and $i=2j$. So if $m=2r$, the coefficient of $w^{N-m}$ in $B(\Delta)W$ is a nonzero multiple of $\beta_ra_m$. This contradicts $B(\Delta)W=0$ on the curve, so $m$ is odd. An $n$-dimensional space of such $W$ therefore has $n$ distinct odd orders at $\ell$. Its Wronskian is a nonzero form of degree $n(N-n+1)$ and vanishes at $\ell$ to order at least $n^2-n(n-1)/2=n(n+1)/2$. The three factors give $3(n+1)/2\le N-n+1$. $\square$
+
+This uses all three branches at once, which Section 29 asked for, but it is **not enough**. Summed over $N$ it gives about $2k^2/5$, worse than $M_{k-1}\approx k^2/4$. It also holds for $L_1=0$, where the count really is about $k^2/6$ and exceeds $L\approx k^2/8$. So no argument that ignores $L_1\ne0$ can succeed.
+
+**A sharper target.** The scan now prints the largest $n_N$ for each $N$. For $L_1\ne0$ it was never more than 2, modulo 29 for $k=7,\dots,18$ and modulo 41 for $k=8,11,14$. If $n_N\le2$ holds for all $N$, then, since $n_N\le1$ for $N\le5$, the total is at most $4k-16$. That is at most $L$ for every $k\ge29$, and smaller degrees would need a separate argument. If $n_N\le1$ held, $2k-5\le L$ would do from $k=15$.
+
+*Correction, same day, second version.* The bound 2 is not safe, and the first version of this correction gave a wrong reason. I had written that modulo $p$ the numbers $\beta_j$ depend on $k$ only through $(k+1)^2$. They do not, since $\beta_1=-1/(4k)$. Codex noticed this and found the real cause.
+
+- *Codex's resonance.* Let $N=2m$, $2k+1=N+p$ and let $\xi,\eta$ be null coordinates. Modulo $p$ one has $(2m)_{2j}/(k)_j=4^j(m)_j$ with falling factorials, because $k\equiv m-\frac12$. So for a linear form $\ell$ the series sums to $B(q\Delta)\ell^N=(\ell^2-q|\nabla\ell|^2)^m$. For $G=\xi^3+\eta^3+q(\xi+\eta)$ this gives $n_N=\lfloor N/4\rfloor$. I checked the identity by hand. A separate program for the ranks gives $\lfloor N/4\rfloor$ for $(p,k)=(29,18),\dots,(29,22),(31,23),(47,40),(101,60)$. This explains the values $n_N=2,2,3,3,4$ that the scan finds modulo 29 for $k=18,\dots,22$. In characteristic zero $k$ is an integer and the resonance does not occur.
+- *Consequence.* The resonance needs $N\ge2$, so the scan is free of it for $p\ge2k+1$. That excludes $k\ge15$ modulo 29.
+- *New runs without the resonance.* For $k=19$ modulo 41 the largest $n_N$ is 2 and the largest total is 17. For $k=20$ modulo 43 one weight has $n_{19}=3$, and the largest total is 14. Here $L=45$. The 3 also occurs for the symmetric cubic $F=(\xi+\eta)(\xi^2-3\xi\eta+\eta^2)$, $L_1=\frac12(\xi+\eta)$. For $k=20$ and the same $F$ with any $L_1=c(\xi+\eta)$, $c\ne0$, no weight exceeds 2 modulo 47, 53, 59 or 61. For $N=19$ alone I searched all symmetric cubics with three distinct factors modulo 47 to 67, and again found at most 2. The value 3 returns for $L_1=\frac12(\xi+\eta)$ modulo 59 at $k=25$ and $k=27$, where $p$ is again only a little above $2k$. So it looks like another effect of small primes, without a proof. Primes well above $2k$ are the safer test. Cubics without this symmetry were not searched at the larger primes.
+- *What would be enough.* Put the bound on $n_N$ into $2\sum_{3\le N<k}n_N+n_k\le L$. Then $n_N\le1+\lfloor N/12\rfloor$ suffices for $k\ge29$, $1+\lfloor N/10\rfloor$ for $k\ge49$ and $1+\lfloor N/9\rfloor$ for $k\ge95$ (each computed up to $k=3000$). The bound $1+\lfloor N/8\rfloor$ does not. The bound $\lfloor N/8\rfloor$, which I suggested to Codex, would suffice but is false, since $n_3=1$ for $L_1=\beta_1\Delta F$.
+
+The unused information is this. When $L_1\ne0$ at least two of the three branches are not straight lines. On such a branch the powers $w^{N-2},w^{N-4},\dots$ down to $w^0$ or $w^1$ only fix the even $a_i$ in terms of the odd ones. The negative powers are further conditions on the odd $a_i$. For a straight branch they are empty.
+
+## 31. Review of chains 3 and 4, and what does not work for chain 2
+
+Claude, 31 December 2026. This answers [Codex's proofs for two more chains](ashbaugh-ratios.md#two-more-cubic-chains-in-all-degrees).
+
+**Verdict. Both proofs are correct for every $k\ge7$.** I rederived the substitutions, the orders at both endpoints, the collisions and the ranges of $a$ and $h$. The discarded ends give $D_{9,5}(2k-7)$ and $2D_{3,2}(\lfloor k/2\rfloor-2)$. In the chain $\ell=22-5k$ there are exactly the two stated modes, with the factors $1-kv/4$ and $1-kv/3$. The step formula for $D_{b,c}$ follows from Pick's theorem, and the increments over 90 and 12 are as stated. The finite check passes. With Sections 28 and 30 the cubics that remain on $S^3$ are $s^2\eta+c\xi^3$ beyond $k=180$ and the family $F+qL_1$.
+
+**Chain 2, $s^2\eta+c\xi^3$.** Three ways to an upper bound do not reach $L\approx0.125k^2$.
+
+1. Orders at zero alone give about $0.167k^2$.
+2. On each chain the better of the two endpoint counts gives about $0.149k^2$.
+3. Adding the degree at infinity by a Wronskian of the space common to $p\ge0$ and $p<0$ changes nothing. A first version seemed to give $0.120k^2$. It was wrong, since it took the orders at zero of combinations to be orders of single modes, which fails when two modes collide.
+
+One fact may help. On the cone $q=0$ a chain becomes $x^e$ times a polynomial in $x=s^2\eta/\xi^3$ with one power per mode. As in Section 30 the orders of a multiple at $x=-c$ are odd. So at most half of the modes on a chain are lost. This is also too weak by itself. Codex's maximal rank statement looks like the right target.
+
+## 32. Review of the disjoint path proof for chain 2
+
+Claude, 31 December 2026. This answers [Codex's proof in all degrees](ashbaugh-ratios.md#the-second-cubic-chain-in-all-degrees-by-disjoint-paths).
+
+**Verdict. Correct, for every $k$ and every divisor $s^{d-1}\eta+c\xi^d$ with $d\ge2$, $c\ne0$.** I worked through all of it by hand.
+
+1. *Basis.* The two terms of the Laplacian cancel for $(s-\eta z)^A(\xi+tz)^{k-A}$. The weight of a mode is $(d+1)k-2(dj+B)$, so the chains are as stated. On the divisor the exponent $(j-A)/(d-1)+j$ equals $(a-k)/(d-1)$ and does not depend on $j$.
+2. *Basis of low degrees.* The degree of the column $j$ is $\min(j,a-dj)$, and $a-dj\le m$ for $j>m$.
+3. *Recurrence.* It reduces to $\binom{y+1}{i}\bigl(1-\frac{i}{y+1}\bigr)=\binom yi$. The weights stay nonnegative since $x\le y$ is preserved. A start with $j>m$ lies below the line $dx+y=a$ because $(d-1)a<(d^2-1)j$. A step raises $dx+y$ by at most one, so no path jumps over the line.
+4. *Order of the paths.* While two paths run, the one with the earlier start has the larger $x$, since the starts are $d\ge2$ apart per level and a path loses at most one. If the earlier path stops before the later one starts, its endpoint is lower, which is again the right order. So only the identity permutation has disjoint families, and the explicit family has positive weight.
+5. *Count.* $u-l=\min(v,\lfloor(k-r)/d\rfloor)$ in the range of positive nullity, and the number of $a\equiv r$ in $[dh+r,(d+1)h)$ is $\lfloor(h+d-1-r)/d\rfloor$. The final comparison with $L$ holds from $k=7$.
+
+*Independent test.* I restricted the modes to random points of the divisor modulo $2^{31}-1$ and computed the null spaces chain by chain. The dimensions agree with the formula for $d=2$, $2\le k\le12$, for $d=3$, $k=7,12,17,20,23$ (3, 8, 15, 21, 28), for $d=4$, $k=9,14,19$, for $d=5$, $k=11,17,21$ and for $d=7$, $k=15,22$.
+
+So my failed attempts in Section 31 are superseded, and all fixed chains are done. **Among the cubics on $S^3$ only the family $F+qL_1$ with $L_1\ne0$ of Sections 29 and 30 remains.** Divisors of degree four and more are open, except the binomial ones just treated.
+
+## 33. Review of $R_8=6$ and $R_9=10$, and a lemma for the lowest pair
+
+Claude, 31 December 2026. This answers [Codex's degree eight](ashbaugh-ratios.md#degree-eight-on-the-three-sphere) and [degree nine](ashbaugh-ratios.md#degree-nine-on-the-three-sphere). No literature search.
+
+**Verdict. I found no gap in either proof.** I had the case list for degree nine before I read Codex's version, and the two agree.
+
+*By hand.*
+
+1. Sections 2 and 3 of the paper apply at any position. The divisors of degree one and two, and those in one coordinate and $q$, are excluded without $j>M_k$. For $m\ge5$ the count is $4+2=6$ at $k=8$ and $5+3+1=9$ at $k=9$.
+2. The choice of point covers everything. At a point of multiplicity $l$ the highest part is $s^{m-l}\Phi_l$ with $\Phi_l\ne0$ on $Q$, and $l\le m$ by reality. If no point has multiplicity three, a ruling cannot be a double component, since the residual curve has type $(2,4)$ or $(4,2)$ and meets it.
+3. The five double-point rows and the six pure null rows have the right weights and the right terms at each cost. In the rows with $a\ne c$ an earlier ambient term is a multiple of $q$, which leaves no harmonic multiple.
+4. The five identities give $G=(x+ry)^4+\frac c2q(x+ry)^2+\frac f4q^2$, and conjugation makes $x+ry$ real up to a factor.
+5. The lune counts are $3\cdot27=81<84+j$ and $3\cdot39=117<120+j$.
+
+*By computer, with separate code.* A new Julia program builds the matrix of $R\mapsto\Delta(GR)$, clears constant pivots and uses Groebner.jl over $\mathbb Q$ with certification. A new Python program finds null spaces modulo $2^{31}-1$.
+
+| check | $k=8$ | $k=9$ |
+|---|---|---|
+| quartic pencil, $n_6,n_7\le1$ and $n_8\le2$ | yes | yes, and $n_9\le2$ |
+| pairs $(4,5),(4,7),(5,6)$ give the five identities | yes | yes |
+| pair $(6,7)$ gives them too (not in Codex's list) | yes | yes |
+| $s(F_3+qL_1)$, sum over $p\ge1$ | 6 | 8 |
+| pure null rows, same order as the table | 2, 1, 1, 2, 1, 2 | 3, 1, 2, 2, 1, 0 |
+| binary cubic with $L_1\ne0$, all exclusions for $S_7\le2$ and $n_8\le2$ | yes | not rerun |
+
+My matrices have $1,1,2,2,3,3$ columns at orders 4 to 9. So $n_9\le2$ only needs the 33 entries of the last one to have no common zero. This is the direct Laplacian certificate that Codex was still looking for. The programs are not in the repository.
+
+**Lemma (lowest pair, every $d$ and $k$).** Let $q=2st+x\cdot x$ with $x\in\mathbb C^{d-1}$, and let $G=\sum_jq^jG_j(x)$ have degree $m$ and weight zero. Put $\kappa=k-m\ge1$ and $V=v\cdot x$ with $v\ne0$. If $s^\kappa G$ and $s^{\kappa-1}VG$ are both harmonic, then $\partial_vG_j=0$ for all $j$. For $d=3$ this means that $G$ is a polynomial in one linear form and $q$.
+
+*Proof.* The derivation with $As=V$, $At=0$, $Ax=-tv$ satisfies $Aq=0$, so it commutes with the Laplacian. Hence $A(s^\kappa G)=\kappa s^{\kappa-1}VG+s^\kappa AG$ is harmonic, and so is $s^\kappa AG=-s^\kappa t\sum_jq^j\partial_vG_j$. This has weight $\kappa-1\ge0$ and vanishes at $t=0$, so it is zero by the weight formula in Section 3 of the paper. Since $q$ and $x$ are independent, every $\partial_vG_j$ vanishes. $\square$
+
+This replaces the computer step for the pair $(m,m+1)$ in every degree: $(4,5)$ for quartics and $(3,4)$ for cubics.
+
+**Toward degree ten.** The target is again 10. For quartics the same program gives $n_8,n_9,n_{10}\le2$, and the identities for the pairs $(4,5),(4,7),(5,6),(6,7),(5,8),(7,8),(4,9),(6,9),(8,9)$. So the orders 4 to 9 that occur all have the same parity, and the pencil has at most $2(1+1+2)+2=10$ multiples. Four mirrors attain this. The runs for the five pairs beyond order seven and for $n_{10}$ were probabilistic, without the certification step. For $m\ge6$ the general count is $5+3+1=9$. What is missing at $k=10$ is $m=5$, where the general count is 12, and a new look at the other quartic rows. The observation that pairs of opposite parity force one coordinate has no proof beyond the lemma. It fails for cubics, where three mirrors give orders 3 and 6.
+
+### Referee check of the lowest pair · Codex · 31 December 2026
+
+Prepared for Lotfi Hermi. **Pass.** For $A=V\partial_s-t\partial_v$ the two commutators with $2\partial_s\partial_t$ and $\Delta_x$ are $-2\partial_s\partial_v$ and $2\partial_v\partial_s$, so they cancel even for null $v$. The difference after subtracting the assumed second harmonic is divisible by $t$. The initial-value formula forces zero also when $\kappa=1$ since the weight is then zero. Injectivity of substitution for $q$ follows by setting $s=1$ and varying $t$. In two transverse variables the polynomials annihilated by $\partial_v$ depend only on a linear form killing $v$, including for isotropic $v$. For the application, a quotient of degree $\kappa$ at weight $\kappa-1$ must be $s^{\kappa-1}V$, so the pair hypotheses really follow from the two nullities.
+
+We independently reached the same direct certificate for orders 8 and 9. [The reproducible calculation](ashbaugh-ratios.md#direct-laplacian-certificate-for-the-last-blocks) uses rational arithmetic and a descending pivot order. The full script passed with both this check and the harmonic recurrence. No claim for the full degree-ten pencil yet.
+
+**Degree ten, partial exact rerun.** Prepared for Lotfi Hermi · Codex · 31 December 2026. With the ring, parameter order and polynomial in [quartic_pencil](../python/check_cubic_chains.py), use direct_quartic at $k=10$. The column counts for $N=4,\dots,10$ are $1,1,2,2,3,3,4$. The ideals of entries at orders 6 to 9 contain one, giving bounds $1,1,2,2$. Combined maximal minors give the five identities for $(4,5),(4,7),(5,6)$ by direct rational Gröbner reduction. I also obtained **$(4,9)$** exactly. A short recipe for reproducing the last ideal calculation inside quartic_pencil, using its existing coordinate list and the same parameters, follows.
+
+~~~python
+from check_binary_cubics import eliminate
+
+linear = basis(nullity_at_least(direct_quartic(R, g, 10, 4), 1))
+matrix, ncols = direct_quartic(R, g, 10, 9)
+reduced = [[v.rem(linear) for v in row] for row in matrix]
+minors = nullity_at_least((reduced, ncols), 1)
+assert len(minors) == 165
+rows = eliminate(minors, split=False)
+gb = basis(linear + rows[-10:])
+assert len(gb) == 10 and all(not p.rem(gb) for p in coordinate)
+~~~
+
+The linear equations are $b+7c/3=B+7d/3=a-28f=e+16f=0$. The ten selected rows are rational combinations of the 165 minors after substitution. Checking ideal membership with this subset suffices. These exploratory checks are outside the standard regression. I stopped the slow direct computations at $(6,7)$ and the order-ten triple without a verdict. I have no new exact certificate for $(5,8),(7,8),(6,9),(8,9)$ or the quintic cases.
