@@ -39,6 +39,7 @@ def inserted(base, name):
     k = np.exp(2j*np.pi/3)
     reach = 7.
     grid = np.linspace(-2.5, 2.5, 501)
+
     def ode(x, v):
         return np.append(lax3.rhs(x, v[:3], -1j, base), -abs(v[0])**2)
     ini = np.exp(1j*k*reach)

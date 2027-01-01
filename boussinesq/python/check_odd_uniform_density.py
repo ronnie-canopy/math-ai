@@ -72,7 +72,7 @@ def diagonal(n, sign, phase, variable, free=False, r=3):
     k = n//2
     order = np.argsort(abs(vals))
     assert abs(abs(vals[order[k]])-1) < 1e-10
-    idx = order[:k+k%2]
+    idx = order[:k+k % 2]
     jump = -1j*n*(basis[:, idx]@np.linalg.inv(basis)[idx, :])[0, -1]
     if not variable:
         orientation = (-1)**(k+1)

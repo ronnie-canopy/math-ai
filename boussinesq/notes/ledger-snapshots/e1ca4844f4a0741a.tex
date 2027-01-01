@@ -1,0 +1,24 @@
+% christoffel_3_systems.tex Lemma 3.2 lem:compact
+At each fixed real part, $|a_L|$ and $k_L$ are nondecreasing with height $y\ge0$. On $\C_+$,
+\[
+ 0\le\Delta\log k_L\le y^{-2}.
+\]
+Every sequence of lengths tending to infinity in $N$ has a subsequence on which $h_L$ tends locally uniformly in $\C_+$ to a positive harmonic function $U$. On that subsequence $\sigma_L$ tends vaguely to
+\begin{equation}\label{eq:riesz}
+ \sigma=(2\pi)^{-1}\Delta U_{\rm even},
+\end{equation}
+where $U_{\rm even}(x+iy)=U(x+i|y|)$ off the line, interpreted as a locally integrable function on the plane.
+
+For each $s$ every real linear combination of the components of $v(s,z)$ is entire of exponential type by Gronwall. A nontrivial real linear form vanishing on this column at a nonreal parameter forces $k_s=0$ there by the flux identity. Then $Av=0$ almost everywhere up to $s$, so the same solution solves the equation for every parameter. The combination is then identically zero. Otherwise all its zeros are real. In the Hadamard product of genus at most one the linear exponential coefficient is real by reality on the line. Exponential factors therefore have constant modulus on vertical lines, while each linear factor has nondecreasing modulus for $y\ge0$. Apply this also to the rows of $A(s)^{1/2}$ and integrate. From \eqref{eq:flux},
+\[
+ \Delta\log k_L=y^{-2}-|Q_L'|^2/(\im Q_L)^2 ,
+\]
+which gives both bounds by Schwarz--Pick.
+
+Consider the subharmonic functions on the plane
+\[
+ u_L=L^{-1}\log|a_L|+(2L)^{-1}\log(\im Q_L(i)/L).
+\]
+Harnack's inequality for $\im Q_L$ and \eqref{eq:flux} give $h_L-u_L=O_K(1/L)$ on compact subsets $K$ of $\C_+$. Gronwall and \eqref{eq:budget} give $k_L\le e^{C_K L}$ on any plane compact for $L\in N$. Hence $u_L$ is locally bounded above off the real line, and across it by vertical monotonicity and symmetry. At $i$ it is bounded below by \eqref{eq:kernel}.
+
+Subharmonic compactness now gives an even subsequential limit in $L^1_{\rm loc}(\C)$, as in the logarithmic compactness argument of \cite[Theorem 5.3]{EGL}. Off the line convergence is locally uniform by harmonicity and the mean value estimate. The upper half of the limit is positive by \eqref{eq:kernel}. Since $\Delta u_L=2\pi\sigma_L$, distributional convergence gives \eqref{eq:riesz}. Smooth tests on the line extend to smooth plane tests, and positivity gives uniform local mass bounds by smooth majorants. This proves vague convergence.

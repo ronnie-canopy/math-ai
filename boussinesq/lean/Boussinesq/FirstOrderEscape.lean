@@ -1,5 +1,10 @@
 import Mathlib
 
+/-!
+Paper X, Corollary 5.1(ii). The dimension count that excludes an injective scalar evaluation on the flux annihilator at
+a positive intersection. The variation and the differential equations are on paper, see notes/first-coefficient-removal.md.
+-/
+
 namespace Boussinesq.FirstOrderEscape
 open Module
 

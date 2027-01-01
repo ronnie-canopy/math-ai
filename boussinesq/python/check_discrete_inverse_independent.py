@@ -178,7 +178,9 @@ def perron(M: np.ndarray) -> tuple[float, np.ndarray]:
 def generator(x: np.ndarray, lam: float, m: float, h3: np.ndarray, sites: int) -> np.ndarray:
     """Ground-state generator Q_ij = L_ij h_j/h_i - lam delta_ij on a ring of `sites` sites (rates periodic)."""
     b, c, d = x[:3], x[3:6], x[6:]
-    h = lambda n: h3[n % 3] * m ** (n // 3)
+
+    def h(n):
+        return h3[n % 3] * m ** (n // 3)
     Q = np.zeros((sites, sites))
     for n in range(sites):
         r = n % 3

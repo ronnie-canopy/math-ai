@@ -41,7 +41,8 @@ def part_b() -> None:
                 worst = max(worst, abs(g_ref - g) / abs(g))
             other = green_monodromy(lam=lam, x0=x0 + 0.17, pot=pot)
             smallest_other = min(smallest_other, abs(other - green_monodromy(lam=lam, x0=x0, pot=pot)) / abs(other))
-        sym = max(abs(pot[0](x0 + t) - pot[0](x0 - t)) + abs(pot[2](x0 + t) - pot[2](x0 - t)) for t in np.linspace(0, 0.5, 11))
+        sym = max(abs(pot[0](x0 + t) - pot[0](x0 - t)) + abs(pot[2](x0 + t) - pot[2](x0 - t))
+                  for t in np.linspace(0, 0.5, 11))
         print(f"   x0 = {x0}: the coefficients are not symmetric about x0 (largest |f(x0 + t) - f(x0 - t)| = {sym:.2f})")
         assert sym > 0.5
     print(f"B. G_H for the reflected coefficients against G_H at the reflected point: relative difference {worst:.1e};"

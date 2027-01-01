@@ -128,7 +128,8 @@ def localized(a, b):
             k = width*s
             value, vec = band(k)
             actual += weight*(left@vec)*(right@vec)*np.exp(1j*(s*xi-time*(value-speed*k)))
-        model = (left@center)*(right@center)*np.dot(weights, np.exp(1j*(xi*points-a*points**3-b*points**5-seventh/coeff*points**7)))
+        model = (left@center)*(right@center)*np.dot(weights, np.exp(1j*(xi*points-a*points**3-b*points**5
+                                                                        - seventh/coeff*points**7)))
         errors.append(abs(actual-model)/(2*np.pi))
     print('Scaled errors with |k| <= width', errors)
     # The leading periodic-amplitude correction is O(width) with a

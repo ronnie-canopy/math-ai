@@ -6,10 +6,11 @@ rho = xi/(2 sin theta), b_a(xi) = sum_j v_j^(xi) (-rho e^{i theta})^j, the quadr
 A. Exact: this against the residue at infinity, n <= 6, rational data.
 B. H_M from the symbol calculus of L^(1/n) on a grid, second difference at zero, against the formula, n = 2, 3, 4, 5.
 C. Exact: the signs of sin(pi M a/n), a = 1..n-1, agree exactly for M = +-1 mod 2n; all n <= 12, one period of M.
-D. H_(2n-1) is stationary along flows L_t = [P_m, L], P_m = (L^(m/n))_+, n = 3, 4, 5, with scaling as control. No time stepping.
-   The linear flow at zero has imaginary frequencies (n = 4, m = 2).
+D. H_(2n-1) is stationary along flows L_t = [P_m, L], P_m = (L^(m/n))_+, n = 3, 4, 5, with scaling as control.
+   No time stepping. The linear flow at zero has imaginary frequencies (n = 4, m = 2).
 E. The averaged determinant (z and -z) is definite for n = 3 and indefinite for n = 5, 7 (quadrature).
-F. Remainder of H_(2n-1) after its quadratic part, divided by the cube of the norm sum |v_j|_(H^j), for frequencies up to K <= 10."""
+F. Remainder of H_(2n-1) after its quadratic part, divided by the cube of the norm sum |v_j|_(H^j),
+for frequencies up to K <= 10."""
 from itertools import pairwise
 
 import numpy as np
@@ -226,7 +227,8 @@ def remainder():
                 v = [.3*f/size for f in v]
                 seen = max(seen, abs(energy(n, v, 2*n-1)-formula(n, v, 2*n-1))/.3**3)
             worst.append(seen)
-        print(f'F. n = {n}: largest remainder/norm^3 for frequencies up to 2, 4, 7, 10:', np.array2string(np.array(worst), precision=4))
+        print(f'F. n = {n}: largest remainder/norm^3 for frequencies up to 2, 4, 7, 10:',
+              np.array2string(np.array(worst), precision=4))
         assert max(worst) < 1
 
 

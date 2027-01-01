@@ -224,7 +224,8 @@ def main():
         n, c3, c1, bad = part_b(par, branch_real, N_REAL)
         total_bad += bad
         print(f"k={k} {mode}: {len(res)} upper branch points; real scan {n} points "
-              f"({c3} with three real roots, {c1} with one), sign violations {bad}  [{time.time()-t0:.0f} s]", flush=True)
+              f"({c3} with three real roots, {c1} with one), sign violations {bad}  [{time.time()-t0:.0f} s]",
+              flush=True)
     print(f"SUMMARY: min (selected distance / colliding separation) {worst_ratio:.3g}, "
           f"max path disagreement {worst_agree:.2e}, real sign violations {total_bad}")
     ok = worst_ratio > 10 and worst_agree < 1e-6 and total_bad == 0

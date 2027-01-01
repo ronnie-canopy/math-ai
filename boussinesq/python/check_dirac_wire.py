@@ -2,11 +2,13 @@
 
 D_k = [[i d, x, k f], [x, -i d, 0], [k f, 0, i d]], f = exp(4 - 1/(x(1-x))) on (0, 1).
 A. The first block has the eigenvalues 0, +-sqrt(2), +-2, +-sqrt(6): zeros of the matching determinant.
-B. For k > 0 the scattering phase theta(E) of the free channel is defined at every tested energy, |a_+| = |a_-|, and near a
-   former eigenvalue it decreases by 2 pi (after the slow background phase): one bound state becomes one winding.
+B. For k > 0 the scattering phase theta(E) of the free channel is defined at every tested energy, |a_+| = |a_-|,
+   and near a former eigenvalue it decreases by 2 pi (after the slow background phase):
+   one bound state becomes one winding.
 C. The width of the change is k^2 |int f u_1 e^{iEx} dx|^2 up to relative errors of the order k^2 (golden rule).
-D. The formula P(a, b) = (v, Xv), v = S^{-1}(a - Y^* b), S = 1 - Y^* X, for the projection onto a graph along the complement of
-   another one; and the invariance of the flux of the transfer matrix from 0 to 1 at real energies.
+D. The formula P(a, b) = (v, Xv), v = S^{-1}(a - Y^* b), S = 1 - Y^* X,
+   for the projection onto a graph along the complement of another one;
+   and the invariance of the flux of the transfer matrix from 0 to 1 at real energies.
 E. Zero-energy change of variables for integrable R outside local L^2. Compare direct transfer
    with the weighted equation to 2e-10, including a noncommuting regular term.
 Not tested: the operator domain, limiting absorption or the spectral theorems themselves.
@@ -164,7 +166,8 @@ def main():
             th = np.unwrap(np.angle(s))
             # resonance position and width from the largest derivative: theta' = +-(G)/((E-e)^2+G^2/4), maximum 4/G
             sg = np.sign(th[-1] - th[0])
-            p, _ = curve_fit(turn, grid - E0, sg * th, p0=[0, gam, sg * th.mean(), 0.0], x_scale=[gam, gam, 1, 1 / gam], method='trf')
+            p, _ = curve_fit(turn, grid - E0, sg * th, p0=[0, gam, sg * th.mean(), 0.0],
+                             x_scale=[gam, gam, 1, 1 / gam], method='trf')
             res = abs(turn(grid - E0, *p) - sg * th).max()
             rows.append((E0, k, p[0], abs(p[1]), gam, res, th[-1] - th[0]))
     print('   E0      k     shift       width       golden rule  misfit    change of theta')
@@ -173,7 +176,8 @@ def main():
     report('B unitarity of the phase', worst_mod < 1e-8, f'{worst_mod:.1e}')
     report('B winding 2 pi', all(r[5] < 0.02 and -6.4 < r[6] < -6.1 for r in rows))
     rel = [abs(r[3] / r[4] - 1) for r in rows]
-    report('C golden rule, error of order k^2', all(rel[2 * i + 1] < 0.4 * rel[2 * i] + 2e-4 for i in range(3)) and max(rel) < 0.1,
+    report('C golden rule, error of order k^2',
+           all(rel[2 * i + 1] < 0.4 * rel[2 * i] + 2e-4 for i in range(3)) and max(rel) < 0.1,
            ' '.join(f'{x:.1e}' for x in rel))
     # D
     rng = np.random.default_rng(1)

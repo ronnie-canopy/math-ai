@@ -5,16 +5,17 @@ s = kappa for x <= -a, s = -kappa for x >= a, and t = nu for |x| >= a. Put phi =
     q_1 = 3 t^2 - s^2 - 2 s',      p = -lam_0 - 2 s^2 t - 2 t^3 - 3 s t' - s' t - t''.
 Then q_1 and p are smooth and real with support in [-a, a], H phi = lam_0 phi, and phi decays exponentially.
 
- A. Exact: the formulas solve H phi = lam_0 phi for arbitrary functions s, t; q_1 |phi|^2 = |phi'|^2 - 2 Re(phi'' conj(phi)),
-    that is B(phi, phi) = 0; q_1 = p = 0 where s = +-kappa and t = nu; s = -kappa tanh(kappa x), t = nu gives the decaying
-    soliton of Proposition 6.7.
+ A. Exact: the formulas solve H phi = lam_0 phi for arbitrary functions s, t;
+    q_1 |phi|^2 = |phi'|^2 - 2 Re(phi'' conj(phi)), that is B(phi, phi) = 0; q_1 = p = 0 where s = +-kappa and t = nu;
+    s = -kappa tanh(kappa x), t = nu gives the decaying soliton of Proposition 6.7.
  B. Numerical, independent of the formulas for phi: for three choices of (lam_0, s, t) with a = 3/2 the function D of
     Proposition 5.8 is computed by integrating H psi = lam psi. D(lam_0) = 0 and alpha(lam_0) = 0; the solution psi is a
     multiple of phi; and the number of eigenvalues from the Levinson-type formula of Proposition 5.12(v).
- C. Exact: the example of Deift, Tomei and Trubowitz (CPAM 35 (1982), Remark 2 after Theorem 1, (17)) in their convention
-    L = i d^3 - i (2 q d + q') + p (so q = -q_1/2 and their p is -p here). The function e^(-i mu x) / cosh(sqrt3 mu x) is an
-    eigenfunction with eigenvalue 8 mu^3 when q = -9 mu^2 / (2 cosh^2) and p = 9 mu^3 / cosh^2. The printed p = 9 mu^2 / cosh^2
-    fails; this is a misprint. It is the soliton case of A with nu = -mu.
+ C. Exact: the example of Deift, Tomei and Trubowitz (CPAM 35 (1982), Remark 2 after Theorem 1, (17)) in their
+    convention L = i d^3 - i (2 q d + q') + p (so q = -q_1/2 and their p is -p here).
+    The function e^(-i mu x) / cosh(sqrt3 mu x) is an eigenfunction with eigenvalue 8 mu^3 when q = -9 mu^2 / (2 cosh^2)
+    and p = 9 mu^3 / cosh^2. The printed p = 9 mu^2 / cosh^2 fails; this is a misprint.
+    It is the soliton case of A with nu = -mu.
 """
 
 import math
@@ -167,7 +168,8 @@ def part_b() -> None:
         edge = max(abs(f(sign * A_SUPPORT)) for f in (case.q1, case.p) for sign in (1.0, -1.0))
         xs = np.linspace(-A_SUPPORT, A_SUPPORT, 2001)
         for x in (-0.9, -0.2, 0.55):  # q_1' against a difference quotient of q_1
-            assert abs((case.q1(x=x + 1e-5) - case.q1(x=x - 1e-5)) / 2e-5 - case.dq1(x=x)) < 1e-5 * (1 + abs(case.dq1(x=x)))
+            assert abs((case.q1(x=x + 1e-5) - case.q1(x=x - 1e-5)) / 2e-5
+                       - case.dq1(x=x)) < 1e-5 * (1 + abs(case.dq1(x=x)))
         d, alpha, beta = right_coefficients(lam=lam0, pot=pot)
         near = abs(right_coefficients(lam=lam0 * 1.01, pot=pot)[0] / beta)
         psi = jost(lam=lam0, grid=xs, pot=pot)[1][0][::2]

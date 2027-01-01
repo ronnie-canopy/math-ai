@@ -1,30 +1,31 @@
 """Theorem 4.4 on singular curves (Proposition 4.5 of paper 1): solitons (nodes) and rational solutions (cusps).
 
-The operators are made by dressing: L_3 = W d^3 W^{-1}, P_m = W R(d) W^{-1}, where W is the monic operator of order N with
-kernel V, d^3 V in V and R(d) V in V. Then psi = W e^{kx} = e^{kx} w(k, x), with w monic of degree N in k, z = k^3,
+The operators are made by dressing: L_3 = W d^3 W^{-1}, P_m = W R(d) W^{-1},
+where W is the monic operator of order N with kernel V, d^3 V in V and R(d) V in V.
+Then psi = W e^{kx} = e^{kx} w(k, x), with w monic of degree N in k, z = k^3,
 y = R(k), and the normalization of the curve is the k-line (genus 0, so delta = g). The three solutions with the same z
 are psi(omega^j k), and P_m psi(omega^j k) = R(omega^j k) psi(omega^j k).
 
-Everything is exact, over Q(sqrt(-3)). The functions of x are expanded in Taylor series in t = x - x_0 at a point x_0, with
-the exponentials e^{lam x_0} replaced by random rationals (independent of each other and of x_0; this is a generic point,
-since every identity used is polynomial in these values). For each example the script checks:
+Everything is exact, over Q(sqrt(-3)). The functions of x are expanded in Taylor series in t = x - x_0 at a point x_0,
+with the exponentials e^{lam x_0} replaced by random rationals (independent of each other and of x_0; this is a generic
+point, since every identity used is polynomial in these values). For each example the script checks:
   * L_3 psi = k^3 psi, with q_1 = -3 b_1' (b_1 the coefficient of k^{N-1} in w), to order t^2;
   * Omega/dk = 3 k^2 psi_0 psi_0^*, with psi_0^* the row of the inverse Wronskian matrix of the three solutions
     (Theorem 4.1), is a rational function of k;
   * the curve F(z, y) = Res_k(k^3 - z, y - R(k)), and F_y on the k-line equals prod_{j=1,2} (R(k) - R(omega^j k));
-  * phi = [adj(y - J)]_{13} = (Omega/dk) F_y / (3 k^2) is a polynomial in z = k^3 and y = R(k) of weight 2g, whose top part
-    is that of the free operator (Theorem 4.4(i) on a singular curve); for m = 2 it is y + q_1/3 (F_2 = 1, alpha_2 = q_1/3,
-    Section 8 of paper 1);
+  * phi = [adj(y - J)]_{13} = (Omega/dk) F_y / (3 k^2) is a polynomial in z = k^3 and y = R(k) of weight 2g,
+    whose top part is that of the free operator (Theorem 4.4(i) on a singular curve);
+    for m = 2 it is y + q_1/3 (F_2 = 1, alpha_2 = q_1/3, Section 8 of paper 1);
   * dz/F_y has order 2g - 2 at P_inf and poles c_Q >= 1 exactly at the preimages Q of the singular points, sum 2 delta;
   * the divisor of Omega: D + D^* - 2 P_inf + sum_Q (ord_Q phi - c_Q) Q, where D is the set of roots of w(., x_0)
     (the dressing polynomial: a separate object), and D^* the remaining zeros;
   * Proposition 4.5(iii): when phi does not vanish at the singular points, D and D^* have g points each.
 
-Examples: the cusp y^3 = z^2 (V = {x}; q_1 = -3/x^2, the rational degeneration of the Lame example of Section 8, compared
-with the closed form Omega = (k^2 - 1/x^2) dk/k^2); V = {x} with m = 4 and m = 5; V = {x, x^4 + a x + b} with m = 5 (a
-Boussinesq rational solution); the soliton V = {e^{kap x} + c e^{omega kap x}} with m = 2 (a node: the trigonometric
-degeneration of Lame) and m = 4; two solitons with m = 4 and m = 5. In the examples with m > 2 phi vanishes at singular
-points and deg D + deg D^* < 2g: there the divisors are partly absorbed by the singular points.
+Examples: the cusp y^3 = z^2 (V = {x}; q_1 = -3/x^2, the rational degeneration of the Lame example of Section 8,
+compared with the closed form Omega = (k^2 - 1/x^2) dk/k^2); V = {x} with m = 4 and m = 5; V = {x, x^4 + a x + b} with m
+= 5 (a Boussinesq rational solution); the soliton V = {e^{kap x} + c e^{omega kap x}} with m = 2 (a node: the
+trigonometric degeneration of Lame) and m = 4; two solitons with m = 4 and m = 5. In the examples with m > 2 phi
+vanishes at singular points and deg D + deg D^* < 2g: there the divisors are partly absorbed by the singular points.
 Separately, the nodal limit of the Lame example of Section 8 (wp(v) = a^2/sin^2(a v) - a^2/3) is checked symbolically on
 its own parametrization w = e^{2 i a v} (see nodal_lame).
 """
@@ -289,12 +290,13 @@ def analyse(name: str, basis: list[sp.Expr], rates: dict, R: sp.Expr, seed: int 
 def nodal_lame() -> None:
     """The nodal limit of the example m = 2 of Section 8: wp(v) = a^2/sin^2(a v) - a^2/3, w = e^{2 i a v}.
 
-    The curve y^3 + s_0 y = z^2 + t_0 with g_2 = -4 s_0 = 4a^4/3, g_3 = 4 t_0 = 8a^6/27 has a node at (z, y) = (0, -a^2/3),
-    the image of w = 0 and w = infinity; P_inf is w = 1. On the w-line dz/F_y = dv = dw/(2 i a w), so c_Q = 1 at w = 0 and
-    w = infinity, and Omega = (wp(v) - wp(x + c)) dv = phi dz/F_y with phi = y - wp(x + c), which at the node equals
+    The curve y^3 + s_0 y = z^2 + t_0 with g_2 = -4 s_0 = 4a^4/3,
+    g_3 = 4 t_0 = 8a^6/27 has a node at (z, y) = (0, -a^2/3), the image of w = 0 and w = infinity; P_inf is w = 1.
+    On the w-line dz/F_y = dv = dw/(2 i a w), so c_Q = 1 at w = 0 and w = infinity,
+    and Omega = (wp(v) - wp(x + c)) dv = phi dz/F_y with phi = y - wp(x + c), which at the node equals
     -a^2/3 - wp(x + c). For a = i kappa and the half period c = pi/(2a) the coefficient
-    q_1 = -3 wp(x + c) = 3 kappa^2 sech^2(kappa x) - kappa^2 is real and bounded, and phi(node) = kappa^2 sech^2(kappa x) is
-    never zero: the case of Proposition 4.5(iii).
+    q_1 = -3 wp(x + c) = 3 kappa^2 sech^2(kappa x) - kappa^2 is real and bounded,
+    and phi(node) = kappa^2 sech^2(kappa x) is never zero: the case of Proposition 4.5(iii).
     """
     a = sp.symbols("a", nonzero=True)
     W, X = sp.symbols("w X")
@@ -328,7 +330,8 @@ def main() -> None:
     analyse("rational, V = {x}, R = k^2", [x], {}, k**2, closed_form=lambda x0: (k**2 - 1 / x0**2) / k**2)
     analyse("rational, V = {x}, R = k^4", [x], {}, k**4)
     analyse("rational, V = {x}, R = k^5", [x], {}, k**5)
-    analyse("rational, V = {x, x^4 + a x + b}, R = k^5", [x, x**4 + sp.Rational(2, 3) * x - sp.Rational(5, 7)], {}, k**5)
+    analyse("rational, V = {x, x^4 + a x + b}, R = k^5", [x, x**4 + sp.Rational(2, 3) * x - sp.Rational(5, 7)], {},
+            k**5)
 
     # one soliton: V = {E1 + E2}, E1 = e^{kap x}, E2 = e^{omega kap x}; R(kap) = R(omega kap)
     rates1 = {E1: kap1, E2: OM * kap1}

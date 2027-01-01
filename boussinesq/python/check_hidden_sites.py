@@ -70,7 +70,7 @@ def model(b):
         k, dk = b*w*w, 2*b*w*dw
         q = -4*(ddh+dg**2+ratio)+3*k**2
         p = (-energy-3*b*((2*ddh+4*dg**2)*w*w+8*dg*w*dw+2*(dw**2+w*ddw))
-             -12*b*(dg*w*dw+dw**2)-2*b*(dw**2+w*ddw)+k**3-q*k)
+             - 12*b*(dg*w*dw+dw**2)-2*b*(dw**2+w*ddw)+k**3-q*k)
         if alpha is None:
             return q, p
         weight = np.exp(4*h)/(tail(x)[0]+alpha*np.exp(2*kappa*x))

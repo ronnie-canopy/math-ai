@@ -1,4 +1,5 @@
-"""Checks for the note on asymptotic velocity of ergodic discrete Schroedinger operators (bsq_6_ballistic_transport.tex).
+"""Checks for the note on asymptotic velocity of ergodic discrete Schroedinger operators
+(bsq_6_ballistic_transport.tex).
 
 H u(n) = u(n+1) + u(n-1) + V(n) u(n) on l^2(Z).  For E in Z = {gamma = 0} the Weyl solution psi (psi(0) = 1,
 psi(n+1) = -m_+(E+i0, T^n omega) psi(n)) is normalized to phi = psi / sqrt(2 Im m_+), so that W(conj phi, phi) = i with
@@ -52,7 +53,9 @@ def part_a():
     w = sp.simplify(phib.subs(n, 1) * phi.subs(n, 0) - phib.subs(n, 0) * phi.subs(n, 1))
     assert sp.simplify(w - sp.I) == 0
     e = 2 * sp.cos(th)
-    g = lambda k: sp.I * sp.exp(-sp.I * th * abs(k)) / (2 * sp.sin(th))
+
+    def g(k):
+        return sp.I * sp.exp(-sp.I * th * abs(k)) / (2 * sp.sin(th))
     assert sp.simplify(sp.expand_complex(g(1) + g(-1) - e * g(0) - 1)) == 0  # (H - E) G(., 0) = delta_0
     assert sp.simplify(sp.expand_complex(g(3) + g(1) - e * g(2))) == 0
     # k(E) = 1 - theta/pi with E = 2 cos theta, so v = 1/(pi k'(E)) = |dE/dtheta| = 2 sin theta = 1/mean|phi|^2
@@ -164,7 +167,9 @@ def part_b():
         for frac in (0.3, 0.71):
             e = a + frac * (b - a)
             phi = weyl_phi(e, pot, 3000)  # sites -1..3000
-            site = lambda k, phi=phi: phi[k + 1]
+
+            def site(k, phi=phi):
+                return phi[k + 1]
             # (G): G(n, 0) for n = -1..3 against the sparse resolvent, Richardson in eps
             r1, r2 = resolvent_entries(e, 1e-3, pot), resolvent_entries(e, 5e-4, pot)
             num = 2 * r2 - r1
@@ -253,7 +258,8 @@ def job_c(theta):
 
 
 def weyl_mean(e, theta, eps, length, tail):
-    """Weyl solution at e + i eps along sites 0..length, from the backward continued fraction m(n-1) = 1/(V(n)-z-m(n))."""
+    """Weyl solution at e + i eps along sites 0..length,
+    from the backward continued fraction m(n-1) = 1/(V(n)-z-m(n))."""
     z = e + 1j * eps
     nn = length + tail
     vv = amo(np.arange(nn + 1), theta)

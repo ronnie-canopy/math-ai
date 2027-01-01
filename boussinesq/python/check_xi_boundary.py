@@ -1,4 +1,5 @@
-"""High-energy behaviour of xi on the real axis for algebro-geometric coefficients (Proposition II.2.5 and Corollary I.4.3).
+"""High-energy behaviour of xi on the real axis for algebro-geometric coefficients (Proposition II.2.5 and Corollary
+I.4.3).
 
 Claim: if G_H(x, x, mu) is an algebraic function of z = -i mu with no branch point for |z| > R, then
 log(G_H / G_0) = sum_k b_k z^(-k/3) converges up to the real axis, with b_1 = 0, b_2 = q1/3, b_3 = 2 q0/3,
@@ -73,7 +74,8 @@ jumps = sorted({abs(-D - half), abs(-D + half)})  # 1.3 and 2.7: ends of Sigma_3
 # integrate over decades up to L = 1e8; the tail beyond L is e5 (3/2) L^(-2/3) + O(L^(-4/3)), with e5 the limit of
 # (even part) * lam^(5/3) found above
 L = mp.mpf(10) ** 8
-val = mp.quad(lambda t: xi_const(t) + xi_const(-t) - 1, [0, jumps[0], jumps[1]] + [mp.mpf(10) ** j for j in range(1, 9)])
+val = mp.quad(lambda t: xi_const(t) + xi_const(-t) - 1,
+              [0, jumps[0], jumps[1]] + [mp.mpf(10) ** j for j in range(1, 9)])
 tail = rem[-1][2] * mp.mpf(3) / 2 * L ** (-mp.mpf(2) / 3)
 print("   int_0^inf (xi(lam) + xi(-lam) - 1) dlam =", mp.nstr(val + tail, 15), f"(tail beyond 1e8: {mp.nstr(tail, 3)})")
 print("   2d/3                                    =", mp.nstr(2 * D / 3, 15))

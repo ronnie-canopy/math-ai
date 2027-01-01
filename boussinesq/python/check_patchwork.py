@@ -2,18 +2,20 @@
 prop:patch).
 
 Newton triangle T with vertices (0, 0), (m, 0), (0, 3); s_* = 0 removes the lattice point X = (2n + 1, 1). The triangle
-D = (0, 3), C = (m, 0), E = (m - 1, 0) has area 3/2, primitive sides and X as its only other lattice point. The rest of T is
-the triangle T' = (0, 0), (m - 1, 0), (0, 3), triangulated by the lift h(i, j) = i^2 + j^2 + i j (rows of unit triangles).
+D = (0, 3), C = (m, 0), E = (m - 1, 0) has area 3/2, primitive sides and X as its only other lattice point.
+The rest of T is the triangle T' = (0, 0), (m - 1, 0), (0, 3),
+triangulated by the lift h(i, j) = i^2 + j^2 + i j (rows of unit triangles).
 Signs: Harnack's distribution sigma(i, j) = + if i and j are both even, - otherwise.
 
-A. (exact, every n <= N) The lower hull of the lifted points (h(C) chosen with h(D) + h(C) + h(E) divisible by 3, so that
-   the convex function is an integer at X) is a triangulation: every other lifted point lies strictly above the plane of
-   each lower face. Its faces are DCE and unimodular triangles. Every one of the 3n interior lattice points other than X is
-   an isolated vertex: in some quadrant copy all its neighbours have the opposite sign (the sign rule of Viro, 1.1.B).
+A. (exact, every n <= N) The lower hull of the lifted points (h(C) chosen with h(D) + h(C) + h(E) divisible by 3, so
+   that the convex function is an integer at X) is a triangulation: every other lifted point lies strictly above the
+   plane of each lower face. Its faces are DCE and unimodular triangles.
+   Every one of the 3n interior lattice points other than X is an isolated vertex:
+   in some quadrant copy all its neighbours have the opposite sign (the sign rule of Viro, 1.1.B).
    By Viro's Theorems 1.7.A and 1.3.C each such vertex gives a compact oval of b_t for small t.
 B. (exact) For n = 1 the polynomial b_t, normalized (y^3 coefficient 1, y^2 term removed by y -> y - c(z)/3, z -> -z if
-   needed so that T has positive leading coefficient), is nonsingular with 3 finite ovals for t = 1/8, 1/10, 1/20; and the
-   normalization keeps deg S <= 2n. Also n = 2 by exact sign brackets in the default run.
+   needed so that T has positive leading coefficient), is nonsingular with 3 finite ovals for t = 1/8, 1/10, 1/20; and
+   the normalization keeps deg S <= 2n. Also n = 2 by exact sign brackets in the default run.
    Larger n: python check_patchwork.py --exact n t. For n = 2 this
    gave 6 finite ovals, nonsingular, at t = 1/8, 1/12, 1/20 (Mac mini, 2026-12-17: 6, 10 and 17 minutes); t = 1/5 gave 4
    and t = 1/2, 1/3 gave 2 with an earlier lift, so t must be small.
@@ -52,8 +54,8 @@ def heights(n: int) -> dict[tuple[int, int], int]:
 
 
 def lower_faces(pts: list, h: dict) -> list | None:
-    """Lower faces of the lifted points, if they form a triangulation in which every other point lies strictly above each
-    face (exact rational check); else None."""
+    """Lower faces of the lifted points, if they form a triangulation in which every other point lies strictly above
+    each face (exact rational check); else None."""
     hull = ConvexHull(np.array([(i, j, h[(i, j)]) for i, j in pts], float))
     faces = []
     for simplex, eq in zip(hull.simplices, hull.equations, strict=True):

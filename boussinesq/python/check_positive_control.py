@@ -38,6 +38,7 @@ def algebra():
     w = sp.sqrt(3)/2-sp.I/2
     roots = [w, sp.I, -sp.conjugate(w)]
     assert all(sp.simplify(a**3+sp.I) == 0 for a in roots)
+
     def frequencies(r):
         return {sp.expand(r*(a-b)) for a in roots for b in roots if a != b}
     used = frequencies(1) | frequencies(2)
@@ -72,6 +73,7 @@ def variation():
             mid = half@t
             v = np.linalg.solve(mid, X@mid)
             eps = 1e-6
+
             def perturbed(s, mid=mid):
                 return np.linalg.solve(mid, expm(s*X)@mid)
             assert np.linalg.norm((perturbed(eps)-perturbed(-eps))/(2*eps)-v) < 1e-7
@@ -83,7 +85,6 @@ def variation():
             forcing.extend(np.r_[y.real.ravel(), y.imag.ravel()])
     singular = np.linalg.svd(rows, compute_uv=False)
     assert singular[18] > 1e-6 and singular[19] < 1e-10, singular
-
 
     # At positive energies a Y variation can be compensated by X variations.
     positive = np.array(rows[18:])

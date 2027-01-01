@@ -5,9 +5,10 @@ The proof (cones in place of the roughness theorem) needs, after scaling to M = 
 for no zeros), with delta = ||R_1|| <= (|lam|^(-4/3) + |lam|^(-2/3))^(1/2) and gamma = (sqrt3/4) |lam|^(1/3).
  A. The roots of t + 1 = (3/16) t^3 and t + 1 = (27/1600) t^3, t = |lam|^(2/3): |lam| = 4.4440 and 23.293.
  B. ||V^-1 D^-1 Q D V|| equals the length of the third row of D^-1 Q D (V / sqrt3 is unitary), for random data.
- C. The conclusions at |lam| = 4.45 M^3 for periodic coefficients with M = 1 (|q_1| <= 1, |q_1'| + |p| <= 1): exactly one
-    Floquet multiplier of modulus one, B(phi, phi) < 0 for its Floquet solution, and at both thresholds the bounded solution
-    has no zeros (its minimum modulus over a period, relative to the maximum).
+ C. The conclusions at |lam| = 4.45 M^3 for periodic coefficients with M = 1 (|q_1| <= 1, |q_1'| + |p| <= 1):
+    exactly one Floquet multiplier of modulus one, B(phi, phi) < 0 for its Floquet solution,
+    and at both thresholds the bounded solution has no zeros (its minimum modulus over a period, relative to the
+    maximum).
  D. The lower bound: q_1 = 1, p = 1 (M = 1) has three multipliers of modulus one just above lam = -(1 + 2/(3 sqrt3)).
  E. A better lower bound for the theorem as stated (the rate mu in (i)): for q_1 = 1, p = -1 (M = 1) the solutions are
     e^{ikx} with k^3 - k + 1 = lam. For lam > 1 + 2/(3 sqrt3) there is one real root r and the pair -r/2 +- i eta,
@@ -34,7 +35,8 @@ def part_a() -> None:
         print(f"A. {name}: t = {roots[0]:.10f}, |lam| = t^(3/2) = {lam:.10f}")
     assert out[0] < 4.45 and out[1] < 23.3
     # (3/16) = (sqrt3/4)^2 and 27/1600 = (0.3 sqrt3/4)^2
-    assert sp.Rational(3, 16) == (sp.sqrt(3) / 4) ** 2 and sp.Rational(27, 1600) == (sp.Rational(3, 10) * sp.sqrt(3) / 4) ** 2
+    assert sp.Rational(3, 16) == (sp.sqrt(3) / 4) ** 2 and sp.Rational(27, 1600) == (
+        sp.Rational(3, 10) * sp.sqrt(3) / 4) ** 2
 
 
 def part_b() -> None:

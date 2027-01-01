@@ -8,18 +8,19 @@ arbitrary measurable switching inside the rectangle is allowed (smooth approxima
 
 Three numerical findings (floating point, SDP by cvxpy/Clarabel; nothing here is certified):
 1. Common quadratic forms. The largest margin t with A N_i + N_i^* A >= t I, -I <= A <= I, at the four corners is
-   positive at C = 1.404 and zero (to solver tolerance) at C = 1.4035 for every shift a on a grid in [0.002, 0.04]. So the
-   four-corner quadratic method stops near 1.4037; Codex's 1.405 is within 0.0013 of its limit.
+   positive at C = 1.404 and zero (to solver tolerance) at C = 1.4035 for every shift a on a grid in [0.002, 0.04].
+   So the four-corner quadratic method stops near 1.4037; Codex's 1.405 is within 0.0013 of its limit.
 2. The obstruction is the pair of corners q_1 = 1, p = -1 and p = +1 (b = -1/2): those two alone have no common form at
    C = 1.40 and have one at 1.402. The dual certificate (Z_i >= 0, sum (N_i Z_i + Z_i N_i^*) = 0) puts about 0.79 of its
    weight on (b, p) = (-1/2, -1) and 0.12 on (-1/2, +1).
 3. No periodic counterexample. Over two- and three-piece switchings among nine points of the rectangle (corners, edge
    midpoints, centre) with lengths from 0.1 to 6, the growth rate of the monodromy is never below that of the constant
    corner (b, p) = (-1/2, -1), at C = 1.3855, 1.39 and 1.40. Nelder-Mead from random starts with 2 to 4 free pieces
-   converges to that corner. So the inclusion appears to keep the splitting down to 1 + 2/(3 sqrt 3) = 1.3849, and the gap
-   [1.3849, 1.4037] looks like a limitation of quadratic forms, not of the spectral claim.
+   converges to that corner. So the inclusion appears to keep the splitting down to 1 + 2/(3 sqrt 3) = 1.3849,
+   and the gap [1.3849, 1.4037] looks like a limitation of quadratic forms, not of the spectral claim.
 Also: the naive quartic lift (a common quadratic form on Herm(3) for X' = N X + X N^*) is infeasible even at 1.405. A
-tensor square of an inertia-(1,2) form has inertia (5,4), while the lifted splitting needs (3,6). See notes/numerical-traps.md.
+tensor square of an inertia-(1,2) form has inertia (5,4), while the lifted splitting needs (3,6).
+See notes/numerical-traps.md.
 
 Run from python: python search_cubic_threshold.py (about 40 s).
 """
@@ -89,7 +90,8 @@ def main():
           dict(zip(CORNERS, np.round(w, 3), strict=True)))
     for C in (1.3855, 1.39, 1.40):
         corner, b2, b3 = periodic_grid(C)
-        print(f"C = {C}: growth rate constant corner {corner:.4e}, best 2-piece {b2:.4e}, best 3-piece {b3:.4e}", flush=True)
+        print(f"C = {C}: growth rate constant corner {corner:.4e}, best 2-piece {b2:.4e}, best 3-piece {b3:.4e}",
+              flush=True)
         assert b2 >= corner and b3 >= corner
 
 

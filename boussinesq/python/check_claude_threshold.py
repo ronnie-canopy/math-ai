@@ -34,7 +34,7 @@ def kernel(e, points, cut):
     B = density.B(P[:, middle], Q[:, middle], points[middle])
     G = 1j * np.outer(P[0], Q[0].conj()) / B
     for j, x in enumerate(points[:-1]):
-        G[j + 1 :, j] += propagate(x, points[-1], [0j, 0j, -1j], points[j + 1 :])[0]
+        G[j + 1:, j] += propagate(x, points[-1], [0j, 0j, -1j], points[j + 1:])[0]
     return (G - G.conj().T) / (2j * np.pi)
 
 

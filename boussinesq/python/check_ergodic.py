@@ -3,20 +3,22 @@
 For coefficients q_1, p of an ergodic family and Im z > 0 let psi_- be the Weyl solution (decaying at -infinity),
 m = psi_-' / psi_- and w(z) = E[m(0, z)]. The proposition: w' = -E[G_H(0, 0, z)]; the Thouless formula
     w(z) = zeta_+(z) + int log(t - z) d(k - k_0)(t),
-with k the density of states (the measure of E[G_H(0, 0, .)]) and k_0 that of i d^3; on the real axis the integrated density
-of states relative to the free one is -(1/pi)(Im w - Im zeta_+).
+with k the density of states (the measure of E[G_H(0, 0, .)]) and k_0 that of i d^3;
+on the real axis the integrated density of states relative to the free one is -(1/pi)(Im w - Im zeta_+).
 
-Test with quasi-periodic coefficients q_1 = 2 cos 2 pi x + 1.5 cos 2 pi beta x, p = sin 2 pi x + 0.7 cos(2 pi beta x + 0.3),
-beta = sqrt 2 (not periodic). E[.] is the average along one orbit, x in [0, L].
+Test with quasi-periodic coefficients q_1 = 2 cos 2 pi x + 1.5 cos 2 pi beta x,
+p = sin 2 pi x + 0.7 cos(2 pi beta x + 0.3), beta = sqrt 2 (not periodic). E[.] is the average along one orbit, x in [0,
+ L].
  A. w'(z) by finite differences of the orbit average against -<G_H(x, x, z)>, G_H = i psi conj(chi) / B(psi, chi) with
     chi in N_+(conj z); the difference is (S(L) - S(0)) / L with S bounded (the proof). For these coefficients the orbit
     averages converge fast. A separate short interval checks the endpoint term with normalized jets.
- B. The Thouless formula at complex z: w(z) - zeta_+(z) against (1/L_c) sum_j log((E_j - z) / (E_j^0 - z)), the eigenvalues
-    of H and of i d^3 on a circle of length L_c = 408, paired in order, with beta replaced by 577/408 (an exact Fourier
-    matrix of size 7201; the truncation leaves about 1e-6), against the orbit average for the same beta (five periods).
+ B. The Thouless formula at complex z: w(z) - zeta_+(z) against (1/L_c) sum_j log((E_j - z) / (E_j^0 - z)),
+    the eigenvalues of H and of i d^3 on a circle of length L_c = 408, paired in order,
+    with beta replaced by 577/408 (an exact Fourier matrix of size 7201; the truncation leaves about 1e-6),
+    against the orbit average for the same beta (five periods).
     With beta = sqrt 2 on the orbit the values differ by about 1e-5: |sqrt2 - 577/408| = 2e-6 moves w that much.
-    Minus the imaginary part divided by pi is the relative integrated density of states smoothed by the Poisson kernel of
-    width Im z. The limit Im z -> 0 (part (v)) is not tested separately: on this circle the eigenvalues are 0.2 apart
+    Minus the imaginary part divided by pi is the relative integrated density of states smoothed by the Poisson kernel
+    of width Im z. The limit Im z -> 0 (part (v)) is not tested separately: on this circle the eigenvalues are 0.2 apart
     near |lam| = 10, so a smaller width resolves single eigenvalues, not the density.
 """
 
@@ -35,12 +37,15 @@ TWO_PI = 2 * np.pi
 
 def make_pot(beta: float, amp: float = 1.0, shift: float = 0.0):
     """q_1 = shift + amp (2 cos 2 pi x + 1.5 cos 2 pi beta x), p = amp (sin 2 pi x + 0.7 cos(2 pi beta x + 0.3))."""
-    q1 = lambda x: shift + amp * (2 * np.cos(TWO_PI * x) + 1.5 * np.cos(TWO_PI * beta * x))
-    dq1 = lambda x: amp * (-2 * TWO_PI * np.sin(TWO_PI * x) - 1.5 * TWO_PI * beta * np.sin(TWO_PI * beta * x))
-    p = lambda x: amp * (np.sin(TWO_PI * x) + 0.7 * np.cos(TWO_PI * beta * x + 0.3))
+    def q1(x):
+        return shift + amp * (2 * np.cos(TWO_PI * x) + 1.5 * np.cos(TWO_PI * beta * x))
+
+    def dq1(x):
+        return amp * (-2 * TWO_PI * np.sin(TWO_PI * x) - 1.5 * TWO_PI * beta * np.sin(TWO_PI * beta * x))
+
+    def p(x):
+        return amp * (np.sin(TWO_PI * x) + 0.7 * np.cos(TWO_PI * beta * x + 0.3))
     return q1, dq1, p, None
-
-
 
 
 def b_form(u: np.ndarray, v: np.ndarray, q1: float) -> complex:
@@ -68,7 +73,8 @@ def run(z: complex, x_from: float, x_to: float, grid: np.ndarray, pot) -> tuple[
     chunk = 20
     for i0 in range(0, pts.size - 1, chunk):
         sel = pts[i0: i0 + chunk + 1]
-        s = solve_ivp(rhs, (sel[0], sel[-1]), jets[i0], args=(zz, pot), rtol=1e-11, atol=1e-13, method="DOP853", t_eval=sel)
+        s = solve_ivp(rhs, (sel[0], sel[-1]), jets[i0], args=(zz, pot), rtol=1e-11, atol=1e-13, method="DOP853",
+                      t_eval=sel)
         u = s.y[0]
         steps = np.log(u[1:] / u[:-1])
         assert np.max(np.abs(steps.imag)) < 2.0, "steps too long for the argument"
@@ -162,7 +168,8 @@ def circle_eigenvalues(n_max: int, free: bool = False) -> np.ndarray:
 def part_b(eig: np.ndarray, eig0: np.ndarray) -> None:
     print("\n== B: the Thouless formula at complex z")
     zs = [3.0 + 1.0j, -8.0 + 0.5j, 15.0 + 2.0j, 0.5 + 0.3j]
-    # the same operator on both sides: beta = 577/408, period 408, orbit of five periods; and beta = sqrt 2 for comparison
+    # the same operator on both sides: beta = 577/408, period 408, orbit of five periods;
+    # and beta = sqrt 2 for comparison
     res = pmap(orbit, [(z, 5 * L_C, False, BETA_C) for z in zs] + [(z, 2000.0, False, BETA) for z in zs])
     worst = 0.0
     for i, z in enumerate(zs):

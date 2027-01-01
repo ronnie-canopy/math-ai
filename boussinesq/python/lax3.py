@@ -116,7 +116,8 @@ def _test() -> None:
             worst = max(worst, abs(green_dominant(lam, 0.2, constant()) / g0(lam) - 1))
     print(f"free operator: g0 by residues, green_dominant against g0: {worst:.1e}")
     assert worst < 1e-9
-    # 2. constant coefficients: G_H = (i/(2 pi)) ... = i sum over roots k of k^3 - c k - p - lam in Im k > 0 of 1/Lambda'(k)
+    # 2. constant coefficients: G_H = (i/(2 pi)) ... = i sum over roots k of k^3 - c k - p - lam in Im k > 0 of
+    # 1/Lambda'(k)
     c, p0, worst = 2.0, 0.7, 0.0
     for lam in (5 + 2j, -4 + 1j, 200 + 1e-7j):
         ks = [k for k in np.roots([1, 0, -c, -p0 - lam]) if k.imag > 0]

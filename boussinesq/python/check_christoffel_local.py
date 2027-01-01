@@ -101,7 +101,8 @@ def potential_identity():
 def height_estimate():
     n = 300
     x, g = rule([-1, 0, 1], 900)
-    tests = {"1+cos(log|x|)/4": jacobi(x, g*(1+.25*np.cos(np.log(abs(x)))), n), "square wave": jacobi(*square_wave(n), n)}
+    tests = {"1+cos(log|x|)/4": jacobi(x, g*(1+.25*np.cos(np.log(abs(x)))), n),
+             "square wave": jacobi(*square_wave(n), n)}
     for name, coef in tests.items():
         worst = 0
         for x0 in (0., np.pi/40, .3, .55):

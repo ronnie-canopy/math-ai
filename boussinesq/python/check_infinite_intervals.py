@@ -1,13 +1,15 @@
 """Part V, Theorem 2.14 (#266): infinitely many intervals of multiplicity three.
 
-With the only zigzag over J_1 the half K+ of the curve is the lower half plane of kappa without slits: lam = kappa^3 - c kappa + d
-is real on the slits, which lie over the other J_k. The harmonic function u is found from a charge on the slits.
+With the only zigzag over J_1 the half K+ of the curve is the lower half plane of kappa without slits:
+lam = kappa^3 - c kappa + d is real on the slits, which lie over the other J_k.
+The harmonic function u is found from a charge on the slits.
 
 A. The fluxes of u around the slits equal the oval periods of the genus-two curve of check_glued_operator.py, which are
    computed there from the algebraic equation.
 B. The identity of the proof: the integral of |theta|/(1 + lam^2) over the real points is 2 pi Re omega_1(i).
-C. Intervals 4^-k (-2, -1), k = 1, 2, ..., next to J_1 = (0, 1): the entropy of the harmonic measure, the mean of q_1 and
-   Re omega_1(i) converge as intervals are added. The sum in the theorem bounds the entropy up to a constant.
+C. Intervals 4^-k (-2, -1), k = 1, 2, ..., next to J_1 = (0, 1): the entropy of the harmonic measure,
+   the mean of q_1 and Re omega_1(i) converge as intervals are added.
+   The sum in the theorem bounds the entropy up to a constant.
 Numerical, no certification.
 """
 import sys
@@ -36,7 +38,8 @@ class Slits:
         self.n = n
         z = self.z.ravel()
         m = len(others)
-        # u = -Im kappa - sum_k int g(kappa, s) dq_k(s), dq_k = Q(x) dx / (pi sqrt(1 - x^2)), g = log|(k - conj s)/(k - s)|
+        # u = -Im kappa - sum_k int g(kappa, s) dq_k(s), dq_k = Q(x) dx / (pi sqrt(1 - x^2)),
+        # g = log|(k - conj s)/(k - s)|
         A = np.log(abs(z[:, None] - z.conj()[None, :])) / n
         for i in range(m):
             for j in range(m):
@@ -110,7 +113,8 @@ def part_b(s):
     lam = x ** 3 - s.c * x + s.d
     val = trapz(-s.field(x).real / (1 + lam ** 2), x)
     im = abs(s.field(x).imag).max()
-    # both sides of each slit: |f| dlam on the two sides, the jump part is Q and the mean part cancels in the sum of signs
+    # both sides of each slit: |f| dlam on the two sides,
+    # the jump part is Q and the mean part cancels in the sum of signs
     k = 1j * 0
     for i, (p, q) in enumerate(s.others):
         th = (np.arange(4000) + 0.5) * np.pi / 4000
@@ -159,7 +163,8 @@ def part_c():
         rows.append((-3 * s.e2(), w, ent, tot, parts))
     v = np.array([r[:4] for r in rows])
     steps = abs(np.diff(v[:, :3], axis=0))
-    ok = np.all(steps[-1] < 5e-3) and np.all(steps[-1] < 0.05 * steps[1:4].max(axis=0)) and np.max(abs(v[:, 3] - 1)) < 1e-5
+    ok = np.all(steps[-1] < 5e-3) and np.all(steps[-1] < 0.05
+                                             * steps[1:4].max(axis=0)) and np.max(abs(v[:, 3] - 1)) < 1e-5
     parts = np.array(rows[-1][4])
     bound = np.array([(2 * 4.0 ** -k) ** 0.5 * np.log(np.e + 4.0 ** k) for k in range(1, 13)])
     ok &= np.max(parts / bound) < 2

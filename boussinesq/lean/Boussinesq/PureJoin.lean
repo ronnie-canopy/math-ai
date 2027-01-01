@@ -1,5 +1,10 @@
 import Mathlib
 
+/-!
+Paper X, Theorem 4.1. Bounds for the real coordinates of a unit vector when a denominator is small, and the corresponding gap
+for contractions. The transfer derivative and the probability estimate are on paper, see notes/pure-join.md.
+-/
+
 namespace Boussinesq.PureJoin
 
 /-- In a unitary frame u = (r,0), v = (a+ib,c+id), a small denominator
@@ -30,7 +35,7 @@ namespace Boussinesq.PureJoin
 
 open scoped InnerProductSpace
 
-/-- Lead paper, Proposition 3.1. Apply to the lifted vector in the Schur
+/-- Apply to the lifted vector in the Schur
 complement. The bound is independent of the dimension of the kernel. -/
 theorem contraction_gap {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
     [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace E] [CompleteSpace F]

@@ -1,5 +1,10 @@
 import Mathlib
 
+/-!
+Minimal periods from integral winding numbers. An integral combination equal to one excludes shorter periods, and a common
+divisor gives one. The criterion for periods and the lattice estimates are on paper, see notes/primitive-periods.md.
+-/
+
 namespace Boussinesq.PrimitivePeriods
 
 /-- An integral linear functional taking the winding to 1 excludes shorter periods. -/

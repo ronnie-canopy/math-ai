@@ -19,22 +19,22 @@ def pi_bounds():
     def arctan(n, count):
         return sum(F((-1)**j, (2*j+1)*n**(2*j+1)) for j in range(count))
 
-    return (16*arctan(5,18)-4*arctan(239,19),
-            16*arctan(5,19)-4*arctan(239,18))
+    return (16*arctan(5, 18)-4*arctan(239, 19),
+            16*arctan(5, 19)-4*arctan(239, 18))
 
 
 def certify():
     lo, hi = pi_bounds()
-    assert 3 < lo < hi < F(22,7)
+    assert 3 < lo < hi < F(22, 7)
     # Uniform bounds for the two tails at |lambda| <= 6, |k| <= pi.
     assert (3*lo)**3-3*lo-6-64 > 740
     assert lo**3-lo-6-2 > 19
-    assert (2*lo+F(5,2))**3-(2*lo+F(5,2))-6-2 > 512
-    assert F(5,2)**3-F(5,2)-6-2 > 0
-    assert 2*F(5,2)+F(58,100) < 2*lo
+    assert (2*lo+F(5, 2))**3-(2*lo+F(5, 2))-6-2 > 512
+    assert F(5, 2)**3-F(5, 2)-6-2 > 0
+    assert 2*F(5, 2)+F(58, 100) < 2*lo
     # Nonconstant squared mass <= 1/(3*(2pi-1/sqrt(3))^2).
-    assert F(58,100)**2 > F(1,3)
-    mass = 1/(3*(2*lo-F(58,100))**2)
+    assert F(58, 100)**2 > F(1, 3)
+    mass = 1/(3*(2*lo-F(58, 100))**2)
     assert 64**2*mass/(2*(1-mass)) < 5**2
 
     def endpoint(M, upper):
@@ -68,8 +68,8 @@ def edge(M, depth, alpha=1.):
 
     def minimum(e):
         def value(s):
-            return s**3-alpha*s+e+u*(tail(-s,e,u,depth,alpha)-tail(s,-e,u,depth,alpha))
-        return minimize_scalar(value, bounds=(0.,1.), method="bounded",
+            return s**3-alpha*s+e+u*(tail(-s, e, u, depth, alpha)-tail(s, -e, u, depth, alpha))
+        return minimize_scalar(value, bounds=(0., 1.), method="bounded",
                                options={"xatol": 1e-12}).fun
 
     return brentq(minimum, 0., 1., xtol=1e-14)
@@ -96,26 +96,26 @@ def transition(alpha):
 
 
 def limits():
-    for alpha in (.1,.5,1.):
+    for alpha in (.1, .5, 1.):
         threshold = transition(alpha)
         assert channels(.99*threshold, 0., alpha) == 3
         assert channels(1.01*threshold, 0., alpha) == 1
-        a, b = [edge(threshold*(1-t), 10, alpha) for t in (.001,.0001)]
+        a, b = [edge(threshold*(1-t), 10, alpha) for t in (.001, .0001)]
         assert abs(a/b/10**1.5-1) < .003
         print(f"alpha={alpha}, threshold={threshold:.12g}, edge ratio={a/b:.7f}")
-    for alpha in (.001,.00001):
+    for alpha in (.001, .00001):
         assert abs(transition(alpha)/(d**2*np.sqrt(2*alpha/3))-1) < .1*alpha
 
 
 def main():
     certify()
     limits()
-    assert abs(edge(0.,8) - 2/(3*np.sqrt(3))) < 1e-13
+    assert abs(edge(0., 8) - 2/(3*np.sqrt(3))) < 1e-13
     for M in (0., 10., 25., 31., 31.52):
         a = edge(M, 10)
         assert abs(edge(M, 6)-a) < 1e-12
         for scale in (-1.25, -.75, 0., .75, 1.25):
-            assert channels(M, scale*a) == (3 if abs(scale)<1 else 1)
+            assert channels(M, scale*a) == (3 if abs(scale) < 1 else 1)
         print(f"M={M:g}, half-width={a:.10g}")
     for M in (31.54, 35., 64., 86.):
         for e in (-.1, 0., .01, 1., 8.):

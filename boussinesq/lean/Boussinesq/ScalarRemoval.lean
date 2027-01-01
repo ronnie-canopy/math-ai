@@ -1,5 +1,10 @@
 import Mathlib
 
+/-!
+Paper X, Theorem 4.1. Two slopes in a given interval that avoid all exceptional energies, by the finiteness of the roots of a
+polynomial. The determinant and the analytic argument are on paper, see notes/scalar-removal.md.
+-/
+
 namespace Boussinesq.ScalarRemoval
 
 open Polynomial

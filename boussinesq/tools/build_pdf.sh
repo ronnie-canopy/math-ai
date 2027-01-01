@@ -1,10 +1,10 @@
 #!/bin/sh
 # Builds the reading copies of the papers (bsq_0_green_jacobi_inversion.pdf, bsq_1_weyl_trace.pdf, ...) from
-# their .tex sources with LaTeX (on RD's Mac: MacTeX).
+# their .tex sources with LaTeX (MacTeX on macOS).
 # Run from anywhere:  sh tools/build_pdf.sh [name ...]
 #   No name: builds every .tex file in tex/. Otherwise give names
 #   (e.g. recovery_2_finite_gap), with or without .tex.
-#   There is one PDF per paper, NAME.pdf, and it never contains the status notes (RD, 2026-12-19): they stay in the
+#   There is one PDF per paper, NAME.pdf, and it never contains the status notes: they stay in the
 #   .tex source, where tools/ledger.py reads them, and the review state is tracked in notes/review-ledger.md.
 #   The option --no-status of earlier versions is accepted and ignored.
 # Builds in tools/_build (ignored by git), prints any overfull boxes, undefined references and LaTeX warnings, and

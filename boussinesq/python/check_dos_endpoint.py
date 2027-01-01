@@ -42,7 +42,7 @@ def slow():
     for n in range(1, 129):
         weight = F(1, 8**n)
         b_prev, b_now = 2**(6*n), 2**(6*(n+1))
-        assert b_now > b_prev and F(1,b_prev) <= weight**2
+        assert b_now > b_prev and F(1, b_prev) <= weight**2
         assert weight*b_prev == 8**n
         # L=2^ceil(log2(1/s_n)/3) rounds upwards, so L^-3 <= s_n.
         # Test this at the first few representable exponents only.

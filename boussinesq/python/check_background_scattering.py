@@ -4,10 +4,13 @@ Energies |lambda| < 2 kappa^3: lambda = -2 kappa^3 cos 3 theta, roots 2 kappa co
 Beyond: theta = i w (lambda < 0) or theta = pi/3 + i w (lambda > 0).
 1. Lower threshold: flux unitarity, slow block, U = O(theta), logarithmic derivative of the fast transmission. The upper
    threshold is in check_two_edges.py and check_threshold_channels.py.
-2. The identity sum_j S_aj conj S_bj/|v_j| = delta_ab/|v_a|, by which products of outgoing terms sum to the free kernel, at five angles.
+2. The identity sum_j S_aj conj S_bj/|v_j| = delta_ab/|v_a|, by which products of outgoing terms sum to the free kernel,
+at five angles.
 3. Local decay: t^(3/2) K_t without a threshold resonance; with a resonance (three coefficients adjusted by Newton's
-   method) K_t against Phi(x) conj Phi(y) (it)^(-1/2) / (sqrt(3 pi kappa) (1 + |rho|^2)). One pair x, y. The theorem is in Scattering I.
-4. Wave operators: one component, the part that converts k into sigma(k), k^2 + k sigma + sigma^2 = c, on packets: growth N^|1/p-1/2|.
+   method) K_t against Phi(x) conj Phi(y) (it)^(-1/2) / (sqrt(3 pi kappa) (1 + |rho|^2)). One pair x, y. The theorem is
+   in Scattering I.
+4. Wave operators: one component, the part that converts k into sigma(k), k^2 + k sigma + sigma^2 = c, on packets:
+growth N^|1/p-1/2|.
 5. |t|^(1/3) times the largest mixed term in(x) conj out(y), on finite grids of x, y and at three times."""
 import numpy as np
 from scipy.integrate import solve_ivp
@@ -38,13 +41,15 @@ def transfer(lam, par, xs=None):
         q, dq, p = coefficients(x, par)
         m = np.array([[0, 1, 0], [0, 0, 1], [lam - p + 1j * dq, C - 2 * q, 0]], complex)
         return (1j * m @ y.reshape(3, 3)).reshape(-1)
-    s = solve_ivp(rhs, (-A, A), np.eye(3, dtype=complex).reshape(-1), method="DOP853", rtol=1e-11, atol=1e-12, t_eval=xs)
+    s = solve_ivp(rhs, (-A, A), np.eye(3, dtype=complex).reshape(-1), method="DOP853", rtol=1e-11, atol=1e-12,
+                  t_eval=xs)
     y = s.y.reshape(3, 3, -1)
     return y[:, :, -1] if xs is None else y
 
 
 def roots(theta):
-    return np.array([2 * KAPPA * np.cos(theta - np.pi / 3), 2 * KAPPA * np.cos(theta + np.pi / 3), -2 * KAPPA * np.cos(theta)])
+    return np.array([2 * KAPPA * np.cos(theta - np.pi / 3), 2 * KAPPA * np.cos(theta + np.pi / 3),
+                     -2 * KAPPA * np.cos(theta)])
 
 
 def jet(k):
@@ -133,7 +138,8 @@ def interp(nodes, values, x):
 
 
 def kernel(par, ts, xs, window=0.5):
-    """K_t(xs[0], xs[1]) with a smooth cutoff at |lambda| = 2 kappa^3 cosh(3 window), below the narrow resonance of the second example."""
+    """K_t(xs[0], xs[1]) with a smooth cutoff at |lambda| = 2 kappa^3 cosh(3 window),
+    below the narrow resonance of the second example."""
     pts = np.array(sorted({-A, *xs, A}))
     i, j = [int(np.argmin(abs(pts - x))) for x in xs]
     th = cheb(48, 0, np.pi / 3)
@@ -197,11 +203,13 @@ def check_decay(par, res, tau):
     pts = np.array([-A, *xs, A])
     phi = transfer(-2 * KAPPA ** 3, res, pts)[0].T @ jet(KAPPA) * np.exp(-1j * KAPPA * A)
     rho2 = abs(tau) ** 2
-    lead = np.exp(2j * KAPPA ** 3 * ts) * phi[1] * phi[2].conj() / (np.sqrt(3 * np.pi * KAPPA) * (1 + rho2)) * (1j * ts) ** -0.5
+    lead = np.exp(2j * KAPPA ** 3 * ts) * phi[1] * phi[2].conj() / (np.sqrt(3 * np.pi * KAPPA)
+                                                                    * (1 + rho2)) * (1j * ts) ** -0.5
     k = kernel(res, ts, xs)
     err = np.abs(k - lead) * ts ** 1.5
     print(f"   resonance with |rho| = {abs(tau):.4f}: |K_t| sqrt t:", *(f"{v:.4f}" for v in np.abs(k) * np.sqrt(ts)),
-          " leading term:", f"{abs(lead[0]) * np.sqrt(ts[0]):.4f}", " t^(3/2) |difference|:", *(f"{v:.3f}" for v in err))
+          " leading term:", f"{abs(lead[0]) * np.sqrt(ts[0]):.4f}", " t^(3/2) |difference|:",
+          *(f"{v:.3f}" for v in err))
     assert err.max() < 5 * err[0] and err[-1] / ts[-1] ** 1.5 < 0.05 * abs(lead[-1])
 
 
@@ -221,7 +229,8 @@ def check_lp(par):
 
     def field(pts, freq, amp, shift):
         """sum amp exp(i(pts freq + shift))"""
-        return np.concatenate([np.exp(1j * np.outer(b, freq)) @ (amp * np.exp(1j * shift)) for b in np.array_split(pts, 1 + len(pts) // 500)])
+        return np.concatenate([np.exp(1j * np.outer(b, freq)) @ (amp * np.exp(1j * shift))
+                               for b in np.array_split(pts, 1 + len(pts) // 500)])
     rows = []
     packet = norm(field(np.arange(-300, 300, dx), k, chi * dk, 0), dx, 1)
     focus = field(np.arange(-300, 300, dx), sig, r * chi * dk, 0)

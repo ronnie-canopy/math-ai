@@ -22,7 +22,8 @@ and |phi(x)|^2 = (1/n) |lam|^(-(n-1)/n) (1 + o(1)) when |B(phi, phi)| = 1.
  B. at |lam| = 300 ... 3e5 for n = 5 (3000 for n = 3): the multiplier counts, the Gram matrix of B, the sign, |phi|^2;
  C. the Green's function at lam + 1e-8 i from Lemma 8.1(iii) (projectors onto N_- and N_+, no formula of Theorem 8.2)
     against the rank-one density, at several (x, x');
- D. independent of all formulas: H on a circle of 120 periods in a Fourier basis (|k| <= 24); sum_j w(E_j) |<v_j, f>|^2 against
+ D. independent of all formulas: H on a circle of 120 periods in a Fourier basis (|k| <= 24); sum_j w(E_j) |<v_j,
+    f>|^2 against
     (1/2pi) int w |f_hat|^2 dlam with f_hat = int conj(phi) f, |B(phi, phi)| = 1, for windows at high energy.
 """
 
@@ -183,7 +184,8 @@ def part_a() -> None:
     op5 = example5()
     built = symmetric_operator(n=5, odd={3: op5.parts["a"], 1: op5.parts["c"]},
                                even={1: op5.parts["b"], 0: op5.parts["e"]})
-    gap = max(abs(built.coeff(j, r)(x) - op5.coeff(j, r)(x)) for j in range(5) for r in range(3) for x in (0.0, 0.3, 0.71))
+    gap = max(abs(built.coeff(j, r)(x) - op5.coeff(j, r)(x)) for j in range(5) for r in range(3)
+              for x in (0.0, 0.3, 0.71))
     print(f"   n = 5: symmetric_operator reproduces the coefficients of example5 and their derivatives to {gap:.0e}")
     assert gap < 1e-9
     for op in (op3, op5, example7()):
@@ -282,7 +284,8 @@ def f_hat(op: Operator, lam: float) -> complex:
     weights[1::2] = 4.0
     weights[0] = weights[-1] = 1.0
     weights *= (grid[1] - grid[0]) / 3
-    return complex(sum(np.conj(rho**m) * np.sum(weights * np.conj(vals) * test_function(grid + m)) for m in range(-3, 3)))
+    return complex(sum(np.conj(rho**m) * np.sum(weights * np.conj(vals) * test_function(grid + m))
+                       for m in range(-3, 3)))
 
 
 WINDOWS = {3: ((400.0, 40.0), (-400.0, 40.0), (3000.0, 300.0), (-3000.0, 300.0)),
@@ -318,7 +321,8 @@ def part_d(op: Operator, length: int, kmax: float) -> None:
         dens = np.array([abs(f_hat(op, float(x))) ** 2 for x in lams]) / (2 * np.pi)
         integrand = np.exp(-((lams - center) ** 2) / (2 * width**2)) * dens
         step = lams[1] - lams[0]
-        line = float(step / 3 * (integrand[0] + integrand[-1] + 4 * np.sum(integrand[1:-1:2]) + 2 * np.sum(integrand[2:-1:2])))
+        line = float(step / 3 * (integrand[0] + integrand[-1] + 4 * np.sum(integrand[1:-1:2])
+                                 + 2 * np.sum(integrand[2:-1:2])))
         err = abs(box - line) / line
         worst = max(worst, err)
         print(f"   window at {center:6.0f} (width {width:.0f}): matrix {box:.10f}   formula {line:.10f}   relative {err:.1e}")

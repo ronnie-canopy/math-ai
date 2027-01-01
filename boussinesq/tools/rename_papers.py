@@ -1,4 +1,4 @@
-"""Rename the eight paper files to follow their titles (RD, 2026-12-19: "file names should follow paper names roughly").
+"""Rename the eight paper files to follow their titles. The renaming is complete, and the script is kept as a record.
 
 Moves the .tex and .pdf files with git mv, removes the old *_no_status.pdf copies, and rewrites every reference to an
 old name in the repository's text files (cross references in \\externaldocument, tools, check scripts, notes, ledger
@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 RENAME = [  # longest old names first, so that no old name is replaced inside a longer one
-    # fourth step (RD, 2026-12-19: "does lax need to be in the file names?"): drop "lax", so every name is
+    # fourth step: drop "lax", so every name is
     # bsq_<digit>_<topic>. Earlier steps: boussinesq_spectral_* -> boussinesq_* -> bsq_lax_i_* -> bsq_1_lax_* (see
     # notes/history.md and the README).
     ("bsq_3_lax_ergodic_density_of_states", "bsq_3_ergodic_density_of_states"),

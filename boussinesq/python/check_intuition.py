@@ -1,15 +1,19 @@
 """Checks for the explanatory remarks of the first paper (why the formulas have their form).
 
 A. (exact) For a trace-free p x p matrix J the adjugate adj(y - J) is a polynomial in y and J: for p = 3 it is
-   y^2 + y J + J^2 + S, with det(y - J) = y^3 + S y - T; so [adj]_13 = y J_13 + (J^2)_13 (the numerator F y + alpha), while for
-   p = 2, adj(y - J) = y + J and [adj]_12 = J_12 does not contain y; for p = 4 the off-diagonal entries have degree p - 2 = 2 in y.
+   y^2 + y J + J^2 + S, with det(y - J) = y^3 + S y - T; so [adj]_13 = y J_13 + (J^2)_13 (the numerator F y + alpha),
+   while for p = 2, adj(y - J) = y + J and [adj]_12 = J_12 does not contain y;
+   for p = 4 the off-diagonal entries have degree p - 2 = 2 in y.
 B. (exact) Free operator d^p, z = zeta^p: the (1, p) entry of the spectral projector of the root k_j is
-   1 / prod_{l != j} (k_j - k_l) (generic symbols, p = 2..4), and for k_j = w^j zeta this is 1 / (p k_j^(p-1)) = d zeta / dz,
+   1 / prod_{l != j} (k_j - k_l) (generic symbols, p = 2..4),
+   and for k_j = w^j zeta this is 1 / (p k_j^(p-1)) = d zeta / dz,
    with sum zero (in Q(w)[zeta], modulo the cyclotomic polynomial, p = 2..8): so f dz = d zeta.
-C. (exact) M = Pi - 1/3 for a rank-one idempotent Pi = w v (v w = 1): M^2 = M/3 + 2/9, S = -1/3, T = 2/27; and the trace-free
-   matrix diag(2/3, -1/3, -1/3) + E_23 has the same S and T but M^2 != M/3 + 2/9 (the invariants do not force rank one).
-D. (exact series) Constant coefficients, p = 3: the root k(zeta) of k^3 + q_1 k + q_0 = zeta^3 near zeta, f = 1/(3k^2 + q_1):
-   3 f = sum a_k zeta^-k with a_2 = 1, a_4 = q_1/3, a_5 = 2 q_0/3 (Theorem 6.1) and a_{3j} = 0 to order 30; the three sheets are
+C. (exact) M = Pi - 1/3 for a rank-one idempotent Pi = w v (v w = 1): M^2 = M/3 + 2/9, S = -1/3, T = 2/27;
+   and the trace-free matrix diag(2/3, -1/3, -1/3) + E_23 has the same S and T but M^2 != M/3 + 2/9 (the invariants do
+   not force rank one).
+D. (exact series) Constant coefficients, p = 3: the root k(zeta) of k^3 + q_1 k + q_0 = zeta^3 near zeta,
+   f = 1/(3k^2 + q_1): 3 f = sum a_k zeta^-k with a_2 = 1, a_4 = q_1/3,
+   a_5 = 2 q_0/3 (Theorem 6.1) and a_{3j} = 0 to order 30; the three sheets are
    k(w^j zeta) and f(zeta) + f(w zeta) + f(w^2 zeta) = 0 (the (1,3) entry of sum Pi_j = 1). For p = 2, u constant,
    f = 1/(2k) with k^2 + u = zeta^2 has only odd powers of zeta^-1.
 
@@ -65,7 +69,8 @@ def part_b() -> None:
         for j in range(p):
             prod = sp.prod([ks[j] - ks[m] for m in range(p) if m != j])
             assert sp.simplify(W[0, j] * Winv[j, p - 1] - 1 / prod) == 0, (p, j)
-    # (2) for k_l = w^l zeta (w a primitive p-th root of unity), prod_{l != j} (k_j - k_l) = p k_j^(p-1), and the entries
+    # (2) for k_l = w^l zeta (w a primitive p-th root of unity), prod_{l != j} (k_j - k_l) = p k_j^(p-1),
+    # and the entries
     #     sum to 0: exact in Q(w)[zeta], reducing modulo the cyclotomic polynomial, p = 2..8.
     w, zeta = sp.symbols("w zeta")
     for p in range(2, 9):

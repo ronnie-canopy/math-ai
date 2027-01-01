@@ -72,11 +72,13 @@ class Curve:
         subs = {g2: G2, g3: G3}
         f = char.subs(subs)
         self.jet_fn = sp.lambdify((w, wp, lam), jm.subs(subs), "numpy")
-        self.f, self.f_eta, self.f_lam = (sp.lambdify((lam, eta), e, "numpy") for e in (f, sp.diff(f, eta), sp.diff(f, lam)))
+        self.f, self.f_eta, self.f_lam = (sp.lambdify((lam, eta), e, "numpy")
+                                          for e in (f, sp.diff(f, eta), sp.diff(f, lam)))
         cubic = sp.Poly(f, eta).all_coeffs()
         top = sp.Poly(cubic[3], lam)
         assert float(cubic[0]) == 1 and float(cubic[1]) == 0, "no term eta^2"
-        assert top.degree() == 5 and float(top.coeff_monomial(lam**5)) == 1 and float(top.coeff_monomial(lam**4)) == 0, "no term lam^4"
+        assert top.degree() == 5 and float(top.coeff_monomial(lam**5)) == 1 and float(
+            top.coeff_monomial(lam**4)) == 0, "no term lam^4"
         self.cubic = sp.lambdify(lam, cubic, "numpy")
         disc = sp.Poly(sp.expand(-4 * cubic[2] ** 3 - 27 * cubic[3] ** 2), lam)  # of eta^3 + s eta + t
         self.branch = np.roots(np.array(disc.all_coeffs(), dtype=float))
@@ -113,7 +115,8 @@ class Curve:
 
 
 def numerator(points: np.ndarray) -> np.ndarray:
-    """(f_0, a_2, a_1, a_0) of the numerator lam eta + f_0 eta + a_2 lam^2 + a_1 lam + a_0 that vanishes at the points."""
+    """(f_0, a_2, a_1, a_0) of the numerator lam eta + f_0 eta + a_2 lam^2 + a_1 lam + a_0 that vanishes at the
+    points."""
     lams, etas = points
     matrix = np.array([etas, lams**2, lams, np.ones(4)]).T
     return np.linalg.solve(matrix, -lams * etas)
@@ -155,7 +158,7 @@ def rhs(s: float, y: np.ndarray, curve: Curve, zs: tuple[complex, ...], center: 
         q1, p = coefficients(points=np.array([lams, etas]))
         for k, z in enumerate(zs):
             a = np.array([[0, 1, 0], [-q1 / 2, 0, 1], [z - 1j * p, -q1 / 2, 0]])
-            out.append((a @ y[8 + 9 * k : 17 + 9 * k].reshape(3, 3)).ravel())
+            out.append((a @ y[8 + 9 * k: 17 + 9 * k].reshape(3, 3)).ravel())
     return speed * np.concatenate(out)
 
 
@@ -191,7 +194,8 @@ class Track:
     detours: int
 
 
-def follow(curve: Curve, points: np.ndarray, a: float, b: float, grid: np.ndarray, zs: tuple[complex, ...] = ()) -> Track:
+def follow(curve: Curve, points: np.ndarray, a: float, b: float, grid: np.ndarray,
+           zs: tuple[complex, ...] = ()) -> Track:
     """Move the divisor from x = a to x = b > a along the real axis, going around collisions of its points."""
     y = np.concatenate([points.ravel()] + [np.eye(3, dtype=complex).ravel() for _ in zs])
     x, detours, pole = a, 0, None
@@ -200,7 +204,8 @@ def follow(curve: Curve, points: np.ndarray, a: float, b: float, grid: np.ndarra
     options = {"rtol": 1e-11, "atol": 1e-13, "method": "DOP853"}
     while x < b:
         if gap(y) > GAP_MIN:
-            seg = solve_ivp(rhs, (x, b), y, args=(curve, zs, 0.0, 0.0), events=(NearCollision(), FarAway()), dense_output=True, **options)
+            seg = solve_ivp(rhs, (x, b), y, args=(curve, zs, 0.0, 0.0), events=(NearCollision(), FarAway()),
+                            dense_output=True, **options)
             inside = np.flatnonzero((grid >= x) & (grid <= seg.t[-1]))
             inside = inside[~np.isin(inside, index)]
             if inside.size:
@@ -219,7 +224,7 @@ def follow(curve: Curve, points: np.ndarray, a: float, b: float, grid: np.ndarra
             pole = x
             break
         x, y, detours = x + 2 * radius, arc.y[:, -1], detours + 1
-    transfers = [y[8 + 9 * k : 17 + 9 * k].reshape(3, 3) for k in range(len(zs))]
+    transfers = [y[8 + 9 * k: 17 + 9 * k].reshape(3, 3) for k in range(len(zs))]
     vals = np.array(values, dtype=complex).reshape(-1, 4)
     return Track(index=np.array(index, dtype=int), numerators=vals, q1=3 * vals[:, 1], p=-1.5 * vals[:, 0],
                  points=y[:8].reshape(2, 4), transfers=transfers, pole=pole, detours=detours)
@@ -261,7 +266,8 @@ def real_sample(curve: Curve, edges: np.ndarray, count: int) -> np.ndarray:
     inner = 0.5 - 0.5 * np.cos(np.pi * (np.arange(count) + 0.5) / count)
     pieces = [(a + (b - a) * inner, k % 2 == 0) for k, (a, b) in enumerate(itertools.pairwise(edges))]
     outer = np.linspace(1e-7 ** (1 / 3), 1.0, count + 1)[:-1]
-    pieces += [(-(outer * abs(edges[0]) ** (-1 / 3)) ** -3.0, False), ((outer * abs(edges[-1]) ** (-1 / 3)) ** -3.0, False)]
+    pieces += [(-(outer * abs(edges[0]) ** (-1 / 3)) ** -3.0, False),
+               ((outer * abs(edges[-1]) ** (-1 / 3)) ** -3.0, False)]
     for values, three in pieces:
         for lam0 in values:
             for eta0 in curve.real_points(lam0=float(lam0), three=three):
@@ -284,10 +290,12 @@ def boundary_integral(curve: Curve, n0: np.ndarray, power: tuple[int, int], edge
     options = {"epsabs": 1e-12, "epsrel": 1e-12, "limit": 400}
     total = 0.0
     for k, (a, b) in enumerate(itertools.pairwise(edges)):
-        total += quad(lambda th, a=a, b=b, k=k: integrand(a + (b - a) * np.sin(th) ** 2, k % 2 == 0) * (b - a) * np.sin(2 * th),
+        total += quad(lambda th, a=a, b=b, k=k: integrand(a + (b - a) * np.sin(th) ** 2,
+                                                          k % 2 == 0) * (b - a) * np.sin(2 * th),
                       0.0, np.pi / 2, **options)[0]
     for sign, edge in ((-1.0, edges[0]), (1.0, edges[-1])):
-        total += quad(lambda s, sign=sign: integrand(sign * s**-3.0, False) * 3 * s**-4.0, 0.0, abs(edge) ** (-1 / 3), **options)[0]
+        total += quad(lambda s, sign=sign: integrand(sign * s**-3.0, False) * 3 * s**-4.0, 0.0, abs(edge) ** (-1 / 3),
+                      **options)[0]
     return total
 
 
@@ -394,7 +402,8 @@ def main() -> None:
             err_green, err_trace = 0.0, 0.0
             for k in range(len(probes)):
                 m1, m2 = (to_jets(transfer=track.transfers[2 * k + j], q1=q1) for j in (0, 1))
-                err_green = max(err_green, abs(green_from_monodromy(mono=m1, mono_conj=m2, q1=q1.real) - reference[k]) / abs(reference[k]))
+                err_green = max(err_green, abs(green_from_monodromy(mono=m1, mono_conj=m2, q1=q1.real)
+                                               - reference[k]) / abs(reference[k]))
                 err_trace = max(err_trace, abs(np.trace(m1) - trace_ref[k]) / abs(trace_ref[k]))
             with_p += int(np.max(np.abs(track.p)) > 1.0)
             print(f"   swapped {swap!s:13} [{kind:10}]: {track.detours} detours; Im {reality:.1e};"
@@ -418,10 +427,10 @@ def main() -> None:
     seen_p = (min(t.p.real.min() for t in tracks.values()), max(t.p.real.max() for t in tracks.values()))
     print(f"   {low_q:.3f} <= q_1 <= {high_q:.3f} and {low_p:.3f} <= p <= {high_p:.3f};"
           f" on the 16 pairs above q_1 is in [{seen_q[0]:.3f}, {seen_q[1]:.3f}] and p in [{seen_p[0]:.3f}, {seen_p[1]:.3f}]")
-    assert low_q - 1e-3 < seen_q[0] and seen_q[1] < high_q + 1e-3 and low_p - 1e-3 < seen_p[0] and seen_p[1] < high_p + 1e-3
+    assert low_q - 1e-3 < seen_q[0] and seen_q[1] < high_q + 1e-3 and low_p - 1e-3 < seen_p[0] and seen_p[
+        1] < high_p + 1e-3
     print("\nALL PASS")
 
 
 if __name__ == "__main__":
     main()
-

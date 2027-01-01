@@ -17,8 +17,8 @@ D. (exact) An example for m = 5, s_* = 0 with two finite ovals, and a random sea
 E. (exact) The bound 3n is attained for m = 5 and m = 8 (Question 3 of the first paper). The curves were found by
    search_s_star_zero.py: 3n solitary real double points on a curve with s_* = 0, opened into ovals by T -> T -+ eps.
    m = 5: S = -3 - 3z - 12z^2, T = z^5 - 6z^4 - 5z^3 - 14z^2 - 3z + t_0 has three finite ovals for t_0 = -39/20 (and
-   two for t_0 = -19/10, one for t_0 = 0; at t_0 = -2 it is singular, with a double point at (0, 1); the curve before rounding the coefficients had three
-   solitary double points, over z = -1, 0, 1). m = 8: six finite
+   two for t_0 = -19/10, one for t_0 = 0; at t_0 = -2 it is singular, with a double point at (0, 1);
+   the curve before rounding the coefficients had three solitary double points, over z = -1, 0, 1). m = 8: six finite
    ovals, coefficients in units of 10^-6. A floating-point contour plot of the m = 5 curve also shows three closed
    components (not part of this script).
 F. (exact) n = 0 is excluded: for m = 2, y^3 - 3y = z^2 (S constant, so s_* = 0) is nonsingular with one finite oval.
@@ -53,9 +53,11 @@ def part_b() -> None:
         w = sp.expand(2 * sp.diff(t_poly, z) * s_poly - 3 * t_poly * sp.diff(s_poly, z))
         assert sp.Poly(w, z).degree() == 5 * n + 1 and sp.Poly(w, z).LC() == 4 * sc[2 * n]
         # derivative of T (-S)^(-3/2) and of T S^(-3/2)
-        expr = sp.diff(t_poly, z) * (-s_poly) ** sp.Rational(-3, 2) + t_poly * sp.Rational(3, 2) * (-s_poly) ** sp.Rational(-5, 2) * sp.diff(s_poly, z)
+        expr = sp.diff(t_poly, z) * (-s_poly) ** sp.Rational(-3, 2) + t_poly * sp.Rational(3, 2) * (
+            -s_poly) ** sp.Rational(-5, 2) * sp.diff(s_poly, z)
         assert sp.simplify(expr * (-s_poly) ** sp.Rational(5, 2) + w / 2) == 0
-        expr2 = sp.diff(t_poly, z) * s_poly ** sp.Rational(-3, 2) - t_poly * sp.Rational(3, 2) * s_poly ** sp.Rational(-5, 2) * sp.diff(s_poly, z)
+        expr2 = sp.diff(t_poly, z) * s_poly ** sp.Rational(-3, 2) - t_poly * sp.Rational(3, 2) * s_poly ** sp.Rational(
+            -5, 2) * sp.diff(s_poly, z)
         assert sp.simplify(expr2 * s_poly ** sp.Rational(5, 2) - w / 2) == 0
     print("B. W = 2T'S - 3TS' gives both derivatives; deg W = 5n + 1 with leading coefficient 4 s_{2n}, n = 1..4: exact")
 
@@ -118,7 +120,8 @@ def float_ovals(s: np.ndarray, t: np.ndarray) -> int:
 
 def part_d(samples: int) -> None:
     r = sp.Rational
-    t_ex = sp.Poly(sp.expand((z + r(99, 100)) * ((z - r(25, 4)) ** 2 + r(1, 900)) * ((z - r(8, 3)) ** 2 + r(1, 900))), z)
+    t_ex = sp.Poly(sp.expand((z + r(99, 100)) * ((z - r(25, 4)) ** 2 + r(1, 900)) * ((z - r(8, 3)) ** 2 + r(1, 900))),
+                   z)
     s_ex = sp.Poly(1 - z**2, z)
     assert nonsingular(s_ex, t_ex) and count_ovals(s_ex, t_ex) == 2
     print("D. m = 5, S = 1 - z^2, T =", t_ex.as_expr(), ": nonsingular, 2 finite ovals (exact)")
@@ -158,7 +161,8 @@ def part_e() -> None:
     t5 = z**5 - 6 * z**4 - 5 * z**3 - 14 * z**2 - 3 * z - 2
     f = y**3 + s5.as_expr() * y - t5
     assert all(g.subs({z: 0, y: 1}) == 0 for g in (f, sp.diff(f, z), sp.diff(f, y)))
-    print("E. m = 5, S =", s5.as_expr(), ", T = z^5 - 6z^4 - 5z^3 - 14z^2 - 3z - 39/20: nonsingular, 3 finite ovals (exact)")
+    print("E. m = 5, S =", s5.as_expr(),
+          ", T = z^5 - 6z^4 - 5z^3 - 14z^2 - 3z - 39/20: nonsingular, 3 finite ovals (exact)")
     s8 = sp.Poly(sum(r(v, 10**6) * z**k for k, v in enumerate(M8_S)), z)
     t8 = sp.Poly(sum(r(v, 10**6) * z**k for k, v in enumerate(M8_T)) + z**8 - r(1, 1000), z)
     assert s8.degree() == 4 and t8.degree() == 8 and t8.LC() == 1

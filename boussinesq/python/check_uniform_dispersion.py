@@ -4,8 +4,8 @@ Use D=-i d/dx and the modified final jet. Compare the derivative of the
 multiplier with the integrated density and remove the phase over 10^4
 cells. Propagating the full transfer matrix over that length is unstable.
 Compare the holomorphic transfer derivative with its two endpoint terms
-and the integrated density at nonreal energies. High energies use a scaled cell with fixed length in the scaled variable.
-The uniform dispersive estimate itself is analytic.
+and the integrated density at nonreal energies. High energies use a scaled cell with fixed length in the scaled
+variable. The uniform dispersive estimate itself is analytic.
 """
 import numpy as np
 import sympy as sp

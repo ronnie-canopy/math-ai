@@ -1,4 +1,5 @@
-"""The curve of Matveev and Smirnov, Lett. Math. Phys. 14 (1987), 25-31: w^4 = (l - E1)(l - E2)(l - E3)(l - E4), E_k real.
+"""The curve of Matveev and Smirnov, Lett. Math. Phys. 14 (1987), 25-31: w^4 = (l - E1)(l - E2)(l - E3)(l - E4),
+E_k real.
 
 With P0 = (0, E1) at infinity, z = w/(l - E1) and y = 1/(l - E1) have poles of orders 3 and 4 there. After an affine
 change of y and z the curve is z^4 = C(y), C = (y - r1)(y - r2)(y - r3) with r1 < r2 < r3 and r1 + r2 + r3 = 0.
@@ -16,13 +17,15 @@ from scipy.integrate import quad
 
 lam, w, a, b, c = sp.symbols("lam w a b c")
 y, z = 1 / lam, w / lam  # E1 = 0, E2 = a, E3 = b, E4 = c
-residual = sp.simplify((z**4 - (1 - a * y) * (1 - b * y) * (1 - c * y)).subs(w, (lam * (lam - a) * (lam - b) * (lam - c)) ** sp.Rational(1, 4)))
+residual = sp.simplify((z**4 - (1 - a * y) * (1 - b * y)
+                        * (1 - c * y)).subs(w, (lam * (lam - a) * (lam - b) * (lam - c)) ** sp.Rational(1, 4)))
 print("z^4 = (1 - a y)(1 - b y)(1 - c y):", residual == 0)
 assert residual == 0
 
 
 def integral(roots: tuple[float, float, float], which: int) -> float:
-    """int |C|^(-3/4) dy over (r1, r2), (r2, r3) or (r3, inf), with the endpoint singularities removed by y = r + s^4."""
+    """int |C|^(-3/4) dy over (r1, r2), (r2, r3) or (r3, inf),
+    with the endpoint singularities removed by y = r + s^4."""
 
     def piece(end: float, sign: float, length: float) -> float:
         others = [r for r in roots if r != end]
@@ -44,13 +47,18 @@ for r in ((-1.7, -0.4, 2.1), (-2.0, 0.9, 1.1), (-1.1, -0.9, 2.0), (-1.0, 0.0, 1.
     print(r, f"sqrt(2) J - (A + B) = {np.sqrt(2) * middle - big_a - big_b:.1e}, A/B = {big_a / big_b:.8f}")
     assert abs(np.sqrt(2) * middle - big_a - big_b) < 1e-7
 
-# 3. A/B is not constant. It is invariant under y -> a y + b with a > 0, so it depends only on lam = (r2 - r1)/(r3 - r1).
-#    With r1 = 0, r3 = 1: as lam -> 0, sqrt(lam) A -> B(1/4, 1/4) and B -> int_1^inf y^(-3/2) (y - 1)^(-3/4) dy = B(5/4, 1/4),
-#    so A/B -> infinity like lam^(-1/2). (Used in Paper 0R after Theorem 3.3: A/B is rational for at most countably many lam.)
-ratio = [integral(roots=r, which=0) / integral(roots=r, which=2) for r in ((-1.7, -0.4, 2.1), (3.0 * -1.7 + 5, 3.0 * -0.4 + 5, 3.0 * 2.1 + 5))]
+# 3. A/B is not constant. It is invariant under y -> a y + b with a > 0,
+# so it depends only on lam = (r2 - r1)/(r3 - r1).
+#    With r1 = 0, r3 = 1: as lam -> 0, sqrt(lam) A -> B(1/4, 1/4) and B -> int_1^inf y^(-3/2) (y - 1)^(-3/4) dy = B(5/4,
+# 1/4),
+#    so A/B -> infinity like lam^(-1/2). (Used in Paper 0R after Theorem 3.3: A/B is rational for at most countably many
+# lam.)
+ratio = [integral(roots=r, which=0) / integral(roots=r, which=2)
+         for r in ((-1.7, -0.4, 2.1), (3.0 * -1.7 + 5, 3.0 * -0.4 + 5, 3.0 * 2.1 + 5))]
 print(f"affine invariance of A/B: {ratio[0]:.10f} {ratio[1]:.10f}")
 assert abs(ratio[0] - ratio[1]) < 1e-8
-beta_a, beta_b = float(sp.beta(sp.Rational(1, 4), sp.Rational(1, 4))), float(sp.beta(sp.Rational(5, 4), sp.Rational(1, 4)))
+beta_a, beta_b = float(sp.beta(sp.Rational(1, 4),
+                               sp.Rational(1, 4))), float(sp.beta(sp.Rational(5, 4), sp.Rational(1, 4)))
 for lam_ in (1e-2, 1e-4, 1e-6):
     r = (0.0, lam_, 1.0)
     big_a, big_b = integral(roots=r, which=0), integral(roots=r, which=2)

@@ -96,7 +96,8 @@ class Example:
 IMAG = sp.I
 EX1 = Example(name="genus 4: q_1 = -24 W, q_0 = 0, Q = i P_5",
               q1=-24 * w, p=sp.Integer(0),
-              q=[IMAG * 160 * w * wp, IMAG * (40 * w**2 + 38 * g2), -IMAG * 60 * wp, -IMAG * 40 * w, sp.Integer(0), IMAG],
+              q=[IMAG * 160 * w * wp, IMAG * (40 * w**2 + 38 * g2), -IMAG * 60 * wp, -IMAG * 40 * w, sp.Integer(0),
+                 IMAG],
               params={})
 Q1_2 = -3 * w + sp.Rational(3, 4) * gam**2
 EX2 = Example(name="genus 1: q_1 = -3 W + (3/4) gamma^2, p = -(gamma/2) q_1 + p0, Q = P_2 + i gamma d",
@@ -142,11 +143,13 @@ def run(ex: Example) -> None:
 
     def rhs(x: float, v: np.ndarray, z: complex) -> np.ndarray:
         w0, w1, m = v[0].real, v[1].real, v[2:].reshape(3, 3)
-        a = np.array([[0, 1, 0], [0, 0, 1], [z - 1j * p_fn(w0, w1) - 0.5 * dq1_fn(w0, w1), -q1_fn(w0, w1), 0]], dtype=complex)
+        a = np.array([[0, 1, 0], [0, 0, 1], [z - 1j * p_fn(w0, w1) - 0.5 * dq1_fn(w0, w1), -q1_fn(w0, w1), 0]],
+                     dtype=complex)
         return np.concatenate([[w1, 6 * w0**2 - G2 / 2], (a @ m).ravel()])
 
     def state(x0: float) -> tuple[float, float]:
-        s = solve_ivp(lambda x, v: [v[1], 6 * v[0] ** 2 - G2 / 2], (0, x0), [E3, 0.0], rtol=1e-13, atol=1e-14, method="DOP853")
+        s = solve_ivp(lambda x, v: [v[1], 6 * v[0] ** 2 - G2 / 2], (0, x0), [E3, 0.0], rtol=1e-13, atol=1e-14,
+                      method="DOP853")
         return float(s.y[0, -1]), float(s.y[1, -1])
 
     def floquet(lam0: complex, x0: float) -> tuple[np.ndarray, np.ndarray]:

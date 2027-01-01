@@ -67,42 +67,43 @@ def general(h, m, e):
     n, r = m*h, e*h
     period = m*(r+1)
     a = [m*q//e for q in range(e)]
-    def weight(q,k):
+
+    def weight(q, k):
         if not (0 <= q < e and a[q] < k < n):
             return 0
-        return pow(2,(n+m-k)**2,P) if q == 0 else int(k==n-1)*pow(3,q*q,P) % P
-    perturb = {(r-q, n-k):weight(q,k) for q in range(e) for k in range(a[q]+1,n)}
-    cols, free, _ = rank(n,r,[h-1],epsilon=1,perturb=perturb)
-    base, _, _ = rank(n,r,[h-1],epsilon=1,perturb={})
-    pairs = [(q,k,f) for f in range(h) for q in range(e) for k in range(a[q]+1,n-m*f+1)]
-    assert len(pairs)==len(free)
+        return pow(2, (n+m-k)**2, P) if q == 0 else int(k == n-1)*pow(3, q*q, P) % P
+    perturb = {(r-q, n-k): weight(q, k) for q in range(e) for k in range(a[q]+1, n)}
+    cols, free, _ = rank(n, r, [h-1], epsilon=1, perturb=perturb)
+    base, _, _ = rank(n, r, [h-1], epsilon=1, perturb={})
+    pairs = [(q, k, f) for f in range(h) for q in range(e) for k in range(a[q]+1, n-m*f+1)]
+    assert len(pairs) == len(free)
     # Work on the direct physical series. Keep the nonwrapping, maximal-rho, maximal-q terms.
-    for i,(w,z) in enumerate(free):
-        start = (n*(r+1-w)-z-1)%period+1
+    for i, (w, z) in enumerate(free):
+        start = (n*(r+1-w)-z-1) % period+1
         q = (start-1)//n
         for j in range(len(cols[i])):
-            end = j%period+1
+            end = j % period+1
             qp = (period-end-1)//n
             delta = end-start
-            if end<period and delta>0 and (delta-1)//n==e-1-q-qp:
-                cols[i][j] = (cols[i][j]-base[i][j])%P
+            if end < period and delta > 0 and (delta-1)//n == e-1-q-qp:
+                cols[i][j] = (cols[i][j]-base[i][j]) % P
             else:
                 cols[i][j] = 0
     cols[-h:] = base[-h:]
-    det = int(nmod_mat(cols,P).det())
+    det = int(nmod_mat(cols, P).det())
     predicted = factorial(h)*e**(h-1)*(r+1)
-    scale = prod(e-q+e*(h-1-v) for q,k,v in pairs)
-    zvals = [sum(comb(h-2+i,i)*(r+1)**(j-i) for i in range(j+1))%P for j in range(h)]
+    scale = prod(e-q+e*(h-1-v) for q, k, v in pairs)
+    zvals = [sum(comb(h-2+i, i)*(r+1)**(j-i) for i in range(j+1)) % P for j in range(h)]
     zvals += [0]*h
-    matrix = nmod_mat([[weight(e-1-q-b,n+m-k-l)*zvals[h-1-f-v]%P
-                        for q,k,f in pairs] for b,l,v in pairs],P)
-    for p in range(1,h+1):
-        inds = [(q,k) for q in range(e) for k in range(a[q]+1,m*p+1)]
-        X = nmod_mat([[weight(e-1-q-b,n+m-k-l) for q,k in inds] for b,l in inds],P)
-        assert X.det(),(n,r,p)
+    matrix = nmod_mat([[weight(e-1-q-b, n+m-k-l)*zvals[h-1-f-v] % P
+                        for q, k, f in pairs] for b, l, v in pairs], P)
+    for p in range(1, h+1):
+        inds = [(q, k) for q in range(e) for k in range(a[q]+1, m*p+1)]
+        X = nmod_mat([[weight(e-1-q-b, n+m-k-l) for q, k in inds] for b, l in inds], P)
+        assert X.det(), (n, r, p)
     predicted *= scale*int(matrix.det())
-    print("general",n,r,det,predicted%P)
-    assert det and (det**2-predicted**2)%P==0
+    print("general", n, r, det, predicted % P)
+    assert det and (det**2-predicted**2) % P == 0
 
 
 def check_indices():
@@ -137,8 +138,8 @@ def check_indices():
 
 def main():
     check_indices()
-    for m, e in ((2,1),(3,2),(4,3),(5,2),(5,3),(5,4),(7,5)):
-        general(3,m,e)
+    for m, e in ((2, 1), (3, 2), (4, 3), (5, 2), (5, 3), (5, 4), (7, 5)):
+        general(3, m, e)
     general(4, 3, 2)
     general(5, 4, 3)
     for h, m in ((3, 2), (3, 3), (4, 2)):

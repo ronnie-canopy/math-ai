@@ -10,16 +10,19 @@ Lemma 4.6:   d_6 = (16 q_1^3 + 60 q_1 q_1'' + 45 q_1'^2 + 12 q_1'''' + 108 p^2) 
   and on the real axis, with s = sign(lam),
      xi = [terms to |lam|^(-5/3)] + (sqrt(3)/(27 pi)) q_1 (p'' + q_1 p) |lam|^(-7/3)
           - s (sqrt(3)/(2 pi)) d_8 |lam|^(-8/3) + O(|lam|^(-10/3)).
-Theorem 6.1: q_1 = 0 and p constant  <=>  xi(lam, x) = xi_0(lam + c) for all x  <=>  xi - xi_0 = o(lam^(-5/3)) for all x.
+Theorem 6.1: q_1 = 0 and p constant  <=>  xi(lam, x) = xi_0(lam + c) for all x  <=>  xi - xi_0 = o(lam^(-5/3)) for all
+x.
 Theorem 6.2: q_1 and p constant  <=>  xi(lam, x) does not depend on x  <=>  xi(lam, x) - xi(lam, x') = o(lam^(-8/3)).
   The last step: if q_1 = c > 0 and p'' + c p = k, then p = k/c + A cos(sqrt(c) x + phi), and
      d_8 = constant + (4/9) c A^2 cos^2(sqrt(c) x + phi).
 
 Part A (exact): the d_j, j <= 9, from the recursion of paper 1 (python/check2.py), and the last formula.
-  d_9 = -(36 p^3 + 16 p q_1^3 + 60 p q_1 q_1'' + 45 p q_1'^2 + 12 p q_1'''' + 80 p' q_1 q_1' + 28 p' q_1''' + 36 p'' q_1^2
+  d_9 = -(36 p^3 + 16 p q_1^3 + 60 p q_1 q_1'' + 45 p q_1'^2 + 12 p q_1'''' + 80 p' q_1 q_1' + 28 p' q_1''' + 36 p''
+         q_1^2
          + 52 p'' q_1'' + 48 p''' q_1' + 24 p'''' q_1 + 4 p^(6)) / 162   (Theorem 4.7 for j = 2).
 Part B (40 digits): constant coefficients, where G_H(lam + i0) = i sum 1/(3 k^2 - c) over the roots k of
-  k^3 - c k - p = lam that lie in the upper half plane for lam + i0; the series to j = 9 leaves a remainder O(kappa^-10).
+  k^3 - c k - p = lam that lie in the upper half plane for lam + i0;
+  the series to j = 9 leaves a remainder O(kappa^-10).
 Part C (ODE integration, Weyl solutions as in check_boundary_xi.py): the three statements on examples.
 """
 
@@ -152,7 +155,8 @@ def part_c() -> None:
     for sgn in (1, -1):
         vals = []
         for lam in (1e3, 1e4, 1e5):
-            diff = xi_minus_free(lam=sgn * lam, x0=0.0, pot=cosine) - xi_minus_free(lam=sgn * lam, x0=np.pi / 6, pot=cosine)
+            diff = xi_minus_free(lam=sgn * lam, x0=0.0, pot=cosine) - xi_minus_free(lam=sgn * lam, x0=np.pi / 6,
+                                                                                    pot=cosine)
             vals.append(diff * lam ** (8 / 3))
         print(f"   s = {sgn:+d}: |lam| = 1e3, 1e4, 1e5: {np.round(vals, 4)}   limit {-sgn * limit:+.4f}")
         assert abs(vals[-1] + sgn * limit) < 0.03 * limit and abs(vals[-1] + sgn * limit) < abs(vals[0] + sgn * limit)

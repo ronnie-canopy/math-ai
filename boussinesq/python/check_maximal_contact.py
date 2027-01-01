@@ -141,7 +141,7 @@ def branches():
         assert poly.count_roots() == count
         energy = 4*z**3-6*kk*z+2*w
         zero(energy.subs({z: -z, w: -w})+energy)
-        zero((4*z**3-6*kk*z)**2-4*poly.as_expr()-
+        zero((4*z**3-6*kk*z)**2-4*poly.as_expr() -
              (4*(xx-3*kk**2)*z**2+4*(4*kk**3-xx*kk-yy)))
     print('Branch counts 0, 2, 4 and 6 and cancellation at the second infinity OK')
 

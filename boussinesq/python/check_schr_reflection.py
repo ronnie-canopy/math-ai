@@ -12,6 +12,7 @@ from scipy.integrate import solve_ivp
 
 def exact():
     a, b, c, d, mu, nu, z = sp.symbols("a b c d mu nu z")
+
     def dx(y):
         return sum(sp.diff(y, x)*v for x, v in [(a, b), (b, c), (c, d)])
     m = (b/a-a)/2 + sp.I*nu/a
@@ -29,7 +30,7 @@ def exact():
     assert sp.cancel(2*p*h-(1-t*t)*h.diff(t)-(p+t)**2-q*q) == 0
     j = 2*p/(p*p+q*q+1)
     assert sp.cancel(1+(1-t*t)*sp.diff(h.diff(t)*(1-t*t)/h, t)/(1-t*t)
-                     -(1-j*j)/(1+j*t)**2) == 0
+                     - (1-j*j)/(1+j*t)**2) == 0
 
 
 def data(x, skew):

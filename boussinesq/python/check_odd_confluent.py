@@ -10,7 +10,7 @@ import numpy as np
 
 def check(n):
     m = (n+1)//2
-    roots = np.exp(1j*np.pi*(2*np.arange(n)+m%2)/n)
+    roots = np.exp(1j*np.pi*(2*np.arange(n)+m % 2)/n)
     a = np.array(sorted(roots[roots.real < 0], key=lambda z: (round(z.real, 8), z.imag)))
     assert len(a) == m
     perms = np.array(list(permutations(range(m))))
@@ -22,7 +22,7 @@ def check(n):
         optimal = abs(a[perms].real@x-a.real@x) < 1e-9
         freq = a[perms[optimal]].imag@x
         weights = (-1)**inversions[optimal]*np.prod(a[perms[optimal]]**orders, axis=1)
-        width = sum(a[j+1].imag*cuts[j] for j in range(m%2, m-1, 2))
+        width = sum(a[j+1].imag*cuts[j] for j in range(m % 2, m-1, 2))
         assert abs(freq.max()-width)+abs(freq.min()+width) < 1e-9
         for sign in (-1, 1):
             b = a if sign == 1 else a.conj()

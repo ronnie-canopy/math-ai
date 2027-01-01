@@ -46,6 +46,7 @@ def obstruction():
     # B(phi,phi)=-1 gives the exact cutoff current, including its sign.
     x = sp.Symbol("x", real=True)
     u, v, w, q = (sp.Function(a)(x) for a in ("u", "v", "w", "q"))
+
     def current(f, g):
         return 3*f.diff(x)*g.diff(x) - q*f*g
     flux = current(u, v) - (u*v).diff(x, 2)

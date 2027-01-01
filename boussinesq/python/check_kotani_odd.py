@@ -1,24 +1,26 @@
 """Theorem VII.4.2: Kotani theory for every odd order n = 2k + 1 where all Lyapunov exponents vanish.
 
 Claims tested:
-  (A) exactly, over Q(i): for a form B of signature (p_+, p_-) and maximal B-positive subspaces V, U of dimension p_+, with
-      Gram matrices G_V = V^* B V, G_U = U^* B U and pairing S = U^* B V,
+  (A) exactly, over Q(i): for a form B of signature (p_+, p_-) and maximal B-positive subspaces V, U of dimension p_+,
+      with Gram matrices G_V = V^* B V, G_U = U^* B U and pairing S = U^* B V,
         S^* G_U^-1 S - G_V >= 0 (reverse Cauchy-Schwarz), with equality iff V = U, and
         D' = (Q_V + Q_U)/2 - (P + P^dagger) B^-1 / 2 >= 0, Q_V = V G_V^-1 V^*, P the projection onto V along U^perp,
       with D' = 0 iff V = U; and e_1^T D' e_1 = (a + b)/2 - Re(e_1^T P B^-1 e_1). Positivity is decided exactly from the
       characteristic polynomial of the real symmetric matrix of double size (real roots; all >= 0 iff the coefficients
       alternate in sign). n = 3, 5, 7, both signatures, random rational congruences and contractions.
-  (B) constant coefficients, n = 3 (q_1 = 12), n = 5 (a = 5, b = 4), n = 7 (symbol xi (xi^2-1)(xi^2-4)(xi^2-9)), roots in
-      closed form up to the polynomial solver: w = sum of the p_+ roots zeta with Re zeta > 0 equals m = f'/f, a = b =
-      Re w / eps, w' = sum 1/p'(zeta) = -G(0, 0, lam); the deficit (a + b)/2 - Im G tends to 0 with eps where all roots of
-      the symbol are real (all exponents zero) and grows like 1/eps elsewhere; V(lam + i0) = U(lam + i0) exactly there.
-  (C) n = 5, the weak quasi-periodic coefficients of check_ergodic_odd.py (no closed form): along an orbit, R = det G_V det G_U /
-      |det S|^2 lies in (0, 1] and (log R)' = 2 eps (a - b) (finite differences); orbit averages: Re(avg m) = eps avg a and
-      avg a = avg b up to the boundary terms / L; w' (difference quotient of avg m) = -avg G; at lam = 0.3 (exponents all
-      zero, rank 5 in check_ergodic_odd.py) the averaged deficit falls with eps and the distance between V and U at x = 0 falls,
-      at lam = 2.5 (r = 1) the deficit grows like 1/eps.
-Trap: where the exponents vanish at lam, those at lam + i eps are of order eps (here gamma_3 - gamma_4 is about eps / 4), so
-the Weyl spaces, found as dominant subspaces of long orbits, need orbits of length about 100 / eps; convergence is checked.
+  (B) constant coefficients, n = 3 (q_1 = 12), n = 5 (a = 5, b = 4), n = 7 (symbol xi (xi^2-1)(xi^2-4)(xi^2-9)),
+      roots in closed form up to the polynomial solver: w = sum of the p_+ roots zeta with Re zeta > 0 equals m = f'/f,
+      a = b = Re w / eps, w' = sum 1/p'(zeta) = -G(0, 0, lam);
+      the deficit (a + b)/2 - Im G tends to 0 with eps where all roots of the symbol are real (all exponents zero) and
+      grows like 1/eps elsewhere; V(lam + i0) = U(lam + i0) exactly there.
+  (C) n = 5, the weak quasi-periodic coefficients of check_ergodic_odd.py (no closed form): along an orbit,
+      R = det G_V det G_U / |det S|^2 lies in (0, 1] and (log R)' = 2 eps (a - b) (finite differences); orbit averages:
+      Re(avg m) = eps avg a and avg a = avg b up to the boundary terms / L; w' (difference quotient of avg m) = -avg G;
+      at lam = 0.3 (exponents all zero, rank 5 in check_ergodic_odd.py) the averaged deficit falls with eps and the
+      distance between V and U at x = 0 falls, at lam = 2.5 (r = 1) the deficit grows like 1/eps.
+Trap: where the exponents vanish at lam, those at lam + i eps are of order eps (here gamma_3 - gamma_4 is about eps /
+4), so the Weyl spaces, found as dominant subspaces of long orbits, need orbits of length about 100 / eps; convergence
+is checked.
 """
 
 import math
@@ -63,7 +65,8 @@ class Gm:
         return Gm(re, im)
 
     def is_zero(self):
-        return all(self.re[i, j] == 0 and self.im[i, j] == 0 for i in range(self.re.nrows()) for j in range(self.re.ncols()))
+        return all(self.re[i, j] == 0 and self.im[i, j] == 0 for i in range(self.re.nrows())
+                   for j in range(self.re.ncols()))
 
 
 def real_form(M: Gm) -> fmpq_mat:
@@ -105,8 +108,10 @@ def eye(n):
 
 def stack(top: Gm, bottom: Gm) -> Gm:
     r1, r2, c = top.re.nrows(), bottom.re.nrows(), top.re.ncols()
-    re = fmpq_mat(r1 + r2, c, [top.re[i, j] if i < r1 else bottom.re[i - r1, j] for i in range(r1 + r2) for j in range(c)])
-    im = fmpq_mat(r1 + r2, c, [top.im[i, j] if i < r1 else bottom.im[i - r1, j] for i in range(r1 + r2) for j in range(c)])
+    re = fmpq_mat(r1 + r2, c,
+                  [top.re[i, j] if i < r1 else bottom.re[i - r1, j] for i in range(r1 + r2) for j in range(c)])
+    im = fmpq_mat(r1 + r2, c,
+                  [top.im[i, j] if i < r1 else bottom.im[i - r1, j] for i in range(r1 + r2) for j in range(c)])
     return Gm(re, im)
 
 
@@ -117,7 +122,8 @@ def part_A() -> None:
         k = (n - 1) // 2
         for pp in (k, k + 1):
             pm = n - pp
-            J = Gm(fmpq_mat(n, n, [fmpq(1 if i == j < pp else -1 if i == j else 0) for i in range(n) for j in range(n)]),
+            J = Gm(fmpq_mat(n, n, [fmpq(1 if i == j < pp else -1 if i == j else 0) for i in range(n)
+                                   for j in range(n)]),
                    fmpq_mat(n, n))
             for trial in range(4):
                 T = gz(rng, n, n) + eye(n).scale(fmpq(7))
@@ -161,7 +167,9 @@ def const_case(n, hcoef, lam):
     zV = roots[roots.real > 0]
     zU = rootsb[rootsb.real < 0]
     assert len(zV) == pp and len(zU) == pp
-    jet = lambda z: np.array([z**j for j in range(n)])
+
+    def jet(z):
+        return np.array([z**j for j in range(n)])
     W, WU = np.column_stack([jet(z) for z in zV]), np.column_stack([jet(z) for z in zU])
 
     def coeffs(x):
@@ -211,7 +219,8 @@ def part_B() -> None:
                 d = const_case(n, hc, E + 1j * eps)
                 rw = d["w"].real / eps
                 assert abs(d["m"] - d["w"]) < 1e-9 * max(1, abs(d["w"]))
-                assert abs(d["a"] - rw) < 1e-7 * max(1, rw) and abs(d["b"] - rw) < 1e-7 * max(1, rw), (d["a"], d["b"], rw)
+                assert abs(d["a"] - rw) < 1e-7 * max(1, rw) and abs(d["b"] - rw) < 1e-7 * max(1, rw), (
+                    d["a"], d["b"], rw)
                 assert abs(d["wprime"] + d["G"]) < 1e-8 * max(1, abs(d["G"])), (d["wprime"], d["G"])
                 defs.append(0.5 * (d["a"] + d["b"]) - d["G"].imag)
                 dists.append(np.linalg.norm(proj(d["W"]) - proj(d["WU"]), 2))
@@ -296,7 +305,9 @@ def part_C() -> None:
         dq = np.gradient(q, h, edge_order=2)
         ident_q = np.abs(dq - (m.real - eps * a))[2:-2].max() / np.abs(eps * a).max()
         assert ident_q < 2e-3, ident_q
-        avg = lambda v: trap(v, h) / L
+
+        def avg(v):
+            return trap(v, h) / L
         Rew = avg(m).real
         # both differences are boundary terms of the bounded functions q and log R, divided by L
         assert abs(Rew - eps * avg(a)) <= np.ptp(q) / L + 1e-6
@@ -310,9 +321,9 @@ def part_C() -> None:
               f"to {ident:.1e}, q' = Re m - eps a to {ident_q:.1e} (relative, finite differences; ranges of log R, q: {np.ptp(logR):.1e}, "
               f"{np.ptp(q):.1e}; max |a - b| / max a = {np.abs(a - b).max() / a.max():.1e}), avg a = {avg(a):.5f}, avg b = {avg(b):.5f}, Re w / eps = "
               f"{Rew / eps:.5f}; w' = {wprime:.5f}, -avg G = {-avg(G):.5f} (difference {err:.1e}, orbit of length {L})")
-    # (C2) the deficit as eps -> 0. The gap gamma_3 - gamma_4 at lam + i eps is about eps / 4 here, so the Weyl spaces need
-    # orbits of length about 100 / eps (trap: 400 at eps = 0.04 leaves an error of 1e-2); convergence is checked by a second
-    # start at 3/4 of the length.
+    # (C2) the deficit as eps -> 0. The gap gamma_3 - gamma_4 at lam + i eps is about eps / 4 here,
+    # so the Weyl spaces need orbits of length about 100 / eps (trap: 400 at eps = 0.04 leaves an error of 1e-2);
+    # convergence is checked by a second start at 3/4 of the length.
     for E, fall in ((0.3, True), (2.5, False)):
         defs, dists, conv = [], [], []
         for eps in (0.16, 0.08, 0.04):

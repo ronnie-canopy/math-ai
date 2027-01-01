@@ -93,7 +93,8 @@ def main():
         mm = max(t[3] for t in vals)
         maxima[stage] = (mq, m1, m2)
         print(f"stage {stage} ({2**stage:2d} atoms): max|q| = {mp.nstr(mq, 6)}, max|q'| = {mp.nstr(m1, 6)}, "
-              f"max|q''| = {mp.nstr(m2, 6)}, max mass sum = {mp.nstr(mm, 6)}, 4 v_max^2 = {mp.nstr(4 * vmax**2, 4)}", flush=True)
+              f"max|q''| = {mp.nstr(m2, 6)}, max mass sum = {mp.nstr(mm, 6)}, 4 v_max^2 = {mp.nstr(4 * vmax**2, 4)}",
+              flush=True)
         ok &= mq <= 4 * vmax**2 and mm <= mp.mpf(2) / 3 + mp.mpf(10) ** -20
     growth = [abs(maxima[5][i] / maxima[4][i] - 1) for i in range(3)]
     print("(b) relative change stage 4 -> 5:", [mp.nstr(t, 3) for t in growth])

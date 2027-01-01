@@ -1,11 +1,14 @@
 """Bands flat to a prescribed order (notes/arbitrary-flatness.md, issue 369). H = D^3 + D - p, that is q_1 = -1.
 
-A. The semiclassical momentum G(w), G^3 + G = w. For N = 3, ..., 8 linear programming finds weights t_i > 0 and values s_i with
-   sum t_i G^(j)(s_i) = 0 for j = 2, ..., N. The same for G^5 + G = w, N = 3, ..., 6. For G(w) = w^(1/3) (q_1 = 0) no such weights exist, since G''' > 0.
-B. The band E(K) for p = P(eps x) from Fourier matrices, for a profile without symmetry: it tends to the inverse function of the average
-   of G(E + P) with an error O(eps^2), with three derivatives.
-C. p = A cos(x/2): the odd band has E''' = 0 at a critical A, and p = A cos y + B cos 3y, y = x/4, has E''' = E^(5) = 0, E^(7) > 0.
-D. Packet rate 1/5 for the first example. For the second the derivatives are the test: the rate 1/7 would need times near 1e13."""
+A. The semiclassical momentum G(w), G^3 + G = w. For N = 3, ...,
+   8 linear programming finds weights t_i > 0 and values s_i with sum t_i G^(j)(s_i) = 0 for j = 2, ..., N.
+   The same for G^5 + G = w, N = 3, ..., 6. For G(w) = w^(1/3) (q_1 = 0) no such weights exist, since G''' > 0.
+B. The band E(K) for p = P(eps x) from Fourier matrices, for a profile without symmetry:
+   it tends to the inverse function of the average of G(E + P) with an error O(eps^2), with three derivatives.
+C. p = A cos(x/2): the odd band has E''' = 0 at a critical A, and p = A cos y + B cos 3y, y = x/4, has E''' = E^(5) = 0,
+E^(7) > 0.
+D. Packet rate 1/5 for the first example. For the second the derivatives are the test:
+the rate 1/7 would need times near 1e13."""
 import numpy as np
 from numpy.polynomial import chebyshev as ch
 from scipy.optimize import brentq, fsolve, linprog
@@ -29,8 +32,10 @@ def derivatives(f, center, n, radius=.15, m=32):
 
 
 def band_jets(harmonics, eps, n, k0=0.):
-    """Derivatives 0 to n in K of the band of D^3 + D - p with |E| smallest at K = k0. Fourier matrices at complex K on a circle of
-    radius 0.3 eps, which is less than half the distance to the next copy of the band. p has the coefficients harmonics[m] at exp(i m eps x)."""
+    """Derivatives 0 to n in K of the band of D^3 + D - p with |E| smallest at K = k0.
+    Fourier matrices at complex K on a circle of radius 0.3 eps,
+    which is less than half the distance to the next copy of the band.
+    p has the coefficients harmonics[m] at exp(i m eps x)."""
     size = int(6/eps)+4
     j = eps*np.arange(-size, size+1)
     off = np.zeros((len(j), len(j)), complex)
@@ -73,7 +78,8 @@ def packet_rate(harmonics, eps, order):
     chi = np.exp(1-1/np.maximum(1-k**2, 1e-12))*(k[1]-k[0])
     scale = abs(ch.chebval(0, ch.chebder(c, order)))/np.prod(np.arange(1, order+1))
     ts = np.array([1e3, 1e4, 1e5, 1e6])/scale
-    out = [max(abs((chi*np.exp(1j*v*k-1j*t*phase)).sum()) for v in np.linspace(-3, 3, 13)*(t*scale)**(1/order)) for t in ts]
+    out = [max(abs((chi*np.exp(1j*v*k-1j*t*phase)).sum()) for v in np.linspace(-3, 3, 13)*(t*scale)**(1/order))
+           for t in ts]
     return -np.diff(np.log10(out))
 
 
@@ -84,7 +90,8 @@ def main():
         der = np.array([derivatives(lambda w, o=order: big_g(w, o), v, n, radius=.25, m=64) for v in s])
         a = der[:, 2:n+1].T
         a = a/abs(a).max(axis=1)[:, None]
-        r = linprog(np.zeros(len(s)), A_eq=np.vstack([a, np.ones(len(s))]), b_eq=np.r_[np.zeros(n-1), 1], bounds=(0, None), method='highs')
+        r = linprog(np.zeros(len(s)), A_eq=np.vstack([a, np.ones(len(s))]), b_eq=np.r_[np.zeros(n-1), 1],
+                    bounds=(0, None), method='highs')
         assert r.status == 0 and abs(a@r.x).max() < 1e-9
         support.append(int((r.x > 1e-9).sum()))
     print('A. weights exist for N = 3, ..., 8 in order 3 and N = 3, ..., 6 in order 5, number of values used:', support)

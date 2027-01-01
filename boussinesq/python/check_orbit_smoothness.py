@@ -4,7 +4,8 @@ of the coefficients.  L_3 = d^3 + q_1 d + q_1'/2 + q_0 with period one, z = -i l
 The frame Y = e^{r_- x} l(x) e^{K x} of the two close multipliers is computed from its Fourier modes (Newton in K).
 1. mu_n(x) from the frame against the zero of the three-point determinant computed by integrating the equation.
 2. The orbit: z_n(x) - z_n^* against (b e^{2 pi i n x} - c e^{-2 pi i n x})/kappa_n, error of relative size 1/n.
-3. 3 r_+^2 b_n - a_n^+ and 3 r_-^2 c_n - a_n^- stay bounded while a_n grows (coefficients that are only square integrable).
+3. 3 r_+^2 b_n - a_n^+ and 3 r_-^2 c_n - a_n^- stay bounded while a_n grows (coefficients that are only square
+integrable).
 4. Decay k^(-7/2) and exponential decay of the coefficients are seen in the orbits.
 5. Real q_1, q_0: c = conj(b), and the two ramifications, found from the multipliers, are 4|b|/|kappa_n| apart.
 6. q_1 = 0, q_0 = sum of e^{2 pi i k x}, k > 0: free ramifications, orbits that are not points.
@@ -108,7 +109,8 @@ def monodromy(q1, q0, z, x, periods=1):
         y = u.reshape(3, 3)
         a, b = value(q1, s) / 2, value(q0, s)
         return np.array([y[1], y[2] - a * y[0], (z - b) * y[0] - a * y[1]]).reshape(-1)
-    sol = solve_ivp(rhs, (x, x + periods), np.eye(3, dtype=complex).reshape(-1), method="DOP853", rtol=1e-12, atol=1e-13)
+    sol = solve_ivp(rhs, (x, x + periods), np.eye(3, dtype=complex).reshape(-1), method="DOP853", rtol=1e-12,
+                    atol=1e-13)
     return sol.y[:, -1].reshape(3, 3)
 
 

@@ -41,7 +41,8 @@ def potential(z, d, m):
         if abs(mp.im(y)) < d / 4 and 1 - d < mp.re(y) < 1 + d:  # on or near the segment: split at the peak
             th0 = mp.acos((mp.re(y) - 1) / d)
             eps = max(abs(mp.im(y)), mp.mpf(10) ** -25)
-            pts = [mp.mpf(0)] + [t for t in (th0 - 100 * eps, th0 - eps, th0, th0 + eps, th0 + 100 * eps) if 0 < t < mp.pi]
+            pts = [mp.mpf(0)] + [t for t in (th0 - 100 * eps, th0 - eps, th0, th0 + eps, th0 + 100 * eps) if 0 < t
+                                 < mp.pi]
             pts += [mp.pi]
         total += mp.quad(f, pts)
     return total

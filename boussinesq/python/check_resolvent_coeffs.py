@@ -181,7 +181,8 @@ det = Ser({})
 for p, sgn in (((0, 1, 2), 1), ((1, 2, 0), 1), ((2, 0, 1), 1), ((0, 2, 1), -1), ((2, 1, 0), -1), ((1, 0, 2), -1)):
     term = linear[p[1]] * quadratic[p[2]]
     det = det + (term if sgn == 1 else term.scale(-1))
-f3 = (linear[2] - linear[1]) * det.inv()  # (P_1)_13 = psi_1 * cofactor / det; cofactor of (3,1) = psi_2 psi_3 (chi_3 - chi_2)
+# (P_1)_13 = psi_1 * cofactor / det; cofactor of (3,1) = psi_2 psi_3 (chi_3 - chi_2)
+f3 = (linear[2] - linear[1]) * det.inv()
 a = {k: sp.factor(3 * f3.c.get(k - 2, 0)) for k in range(2, K + 1)}
 for k in range(2, K + 1):
     assert not a[k].has(W), f"a_{k} depends on omega"

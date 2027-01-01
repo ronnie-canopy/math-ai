@@ -4,7 +4,8 @@ L psi(n) = psi(n+1) + b(n) psi(n) + c(n) psi(n-1) + d(n) psi(n-2), d != 0, and P
 of P on Psi(n) = (psi(n), psi(n-1), psi(n-2)) for solutions of L psi = z psi, F(z, y) = det(y - J(n)).
 
 Claims tested (numpy, double precision):
- 1. Test local stationary data (no global existence claim): P = S^2 + p1 S + p0 + pm1 S^{-1}, from the stationary equations
+ 1. Test local stationary data (no global existence claim): P = S^2 + p1 S + p0 + pm1 S^{-1},
+    from the stationary equations
     [P, L] = 0 solved by least squares on 44 sites near constant coefficients (residual < 1e-13).  P is not a
     polynomial in L (span [-1, 2]).  F is independent of n (13 sites, three values of z).
  2. G(n, n; z) = -adj(y - J(n+1))_{21} / F_y(z, y) on the physical sheet (the eigenvector with psi(n+1)/psi(n) ~ z),
@@ -13,7 +14,8 @@ Claims tested (numpy, double precision):
  3. The curve has genus 3: the discriminant in y has 9 simple roots, P_inf2 is a branch point of order 2, and
     Riemann-Hurwitz gives 2g - 2 = -6 + 9 + 1.
  4. The numerator has 2g = 6 zeros on the curve, three where psi(n) = 0 (psi(n+1) = 1; the divisor D(n)) and three
-    where left coordinate 1 vanishes at jet n+1 (D*(n+1), scalar transpose site n).  So g dz has divisor D(n) + D*(n+1) - P_inf1 - P_inf2.
+    where left coordinate 1 vanishes at jet n+1 (D*(n+1), scalar transpose site n).
+     So g dz has divisor D(n) + D*(n+1) - P_inf1 - P_inf2.
  5. The three sheets sum to zero (sum of the spectral projectors is the identity); z g -> -1 on the physical sheet and
     the other two sheets sum to +1, so the residues of g dz are +-1 at the two points over infinity.
  6. The periodic case with P = S^N is in check_discrete_scope.py, part B.
@@ -151,6 +153,7 @@ def main() -> None:
 
     # 4. zeros of the numerator: D(n) + D*(n+1)
     j21 = poly(circle_coeffs(lambda z: pair.J(n + 1, z)[1, 0]))
+
     def beta_at(z: complex) -> complex:
         M = pair.J(n + 1, z)
         return M[1, 2] * M[2, 0] - M[1, 0] * M[2, 2]

@@ -1,10 +1,12 @@
 """Theorem I.4.5: the splitting for |lam| >= 2 sqrt(2) M^3, M = max(|q_1|^(1/2), |p|^(1/3)), at the rate |lam|^(1/3)/2.
 
-A. The symbol inequality |P| > (1 + rho^2)/4 + 2/5 exactly: the difference of the squares has no real zero (Sturm), for both
-   signs of the energy and of the shift.
-B. The form bound |<g, V_a f>| <= |W^(1/2) g| |W^(1/2) f| for random trigonometric polynomials (exact quadrature on a circle).
+A. The symbol inequality |P| > (1 + rho^2)/4 + 2/5 exactly: the difference of the squares has no real zero (Sturm),
+   for both signs of the energy and of the shift.
+B. The form bound |<g, V_a f>| <= |W^(1/2) g| |W^(1/2) f| for random trigonometric polynomials (exact quadrature on a
+circle).
 C. Remark I.4.8: lambda_* = 2.2503 for q_1 = 1, p = -1, by the polynomial and by the roots on either side.
-D. Periodic coefficients with large derivative of q_1 at |lam| = 2 sqrt(2) M^3: two multipliers beyond the rate, one of modulus one.
+D. Periodic coefficients with large derivative of q_1 at |lam| = 2 sqrt(2) M^3: two multipliers beyond the rate,
+one of modulus one.
 E. The continued diagonal at real energies against the free one: the error times (|lam|^(1/3)/M)^2 stays bounded.
 """
 import numpy as np
@@ -50,7 +52,8 @@ def part_b():
 
 def part_c():
     r = sp.symbols("r")
-    roots = [z for z in sp.Poly((3*r**2 - 4)**3 - (r**3 - r + 1)**2, r).nroots(n=30) if abs(sp.im(z)) < 1e-20 and sp.re(z) > 1.1548]
+    roots = [z for z in sp.Poly((3*r**2 - 4)**3 - (r**3 - r + 1)**2, r).nroots(n=30) if abs(sp.im(z)) < 1e-20
+             and sp.re(z) > 1.1548]
     assert len(roots) == 1
     star = float(roots[0]**3 - roots[0] + 1)
     assert abs(star - 2.2503889) < 1e-6
@@ -63,7 +66,8 @@ def part_c():
 def part_d():
     pairs = [(lambda x: np.cos(2*np.pi*x), lambda x: -2*np.pi*np.sin(2*np.pi*x), lambda x: np.sin(4*np.pi*x)),
              (lambda x: np.sin(12*np.pi*x), lambda x: 12*np.pi*np.cos(12*np.pi*x), lambda x: -np.cos(2*np.pi*x)),
-             (lambda x: 1 + 0*x, lambda x: 0*x, lambda x: -1 + 0*x), (lambda x: 1 + 0*x, lambda x: 0*x, lambda x: 1 + 0*x)]
+             (lambda x: 1 + 0*x, lambda x: 0*x, lambda x: -1 + 0*x),
+             (lambda x: 1 + 0*x, lambda x: 0*x, lambda x: 1 + 0*x)]
     for q1, q1x, p in pairs:
         for lam in (2*np.sqrt(2), -2*np.sqrt(2)):
             rates = np.sort(np.log(abs(np.linalg.eigvals(monodromy(lam, 0.0, (q1, q1x, p, q1x))))))

@@ -125,6 +125,7 @@ def system(rng, p, q, energy, mass, gap):
     k = 0.5*(proj+dual-np.eye(size))@np.linalg.inv(jj)
     assert np.allclose(k, k.conj().T, atol=1e-6)
     assert np.linalg.eigvalsh((k+k.conj().T)/2).min() > -1e-6
+
     def rad(s):
         # In the reversed signature the entire limiting form can vanish.
         return s.shape[1]-rank(s.conj().T@jj@s, 1e-5)

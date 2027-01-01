@@ -2,7 +2,8 @@
 
 Compare exact propagating mode counts at E=0 to double precision Weyl ranks.
 Separate null singular values below 1e-9 from positive ones above 1e-5.
-Check the VII.3.7 minimum over tails, odd scalar root counts and the zero energy gauge for a rapidly oscillating family. No spectral limits certified.
+Check the VII.3.7 minimum over tails, odd scalar root counts and the zero energy gauge for a rapidly oscillating family.
+No spectral limits certified.
 """
 from itertools import product
 

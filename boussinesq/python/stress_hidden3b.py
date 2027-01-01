@@ -1,7 +1,8 @@
 """Overnight stress test of Theorem V.4.3 (scratch, Mac mini): three energies, three sites, all 8 subsets.
 
 Reuses check_hidden_many.py (imported, not edited): integrate, roots, rhs_factory, insert, green. Background pieces are
-found by a parallel least-squares search (8 bumps per coefficient, rerun 2026-12-18 after the 5-bump search stalled at 1.4e-4 and interval), with Codex's three-coordinate residual.
+found by a parallel least-squares search (8 bumps per coefficient, rerun 2026-12-18 after the 5-bump search stalled at
+1.4e-4 and interval), with Codex's three-coordinate residual.
 """
 import sys
 import time
@@ -19,7 +20,8 @@ SITES = np.array([0.0, 4.0, 8.0])
 NB = 8
 PIECES = {'mid1': (0.0, 4.0), 'mid2': (4.0, 8.0), 'right': (8.0, 11.0)}
 LEFT = (-3.0, 0.0)
-LEFT_AMPS = np.zeros(2*NB); LEFT_AMPS[1], LEFT_AMPS[NB+2] = .8, .5
+LEFT_AMPS = np.zeros(2*NB)
+LEFT_AMPS[1], LEFT_AMPS[NB+2] = .8, .5
 h.SITES, h.LAMBDAS, h.END = SITES, LAMBDAS, 19.0
 
 
@@ -116,14 +118,16 @@ def main():
         operators[order] = pair
     xs = np.linspace(-10., 14., 241)
     order_error = max(np.max(abs(np.subtract(operators[LAMBDAS](x), operators[LAMBDAS[::-1]](x)))) for x in xs)
-    print(f'B. 8 subsets inserted; coefficient difference between the two orders of the full set {order_error:.1e}', flush=True)
+    print(f'B. 8 subsets inserted; coefficient difference between the two orders of the full set {order_error:.1e}',
+          flush=True)
     green_error = 0.
     for z in (2j, 1+.7j, -2.5+1j):
         base = h.green(z, pair0)
         for order, pair in operators.items():
             err = np.max(abs(h.green(z, pair)-base))
             green_error = max(green_error, err)
-            print(f'C. z={z}, subset {order}: max Green difference {err:.1e} (entries ~{np.max(abs(base)):.2f})', flush=True)
+            print(f'C. z={z}, subset {order}: max Green difference {err:.1e} (entries ~{np.max(abs(base)):.2f})',
+                  flush=True)
     print(f'DONE in {time.time()-t0:.0f} s: Green error {green_error:.2e}, order error {order_error:.2e}, scan {worst:.3f}')
 
 

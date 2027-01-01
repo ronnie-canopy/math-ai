@@ -193,6 +193,7 @@ def unequal_leads():
     assert abs(psi[-1]-np.exp(3j)) < 1e-10
     assert abs(u[-1]@np.ones(3)-psi[-1]*np.array([1, 2, 4])).max() < 1e-10
     expected = 1j*np.outer(psi, psi.conj())/(np.sqrt(3)+np.sqrt(6))
+
     def residue(s):
         energy, _, minus, _ = modes(False, 1, s)
         roots = np.sort(np.roots([1, 0, -12, 14-energy]))

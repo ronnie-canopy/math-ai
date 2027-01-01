@@ -32,7 +32,8 @@ def is_core(lam):
 def schur(lam):
     n = len(lam)
     size = lam[0] + n
-    h = [sum(x**(k - 2*j)*t**j/(sp.factorial(k - 2*j)*sp.factorial(j)) for j in range(k//2 + 1)) for k in range(size + 1)]
+    h = [sum(x**(k - 2*j)*t**j/(sp.factorial(k - 2*j)*sp.factorial(j)) for j in range(k//2 + 1))
+         for k in range(size + 1)]
     m = sp.Matrix(n, n, lambda i, j: h[lam[i] - i + j] if lam[i] - i + j >= 0 else 0)
     return sp.Poly(m.det(method="berkowitz"), x, t)
 

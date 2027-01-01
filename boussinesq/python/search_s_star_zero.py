@@ -1,12 +1,13 @@
 """Search for curves y^3 + S(z) y = T(z) of weight (3, m), m = 3n + 2, with s_* = 0 (deg S <= 2n, T monic of degree m)
-that have 3n solitary real double points. A small perturbation T -> T + eps g, with g(z_i) of the sign of y_i at the double
-points (z_i, y_i), opens each of them into a compact oval, so the bound 3n of Paper 0R, Proposition 4.1, is
-attained (Question 3 there). Floating point only: a hit is certified exactly in check_s_star_zero.py (part E).
+that have 3n solitary real double points. A small perturbation T -> T + eps g,
+with g(z_i) of the sign of y_i at the double points (z_i, y_i), opens each of them into a compact oval,
+so the bound 3n of Paper 0R, Proposition 4.1, is attained (Question 3 there). Floating point only:
+a hit is certified exactly in check_s_star_zero.py (part E).
 
-F = y^3 + S y - T is linear in the coefficients c = (s_0, ..., s_{2n}, t_0, ..., t_{m-1}). A double point (z, y) gives the
-three linear equations F = F_y = F_z = 0. For fixed z_1 < ... < z_{3n} the script minimizes over the y_i the residual of
-the linear least-squares problem for c (variable projection), keeps solutions with residual ~ 0, and tests whether every
-point is solitary: F_zz F_yy - F_zy^2 > 0 (with F_yy = 6 y).
+F = y^3 + S y - T is linear in the coefficients c = (s_0, ..., s_{2n}, t_0, ..., t_{m-1}).
+A double point (z, y) gives the three linear equations F = F_y = F_z = 0. For fixed z_1 < ...
+< z_{3n} the script minimizes over the y_i the residual of the linear least-squares problem for c (variable projection),
+keeps solutions with residual ~ 0, and tests whether every point is solitary: F_zz F_yy - F_zy^2 > 0 (with F_yy = 6 y).
 
 With --free each solution of the fixed-z problem is then moved (z_i and y_i both free) by SLSQP to maximize the smallest
 normalized Hessian under the node equations (useful for n >= 3: with the z_i fixed there are 9n equations for 8n + 3
@@ -51,7 +52,7 @@ def coefficients(n: int, zs: np.ndarray, ys: np.ndarray) -> tuple[np.ndarray, np
 def hessians(n: int, c: np.ndarray, zs: np.ndarray, ys: np.ndarray) -> np.ndarray:
     m = 3 * n + 2
     s = np.polynomial.Polynomial(c[: 2 * n + 1])
-    t = np.polynomial.Polynomial(np.r_[c[2 * n + 1 :], 1.0])
+    t = np.polynomial.Polynomial(np.r_[c[2 * n + 1:], 1.0])
     s1, s2, t2 = s.deriv(), s.deriv(2), t.deriv(2)
     assert t.degree() == m
     return (s2(zs) * ys - t2(zs)) * 6 * ys - s1(zs) ** 2
@@ -77,7 +78,7 @@ def one(args: tuple[int, int]) -> tuple[int, list]:
 def normalized_hessians(n: int, c: np.ndarray, zs: np.ndarray, ys: np.ndarray) -> np.ndarray:
     """F_zz F_yy - F_zy^2 divided by |F_zz F_yy| + F_zy^2, in [-1, 1]."""
     s = np.polynomial.Polynomial(c[: 2 * n + 1])
-    t = np.polynomial.Polynomial(np.r_[c[2 * n + 1 :], 1.0])
+    t = np.polynomial.Polynomial(np.r_[c[2 * n + 1:], 1.0])
     fzz = s.deriv(2)(zs) * ys - t.deriv(2)(zs)
     fzy = s.deriv()(zs)
     return (6 * ys * fzz - fzy**2) / (np.abs(6 * ys * fzz) + fzy**2 + 1e-300)
@@ -99,11 +100,11 @@ def one_free(args: tuple[int, int]) -> tuple[int, list]:
     x0 = np.r_[zs, ys, min(h0.min(), 0.0) - 0.01]
 
     def eq(x: np.ndarray) -> np.ndarray:
-        return coefficients(n, x[:k], x[k : 2 * k])[1]
+        return coefficients(n, x[:k], x[k: 2 * k])[1]
 
     def ineq(x: np.ndarray) -> np.ndarray:
-        cc = coefficients(n, x[:k], x[k : 2 * k])[0]
-        h = normalized_hessians(n, cc, x[:k], x[k : 2 * k])
+        cc = coefficients(n, x[:k], x[k: 2 * k])[0]
+        h = normalized_hessians(n, cc, x[:k], x[k: 2 * k])
         return np.r_[h - x[-1], np.diff(x[:k]) - 0.05, 0.5 - x[-1], 3 - np.abs(x[:k])]
 
     try:
@@ -112,7 +113,7 @@ def one_free(args: tuple[int, int]) -> tuple[int, list]:
                        options={"maxiter": 500, "ftol": 1e-12})
     except (np.linalg.LinAlgError, ValueError):
         return count, data
-    zs, ys = sol.x[:k], sol.x[k : 2 * k]
+    zs, ys = sol.x[:k], sol.x[k: 2 * k]
     c, res = coefficients(n, zs, ys)
     if not np.all(np.isfinite(c)) or np.max(np.abs(res)) > 1e-9 or np.min(np.diff(zs)) < 1e-3:
         return count, data

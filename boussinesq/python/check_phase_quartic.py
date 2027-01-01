@@ -23,6 +23,7 @@ def main():
     K = -arb(30)/4*(66*log-141*arb(9)/10-54)/(141*log-297)
     x = arb_poly([0, 1])
     z = arb(9)/10
+
     def partial(m):
         return arb_poly([0]*3+[z**j*(j-1)*(j-2)/(j*(j+1)*(j+2)) for j in range(3, m+1)])
 
@@ -35,7 +36,7 @@ def main():
     low = (x*(1-x*z)*lo.derivative()**2).integral()*(arb(3)/4)
     high = (x*(1-x*z)*hi.derivative()**2).integral()*(arb(3)/4)
     quartic = (high*high(1)-low**2*arb("0.5")
-               +(arb_poly([high(1)])-low)*hi**2*arb("4.5")-lo**4*arb("3.375"))
+               + (arb_poly([high(1)])-low)*hi**2*arb("4.5")-lo**4*arb("3.375"))
     assert quartic[0] == quartic[1] == 0
     bound = 10*quartic.right_shift(2).integral()(1)
     print("quartic upper", bound)

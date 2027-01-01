@@ -87,6 +87,7 @@ def mass_estimates():
     X0 = frame(0)
     B = Bmat(c, 0)
     J = X0.conj().T @ B @ X0
+
     def accumulate(direction):
         X = X0.copy()
         gram = np.zeros((3, 3), complex)

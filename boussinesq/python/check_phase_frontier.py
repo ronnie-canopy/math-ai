@@ -90,7 +90,8 @@ def formulas():
             # e^{-s}(1 - e^{-beta} cos 3 theta) ds without the factor f_*
             g = (1 - (C**3).real / abs(C)**3 / (f * b)) / f * b / 2
             return np.r_[D.reshape(-1), g]
-        s = solve_ivp(rhs, (0, 1), np.r_[np.eye(3).reshape(-1), 0].astype(complex), method="DOP853", rtol=1e-11, atol=1e-13)
+        s = solve_ivp(rhs, (0, 1), np.r_[np.eye(3).reshape(-1), 0].astype(complex), method="DOP853", rtol=1e-11,
+                      atol=1e-13)
         T = s.y[:9, -1].reshape(3, 3)
         assert np.abs(T - transfer(c, k)).max() < 1e-8 * np.abs(T).max()
         _, A, _ = data(c, k)

@@ -43,7 +43,7 @@ def differential():
     for b, entry in [(x, T[1, 2]), (a, T[0, 1])]:
         assert sp.simplify(entry.subs(j, 0)-sp.diff(R+sp.I*Y, b)) == 0
         assert sp.simplify(b*sp.re(entry.subs(j, 0)*(R-sp.I*Y))
-                           -D*R*(b+D-a-x)-2*Y**2) == 0
+                           - D*R*(b+D-a-x)-2*Y**2) == 0
 
 
 def compare(k, l, c):

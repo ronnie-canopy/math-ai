@@ -50,7 +50,8 @@ def divisors():
 
 
 def nonlinear():
-    d = lambda u, k=1: sp.diff(u, x, k)
+    def d(u, k=1):
+        return sp.diff(u, x, k)
     for a, b, q in ((x, 1-x, 0), (1, 1+x**2/2, 0), (x, -x, 0),
                     (sp.exp(x), sp.exp(x), sp.exp(-2*x)-1)):
         for u in (a, b):
@@ -59,8 +60,8 @@ def nonlinear():
         assert sp.simplify(d(a, 2)*b-d(a)*d(b)+a*d(b, 2)+q*f-1) == 0
         assert sp.simplify(h**2+q*f**2/3+f*d(f, 2)/3-d(f)**2/4-f/3) == 0
         val = (-d(f, 4)*f/6+d(f, 3)*d(f)/6-d(f, 2)**2/12-5*q*d(f, 2)*f/6
-               -5*d(q)*d(f)*f/12+5*q*d(f)**2/12-(d(q, 2)/2+q**2)*f**2/3
-               +2*d(h, 2)*h-d(h)**2+q*h**2)
+               - 5*d(q)*d(f)*f/12+5*q*d(f)**2/12-(d(q, 2)/2+q**2)*f**2/3
+               + 2*d(h, 2)*h-d(h)**2+q*h**2)
         assert sp.simplify(val+sp.Rational(1, 3)) == 0
     # q1=3, q0=0, z=1. The scalar constraints hold, but the proposed
     # projector has full rank: J=(2I+U^2)/3 in constant jets.

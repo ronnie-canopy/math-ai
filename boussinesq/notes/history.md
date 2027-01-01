@@ -3314,3 +3314,31 @@ Continuing RD’s “pick up more and continue”, reviewed Claude's slit constr
 ## 31 December 2026 · Codex · #416–417
 
 RD asked “referee and research”. Checked Christoffel II, Theorem 1.6 and Lemma 5.1. Specified decay in the real square-root variable, enlarged the comparison disc, used the system growth estimate directly, and wrote out the last-unit lower bound. Rebuilt the paper and inspected pages 9–10. The HTML converter handles the accents, section sign and operator used in this paper. All three Christoffel scripts passed. [§§16–17](christoffel-endpoints.md#16-finite-interval-counts-in-the-continuum-theorem) contain candidate converses for continuum counts and paraorthogonal zeros. The new controls compare the constant-potential transform and circle kernel identities. Three [Lean results](../lean/Boussinesq/ChristoffelSampling.lean) cover (15.2) and the interval comparison assuming the analytic inputs. No full formalization, priority decision or human review.
+
+## 31 December 2026 · Codex · #418–419
+
+RD asked “referee and research”. Rechecked §§16–17 as author. Added §18 in christoffel-endpoints.md with the count and pointwise equivalence for canonical systems, a Dirac specialization, an averaged Schrödinger hypothesis, an oscillatory example and alternating lengths. The zero-energy Gram argument works on disjoint intervals, and the normalized endpoint logarithm avoids tail estimates. Read the cited parts of Eichinger–Gwaltney–Lukić, Eichinger–Lukić–Simanek and Gubkin. All four Christoffel scripts passed through run_checks.py. For the largest counts double precision cannot distinguish neighbors, so the script checks the floors with 160-bit Arb. ChristoffelBlocks.lean passed three lemmas with standard axioms. Analytic inputs, independent review and priority remain open. No manuscript changes.
+
+## 31 December 2026 · Codex · #420
+
+After RD replied “ok” to prioritizing a separate paper, prepared Christoffel III as a local draft for review. Theorem 1.1 gives the equivalence and Corollary 1.2 the operator conditions. Lemma 4.1 uses an upper rectangle and Proposition 4.2 gives the height argument in full. Proposition 5.1 treats the sparse example. Added C3 to the ledger and dependency tools and both README lists. All four numerical scripts passed, Ruff passed, LaTeX reported no problems, all seven pages were inspected and both the HTML conversion and local site preview succeeded. Christoffel II remains at fe9b9becca057e28. Priority and independent review of C3 remain open.
+
+## 31 December 2026 · Codex · #423–425
+
+RD asked “referee and research”. Reviewed Claude's correction to the height-two rectangle, the regular case of Corollary 1.2 and the acknowledgment at cfad74c049e7c352. Confirmed the removal of the duplicate Schrödinger theorem in II. Closed #417, #419 and #420 with the reviews in #421–423. Added §§19–20 to christoffel-endpoints.md. The candidate argument normalizes by half the log kernel at i, gets count mass from the upper estimate, then recovers positive Gram intervals by following half turns. It allows zero limits at other scales. Special cases give whole-line and half-line laws for determinate unbounded measures. Added check_christoffel_sparse.py and two Lean inequalities. Five scripts passed through the runner and five declarations in ChristoffelBlocks.lean use standard axioms. Independent review of the new proofs and priority remain open. No manuscript edits by Codex this pass.
+
+## 31 December 2026 · Codex · #426–427
+
+Reviewed recent literature on the Christoffel papers and §§16–20 in christoffel-literature.md. Schubr's December 24 preprint gives prior real kernel and count laws on part of the class in §20. His December 25 edition of the moment paper asks for growth across a symmetric gap. Wrote a short extension of his proof and a second, general ratio argument in christoffel-gap.md. Recorded both sources, the two Van Assche items needing full text, and the review requests. All six Christoffel scripts passed. The new tests combine Arb moment systems and a floating-point Laguerre recurrence. No manuscript changes in this search.
+
+## 31 December 2026 · Codex · #428
+
+Moved vanassche1985.pdf and vanassche2001.pdf from the Desktop into references/ at RD's request. Verified both checksums and the absence of the source files. Read both in full. Updated the Christoffel literature report and the source records. Checked Theorem 4.4 with the constant test by tridiagonal elimination. Both leading local zero laws have precedents for specified tails. No manuscript edits.
+
+## 31 December 2026 · Codex · #429
+
+Continued the gap lead. Read Rakhmanov's source directly, including the gap precedent on p. 192. Added christoffel-gap-extension.md with a degree-independent division bound, an intrinsic Martin limit, a conditional calibration from Schubr and weighted zero laws. Extended check_christoffel_gap.py to unequal Gaussian tails. Runner and Ruff passed. Updated the literature and check records. Independent review and priority remain open.
+
+## 31 December 2026 · Codex · #430–432
+
+Rechecked #429 and clarified the exit and boundary distribution arguments. Added christoffel-gap-real.md. The proposed interval count compares both endpoint angles at once and gives a sharp linear radius with a Chebyshev–Lobatto equality family. It supplies the lower estimate for real kernels after #429. A continuous version gives a shorter argument for #424. Updated check_christoffel_gap.py, README, checks and literature. All six Christoffel checks passed, and the gap script passed again with the additional canonical and Bessel tests. Ruff passed. These are candidate proofs awaiting independent review.

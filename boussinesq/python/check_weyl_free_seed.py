@@ -32,7 +32,8 @@ ROOTS = [[mp.cbrt(E) * OMEGA**j for j in range(3)] for E in EN]  # k^3 = E; j = 
 
 def rowvec(x, n, modes=(0, 1, 2)):
     return mp.matrix(
-        [[-SQ[a] * sum((1j * k) ** n * mp.exp(1j * k * x) / (3 * k * k) for j, k in enumerate(ROOTS[a]) if j in modes) for a in range(NODES)]]
+        [[-SQ[a] * sum((1j * k) ** n * mp.exp(1j * k * x) / (3 * k * k) for j, k in enumerate(ROOTS[a]) if j in modes)
+          for a in range(NODES)]]
     )
 
 
@@ -128,7 +129,8 @@ def probe():
         SQ = [mp.sqrt(mp.mpf(w) / 2) for w in wt]
         ROOTS = [[mp.cbrt(E) * OMEGA**j for j in range(3)] for E in EN]
         out[n] = [float(coeffs(x)[0]) for x in xs]
-    print("(b) q_F at x = -12, -28, -36: 16 nodes", [f"{v:+.4f}" for v in out[16]], "24 nodes", [f"{v:+.4f}" for v in out[24]])
+    print("(b) q_F at x = -12, -28, -36: 16 nodes", [f"{v:+.4f}" for v in out[16]], "24 nodes",
+          [f"{v:+.4f}" for v in out[24]])
     diff = max(abs(a - b) for a, b in zip(out[16], out[24], strict=True))
     return diff < 1e-3 and max(abs(v) for v in out[24]) < 20 and abs(out[24][-1]) > 0.1
 

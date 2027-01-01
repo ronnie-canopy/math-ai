@@ -3,7 +3,8 @@
 Paper 2, Proposition 5.7. q_1, p real, smooth, of period 1. For Im lam > 0 let rho_-(lam) be the multiplier of the
 Weyl solution psi_- (the one outside the unit circle) and w = log rho_-. Then
  (i)   int_0^1 G_H(x, x, lam) dx = -w'(lam);
- (ii)  the average nu of the spectral measures of G_H(x, x, .) satisfies nu((l1, l2)) = -(1/pi) Im [w(l2 + i0) - w(l1 + i0)];
+ (ii)  the average nu of the spectral measures of G_H(x, x, .) satisfies nu((l1, l2)) = -(1/pi) Im [w(l2 + i0) - w(l1 +
+ i0)];
  (iii) gamma = Re w(lam + i0) is 0 where the three multipliers have modulus one, and > 0 where only one has;
  (iv)  w = zeta - sum_{k >= 4} <a_k> zeta^(3 - k) / (k - 3), zeta = zeta_+ = cube root of -i lam:
        w = zeta - <q_1>/(3 zeta) - i <p>/(3 zeta^2) - (i/9) <q_1 p> zeta^-4

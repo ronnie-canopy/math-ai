@@ -1,0 +1,23 @@
+% christoffel_3_systems.tex Proposition 4.2 prop:sysheight
+On any subsequence from Lemma~\ref{lem:compact}, $U$ has continuous boundary value zero on $J$ and $\sigma=\rho\,dx$ there, with $\pi\rho=\partial_yU>0$ real analytic. For $a\ge1$ and $x\in H$ with $M(x)<\infty$,
+\[
+ \limsup_L\left|\frac1{2\pi a}\log\frac{k_L(x+ia/L)}{L}-\rho(x)\right|
+ \le C_H\,\frac{1+M(x)+\log a}a .
+\]
+The estimate holds uniformly on sets where $M$ is bounded, with its supremum on the right.
+
+At fixed height Lemma~\ref{lem:local} gives $0\le U(s+iy)\le Cy$ over $I$. Reflection and the boundary point lemma give the assertion about the normal derivative. In \eqref{eq:riesz} the jump in normal derivative is $2\partial_y U$, proving the density formula.
+
+On the rectangle over $I$ between heights $1/L$ and 1 let $H_L$ be harmonic with boundary values $h_L$. Green's formula and Lemma~\ref{lem:compact} give
+\[
+ 0\le H_L(x+iy)-h_L(x+iy)
+ \le\frac1{2L}\int_{1/L}^\infty\frac{\min(u,y)}{u^2}\,du
+ =\frac{1+\log(Ly)}{2L}.
+\]
+Indeed the Green function is bounded by that of the half-plane above $1/L$, whose integral along the horizontal line of height $u$ is $2\pi(\min(u,y)-1/L)$ in the logarithmic normalization.
+
+On the top and vertical sides the supremum $\epsilon_L$ of $|h_L-U|$ tends to zero. Above any fixed height this follows from compact convergence. Below height $\delta$ at the two ends of $I$ it follows from the bound $C\delta+C/L$ of Lemma~\ref{lem:local} and $U\le Cy$. Thus these sides contribute at most $C\epsilon_L y$ to $|H_L-U|$ over $H$, by the same quadratic barrier. On the bottom use Lemma~\ref{lem:local} and $U\le C/L$. The harmonic measure there is bounded by the translated half-plane kernel $P_{y-1/L}$ for $y>1/L$. By the Poisson semigroup law and concavity of $\log(1+t)$ the contribution is at most
+\[
+ \frac C L\left(1+(P_y*\ell)(x)+\log(1+(P_y*\mu)(x))\right).
+\]
+The same bound holds directly at $y=1/L$. Take $y=a/L$, use $U(x+iy)=\pi\rho(x)y+O_H(y^2)$ and let $L\to\infty$.

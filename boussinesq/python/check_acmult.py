@@ -1,24 +1,27 @@
-"""The absolutely continuous spectrum of H from the boundary lines of the Weyl solutions (Theorem I.5.1 and Corollary III.2.6).
+"""The absolutely continuous spectrum of H from the boundary lines of the Weyl solutions (Theorem I.5.1 and Corollary
+III.2.6).
 
-For Im z > 0 let v, u be the jets at 0 of psi_- (spanning N_-(z)) and chi (spanning N_+(conj z)), beta = B(v, u). The jets in x
-and x' at 0 of the kernel (G(x, x', z) - conj G(x', x, z)) / (2i) form the matrix
+For Im z > 0 let v, u be the jets at 0 of psi_- (spanning N_-(z)) and chi (spanning N_+(conj z)), beta = B(v, u).
+The jets in x and x' at 0 of the kernel (G(x, x', z) - conj G(x', x, z)) / (2i) form the matrix
     K(z) = (1/2) (v u^* / beta + u v^* / conj(beta) - B^-1),       B = [[q_1, 0, 1], [0, -1, 0], [1, 0, 0]],
-and at a real energy E the absolutely continuous part of H is multiplication by E on L^2(R, C^3; K(E + i0) dE / pi). So the
-multiplicity is rank K(E + i0) = rank(P + P^dagger - 1), P the projection on [v] along the B-complement of [u]:
+and at a real energy E the absolutely continuous part of H is multiplication by E on L^2(R, C^3; K(E + i0) dE / pi).
+So the multiplicity is rank K(E + i0) = rank(P + P^dagger - 1), P the projection on [v] along the B-complement of [u]:
     3 if [v] = [u] (then inside the ball D of B-positive lines),
     1 + (number of the lines [v], [u] inside D) otherwise; never 0.
 
- A. Exact (sympy, rational jets): the rank of P + P^dagger - 1 in the four configurations (both lines null, one null, both
-    positive and distinct, equal and positive), and for a form of signature (1, 1) (the Schroedinger case: rank = number
-    of lines inside the disc, that is of half-line m-functions with Im m > 0).
+ A. Exact (sympy, rational jets): the rank of P + P^dagger - 1 in the four configurations (both lines null, one null,
+    both positive and distinct, equal and positive), and for a form of signature (1, 1) (the Schroedinger case:
+    rank = number of lines inside the disc, that is of half-line m-functions with Im m > 0).
  B. Constant coefficients q_1 = 12 (closed form): K(E + i0) / pi equals the Fourier density
-    (1/2 pi) sum_k j_k j_k^* / |3 k^2 - 12| over the real roots of k^3 - 12 k = E, j_k = (1, i k, -k^2); rank 3 at E = 5,
+    (1/2 pi) sum_k j_k j_k^* / |3 k^2 - 12| over the real roots of k^3 - 12 k = E, j_k = (1, i k, -k^2);
+    rank 3 at E = 5,
     -3 and rank 1 at E = 20.
  C. Smooth step q_1 = 6 (1 -+ tanh x) and a bump q_1 = 12 exp(-x^2) (no closed form; lines by integrating the dominant
-    direction from -+60): at E = 5 the step has one line inside D and rank 2 (two bounded solutions), the bump rank 1; at
-    E = 20 both have rank 1. The small eigenvalues fall like eps.
- D. Quasi-periodic coefficients of `check_kotani.py`: at E = 5 (gamma = 0) the three eigenvalues of K stay away from 0 as eps
-    decreases (multiplicity three, Corollary III.2.6), at E = 25 (gamma > 0) two of them tend to 0 (multiplicity one).
+    direction from -+60): at E = 5 the step has one line inside D and rank 2 (two bounded solutions), the bump rank 1;
+    at E = 20 both have rank 1. The small eigenvalues fall like eps.
+ D. Quasi-periodic coefficients of `check_kotani.py`: at E = 5 (gamma = 0) the three eigenvalues of K stay away from 0
+    as eps decreases (multiplicity three, Corollary III.2.6),
+    at E = 25 (gamma > 0) two of them tend to 0 (multiplicity one).
  E. Numerically, K is positive definite for 2000 random pairs of lines inside D (proved by congruence).
     Part A checks the congruence exactly, including differently scaled equal lines.
 """
@@ -95,7 +98,8 @@ def part_b() -> None:
         v, u = rz[np.argmax(rz.real)], rzc[np.argmin(rzc.real)]
         k = kmat(np.array([1, v, v**2]), np.array([1, u, u**2]), c) / np.pi
         ks = [r.real for r in np.roots([1, 0, -c, -e]) if abs(r.imag) < 1e-9]
-        f = sum(np.outer([1, 1j * r, -(r**2)], np.conj([1, 1j * r, -(r**2)])) / abs(3 * r**2 - c) for r in ks) / (2 * np.pi)
+        f = sum(np.outer([1, 1j * r, -(r**2)], np.conj([1, 1j * r, -(r**2)])) / abs(3 * r**2 - c)
+                for r in ks) / (2 * np.pi)
         ev = np.linalg.eigvalsh(k)
         rank = int(np.sum(ev > 1e-6))
         print(f"   E = {e:5.1f}: {len(ks)} real roots; max |K/pi - Fourier| = {np.abs(k - f).max():.1e}; eigenvalues of K/pi"
@@ -112,7 +116,8 @@ def bump():
     return (lambda x: 12 * np.exp(-(x**2))), (lambda x: -24 * x * np.exp(-(x**2))), (lambda x: 0 * x), None
 
 
-POTS = {"step, q_1 = 12 on the left": lambda: step(1.0), "step, q_1 = 12 on the right": lambda: step(-1.0), "bump": bump}
+POTS = {"step, q_1 = 12 on the left": lambda: step(1.0), "step, q_1 = 12 on the right": lambda: step(-1.0),
+        "bump": bump}
 
 
 def c_case(args: tuple) -> tuple:

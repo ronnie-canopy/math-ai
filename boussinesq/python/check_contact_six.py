@@ -1,12 +1,13 @@
 """Contact six in genus two without symmetry (#390, notes/contact-six.md).
 
-1. Gluings of three half planes with a vertex of contact six, a simple zero of d lambda - v0 dk and one free segment: six for
-   genus two (three up to reflection), none for genus one and three.
-2. Flat model (check_even_genus_contact.py): for each length m of the free segment the alternating gluing has one solution, the
-   other two have none in the scanned range. Numerical.
-3. Algebraic model, 30 digits, with other formulas: W^2 = (y^3 + b y + c)^2 + d y^2 + e y + f, lambda = W + y^3 + b y + c,
-   dk = (W + y^3 + (b + al) y + be) dy/(2W) with real periods. Newton's method for vanishing Taylor coefficients of orders two
-   to five of lambda(k) at y = 1/s0. The start is the symmetric curve of contact seven (check_rhombic_contact.py).
+1. Gluings of three half planes with a vertex of contact six, a simple zero of d lambda - v0 dk and one free segment:
+   six for genus two (three up to reflection), none for genus one and three.
+2. Flat model (check_even_genus_contact.py): for each length m of the free segment the alternating gluing has one
+   solution, the other two have none in the scanned range. Numerical.
+3. Algebraic model, 30 digits, with other formulas: W^2 = (y^3 + b y + c)^2 + d y^2 + e y + f,
+   lambda = W + y^3 + b y + c, dk = (W + y^3 + (b + al) y + be) dy/(2W) with real periods.
+   Newton's method for vanishing Taylor coefficients of orders two to five of lambda(k) at y = 1/s0.
+   The start is the symmetric curve of contact seven (check_rhombic_contact.py).
 4. The two models agree in the ratio of the periods and in v0/T^2.
 Numerical. About 15 s on eight processes."""
 import sys
@@ -21,7 +22,8 @@ from check_even_genus_contact import periods
 mp.mp.dps = 30
 N = 9
 # order on L (3 is the free segment), gluing, closed loops as chains of segments
-TYPES = [((3, 1, 2), ((2,), (1,)), ((3, 1), (2,))), ((3, 1, 2), ((), (2, 1)), ((1,), (2,))), ((1, 3, 2), ((), (2, 1)), ((1,), (3, 2)))]
+TYPES = [((3, 1, 2), ((2,), (1,)), ((3, 1), (2,))), ((3, 1, 2), ((), (2, 1)), ((1,), (2,))),
+         ((1, 3, 2), ((), (2, 1)), ((1,), (3, 2)))]
 
 
 def corners(order, U1, U2):
@@ -39,7 +41,8 @@ def corners(order, U1, U2):
             pairs += [((n, j), ('q', pos[s])), ((n, j + 1), ('q', pos[s] + 1))]
     for a, b in pairs:
         par[find(a)] = find(b)
-    pts = [('q', i) for i in range(len(order) + 1)] + [('p', i) for i in range(len(U1) + 1)] + [('r', i) for i in range(len(U2) + 1)]
+    pts = [('q', i) for i in range(len(order) + 1)] + [('p', i) for i in range(len(U1) + 1)] + [
+        ('r', i) for i in range(len(U2) + 1)]
     return sorted(Counter(find(x) for x in pts).values())
 
 
@@ -117,7 +120,8 @@ def band(p, s0):
         return [mp.fsum(x * pw[j][k] for j, x in enumerate(co)) for k in range(N)]
     r, g, g0 = root(poly(sextic(p))), poly([1, 0, b, c]), poly([1, 0, b + al, be])
     lam = [-x for x in mul(poly([0, d, e, f]), inv([x + y for x, y in zip(g, r)]))]
-    num = poly([2 * al, 2 * be - 2 * c, (b + al)**2 - b * b - d, 2 * (b + al) * be - 2 * b * c - e, be * be - c * c - f])
+    num = poly([2 * al, 2 * be - 2 * c, (b + al)**2 - b * b - d, 2 * (b + al) * be - 2 * b * c - e,
+                be * be - c * c - f])
     ks = inv(mul(mul(num, inv([x + y for x, y in zip(g0, r)])), inv([2 * x for x in r])))
     out, h = [], lam
     for j in range(1, 8):
@@ -169,7 +173,8 @@ def main():
         R = po.map_async(flat, jobs, chunksize=4)
         p = seventh()
         a = band(p, 0)[0]
-        report('contact seven at the symmetric curve', max(abs(x) for x in a[1:6]) < 1e-14 and abs(a[6]) > .03, mp.nstr(a[6], 8))
+        report('contact seven at the symmetric curve', max(abs(x) for x in a[1:6]) < 1e-14 and abs(a[6]) > .03,
+               mp.nstr(a[6], 8))
         p, det = newton(p, mp.mpf(0))
         report('the four conditions are independent there', abs(det) > 1e-9, mp.nstr(det, 6))
         s0, last, fam = mp.mpf('0.00675'), None, []
@@ -179,10 +184,12 @@ def main():
             a, T = band(p, s0)
             fam.append((s0, a, T))
             s0 *= mp.mpf('1.5')
-        report('contact six along a family', all(max(abs(x) for x in a[1:5]) < 1e-20 and abs(a[5]) > 1e-3 for _, a, _ in fam),
+        report('contact six along a family',
+               all(max(abs(x) for x in a[1:5]) < 1e-20 and abs(a[5]) > 1e-3 for _, a, _ in fam),
                'a6 = ' + ', '.join(mp.nstr(a[5], 4) for _, a, _ in fam))
         ratio = [T[1] / T[0] for _, _, T in fam]
-        report('the ratio of the periods varies', all(x > y for x, y in pairwise(ratio)), ', '.join(mp.nstr(x, 6) for x in ratio))
+        report('the ratio of the periods varies', all(x > y for x, y in pairwise(ratio)),
+               ', '.join(mp.nstr(x, 6) for x in ratio))
         P = np.array(R.get())
         F = (P[:, 0] / P[:, 1] / np.array([j[2] for j in jobs])).reshape(3, len(ms), len(ts))
         for k in range(3):
@@ -200,7 +207,8 @@ def main():
             lo, hi = grid[i], grid[i + 1]
         t = f[i] / (f[i] - f[i + 1])
         got = 1 / abs(V[i][1] * (1 - t) + V[i + 1][1] * t)**3
-        report('both models agree', abs(got / want - 1) < 1e-3, f'ratio {r:.6f}, m = {lo + t * (hi - lo):.5f}, v0/T^2: {got:.5f}, {want:.5f}')
+        report('both models agree', abs(got / want - 1)
+               < 1e-3, f'ratio {r:.6f}, m = {lo + t * (hi - lo):.5f}, v0/T^2: {got:.5f}, {want:.5f}')
     print('PASS' if ok else 'FAIL')
     return 0 if ok else 1
 

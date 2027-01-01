@@ -1,23 +1,29 @@
-"""Theorem VII.2.4: the absolutely continuous spectrum of a self-adjoint operator of odd order n = 2k + 1 from the Weyl spaces.
+"""Theorem VII.2.4: the absolutely continuous spectrum of a self-adjoint operator of odd order n = 2k + 1 from the Weyl
+spaces.
 
-For Im lam > 0 let V(lam) be the jets at 0 of N_-(lam) and U(lam) those of N_+(conj lam), both of dimension p_+, and let P be the
-projection onto V along the B-orthogonal complement of U, P^dagger = B^{-1} P^* B its B-adjoint, and
-K = (1/2) (P + P^dagger - 1) B^{-1}. The theorem: (1/pi) K(lam + i0) is the density of the a.c. part of the spectral measure in the
-jets at 0, and rank K = n - dim rad(B|V) - dim rad(B|U) >= n - 2k = 1, so the a.c. spectrum is R.
+For Im lam > 0 let V(lam) be the jets at 0 of N_-(lam) and U(lam) those of N_+(conj lam), both of dimension p_+,
+and let P be the projection onto V along the B-orthogonal complement of U, P^dagger = B^{-1} P^* B its B-adjoint, and
+K = (1/2) (P + P^dagger - 1) B^{-1}. The theorem: (1/pi) K(lam + i0) is the density of the a.c.
+part of the spectral measure in the jets at 0, and rank K = n - dim rad(B|V) - dim rad(B|U) >= n - 2k = 1, so the a.c.
+spectrum is R.
 
-(A) Exact algebra (rational arithmetic, sympy): for n = 3, 5, 7 and the form B_0 of Lemma VII.2.1(ii) (and a random congruent form),
-    pairs (V, U) of maximal B-semidefinite subspaces with prescribed radicals of dimensions (d_V, d_U), built from rational
-    orthogonal matrices (Cayley transforms) and contractions with d singular values 1; checked: the pairing V x U is
-    nondegenerate exactly when V and U share no null vector (in the examples), ker(1 - P - P^dagger) = rad V + rad U, and
-    rank = n - d_V - d_U. For a form of signature (1, 1) (Schroedinger) the same formula gives 2 - d_V - d_U, the classical count.
-(B) Constant coefficients, n = 5: H = i d^5 + i a d^3 + i b d, symbol sigma(xi) = -xi^5 + a xi^3 - b xi. The limits V(lam + i0),
-    U(lam + i0) from the exponents (classified by the sign of Re zeta at lam + i eps), B from the formula of Lemma VII.2.1(ii), and
+(A) Exact algebra (rational arithmetic, sympy): for n = 3, 5,
+    7 and the form B_0 of Lemma VII.2.1(ii) (and a random congruent form),
+    pairs (V, U) of maximal B-semidefinite subspaces with prescribed radicals of dimensions (d_V, d_U),
+    built from rational orthogonal matrices (Cayley transforms) and contractions with d singular values 1; checked:
+    the pairing V x U is nondegenerate exactly when V and U share no null vector (in the examples),
+    ker(1 - P - P^dagger) = rad V + rad U, and rank = n - d_V - d_U.
+    For a form of signature (1, 1) (Schroedinger) the same formula gives 2 - d_V - d_U, the classical count.
+(B) Constant coefficients, n = 5: H = i d^5 + i a d^3 + i b d, symbol sigma(xi) = -xi^5 + a xi^3 - b xi.
+    The limits V(lam + i0), U(lam + i0) from the exponents (classified by the sign of Re zeta at lam + i eps),
+    B from the formula of Lemma VII.2.1(ii), and
     (1/pi) K against the Fourier density (1/2 pi) sum j j^* / |sigma'(xi)| over the real roots of sigma(xi) = lam,
     j = (1, i xi, ..., (i xi)^4): rank 1, 3 and 5 according to the number of real roots.
-(C) Variable coefficients, n = 5, no closed form: a smooth compactly supported bump in a(x) (with the symmetrizing lower terms)
-    and a smooth step between two constant backgrounds, both supported in [-3, -1]; V(lam + i0) by integrating the background
-    modes from -3 to 0 (DOP853, rtol 1e-12), U from the background at 0. Checked: K >= 0, rank K = n - d_V - d_U (numerical
-    radicals), and for the bump the rank equals that of the background (both limits positive definite or not as there).
+(C) Variable coefficients, n = 5, no closed form: a smooth compactly supported bump in a(x) (with the symmetrizing lower
+    terms) and a smooth step between two constant backgrounds, both supported in [-3, -1]; V(lam + i0) by integrating
+    the background modes from -3 to 0 (DOP853, rtol 1e-12), U from the background at 0. Checked: K >= 0,
+    rank K = n - d_V - d_U (numerical radicals), and for the bump the rank equals that of the background (both limits
+    positive definite or not as there).
 """
 
 import itertools
@@ -135,8 +141,6 @@ def congruence_to_diag(Bm: sp.Matrix, pp: int) -> sp.Matrix:
     return sp.Matrix.hstack(*pos, *neg)
 
 
-
-
 # ---------- (B), (C) numerics for n = 5 ----------
 N5 = 5
 
@@ -212,7 +216,8 @@ def check_constant() -> None:
         U = np.array([jets(z) for z in zs[inU]]).T
         K = K_from(V, U, Bm)
         xi = [(-1j * z).real for z in zs if abs(z.real) < 1e-9]
-        dens = sum(np.outer(jets(1j * x), jets(1j * x).conj()) / abs(-5 * x**4 + 3 * a * x**2 - b) for x in xi) / (2 * np.pi)
+        dens = sum(np.outer(jets(1j * x), jets(1j * x).conj()) / abs(-5 * x**4 + 3 * a * x**2 - b)
+                   for x in xi) / (2 * np.pi)
         err = np.abs(K / np.pi - dens).max() / np.abs(dens).max()
         r = numrank(K)
         dV, dU = rad_num(Bm, V), rad_num(Bm, U)

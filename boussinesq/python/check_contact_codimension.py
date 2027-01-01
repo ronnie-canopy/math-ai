@@ -28,6 +28,7 @@ if __name__ == '__main__':
         assert 4*k-1-4*(k-1) == 3
         p = pmap(sample, [(k, 100*k+j) for j in range(24)]).mean(axis=0)
         rate = np.log2(p[1:]/p[:-1])
-        print(f'order {2*k+1}: P(contact), P(match) at h = .1, .2, .4:', p.round(6).tolist(), ' exponents', rate.round(2).tolist())
+        print(f'order {2*k+1}: P(contact), P(match) at h = .1, .2, .4:', p.round(6).tolist(), ' exponents',
+              rate.round(2).tolist())
         assert np.all(abs(rate[0]-[3, 2]) < .2)
     print('PASS')

@@ -71,6 +71,7 @@ def main():
         k = .53
         e, v = band(n, k)
         assert abs(v-(band(n, k+1e-3)[0]-band(n, k-1e-3)[0])/2e-3) < 2e-5
+
         def test(t, n=n, e=e, v=v, k=k):
             return np.linalg.det(transfer(n, e+t*v)-np.exp(1j*L*(k+t))*np.eye(n))
         errors = [abs(test(d)) for d in (.02, .01, .005)]

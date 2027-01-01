@@ -38,7 +38,6 @@ def check(n, j):
             assert integral(weight) > bound
 
 
-
 def variable(h, length, c):
     # D^4+cos(x)D^2 with midpoint pi/2. Fold at source -c/2.
     roots = np.exp(1j*pi*np.array([1, 3, 5, 7])/4)

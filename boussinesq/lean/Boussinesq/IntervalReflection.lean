@@ -1,5 +1,11 @@
 import Mathlib
 
+/-!
+Paper XI, Theorem 3.2. Facts on binary words: a word is determined by its changes, a symmetric set of changes forces
+complemented reversal, and the number of free choices. The surface and the operators are on paper, see
+notes/interval-reflection.md.
+-/
+
 namespace Boussinesq.IntervalReflection
 
 /-- A binary word is determined by its initial symbol and the places where it changes. -/

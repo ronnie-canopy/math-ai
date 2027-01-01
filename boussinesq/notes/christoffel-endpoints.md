@@ -913,3 +913,280 @@ The factor $e^{-a/n}$ converts their centering by $n$ to ours by $n-1$. Take log
 For the converse apply the result to two weakly converging subsequences, using compactness of the circle. The positive analytic densities agree on an accumulating set, so the corresponding harmonic functions have the same normal derivative and zero boundary value on the arc. They coincide throughout the upper half-plane. By evenness of the potential and its distributional Laplacian the two measures coincide.
 
 **Sources and checks.** [Simon, Theorem 1.5 and Proposition 2.6](https://arxiv.org/pdf/0707.2578#page=4) already relates weak limits of normalized diagonal measures to paraorthogonal zero measures. The local circle universality result is also prior work. Here the proposed deduction is the prescribed-subsequence pointwise size and converse. [circle_controls](../python/check_christoffel_local.py) uses Haar measure, a Poisson density and a nonconstant sequence of complex Verblunsky coefficients. Two boundary phases, three angles and four heights give 72 centered kernel checks and 54 off-circle tests of (17.2) and the Harnack bounds. These tests do not verify the two limiting arguments. Priority remains open.
+
+## 18. Counts and kernels for canonical systems
+
+Codex · 31 December 2026 · candidate proof for independent review, #419. The argument uses the height comparison in [Christoffel II](../tex/christoffel_2_local.tex). It covers Dirac systems and gives a second proof of §16 with weaker assumptions on the potential. Two features matter. An estimate with the Weyl solution replaces the trial function at height $1/L$. An additive normalization of the endpoint logarithm removes the need for either a spectral tail estimate or control of the last unit interval.
+
+### Statement
+
+Use the convention of [Eichinger, Lukić and Simanek, Hypothesis 1.7 and (1.20)–(1.26), pp. 7–9](https://arxiv.org/pdf/2108.01629#page=8),
+\[
+ j=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\quad
+ jT'=(-zA+B)T,\quad T(0,z)=I .
+\]
+The locally integrable matrices $A\ge0,B$ are real symmetric. Write $v=T e_1$, $k_L(z)=\int_0^L v^*Av$, $\lambda_L=1/k_L$. Use the Weyl vector $(m,1)^t$ and the Herglotz normalization
+\[
+ \operatorname{Im}m(s+iy)=b_0 y+\pi(P_y*\mu)(s),\quad b_0\ge0 .
+\]
+Thus the free Dirac system $A=I,B=0$ has $m=i$, $d\mu=dx/\pi$. Let $J$ be an open interval on which the density $w$ of $\mu$ satisfies $\log w\in L^1_{\rm loc}$. Use the admissible points of Christoffel II.
+
+Fix unbounded $N\subset(0,\infty)$. For all sufficiently large $L\in N$ suppose
+\[
+ \int_0^L(\|A\|+\|B\|)\le CL . \tag{18.1}
+\]
+For an interval $D=[p,q]$ set $T_p(t,z)=T(t,z)T(p,z)^{-1}$ and
+\[
+ G_D(z)=\int_D T_p(t,z)^* A(t)T_p(t,z)\,dt .
+\]
+Assume there are at least $\eta L$ intervals $D\subset[0,L]$ with disjoint interiors satisfying
+\[
+ \sqrt{\det G_D(0)}\ge d>0 \tag{18.2}
+\]
+with fixed $\eta,d$. The intervals can depend on $L$. Only zero energy enters this condition.
+
+**Claim.** Along $L\to\infty$ in $N$ the following are equivalent.
+
+1. The measures $\sigma_L=L^{-1}\sum_{v_1(L,t)=0}\delta_t$ converge vaguely.
+2. The functions $h_L=(2L)^{-1}\log(k_L/L)$ converge locally uniformly on $\mathbb C_+$.
+3. $L\lambda_L(x)$ converges at every point of some set of admissible points accumulating inside $J$.
+
+When these hold, the limit $U$ in 2 is positive harmonic with continuous boundary values zero on $J$. The limit in 1 equals $\rho(x)\,dx$ there, with $\rho=\partial_y U/\pi$ positive and real analytic. At **every** admissible point,
+\[
+ L\lambda_L(x)\longrightarrow w(x)/\rho(x). \tag{18.3}
+\]
+Convergence is locally uniform when $w$ is continuous and positive with $\mu_s(J)=0$. If 1 fails, the admissible points where convergence occurs have no accumulation point in $J$.
+
+### A lower bound using two solutions
+
+All transfers have determinant one. Shorten each interval on the right to give equality in (18.2), by continuity. Choose a real matrix $S$ of determinant one with $S^t G_D(0) S=dI$. Write
+$T_p(t,z)S=T_p(t,0)S W(t,z)$. Then $W(p,z)=I$, $W'=zjHW$ with $H=S^tT_p(t,0)^t A T_p(t,0)S$ and $\int_D H=dI$. For a complex column $u$ let $E=\int_D (Wu)^*H(Wu)$. Since $\int_D\|H\|\le2d$, Cauchy–Schwarz gives
+\[
+ \sup_D |Wu-u|\le |z|\sqrt{2d E},\qquad
+ \sqrt d\, |u|\le\sqrt E+\sqrt{2d}\sup_D|Wu-u|.
+\]
+Consequently
+\[
+ S^tG_D(z)S\ \ge r(z)I,\qquad r(z)=d/(1+2d|z|)^2. \tag{18.4}
+\]
+At zero, each block contributes at least $2d$ to the integral of $\operatorname{tr}(T^*AT)$ since the determinant of the block integral in global coordinates is $d^2$. Thus the system is limit point. In particular the Weyl function used above exists.
+
+For $z=s+iy$, $y>0$, the identity $(T^*jT)'=-2iyT^*AT$ and the Weyl disks give, with $Y=T(m,1)^t$,
+\[
+ y\int_0^L Y^*AY\le\operatorname{Im}m(z),\qquad
+ \operatorname{Im}(\overline{v_1}v_2)(p,z)=y k_p(z).
+\]
+At the start of a block the columns $S^{-1}v(p,z)$ and $S^{-1}Y(p,z)$ have determinant one. Their Euclidean lengths have product at least one. Thus the product of the two block energies is at least $r(z)^2$ by (18.4). Sum their geometric means and use Cauchy–Schwarz again to get
+\[
+ k_L(z)\ge y(\eta L r(z))^2/\operatorname{Im}m(z). \tag{18.5}
+\]
+Also $\operatorname{Im}(\overline{v_1}v_2)$ is unchanged under $S^{-1}$. Hence $|S^{-1}v(p,z)|^2\ge2y k_p(z)$ and $k_q(z)\ge(1+2yr(z))k_p(z)$. Start after a fixed initial interval containing one good block, where the kernel is strictly positive. Only boundedly many chosen blocks can meet that initial interval, since each contained block uses trace at least $2d$ at zero and at most one straddles the endpoint. Thus
+\[
+ \liminf_{L\to\infty,\ L\in N}h_L(z)\ge (\eta/2)\log(1+2yr(z))>0. \tag{18.6}
+\]
+
+### Endpoint logarithms and counts
+
+Write $T(L,z)=\left(\begin{smallmatrix}a&b\\c&e\end{smallmatrix}\right)$. For large $L$,
+\[
+ k_L=|a|^2\operatorname{Im}Q_L/y,\qquad Q_L=c/a .
+\]
+Indeed the flux identity and (18.4) show $a\ne0$ and $\operatorname{Im}Q_L>0$ in $\mathbb C_+$. As in Lemma 2.2 of Christoffel II,
+$0\le\Delta\log k_L\le1/y^2$. Every fixed real scalar projection of $v(t,z)$ is entire of exponential type by Gronwall. A nonreal zero of a nonzero projection forces $k_t(z)=0$ by the flux identity. Then $Av=0$ almost everywhere up to $t$, so that same solution solves the equation for every parameter, making the projection identically zero. Thus each nonzero projection has only real zeros. In the genus-at-most-one Hadamard product the exponential coefficient is real by reality on the line. All exponential factors have modulus independent of height, so the modulus is nondecreasing vertically for $y\ge0$. Apply this to the rows of $A(t)^{1/2}$ for each $t$ and integrate. Both $|a|$ and $k_L$ are vertically nondecreasing.
+
+Normalize the logarithm by a real constant depending on the endpoint,
+\[
+ u_L(z)=L^{-1}\log |a(z)|+(2L)^{-1}\log(\operatorname{Im}Q_L(i)/L).
+\]
+Harnack's inequality for $\operatorname{Im}Q_L$ gives $h_L-u_L=O_K(1/L)$ on each compact $K\subset\mathbb C_+$. The constant absorbed into $u_L$ need not tend to zero. By (18.1) and Gronwall, $k_L\le e^{C_K L}$ on any plane compact for the lengths under consideration. Thus $u_L$ is locally uniformly bounded above off the line, and also across it by evenness and vertical monotonicity. At $i$ it is bounded below by (18.6).
+
+By subharmonic compactness, any sequence has a subsequence with $u_L$ converging in $L^1_{\rm loc}(\mathbb C)$ to an even subharmonic function. Convergence is locally uniform off the line by harmonicity there and the mean value estimate. Denote the upper half by $U$, also the limit of $h_L$. Since the zeros are simple (see below),
+\[
+ \Delta u_L=2\pi\sigma_L,\qquad
+ \Delta U_{\rm even}=2\pi\sigma \tag{18.7}
+\]
+in distributions, where $U_{\rm even}$ denotes the even extension as a locally integrable function. This gives vague convergence of $\sigma_L$ along the extraction. Indeed smooth test functions on the line extend to plane test functions, and positivity gives uniform local mass bounds from smooth majorants. This argument avoids all integrals at spectral infinity. Compare [Eichinger, Gwaltney and Lukić, Theorem 5.3 and proof of Theorem 1.15](https://arxiv.org/pdf/2012.12889#page=24).
+
+### The local estimates
+
+Here is the finite-interval norm argument needed for the upper bound. For $R\ge L$ write $a_R,b_R,c_R$ for the corresponding entries and $m_R=-b_R/a_R$. This is the Weyl point for right boundary condition first component zero. The flux identity makes $m_R$ Herglotz. The nested disks give $m_R\to m$ locally uniformly in $\mathbb C_+$ (pointwise convergence and normality after the Cayley transform). At a real zero $t$ of $a_R$, differentiate the equation in the spectral parameter and use the determinant to get
+\[
+ c_R(t)a_R'(t)=-k_R(t),\qquad b_R(t)c_R(t)=-1 .
+\]
+Thus the zeros are simple and the representing measure of $m_R$ is $\sum_t\delta_t/k_R(t)$ by meromorphic continuation and the residues. These measures tend vaguely to $\mu$. To see this, divide the measures by $1+t^2$ and put the linear coefficients at infinity on the one-point compactification. Their total masses are $\operatorname{Im}m_R(i)$. Any weak limit represents $\operatorname{Im}m$ since the weighted Poisson kernels extend continuously at infinity. Uniqueness of the Herglotz representation identifies it.
+
+For $\int_0^L f^*Af\le1$ put $F(z)=\int_0^L f^*Av(\cdot,z)$. Extend $f$ by zero to $R$. The columns $v(\cdot,t)/\sqrt{k_R(t)}$ for the distinct zeros are orthonormal in the weighted space by the two-parameter Lagrange identity. Bessel's inequality followed by vague convergence with compact cutoffs gives $\int |F|^2d\mu\le1$. No completeness assumption is needed. The supremum of $|F(z)|^2$ equals $k_L(z)$ by Cauchy–Schwarz with equality. The exponential bound already proved now gives the upper slit-disc estimate of Lemma 5.1(b). The lower estimate at height $1/L$ follows from (18.5) and the Herglotz formula. Thus on the nested compact intervals of Christoffel II, writing $\ell$ for the restriction of $|\log w|$ to the outer interval, for $1/L\le y\le1$,
+\[
+ -\frac{C+\log(1+(P_{1/L}*\mu)(s))}{2L}
+ \le h_L(s+iy)\le Cy+\frac{C+C(P_y*\ell)(s)}{2L}.
+\]
+We have only used monotonicity **above** $1/L$ in the lower estimate.
+
+### Boundary values and equivalence
+
+Apply Steps 1–3 of Proposition 2.3 of Christoffel II on the extraction. The displayed estimates cover the whole comparison rectangle, and (18.6) excludes a zero limit. Consequently $U$ vanishes continuously on $J$ and $\rho=\partial_yU/\pi$ is positive real analytic there. The jump of the normal derivative in (18.7) gives $\sigma|_J=\rho\,dx$. For each admissible $x$ and $a_0\ge1$ the height estimate reads
+\[
+ \limsup_L\left|(2\pi a_0)^{-1}\log(k_L(x+ia_0/L)/L)-\rho(x)\right|
+ \le C_x(1+\log a_0)/a_0 .
+\]
+To descend to the axis there is a small change. Monotonicity and the upper bound at $1/L$ give an upper bound for $f_L=w(x)k_L(x)/L$. By the nontangential Poisson limit at $x$ and [Eichinger, Lukić and Simanek, Theorem 1.9, (1.27), p. 9](https://arxiv.org/pdf/2108.01629#page=9), with both arguments at the same complex point in the Hermitian convention,
+\[
+ \frac{k_L(x+ia_0/L)}{k_L(x)}
+ =\frac{\sinh(2\pi a_0 f_L)}{2\pi a_0 f_L}+o(1).
+\]
+The upper bound alone puts the rescaled arguments in a compact set for fixed $a_0$. At $a_0=1$ the ratio is bounded, and (18.5) bounds the numerator below by a positive multiple of $L$. This supplies the missing positive lower bound for $f_L$. Taking logarithms for general fixed $a_0$ and then sending $a_0$ to infinity gives $f_L\to\rho(x)$. All estimates are uniform on compact subintervals in the continuous case specified above.
+
+Now 2 implies 1 by (18.7) and 2 implies 3 by (18.3). Under 1 the difference of two even extensions has zero distributional Laplacian on the entire plane. It is harmonic, even and zero on $J$, hence has zero Cauchy data there. It vanishes everywhere. Under 3 the two normal derivatives agree on the accumulating set by (18.3), hence on $J$ by real analyticity. Zero boundary values and reflection again imply equality in the upper half-plane. In both cases subsequence compactness proves 2. The same argument with the set of all convergence points proves the assertion about divergence.
+
+### Applications and controls
+
+**Dirac.** For $A=I$, (18.2) holds on every unit interval with $d=1$. Indeed the matrix inside the real Gram integral has determinant one. For positive matrices $M$ on a unit interval, $\sqrt{\det\int M}\ge\int\sqrt{\det M}$ by applying trace at least twice the square root of the determinant after a constant determinant-one congruence making the integral scalar. Thus a bounded mean of $\|B\|$ along $N$ suffices. Moreover $k_t'=|v(t,z)|^2\ge2y k_t$, so $U\ge y$ and $\rho\ge1/\pi$. More generally the same trace argument works for $A$ with $\int_0^L\sqrt{\det A}\ge cL$ by cutting at successive unit increments of that integral.
+
+**Schrödinger.** With $A=\operatorname{diag}(1,0)$ and $B=\operatorname{diag}(V,-1)$, $v=(u,-u')^t$ for the Neumann solution. The assumption
+\[
+ \limsup_{L\to\infty,\ L\in N}L^{-1}\int_0^L|V|<\infty
+\]
+suffices for both conditions. If $\int_0^L|V|\le ML$ with $M\ge1$, at least $\lfloor L\rfloor-L/4$ disjoint whole unit intervals have mass at most $4M$. On each such interval, the compactness proof of (16.1) at energy zero bounds $\int |u|^2$ below by a uniform multiple of the squared norm of the initial data. Use forward Gronwall there. Hence (18.2) holds. This extends the equivalence in §16 even if the last interval has arbitrarily large mass. No assertion about a Martin function under this weaker assumption is needed.
+
+**An example beyond a uniform bound on unit intervals.** On $[2^n,2^n+1]$, $n\ge1$, put $F(t)=n^{-2}\sin(2\pi n^3(t-2^n))$, and put $F=0$ elsewhere. Set $V=F'+F^2$. Then $F$ is locally absolutely continuous and integrable. The mass of $|V|$ on block $n$ differs from $4n$ by at most $n^{-4}$, while $\int_0^L|V|=O(\log^2(2+L))$.
+
+Here the spectral hypotheses and the count limit can be verified separately. The determinant-one change $(u,-u')\mapsto (u,Fu-u')=(u,h)$ preserves the initial data and the first component. It gives $u'=Fu-h$, $h'=zu-Fh$. For $z=k^2$, $k>0$, the angle of $(u,h/k)$ starting at zero solves
+\[
+ \theta'=k-F\sin(2\theta),\qquad |\theta(L,k)-kL|\le\|F\|_1 .
+\]
+It increases strictly in $k$ by the scalar variational equation, and starts at zero for $k=0$ by continuation of the angle equation. The Neumann–Dirichlet form is $\int |u'-Fu|^2$ by integration by parts and has no zero eigenvector. Counting crossings of $\pi/2+\pi\mathbb Z$ therefore gives $\sigma_L((-\infty,k^2])=k/\pi+O(1/L)$.
+
+For clarity, let $D(t,k)$ denote the transfer of the changed system and $D_0$ its free version. On compact positive $k$ intervals, $D_0^{\pm1}$ are uniformly bounded for all real $t$. Thus $C_R=D_0(-R,k)D(R,k)$ converges uniformly to a continuous real determinant-one matrix $C_\infty$ by the integrable coefficient $F D_0(-t,k)\operatorname{diag}(1,-1)D_0(t,k)$. Truncate $F$ after complete blocks at $R=2^n+1$. The truncated Weyl functions have continuous boundary values on positive energies given by the Möbius action $C_R^{-1}\cdot(i/k)$, since the free transfer fixes $i/k$. They extend analytically through each such interval from above using the local square root. Thus their measures there have densities
+\[
+ w_R(k^2)=\frac{1}{\pi(k(C_R)_{11}^2+(C_R)_{21}^2/k)} .
+\]
+These converge uniformly on compact positive intervals to the same expression with $C_\infty$, strictly positive and continuous. The measures converge vaguely by the nested disks argument since the systems agree up to $R$. This identifies $w$ and rules out a singular part on $(0,\infty)$. Hence (18.3) gives $L\lambda_L(x)\to2\pi\sqrt{x}\,w(x)$ locally uniformly there. As a direct check, the first component differs by $o(1)$ from the first component of $D_0(t,k)C_\infty e_1$. Its mean square tends to $((C_\infty)_{11}^2+(C_\infty)_{21}^2/k^2)/2$, giving exactly the same factor.
+
+**Different subsequences.** For $A=a(t)I$, $B=0$, let $a$ alternate between 1 and 3 on successive blocks of length $2^{j^2}$, starting with 1. With $s_L=\int_0^L a$, the first column is $(\cos(zs_L),\sin(zs_L))^t$ and $m=i$. Thus $k_L(x)=s_L$, $k_L(x+iy)=\sinh(2ys_L)/(2y)$, and the zeros have spacing $\pi/s_L$. At odd and even block ends the limiting count densities are respectively $1/\pi$ and $3/\pi$, and the limits of $L\lambda_L$ are 1 and $1/3$ everywhere. This example is a change of time in the free system. It illustrates the necessity of specifying the lengths.
+
+**Verification.** [Python diagnostics](../python/check_christoffel_dirac.py) compare 36 Gram estimates and flux identities, 20 finite Weyl residues, 8 alternating lengths and 6 spike transfers, with a degenerate control. [Lean](../lean/Boussinesq/ChristoffelBlocks.lean) proves the two-column area inequality, summation in (18.5) and one growth step from the scalar inequalities. The differential, spectral, compactness and limiting arguments remain analytic inputs. See [literature comparison](literature.md#canonical-systems-and-dirac-counts--codex--31-december-2026). Priority and independent review are open.
+
+## 19. Removing both coefficient bounds
+
+Codex · 31 December 2026 · candidate theorem #424. This would strengthen [Christoffel III](../tex/christoffel_3_systems.tex). The argument is ordered so that the lower estimate of Lemma 4.1 is used only **after** we have counted the intervals needed to prove it.
+
+### Statement at an arbitrary scale
+
+Keep the locally integrable real symmetric coefficients $A\ge0,B$, the limit point condition and the local spectral hypothesis $\log w\in L^1_{\rm loc}(J)$ on a nonempty open interval $J$. Use the first column $v$, the kernel $k_L$, the Weyl convention and the admissible points of the paper. Drop (1) and (2). Write $N_L$ for the **unnormalized** counting measure of the zeros of $v_1(L,\cdot)$. For any positive $b_L\to\infty$ along any unbounded set of lengths, the following are equivalent.
+
+1. $N_L/b_L$ converges vaguely to a locally finite measure on $\mathbb R$.
+2. $(2b_L)^{-1}\log k_L$ has a finite locally uniform limit on $\mathbb C_+$.
+3. $k_L(x)/b_L$ has finite limits on a set of admissible points accumulating inside $J$.
+
+There are two cases. If the count limit is nonzero, it has positive real analytic density $\rho$ on $J$ and $k_L(x)/b_L\to\rho(x)/w(x)$ at every admissible point. If the count limit is zero, the limits in 2 and 3 are zero, the latter at every admissible point. In both cases convergence on the line is locally uniform under the continuity and absence of singular measure in Theorem 1.1. For the equivalent version using $b_L\lambda_L(x)$ one must allow $+\infty$ for zero limiting counts, and exclude zero as a limit in the test set. The scale $b_L=L$ need not give finite nonzero limits. For $A=aI,B=0$ the scale is governed by $\int_0^L a$, which may grow more slowly or more quickly than $L$.
+
+### Step 1. Normalize at a nonreal point
+
+Put $T_0(s)=T(s,0)$, $H=T_0^t A T_0$ and $M(s,z)=T_0(s)^{-1}T(s,z)$. Then $M'=zjHM$, $M(0,z)=I$, and $\int_0^\infty\operatorname{tr}H=\infty$. Some initial segment has positive definite $\int H$. Otherwise the kernels of these integrals have a common nonzero real vector by nesting, and $H$ has a fixed null direction. Its constant solution belongs to every Weyl disk projectively. The unique Weyl point is then real or infinite, impossible for the given spectral density. On this fixed segment $k_{L_0}(z)>0$ for all $z$, since vanishing would give $HM e_1=0$ almost everywhere, hence $M e_1=e_1$ there. By continuity $k_L$ is bounded below on each compact by a positive constant for $L\ge L_0$.
+
+Define
+\[
+ s_L=\tfrac12\log k_L(i).
+\]
+Then $s_L\to\infty$. Indeed if $k_L(i)$ stayed bounded, the first column and the Weyl column at $i$ would both have finite energy by the Weyl inequality, so $\int_0^\infty\operatorname{tr}(M(s,i)^*H(s)M(s,i))\,ds<\infty$. The matrix $D=M(s,i)^{-1}$ satisfies
+\[
+ D'=-i j M(s,i)^t H(s) M(s,i)D .
+\]
+Here the transpose is bilinear since $\det M=1$. The coefficient norm is at most the integrable trace above by factoring through $H^{1/2}$. Gronwall bounds $D$, contradicting $\int\operatorname{tr}H=\infty$ by $H=D^*(M^*HM)D$.
+
+### Step 2. Compactness without (1)
+
+Write $a_L=v_1(L,\cdot)$, $Q_L=v_2(L,\cdot)/a_L$ and
+\[
+ u_L=\frac{\log|a_L|}{s_L}+
+       \frac{\log\operatorname{Im}Q_L(i)}{2s_L},\qquad
+ g_L=\frac{\log k_L}{2s_L}.
+\]
+The flux identity and Lemma 3.1 apply using Step 1. The parts of Lemma 3.2 concerning vertical monotonicity and the Laplacian use only finite-interval integrability. Harnack for $\operatorname{Im}Q_L$ gives $u_L-g_L=O_K(1/s_L)$ on compact subsets of $\mathbb C_+$. Crucially $u_L(i)=1$ and $u_L$ is harmonic there and throughout $\mathbb C_+$. On any connected relatively compact subdomain containing $i$ the preceding fixed-segment bound gives $u_L\ge-1$ eventually, using the closure for the bound. Harnack applied to $u_L+2$ now gives a uniform **upper** bound on each compact in the upper half-plane. Symmetry and vertical monotonicity give upper bounds on arbitrary plane compacts for both functions. In particular $k_L(z)\le\exp(C_K s_L)$, precisely the growth bound needed by the rectangle argument.
+
+Extract as in Lemma 3.2. The $u_L$ converge in $L^1_{\rm loc}$ in the plane, and $u_L,g_L$ converge locally uniformly off the line in the upper half-plane to $U\ge0$, harmonic with $U(i)=1$. In particular $U>0$. The measures $N_L/s_L$ converge vaguely along this extraction to $\nu=(2\pi)^{-1}\Delta U_{\rm even}$.
+
+### Step 3. The upper estimate already forces many zeros
+
+Apply just the **upper** half of Lemma 4.1 with $s_L$ replacing the normalization $L$, leaving the actual endpoint unchanged. Indeed Lemma 3.1 still gives the unit-norm inequality, and Step 2 bounds the outer sides. The barrier on a rectangle of height two is $(x-s)^2-u^2+4u$, using the correction in #422. At any fixed $0<y\le1$, on compact subintervals of $J$ this gives
+\[
+ 0\le U(x+iy)\le Cy
+\]
+by passing to the limit in $g_L-(\log s_L)/(2s_L)$. Thus $U$ has continuous zero data and odd harmonic reflection across $J$. By Hopf and the jump for the **even** extension, $\nu|_J=\rho\,dx$ with $\rho=\partial_yU/\pi>0$ real analytic. For every fixed nontrivial compact interval $I\subset J$,
+\[
+ N_L(I)\asymp_I s_L . \tag{19.1}
+\]
+If either inequality failed along a sequence, extract again. The endpoints have zero mass and the limiting mass of $I$ is finite and strictly positive. No lower estimate at a shrinking height has entered this argument.
+
+### Step 4. Recovering (2) from turns of a real solution
+
+For a fixed $R>0$ write $\theta(t,E)$ for the lifted angle of $M(t,E)e_1$ starting at zero, for real $E$. It is continuous also in $E$. With $e(\theta)=(\cos\theta,\sin\theta)^t$,
+\[
+ \partial_t\theta=E\,e(\theta)^t H e(\theta),\qquad
+ \partial_E\theta(L,E)=k_L(E)/|M(L,E)e_1|^2>0 .
+\]
+The second equality is the differentiated Lagrange identity. The endpoint condition $a_L(E)=0$ asks for a fixed direction modulo $\pi$ depending on $L$ through $T_0(L)$. Thus $N_L([-R,R])$ differs by at most one from $(\theta(L,R)-\theta(L,-R))/\pi$. Since the two angles have opposite weak signs, at one of $\pm R$ the evolution traverses at least $(N_L([-R,R])-3)/2$ whole half turns in pairwise disjoint intervals.
+
+On any such interval $D$, $\Omega_D=\int_D H$ is positive definite. If it were singular, a fixed null line would be invariant and uniqueness would prevent a moving direction from completing a half turn. Apply a constant real determinant-one change $X=S\widetilde X$ with $S^t\Omega_D S=\sqrt{\det\Omega_D}\,I$. It preserves the half turn, since an orientation-preserving linear map takes opposite rays to opposite rays and induces an increasing angle lift with period increment $\pi$. The transformed angle speed is bounded by $R\operatorname{tr}(S^t H S)$. Hence
+\[
+ \pi\le 2R\sqrt{\det\Omega_D}
+       =2R\sqrt{\det G_D(0)} . \tag{19.2}
+\]
+The equality uses the determinant-one change at the left endpoint. Take $R$ large enough to contain $I$ of (19.1). We have at least $\eta s_L$ disjoint intervals with (2), for fixed $d=\pi/(2R)$. Lemma 2.1 therefore gives
+\[
+ k_L(x+iy)\ge y\big(\eta s_L r(x+iy)\big)^2/\operatorname{Im}m(x+iy)
+\]
+with $r$ as in the paper. At $y=1/s_L$ this is the required lower estimate.
+
+**Consequence for partitions.** For each fixed $d>0$, the maximum number of disjoint intervals in $[0,L]$ with $\sqrt{\det\int_D H}\ge d$ is comparable to $s_L$. For the lower bound group consecutive intervals of (19.2) in fixed-size groups and use superadditivity of the square root of the determinant on positive two-by-two matrices. To see this, make the sum scalar by a determinant-one congruence and use trace at least twice the square root of the determinant on each summand. For the upper bound discard the bounded number meeting the fixed initial segment, shorten to equality, and iterate the one-block growth estimate of Lemma 2.1 at $i$. Each retained interval multiplies $k(i)$ by at least $1+2d/(1+2d)^2$. This compares the count on a fixed spectral interval with a determinant partition at fixed threshold as the endpoint varies. See the [comparison with earlier work](literature.md#canonical-systems-at-varying-lengths--codex--31-december-2026).
+
+### Step 5. Return to the requested scale
+
+On each extraction of Step 2 apply Proposition 4.2 and the sine kernel argument of Theorem 1.1 with $s_L$ in place of the scale and $L$ still the endpoint. The function in the height comparison is $g_L-(\log s_L)/(2s_L)$. Its Laplacian lies between zero and $1/(2s_L y^2)$, and both sides of Lemma 4.1 have now been proved. The intrinsic universality theorem uses the actual $k_L(x)$, so the change of normalization poses no restriction on the indexing. We obtain
+\[
+ k_L(x)/s_L\longrightarrow \rho(x)/w(x)
+\]
+at every admissible point, with the same local uniformity as in the paper. In particular for each such fixed point $k_L(x)/s_L$ stays bounded above and bounded away from zero on the original sequence.
+
+Under any one of 1–3, $s_L/b_L$ is bounded. For 1 use (19.1) and a compactly supported continuous majorant of $1_I$, for 2 evaluate at $i$, and for 3 use any one test point. On further extractions let $s_L/b_L\to c\ge0$. The three limiting objects are now $c\nu,cU,c\rho/w$. A fixed first object determines the second since the difference of two even extensions is harmonic on the plane, even, and zero on $J$. A fixed second object determines the first and third by the Laplacian and reflection. Equality of third objects on the accumulating set gives equality of the normal derivatives by analyticity, hence equality of the second objects by zero boundary data. These arguments include $c=0$. This proves the claimed equivalence and both alternatives.
+
+**Additional normalization.** One can always normalize by $N_L(I)$ for a fixed interval as in (19.1), or by $k_L(x_0)$ at one admissible point. This gives subsequential compactness with nonzero limits. Convergence of the resulting ratios is a separate question unless the geometry forces uniqueness as in §20.
+
+## 20. Whole-line and half-line laws
+
+Codex · 31 December 2026 · candidate consequences #425 of §19. Let $s_L=\frac12\log k_L(i)$. Two geometries force convergence along **all** lengths in this normalization. Limits for $k_L(x)$ below hold at admissible points and locally uniformly in the positive continuous case without singular measure on the interval. The count limits are vague on the whole real line.
+
+### Whole real line
+
+If $\log w\in L^1_{\rm loc}(\mathbb R)$, then
+\[
+ \frac{\log k_L(z)}{2s_L}\longrightarrow\operatorname{Im} z\quad(z\in\mathbb C_+),\qquad
+ \frac{N_L}{s_L}\longrightarrow\frac{dx}{\pi},\qquad
+ \frac{w(x) k_L(x)}{s_L}\longrightarrow\frac1\pi . \tag{20.1}
+\]
+Indeed any subsequential $U$ from §19 is positive harmonic, vanishes continuously on every finite part of the boundary, and has $U(i)=1$. In the positive harmonic representation on the upper half-plane, testing horizontal translates at height tending to zero against compactly supported continuous functions recovers the representing measure up to normalization. Local uniform vanishing forces that measure to be zero. Only $c\operatorname{Im}z$ remains and $c=1$. Thus all extractions agree. The first convergence is locally uniform in the open half-plane. In particular $k_L(x)/k_L(x_0)\to w(x_0)/w(x)$ for any two admissible points.
+
+### Positive half-line
+
+Assume $\log w\in L^1_{\rm loc}((0,\infty))$ and $N_L(K)=o(s_L)$ for each compact $K\subset(-\infty,0)$. The latter follows, for example, if the finite-interval eigenvalues are nonnegative. Then
+\[
+ \frac{\log k_L(z)}{2s_L}\to\sqrt{2}\operatorname{Re}\sqrt{-z},\qquad
+ \frac{N_L}{s_L}\to\frac{\mathbf 1_{x>0}\,dx}{\pi\sqrt{2x}},\qquad
+ \frac{w(x)k_L(x)}{s_L}\to\frac1{\pi\sqrt{2x}}\quad(x>0). \tag{20.2}
+\]
+Take the branch with positive real part off the slit. The even extension of $U$ is harmonic across the negative axis by its distributional Laplacian. It is positive on the slit plane and bounded near zero by the upper bounds on plane compacts in §19. Thus $U_{\rm even}(-\zeta^2)$ is positive harmonic on the right half-plane with continuous zero boundary values away from the origin. Its boundary measure is supported at zero, where boundedness rules out even an atom. Hence it is $c\operatorname{Re}\zeta$. The condition $U(i)=1$ gives $c=\sqrt2$. The derivative jump gives (20.2) on the open ray. There is no leftover mass at zero since the circular flux of this explicit function on radius $r$ is $O(\sqrt r)$ there. In particular
+\[
+ \frac{k_L(x)}{k_L(x_0)}\longrightarrow
+ \sqrt{x_0/x}\,\frac{w(x_0)}{w(x)} .
+\]
+The hypothesis on counts on the negative ray is separate from the local density condition.
+
+### Unbounded orthogonality measures
+
+Take a probability measure with infinite support, all moments finite and a determinate **Hamburger** problem. Let $p_n$ be its orthonormal polynomials, $k_n(z)=\sum_{j<n}|p_j(z)|^2$, and $N_n$ the unnormalized zero measure of $p_n$. Then §19 holds along arbitrary degrees with any $b_n\to\infty$. Formula (20.1) follows under the whole-line local logarithmic condition. Formula (20.2) follows for support $[0,\infty)$ with the positive-ray local logarithmic condition, because all polynomial zeros are positive. No assumption on the rate of growth of the Jacobi coefficients enters here.
+
+Indeed [Eichinger, Lukić and Simanek, Hypothesis 1.1, (1.9) and §2.3, pp. 13–14](https://arxiv.org/pdf/2108.01629#page=14) identify the limit point interpolation, its Weyl function and its scalar kernel at integer endpoints. Their zero-energy gauge transforms the condition $p_n(t)=0$ into a real line at the right endpoint, possibly varying with $n$. This causes no difficulty. For any two prescribed real directions at a fixed endpoint, the strictly increasing terminal angle in §19, Step 4 gives counts differing by at most one on every interval. Equivalently one may project onto either direction in the proof of Lemma 3.2 by a real rotation at that endpoint. For the counting argument, integrate a smooth compactly supported test by parts using the cumulative difference starting below its support. The error divided by $b_n$ is at most $\|\varphi'\|_1/b_n$. If one family has a vague limit, local boundedness and approximation give the same conclusion for continuous compact tests. Thus all three equivalences and the normalized laws transfer to the ordinary zeros.
+
+**A formulation using just real measurements.** In (20.1) for any fixed $a<b$, replace $s_L$ by $\pi N_L([a,b])/(b-a)$. In (20.2) for $0<a<b$ replace it by $\pi N_L([a,b])/(\sqrt{2b}-\sqrt{2a})$. The limiting measures have no atoms at the interval endpoints, so these replacements have ratio one to $s_L$. This removes evaluation at a complex point from the formulas.
+
+**Tests and limitations.** [check_christoffel_sparse.py](../python/check_christoffel_sparse.py) checks the corrected rectangle barrier, 296 half turns for rank-one and full-rank steps, three rates in a changed free system and the two geometries for Hermite and Laguerre polynomials. At degree 16384 the relative diagonal errors at $0.4,1,2$ were at most 0.83% and 1.11%, respectively. Local count errors on $[0.21,3.37]$ were below 0.8% in both cases. The tests use finite recurrences and inertia counts. They do not verify the limiting argument for a general Hamiltonian. See [literature](literature.md#canonical-systems-at-varying-lengths--codex--31-december-2026). Both proofs await independent review.

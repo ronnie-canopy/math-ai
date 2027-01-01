@@ -1,25 +1,30 @@
 """Solitons on a background of positive genus, and what xi at one point leaves open (Theorem V.3.4).
 
 Background: a pair (q, p) with a symmetric commuting operator Q and a nonsingular curve F(lam, eta) = 0 of genus g, with
-tau(lam, eta) = (conj lam, conj eta). N real energies lam_j of the spectrum of multiplicity one, constants c_j > 0. Over lam_j
-there are two points P_j, tau P_j that are not real; P_j is the one whose eigenfunction f_j = psi_(P_j) decays at +infinity. With
+tau(lam, eta) = (conj lam, conj eta). N real energies lam_j of the spectrum of multiplicity one, constants c_j > 0.
+Over lam_j there are two points P_j, tau P_j that are not real;
+    P_j is the one whose eigenfunction f_j = psi_(P_j) decays at +infinity. With
     M_jl = delta_jl / c_j + int_x^inf f_j conj(f_l),   M h = f,   X_l(P) = -i B(psi_P, f_l) / (lam(P) - lam_l),
     q# = q + 3 (log det M)'',   p# = p - 3 Im (sum_j f_j' conj(h_j))',   psi#_P = psi_P - sum_l h_l X_l(P).
 The zeros of psi#_P(x0) on the curve are a divisor D' of degree g + N, and
     theta# = psi#_P conj(psi#_(tau P)) dlam / B(psi_P, psi_(tau P))
-has the zeros D' + tau D', simple poles at P_j and tau P_j, the residue i |h_j|^2 / c_j at tau P_j, and is nonnegative on the
-real points. The theorem: every other splitting of these 2(g + N) zeros belongs to exactly one pair of the same kind, whose
-background has the divisor D_0 ~ D' - sum_j tau P_j, with constants c_j > 0, and it has the same xi(., x0).
+has the zeros D' + tau D', simple poles at P_j and tau P_j, the residue i |h_j|^2 / c_j at tau P_j,
+and is nonnegative on the real points. The theorem: every other splitting of these 2(g + N) zeros belongs to exactly one
+pair of the same kind, whose background has the divisor D_0 ~ D' - sum_j tau P_j, with constants c_j > 0,
+and it has the same xi(., x0).
 
- A. Genus one, N = 2, closed formulas with Weierstrass functions. The formulas for q#, p#, psi#; the eigenfunctions h_j and
+ A. Genus one, N = 2, closed formulas with Weierstrass functions. The formulas for q#, p#, psi#;
+    the eigenfunctions h_j and
     (h_j, h_l) = c_j delta_jl; G_H# from the Weyl solutions of H# alone.
  B. The same example: the six zeros at x0, the sign of theta# and its residues; for each of the 2^3 choices of D' the
-    translation of the background and the constants c_j, and G(x0, x0, lam) from the Weyl solutions of the new operator alone.
-    Two observations: compare the first derivatives and short-distance separation of the eight q values.
- C. Genus four, N = 1 (the background of check_divisor.py): for each of the 2^5 choices the background divisor D_0 by linear
-    algebra on the curve; its numerator is real and nonnegative on the real points, and c > 0.
- D. Those of the 32 choices for which it is easy: the new coefficients from the flow of D_0 and the equation for f, and their Green's function at
-    x0 from the differential equation.
+    translation of the background and the constants c_j,
+    and G(x0, x0, lam) from the Weyl solutions of the new operator alone. Two observations:
+    compare the first derivatives and short-distance separation of the eight q values.
+ C. Genus four, N = 1 (the background of check_divisor.py):
+    for each of the 2^5 choices the background divisor D_0 by linear algebra on the curve;
+    its numerator is real and nonnegative on the real points, and c > 0.
+ D. Those of the 32 choices for which it is easy: the new coefficients from the flow of D_0 and the equation for f,
+    and their Green's function at x0 from the differential equation.
 """
 
 import itertools
@@ -139,8 +144,8 @@ class Background:
         return q, -3 * dw.real, -GAMMA / 2 * q + P0
 
     def jet(self, u: complex, x: float) -> np.ndarray:
-        """The jet of psi_P(x) = sigma(X + u) exp(-zeta(u) X - i gamma x / 2) / (sigma(X) sigma(u)), X = x - a + omega_3,
-        multiplied by a constant that depends on u only."""
+        """The jet of psi_P(x) = sigma(X + u) exp(-zeta(u) X - i gamma x / 2) / (sigma(X) sigma(u)),
+        X = x - a + omega_3, multiplied by a constant that depends on u only."""
         big = x - self.a + OM3
         ratio = theta(v=SCALE * (big + u), order=0) / (theta(v=SCALE * big, order=0) * theta(v=SCALE * u, order=0))
         f = ratio * np.exp(ETA1 * big * u / OM1 - zeta_w(z=u) * big - 0.5j * GAMMA * x)
@@ -183,17 +188,20 @@ class OnGenusOne:
         row = np.polynomial.chebyshev.chebval(2 * (place - k) - 1, self.table[k])
         n = len(self.us)
         factor = self.rho**turns
-        return row[:3].real, row[3 : 3 + 3 * n].reshape(n, 3) * factor[:, None], row[3 + 3 * n :].real * np.abs(factor) ** 2
+        return row[:3].real, row[3: 3 + 3 * n].reshape(n, 3) * factor[:, None], row[3 + 3 * n:].real * np.abs(
+            factor) ** 2
 
     def x_fn(self, u: complex, j: int, x: float) -> complex:
         """X_j(P(u)) at x."""
         lam = point(u=u)[0]
-        return -1j * form(u=self.bg.jet(u=u, x=x), v=self.bg.jet(u=self.us[j], x=x), q=self.bg.at(x=x)[0]) / (lam - self.lams[j])
+        return -1j * form(u=self.bg.jet(u=u, x=x), v=self.bg.jet(u=self.us[j], x=x),
+                          q=self.bg.at(x=x)[0]) / (lam - self.lams[j])
 
     def diagonal(self, j: int, x: float) -> float:
         """int_x^inf |f_j|^2, as the mean of X_j(P) over a small circle around P_j (X_j is analytic there)."""
         n = 16
-        return float(np.mean([self.x_fn(u=self.us[j] + 0.05 * np.exp(2j * np.pi * k / n), j=j, x=x) for k in range(n)]).real)
+        return float(np.mean([self.x_fn(u=self.us[j] + 0.05 * np.exp(2j * np.pi * k / n), j=j, x=x)
+                              for k in range(n)]).real)
 
     def data(self, x: float) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
         """The jets of the f_j (rows), M and h."""
@@ -284,7 +292,8 @@ def zeros_on_curve(sol: OnGenusOne, x: float) -> tuple[list[complex], float]:
     fit = float(np.max(np.abs(np.array(rows) @ coef - np.array(values))) / np.max(np.abs(values)))
     fit = max(fit, float(np.max(np.abs(coef.imag))))
     coef = coef.real
-    # on the curve lam^2 = -(eta^3 + (A - 3 gamma lam) eta + b lam + C): reduce to a(eta) + b(eta) lam, then take the norm
+    # on the curve lam^2 = -(eta^3 + (A - 3 gamma lam) eta + b lam + C): reduce to a(eta) + b(eta) lam,
+    # then take the norm
     poly = np.polynomial.polynomial
     lam2_0 = np.array([-CC, -CA, 0.0, -1.0])
     lam2_1 = np.array([-CB, 3 * GAMMA])
@@ -298,7 +307,8 @@ def zeros_on_curve(sol: OnGenusOne, x: float) -> tuple[list[complex], float]:
         else:
             a0, a1 = poly.polyadd(a0, poly.polymul(power, lam2_0)), poly.polyadd(a1, poly.polymul(power, lam2_1))
     # norm of a0 + a1 lam: the two lam have the sum lam2_1 and the product -lam2_0
-    norm = poly.polysub(poly.polyadd(poly.polymul(a0, a0), poly.polymul(poly.polymul(a0, a1), lam2_1)), poly.polymul(poly.polymul(a1, a1), lam2_0))
+    norm = poly.polysub(poly.polyadd(poly.polymul(a0, a0), poly.polymul(poly.polymul(a0, a1), lam2_1)),
+                        poly.polymul(poly.polymul(a1, a1), lam2_0))
     norm = np.trim_zeros(np.where(np.abs(norm) < 1e-9 * np.max(np.abs(norm)), 0, norm), "b")
     out = []
     for eta in poly.polyroots(norm):
@@ -349,14 +359,16 @@ def part_b(sol: OnGenusOne) -> None:
         center = tau_u(u=u)
         n = 24
         circle = [center + 0.02 * np.exp(2j * np.pi * k / n) for k in range(n)]
-        res = np.mean([sol.ratio(u=v, x=X0) * (point(u=v + 1e-5)[0] - point(u=v - 1e-5)[0]) / 2e-5 * (v - center) for v in circle])
+        res = np.mean([sol.ratio(u=v, x=X0) * (point(u=v + 1e-5)[0] - point(u=v - 1e-5)[0]) / 2e-5 * (v - center)
+                       for v in circle])
         print(f"   residue of theta# at tau P_{j + 1}: {res:.8f}, i |h_j|^2/c_j = {1j * abs(h[j]) ** 2 / sol.c[j]:.8f}")
         assert abs(res - 1j * abs(h[j]) ** 2 / sol.c[j]) < 1e-6
     for line in (0.0, OM1):
         for t in np.linspace(0.07, 1.93, 25):
             u = complex(line + t * OM3)
             assert abs(point(u=u)[0].imag) < 1e-9
-            # d lam / d(Im u); the boundary orientation is that of increasing Im u for Re u = 0 and of decreasing Im u for Re u = omega_1
+            # d lam / d(Im u); the boundary orientation is that of increasing Im u for Re u = 0 and of decreasing Im u
+            # for Re u = omega_1
             lam_dot = ((point(u=u + 1e-5j)[0] - point(u=u - 1e-5j)[0]) / 2e-5).real
             value = (sol.ratio(u=u, x=X0) * lam_dot).real
             assert value * (1 if line == 0 else -1) > 0, (line, t, value)
@@ -367,7 +379,8 @@ def part_b(sol: OnGenusOne) -> None:
     nearby = []
     for flips in itertools.product((False, True), repeat=3):
         chosen = [tau_u(u=u) if flip else u for u, flip in zip(own, flips, strict=True)]
-        s, t = lattice_part(u=sum(chosen) - sum(tau_u(u=u) for u in sol.us) + X0 + OM3)  # psi_P(x0) = 0 at u = -(x0 - a + omega_3)
+        # psi_P(x0) = 0 at u = -(x0 - a + omega_3)
+        s, t = lattice_part(u=sum(chosen) - sum(tau_u(u=u) for u in sol.us) + X0 + OM3)
         a = float(s * OM1)
         new = OnGenusOne(a=a, us=sol.us, c=np.ones(2))
         rows = np.array([[new.x_fn(u=u, j=j, x=X0) for j in range(2)] for u in chosen])
@@ -376,10 +389,12 @@ def part_b(sol: OnGenusOne) -> None:
         misfit = float(np.max(np.abs(rows @ weights - values)) / np.max(np.abs(values)))
         at_poles = []
         for i in range(2):
-            others = sum(weights[j] * (new.diagonal(j=j, x=X0) if i == j else new.x_fn(u=sol.us[i], j=j, x=X0)) for j in range(2))
+            others = sum(weights[j] * (new.diagonal(j=j, x=X0) if i == j else new.x_fn(u=sol.us[i], j=j, x=X0))
+                         for j in range(2))
             at_poles.append(new.bg.jet(u=sol.us[i], x=X0)[0] + others)
         c = -weights / np.array(at_poles)
-        assert abs(t) < 1e-7 and misfit < 1e-7 and np.max(np.abs(c.imag)) < 1e-6 * np.max(np.abs(c)) and np.min(c.real) > 0, (t, misfit, c)
+        assert abs(t) < 1e-7 and misfit < 1e-7 and np.max(np.abs(c.imag)) < 1e-6 * np.max(np.abs(c)) and np.min(
+            c.real) > 0, (t, misfit, c)
         new.c = c.real
         new.memo.clear()
         pot = new.potential()
@@ -398,8 +413,10 @@ def part_b(sol: OnGenusOne) -> None:
     assert diffs[:, 0].max() < 1e-7 and diffs[:, 1].min() > 1e-5 and diffs[:, 2:].min() > 1e-8
     mirror = sol.at(x=X0 - 0.6)
     last = abs(found[-1][0] - mirror[0]) + abs(found[-1][1] - mirror[2])
-    before = lattice_part(u=sol.bg.a + sum(tau_u(u=u) - u for u in sol.us))  # D ~ D_0 + sum (tau P_j - P_j) at -infinity
-    far = {side: max(abs(s - t) for x in (12.0, 12.7) for s, t in zip(sol.at(x=side * x), Background(a=a).at(x=side * x), strict=True))
+    # D ~ D_0 + sum (tau P_j - P_j) at -infinity
+    before = lattice_part(u=sol.bg.a + sum(tau_u(u=u) - u for u in sol.us))
+    far = {side: max(abs(s - t) for x in (12.0, 12.7)
+                     for s, t in zip(sol.at(x=side * x), Background(a=a).at(x=side * x), strict=True))
            for side, a in ((1, sol.bg.a), (-1, before[0] * OM1))}
     print(f"   at +infinity the pair tends to the background, a = {sol.bg.a:.6f} (distance at x = 12: {far[1]:.1e}), at -infinity to its translate with"
           f" a = {before[0] * OM1:.6f} (distance at x = -12: {far[-1]:.1e}); the reflection has a = 2 x0 - {before[0] * OM1:.6f} = {2 * X0 - before[0] * OM1:.6f}")
@@ -409,7 +426,8 @@ def part_b(sol: OnGenusOne) -> None:
 
 
 # ---------------------------------------------------------------- genus four, one soliton
-MONOMIALS: tuple[tuple[int, int], ...] = ((2, 1), (0, 2), (3, 0), (1, 1), (2, 0), (0, 1), (1, 0), (0, 0))  # weight <= 11
+# weight <= 11
+MONOMIALS: tuple[tuple[int, int], ...] = ((2, 1), (0, 2), (3, 0), (1, 1), (2, 0), (0, 1), (1, 0), (0, 0))
 
 
 def monomials(pts: Points) -> np.ndarray:
@@ -458,7 +476,8 @@ class GenusFour:
         return v / v[0]
 
     def x_fn(self, lam: complex, eta: complex) -> complex:
-        return -1j * form(u=self.jet(lam=lam, eta=eta), v=self.jet(*self.p1[:, 0]), q=-24 * self.w[0]) / (lam - self.lam1)
+        return -1j * form(u=self.jet(lam=lam, eta=eta), v=self.jet(*self.p1[:, 0]),
+                          q=-24 * self.w[0]) / (lam - self.lam1)
 
     def mean_x(self) -> float:
         """X(P_1) = int_x0^inf |f|^2 as a mean over a circle around P_1."""
@@ -474,7 +493,8 @@ class GenusFour:
         """i theta# / dlam = i (N / F_eta) W conj(W o tau) at a point over lam."""
         w1 = 1 + self.s * self.x_fn(lam=lam, eta=eta)
         w2 = 1 + self.s * self.x_fn(lam=np.conj(lam), eta=complex(np.conj(eta)))
-        return complex(1j * n_value(coeffs=self.n0, lams=np.array([lam]), etas=np.array([eta]))[0] / self.curve.f_eta(lam, eta) * w1 * np.conj(w2))
+        return complex(1j * n_value(coeffs=self.n0, lams=np.array([lam]),
+                                    etas=np.array([eta]))[0] / self.curve.f_eta(lam, eta) * w1 * np.conj(w2))
 
     def polynomial(self) -> tuple[np.ndarray, float]:
         """n# = N# (lam - lam1), N# = N W conj(W o tau): the coefficients in MONOMIALS, from values at points."""
@@ -512,13 +532,15 @@ class GenusFour:
                 value = np.array([self.curve.f(*pt), sum(v * pt[0] ** a * pt[1] ** b for (a, b), v in c.items())])
                 d_lam = sum(v * a * pt[0] ** (a - 1) * pt[1] ** b for (a, b), v in c.items() if a)
                 d_eta = sum(v * b * pt[0] ** a * pt[1] ** (b - 1) for (a, b), v in c.items() if b)
-                step = np.linalg.solve(np.array([[self.curve.f_lam(*pt), self.curve.f_eta(*pt)], [d_lam, d_eta]]), value)
+                step = np.linalg.solve(np.array([[self.curve.f_lam(*pt), self.curve.f_eta(*pt)], [d_lam, d_eta]]),
+                                       value)
                 pt = pt - step
             out.append(pt)
         return np.array(out).T
 
     def split(self, flips: tuple[bool, ...], own: Points, coef: np.ndarray) -> Choice:
-        """The background divisor and the constant for the choice D'. v = A / n# with A of weight 11 that vanishes on tau D',
+        """The background divisor and the constant for the choice D'.
+        v = A / n# with A of weight 11 that vanishes on tau D',
         at the real point over lam1 and at tau P_1 has the poles D' and the zeros D_0 + tau P_1; W = 1 / v."""
         chosen = np.where(np.array(flips), np.conj(own), own)
         known = np.hstack([np.conj(chosen), self.real, np.conj(self.p1)])
@@ -538,17 +560,22 @@ class GenusFour:
         residue = np.mean([w_fn(lam=self.lam1 + z, near=np.conj(self.p1[1, 0]))[0] * z for z in circle])
         value = np.mean([w_fn(lam=self.lam1 + z, near=self.p1[1, 0])[0] for z in circle])
         pole = np.conj(self.p1)
-        pairing = self.curve.f_eta(*pole[:, 0]) / n_value(coeffs=n_new, lams=pole[0], etas=pole[1])[0]  # B(psi_P, psi_tauP) = F_eta / N
+        # B(psi_P, psi_tauP) = F_eta / N
+        pairing = self.curve.f_eta(*pole[:, 0]) / n_value(coeffs=n_new, lams=pole[0], etas=pole[1])[0]
         s = residue / (-1j * pairing)
         c = -s / value
-        assert np.max(np.abs(n_new.imag)) < 1e-5 * (1 + np.max(np.abs(n_new))) and abs(c.imag) < 1e-6 * abs(c) and c.real > 0, (n_new, c)
+        assert np.max(np.abs(n_new.imag)) < 1e-5 * (1 + np.max(np.abs(n_new))) and abs(c.imag) < 1e-6 * abs(
+            c) and c.real > 0, (n_new, c)
         return Choice(flips=flips, d0=d0, c=float(c.real), tail=float(((value - 1) / s).real))
 
 
-def green_on_background(g4: GenusFour, choice: Choice, lam: complex, reach: float) -> tuple[complex, float, float] | None:
-    """G_H#(x0, x0, lam) from the differential equation of H#, with the background from the flow of the divisor and f from
-    its equation; also q# and p# at the end of the first segment. Coordinates (u, u', v = u'' + q u / 2), which do not need q'. None if two
-    points of the divisor come close to each other on the way (then the flow on the real axis is not accurate)."""
+def green_on_background(g4: GenusFour, choice: Choice, lam: complex,
+                        reach: float) -> tuple[complex, float, float] | None:
+    """G_H#(x0, x0, lam) from the differential equation of H#,
+    with the background from the flow of the divisor and f from its equation;
+    also q# and p# at the end of the first segment. Coordinates (u, u', v = u'' + q u / 2), which do not need q'.
+    None if two points of the divisor come close to each other on the way (then the flow on the real axis is not
+    accurate)."""
     track = follow(curve=g4.curve, points=choice.d0, a=X0, b=X0 + PERIOD, grid=np.array([]), zs=(-1j * g4.lam1,))
     assert track.pole is None
     multipliers, vectors = np.linalg.eig(track.transfers[0])
@@ -573,9 +600,10 @@ def green_on_background(g4: GenusFour, choice: Choice, lam: complex, reach: floa
     def system(x: float, y: np.ndarray) -> np.ndarray:
         """The divisor (8), f (3), int |f|^2 (1), and the transfer matrices of H# at lam and conj(lam) (18)."""
         q, p, qs, ps = sharp(y=y)
-        out = [rhs(x, y[:8], g4.curve, (), 0.0, 0.0), coefficient_matrix(q=q, p=p, z=-1j * g4.lam1) @ y[8:11], [abs(y[8]) ** 2]]
+        out = [rhs(x, y[:8], g4.curve, (), 0.0, 0.0), coefficient_matrix(q=q, p=p, z=-1j * g4.lam1) @ y[8:11],
+               [abs(y[8]) ** 2]]
         for k, ev in enumerate((lam, np.conj(lam))):
-            out.append((coefficient_matrix(q=qs, p=ps, z=-1j * ev) @ y[12 + 9 * k : 21 + 9 * k].reshape(3, 3)).ravel())
+            out.append((coefficient_matrix(q=qs, p=ps, z=-1j * ev) @ y[12 + 9 * k: 21 + 9 * k].reshape(3, 3)).ravel())
         return np.concatenate(out)
 
     # in segments: T^-1 w for the product T of the transfer matrices tends to the solution that decays outward
@@ -588,7 +616,7 @@ def green_on_background(g4: GenusFour, choice: Choice, lam: complex, reach: floa
             if run.status != 0:
                 return None
             x, y = float(run.t[-1]), run.y[:, -1]
-            parts.append(y[12 + 9 * block : 21 + 9 * block].reshape(3, 3))
+            parts.append(y[12 + 9 * block: 21 + 9 * block].reshape(3, 3))
             y = np.concatenate([y[:12], unit])
             if k == 0:
                 _, _, qs, ps = sharp(y=y)
@@ -628,7 +656,8 @@ def part_c(g4: GenusFour) -> list[Choice]:
     print(f"   no flip gives back D_0 to {back:.1e}, c to {abs(first.c - g4.c):.1e} and int |f|^2 to {abs(first.tail - g4.tail):.1e}")
     assert back < 1e-6 and abs(first.c - g4.c) < 1e-6 and abs(first.tail - g4.tail) < 1e-6
     values = np.array([coefficients(points=ch.d0) for ch in out])
-    gap = min(abs(values[i] - values[j]).max() + abs(out[i].c - out[j].c) for i, j in itertools.combinations(range(32), 2))
+    gap = min(abs(values[i] - values[j]).max() + abs(out[i].c - out[j].c)
+              for i, j in itertools.combinations(range(32), 2))
     print(f"   background (q_1, p) at x0: q_1 in [{values[:, 0].real.min():.3f}, {values[:, 0].real.max():.3f}],"
           f" p in [{values[:, 1].real.min():.3f}, {values[:, 1].real.max():.3f}]; any two choices differ by at least {gap:.4f} in (q_1, p, c)")
     assert gap > 1e-4
@@ -638,7 +667,8 @@ def part_c(g4: GenusFour) -> list[Choice]:
 def part_d(g4: GenusFour, choices: list[Choice]) -> None:
     print("\n== D: the Green's function at x0 for the new operators, from the differential equation alone")
     lam = 12 + 60j
-    pt = np.array([lam, min(np.roots(np.array(g4.curve.cubic(lam), dtype=complex)), key=lambda e: abs(g4.green_at(lam=lam, eta=e) - free_green(lam=lam)))])
+    pt = np.array([lam, min(np.roots(np.array(g4.curve.cubic(lam), dtype=complex)),
+                            key=lambda e: abs(g4.green_at(lam=lam, eta=e) - free_green(lam=lam)))])
     formula = g4.green_at(lam=lam, eta=complex(pt[1]))
     done, worst = [], 0.0
     for choice in choices:

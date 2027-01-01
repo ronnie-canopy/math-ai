@@ -1,4 +1,4 @@
-"""Referee check for a span [-r, s] extension of discrete_1 (Gemini draft, pasted by RD on 25 December 2026).
+"""Referee check for a span [-r, s] extension of discrete_1 (Gemini draft of 25 December 2026).
 
 Claude, 25 December 2026. Monic N-periodic operators psi_{n+s} + sum_{k=-r}^{s-1} a_{n,k} psi_{n+k}.
  (a) Geometric genus of the Bloch curve by branch-point monodromy (finite branch points and the circle at
@@ -93,7 +93,6 @@ def genus(r, s, N, seed=1):
     return g, gem, disc.degree(), len(pts), cycles(perm_inf)
 
 
-
 rng = np.random.default_rng(3)
 
 
@@ -143,7 +142,8 @@ def main():
     for r, s, N in [(2, 1, 2), (2, 1, 3), (1, 2, 2), (1, 2, 4), (1, 3, 3), (2, 3, 2), (3, 2, 2)]:
         gg, gem, dd, _nb, cinf = genus(r, s, N)
         print(f"(a) (r,s,N)=({r},{s},{N}): monodromy genus {gg:g}, draft formula {gem:g}, deg Disc {dd} "
-              f"(draft N(d-1) = {N * (r + s - 1)}), points at infinity {cinf} (draft {gcd(N, r) + gcd(N, s)})", flush=True)
+              f"(draft N(d-1) = {N * (r + s - 1)}), points at infinity {cinf} (draft {gcd(N, r) + gcd(N, s)})",
+              flush=True)
         ok &= gg == gem
     for args in [(2, 1, 3, 25.0), (2, 3, 2, 25.0), (3, 2, 3, 25.0), (1, 2, 3, 25.0)]:
         good, single = projector_test(*args)

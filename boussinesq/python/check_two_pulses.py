@@ -32,16 +32,16 @@ def evaluate(m, d):
     return f, [list(row) for row in zip(*cols, strict=True)], abs(u)
 
 
-def midpoint(m,d,k):
+def midpoint(m, d, k):
     """Free flow and k derivative via a block exponential, regular at k=0."""
-    z = (arb(3).sqrt()-acb(0,1))/2
-    a = acb_mat(6,6)
-    for j in (0,3):
-        a[j,j+1] = a[j+1,j+2] = d/2
-        a[j+2,j] = -acb(0,1)*k**3*d/2
-    a[5,0] = -3*acb(0,1)*k**2*d/2
+    z = (arb(3).sqrt()-acb(0, 1))/2
+    a = acb_mat(6, 6)
+    for j in (0, 3):
+        a[j, j+1] = a[j+1, j+2] = d/2
+        a[j+2, j] = -acb(0, 1)*k**3*d/2
+    a[5, 0] = -3*acb(0, 1)*k**2*d/2
     t = k*z
-    jet = acb_mat([[1],[t-m/2],[t*t-m*t/2+m*m/8],[0],[z],[2*t*z-m*z/2]])
+    jet = acb_mat([[1], [t-m/2], [t*t-m*t/2+m*m/8], [0], [z], [2*t*z-m*z/2]])
     y = (a.exp()*jet)
     u, v, du, dv = (y[j, 0] for j in (0, 1, 3, 4))
     return (v*u.conjugate()).real, (dv*u.conjugate()+v*du.conjugate()).real

@@ -1,9 +1,10 @@
 """Numbered results of the papers, the results each one uses, and a hash of its text.
 
-Used by tools/ledger.py (stale reviews) and tools/session_start.py. A result "uses" another if its statement or its proof
-contains a \\ref (or \\eqref is excluded: equations are not results) to that result's label, in the same paper or, with the
-prefixes of \\externaldocument, in another spectral part. The text hash covers the statement and the proof (whitespace
-normalized), not the status note, so editing a status note does not make reviews stale.
+Used by tools/ledger.py (stale reviews) and tools/session_start.py.
+A result "uses" another if its statement or its proof contains a \\ref (or \\eqref is excluded: equations are not
+results) to that result's label, in the same paper or, with the prefixes of \\externaldocument, in another spectral
+part. The text hash covers the statement and the proof (whitespace normalized), not the status note,
+so editing a status note does not make reviews stale.
 
     python tools/deps.py thm:cell             what Theorem thm:cell uses, and what uses it (all papers)
     python tools/deps.py III-thm:cell         the same, naming the paper by its prefix
@@ -37,6 +38,7 @@ PAPERS = [
     ("scattering_2_fourth_order.tex", "Scattering II (conversion in even order)", "S2"),
     ("christoffel_1_oscillation.tex", "Christoffel I (functions that do not converge)", "C1"),
     ("christoffel_2_local.tex", "Christoffel II (zeros and the local size)", "C2"),
+    ("christoffel_3_systems.tex", "Christoffel III (canonical systems)", "C3"),
 ]
 SHORT = {name: short for name, _, short in PAPERS}
 LISTED = ("theorem", "proposition", "lemma", "corollary", "conjecture")
@@ -48,7 +50,8 @@ def parse(name: str) -> list[dict]:
     raw = (TEX / name).read_text()
     prefixes = dict(re.findall(r"\\externaldocument\[([^\]]*)\]\{([^}]+)\}", raw))
     text = re.sub(r"(?<!\\)%.*", "", raw)
-    pat = re.compile(r"\\section\*|\\appendix|\\section\{|\\begin\{(" + "|".join(ENVS) + r")\}(\[[^\]]*\])?(\\label\{([^}]*)\})?")
+    pat = re.compile(r"\\section\*|\\appendix|\\section\{|\\begin\{(" + "|".join(ENVS)
+                     + r")\}(\[[^\]]*\])?(\\label\{([^}]*)\})?")
     matches = list(pat.finditer(text))
     out, sec, thm, appendix = [], 0, 0, False
     for i, m in enumerate(matches):
@@ -79,7 +82,8 @@ def parse(name: str) -> list[dict]:
             proof = re.match(r"\\begin\{proof\}(.*?)\\end\{proof\}", rest[first.start():], re.DOTALL)
         body = statement + (proof.group(1) if proof else "")
         status = re.search(r"\\begin\{status\}(.*?)\\end\{status\}", tail, re.DOTALL)
-        checks = sorted({c.replace(r"\_", "_") for c in re.findall(r"check(?:\\_|_)[A-Za-z0-9\\_]+\.py", status.group(1))}) if status else []
+        checks = sorted({c.replace(r"\_", "_")
+                         for c in re.findall(r"check(?:\\_|_)[A-Za-z0-9\\_]+\.py", status.group(1))}) if status else []
         refs = []
         for lab in re.findall(r"\\(?:ref|cref|autoref)\{([^}]*)\}", body):
             for one in lab.split(","):

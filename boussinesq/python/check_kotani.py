@@ -1,20 +1,21 @@
 """Kotani theory for H (Theorem III.2.4).
 
-For Im z = eps > 0 let v be the jet at 0 of psi_- (spanning N_-(z)) and u that of chi (spanning N_+(conj z)). With the form
-B of the Lagrange identity (signature (1, 2)), B(v, v) = 2 eps int_{-inf}^0 |psi|^2 > 0 and B(u, u) = 2 eps int_0^inf |chi|^2 > 0,
+For Im z = eps > 0 let v be the jet at 0 of psi_- (spanning N_-(z)) and u that of chi (spanning N_+(conj z)).
+With the form B of the Lagrange identity (signature (1, 2)),
+    B(v, v) = 2 eps int_{-inf}^0 |psi|^2 > 0 and B(u, u) = 2 eps int_0^inf |chi|^2 > 0,
     a = |v_1|^2 / B(v, v),   b = |u_1|^2 / B(u, u),   G = G_H(0, 0, z) = i v_1 conj(u_1) / B(v, u),
 and the theorem's proof uses
     E[a] = E[b] = gamma(z) / eps,                           (the analogue of Kotani's E[(Im h)^-1] = 2 gamma / Im E)
     Im G <= |G| <= sqrt(a b) <= (a + b) / 2,                 (reverse Cauchy-Schwarz for a form of signature (1, 2))
-with equality if and only if [v] = [u]. On {gamma = 0} the deficit E[(a + b)/2 - Im G] = -eps d(gamma/eps)/d eps tends to 0
-along a sequence, and the boundary lines [v(E + i0)] and [u(E - i0)] agree: H is reflectionless there. The defect
+with equality if and only if [v] = [u]. On {gamma = 0} the deficit E[(a + b)/2 - Im G] = -eps d(gamma/eps)/d eps tends
+to 0 along a sequence, and the boundary lines [v(E + i0)] and [u(E - i0)] agree: H is reflectionless there. The defect
 delta = 1 - B(v, v) B(u, u) / |B(v, u)|^2 in [0, 1) measures how far the two lines are apart.
 
  A. Constant coefficients q_1 = 12, p = 0 (closed form by the roots): a = b = gamma / eps exactly; delta -> 0 like eps^2
     at E = 5 (multiplicity three, gamma = 0) and delta stays near a positive constant at E = 20 (gamma > 0).
- B. Period one (the shifted family of `check_thouless_real.py`): v and u from the Floquet multipliers; the period average
-    of a equals log|rho| / eps (the identity), the chain of inequalities, and delta -> 0 in a band of multiplicity three,
-    not in the region with gamma > 0.
+ B. Period one (the shifted family of `check_thouless_real.py`): v and u from the Floquet multipliers;
+    the period average of a equals log|rho| / eps (the identity), the chain of inequalities,
+    and delta -> 0 in a band of multiplicity three, not in the region with gamma > 0.
  C. Quasi-periodic (beta = sqrt 2, q_1 shifted by 12, oscillation times 0.3; no closed form): v and u by integrating the
     dominant direction from far away; the orbit average of a against T(z)/eps from QR steps; delta at E = 5 for
     eps = 0.1, 0.03, 0.01 decreases; at E = 25 (gamma > 0) it does not.

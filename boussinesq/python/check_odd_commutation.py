@@ -23,7 +23,7 @@ def exact(n, zero):
     lam = 3+2*I
     q = [sp.Integer(j+2) for j in range(n+2)]
     v = [(-1)**j*(j+3) for j in range(n+2)]
-    f = [sp.Integer(j+1)+I*(j%3) if j >= zero else sp.S.Zero for j in range(n)]
+    f = [sp.Integer(j+1)+I*(j % 3) if j >= zero else sp.S.Zero for j in range(n)]
     h = [sp.S.Zero]*(n+1)
     h[n], h[1], h[0] = I, I*q[0], v[0]+I*q[1]/2
     f.append(sp.expand((lam*f[0]-h[0]*f[0]-h[1]*f[1])/I))
@@ -50,6 +50,7 @@ def exact(n, zero):
 
 def green(n, sign):
     k = n//2
+
     def roots(z):
         return np.exp((np.log(-1j*z)+2j*np.pi*np.arange(n))/n)
     lam = .4+sign*1.2j

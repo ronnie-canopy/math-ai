@@ -17,9 +17,9 @@ Tested exactly (sympy), as polynomial identities modulo F(z_i, y_i) = 0 at each 
   p = 2: L = d^2 + u, P_3 = d^3 + 3/2 u d + 3/4 u_x, u_xxx = -6 u u_x (genus one, KdV);
   p = 3: L_3 = d^3 + q_1 d + q_1,x/2 + q_0, P_2 = d^2 + 2/3 q_1, q_0 constant, q_1,xxx = -4 q_1 q_1,x (genus one).
 J is built from the first row (the remainder of P on division by L - z) by rho_{i+1} = rho_i' + rho_i U, made traceless;
-J' = [U, J] and the x-independence of the curve are checked. N = 3 fixes s; it is s = 1 in both cases, as in the proof of
-Theorem 7.2 (x moves u(D(x)) by the unit vector of u_1). Not tested: genus g >= 2 (it needs all wp_klm, not only the
-wp_1k of Theorem 7.2 and Proposition 7.3). Run time: about 20 seconds.
+J' = [U, J] and the x-independence of the curve are checked. N = 3 fixes s; it is s = 1 in both cases,
+as in the proof of Theorem 7.2 (x moves u(D(x)) by the unit vector of u_1). Not tested:
+genus g >= 2 (it needs all wp_klm, not only the wp_1k of Theorem 7.2 and Proposition 7.3). Run time: about 20 seconds.
 """
 
 import itertools

@@ -1,4 +1,5 @@
-"""Fast oscillation of r_0 acts as g_0 of the sign that gives no eigenvalues (notes/one-coefficient-control.md, Theorem 3).
+"""Fast oscillation of r_0 acts as g_0 of the sign that gives no eigenvalues (notes/one-coefficient-control.md, Theorem
+3).
 
 H = i d^n + i (g d + d g) + r, n = 2k+1. In quasi-derivatives y' = (N - g G_0 + i (r - E) Y) y.
 

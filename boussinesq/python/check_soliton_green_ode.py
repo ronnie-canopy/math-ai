@@ -38,10 +38,16 @@ def main():
     E, c = [1.3, 1.8], [1.0, 40.0]
     k, mass, logZ = coeffs(E, c)
     v, u = k.imag, k.real
-    q1 = lambda x: 6 * v @ mass(x)
-    p = lambda x: 6 * (u * v) @ mass(x)
+
+    def q1(x):
+        return 6 * v @ mass(x)
+
+    def p(x):
+        return 6 * (u * v) @ mass(x)
     d = 1e-4
-    dq1 = lambda x: (q1(x + d) - q1(x - d)) / (2 * d)
+
+    def dq1(x):
+        return (q1(x + d) - q1(x - d)) / (2 * d)
     # q_1 = 3 (log Z)'' independently of the m-formula
     for x in (-1.0, 0.0, 0.8):
         q_alt = 3 * (logZ(x + 1e-3) - 2 * logZ(x) + logZ(x - 1e-3)) / 1e-6

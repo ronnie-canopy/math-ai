@@ -1,9 +1,11 @@
 """Multiplicity three for two poles and a rhombic lattice, Proposition II.4.6, case (c) (issue 382).
 
 One real zero e of C, kappa < e. G = g2 - 3 kappa^2, delta = -C(kappa) > 0, E = -G (G - 12 kappa^2) - 72 delta kappa.
-A. Exact: discriminant of Delta, factorizations at kappa = +-1 with u = (1 + G/3)^(1/2), zeros of Delta for E = 0, sample points.
+A. Exact: discriminant of Delta, factorizations at kappa = +-1 with u = (1 + G/3)^(1/2), zeros of Delta for E = 0,
+sample points.
 B. Random (kappa, g2, g3): number of positive zeros of Delta against the signs of E and G.
-C. Monodromy matrices of H u = lambda u for actual pairs, p != 0 and p = 0: number of unit multipliers on both sides of every endpoint."""
+C. Monodromy matrices of H u = lambda u for actual pairs, p != 0 and p = 0:
+number of unit multipliers on both sides of every endpoint."""
 import numpy as np
 import sympy as sp
 from check_two_pole_bands import DELTA, G2, G3, K, T
@@ -42,7 +44,8 @@ def exact():
     # kappa = 0
     assert sp.expand(dl.subs({K: 0, G: 0})+1728*T*(T-4*D)**2) == 0
     # sample points of the connected sets
-    for k, g, d, num in ((1, 3, 100, 3), (-1, 72, 57, 3), (0, 1, 1, 3), (-1, -4, sp.Rational(1, 2), 2), (1, -1, 1, 2), (0, -1, 1, 2)):
+    for k, g, d, num in ((1, 3, 100, 3), (-1, 72, 57, 3), (0, 1, 1, 3), (-1, -4, sp.Rational(1, 2), 2), (1, -1, 1, 2),
+                         (0, -1, 1, 2)):
         vals = {K: k, G: g, D: d}
         assert EE.subs(vals) < 0
         assert lattice.subs(vals) < 0
@@ -80,7 +83,8 @@ def lattice(h):
     ks = np.arange(1, 200)
     q = (-1.)**ks*np.exp(-2*np.pi*h*ks)
     la = q/(1-q)
-    return (np.pi**2/3*(1-24*(ks*la).sum()), 4*np.pi**4/3*(1+240*(ks**3*la).sum()), 8*np.pi**6/27*(1-504*(ks**5*la).sum()))
+    return (np.pi**2/3*(1-24*(ks*la).sum()), 4*np.pi**4/3*(1+240*(ks**3*la).sum()),
+            8*np.pi**6/27*(1-504*(ks**5*la).sum()))
 
 
 def wp(x, h, eta, der=0):
@@ -117,7 +121,8 @@ def unit(h, kappa, s, energies, zero_p):
 
 def pairs():
     dl = sp.lambdify((K, G2, G3), [sp.Poly(DELTA, T).coeff_monomial(T**i) for i in (3, 2, 1, 0)])
-    for h, kappa, want in ((1., 6., 2), (1., 3., 3), (1., -2., 1), (1., -6., 0), (.5, -1., 2), (.5629562922385735, -16.884424529467794, 0)):
+    for h, kappa, want in ((1., 6., 2), (1., 3., 3), (1., -2., 1), (1., -6., 0), (.5, -1., 2),
+                           (.5629562922385735, -16.884424529467794, 0)):
         eta, g2, g3 = lattice(h)
         e = max(z.real for z in np.roots([4, 0, -g2, -g3]) if abs(z.imag) < 1e-6)
         assert kappa < e and g2**3 < 27*g3**2
@@ -133,7 +138,8 @@ def pairs():
         for s, zero_p in ((hi, True), ((hi+h/2)/2, False)):
             assert unit(h, kappa, s, en, zero_p) == exp
             assert unit(h, kappa, s, [-x for x in en], zero_p) == exp
-        print(f'C. h = {h:.4g}, kappa = {kappa:.5g}: positive endpoints', [round(float(x), 3) for x in ends], 'agree with the multipliers')
+        print(f'C. h = {h:.4g}, kappa = {kappa:.5g}: positive endpoints', [round(float(x), 3) for x in ends],
+              'agree with the multipliers')
 
 
 if __name__ == '__main__':

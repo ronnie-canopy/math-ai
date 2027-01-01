@@ -18,8 +18,8 @@ uniformly for Im lam >= 0. On the real axis this gives (Corollary 4.3), with s =
     xi = xi_0 + s (sqrt(3)/(6 pi)) q_1 |lam|^(-2/3) - s (sqrt(3)/(36 pi)) q_1^2 |lam|^(-4/3)
          - (sqrt(3)/(9 pi)) (p'' + q_1 p) |lam|^(-5/3) + O(|lam|^(-7/3)),
 so xi(lam) + xi(-lam) - 1 = -(2 sqrt(3)/(9 pi)) (p'' + q_1 p) |lam|^(-5/3) + O(|lam|^(-7/3)), and (Theorem 4.4)
-    int (xi - xi_0) y^2 / (lam^2 + y^2) dlam = y Im log(G_H / G_0)(i y) = (2/3) p + (2/9) (p'' + q_1 p) y^(-2/3) + O(y^(-4/3)),
-    lim_{R -> inf} int_{-R}^{R} (xi - xi_0) dlam = (2/3) p(x).
+    int (xi - xi_0) y^2 / (lam^2 + y^2) dlam = y Im log(G_H / G_0)(i y) = (2/3) p + (2/9) (p'' + q_1 p) y^(-2/3) +
+    O(y^(-4/3)), lim_{R -> inf} int_{-R}^{R} (xi - xi_0) dlam = (2/3) p(x).
 There are no terms of order lam^-2 or 1/y because a_k is real for even k and imaginary for odd k (Theorem 4.2(v)).
 
 Tested, for the periodic potential of check_trace_xi.py (which has no curve) and for a quasi-periodic one:
@@ -65,18 +65,6 @@ def quasi_periodic() -> Potential:
             lambda x: -2 * TWO_PI * np.sin(TWO_PI * x) + 1.5 * TWO_PI * r2 * np.cos(TWO_PI * r2 * x),
             lambda x: np.sin(TWO_PI * x) + 0.7 * np.cos(TWO_PI * r2 * x) - 0.4,
             lambda x: -(TWO_PI**2) * np.sin(TWO_PI * x) - 0.7 * 2 * TWO_PI**2 * np.cos(TWO_PI * r2 * x))
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 def lagrange_form(u: np.ndarray, v: np.ndarray, x0: float, pot: Potential) -> complex:
@@ -156,9 +144,11 @@ def main() -> None:
     w[0] /= 2
     w[-1] /= 2
     low = float(np.sum(w * (xi - np.where(lams > 0, 5 / 6, 1 / 6))))
-    # R0 < |lam| < R1: the even part e(lam) = (xi - xi_0)(lam) + (xi - xi_0)(-lam), integrated in t = log(lam) by Simpson
+    # R0 < |lam| < R1: the even part e(lam) = (xi - xi_0)(lam) + (xi - xi_0)(-lam),
+    # integrated in t = log(lam) by Simpson
     t = np.linspace(np.log(R0), np.log(R1), 401)
-    e = np.array([xi_minus_free(lam=float(np.exp(s)), x0=X0, pot=PER) + xi_minus_free(lam=-float(np.exp(s)), x0=X0, pot=PER)
+    e = np.array([xi_minus_free(lam=float(np.exp(s)), x0=X0, pot=PER)
+                  + xi_minus_free(lam=-float(np.exp(s)), x0=X0, pot=PER)
                   for s in t])
     f = e * np.exp(t)
     h = t[1] - t[0]

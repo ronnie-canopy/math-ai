@@ -1,0 +1,36 @@
+% christoffel_3_systems.tex Lemma 2.1 lem:blocks
+The system is limit point. Put $r(z)=d/(1+2d|z|)^2$. For $z=x+iy$ in $\C_+$ and sufficiently large $L\in N$,
+\begin{equation}\label{eq:kernel}
+ k_L(z)\ge\frac{y(\eta L r(z))^2}{\im m(z)},\qquad
+ \liminf_{L\to\infty,\ L\in N}h_L(z)\ge\frac{\eta}2\log(1+2yr(z)).
+\end{equation}
+
+All transfers have determinant one since the generator has trace zero. Shorten each interval on the right by continuity until equality holds in \eqref{eq:blocks}. Its contribution to $\int_0^L T(s,0)^*A(s)T(s,0)\,ds$ is a congruence of $G_D(0)$ by $T(p,0)$. It has determinant $d^2$ and trace at least $2d$. Summation gives the limit point condition \cite[(1.21)]{ELS}.
+
+Take $S=\sqrt d\, G_D(0)^{-1/2}$, so $\det S=1$ and $S^tG_D(0)S=dI$. Define $W$ by $T_p(s,z)S=T_p(s,0)S W(s,z)$. Real matrices of determinant one preserve $j$, so
+\[
+ W'=zjHW,\quad W(p,z)=I,\quad
+ H=S^tT_p(s,0)^t A(s)T_p(s,0)S,\quad \int_D H=dI .
+\]
+For a constant column $u$ put $E=\int_D(Wu)^*H(Wu)$. Since $\int_D\|H\|\le2d$, integration and Cauchy--Schwarz give
+\[
+ \sup_D|Wu-u|\le |z|\sqrt{2dE},\qquad
+ \sqrt d\,|u|\le\sqrt E+\sqrt{2d}\sup_D|Wu-u|
+\]
+by the triangle inequality in the weighted norm. Thus
+\begin{equation}\label{eq:gram}
+ S^tG_D(z)S\ge r(z)I .
+\end{equation}
+
+Put $Y=T(m,1)^t$. The identity $(T^*jT)'=-2iyT^*AT$ and the Weyl disk condition $Y^*jY/i\ge0$ give
+\[
+ y\int_0^L Y^*AY\le\im m(z),\qquad
+ \im(\overline{v_1}v_2)(p,z)=y k_p(z).
+\]
+The columns $S^{-1}v(p,z)$ and $S^{-1}Y(p,z)$ have determinant one. By \eqref{eq:gram} and the determinant bound by the product of column lengths,
+\[
+ r(z)\le\left(\int_D v^*Av\right)^{1/2}\left(\int_D Y^*AY\right)^{1/2}.
+\]
+Sum and apply Cauchy--Schwarz to obtain the first bound in \eqref{eq:kernel}.
+
+Also $|S^{-1}v(p,z)|^2\ge2y k_p(z)$ since $S^{-1}$ preserves $j$. Thus $k_q\ge(1+2yr(z))k_p$. Start after a fixed initial segment containing one such interval, so that the kernel there is positive by \eqref{eq:gram}. Only boundedly many disjoint intervals under consideration can meet this segment, by the trace estimate for those contained in it. Iterating on the remaining intervals proves the second bound.

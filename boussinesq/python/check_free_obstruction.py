@@ -31,7 +31,7 @@ def transfer(k, left, right, q):
         c = [mp.mpf(j == i)/mp.factorial(i) for i in range(3)]
         for n in range(2*k+120):
             c.append(((k**3-(2*n+1)*slope+mp.j*q)*c[n]-2*left*(n+1)*c[n+1])
-                     /((n+3)*(n+2)*(n+1)))
+                     / ((n+3)*(n+2)*(n+1)))
         for i in range(3):
             m[i, j] = mp.polyval(c[::-1], step)
             c = [(n+1)*v for n, v in enumerate(c[1:])]

@@ -1,0 +1,16 @@
+% christoffel_3_systems.tex Lemma 4.1 lem:local
+For $s\in I$ and $1/L\le y\le1$ one has
+\[
+ -\frac{C+\log(1+(P_{1/L}*\mu)(s))}{2L}
+ \le h_L(s+iy)\le Cy+\frac{C+C(P_y*\ell)(s)}{2L}.
+\]
+
+The lower bound follows at $1/L$ from \eqref{eq:kernel} and the formula for $\im m$, then by monotonicity. For the upper bound let $F$ be as in Lemma~\ref{lem:norm}. For $F$ not identically zero, in the rectangle over $I'$ of height 2 the harmonic measure of the bottom at $s+iy$ has density $q(t)\le P_y(s-t)$ by domain inclusion. The other three sides have total harmonic measure at most $Cy$. Indeed a fixed multiple of $(x-s)^2-u^2+2u$ at $x+iu$ majorizes their boundary indicator and is at most $Cy$ at $s+iy$.
+
+On these sides $\log|F|^2\le CL$ by the bound for $k_L$. The bottom contributes at most
+\[
+ \int_{I'} q\log\frac{|F|^2w}{q}\,dt
+ +\int_{I'}q\ell\,dt+\int_{I'}q\log q\,dt
+ \le 1+(P_y*\ell)(s)+\log(1/y).
+\]
+For the first term use Jensen with $q/\theta$, $\theta=\int q\le1$, and Lemma~\ref{lem:norm}, giving at most $\theta\log(1/\theta)$. For the last use $q\le1/(\pi y)$. Apply the subharmonic maximum principle, take the supremum over $F$, and use $Ly\ge1$.

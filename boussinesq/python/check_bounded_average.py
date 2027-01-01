@@ -1,13 +1,15 @@
 """Solutions bounded on average and purely absolutely continuous spectrum in odd order (notes/bounded-average.md, #225).
 
-H = i d^n + (lower terms) - v(x) on the line, v constant on unit cells: v_j = a cos(2 pi alpha j + theta), alpha = (golden mean) / 4.
- (1) n = 3, H = i(d^3 + d) - v: for z = E + i/L the plane V(z) of solutions square integrable at -infinity is computed by forward
-     iteration from far left. M = mean of |Phi(x, E)|^2 over [-L, 0]. The proof of Theorem 1 gives lambda_min(B on V) >= c / M^2.
-     Printed: the smallest value of lambda_min M^2 over energies and lengths, and the norm of the projection P (V along N_+).
+H = i d^n + (lower terms) - v(x) on the line, v constant on unit cells: v_j = a cos(2 pi alpha j + theta),
+ alpha = (golden mean) / 4.
+ (1) n = 3, H = i(d^3 + d) - v: for z = E + i/L the plane V(z) of solutions square integrable at -infinity is computed
+     by forward iteration from far left. M = mean of |Phi(x, E)|^2 over [-L, 0].
+     The proof of Theorem 1 gives lambda_min(B on V) >= c / M^2. Printed:
+     the smallest value of lambda_min M^2 over energies and lengths, and the norm of the projection P (V along N_+).
  (2) the converse: at energies in an open gap of the two outer channels M grows and lambda_min tends to zero.
  (3) n = 5, one central channel (Corollary 3): |P| stays bounded as eps -> 0 at all energies of a grid.
-Tested against: v = 0, where V is spanned by the plane waves with positive flux and M is explicit; d/dx B(w, w) = 2 eps |y|^2.
-Arithmetic: numpy and scipy expm. Run time: about 15 seconds on RD's Mac.
+Tested against: v = 0, where V is spanned by the plane waves with positive flux and M is explicit;
+d/dx B(w, w) = 2 eps |y|^2. Arithmetic: numpy and scipy expm. Run time: about 15 seconds on an M-series Mac.
 """
 
 import numpy as np

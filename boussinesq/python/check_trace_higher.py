@@ -28,7 +28,8 @@ def fp_limit(odd_part, q1, breaks):
         seg = [p for p in pts if last <= p <= r]
         acc += mp.quad(lambda t: t * odd_part(t), seg)
         last = r
-        vals.append(acc - S3 / (4 * mp.pi) * q1 * r ** (mp.mpf(4) / 3) + S3 / (12 * mp.pi) * q1**2 * r ** (mp.mpf(2) / 3))
+        vals.append(acc - S3 / (4 * mp.pi) * q1 * r ** (mp.mpf(4) / 3)
+                    + S3 / (12 * mp.pi) * q1**2 * r ** (mp.mpf(2) / 3))
     # Richardson in h = R^(-2/3), ratio 10^(2/3) between steps
     q = mp.mpf(10) ** (mp.mpf(2) / 3)
     rich = [(q * vals[i + 1] - vals[i]) / (q - 1) for i in range(len(vals) - 1)]
@@ -107,8 +108,8 @@ for w in (e3, mp.mpf("-0.6"), mp.mpf("-0.35"), e2):
 # Theorem 4.6 for j = 2, constant coefficients q1 = c, p = d (as in A). The even part of xi - xi_0 has the terms
 # k = 5, 7 (k = 3 has epsilon_3 = 0), with phi_k^+ + phi_k^- = (sqrt3/2pi) * (-2 d_5, 2 d_7), so
 #   D_2(R) = (sqrt3/2pi) (-(3/2) d_5 R^(4/3) + 3 d_7 R^(2/3)),  d_5 = (2/9) c d,  d_7 = (2/27) c^2 d,
-# and the limit is -d_9 = (36 d^3 + 16 d c^3)/162 for constant coefficients (check_borg.py, check_resolvent_coeffs.py 11).
-# The first term left is k = 11, of order R^(-2/3).
+# and the limit is -d_9 = (36 d^3 + 16 d c^3)/162 for constant coefficients (check_borg.py, check_resolvent_coeffs.py
+# 11). The first term left is k = 11, of order R^(-2/3).
 print("\nC. j = 2, constant coefficients c = 3, d = 0.7")
 
 
@@ -134,6 +135,8 @@ print(f"   limit {mp.nstr(rich2[-1], 10)}   -d_9 = (36 d^3 + 16 d c^3)/162 = {mp
 assert abs(rich2[-1] - target2) < mp.mpf(10) ** -5
 # D. Pure translation q1 = 0: G_H(mu) = G_0(mu + p). Check the proof at finite radius
 # before passing to the boundary, then against the exact moment of the step in xi.
+
+
 def check_contour(p, j):
     radius, eps = mp.mpf(2), mp.mpf("0.25")
 

@@ -34,6 +34,7 @@ def basis(n, scale):
     a = scale**(n-1)
     p = [mp.expjpi(-2*mp.mpf(j)/n) for j in range(1, k+1)]
     # Solve in q/scale to keep the large roots separated.
+
     def solve(z):
         return scale*mp.findroot(lambda w: w**n-w-scale**(-n), z, solver="newton")
     lower = [solve(mp.expjpi(-mp.mpf(j)/k)) for j in range(1, k)]
@@ -54,6 +55,7 @@ def basis(n, scale):
 
 def example(n):
     k = n//2
+
     def match(length, scale, report=False):
         q, co, frame = basis(n, scale)
         u = mp.matrix(k, 1)

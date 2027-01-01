@@ -77,6 +77,7 @@ def periods(i):
     x = box()
     disc, us = branch_values(x[:4])
     vals = segment(x[:4], us, i, disc.coeffs()[0], True, variation(x, us, i, disc))
+
     def encode(ball):
         result = ball.str(60)
         need(arb(result).contains(ball), 'outward rounding in worker transfer')

@@ -291,17 +291,17 @@ def periods() -> tuple[acb_mat, acb_mat]:
     re = [[z.real for z in row] for row in rows]
     im = [[z.imag for z in row] for row in rows]
     conj = arb_mat(re+im).solve(arb_mat(re+[[-v for v in row] for row in im]))
-    assert all(conj[i,j].unique_fmpz() is not None for i in range(6) for j in range(6))
-    action = sp.Matrix(6, 6, lambda i, j: int(conj[int(i),int(j)].unique_fmpz()))
+    assert all(conj[i, j].unique_fmpz() is not None for i in range(6) for j in range(6))
+    action = sp.Matrix(6, 6, lambda i, j: int(conj[int(i), int(j)].unique_fmpz()))
     print("Conjugation on integral cycles:", action)
-    assert action[:3,:3] == -sp.eye(3) and action[3:,:3] == sp.zeros(3)
-    assert action[3:,3:] == sp.eye(3)
+    assert action[:3, :3] == -sp.eye(3) and action[3:, :3] == sp.zeros(3)
+    assert action[3:, 3:] == sp.eye(3)
     return omega, omega.solve(omega_b)
 
 
 def show(label: str, m: acb_mat) -> None:
     worst = max(float(m[i, j].rad()) for i in range(m.nrows()) for j in range(m.ncols()))
-    assert all(m[i,j].rad() < arb(10)**-22 for i in range(m.nrows()) for j in range(m.ncols()))
+    assert all(m[i, j].rad() < arb(10)**-22 for i in range(m.nrows()) for j in range(m.ncols()))
     print(f"{label}: largest radius of an entry {worst:.1e}")
 
 
@@ -312,7 +312,7 @@ for i in range(3):
     for j in range(3):
         assert (tau[i, j] - tau[j, i]).contains(0), "tau is not symmetric"
         assert abs(tau[i, j]-acb(TAU_PRINTED[i, j])) < arb('0.0001')
-        assert abs(omega[i,j]-acb(OMEGA_PRINTED[i,j])) < arb("0.0001")
+        assert abs(omega[i, j]-acb(OMEGA_PRINTED[i, j])) < arb("0.0001")
 print("omega and tau agree with the printed entries to within 0.0001")
 
 

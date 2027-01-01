@@ -74,9 +74,11 @@ def fourier_K(n, E, y):
                 v = (1j * xi) ** a * np.conj((1j * xi) ** b) * y / ((sign*xi**n - E) ** 2 + y**2) / (2 * np.pi)
                 return v.real if part == 0 else v.imag
             pts = [xi0 - 1, xi0, xi0 + 1]
-            re = sum(quad(f, lo, hi, args=(0,), limit=400, epsabs=1e-13, epsrel=1e-13, points=[xi0] if lo < xi0 < hi else None)[0]
+            re = sum(quad(f, lo, hi, args=(0,), limit=400, epsabs=1e-13, epsrel=1e-13,
+                          points=[xi0] if lo < xi0 < hi else None)[0]
                      for lo, hi in [(-np.inf, pts[0]), (pts[0], pts[2]), (pts[2], np.inf)])
-            im = sum(quad(f, lo, hi, args=(1,), limit=400, epsabs=1e-13, epsrel=1e-13, points=[xi0] if lo < xi0 < hi else None)[0]
+            im = sum(quad(f, lo, hi, args=(1,), limit=400, epsabs=1e-13, epsrel=1e-13,
+                          points=[xi0] if lo < xi0 < hi else None)[0]
                      for lo, hi in [(-np.inf, pts[0]), (pts[0], pts[2]), (pts[2], np.inf)])
             K[a, b] = re + 1j * im
     return K
@@ -145,7 +147,8 @@ qs = sp.symbols("q0:12")
 
 def D(expr):
     # derivative on polynomials in Y, Y1, Z, Z1, q_i with y'' = -Q y, z'' = -Q z
-    r = sp.diff(expr, Y) * Y1 + sp.diff(expr, Y1) * (-qs[0] * Y) + sp.diff(expr, Z) * Z1 + sp.diff(expr, Z1) * (-qs[0] * Z)
+    r = sp.diff(expr, Y) * Y1 + sp.diff(expr, Y1) * (-qs[0] * Y) + sp.diff(expr, Z) * Z1 + sp.diff(expr, Z1) * (
+        -qs[0] * Z)
     for i in range(11):
         r += sp.diff(expr, qs[i]) * qs[i + 1]
     return sp.expand(r)

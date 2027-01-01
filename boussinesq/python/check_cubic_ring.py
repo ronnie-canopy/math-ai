@@ -14,7 +14,7 @@ of Rueda and Zurro (arXiv:2311.09988, (47)-(48)) for all x, where psi psi^* is e
 Arithmetic: exact (sympy).
 Traps: the Delone-Faddeev sign convention (Bhargava-Shankar-Tsimerman (10)-(11)); the minors of
 (I, J, K) are taken at one x, which is stronger than the x-free statement in the proof.
-Run time: about 4 s on RD's Mac.
+Run time: about 4 s on an M-series Mac.
 """
 
 import itertools

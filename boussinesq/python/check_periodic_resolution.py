@@ -1,13 +1,16 @@
 """The spectral resolution of H = i L_3 at all energies for periodic coefficients with no commuting operator.
 
 Paper 2, Proposition 5.11 (first stated as a remark after Proposition 5.6): for coefficients of period one the proof
-of Proposition 5.6 works with the monodromy matrix in place of the matrix of the commuting operator. At a real lam that is not a zero of the discriminant
-of the monodromy matrix, let psi_k be the Floquet solutions whose multipliers have modulus one (one of them on the
+of Proposition 5.6 works with the monodromy matrix in place of the matrix of the commuting operator.
+At a real lam that is not a zero of the discriminant of the monodromy matrix,
+let psi_k be the Floquet solutions whose multipliers have modulus one (one of them on the
 spectrum of multiplicity one, three on the spectrum of multiplicity three). Then
 
-    (G_H(x, x', lam + i0) - conj(G_H(x', x, lam + i0))) / (2 pi i) = sum_k psi_k(x) conj(psi_k(x')) / (2 pi |B(psi_k, psi_k)|),
+    (G_H(x, x', lam + i0) - conj(G_H(x', x, lam + i0))) / (2 pi i) = sum_k psi_k(x) conj(psi_k(x')) / (2 pi |B(psi_k,
+    psi_k)|),
 
-and <f, E(Delta) f> = (1 / 2 pi) int_Delta sum_k |f_hat_k(lam)|^2 / |B(psi_k, psi_k)| dlam, f_hat_k = int conj(psi_k) f dx.
+and <f, E(Delta) f> = (1 / 2 pi) int_Delta sum_k |f_hat_k(lam)|^2 / |B(psi_k, psi_k)| dlam,
+f_hat_k = int conj(psi_k) f dx.
 
 The potential is that of check_xi_mult3.py: q_1 = 40 cos 2 pi x + 10 sin 4 pi x, p = 10 sin 2 pi x + 1/2. It has no
 curve, and its spectrum of multiplicity three is an interval around 0. All tests are at |lam| <= 40, far below the
@@ -80,7 +83,7 @@ def part_b(pot: Potential, low: float, high: float) -> None:
     x0 = 0.3
     for lam in np.linspace(low + 0.3, high - 0.3, 7):
         er = monodromy(lam=float(lam), x0=x0, pot=pot)[1]
-        gram =np.array([[lagrange_form(u=er[:, j], v=er[:, i], x0=x0, pot=pot) for j in range(3)] for i in range(3)])
+        gram = np.array([[lagrange_form(u=er[:, j], v=er[:, i], x0=x0, pot=pot) for j in range(3)] for i in range(3)])
         diag = np.real(np.diag(gram))
         off = float(np.max(np.abs(gram - np.diag(np.diag(gram))))) / float(np.min(np.abs(diag)))
         signs = sorted(np.sign(diag).astype(int).tolist())
@@ -100,7 +103,8 @@ def part_c(pot: Potential, low: float, high: float) -> None:
     worst = 0.0
     for lam, x, xp in ((middle, 0.1, 0.8), (middle + 1.1, 0.8, 0.1), (middle - 1.3, -0.2, 0.35), (low + 0.4, 0.5, 0.5),
                        (high - 0.4, 0.9, 0.25), (low - 5.0, 0.1, 0.8), (high + 5.0, 0.6, 0.2), (30.0, 0.5, 0.5)):
-        k_eps = (kernel(lam=lam + 1j * eps, x=x, xp=xp, pot=pot) - np.conj(kernel(lam=lam + 1j * eps, x=xp, xp=x, pot=pot))) / 1j
+        k_eps = (kernel(lam=lam + 1j * eps, x=x, xp=xp, pot=pot)
+                 - np.conj(kernel(lam=lam + 1j * eps, x=xp, xp=x, pot=pot))) / 1j
         total = 0j
         sols = bounded_floquet(lam=lam, x0=xp, pot=pot)
         for _, jet, b in sols:
@@ -121,7 +125,8 @@ def density(lam: float, pot: Potential) -> float:
     weights *= (grid[1] - grid[0]) / 3  # Simpson
     total = 0.0
     for rho, jet, b in bounded_floquet(lam=lam, x0=x0, pot=pot):
-        s = solve_ivp(rhs, (x0, x0 + 1.0), jet, args=(-1j * lam, pot), rtol=1e-12, atol=1e-14, method="DOP853", t_eval=grid)
+        s = solve_ivp(rhs, (x0, x0 + 1.0), jet, args=(-1j * lam, pot), rtol=1e-12, atol=1e-14, method="DOP853",
+                      t_eval=grid)
         f_hat = 0j
         for n in range(-4, 4):  # the test function is below 1e-30 outside [-4, 4]
             f_hat += np.conj(rho**n) * np.sum(weights * np.conj(s.y[0]) * test_function(grid + n))
@@ -154,7 +159,8 @@ def part_d(pot: Potential, low: float, high: float, length: int, n_max: int) -> 
         dens = pmap(_density, [float(v) for v in lams]) / (2 * np.pi)
         integrand = np.exp(-((lams - center) ** 2) / (2 * width**2)) * dens
         step = lams[1] - lams[0]
-        line = float(step / 3 * (integrand[0] + integrand[-1] + 4 * np.sum(integrand[1:-1:2]) + 2 * np.sum(integrand[2:-1:2])))
+        line = float(step / 3 * (integrand[0] + integrand[-1] + 4 * np.sum(integrand[1:-1:2])
+                                 + 2 * np.sum(integrand[2:-1:2])))
         err = abs(box - line) / line
         worst = max(worst, err)
         print(f"   multiplicity {name:5s}: window at {center:+7.3f}, width {width:.3f}:  matrix {box:.10f}   formula {line:.10f}"

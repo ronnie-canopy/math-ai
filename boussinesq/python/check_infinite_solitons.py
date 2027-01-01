@@ -1,17 +1,19 @@
 """Infinite soliton lists (Theorem IX.4.2; notes/infinite-solitons.md, #219).
 
 For S = {+-kappa_j^3} and arbitrary positive constants c_E = c_{-E} put L = sqrt(D) G sqrt(D), D = c_E exp(-b_E x),
-G = i/(k_E - conj k_E'), b_E = 2 Im k_E and K = L (1 + L)^-1. Then q_1 = 3 (log det(1 + L))'' is three times the variance of
-sum_{E in A} b_E for the determinantal random subset A with kernel K, and int q_1 = 6 sqrt(3) sum kappa_j.
-Tested against: the closed one-pair soliton, the direct second derivative of log det for three pairs, and
- 1. kappa_j = 0.7^j, N up to 24 pairs, norming constants log-uniform over 16 decades: 0 <= q_1 <= 3/4 sum b^2, total mass,
-    L^1 distance of consecutive truncations against the missing mass;
- 2. the Kaup-Kupershmidt flow q_t + q_5 + 5 q q_3 + (25/2) q_1 q_2 + 5 q^2 q_1 = 0 with c_E(t) = c_E exp(9 sqrt(3) kappa^5 t).
- 3. a nonsymmetric list: Re e* k* M^-1 e = sum b_E u_E K_EE (the trace identity for p), p from it, |p| <= max |u_E| q_1, and the
-    masses int q_1 = 3 sqrt(3) sum |E|^(1/3), int p = -(3 sqrt(3)/2) sum sgn(E) |E|^(2/3).
-Arithmetic: mpmath at 60 digits, python-flint at 500 bits for K (Cauchy matrices are very ill conditioned), numpy for the integrals.
-Traps met: in double precision the Cauchy matrix loses positivity already for six pairs.
-Run time: about 40 seconds on RD's Mac.
+G = i/(k_E - conj k_E'), b_E = 2 Im k_E and K = L (1 + L)^-1.
+Then q_1 = 3 (log det(1 + L))'' is three times the variance of sum_{E in A} b_E for the determinantal random subset A
+with kernel K, and int q_1 = 6 sqrt(3) sum kappa_j. Tested against: the closed one-pair soliton,
+ the direct second derivative of log det for three pairs, and
+ 1. kappa_j = 0.7^j, N up to 24 pairs, norming constants log-uniform over 16 decades: 0 <= q_1 <= 3/4 sum b^2,
+    total mass, L^1 distance of consecutive truncations against the missing mass;
+ 2. the Kaup-Kupershmidt flow q_t + q_5 + 5 q q_3 + (25/2) q_1 q_2 + 5 q^2 q_1 = 0 with c_E(t) = c_E exp(9 sqrt(3)
+ kappa^5 t).
+ 3. a nonsymmetric list: Re e* k* M^-1 e = sum b_E u_E K_EE (the trace identity for p), p from it, |p| <= max |u_E| q_1,
+    and the masses int q_1 = 3 sqrt(3) sum |E|^(1/3), int p = -(3 sqrt(3)/2) sum sgn(E) |E|^(2/3).
+Arithmetic: mpmath at 60 digits, python-flint at 500 bits for K (Cauchy matrices are very ill conditioned),
+numpy for the integrals. Traps met: in double precision the Cauchy matrix loses positivity already for six pairs.
+Run time: about 40 seconds on an M-series Mac.
 """
 
 import mpmath as mp
@@ -34,7 +36,8 @@ def data(kappa):
 
 def ball_matrix(kappa) -> list[list[acb]]:
     r3 = arb(3).sqrt() / 2
-    k = [acb(arb(float(a)) / 2, arb(float(a)) * r3) for a in kappa] + [acb(-arb(float(a)) / 2, arb(float(a)) * r3) for a in kappa]
+    k = [acb(arb(float(a)) / 2, arb(float(a)) * r3) for a in kappa] + [acb(-arb(float(a)) / 2, arb(float(a)) * r3)
+                                                                       for a in kappa]
     return [[acb(0, 1) / (u - v.conjugate()) for v in k] for u in k]
 
 
@@ -47,7 +50,8 @@ def profile(g, b, logc, x):
     half = (np.array(list(logc) * 2) - bb * float(x)) / 2
     big = [arb(float(max(h, 0.0))).exp() for h in half]
     small = [arb(float(min(h, 0.0))).exp() for h in half]
-    m = acb_mat([[g[i][j] * small[i] * small[j] + ((1 / big[i] ** 2) if i == j else 0) for j in range(n)] for i in range(n)]).inv()
+    m = acb_mat([[g[i][j] * small[i] * small[j] + ((1 / big[i] ** 2) if i == j else 0) for j in range(n)]
+                 for i in range(n)]).inv()
     kk = np.array([[(i == j) - complex((m[i, j] / (big[i] * big[j])).mid()) for j in range(n)] for i in range(n)])
     mean = float((bb * np.diag(kk).real).sum())
     var = float((bb**2 * np.diag(kk).real).sum() - (bb[:, None] * bb[None, :] * np.abs(kk) ** 2).sum())
@@ -72,9 +76,11 @@ def second_derivative():
     def logdet(x):
         c = logc * 2
         s = [mp.exp((c[i] - b[i] * x) / 2) for i in range(6)]
-        return mp.log(mp.re(mp.det(mp.matrix([[g[i, j] * s[i] * s[j] + (i == j) for j in range(6)] for i in range(6)]))))
+        return mp.log(mp.re(mp.det(mp.matrix([[g[i, j] * s[i] * s[j] + (i == j) for j in range(6)]
+                                              for i in range(6)]))))
 
-    err = max(abs(float(3 * mp.diff(logdet, x, 2)) - profile(ball_matrix(kap), b, logc, x)[0]) for x in (-4.0, -0.3, 2.0, 6.0))
+    err = max(abs(float(3 * mp.diff(logdet, x, 2)) - profile(ball_matrix(kap), b, logc, x)[0])
+              for x in (-4.0, -0.3, 2.0, 6.0))
     assert err < 1e-10, err
     print(f"three pairs, variance against 3 (log det)'': {err:.1e}")
 
@@ -83,7 +89,8 @@ def infinite_list():
     rng = np.random.default_rng(7)
     kap = 0.7 ** np.arange(12)
     logc = rng.uniform(-8, 8, 12) * np.log(10)
-    grid = np.sinh(np.linspace(-9.5, 9.5, 2500))  # long tails: the smallest kappa is 0.02 and the shifts are log(c)/kappa
+    # long tails: the smallest kappa is 0.02 and the shifts are log(c)/kappa
+    grid = np.sinh(np.linspace(-9.5, 9.5, 2500))
     old = None
     for n in (3, 6, 9, 12):
         (_, b), g = data(kap[:n]), ball_matrix(kap[:n])
@@ -107,7 +114,8 @@ def flow():
     def logdet(x, t):
         c = [logc[i] + 9 * mp.sqrt(3) * mp.mpf(kap[i]) ** 5 * t for i in range(2)] * 2
         s = [mp.exp((c[i] - b[i] * x) / 2) for i in range(4)]
-        return mp.log(mp.re(mp.det(mp.matrix([[g[i, j] * s[i] * s[j] + (i == j) for j in range(4)] for i in range(4)]))))
+        return mp.log(mp.re(mp.det(mp.matrix([[g[i, j] * s[i] * s[j] + (i == j) for j in range(4)]
+                                              for i in range(4)]))))
 
     worst = 0.0
     for x in (-1.0, 0.4, 1.3):
@@ -139,7 +147,8 @@ def nonsymmetric():
         worst = max(worst, abs(raw - (b * u * kk).sum()), abs(p + 3 * (at(x + d)[0] - at(x - d)[0]) / (2 * d)) * 1e-3)
         assert abs(p) <= np.abs(u).max() * q
     left = at(-60.0)[1]
-    mass = abs(3 * (b * left).sum() - 3 * np.sqrt(3) * r.sum()) + abs(3 * (b * u * left).sum() + 1.5 * np.sqrt(3) * (np.sign(en) * r**2).sum())
+    mass = abs(3 * (b * left).sum() - 3 * np.sqrt(3) * r.sum()) + abs(3 * (b * u * left).sum()
+                                                                      + 1.5 * np.sqrt(3) * (np.sign(en) * r**2).sum())
     print(f"nonsymmetric list: trace identity for p {worst:.0e}, masses {mass:.0e}")
     assert worst < 1e-9 and mass < 1e-9
 

@@ -2,9 +2,10 @@
 
 Quasi-periodic block Jacobi matrices with d = 2 (the blocks of check_strip_aperiodic.py, golden mean). At E = 0.1 all
 four solutions are bounded, at E = 2.2 and E = -2.3 one decays, one grows and two are bounded. The resolvent at
-E + i sigma delta with a source at site 0 comes from a sparse solver on a long interval, at the phase th + 0.3 delta^(1/2).
-The prediction uses the flux, the mean and the numbers b_j of the limit phase th. Printed: the relative L^2 error of the
-theorem on each side. The test asks for a decrease at every step and for less than 0.05 at the last one.
+E + i sigma delta with a source at site 0 comes from a sparse solver on a long interval,
+at the phase th + 0.3 delta^(1/2). The prediction uses the flux, the mean and the numbers b_j of the limit phase th.
+Printed: the relative L^2 error of the theorem on each side.
+The test asks for a decrease at every step and for less than 0.05 at the last one.
 """
 
 from concurrent.futures import ProcessPoolExecutor
@@ -82,7 +83,8 @@ def run(args):
     basis = np.linalg.svd(proj[size])[0][:, :4 - 2 * r]
     y = frame(transfers(a, b, e), proj, size, basis)
     cut = 400
-    means = [np.einsum("nki,nkj->ij", part[:, :2].conj(), part[:, :2]) / len(part) for part in (y[size:-cut], y[cut:size])]
+    means = [np.einsum("nki,nkj->ij", part[:, :2].conj(), part[:, :2]) / len(part)
+             for part in (y[size:-cut], y[cut:size])]
     split = np.linalg.norm(means[0] - means[1])
     m = sum(means) / 2
     form = basis.conj().T @ J @ basis
@@ -105,7 +107,8 @@ def run(args):
         i, j = np.arange(2)[None, :, None], np.arange(2)[None, None, :]
         shape = (n, 2, 2)
         aa, bb = a[lo:lo + n], b[lo:lo + n]
-        diag = coo_matrix((bb.ravel(), (np.broadcast_to(base + i, shape).ravel(), np.broadcast_to(base + j, shape).ravel())), (2 * n, 2 * n))
+        diag = coo_matrix((bb.ravel(), (np.broadcast_to(base + i, shape).ravel(),
+                                        np.broadcast_to(base + j, shape).ravel())), (2 * n, 2 * n))
         up = coo_matrix((aa[:-1].ravel(), (np.broadcast_to(base[:-1] + i, (n - 1, 2, 2)).ravel(),
                                            np.broadcast_to(base[1:] + j, (n - 1, 2, 2)).ravel())), (2 * n, 2 * n))
         h = (diag + up + up.conj().T).tocsc()
@@ -133,7 +136,8 @@ if __name__ == "__main__":
     for e, sigma, r, bj, split, rows in out:
         err = np.array([x[2] for x in rows]).reshape(4, 2)
         print(f"E={e} sigma={sigma:+d}: positive exponents {r}, b = {bj.round(5)}, difference of the two means {split:.1e}")
-        print("   errors (right, left) at delta = 0.02 (a quarter each time):", *(f"({x:.4f}, {y:.4f})" for x, y in err))
+        print("   errors (right, left) at delta = 0.02 (a quarter each time):",
+              *(f"({x:.4f}, {y:.4f})" for x, y in err))
         ok &= r == (0 if e == 0.1 else 1) and bool(np.all(err[1:] < 0.7 * err[:-1])) and err[3].max() < 0.05
     print("ALL PASS" if ok else "FAIL")
     assert ok

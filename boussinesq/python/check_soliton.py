@@ -14,8 +14,9 @@ every function below is e^(ikx) times a polynomial in T, so the checks of parts 
  C. The eigenvalue: psi(x, k_1) = -psi(x, conj k_1) = i kappa e^(i k_c x) sech(kappa (x - a)) (up to a constant),
     H phi = lambda_b phi for phi = e^(i k_c x) sech(kappa (x - a)), lambda_b = -2 k_c (k_c^2 + kappa^2) - p_inf, checked
     directly with hyperbolic functions; the residue of G at lambda_b is -(kappa / 2) sech^2 = -|phi|^2 / ||phi||^2;
-    the third solution at lambda_b, from (H - Lambda(k)) d psi/dk = Lambda'(k) psi. The trace identity int (G - G_background) dx = -(d/dlambda) log D with
-    D = (k - conj k_1) / (k - k_1). The decaying case c = p_inf = 0: k_c = +-kappa / sqrt 3, p = +-sqrt 3 kappa^3 sech^2,
+    the third solution at lambda_b, from (H - Lambda(k)) d psi/dk = Lambda'(k) psi.
+    The trace identity int (G - G_background) dx = -(d/dlambda) log D with D = (k - conj k_1) / (k - k_1).
+    The decaying case c = p_inf = 0: k_c = +-kappa / sqrt 3, p = +-sqrt 3 kappa^3 sech^2,
     lambda_b = -+8 kappa^3 / (3 sqrt 3).
  D. Numerical: G_H(x, x, lambda) from the Weyl solutions (Lemma 2.3), found by integrating the differential equation
     from far left and far right, against the formula of B at the root k of Lambda(k) = lambda with Im k < 0. Two sets
@@ -100,8 +101,10 @@ def part_a() -> None:
     node = [sp.expand(f.subs(k, k1) - f.subs(k, sp.conjugate(k1))) for f in (LAMBDA, ETA)]
     lam_b = sp.expand(LAMBDA.subs(k, k1))
     assert node == [0, 0] and sp.expand(lam_b - (-2 * kc * (kc**2 + kap**2) - P_INF)) == 0
-    assert sp.expand(sp.diff(curve(lam0=lam, eta0=sp.Symbol("eta")), lam).subs({lam: lam_b, sp.Symbol("eta"): ETA.subs(k, k1)})) == 0
-    assert sp.expand(sp.diff(curve(lam0=lam, eta0=sp.Symbol("eta")), sp.Symbol("eta")).subs({lam: lam_b, sp.Symbol("eta"): ETA.subs(k, k1)})) == 0
+    assert sp.expand(sp.diff(curve(lam0=lam, eta0=sp.Symbol("eta")),
+                             lam).subs({lam: lam_b, sp.Symbol("eta"): ETA.subs(k, k1)})) == 0
+    assert sp.expand(sp.diff(curve(lam0=lam, eta0=sp.Symbol("eta")),
+                             sp.Symbol("eta")).subs({lam: lam_b, sp.Symbol("eta"): ETA.subs(k, k1)})) == 0
     print("   (Lambda, eta)(k) lies on the curve of Proposition 6.5(i); k_c + i kappa and k_c - i kappa give the same")
     print("   point, with lambda_b = -2 k_c (k_c^2 + kappa^2) - p_inf, and both partial derivatives of F vanish there")
 
@@ -139,7 +142,8 @@ def part_c_discriminant(lam_b: sp.Expr) -> None:
     print("   w = e - 3 e sech^2, e = kappa^2/3, solves w'^2 = 4 (w - e)^2 (w + 2 e), and q_1 = -3 w + (3/4) gamma^2;")
     print("   discriminant of the curve = -27 (lambda - lambda_b)^2 ((lambda + p_inf)^2 - 4 c^3 / 27)")
     k1, k1_bar = kc + I * kap, kc - I * kap
-    # k, mu, nu: the three roots of Lambda = lambda; their product with (. - k_1) is lambda - lambda_b, the same for conj k_1
+    # k, mu, nu: the three roots of Lambda = lambda; their product with (. - k_1) is lambda - lambda_b,
+    # the same for conj k_1
     third = -mu - nu
     lam_sum = sp.expand(LAMBDA.subs(k, third) - LAMBDA.subs(k, mu))
     product = sp.expand((mu - k1) * (nu - k1) * (third - k1) - (mu - k1_bar) * (nu - k1_bar) * (third - k1_bar))
@@ -152,7 +156,8 @@ def part_c_discriminant(lam_b: sp.Expr) -> None:
 def part_c() -> None:
     print("\n== C: the eigenvalue, exact")
     k1 = kc + I * kap
-    assert sp.expand(AMP.subs(k, k1) - I * kap * (1 + t_var)) == 0 and sp.expand(AMP.subs(k, sp.conjugate(k1)) + I * kap * (1 - t_var)) == 0
+    assert sp.expand(AMP.subs(k, k1) - I * kap * (1 + t_var)) == 0 and sp.expand(AMP.subs(k, sp.conjugate(k1))
+                                                                                 + I * kap * (1 - t_var)) == 0
     a = sp.Symbol("a", real=True)
     s = kap * (x - a)
     phi = sp.exp(I * kc * x) / sp.cosh(s)
@@ -163,7 +168,8 @@ def part_c() -> None:
     assert sp.simplify(((h_phi - lam_b * phi) / phi).rewrite(sp.exp)) == 0
     print("   H phi = lambda_b phi for phi = e^(i k_c x) sech(kappa (x - a)), which is psi(x, k_c + i kappa) and")
     print("   -psi(x, k_c - i kappa) up to a constant factor: (1 + T) e^(-s) = (1 - T) e^(s) = sech(s)")
-    residue = sp.simplify(sp.limit((k - sp.conjugate(k1)) * GREEN, k, sp.conjugate(k1)) * sp.diff(LAMBDA, k).subs(k, sp.conjugate(k1)))
+    residue = sp.simplify(sp.limit((k - sp.conjugate(k1)) * GREEN, k,
+                                   sp.conjugate(k1)) * sp.diff(LAMBDA, k).subs(k, sp.conjugate(k1)))
     assert sp.simplify(residue + kap / 2 * (1 - t_var**2)) == 0
     print("   residue of G at lambda_b: -(kappa/2) sech^2 = -|phi|^2 / ||phi||^2, since the integral of sech^2 is 2/kappa")
     d_amp = sp.expand(I * x * AMP + 1)  # the amplitude of d psi / dk
@@ -215,7 +221,8 @@ class Soliton:
     def formula(self, lam0: complex, x0: float) -> complex:
         root = self.lower_root(lam0=lam0)
         sech2 = 1 / np.cosh(self.kappa * (x0 - self.a)) ** 2
-        return complex(-1j / (3 * root**2 - self.c) * (1 - self.kappa**2 * sech2 / ((root - self.k_c) ** 2 + self.kappa**2)))
+        return complex(-1j / (3 * root**2
+                              - self.c) * (1 - self.kappa**2 * sech2 / ((root - self.k_c) ** 2 + self.kappa**2)))
 
     def jet(self, lam0: complex, wave: complex, start: float, x0: float) -> np.ndarray:
         """The jet at x0 of the solution of H u = lam0 u that is e^(i wave x) at x = start."""
@@ -261,7 +268,8 @@ def part_e(cases: list[Soliton]) -> None:
         for offset in (-1e-2, -1e-4, -1e-6, 1e-6, 1e-4, 1e-2):
             g = sol.formula(lam0=sol.lam_b + offset + 1e-13j, x0=sol.a + 0.4)
             values.append(float(np.angle(g) / np.pi))
-        print(f"   kappa = {sol.kappa}: xi at lambda_b + (-1e-2, -1e-4, -1e-6, 1e-6, 1e-4, 1e-2): " + ", ".join(f"{v:.6f}" for v in values))
+        print(f"   kappa = {sol.kappa}: xi at lambda_b + (-1e-2, -1e-4, -1e-6, 1e-6, 1e-4, 1e-2): "
+              + ", ".join(f"{v:.6f}" for v in values))
         assert values[2] < 1e-4 and values[3] > 1 - 1e-4 and all(0 <= v <= 1 for v in values)
         roots = np.roots([1, 0, -sol.c, -sol.p_inf - sol.lam_b])
         assert np.sum(np.abs(roots.imag) > 1e-9) == 2, "lambda_b lies in the spectrum of multiplicity one"

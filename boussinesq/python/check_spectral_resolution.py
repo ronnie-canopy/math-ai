@@ -8,7 +8,8 @@ acts on jets by the matrix J(x, lam). Off the finite set of real lam where two e
      The Weyl solution psi_-(lam + i eps) tends to the eigenfunction psi of the pair, chi_+(lam - i eps) to chi, and
          (G(x, x', lam + i0) - conj(G(x', x, lam + i0))) / (2 pi i) = phi(x) conj(phi(x')) / (2 pi |B(phi, phi)|).
  S_3 (three real eta, eigenfunctions psi_1, psi_2, psi_3, orthogonal for B):
-         (G(x, x', lam + i0) - conj(G(x', x, lam + i0))) / (2 pi i) = sum_k psi_k(x) conj(psi_k(x')) / (2 pi |B(psi_k, psi_k)|).
+         (G(x, x', lam + i0) - conj(G(x', x, lam + i0))) / (2 pi i) = sum_k psi_k(x) conj(psi_k(x')) / (2 pi |B(psi_k,
+         psi_k)|).
 
 The two examples of check_commuting.py (genus 4 and genus 1, with W = wp(x + omega_3)). Tests:
  A. at real lam in S_1 and in S_3, with the eigenvectors of J (algebra only): the Gram matrix of B; which eigenvector
@@ -61,7 +62,8 @@ class Numerics:
         """W(x0), W'(x0), with W(0) = e_3, W'(0) = 0."""
         if x0 == 0:
             return E3, 0.0
-        s = solve_ivp(lambda x, v: [v[1], 6 * v[0] ** 2 - G2 / 2], (0, x0), [E3, 0.0], rtol=1e-13, atol=1e-14, method="DOP853")
+        s = solve_ivp(lambda x, v: [v[1], 6 * v[0] ** 2 - G2 / 2], (0, x0), [E3, 0.0], rtol=1e-13, atol=1e-14,
+                      method="DOP853")
         return float(s.y[0, -1]), float(s.y[1, -1])
 
     def rhs(self, x: float, v: np.ndarray, z: complex) -> np.ndarray:
@@ -133,7 +135,8 @@ def part_ab(num: Numerics) -> None:
         psi_m, chi_p = er[:, int(np.argmax(np.abs(ev)))], erc[:, int(np.argmin(np.abs(evc)))]
 
         def which(v: np.ndarray, vecs: np.ndarray = vecs) -> tuple[int, float]:
-            angles = [1 - abs(np.vdot(v, vecs[:, k])) / (np.linalg.norm(v) * np.linalg.norm(vecs[:, k])) for k in range(3)]
+            angles = [1 - abs(np.vdot(v, vecs[:, k])) / (np.linalg.norm(v) * np.linalg.norm(vecs[:, k]))
+                      for k in range(3)]
             return int(np.argmin(angles)), float(min(angles))
 
         jm, am = which(psi_m)
@@ -201,7 +204,8 @@ def spectral_density(num: Numerics, lam0: float) -> float:
     total = 0.0
     for k in keep:
         rho = mono_diag[k]
-        fh = sum(np.conj(rho**n) * np.sum(simpson * np.conj(sol[k]) * test_function(grid + n * PERIOD)) for n in range(-5, 5))
+        fh = sum(np.conj(rho**n) * np.sum(simpson * np.conj(sol[k]) * test_function(grid + n * PERIOD))
+                 for n in range(-5, 5))
         total += abs(fh) ** 2 / abs((np.conj(vecs[:, k]) @ bm @ vecs[:, k]).real)
     return total / (2 * np.pi)
 
@@ -239,7 +243,8 @@ def part_c(num: Numerics, windows: list[tuple[float, float]], copies: int, kmax:
         dens = np.array([spectral_density(num=num, lam0=float(x)) for x in lams[1:-1]])
         integrand = np.concatenate([[0.0], window(lam0=lams[1:-1], center=center, half=half) * dens, [0.0]])
         step = lams[1] - lams[0]
-        line = float(step / 3 * (integrand[0] + integrand[-1] + 4 * np.sum(integrand[1:-1:2]) + 2 * np.sum(integrand[2:-1:2])))
+        line = float(step / 3 * (integrand[0] + integrand[-1] + 4 * np.sum(integrand[1:-1:2])
+                                 + 2 * np.sum(integrand[2:-1:2])))
         etas, _ = num.eigen(lam0=center, x0=0.0)
         label = "S_3" if np.all(np.abs(etas.imag) < 1e-9) else "S_1"
         err = abs(box - line) / line

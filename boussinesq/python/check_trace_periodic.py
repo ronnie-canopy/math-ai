@@ -65,7 +65,8 @@ def simpson(f: np.ndarray, h: float) -> float:
 
 def tail(lam: np.ndarray, rest: np.ndarray, exact: list[tuple[float, float]], fitted: list[float], r1: float,
          ) -> tuple[float, list[float]]:
-    """int_{r1}^infinity of sum c lam^(-s) dlam: exact (c, s) pairs, then the powers in `fitted` fitted on [r1/10, r1]."""
+    """int_{r1}^infinity of sum c lam^(-s) dlam: exact (c, s) pairs, then the powers in `fitted` fitted on [r1/10,
+    r1]."""
     resid = rest - sum(c * lam ** (-s) for c, s in exact)
     use = lam >= r1 / 10
     coef = np.linalg.lstsq(np.stack([lam[use] ** (-s) for s in fitted], axis=1), resid[use], rcond=None)[0]

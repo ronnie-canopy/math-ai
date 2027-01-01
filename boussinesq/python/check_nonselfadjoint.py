@@ -12,7 +12,8 @@ w = zeta - <q_1>/(3 zeta) - <q_0>/(3 zeta^2) - <q_0 q_1>/(9 zeta^4) + ..., for t
 Example: q_1 = 2 + 3 cos 2 pi x + sin 4 pi x, q_0 = 0.5 + 2 cos 2 pi x + 0.7 sin 4 pi x; cov = 3.35.
  A. independent of the Floquet theory: H on a circle of 40 periods in a Fourier basis (a non-Hermitian matrix); all its
     eigenvalues lie in the strip, and those with large |Re lam| lie on the curve (ii);
- B. the Floquet multipliers: for Re lam = +-30 ... +-1e4, Im lam where the central multiplier has modulus one, against (ii):
+ B. the Floquet multipliers: for Re lam = +-30 ... +-1e4, Im lam where the central multiplier has modulus one,
+    against (ii):
     (Im lam - <q_0>) s^2 tends to -cov/3, and the remainder after the s^-2 term, times s^4, stays bounded;
  C. exact (sympy): the inversion of the series of w that gives (ii).
  D. exact (sympy, in Q(omega)): the step of the proof of (iii) that gives the series of w for real q_0. With
@@ -20,8 +21,9 @@ Example: q_1 = 2 + 3 cos 2 pi x + sin 4 pi x, q_0 = 0.5 + 2 cos 2 pi x + 0.7 sin
     permutation P = V^-1 Omega V, so by uniqueness Lambda(omega zeta) = P^-1 Lambda(zeta) P: the j-th diagonal entry of
     Lambda_k is omega^(-(j-1) k) lambda_k with lambda_k = (Lambda_k)_11 (tested for k <= 5). The lambda_k are
     differential polynomials in q_0, q_1 (q_0 complex), and modulo derivatives (Euler operator)
-    lambda_1 = -q_1/3, lambda_2 = -q_0/3, lambda_3 = 0, lambda_4 = -q_0 q_1/9, lambda_5 = (4 q_1^3 - 36 q_0^2 - 3 q_1'^2)/324;
-    for q_0 = i p, lambda_5 agrees with -<a_8>/5 of Proposition II.4.1(iv).
+    lambda_1 = -q_1/3, lambda_2 = -q_0/3, lambda_3 = 0, lambda_4 = -q_0 q_1/9,
+    lambda_5 = (4 q_1^3 - 36 q_0^2 - 3 q_1'^2)/324; for q_0 = i p,
+    lambda_5 agrees with -<a_8>/5 of Proposition II.4.1(iv).
 """
 
 import numpy as np

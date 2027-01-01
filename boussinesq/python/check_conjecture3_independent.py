@@ -1,10 +1,12 @@
-"""Independent floating-point test (Claude, 2026-12-19, review #33) of the counterexample after Paper 0R, Proposition 3.4
+"""Independent floating-point test (Claude, 2026-12-19, review #33) of the counterexample after Paper 0R,
+Proposition 3.4
 (Conjecture 3 of Bernatska and Skrypnyk, arXiv:2507.19179; first example of their Section 7).
 
 Written without check_conjecture3_certified.py: own root continuation (Newton with a nearest-root separation guard), own
-Gauss-Legendre quadrature of (w, z, 1) dz / (8z + 238 - 3w^2) along the paper's eight stems and diamonds, the paper's six
-walks and change of cycles, and an own theta sum centred at its dominant terms (a positive rescaling, which leaves the
-argument unchanged). Tests: the walks close; omega is purely imaginary; tau is symmetric with Im tau positive definite
+Gauss-Legendre quadrature of (w, z, 1) dz / (8z + 238 - 3w^2) along the paper's eight stems and diamonds,
+the paper's six walks and change of cycles, and an own theta sum centred at its dominant terms (a positive rescaling,
+which leaves the argument unchanged). Tests: the walks close; omega is purely imaginary; tau is symmetric with Im tau
+positive definite
 (a non-symplectic change of cycles gives asymmetry 1.5, so the test discriminates); tau agrees with the printed tau of
 Bernatska and Skrypnyk to 5e-6; at all fourteen circles of the paper (six for h = 0 and eight shifts h/2) the winding
 number of theta on radius 1/50 equals the printed one, and Newton finds the zero within 3e-4 of the centre.
@@ -20,19 +22,26 @@ from scipy.optimize import fsolve
 def coeffs(z):
     return [1, 0, -(8 * z + 238), -(z**4 - 192 * z**2 - 836 * z + 680)]
 
+
 def newton(w, z):
     for _ in range(30):
         f = w**3 - (8 * z + 238) * w - (z**4 - 192 * z**2 - 836 * z + 680)
         w = w - f / (3 * w**2 - (8 * z + 238))
     return w
 
+
 C = np.array([-342, -281, -266, -134, -33, 60, 488, 509]) / 32
 Z0 = 0.5 + 3j
 r = 0.125
+
+
 def loop(c):
     return [Z0, c + 2j, c + 1j * r, c - r, c - 1j * r, c + r, c + 1j * r, c + 2j, Z0]
 
+
 GL_X, GL_W = np.polynomial.legendre.leggauss(10)
+
+
 def integrate_path(pts, w):
     """continue the root w along the polygon; return integrals of (w, z, 1) dz / (8z + 238 - 3w^2) and the end root"""
     tot = np.zeros(3, complex)
@@ -54,11 +63,15 @@ def integrate_path(pts, w):
             w = wnew
     return tot, w
 
+
 roots0 = np.roots(coeffs(Z0))
 order = np.argsort(roots0.real)           # increasing Re: sheets 1, 2, 0
 sheet = {1: roots0[order[0]], 2: roots0[order[1]], 0: roots0[order[2]]}
+
+
 def which(w):
     return min(sheet, key=lambda s: abs(sheet[s] - w))
+
 
 WORDS = [(0, (0, 5)), (0, (0, 6)), (0, (1, 2)), (0, (1, 7)), (1, (3, 4)), (1, (0, 1, 0, 3))]
 cache, cyc = {}, []
@@ -87,27 +100,37 @@ TAU_PRINTED = np.array([[1.99808j, -0.5 + 0.70936j, 0.5 - 0.10241j], [-0.5 + 0.7
                         [0.5 - 0.10241j, 0.5 - 0.46696j, 0.92063j]])
 print("difference from Bernatska-Skrypnyk printed tau:", abs(tau - TAU_PRINTED).max())
 # discriminating power of the symmetry test: perturb the change matrix to a non-symplectic one
-bad = change.copy(); bad[5] = [0, 0, 1, 0, 0, 1]
-Bb = bad @ cyc; tb = np.linalg.solve(Bb[:3].T, Bb[3:].T)
+bad = change.copy()
+bad[5] = [0, 0, 1, 0, 0, 1]
+Bb = bad @ cyc
+tb = np.linalg.solve(Bb[:3].T, Bb[3:].T)
 print("asymmetry with a non-symplectic change:", abs(tb - tb.T).max())
 
 W = np.array(list(itertools.product(range(-8, 9), repeat=3)))
 IMT = np.linalg.inv(tau.imag)
+
+
 def theta(v):
     """theta(v; tau) times a positive factor (does not change the argument): sum centred at the dominant terms"""
     c = np.rint(-IMT @ v.imag).astype(int)
     N = W + c
     E = 1j * np.pi * np.einsum("ni,ij,nj->n", N, tau, N) + 2j * np.pi * N @ v
     return np.sum(np.exp(E - E.real.max()))
+
+
 def th(x, t, h):
     v = np.linalg.solve(omega, np.array([x, t, 0], complex)) + np.array(h) / 2
     return theta(v)
+
+
 def winding(x0, t0, h, rad=0.02, m=4000):
     s = np.linspace(0, 2 * np.pi, m + 1)
     vals = np.array([th(x0 + rad * np.cos(a), t0 + rad * np.sin(a), h) for a in s])
     dz = np.angle(vals[1:] / vals[:-1])
     assert abs(dz).max() < 0.5
     return dz.sum() / (2 * np.pi), abs(vals).min()
+
+
 tests = [((0, 0, 0), (s * 3.0684, s * -4.5794), -1) for s in (1, -1)] + \
         [((0, 0, 0), (s * 1.5298, s * -2.4783), -1) for s in (1, -1)] + \
         [((0, 0, 0), (s * 6.0087, s * 3.3065), -1) for s in (1, -1)] + \

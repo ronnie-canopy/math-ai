@@ -1,5 +1,10 @@
 import Mathlib
 
+/-!
+Paper X, Section 5. Dimension and parity inferences for the criterion in odd order. The rank of the Wronskian and the
+spectral arguments are on paper, see notes/odd-parity-criterion.md.
+-/
+
 namespace Boussinesq.ParityCriterion
 open Module
 

@@ -20,6 +20,7 @@ def check(r):
             assert rem.nth(0) > 0
         assert q.is_zero
     # Independent sector integral. u,v are exponentials of the negative gaps.
+
     def B(t):
         return sum((-1)**(j+1)*sp.Rational(comb(2*r, r+j), comb(2*r, r))*t**j
                    for j in range(1, r+1))

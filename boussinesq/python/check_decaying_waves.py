@@ -1,13 +1,14 @@
 """Part IV, Theorem 5.3: distorted waves, L^p bounds and time decay for coefficients that decay at infinity.
 
-The bounded solution is phi = -conj(psi chi_x - psi_x chi)/(sqrt(3)|k| D), with psi, chi the solutions that decay at the two ends.
-Both come from initial value problems, so alpha = exp(-ikx) phi is computed without a boundary value problem.
+The bounded solution is phi = -conj(psi chi_x - psi_x chi)/(sqrt(3)|k| D), with psi,
+chi the solutions that decay at the two ends. Both come from initial value problems,
+so alpha = exp(-ikx) phi is computed without a boundary value problem.
 A. alpha -> 1 at the left end and -> conj(D)/D at the right end, |alpha| bounded.
 B. Variation of alpha(x, .) over 2^-8 <= |k| <= 2^5 for |x| <= 300: bounded in x, with and without a resonance at zero.
 C. No resonance: |phi| <= C min(1, |k|(1 + |x|)). Resonance: phi(x, 0) is a nonzero bounded solution.
 D. Coefficients of order x^-2 with an eigenvalue at k = -2/sqrt(3): D vanishes there, alpha stays smooth.
-E. Local decay without resonance: t |K_t(x, y)|/((1 + |x|)(1 + |y|)) bounded; with a resonance t^(1/3)|K_t(0, 0)| tends to a constant.
-Not tested: the L^p norms, and suprema over all x, y."""
+E. Local decay without resonance: t |K_t(x, y)|/((1 + |x|)(1 + |y|)) bounded;
+with a resonance t^(1/3)|K_t(0, 0)| tends to a constant. Not tested: the L^p norms, and suprema over all x, y."""
 import numpy as np
 from check_moment_delay import slow
 from check_resonant_moments import model
@@ -51,7 +52,8 @@ def wave(job):
     a = scaled(PAIRS[kind], z, -length, XS)
     b = scaled(PAIRS[kind], -np.conj(z), length, XS[::-1])[:, ::-1]
     form = a[2]*b[0].conj()-a[1]*b[1].conj()+a[0]*b[2].conj()
-    if r > .05:                                     # constancy of the form is lost to rounding far from both ends for large r|x|
+    # constancy of the form is lost to rounding far from both ends for large r|x|
+    if r > .05:
         assert np.ptp(abs(form[4:9])) < 1e-6*r*r
     d = form[6]/(3*z*z)
     return np.r_[d, -np.conj(a[0]*b[1]-a[1]*b[0])/(np.sqrt(3)*r)/d]
@@ -105,7 +107,8 @@ def main():
     loc = ts**(4/3)*abs(spectrum(0, ks, alpha[0], ts, 6, 7))
     res = ts**(1/3)*abs(spectrum(1, ks, alpha[1], ts, 6, 6))
     print('E. t |K_t|/((1+|x|)(1+|y|)), sup for |x|, |y| <= 30:', *(f'{v:.4f}' for v in best))
-    print('   t^(4/3) |K_t(0, 0.7)|:', *(f'{v:.4f}' for v in loc), '  resonance, t^(1/3) |K_t(0, 0)|:', *(f'{v:.4f}' for v in res))
+    print('   t^(4/3) |K_t(0, 0.7)|:', *(f'{v:.4f}' for v in loc), '  resonance, t^(1/3) |K_t(0, 0)|:',
+          *(f'{v:.4f}' for v in res))
     assert best.max() < 3*best[0] and abs(res[-1]/res[-2]-1) < .1
     print('PASS')
 

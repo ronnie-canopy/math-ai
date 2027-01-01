@@ -48,7 +48,8 @@ def second_cell(a: float, end: float = 1.0) -> np.ndarray:
         y11, y12 = m[0]
         return np.concatenate([dm.ravel(), [y11 ** (4 - k) * y12 ** k for k in range(5)]])
 
-    sol = solve_ivp(rhs, (0, end), np.r_[1, 0, 0, 1, np.zeros(5)], method="DOP853", rtol=1e-13, atol=1e-15, max_step=0.02)
+    sol = solve_ivp(rhs, (0, end), np.r_[1, 0, 0, 1, np.zeros(5)], method="DOP853", rtol=1e-13, atol=1e-15,
+                    max_step=0.02)
     v = sol.y[:, -1]
     return np.r_[v[:4], [comb(4, k) * v[4 + k] for k in range(5)]]
 
@@ -186,7 +187,8 @@ def test_constant(cheb: list[np.ndarray]) -> None:
     for _ in range(10):
         left, right = rng.uniform(-1, 1, (2, 20000, L))
         delta, n, u_plus, cell0 = second_order(cheb, left, right)[:4]
-        y_half = np.einsum("sij,sj->si", evaluate(half, right[:, 0])[:, :4].reshape(-1, 2, 2), u_plus)[:, 0] / u_plus[:, 0]
+        y_half = np.einsum("sij,sj->si", evaluate(half, right[:, 0])[:, :4].reshape(-1, 2, 2),
+                           u_plus)[:, 0] / u_plus[:, 0]
         deltas.append(delta), ns.append(n), mids.append(y_half ** 4), cell0s.append(cell0)
     delta, n, mid, cell0 = map(np.concatenate, (deltas, ns, mids, cell0s))
     eps = 0.025

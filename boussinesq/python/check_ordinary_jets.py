@@ -74,6 +74,7 @@ def main():
         poly = left.subs(t, sign)
         all_z = roots((poly*poly.conjugate()).expand(), lam)
         terms = sp.Poly(poly, lam).all_coeffs()
+
         def belongs(z, terms=terms):
             value = 0
             for coef in terms:

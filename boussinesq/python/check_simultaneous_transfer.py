@@ -14,6 +14,7 @@ from scipy.linalg import expm
 def exact():
     r, t, z, a, b, c = sp.symbols('r t z a b c', nonzero=True)
     # Free flight at E has diagonal 1+O(t²), upper t+O(t³), lower O(t).
+
     def lens(x):
         return sp.Matrix([[1, 0], [x, 1]])
 

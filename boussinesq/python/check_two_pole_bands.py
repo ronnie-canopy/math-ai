@@ -1,11 +1,14 @@
 """The spectrum of multiplicity three for two poles, Proposition II.4.6 (Part II, prop:twopole).
 
-A  Exact: elimination of w, the discriminant, and for case (b) the coefficients, the value of B at h = -gamma^3, the discriminant
-   of Delta, and the zeros at g = 4, h = 1/2.
-B  The dictionary with Smirnov (Mat. Sb. 190 (1999), no. 5, Section 5): his (4.1') and (5.4), and the linear relation of Brezhnev.
+A  Exact: elimination of w, the discriminant, and for case (b) the coefficients, the value of B at h = -gamma^3,
+   the discriminant of Delta, and the zeros at g = 4, h = 1/2.
+B  The dictionary with Smirnov (Mat. Sb. 190 (1999), no. 5, Section 5): his (4.1') and (5.4),
+and the linear relation of Brezhnev.
 C  Signs of Delta against the statement on a grid of (kappa, tau) in both cases.
-D  The numbers in the text for tau = 1.1 i, and inf spec(-d^2 + u + v) for imaginary s, by a Fourier matrix at quasi-momentum
-   zero.  Every kappa below min(inf spec, wp(2s)) has no band by Proposition II.4.2, so this number must be at most -kappa_0.
+D  The numbers in the text for tau = 1.1 i, and inf spec(-d^2 + u + v) for imaginary s,
+   by a Fourier matrix at quasi-momentum
+   zero.  Every kappa below min(inf spec, wp(2s)) has no band by Proposition II.4.2,
+   so this number must be at most -kappa_0.
 The multipliers themselves are tested from the differential equation in check_elliptic_weight.py, parts F and G.
 """
 import numpy as np
@@ -19,7 +22,8 @@ def cubic(v):
 
 
 DELTA = (-1728 * T ** 3 + 6912 * (3 * K ** 3 + G2 * K + 2 * G3) * T ** 2 + 1024 * (3 * K ** 2 - G2) ** 3 * cubic(K)
-         - 256 * (G2 ** 3 - 18 * G2 ** 2 * K ** 2 + 108 * G2 * G3 * K - 27 * G2 * K ** 4 + 108 * G3 ** 2 - 540 * G3 * K ** 3
+         - 256 * (G2 ** 3 - 18 * G2 ** 2 * K ** 2 + 108 * G2 * G3 * K - 27 * G2 * K ** 4 + 108 * G3 ** 2
+                  - 540 * G3 * K ** 3
                   + 324 * K ** 6) * T)
 
 
@@ -32,7 +36,8 @@ def exact():
     ok &= sp.expand(scaled.as_expr() - (-1728 * T ** 3 + 6912 * (2 * H - 3 - G) * T ** 2 - 256 * b * T
                                         + 1024 * (3 - G) ** 3 * (G - 4 - H))) == 0
     c = sp.Symbol("c")
-    ok &= sp.expand(b.subs({H: -c ** 3, G: 3 * c ** 2}) - 27 * (1 - c) ** 2 * (2 + c) * (6 + 9 * c + 12 * c ** 2 + 5 * c ** 3)) == 0
+    ok &= sp.expand(b.subs({H: -c ** 3, G: 3 * c ** 2})
+                    - 27 * (1 - c) ** 2 * (2 + c) * (6 + 9 * c + 12 * c ** 2 + 5 * c ** 3)) == 0
     ratio = sp.cancel(sp.discriminant(scaled) / ((G ** 3 - 27 * H ** 2) * (243 - 54 * G - G ** 2 + 72 * H) ** 3))
     ok &= ratio.is_number and ratio > 0
     ok &= sp.expand((243 - 54 * G - G ** 2 + 72 * H).subs(H, G - 4) - (G - 3) * (15 - G)) == 0
@@ -91,7 +96,8 @@ def numbers():
         ok &= len(found) == len(values) and all(abs(a - b) < 6e-3 for a, b in zip(found, values, strict=True))
 
     def wp(z):
-        return -eta + (np.pi / np.sin(np.pi * z)) ** 2 - 8 * np.pi ** 2 * (ks * la * np.cos(2 * np.pi * np.multiply.outer(z, ks))).sum(-1)
+        return -eta + (np.pi / np.sin(np.pi * z)) ** 2 - 8 * np.pi ** 2 * (
+            ks * la * np.cos(2 * np.pi * np.multiply.outer(z, ks))).sum(-1)
 
     bottoms = {}
     for s in (0.1, 0.2, 0.25, 0.275):

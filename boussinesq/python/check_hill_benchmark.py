@@ -7,7 +7,8 @@ answers are classical:
  1. Lame, n = 1, V = 2 wp(x + omega_3): G(x, x, E)^2 = -(E + wp(x + omega_3))^2 / (4 (E + e1)(E + e2)(E + e3))
     (the finite-gap formula G = (E - mu(x)) / (2 sqrt R(E)), Dirichlet point mu(x) = -wp(x + omega_3));
  2. xi(E, x) = arg G(x, x, E + i0) / pi equals 1/2 on the bands and 0 or 1 in the gaps, jumping at mu(x)
-    (Gesztesy and Simon, "The xi function", Acta Math. 176 (1996)); the n = 2 counterpart of Proposition 5.2(iii) of paper 2;
+    (Gesztesy and Simon, "The xi function", Acta Math. 176 (1996));
+    the n = 2 counterpart of Proposition 5.2(iii) of paper 2;
  3. the trace formula of Gesztesy and Simon, V(x) = E_0 + int_{E_0}^inf (1 - 2 xi(E, x)) dE, for the Mathieu
     potential V = 3 cos 2 pi x (not finite-gap), with xi computed by the projector method.
 """
@@ -98,10 +99,13 @@ def mathieu(x):
 print("3. Mathieu V = 3 cos 2 pi x: V(x) = E_0 + int (1 - 2 xi) dE, xi from the projector method")
 # band edges, independently of the monodromy: periodic and antiperiodic eigenvalues from Hill's Fourier matrix
 # (basis e^{i pi j x}, j even for periodic, odd for antiperiodic; diagonal (pi j)^2, off-diagonal A/2)
+
+
 def fourier_eigs(parity, size=401):
     js = np.arange(-size, size + 1)
     js = js[js % 2 == parity]
-    mat = np.diag((np.pi * js) ** 2) + np.diag(np.full(len(js) - 1, A / 2), 1) + np.diag(np.full(len(js) - 1, A / 2), -1)
+    mat = np.diag((np.pi * js) ** 2) + np.diag(np.full(len(js) - 1, A / 2),
+                                               1) + np.diag(np.full(len(js) - 1, A / 2), -1)
     return np.linalg.eigvalsh(mat)
 
 

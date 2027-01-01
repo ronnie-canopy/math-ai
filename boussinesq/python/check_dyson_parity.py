@@ -18,12 +18,12 @@ def check_law(d, q):
     mass = variance = drift = 0
     for r in (d+1, d+2):
         words = list(product((0, 1), repeat=r))
-        weights = [(q if sum(w)%2 else 1-q)/2**(r-1) for w in words]
+        weights = [(q if sum(w) % 2 else 1-q)/2**(r-1) for w in words]
         for sites in combinations(range(r), d):
             marginal = defaultdict(F)
             for word, weight in zip(words, weights, strict=True):
                 marginal[tuple(word[i] for i in sites)] += weight
-            assert len(marginal) == 2**d and set(marginal.values()) == {F(1,2**d)}
+            assert len(marginal) == 2**d and set(marginal.values()) == {F(1, 2**d)}
         for word, weight in zip(words, weights, strict=True):
             flow = weight/(2*mean)
             # Potential at the start of each tail edge, computed backwards.
@@ -65,7 +65,7 @@ def smooth():
 
 def main():
     for d in range(1, 6):
-        for q in (F(1), F(1,2), F(1,7), F(4,5)):
+        for q in (F(1), F(1, 2), F(1, 7), F(4, 5)):
             check_law(d, q)
     smooth()
     print("ALL PASS")

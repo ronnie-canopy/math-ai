@@ -39,7 +39,7 @@ def recursive(jet, gram):
         a = gram[1:, 0]/tau
         da = (-jet[1:, 0]*f.conjugate()+a*abs(f)**2)/tau
         dda = (-jet[1:, 1]*f.conjugate()-jet[1:, 0]*d.conjugate()
-               +2*da*abs(f)**2 + 2*a*(d*f.conjugate()).real)/tau
+               + 2*da*abs(f)**2 + 2*a*(d*f.conjugate()).real)/tau
         new = jet[1:]-a[:, None]*jet[0]
         new[:, 1] -= da*f
         new[:, 2] -= 2*da*d + dda*f

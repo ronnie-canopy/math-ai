@@ -17,7 +17,7 @@ def family():
     g, h = sp.Rational(124, 25), sp.Rational(24, 25)
     v = c-a*lam**2-t*lam
     p = sp.Poly(v**3-(44*g*lam**2+3136*g*h)*lam**2*v
-                +lam**8+208*h*lam**6+(3136*g**3+12544*h**2)*lam**4, lam)
+                + lam**8+208*h*lam**6+(3136*g**3+12544*h**2)*lam**4, lam)
     assert p.LC() == 1 and p.nth(0) == c**3
     q = sp.Poly(sum(p.nth(2*i).subs(t, 0)*u**i for i in range(5)), u)
     assert q.as_expr().subs(u, lam**2).expand() == p.as_expr().subs(t, 0).expand()

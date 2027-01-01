@@ -1,20 +1,23 @@
-"""Certified: the even coefficients of part H of check_scattering.py have an eigenvalue (discussion after Proposition IV.2.2).
+"""Certified: the even coefficients of part H of check_scattering.py have an eigenvalue (discussion after Proposition
+IV.2.2).
 
-q_1 = s beta(x/a), p = 2 beta(x/a), a = 3/2, beta(t) = exp(1 - 1/(1 - t^2)) for |t| < 1 and 0 otherwise. For even coefficients
-D(lam) = 0 if and only if r = Re psi_x(0)/psi(0) = 0 and w = Im psi_xx(0)/psi(0) = 0 (where psi(0) != 0), with psi = e^(zeta x) for
-x <= -a. The script proves, by the Krawczyk test in ball arithmetic (python-flint, arb), that F(lam, s) = (r, w) has exactly one
-zero in a small box around (-19.5957892927, 36.0844744518), and that psi(0) != 0 on the box.
+q_1 = s beta(x/a), p = 2 beta(x/a), a = 3/2, beta(t) = exp(1 - 1/(1 - t^2)) for |t| < 1 and 0 otherwise.
+For even coefficients D(lam) = 0 if and only if r = Re psi_x(0)/psi(0) = 0 and w = Im psi_xx(0)/psi(0) = 0 (where psi(0)
+!= 0), with psi = e^(zeta x) for x <= -a. The script proves, by the Krawczyk test in ball arithmetic (python-flint,
+arb), that F(lam, s) = (r, w) has exactly one zero in a small box around (-19.5957892927,
+36.0844744518), and that psi(0) != 0 on the box.
 
 The differential equation is solved rigorously in the jets v = (u, u_x, u_xx + q_1 u/2) of Part IV, (eq:canonical):
     v' = M v,  M = [[0, 1, 0], [-q_1/2, 0, 1], [-i(lam + p), -q_1/2, 0]],
-together with the derivatives of v in lam and s (9 components), with the start v(-a) = (1, zeta, zeta^2) (the factor e^(-zeta a)
-does not change the ratios).
-  * On [-a, -a + delta] the coefficients are below beta(-1 + delta/a) (about 1e-21): the solution is the free one there up to a
-    Gronwall bound.
-  * On [-a + delta, 0]: Taylor steps. On the strip |Re t| < 1, Re 1/(1 - t^2) = (Re 1/(1+t) + Re 1/(1-t))/2 > 0, so |beta| <= e.
-    On a disc of radius R in the strip every entry of M is bounded, the rows of the 9 x 9 matrix add up to at most K, and Cauchy's
-    estimate gives ||M_j|| <= K R^-j (maximum norm). Then the Taylor coefficients y_k of the solution satisfy
-    ||y_k|| <= ||y_0|| binom(KR + k - 1, k) R^-k (majorant u' = K u / (1 - t/R)), which bounds the tail after N terms at h < R.
+together with the derivatives of v in lam and s (9 components),
+with the start v(-a) = (1, zeta, zeta^2) (the factor e^(-zeta a) does not change the ratios).
+  * On [-a, -a + delta] the coefficients are below beta(-1 + delta/a) (about 1e-21):
+    the solution is the free one there up to a Gronwall bound.
+  * On [-a + delta, 0]: Taylor steps. On the strip |Re t| < 1, Re 1/(1 - t^2) = (Re 1/(1+t) + Re 1/(1-t))/2 > 0,
+    so |beta| <= e. On a disc of radius R in the strip every entry of M is bounded,
+    the rows of the 9 x 9 matrix add up to at most K, and Cauchy's estimate gives ||M_j|| <= K R^-j (maximum norm).
+    Then the Taylor coefficients y_k of the solution satisfy ||y_k|| <= ||y_0|| binom(KR + k - 1, k) R^-k (majorant u' =
+    K u / (1 - t/R)), which bounds the tail after N terms at h < R.
 """
 
 from math import comb

@@ -91,6 +91,7 @@ def main():
             T = free(length)@jump(rng.random()+1j*rng.normal(), rng.normal()*8)@T
         count += test(T)
     assert count > 100
+
     def zero(x):
         return 0.0
 

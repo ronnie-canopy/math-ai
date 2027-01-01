@@ -116,7 +116,7 @@ def packet(width, a, b, sign, dx=0.125, dt=0.125, radius=32):
     for _ in range(round(width/dt)):
         final = 2*step.solve(final)-final
     assert abs(np.sum(final**2)-1) < 1e-8
-    assert np.sum(final[abs(x)>0.9*radius*width]**2) < 1e-7
+    assert np.sum(final[abs(x) > 0.9*radius*width]**2) < 1e-7
     velocity = np.sum(x*(final**2-initial**2))/(sign*width)
     model = u*np.exp(-0.5*(x/width-sign*speed)**2)
     model /= np.linalg.norm(model)

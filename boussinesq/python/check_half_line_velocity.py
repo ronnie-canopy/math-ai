@@ -3,14 +3,16 @@
 A. Algebra of the strong right-limit lemma, at random points of the upper half-plane:
    the trace against the limit matrix is 1, the ratio of Poisson kernels in the disc coordinate centred at p, and
    three boundary points with ratio near 1 force z near 0.
-B. X(t)f/t against v(J)f, v = sqrt(4 - E^2), for a = 1 and potentials that tend to zero slower than any scattering theory
-   allows, and for a control, b(n) = 0.5 cos(2 log(1 + n)), whose right limits are constants with different densities of
-   states. The theorem does not apply to the control and the error must not tend to zero. The whole script takes about 15 seconds.
+B. X(t)f/t against v(J)f, v = sqrt(4 - E^2), for a = 1 and potentials that tend to zero slower than any scattering
+   theory allows, and for a control, b(n) = 0.5 cos(2 log(1 + n)),
+   whose right limits are constants with different densities of states.
+   The theorem does not apply to the control and the error must not tend to zero.
+   The whole script takes about 15 seconds.
 C. The lemma itself: boundary values of the right Weyl function at site x against those of the free matrix, for
    b(n) = n^(-1/4) sin(sqrt n), by backward recursion from site 300000. The measure of energies with a large difference
    must fall from decade to decade. The control has right limits that vary, so its difference must not fall.
-D. Two-sided matrices with a bump and slowly decaying, different tails: |X(t)|f/t against sqrt(4 - J^2) f, for both signs
-   of t, although part of the state is reflected and X(t)f/t has different limits for the two signs.
+D. Two-sided matrices with a bump and slowly decaying, different tails: |X(t)|f/t against sqrt(4 - J^2) f,
+   for both signs of t, although part of the state is reflected and X(t)f/t has different limits for the two signs.
 E. The general law: X(t)f/t - q_t(J)f -> 0, where t q_t(E) is the site at which the sum of |phi(n, E)|^2 reaches t and
    phi is the wave of J. It needs no right limits with a common density of states, so it must hold for the control too.
    In the last case the local gap moves, and the window avoids it.
@@ -19,7 +21,8 @@ F. Lebesgue measure on [0, 2] with many tiny pieces on [-2, 0]: near energy 1 th
    The means of p_i^2 w over i < n tend to the density of states of [-2, 2] and then to that of [0, 2].
 G. Two sides with different potentials, neither with a limiting speed, and a bump: X(t)f/t against the clocks of the two
    ends. The outgoing parts are read off from the evolution at a late time. The control exchanges the two clocks.
-The times are finite. For b = 0.8 / log(n + 3) the error can only fall like 1/log t, so B tests the trend, not the limit.
+The times are finite. For b = 0.8 / log(n + 3) the error can only fall like 1/log t, so B tests the trend,
+not the limit.
 """
 
 import numpy as np
@@ -114,7 +117,7 @@ def two_sided(b: np.ndarray, half: int) -> tuple[float, float, float]:
     x = np.arange(-half, half + 1)
     energy, vec = eigh_tridiagonal(b, np.ones(2 * half))
     g = np.zeros(2 * half + 1)
-    g[half - 3 : half + 3] = [1, 0.5, -0.7, 0.3, 0.2, -0.4]
+    g[half - 3: half + 3] = [1, 0.5, -0.7, 0.3, 0.2, -0.4]
     window = np.where(abs(energy) < 1.3, np.exp(-1 / np.maximum(1 - (energy / 1.3) ** 2, 1e-12)), 0.0)
     c = window * (vec.T @ g)
     c /= np.linalg.norm(c)
@@ -137,7 +140,7 @@ def part_d() -> None:
     half = 1500
     x = np.arange(-half, half + 1)
     b = np.where(x > 0, (abs(x) + 1.0) ** -0.25 * np.sin(np.sqrt(abs(x) + 1.0)), -0.3 * (abs(x) + 1.0) ** -0.3)
-    b[half - 2 : half + 3] += np.array([0.9, -1.1, 0.7, 1.3, -0.8])
+    b[half - 2: half + 3] += np.array([0.9, -1.1, 0.7, 1.3, -0.8])
     for name, pot in (("bump and slow tails", b), ("free", 0.0 * b)):
         print(f"D. {name}")
         err, gap, right = two_sided(pot, half)
@@ -253,11 +256,11 @@ def part_g() -> None:
         return 0.4 * np.sin(1.5 * np.log(2.0 + n))
 
     b = np.where(x > 0, right(abs(x)), left(abs(x)))
-    b[half - 1 : half + 2] = [0.9, -0.6, 0.7]
+    b[half - 1: half + 2] = [0.9, -0.6, 0.7]
     energy, vec = eigh_tridiagonal(b, np.ones(2 * half))
     window = np.where(abs(energy) < 1.2, np.exp(-1 / np.maximum(1 - (energy / 1.2) ** 2, 1e-12)), 0.0)
     g = np.zeros(x.size)
-    g[half - 2 : half + 4] = [1, 0.5, -0.7, 0.3, 0.2, -0.4]
+    g[half - 2: half + 4] = [1, 0.5, -0.7, 0.3, 0.2, -0.4]
     c = window * (vec.T @ g)
     c /= np.linalg.norm(c)
     grid = np.linspace(-1.2, 1.2, 3001)

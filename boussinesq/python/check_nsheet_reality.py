@@ -1,14 +1,16 @@
 """Checks for Section 4 of notes/bernatska-skrypnyk-comment.tex (curves with n sheets).
 
 A. (n = 2, a published special case) The genus-two curve y^2 = (z+2)(z+1) z (z-1.5)(z-3) has all branch points real, so
-   g + 1 = 3 real components. With a-cycles around the ovals over [e1, e2] and [e3, e4] and b-cycles whose double arcs cross
-   the gaps, the periods of dz/y, z dz/y are real on a and imaginary on b, and tau = omega^-1 omega' is purely imaginary,
-   symmetric, with positive definite imaginary part (Bernatska, J. Geom. Phys. 206 (2024), Proposition 1).
+   g + 1 = 3 real components. With a-cycles around the ovals over [e1, e2] and [e3,
+   e4] and b-cycles whose double arcs cross the gaps, the periods of dz/y, z dz/y are real on a and imaginary on b,
+   and tau = omega^-1 omega' is purely imaginary, symmetric,
+   with positive definite imaginary part (Bernatska, J. Geom. Phys. 206 (2024), Proposition 1).
    Of the four translates v + tau m/2, v in R^2, m in {0,1}^2, exactly one (m = 0) is free of zeros of theta: m = 0 by
    Poisson positivity (min over a grid), m != 0 by a sign change of the real function F_m (Lemma below). This is the
    count of Bernatska's Proposition 2 and the statement of Theorem 2 of the comment for n = 2.
-B. (any g, the lemma) For tau = iY and m != 0 in {0,1}^g, theta(v + tau m/2) = exp(-pi i m.v) exp(c) F_m(v) with F_m real
-   and F_m(v + e_k) = (-1)^(m_k) F_m(v), so F_m has zeros on R^g. Tested for random Y in g = 2, 3, 4: the phase-removed
+B. (any g, the lemma) For tau = iY and m != 0 in {0,1}^g,
+   theta(v + tau m/2) = exp(-pi i m.v) exp(c) F_m(v) with F_m real and F_m(v + e_k) = (-1)^(m_k) F_m(v),
+   so F_m has zeros on R^g. Tested for random Y in g = 2, 3, 4: the phase-removed
    values are real to 1e-12, the antiperiodicity holds, and F_m(0) and F_m(e_k) have opposite signs for m_k odd.
 C. Check Proposition 5 on imaginary arguments. Compare the elliptic sum with mpmath's Jacobi theta and the
    genus-two sum with its Poisson dual at small imaginary arguments (relative tolerance 1e-10). These finite
@@ -36,8 +38,8 @@ def periods_genus2(e: list[float]) -> tuple[np.ndarray, np.ndarray]:
 
     e1, e2, e3, e4, e5 = e
     omega = np.array([[float(2 * integral(e1, e2, k)), float(2 * integral(e3, e4, k))] for k in (0, 1)])
-    # On the gaps p < 0, so dz/y is imaginary there. The b-cycles are doubled arcs across the gaps (e2, e3) and (e4, e5);
-    # orientations are fixed by requiring a symmetric tau with positive imaginary part, which singles out
+    # On the gaps p < 0, so dz/y is imaginary there. The b-cycles are doubled arcs across the gaps (e2, e3) and (e4,
+    # e5); orientations are fixed by requiring a symmetric tau with positive imaginary part, which singles out
     # b_1 = gap(e2, e3) - gap(e4, e5), b_2 = gap(e4, e5) among integer combinations with coefficients in [-2, 2].
     g45 = [float(2 * integral(e4, e5, k)) for k in (0, 1)]
     g23 = [float(2 * integral(e2, e3, k)) for k in (0, 1)]

@@ -4,12 +4,13 @@ H = i L_{m+1} from (VII.6), S = -d^2 - Q, Q = -kappa^2 on unit cells, kappa inde
 Claim: nu((-h,h))/(2h) -> E G(0)^m/(2 pi (r!)^2), G the zero energy Green diagonal of S, r = m/2. Then
 Im E G_H(0,0,ih) -> E G(0)^m/(2 (r!)^2).
 
-Left side: jets U_j = L_j u satisfy U_j' = U_{j+1} - j(m-j+1) Q U_{j-1}, U_m' = h u - m Q U_{m-1} at lambda = ih, a real system
-without derivatives of Q. The solutions that vanish at -infinity and the annihilator of those that vanish at +infinity come from
-QR iteration. Right side: the two Riccati solutions of S y = 0. Same sample for both sides, so the ratio has little noise.
-No formula is shared by the two sides.
+Left side: jets U_j = L_j u satisfy U_j' = U_{j+1} - j(m-j+1) Q U_{j-1}, U_m' = h u - m Q U_{m-1} at lambda = ih,
+a real system without derivatives of Q. The solutions that vanish at -infinity and the annihilator of those that vanish
+at +infinity come from QR iteration. Right side: the two Riccati solutions of S y = 0. Same sample for both sides,
+so the ratio has little noise. No formula is shared by the two sides.
 
-Also E 1/G = 2 gamma_S (gamma_S from the growth of transfers), and the bound E G^m (2 gamma_S)^m >= 1 of Theorem XII.7.1.
+Also E 1/G = 2 gamma_S (gamma_S from the growth of transfers),
+and the bound E G^m (2 gamma_S)^m >= 1 of Theorem XII.7.1.
 Critical S (Q = -f' - f^2, f = +-1 alternating with random lengths, gamma_S = 0): kappa E G_kappa -> 0 for S + kappa.
 """
 from itertools import pairwise
@@ -127,7 +128,8 @@ def main():
         ratio = [third(m, h, idx)/right for h in hs]
         good = abs(ratio[-1]-1) < 0.02
         ok &= good
-        print(f'order {m+1}: E G^m/(2 (r!)^2) = {right:.6f}, ratio at h = 1e-1..1e-4:', ' '.join(f'{x:.4f}' for x in ratio),
+        print(f'order {m+1}: E G^m/(2 (r!)^2) = {right:.6f}, ratio at h = 1e-1..1e-4:',
+              ' '.join(f'{x:.4f}' for x in ratio),
               ' differences', ' '.join(f'{abs(y-x):.1e}' for x, y in pairwise(ratio)), 'ok' if good else 'FAIL')
     gam, inv = exponent(idx[:, :BURN]), second(-1, idx)
     good = abs(inv/(2*gam)-1) < 0.01

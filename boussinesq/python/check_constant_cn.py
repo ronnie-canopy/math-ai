@@ -4,14 +4,16 @@ With M <= 1 (scaling), T = |lam|^(2/n): the perturbation in the coordinates w = 
     delta = (sum_{m=1}^{n-1} T^-m)^(1/2)       (V / sqrt(n) is unitary; only the last row of D^-1 A D is not zero),
 and the shift by mu = (1/2) sin(pi/n) |lam|^(1/n) leaves the gap gamma = mu. So:
     C_n = T_n^(n/2), T_n the positive root of sum_{m=1}^{n-1} T^-m = (1/4) sin^2(pi/n) T        (delta < gamma),
-The same threshold guarantees no zeros for n >= 7, and 9/8 of it for n = 5 (n = 3: Theorem I.4.9). For comparison the former bound was
+The same threshold guarantees no zeros for n >= 7, and 9/8 of it for n = 5 (n = 3: Theorem I.4.9).
+    For comparison the former bound was
     Z_n = the same with sin(pi/n) f, f = rho0 / (1 + rho0^2), rho0 = 1 / (1 + 2 sqrt(k))    (phi has no zeros).
 For n = 3 they are 4.4440 and 23.293. Theorem I.4.9 excludes zeros from 1 + 2/(3 sqrt 3).
 
 A. The roots, certified in ball arithmetic (the polynomial changes sign between the rounded values), for n = 3 ... 11.
 B. The norm identity ||V^-1 D^-1 A D V|| = |last row of D^-1 A D| for random data, n = 5, 7.
-C. Periodic operators of order 5 and 7 (check_odd_order.symmetric_operator), with M computed on a grid: at lam = +-C_n M^n,
-   k multipliers outside the unit circle, one on it, k inside, and sign B(phi, phi) = (-1)^k; at both thresholds sample |phi| on a period.
+C. Periodic operators of order 5 and 7 (check_odd_order.symmetric_operator), with M computed on a grid:
+   at lam = +-C_n M^n, k multipliers outside the unit circle, one on it, k inside, and sign B(phi, phi) = (-1)^k;
+   at both thresholds sample |phi| on a period.
 D. Weighted component bounds that exclude zeros: order five from (9/8) C_5 M^5, orders seven and up from C_n M^n.
    An earlier exact quadratic form for order five on all of |lam| > C_5 M^5 is kept as an independent test.
 E. Cauchy averages of the continued diagonal for orders five and seven. Sort by
@@ -47,7 +49,8 @@ def constants(n: int) -> tuple[float, float]:
             fac_mp = r0 / (1 + r0**2)
             r0a = 1 / (1 + 2 * arb(k).sqrt())
             fac = r0a / (1 + r0a**2)
-        root = mp.findroot(lambda t, fac_mp=fac_mp: sum(t ** (-m) for m in range(1, n)) - (fac_mp * mp.sin(mp.pi / n) / 2) ** 2 * t, 10)
+        root = mp.findroot(lambda t, fac_mp=fac_mp: sum(t ** (-m) for m in range(1, n))
+                           - (fac_mp * mp.sin(mp.pi / n) / 2) ** 2 * t, 10)
         val = root ** (mp.mpf(n) / 2)
         up = float(mp.nstr(val * (1 + mp.mpf("1e-6")), 8))  # rounded up
         lo = float(mp.nstr(val * (1 - mp.mpf("1e-6")), 8))
@@ -145,7 +148,8 @@ def part_d() -> None:
         print(f"D. n=5, sign {sign:+}, leading minors {minors}")
         assert minors == [q(27, 5), q(74528, 625), q(3836, 3125), q(9604, 46875), q(76839, 390625)]
     assert 4 * sum(1 / (a[j, j] + a[j + 3, j + 3]) for j in range(2)) < 1
-    # Order five, sigma = 1/2: d = 2, 1 + sqrt 5 > 3.236, each twice; theta^2 = (8/9)^(4/5), compared after a fifth power.
+    # Order five, sigma = 1/2: d = 2, 1 + sqrt 5 > 3.236, each twice; theta^2 = (8/9)^(4/5),
+    # compared after a fifth power.
     assert 1 + sp.sqrt(5) > q(3236, 1000)
     b5 = [1 / (q(2) - q(1, 2)), 1 / (q(3236, 1000) - q(1, 2))] * 2
     total5 = sum(t**2 for t in b5) + max(q(2), sum(b5))**2

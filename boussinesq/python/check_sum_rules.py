@@ -4,7 +4,8 @@ For n >= 1 let w_n(t) = zeta_+(t)^n / t, with zeta_+(t) = |t|^(1/3) exp(-i pi sg
     Gamma_n(R) = 6 i sum_{1 <= m < n} A_(m+3) sin(pi (n - m) / 6) / (m (n - m)) R^((n - m) / 3).
 Statement (i):  int_{-R}^{R} w_n(t) log D(t + i0) dt - Gamma_n(R) -> i pi A_(n+3) / n, and A_(3j+3) = 0.
 Statement (ii): for j >= 1, with the time delay tau = -2 pi xi_K' and the eigenvalues lam_i,
-    sum_i lam_i^j = lim [ -(1/2pi) int_{-R}^{R} t^j tau dt - R^j xi_K(R) + (-R)^j xi_K(-R) + (j/pi) Im(i^j Gamma_(3j)(R)) ].
+    sum_i lam_i^j = lim [ -(1/2pi) int_{-R}^{R} t^j tau dt - R^j xi_K(R) + (-R)^j xi_K(-R) + (j/pi) Im(i^j
+    Gamma_(3j)(R)) ].
 
 A. The decaying soliton of Proposition V.2.4 (kappa = 1, c = p_inf = 0), D = (K - conj k1)/(K - k1), K = -i zeta_+,
    with A_(m+3) = -2 i^(m+1) Im(k1^m), in 20-digit mpmath: (i) for n = 1..7, with all terms of the series subtracted;
@@ -15,12 +16,13 @@ B. The pair of bumps of check_scattering.py (support [-1.5, 1.5], no eigenvalue)
    alone, Gauss panels in k = lam^(1/3) up to |k| = 40 (R = 64000), refined geometrically towards k = 0 (log D has a
    logarithmic singularity there): (i) for n = 1..5 with A_4, A_5, A_7, A_8 from the integrals of q_1, p, q_1 p,
    q_1^3, p^2, q_1'^2. The error is the first unknown term, O(R^((n - 7)/3)).
-C. Statement (ii) with an embedded eigenvalue and compact support: the coefficients of Proposition 2.3 with an eigenvalue
-   at lam_0 = -8 (check_embedded.Prescribed, support [-3/2, 3/2]); exactly one eigenvalue by the Levinson count. xi_K' =
-   Im(D'/D) / pi with D' exact, from the lam-derivative of the solution integrated with it (a fourth-order difference
-   quotient of D has relative error 1e-8 at |lam| = 5e4, which left a floor of 3e-5 in j = 1). j = 1 with the series
-   through A_8 subtracted (remainder O(R^(-4/3))); j = 2, whose remainder c R^(-1/3) + ... comes from A_10, A_11 (not
-   computed), by a least-squares fit in R^(-1/3), R^(-2/3), R^(-1) over seven cut-offs.
+C. Statement (ii) with an embedded eigenvalue and compact support:
+   the coefficients of Proposition 2.3 with an eigenvalue at lam_0 = -8 (check_embedded.Prescribed, support [-3/2,
+   3/2]); exactly one eigenvalue by the Levinson count. xi_K' = Im(D'/D) / pi with D' exact, from the lam-derivative of
+   the solution integrated with it (a fourth-order difference quotient of D has relative error 1e-8 at |lam| = 5e4,
+   which left a floor of 3e-5 in j = 1). j = 1 with the series through A_8 subtracted (remainder O(R^(-4/3))); j = 2,
+   whose remainder c R^(-1/3) + ... comes from A_10, A_11 (not computed), by a least-squares fit in R^(-1/3), R^(-2/3),
+   R^(-1) over seven cut-offs.
 Run from python. About 3 minutes (part C uses all cores).
 """
 
@@ -92,7 +94,8 @@ def part_a() -> None:
 
     gap, r = mp.mpf("1e-9"), mp.mpf(1e3)
     for j in (1, 2, 3, 4):
-        f = lambda t, j=j: t**j * tau(t)
+        def f(t, j=j):
+            return t**j * tau(t)
         integral = mp.quad(f, [-r, -30, -3, LAM_B - gap]) + mp.quad(f, [LAM_B + gap, -0.1, 0, 0.1, 3, 30, r])
         total = (-integral / (2 * mp.pi) - r**j * xi(r) + (-r) ** j * xi(-r)
                  + j / mp.pi * mp.im(1j**j * gamma_terms(3 * j, r, a_sol, range(1, 60))))
@@ -141,7 +144,8 @@ def potential_c():
 
 
 def d_and_derivative(lam: float, pot) -> tuple[complex, complex]:
-    """D(lam) and D'(lam) for support [-a, a]: psi and d psi / d lam integrated together (L_3 psi_l = z psi_l - i psi)."""
+    """D(lam) and D'(lam) for support [-a, a]: psi and d psi / d lam integrated together (L_3 psi_l = z psi_l - i
+    psi)."""
     zeta = zeta_plus(lam)
     dz = -1j / (3 * zeta**2)  # d zeta / d lam, from zeta^3 = -i lam
 

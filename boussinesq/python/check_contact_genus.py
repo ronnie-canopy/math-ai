@@ -1,13 +1,16 @@
 """Order of contact of a band and the genus (notes/contact-genus.md, issue 370). M <= 2g + n.
 
-A. Genus one, periods 1 and i t. H = D^3 - (q_1 D + D q_1)/2 - p with W = wp(x + i t/2), q_1 = -3W + 3 gamma^2/4, p = -gamma q_1/2.
-   With wp = wp(u): E = -(i/2) wp' + (3 gamma/2) wp + 5 gamma^3/8, dK/du = i (wp + c), c = 2 zeta(1/2), so
-   v = dE/dK = -(3 wp^2 - g_2/4 + (3 i gamma/2) wp')/(wp + c). Compared with the bands of H from Fourier matrices.
-B. A common zero of the second and third derivatives of E would make a Wronskian vanish. With the mean m and the variance s of W,
-   z = wp - m and r = wp'^2 it is -[(z^2 + s) N^2 - r (r_0 (3 z^2 + s) - 8 s z^3)]/z^5, N = 2 z^3 + 6 s z - r_0. Exact in sympy. It has no
-   zero for r <= 0, because s < (e_2 - m)(m - e_3). So M(H) = 3 for every genus one pair. Mean and variance from quadrature.
+A. Genus one, periods 1 and i t. H = D^3 - (q_1 D + D q_1)/2 - p with W = wp(x + i t/2), q_1 = -3W + 3 gamma^2/4,
+   p = -gamma q_1/2. With wp = wp(u): E = -(i/2) wp' + (3 gamma/2) wp + 5 gamma^3/8, dK/du = i (wp + c),
+   c = 2 zeta(1/2), so v = dE/dK = -(3 wp^2 - g_2/4 + (3 i gamma/2) wp')/(wp + c).
+   Compared with the bands of H from Fourier matrices.
+B. A common zero of the second and third derivatives of E would make a Wronskian vanish.
+   With the mean m and the variance s of W, z = wp - m and r = wp'^2 it is -[(z^2 + s) N^2 - r (r_0 (3 z^2 + s) - 8 s
+   z^3)]/z^5, N = 2 z^3 + 6 s z - r_0. Exact in sympy. It has no zero for r <= 0, because s < (e_2 - m)(m - e_3). So
+   M(H) = 3 for every genus one pair. Mean and variance from quadrature.
 C. Samples of the derivatives of v along both real curves for nine pairs.
-D. The total count: for gamma = 0 the seven zeros of dv are the three half periods and four points with 3 y^2 + 6 c y + g_2/4 = 0. 7 = 6g + n - 2."""
+D. The total count: for gamma = 0 the seven zeros of dv are the three half periods and four points with 3 y^2 + 6 c y +
+g_2/4 = 0. 7 = 6g + n - 2."""
 import mpmath as mp
 import numpy as np
 import sympy as sp

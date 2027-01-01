@@ -76,7 +76,8 @@ def main():
         set_tol(tol)
         for lam in s3.LAMBDAS:
             ratios[tol, lam] = site_ratio(pair0, lam)
-            print(f"A'. {tol} tolerance, lambda={lam}: max |f, f'|/|f''| at the sites {ratios[tol, lam]:.1e}", flush=True)
+            print(f"A'. {tol} tolerance, lambda={lam}: max |f, f'|/|f''| at the sites {ratios[tol, lam]:.1e}",
+                  flush=True)
     set_tol('tight')
 
     worst = np.inf
@@ -84,10 +85,12 @@ def main():
         if abs(mu) < 1e-9:
             continue
         sv = h.roots(mu)[2]
-        jet = h.integrate(h.rhs_factory(pair0, mu), s3.PIECES['right'][1], s3.LEFT[0], [1, sv, sv*sv], dense=False).y[:, -1]
+        jet = h.integrate(h.rhs_factory(pair0, mu), s3.PIECES['right'][1], s3.LEFT[0], [1, sv, sv*sv],
+                          dense=False).y[:, -1]
         c = h.left_coefficients(jet, mu, 0.)
         worst = min(worst, (abs(c[1])+abs(c[2]))/sum(abs(c)))
-    print(f'   eigenvalue scan on [-40, 40]: min relative non-L2 left part {worst:.3f} ({time.time()-t0:.0f} s)', flush=True)
+    print(f'   eigenvalue scan on [-40, 40]: min relative non-L2 left part {worst:.3f} ({time.time()-t0:.0f} s)',
+          flush=True)
 
     alphas = {2.0: 1.0, -3.0: 1.5, 5.0: 0.7}
     orders = [s for k in range(4) for s in combinations(s3.LAMBDAS, k)]+[s3.LAMBDAS[::-1]]
@@ -110,7 +113,8 @@ def main():
         for order, pair in operators.items():
             err = np.max(abs(h.green(z, pair)-base))
             green_error = max(green_error, err)
-            print(f'C. z={z}, subset {order}: max Green difference {err:.1e} (entries ~{np.max(abs(base)):.2f})', flush=True)
+            print(f'C. z={z}, subset {order}: max Green difference {err:.1e} (entries ~{np.max(abs(base)):.2f})',
+                  flush=True)
     site = max(ratios['tight', lam] for lam in s3.LAMBDAS)
     print(f'DONE in {time.time()-t0:.0f} s: site ratio {site:.1e} (standard tol '
           f"{max(ratios['standard', lam] for lam in s3.LAMBDAS):.1e}), Green error {green_error:.2e} "

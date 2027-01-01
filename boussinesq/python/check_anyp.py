@@ -170,7 +170,8 @@ def main() -> None:
 
     # 4. common zeros of the first row on the curve
     res = sp.Poly(sp.resultant(f_poly, row0[3], y), z)
-    zs = mp.polyroots([mp.mpf(sp.Rational(e).p) / sp.Rational(e).q for e in res.all_coeffs()], maxsteps=400, extraprec=400)
+    zs = mp.polyroots([mp.mpf(sp.Rational(e).p) / sp.Rational(e).q for e in res.all_coeffs()], maxsteps=400,
+                      extraprec=400)
     fz, fy = sp.diff(f_poly, z), sp.diff(f_poly, y)
     lam = {name: sp.lambdify((z, y), e, "mpmath") for name, e in
            [("F", f_poly), ("Fz", fz), ("Fy", fy)] + [(f"r{i}", row0[i]) for i in range(4)] +

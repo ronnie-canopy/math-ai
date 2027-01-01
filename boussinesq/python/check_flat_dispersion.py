@@ -1,11 +1,15 @@
 """Slower decay on periodic backgrounds (notes/flat-dispersion.md, issue 367). Period 2 pi, D = -i d/dx.
 
 A. p = 0, q_1 = q + eps cos x with q near 1. Exact expansion of the odd band through E = 0 at quasimomentum 0:
-   E = 2k + eps^3 (linear - (11 + 144 b) s^3 - 216 s^5) + O(eps^5), k = eps s, q = 1 - eta eps^2, b = eta - 3/32 (sympy, five modes).
-B. The zero of E'''(0): q = 1 - (5/288) eps^2 + O(eps^4), and eps^2 times the coefficient of k^5 tends to -216 (Fourier matrices, 40 digits).
+   E = 2k + eps^3 (linear - (11 + 144 b) s^3 - 216 s^5) + O(eps^5), k = eps s, q = 1 - eta eps^2,
+   b = eta - 3/32 (sympy, five modes).
+B. The zero of E'''(0): q = 1 - (5/288) eps^2 + O(eps^4),
+and eps^2 times the coefficient of k^5 tends to -216 (Fourier matrices, 40 digits).
 C. The same band from the monodromy matrix of the differential equation. Packets of its Bloch waves decay like t^(-1/5).
-D. q_1 = q constant near 1/4, p = eps cos x: E'' = E''' = 0 near quasimomentum 1/2 at k = -eps/9, q = 1/4 - (5/18) eps^2, E'''' = 54/eps.
-E. Controls: constant q_1 has E''' = 6. For five random pairs with q_1 <= 0, p = 0 the third derivative at 0 is positive."""
+D. q_1 = q constant near 1/4, p = eps cos x: E'' = E''' = 0 near quasimomentum 1/2 at k = -eps/9,
+q = 1/4 - (5/18) eps^2, E'''' = 54/eps.
+E. Controls: constant q_1 has E''' = 6. For five random pairs with q_1 <= 0,
+p = 0 the third derivative at 0 is positive."""
 import mpmath as mp
 import numpy as np
 import sympy as sp
@@ -66,7 +70,8 @@ def flat_q(e):
 
 
 def fourier(k, q1hat, p_hat, n=12):
-    """D^3 - (q_1 D + D q_1)/2 - p on exp(ikx) times periodic functions; hat arrays are coefficients for m = 0, 1, 2, ..."""
+    """D^3 - (q_1 D + D q_1)/2 - p on exp(ikx) times periodic functions; hat arrays are coefficients for m = 0, 1, 2,
+    ..."""
     x = k+np.arange(-n, n+1)
     a = np.diag(x**3).astype(complex)
     for m, c in enumerate(q1hat):
@@ -83,7 +88,8 @@ def monodromy(en, q, e):
     def rhs(x, y):
         m = np.array([[0, 1, 0], [0, 0, 1], [-1j*en+e*np.sin(x)/2, -q-e*np.cos(x), 0]], complex)
         return (m@y.reshape(3, 3)).ravel()
-    return solve_ivp(rhs, (0, 2*np.pi), np.eye(3, dtype=complex).ravel(), method='DOP853', rtol=1e-12, atol=1e-13).y[:, -1].reshape(3, 3)
+    return solve_ivp(rhs, (0, 2*np.pi), np.eye(3, dtype=complex).ravel(), method='DOP853', rtol=1e-12,
+                     atol=1e-13).y[:, -1].reshape(3, 3)
 
 
 def packets(q, e):
@@ -99,7 +105,8 @@ def packets(q, e):
     c[1] -= ch.chebval(0, ch.chebder(c))
     en = ch.chebval(x, c)
     ts = np.array([1e6, 1e7, 1e8])
-    out = np.array([max(abs((chi*np.exp(1j*(x*v-t*en))).sum()) for v in np.linspace(-3, 3, 25)*(t/1e6)**.2*8) for t in ts])
+    out = np.array([max(abs((chi*np.exp(1j*(x*v-t*en))).sum()) for v in np.linspace(-3, 3, 25)*(t/1e6)**.2*8)
+                    for t in ts])
     return -np.diff(np.log10(out))
 
 
@@ -137,7 +144,8 @@ def main():
     print(f'C. the band gives multipliers of the differential equation to {gap:.0e}')
     r = packets(q4, .4)
     r3 = packets(q4-.05, .4)
-    print('   rates of a packet between successive times:', np.round(r, 3), ' away from the critical q:', np.round(r3, 3))
+    print('   rates of a packet between successive times:', np.round(r, 3), ' away from the critical q:',
+          np.round(r3, 3))
     assert abs(r[-1]-.2) < .01 and abs(r3[-1]-1/3) < .02
     d = [second_example(e) for e in (.2, .1)]
     assert d[1] < .5*d[0]

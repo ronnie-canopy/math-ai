@@ -6,8 +6,9 @@ coefficients to the left of the powers of H. Claims tested:
     i[H,M] = -2i (d/dx) F_*(H) + i[H,L] = 2 P,  P commutes with H,
 so that V = 2 P / F_*(H) is the limiting velocity and K = L / F_*(H) is a bounded correction to position.
 
-A. Exact (sympy), one and two gaps, q an arbitrary solution of the stationary equation: i[H,M] is the self-adjoint operator of
-   order 2g+1 with the coefficients of the KdV Lax pair, and it commutes with H modulo the stationary equation.
+A. Exact (sympy), one and two gaps, q an arbitrary solution of the stationary equation:
+   i[H,M] is the self-adjoint operator of order 2g+1 with the coefficients of the KdV Lax pair,
+   and it commutes with H modulo the stationary equation.
 B. Lame potentials g(g+1) k^2 sn^2(x), g = 1, 2, in Bloch fibres: A + i[H,K] = V with V from the band derivative, and
    the integrated identity for the averaged velocity at t = -17, 1, 200.
 C. Two gaps, distinct winding numbers: angle flow on the gaps. The angles and the integral of 1/F stay within a bounded

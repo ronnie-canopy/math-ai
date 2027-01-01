@@ -85,15 +85,18 @@ def row_forcing(y):
     return np.exp(-sig * y) * AL / (3 * z * z) * (-1j * C * dq - dq / 2 - GA * z * q)
 
 
-num = sum(quad(lambda y, g=g: g(row_forcing(y)), 0, 40, limit=400, epsabs=1e-13)[0] * u for g, u in ((np.real, 1), (np.imag, 1j)))
+num = sum(quad(lambda y, g=g: g(row_forcing(y)), 0, 40, limit=400, epsabs=1e-13)[0] * u
+          for g, u in ((np.real, 1), (np.imag, 1j)))
 report("row from the right layer", abs(num / (AL / (3 * z) * np.exp(-E_R * np.sqrt(sig))) - 1), 1e-6)
 
 # T = N/eta: real on arg 0, Re T = h on arg -pi/3 for rho >= 1 (cut off smoothly below).
 L, n = 60.0, 2**14
 tt = (np.arange(n) - n // 2) * (2 * L / n)
 rho = np.exp(np.clip(tt, -60, 24))
-cut = np.where(tt <= -1, 0.0, np.where(tt >= 0, 1.0, 0.5 + 0.5 * np.tanh(np.tan(np.pi * (np.clip(tt, -0.999999, -1e-6) + 0.5)))))
-ratio = np.exp(np.sqrt(rho) * (E_ETA * np.exp(1j * np.pi / 6) - E_R * np.exp(-1j * np.pi / 3)))  # right / conj(eta), no overflow
+cut = np.where(tt <= -1, 0.0,
+               np.where(tt >= 0, 1.0, 0.5 + 0.5 * np.tanh(np.tan(np.pi * (np.clip(tt, -0.999999, -1e-6) + 0.5)))))
+# right / conj(eta), no overflow
+ratio = np.exp(np.sqrt(rho) * (E_ETA * np.exp(1j * np.pi / 6) - E_R * np.exp(-1j * np.pi / 3)))
 h = -ratio.real * cut
 hh = np.fft.fft(np.fft.ifftshift(h)) / n
 k = np.fft.fftfreq(n, d=2 * L / n) * 2 * np.pi
@@ -101,7 +104,8 @@ k = np.fft.fftfreq(n, d=2 * L / n) * 2 * np.pi
 
 def T(t, th):
     """Value at log-radius t and argument th, -pi/3 <= th <= 0."""
-    return np.sum(hh * np.exp(1j * k * t) * np.exp(np.clip(-k * th - np.logaddexp(k * np.pi / 3, -k * np.pi / 3) + np.log(2), -700, 50)))
+    return np.sum(hh * np.exp(1j * k * t)
+                  * np.exp(np.clip(-k * th - np.logaddexp(k * np.pi / 3, -k * np.pi / 3) + np.log(2), -700, 50)))
 
 
 res = im = 0.0
@@ -113,7 +117,8 @@ for t in np.linspace(0.5, 4, 15):
     size = abs(eta(s)) * (abs(N) + abs(right(r)))
     res = np.maximum(res, abs((eta(s) * (np.conj(N) + right(r))).real) / size)
     im = np.maximum(im, abs(T(t, 0.0).imag) / abs(T(t, 0.0)))
-    ctrl = np.maximum(ctrl, abs((eta(s) * (np.conj(eta(s) / 2) + right(r))).real) / (abs(eta(s)) * (abs(eta(s)) / 2 + abs(right(r)))))
+    ctrl = np.maximum(ctrl, abs((eta(s) * (np.conj(eta(s) / 2) + right(r))).real)
+                      / (abs(eta(s)) * (abs(eta(s)) / 2 + abs(right(r)))))
 report("equation for N on the edge", res, 1e-6)
 report("N real on its axis", im, 1e-8)
 report("control N = eta/2 does not solve it", ctrl, 0.3, above=True)
@@ -129,7 +134,8 @@ def N_any(r, th):
         return np.exp(np.sqrt(r) * (c - E_R * np.exp(1j * (angle - np.pi / 3) / 2)))
 
     mir = -2 * np.pi / 3 - th
-    return eta(s) * (-np.conj(T(np.log(r), mir)) - rgt(th, E_ETA * np.exp(-1j * mir / 2)) - np.conj(rgt(mir, 0.0)) * np.exp(E_ETA * np.sqrt(s)))
+    return eta(s) * (-np.conj(T(np.log(r), mir)) - rgt(th, E_ETA * np.exp(-1j * mir / 2))
+                     - np.conj(rgt(mir, 0.0)) * np.exp(E_ETA * np.sqrt(s)))
 
 
 jump = np.max([abs(N_any(r, -np.pi / 3 - 1e-9) / N_any(r, -np.pi / 3) - 1) for r in (2.0, 10.0, 30.0)])

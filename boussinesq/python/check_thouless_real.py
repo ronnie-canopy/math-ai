@@ -2,19 +2,22 @@
 
 For an ergodic family and complex lam let Phi(x, lam) be the transfer matrix of the jets (u, u', u'') and
     T(lam) = lim (1/x) E log max(|Phi(x, lam)|, |Phi(x, lam)^-1|) = max(gamma_1, -gamma_3)   (Lyapunov exponents).
-Proposition III.2.3: T is subharmonic, T(conj lam) = T(lam) (Lagrange identity), T = Re w on the upper half plane and T = gamma
-(the exponent of Proposition III.2.2) on the real axis; so T = c + int (log|t - lam| - log|t - i|) d nu(t) everywhere, and
-gamma(lam) = lim Re w(lam + i eps), decreasing, at every real lam. The method is that of Craig and Simon (Duke Math. J. 50,
-1983), Theorems 2.1 and 4.2, for Schroedinger operators; the new point is the max with the inverse, since gamma_1 alone is
-not symmetric under lam -> conj lam for H (gamma_1(conj lam) = -gamma_3(lam)).
+Proposition III.2.3: T is subharmonic, T(conj lam) = T(lam) (Lagrange identity),
+T = Re w on the upper half plane and T = gamma
+(the exponent of Proposition III.2.2) on the real axis; so T = c + int (log|t - lam| - log|t - i|) d nu(t) everywhere,
+and gamma(lam) = lim Re w(lam + i eps), decreasing, at every real lam.
+The method is that of Craig and Simon (Duke Math. J. 50, 1983), Theorems 2.1 and 4.2, for Schroedinger operators;
+the new point is the max with the inverse, since gamma_1 alone is not symmetric under lam -> conj lam for H
+(gamma_1(conj lam) = -gamma_3(lam)).
 
- A. Exact (sympy, general q_1(x), p(x)): A(conj lam)^* B + B' + B A(lam) = 0 for the matrix A of the equation in jets and
-    the matrix B of the Lagrange form; so Phi(x, conj lam)^* B(x) Phi(x, lam) = B(0).
- B. Periodic coefficients (Proposition II.4.1, the known case: gamma = Re w(lam + i0) there): T from the Floquet multipliers,
-    T(conj z) = T(z), T = log of the largest multiplier on the upper half plane, T(E + i eps) decreasing to T(E) = gamma(E),
-    at energies with gamma > 0 and with gamma = 0.
- C. Quasi-periodic coefficients of `check_ergodic.py` (beta = sqrt 2, no closed form): T(E + i eps) and T(E - i eps) by QR
-    steps along one orbit, Re w(E + i eps) from the Weyl solution (`check_ergodic.orbit`, a different method), and the limit
+ A. Exact (sympy, general q_1(x), p(x)): A(conj lam)^* B + B' + B A(lam) = 0 for the matrix A of the equation in jets
+    and the matrix B of the Lagrange form; so Phi(x, conj lam)^* B(x) Phi(x, lam) = B(0).
+ B. Periodic coefficients (Proposition II.4.1, the known case: gamma = Re w(lam + i0) there):
+    T from the Floquet multipliers, T(conj z) = T(z), T = log of the largest multiplier on the upper half plane,
+    T(E + i eps) decreasing to T(E) = gamma(E), at energies with gamma > 0 and with gamma = 0.
+ C. Quasi-periodic coefficients of `check_ergodic.py` (beta = sqrt 2, no closed form):
+    T(E + i eps) and T(E - i eps) by QR steps along one orbit,
+    Re w(E + i eps) from the Weyl solution (`check_ergodic.orbit`, a different method), and the limit
     eps -> 0 against gamma(E) by QR at real E; also for the shifted family with small measured growth near 0.
 """
 
@@ -49,9 +52,14 @@ def part_a() -> None:
 
 # ---------------------------------------------------------------- periodic
 def periodic_pot(amp: float = 1.0, shift: float = 0.0):
-    q1 = lambda x: shift + amp * (2 * np.cos(TWO_PI * x) + 1.5 * np.sin(2 * TWO_PI * x))
-    dq1 = lambda x: amp * (-2 * TWO_PI * np.sin(TWO_PI * x) + 3 * TWO_PI * np.cos(2 * TWO_PI * x))
-    p = lambda x: amp * (np.sin(TWO_PI * x) + 0.7 * np.cos(2 * TWO_PI * x + 0.3))
+    def q1(x):
+        return shift + amp * (2 * np.cos(TWO_PI * x) + 1.5 * np.sin(2 * TWO_PI * x))
+
+    def dq1(x):
+        return amp * (-2 * TWO_PI * np.sin(TWO_PI * x) + 3 * TWO_PI * np.cos(2 * TWO_PI * x))
+
+    def p(x):
+        return amp * (np.sin(TWO_PI * x) + 0.7 * np.cos(2 * TWO_PI * x + 0.3))
     return q1, dq1, p, None
 
 
@@ -66,7 +74,8 @@ def monodromy_t(z: complex, amp: float = 1.0, shift: float = 0.0) -> tuple[float
 def part_b() -> None:
     print("\n== B: periodic coefficients, T from the Floquet multipliers")
     worst_sym = 0.0
-    cases = [(e, 1.0, 0.0) for e in (-30.0, -12.0, -3.0, 0.7, 4.0, 15.0, 40.0)] + [(e, 0.3, 12.0) for e in (-6.0, 2.0, 9.0)]
+    cases = [(e, 1.0, 0.0) for e in (-30.0, -12.0, -3.0, 0.7, 4.0, 15.0, 40.0)] + [(e, 0.3, 12.0)
+                                                                                   for e in (-6.0, 2.0, 9.0)]
     for e, amp, shift in cases:
         t0 = monodromy_t(e, amp, shift)[0]
         ts = []

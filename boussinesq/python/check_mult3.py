@@ -7,11 +7,11 @@ Lagrange form: for H u = lam u and H v = mu v,
 In terms of the jets (u, u', u'') it is the Hermitian matrix [[q_1, 0, 1], [0, -1, 0], [1, 0, 0]], of signature (1, 2).
 
 Tested:
- 1. Proposition 5.2(i): the Floquet multipliers at conj(lam) are 1 / conj(multipliers at lam), and for Im lam > 0 exactly one multiplier
-    lies outside the unit circle.
- 2. Proposition 5.2(ii): G_H(x, x, lam) = i psi_-(x, lam) conj(chi_+(x, conj(lam))) / B(psi_-, chi_+), where psi_- is the
-    Floquet solution at lam that decays at -infinity and chi_+ the one at conj(lam) that decays at +infinity.
-    Compared with the projector formula for the resolvent (whose sign was fixed on the free operator).
+ 1. Proposition 5.2(i): the Floquet multipliers at conj(lam) are 1 / conj(multipliers at lam),
+    and for Im lam > 0 exactly one multiplier lies outside the unit circle.
+ 2. Proposition 5.2(ii): G_H(x, x, lam) = i psi_-(x, lam) conj(chi_+(x, conj(lam))) / B(psi_-, chi_+),
+    where psi_- is the Floquet solution at lam that decays at -infinity and chi_+ the one at conj(lam) that decays at
+    +infinity. Compared with the projector formula for the resolvent (whose sign was fixed on the free operator).
  3. Proposition 5.2(iii): where the three multipliers are distinct and of modulus one, the Floquet solutions are
     B-orthogonal, exactly one has B(psi, psi) > 0, G_H(x, x, lam + i0) = i |psi(x)|^2 / B(psi, psi) for that one,
     and xi(lam, x) = 1/2 for every x.

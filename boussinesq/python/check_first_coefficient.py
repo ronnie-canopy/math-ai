@@ -2,12 +2,13 @@
 
 A. Order three, only q_1 varies.  Columns D^j N^T, j = 0..7, D V = V' + V A - A V, A = N - q/2 N^T - P Y, P = p + E.
    Check the q-weight five part with constant P and a rank-three example with P identically zero.
-B. Odd order n, only g_j varies, all other coefficients zero, random jets of g_j: rank of the variations at E != 0 and at E = 0.
-   Exact lower bounds, modulo a prime.
-C. The exponents zeta_a + conj(zeta_b) of products of free solutions, i zeta^n = E, are different for a != b*, and the weights of
-   D_j do not vanish (n = 3, ..., 21, numerical).
-D. Order five: for u > 0 with u = 1 on [0, 1] and u = exp(-|x|) far away, g_1 = -u^-2 int u u^(5) is bounded, zero on [0, 1],
-   and H u = 0 for H = i d^5 + i (g_1 d + d g_1), so changes of g_2 or g_3 on [0, 1] keep the eigenvalue zero (exact identity).
+B. Odd order n, only g_j varies, all other coefficients zero, random jets of g_j:
+   rank of the variations at E != 0 and at E = 0. Exact lower bounds, modulo a prime.
+C. The exponents zeta_a + conj(zeta_b) of products of free solutions, i zeta^n = E, are different for a != b*,
+   and the weights of D_j do not vanish (n = 3, ..., 21, numerical).
+D. Order five: for u > 0 with u = 1 on [0, 1] and u = exp(-|x|) far away, g_1 = -u^-2 int u u^(5) is bounded,
+   zero on [0, 1], and H u = 0 for H = i d^5 + i (g_1 d + d g_1), so changes of g_2 or g_3 on [0,
+   1] keep the eigenvalue zero (exact identity).
 """
 import sys
 
@@ -39,7 +40,8 @@ def columns(q, p, count=8):
 
 def part_a():
     q0, q1, _q2, q3, p0 = sp.symbols('q0 q1 q2 q3 P')
-    # the five factors have weight at least 15, so in the part of q-weight five only P itself occurs, with q q' and q''' alone
+    # the five factors have weight at least 15, so in the part of q-weight five only P itself occurs,
+    # with q q' and q''' alone
     first = sp.expand(columns([q0, q1], [p0]).det(method='berkowitz'))
     third = sp.expand(columns([0, 0, 0, q3], [p0]).det(method='berkowitz'))
     c = first.coeff(q0, 1).coeff(q1, 1)
@@ -58,7 +60,8 @@ def rank_single(n, j, energy, rng, p, unit):
     last = []
     for im in (unit, p - unit):
         h, inv = coefficients(im, n, g, order, p), pow(im, p - 2, p)
-        last.append(np.array([[inv * ((energy if (r == 0 and t == 0) else 0) - h[r][t]) % p for t in range(order)] for r in range(n)],
+        last.append(np.array([[inv * ((energy if (r == 0 and t == 0) else 0) - h[r][t]) % p for t in range(order)]
+                              for r in range(n)],
                              dtype=np.int64))
     m = np.zeros((order, n, n, size), dtype=np.int64)
     m[0] = np.eye(size, dtype=np.int64).reshape(n, n, size)
@@ -111,7 +114,8 @@ def part_c():
         assert len(s) == n * n - n
         d = abs(s[:, None] - s[None, :]) + 9 * np.eye(len(s))
         gap, weight = min(gap, d.min()), min(weight, abs(a - b.conj()).min())
-    report('C different exponents, nonzero weights', gap > 1e-3 and weight > 1e-3, f'least distance {gap:.1e}, least weight {weight:.1e}')
+    report('C different exponents, nonzero weights',
+           gap > 1e-3 and weight > 1e-3, f'least distance {gap:.1e}, least weight {weight:.1e}')
 
 
 def part_d():
@@ -122,7 +126,8 @@ def part_d():
     g = -prim / u ** 2                                               # i (d g d^0 + g d) u = i (2 g u' + g' u)
     ok &= sp.simplify(u.diff(x, 5) + 2 * g * u.diff(x) + g.diff(x) * u) == 0
     tail = sp.simplify(g.subs(u, sp.exp(-x)).doit())
-    report('D eigenvalue zero that g_2 and g_3 cannot remove', ok and tail == -sp.Rational(1, 2), f'g_1 at the ends {tail}, zero where u is constant')
+    report('D eigenvalue zero that g_2 and g_3 cannot remove',
+           ok and tail == -sp.Rational(1, 2), f'g_1 at the ends {tail}, zero where u is constant')
 
 
 if __name__ == '__main__':

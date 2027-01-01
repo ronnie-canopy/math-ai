@@ -62,3 +62,4 @@ import Boussinesq.ObliqueFlux
 import Boussinesq.ContactCrossing
 import Boussinesq.Christoffel
 import Boussinesq.ChristoffelSampling
+import Boussinesq.ChristoffelBlocks

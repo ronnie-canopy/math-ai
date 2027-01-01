@@ -5,8 +5,8 @@
     with -q = 3(a' + a^2) + m.
 (B) The inequality for random periodic q, m of either sign, and its sharpness for long waves.
 (C) The fifth coefficient read from one Floquet multiplier at high energy.
-(D) Nonconstant periodic pairs on the background q = c with the multipliers of the constant pair, m > 0 when c < 0, by double
-    commutation. On them var(p) = J/9 with J the left side of (B), and var(p) >= (m/3) var(q).
+(D) Nonconstant periodic pairs on the background q = c with the multipliers of the constant pair, m > 0 when c < 0,
+    by double commutation. On them var(p) = J/9 with J the left side of (B), and var(p) >= (m/3) var(q).
 """
 
 import numpy as np
@@ -25,10 +25,12 @@ def exact():
 
     for j in range(1, 6):
         f[j] = sp.expand(-left(f).coeff(z, 2 - j) / 3)
-    mean = {1: -q / 3, 2: -sp.I * p / 3, 3: 0, 4: -sp.I * p * q / 9, 5: (p**2 - (sp.Rational(3, 4) * q.diff(x) ** 2 - q**3) / 9) / 9}
+    mean = {1: -q / 3, 2: -sp.I * p / 3, 3: 0, 4: -sp.I * p * q / 9,
+            5: (p**2 - (sp.Rational(3, 4) * q.diff(x) ** 2 - q**3) / 9) / 9}
 
     def is_derivative(e):
-        ops = [sp.expand(sum((-1) ** k * sp.diff(e.diff(g.diff(x, k) if k else g), x, k) for k in range(6))) for g in (q, p)]
+        ops = [sp.expand(sum((-1) ** k * sp.diff(e.diff(g.diff(x, k) if k else g), x, k) for k in range(6)))
+               for g in (q, p)]
         return all(sp.simplify(o) == 0 for o in ops)
 
     assert all(is_derivative(sp.expand(f[j] - mean[j])) for j in f)
@@ -37,10 +39,12 @@ def exact():
     b = 3 * a**2 + m
     Q = 3 * a.diff(x) + b
     a1, a2 = a.diff(x), a.diff(x, 2)
-    rest = sp.expand(sp.Rational(3, 4) * Q.diff(x) ** 2 + Q**3 - b**3 - 27 * (a2**2 / 4 + a1**3 / 2 + 4 * a**2 * a1**2 + m * a1**2))
+    rest = sp.expand(sp.Rational(3, 4) * Q.diff(x) ** 2 + Q**3 - b**3
+                     - 27 * (a2**2 / 4 + a1**3 / 2 + 4 * a**2 * a1**2 + m * a1**2))
 
     def null(e):
-        return sp.simplify(sp.expand(sum((-1) ** k * sp.diff(e.diff(a.diff(x, k) if k else a), x, k) for k in range(3)))) == 0
+        return sp.simplify(sp.expand(sum((-1) ** k * sp.diff(e.diff(a.diff(x, k) if k else a), x, k)
+                                         for k in range(3)))) == 0
 
     assert null(rest)
     assert null(sp.expand(a1**3 + 2 * a * a1 * a2))
@@ -99,7 +103,8 @@ def monodromy(coef, z):
         m = np.array([[0, 1, 0], [0, 0, 1], [z - dq(t) / 2 - 1j * p(t), -q(t), 0]])
         return (m @ y.reshape(3, 3)).ravel()
 
-    return solve_ivp(rhs, (0, 1), np.eye(3, dtype=complex).ravel(), method="DOP853", rtol=1e-13, atol=1e-13).y[:, -1].reshape(3, 3)
+    return solve_ivp(rhs, (0, 1), np.eye(3, dtype=complex).ravel(), method="DOP853", rtol=1e-13,
+                     atol=1e-13).y[:, -1].reshape(3, 3)
 
 
 def fifth():

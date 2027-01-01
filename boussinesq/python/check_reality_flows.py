@@ -75,6 +75,7 @@ def adjoint(a: Series) -> Series:
 Q1, Q0 = A[0], sp.I * C[0]
 L3: Series = {3: sp.Integer(1), 1: Q1, 0: A[1] / 2 + Q0}
 
+
 def cube_root() -> Series:
     """L_3^(1/3): the coefficient of d^(2 - k) in Lambda^3 is 3 u_k + (terms with u_j, j < k)."""
     root: Series = {1: sp.Integer(1)}

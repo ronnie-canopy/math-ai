@@ -1,7 +1,8 @@
 """Contact of order eleven in genus four, with the symmetry of p = 0 (#383, notes/genus-four-maximal.md).
 
 Curve: A r^3 + B r^2 + C r + D = 0 with A = z^2 + a0, B = b1 z, C = z^2 + c0, D = z^3 + d1 z, energy z,
-involution (z, r) -> (-z, -r), dk = (z^2 + alpha + beta z r) dz / F_r, real parameters x = (a0, b1, c0, d1, alpha, beta).
+involution (z, r) -> (-z, -r), dk = (z^2 + alpha + beta z r) dz / F_r,
+real parameters x = (a0, b1, c0, d1, alpha, beta).
 
 With interval arithmetic (python-flint) the script proves, for one x in a box of radius 1e-34 around X0:
   1. the discriminant in z has ten distinct zeros, none real, so the curve is smooth of genus four;
@@ -10,8 +11,9 @@ With interval arithmetic (python-flint) the script proves, for one x in a box of
   4. the six equations are independent there, and the ratio of the two real periods of dk is not constant along the
      curve on which only v2 = v4 = v6 = 0 is required;
   5. on the real curve the velocity increases from (0, 0) to infinity, so the point (0, 0) is the only inflection.
-Existence is by Krawczyk's test. The Jacobian comes from central differences, with the error bounded by Cauchy's estimate
-on a polydisc of radius RR. One control must fail. About 12 s on eight processes."""
+Existence is by Krawczyk's test. The Jacobian comes from central differences,
+with the error bounded by Cauchy's estimate on a polydisc of radius RR. One control must fail.
+About 12 s on eight processes."""
 import sys
 from decimal import Decimal, localcontext
 from multiprocessing import Pool
@@ -20,9 +22,12 @@ import numpy as np
 from flint import acb, acb_poly, arb, arb_mat, ctx
 
 ctx.prec = 260
-X0 = ['-0.0078240638153390591695178448722172301416066010480987181228', '-0.11624834158260709349777581384379056233752539660413481128',
-      '-0.0063055952415156062759263714867564366351452556947571080906', '-0.10381467002118310750824361030109601504470978607464854762',
-      '-0.017465458193942107097695274141506215192278361163346151854', '0.31891000402301359716447628397740595759892989117513199270']
+X0 = ['-0.0078240638153390591695178448722172301416066010480987181228',
+      '-0.11624834158260709349777581384379056233752539660413481128',
+      '-0.0063055952415156062759263714867564366351452556947571080906',
+      '-0.10381467002118310750824361030109601504470978607464854762',
+      '-0.017465458193942107097695274141506215192278361163346151854',
+      '0.31891000402301359716447628397740595759892989117513199270']
 HH, RR, DEL = arb('1e-25'), 1e-9, arb('1e-34')          # difference step, polydisc, box
 NODES = [arb.legendre_p_root(44, i, weight=True) for i in range(44)]
 IU = acb(0, 1)
@@ -89,7 +94,8 @@ def near(p, z, t):
 def disc(p):
     """Discriminant as a polynomial in u = z^2, degree five."""
     a0, b1, c0, d1 = p
-    A, B2, C, D2, BD = (acb_poly(c) for c in ([a0, 1], [0, b1 * b1], [c0, 1], [0, d1 * d1, 2 * d1, 1], [0, b1 * d1, b1]))
+    A, B2, C, D2, BD = (acb_poly(c)
+                        for c in ([a0, 1], [0, b1 * b1], [c0, 1], [0, d1 * d1, 2 * d1, 1], [0, b1 * d1, b1]))
     return B2 * C * C - 4 * A * C * C * C - 4 * BD * B2 - 27 * A * A * D2 + 18 * A * BD * C
 
 
@@ -117,13 +123,16 @@ def branch_values(p):
 
 
 def segment(p, us, i, P0, quad, variation=None):
-    """Integrals of z^2 g1, g1, z g2 from 0 to e_i = sqrt(u_i), Im e_i > 0, for the difference of the two sheets other than t.
+    """Integrals of z^2 g1, g1, z g2 from 0 to e_i = sqrt(u_i), Im e_i > 0,
+    for the difference of the two sheets other than t.
 
-    g1 = -(3At + B)/sqrt(Disc), g2 = (2C + 3Bt + 3At^2)/sqrt(Disc). z = e(1 - s^2). The root t starts at +i sqrt(c0/a0) and
-    is continued through overlapping discs. In each cell f is analytic and |f| <= M in a disc of 2.6 half-lengths, which
-    contains the ellipse with foci at the ends and sum of semiaxes q = 2.6 + sqrt(2.6^2 - 1). Its Chebyshev coefficients are
-    at most 2M q^-k, and the Gauss rule with n = 44 points is exact up to degree 2n - 1, so the error is at most
-    4 * 2M q^(-2n)/(1 - 1/q) for the interval [-1, 1]. quad=False bounds the integrals instead."""
+    g1 = -(3At + B)/sqrt(Disc), g2 = (2C + 3Bt + 3At^2)/sqrt(Disc). z = e(1 - s^2).
+    The root t starts at +i sqrt(c0/a0) and is continued through overlapping discs.
+    In each cell f is analytic and |f| <= M in a disc of 2.6 half-lengths, which
+    contains the ellipse with foci at the ends and sum of semiaxes q = 2.6 + sqrt(2.6^2 - 1).
+    Its Chebyshev coefficients are at most 2M q^-k, and the Gauss rule with n = 44 points is exact up to degree 2n - 1,
+    so the error is at most 4 * 2M q^(-2n)/(1 - 1/q) for the interval [-1, 1].
+    quad=False bounds the integrals instead."""
     e, start = IU * (-us[i]).sqrt(), IU * (p[2] / p[0]).sqrt()
     root = IU * (-P0).sqrt()
 
@@ -234,10 +243,12 @@ def real_rows(f):
 
 
 def monotone(x, v):
-    """The velocity increases on the real curve from z = 0 to infinity. x encloses the parameters, v its even series at 0.
+    """The velocity increases on the real curve from z = 0 to infinity. x encloses the parameters,
+    v its even series at 0.
 
     Charts: r and w = 1/r, changed when the coordinate exceeds 1.5, up to z = 1000, and (s, r s) with
-    z = s^-3 beyond. In a cell the Taylor polynomial of degree 40 at the centre is used, with Cauchy's bound for the rest on a disc on which the root is isolated."""
+    z = s^-3 beyond. In a cell the Taylor polynomial of degree 40 at the centre is used,
+    with Cauchy's bound for the rest on a disc on which the root is isolated."""
     a0, b1, c0, d1, al, be = x
     eps, R, n = arb('0.001'), arb('0.004'), len(v)
 
@@ -245,8 +256,10 @@ def monotone(x, v):
         one = 1 if isinstance(z, acb) else acb_poly([1])
         A, B, C, D = z * z + a0 * one, b1 * z, z * z + c0 * one, z * (z * z + d1 * one)
         if chart == 'r':
-            return (((A * y + B) * y + C) * y + D, (3 * A * y + 2 * B) * y + C, (3 * A * y + 2 * B) * y + C, z * z + al * one + be * z * y)
-        return (((D * y + C) * y + B) * y + A, (3 * D * y + 2 * C) * y + B, -((3 * D * y + 2 * C) * y + B), (z * z + al * one) * y + be * z)
+            return (((A * y + B) * y + C) * y + D, (3 * A * y + 2 * B) * y + C, (3 * A * y + 2 * B) * y + C,
+                    z * z + al * one + be * z * y)
+        return (((D * y + C) * y + B) * y + A, (3 * D * y + 2 * C) * y + B, -((3 * D * y + 2 * C) * y + B),
+                (z * z + al * one) * y + be * z)
 
     def eqs(z, chart):
         return (lambda t: parts(z, t, chart)[0]), (lambda t: parts(z, t, chart)[1])

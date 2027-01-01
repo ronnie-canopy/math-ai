@@ -1,14 +1,15 @@
-"""The zero-energy law for arbitrary disorder (notes/zero-law-disorder.md, #235). p = 0, S = -d^2 - q_1/4, delta = sqrt(h).
+"""The zero-energy law for arbitrary disorder (notes/zero-law-disorder.md, #235). p = 0, S = -d^2 - q_1/4,
+delta = sqrt(h).
 
 Left half-line solution of L_3 g = h g: g'/g = 2r, (g'' + q g/2)/g = 2(r^2 + s^2). Put M = r + i s.
-1. Symbolic: M' = -M^2 - q/4 + i h/(4s), the Riccati equation of S at the self-consistent energy i h/(4s). For S psi = i d psi,
-   L_3 |psi|^2 = -4 d Im(psi' conj psi). The pairing of two jets is 2(r - r')^2 + 2 s^2 + 2 s'^2.
+1. Symbolic: M' = -M^2 - q/4 + i h/(4s), the Riccati equation of S at the self-consistent energy i h/(4s).
+   For S psi = i d psi, L_3 |psi|^2 = -4 d Im(psi' conj psi). The pairing of two jets is 2(r - r')^2 + 2 s^2 + 2 s'^2.
 2. Random cells (two-valued amplitude, constant on each cell, so all transfers are exact exponentials):
    the derivative of 2 E r in h is E Im G_H(ih); 2 E r_H(ih) <= 2 E r_S(i C sqrt h);
    pointwise lower bound Im G_H(ih) >= c / (1/|G_S|^2 + h (K_-^2 + K_+^2)) with K = |g|_2 + |k|_2, g = |psi/psi(0)|^2,
    k = 4 int g from the decaying end, and c = 1/6.
-3. The law: h E Im G_H(ih) against delta^2 E |G_S(i delta)|^2, for a two-valued law with a homoclinic match. The exponent is
-   at most log(1/p)/(2 kappa), far below 1/2, and 1/2 for an amplitude with a density.
+3. The law: h E Im G_H(ih) against delta^2 E |G_S(i delta)|^2, for a two-valued law with a homoclinic match.
+   The exponent is at most log(1/p)/(2 kappa), far below 1/2, and 1/2 for an amplitude with a density.
 """
 import numpy as np
 import sympy as sp
@@ -25,7 +26,8 @@ def symbolic():
     M = r + sp.I * s
     assert sp.simplify(sp.expand(dr + sp.I * ds - (-M**2 - q / 4 + sp.I * h / (4 * s)))) == 0
     x = sp.symbols("x", real=True)
-    Q, a, b = (sp.Function(n, real=True)(x) for n in ("Q", "a", "b"))     # q = 4Q, psi = a + i b, psi'' = -(Q + i d) psi
+    # q = 4Q, psi = a + i b, psi'' = -(Q + i d) psi
+    Q, a, b = (sp.Function(n, real=True)(x) for n in ("Q", "a", "b"))
     rule = {a.diff(x, 2): -Q * a + d * b, b.diff(x, 2): -Q * b - d * a}
 
     def D(e):
@@ -41,28 +43,28 @@ def symbolic():
 def matched_word():
     """Exact cone and flux checks for the strengthened lower bound D+."""
     x, y, z, v, w, t = sp.symbols("x y z v w t", real=True)
-    m = sp.Matrix([[x,y],[y,z]])
+    m = sp.Matrix([[x, y], [y, z]])
     # Determinant one and expanding axis sent to the contracting axis.
-    b = sp.Matrix([[0,-1],[1,t]])
+    b = sp.Matrix([[0, -1], [1, t]])
     out = b*m*b.T
-    assert out[0,0] == z and (b.inv()*m*b.inv().T)[1,1] == x
+    assert out[0, 0] == z and (b.inv()*m*b.inv().T)[1, 1] == x
     assert sp.expand(out.det()-m.det()) == 0
     # Cubic flow on the positive cone. The zero-energy action is Sym².
     q, h = sp.symbols("q h")
-    a = sp.Matrix([[0,1],[-q/4,0]])
-    dm = a*m+m*a.T+sp.diag(0,h*x/2)
-    assert sp.expand(z*dm[0,0]+x*dm[1,1]-2*y*dm[0,1]-h*x*x/2) == 0
+    a = sp.Matrix([[0, 1], [-q/4, 0]])
+    dm = a*m+m*a.T+sp.diag(0, h*x/2)
+    assert sp.expand(z*dm[0, 0]+x*dm[1, 1]-2*y*dm[0, 1]-h*x*x/2) == 0
     assert sp.expand((y-v)**2+(z-y*y)+(w-v*v)-(z+w-2*y*v)) == 0
     # Perturbed block normalized by its largest eigenvalue. Sup norm
     # errors at most h in each component, contraction factors 1/4,1/16.
-    for n in range(1,20):
-        small = sp.Rational(1,16)**n
-        for sign in (-1,1):
-            column = sp.Matrix([1,1,1])
-            step = sp.diag(1,sp.Rational(1,4),sp.Rational(1,16))
+    for n in range(1, 20):
+        small = sp.Rational(1, 16)**n
+        for sign in (-1, 1):
+            column = sp.Matrix([1, 1, 1])
+            step = sp.diag(1, sp.Rational(1, 4), sp.Rational(1, 16))
             for _ in range(n):
-                column = step*column+sign*small*sp.ones(3,1)
-            assert column[0] >= sp.Rational(1,2)
+                column = step*column+sign*small*sp.ones(3, 1)
+            assert column[0] >= sp.Rational(1, 2)
             assert abs(column[1]) <= 3*sp.sqrt(small)
             assert abs(column[2]) <= 3*small
     print("Matched word, cone flux and perturbed block: OK")
@@ -194,7 +196,8 @@ def pointwise():
 def law():
     rng = np.random.default_rng(11)
     kappa, p = 1.5, 0.7
-    w = brentq(lambda w: 2 * kappa * np.cos(w) - np.sin(w) * (w - kappa**2 / w), 0.3, 3.0)      # square well with energy 0
+    # square well with energy 0
+    w = brentq(lambda w: 2 * kappa * np.cos(w) - np.sin(w) * (w - kappa**2 / w), 0.3, 3.0)
     laws = {"two-valued": (np.array([-4 * kappa**2, 4 * w**2]), np.array([p, 1 - p])), "density": (None, None)}
     hs = 10.0 ** -np.arange(3, 12, 1.0)
     n, L = 120000, 70

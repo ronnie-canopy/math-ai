@@ -100,7 +100,6 @@ def euler(n):
     assert errors[2] < errors[1] < errors[0] and errors[2] < 1e-4, errors
 
 
-
 def reversal():
     # Direct high precision propagation in scaled coordinates. The inverse
     # similarity amplifies roundoff by delta^(-(n-1)).

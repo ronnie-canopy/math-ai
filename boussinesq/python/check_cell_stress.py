@@ -1,12 +1,14 @@
 """Part III, Theorem 2.7: stress tests of the proof (2026-12-18).
 
-Model: one random amplitude per unit cell, (q1, p)(s) = alpha * (beta(s), 0) or alpha * (0, beta(s)), with beta a smooth bump
-on (0.1, 0.9). Jets (u, u', u'' + q1 u / 2); the cell transfer F(z, alpha) is computed once per energy as a Taylor
-polynomial in alpha (the Dyson series F = sum_k alpha^k F_k, F_k' = K0 F_k + G F_{k-1}), checked against a direct solve.
+Model: one random amplitude per unit cell, (q1, p)(s) = alpha * (beta(s), 0) or alpha * (0, beta(s)),
+with beta a smooth bump on (0.1, 0.9). Jets (u, u', u'' + q1 u / 2);
+the cell transfer F(z, alpha) is computed once per energy as a Taylor polynomial in alpha (the Dyson series F = sum_k
+  alpha^k F_k, F_k' = K0 F_k + G F_{k-1}), checked against a direct solve.
   1. The Lie-algebra step. At alpha = 0 the derivative directions of all products are the conjugates T^-k X T^k of one
      matrix X, whose real span has dimension at most 7 (six off-diagonal eigencomponents of Ad T and one diagonal one).
-     So for one amplitude per cell the span "at the chosen values" never reaches 8, and the proof must take the span over
-     all parameter values. At random nonzero amplitudes, products of 8 cells have rank 8.
+     So for one amplitude per cell the span "at the chosen values" never reaches 8,
+     and the proof must take the span over all parameter values. At random nonzero amplitudes,
+     products of 8 cells have rank 8.
   2. The sublevel estimate of the proof: for a block of N = 8 cells, w and u on the null sphere, zeta = M(a)(1, w),
      P(|1 - u^* zeta| <= t) <= C t^(2 theta). Tested with the uniform law (theta = 1) and the middle-thirds Cantor law
      (theta = log 2 / log 3), with u placed at a point of the range (the worst case), 4 * 10^6 samples, by the log-log
@@ -46,7 +48,8 @@ from scipy.integrate import solve_ivp
 DEG = 26
 CHUNK = 1_000_000
 B0 = np.array([[0, 0, 1], [0, -1, 0], [1, 0, 0]], dtype=complex)
-QB = np.array([[1, 1, 0], [0, 0, np.sqrt(2)], [1, -1, 0]]) / np.sqrt(2)  # columns e+, e-, e0: QB^T B0 QB = diag(1, -1, -1)
+# columns e+, e-, e0: QB^T B0 QB = diag(1, -1, -1)
+QB = np.array([[1, 1, 0], [0, 0, np.sqrt(2)], [1, -1, 0]]) / np.sqrt(2)
 RNG = np.random.default_rng(20261218)
 
 
@@ -93,7 +96,8 @@ def direct(z: complex, alpha: float, kind: str) -> np.ndarray:
         m = np.array([[0, 1, 0], [-q / 2, 0, 1], [-1j * z - 1j * p, -q / 2, 0]], dtype=complex)
         return (m @ y.reshape(3, 3)).ravel()
 
-    sol = solve_ivp(rhs, (0, 1), np.eye(3, dtype=complex).ravel(), method="DOP853", rtol=1e-12, atol=1e-14, max_step=0.02)
+    sol = solve_ivp(rhs, (0, 1), np.eye(3, dtype=complex).ravel(), method="DOP853", rtol=1e-12, atol=1e-14,
+                    max_step=0.02)
     return sol.y[:, -1].reshape(3, 3)
 
 
@@ -146,7 +150,8 @@ def test_zero_energy() -> None:
         coef = taylor(0.0, kind)
         amps = np.random.default_rng(0).uniform(-1, 1, 12)  # own generator: keeps the later tests unchanged
         pre, cols = np.eye(3, dtype=complex), []
-        for m, dm in zip(cells(coef, amps), sum(k * amps[:, None, None] ** (k - 1) * coef[k] for k in range(1, DEG + 1))):
+        for m, dm in zip(cells(coef, amps),
+                         sum(k * amps[:, None, None] ** (k - 1) * coef[k] for k in range(1, DEG + 1))):
             cols.append(realify(np.linalg.solve(m @ pre, dm @ pre)))
             pre = m @ pre
         sv = np.linalg.svd(np.array(cols), compute_uv=False)
@@ -192,7 +197,8 @@ def test_sublevel(energy: float, samples: int) -> None:
         for trial in range(3):
             w = RNG.normal(size=2) + 1j * RNG.normal(size=2)
             w /= np.linalg.norm(w)  # a null line
-            zeta = np.concatenate([push(coef, RNG.uniform(-1, 1, (CHUNK, 8)) if law == "uniform" else cantor((CHUNK, 8)), w)
+            zeta = np.concatenate([push(coef, RNG.uniform(-1, 1, (CHUNK, 8)) if law == "uniform"
+                                        else cantor((CHUNK, 8)), w)
                                    for _ in range(samples // CHUNK)])
             assert np.abs(np.linalg.norm(zeta, axis=1) - 1).max() < 1e-8  # null lines stay null at real energy
             u = zeta[trial]  # a point of the range: the worst case for the estimate
@@ -205,12 +211,14 @@ def test_sublevel(energy: float, samples: int) -> None:
             slopes.append(slope)
             print(f"   {law}, w #{trial}: median distance {scale:.3f}; P(|1-u*zeta| <= t), t/median = 0.1 .. 0.001: "
                   + ", ".join(f"{p:.1e}" for p in prob) + f" ({(dist <= ts[-1]).sum()} hits); local slopes "
-                  + ", ".join(f"{x:.2f}" for x in local) + f"; fitted on the last three {slope:.2f} (2 theta = {2 * theta:.2f})")
+                  + ", ".join(f"{x:.2f}" for x in local)
+                  + f"; fitted on the last three {slope:.2f} (2 theta = {2 * theta:.2f})")
         assert min(slopes) > 2 * theta - 0.3
 
 
 def weyl_lines(coef: np.ndarray, left: np.ndarray, right: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-    """Left Weyl jet at 0 (forward through the cells left of 0) and right one (backward through the cells right of 0)."""
+    """Left Weyl jet at 0 (forward through the cells left of 0) and right one (backward through the cells right of
+    0)."""
     psi = np.broadcast_to(QB[:, 0], (left.shape[0], 3)).astype(complex)
     for j in range(left.shape[1] - 1, -1, -1):  # cell -j-1 .. -1: the far ones first
         psi = np.einsum("sij,sj->si", cells(coef, left[:, j]), psi)
@@ -248,7 +256,9 @@ def test_tail(samples: int, length: int, amp: float) -> None:
         slopes, conv = [], 0.0
         for e in (-0.7, 0.4, 0.7, 1.0):
             coef = taylor(e, "Q")
-            draw = (lambda n, law=law: amp * (RNG.uniform(-1, 1, n) if law == "uniform" else cantor(n)))
+
+            def draw(n, law=law):
+                return (amp * (RNG.uniform(-1, 1, n) if law == "uniform" else cantor(n)))
             left, right = draw((samples, 2 * length)), draw((samples, 2 * length))
             short = green_abs(*weyl_lines(coef, left[:, :length], right[:, :length]))
             g = green_abs(*weyl_lines(coef, left, right))
@@ -275,7 +285,8 @@ def test_tail(samples: int, length: int, amp: float) -> None:
     for delta in (1e-2, 1e-3, 1e-4):
         gd = green_abs(*weyl_lines(taylor(e + 1j * delta, "Q"), left, right))
         errs.append(np.median(np.abs(gd / g0 - 1)))
-    print("   E = 0.7: median |G(E+i delta)|/|G(E+i0)| - 1 for delta = 1e-2, 1e-3, 1e-4: " + ", ".join(f"{x:.1e}" for x in errs))
+    print("   E = 0.7: median |G(E+i delta)|/|G(E+i0)| - 1 for delta = 1e-2, 1e-3, 1e-4: "
+          + ", ".join(f"{x:.1e}" for x in errs))
     assert errs[2] < errs[0] and errs[2] < 1e-3
 
 

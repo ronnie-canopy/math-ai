@@ -1,0 +1,19 @@
+% christoffel_3_systems.tex Proposition 5.1 prop:spikes
+For this Neumann problem the spectral measure has a positive continuous density $w$ and no singular part on $(0,\infty)$. Locally uniformly there,
+\[
+ L\lambda_L(x)\longrightarrow 2\pi\sqrt{x}\,w(x).
+\]
+
+Set $h=Fu-u'$. At $z=k^2$, $k>0$, the system is $u'=Fu-h$, $h'=k^2u-Fh$. The angle of $(u,h/k)$ starting at zero solves
+\[
+ \theta'=k-F\sin(2\theta),\qquad |\theta(L,k)-kL|\le\|F\|_1 .
+\]
+It increases strictly in $k$ at $L>0$ by the scalar variational equation, and tends to zero as $k\downarrow0$ for fixed $L$. The Neumann--Dirichlet form equals $\int_0^L|u'-Fu|^2$ by integration by parts and has no zero eigenvector. Counting the crossings of $\pi/2+\pi\mathbb Z$ gives $\sigma_L((-\infty,k^2])=k/\pi+O(1/L)$.
+
+Let $D(t,k)$ be the transfer in the changed coordinates and $D_0$ its free version. On compact positive $k$ intervals $D_0$ and its inverse are uniformly bounded for all real $t$. Thus $C_R=D_0(-R,k)D(R,k)$ converges uniformly to a continuous real determinant-one matrix $C_\infty$. Indeed its differential equation has coefficient $F(R)D_0(-R,k)\operatorname{diag}(1,-1)D_0(R,k)$, bounded in norm by a constant times $|F(R)|$.
+
+Truncate $F$ after complete intervals at $R=2^n+1$. The coordinate change is the identity at $0$ and $R$. The truncated Weyl function has boundary value $C_R^{-1}\cdot(i/k)$ under the fractional linear action, since the free transfer fixes $i/k$. This expression extends analytically from above through positive energies using the local square root. Thus on this interval the truncated measure has only the density
+\[
+ w_R(k^2)=\frac{1}{\pi(k(C_R)_{11}^2+(C_R)_{21}^2/k)} .
+\]
+These densities converge locally uniformly to the same expression with $C_\infty$, positive and continuous. The measures converge vaguely by the nested disk argument of Lemma~\ref{lem:norm}, as the systems agree up to $R$. This proves the assertion about the measure. The limiting count density is $1/(2\pi\sqrt x)$, so \eqref{eq:limit} gives the result.

@@ -1,18 +1,19 @@
 """Trace formulas for odd order n (Theorem VII.2.3), tested for n = 3 and n = 5.
 
-The theorem: log(G_H / G_0)(x, x, lam) ~ sum_m c_m(x) zeta^-m uniformly on Im lam >= 0 (zeta = z^(1/n), z = -i lam), with c_m from
-the formal diagonalization (odd_resolvent.py), and for every R >= R_0
+The theorem: log(G_H / G_0)(x, x, lam) ~ sum_m c_m(x) zeta^-m uniformly on Im lam >= 0 (zeta = z^(1/n), z = -i lam),
+with c_m from the formal diagonalization (odd_resolvent.py), and for every R >= R_0
     pi int_{-R}^{R} lam^j (xi - xi_0) dlam = -Im int_0^pi (R e^(it))^j F(R e^(it)) i R e^(it) dt,   F = log(G_H / G_0),
 so that int_{-R}^{R} lam^j (xi - xi_0) dlam = sum_m K_m(R) + O(R^(j + 1 - (M + 1)/n)), where
     K_m(R) = -(1/pi) Im[ c_m i e^(i pi m / 2n) R^alpha int_0^pi e^(i alpha t) dt ],   alpha = j + 1 - m/n,
 and the term m = n(j + 1) is the constant -Re(i^(j+1) c_(n(j+1))): the trace formula.
 
 A. n = 3: c_6 = -d_6 and c_9 = i d_9 with d_6, d_9 of Part I (Lemma I.4.6, Theorem I.4.7), exactly.
-B. n = 5, constant coefficients a, b, c, e (symbol s(k) = -k^5 + a k^3 - b k^2 - c k + e): G_H(lam + i0) = i sum 1/s'(k) over the roots
-   of s(k) = lam with Im k > 0 or real with s'(k) > 0 (exact). The expansion of G_H at complex and real lam, and
-   int_{-R}^{R} lam^j (xi - xi_0) against sum_m K_m(R) for j = 0, 1.
-C. n = 5, periodic coefficients (the operator of check_odd_order.py, scaled), at x_0 = 0.3: xi from the monodromy matrix at
-   lam + i eps, and int_{-R}^{R} (xi - xi_0) against sum_m K_m(R), j = 0; this tests the derivative terms (b_xx in the limit).
+B. n = 5, constant coefficients a, b, c, e (symbol s(k) = -k^5 + a k^3 - b k^2 - c k + e):
+   G_H(lam + i0) = i sum 1/s'(k) over the roots of s(k) = lam with Im k > 0 or real with s'(k) > 0 (exact).
+   The expansion of G_H at complex and real lam, and int_{-R}^{R} lam^j (xi - xi_0) against sum_m K_m(R) for j = 0, 1.
+C. n = 5, periodic coefficients (the operator of check_odd_order.py, scaled), at x_0 = 0.3:
+   xi from the monodromy matrix at lam + i eps, and int_{-R}^{R} (xi - xi_0) against sum_m K_m(R), j = 0;
+   this tests the derivative terms (b_xx in the limit).
 """
 
 import math
@@ -65,19 +66,22 @@ def part_a() -> None:
     c6 = orv.rationalize(c[6])
     c9 = orv.rationalize(c[9])
     # -d_6 = -(108 p^2 + 16 q^3 + 60 q q_xx + 45 q_x^2 + 12 q_xxxx)/324  (Theorem I.4.7, j = 1)
-    want6 = {(("p", 0), 2): -108, (("q", 0), 3): -16, (("q", 0), 1, ("q", 2), 1): -60, (("q", 1), 2): -45, (("q", 4), 1): -12}
+    want6 = {(("p", 0), 2): -108, (("q", 0), 3): -16, (("q", 0), 1, ("q", 2), 1): -60, (("q", 1), 2): -45,
+             (("q", 4), 1): -12}
 
     def key(m):
         return tuple(x for v, e in m for x in (v, e))
     got6 = {key(m): v for m, v in c6.items()}
-    want6n = {(("p", 0), 2): Fraction(-108, 324), (("q", 0), 3): Fraction(-16, 324), (("q", 0), 1, ("q", 2), 1): Fraction(-60, 324),
+    want6n = {(("p", 0), 2): Fraction(-108, 324), (("q", 0), 3): Fraction(-16, 324),
+              (("q", 0), 1, ("q", 2), 1): Fraction(-60, 324),
               (("q", 1), 2): Fraction(-45, 324), (("q", 4), 1): Fraction(-12, 324)}
     del want6
     ok6 = len(got6) == len(want6n) and all(got6[k][0] == (want6n[k], 0) and got6[k][1] == (0, 0) for k in want6n)
     # -d_9 = (36p^3 + 16 p q^3 + 60 p q q_xx + 45 p q_x^2 + 12 p q_xxxx + 80 p_x q q_x + 28 p_x q_xxx + 36 p_xx q^2
     #         + 52 p_xx q_xx + 48 p_xxx q_x + 24 p_xxxx q + 4 p_xxxxxx)/162, and c_9 = i^9 d_9 = i d_9
     want9 = {(("p", 0), 3): 36, (("p", 0), 1, ("q", 0), 3): 16, (("p", 0), 1, ("q", 0), 1, ("q", 2), 1): 60,
-             (("p", 0), 1, ("q", 1), 2): 45, (("p", 0), 1, ("q", 4), 1): 12, (("p", 1), 1, ("q", 0), 1, ("q", 1), 1): 80,
+             (("p", 0), 1, ("q", 1), 2): 45, (("p", 0), 1, ("q", 4), 1): 12,
+             (("p", 1), 1, ("q", 0), 1, ("q", 1), 1): 80,
              (("p", 1), 1, ("q", 3), 1): 28, (("p", 2), 1, ("q", 0), 2): 36, (("p", 2), 1, ("q", 2), 1): 52,
              (("p", 3), 1, ("q", 1), 1): 48, (("p", 4), 1, ("q", 0), 1): 24, (("p", 6), 1): 4}
     got9 = {key(m): v for m, v in c9.items()}
@@ -193,7 +197,8 @@ def _c_xi_low(lam: float) -> float:
 
 
 def _c_subspace(lam: float, start: float, end: float, take: str) -> np.ndarray:
-    """Orthonormal basis at `end` of the 2 most decaying (take = "stable", integrated backwards) or the 3 other directions."""
+    """Orthonormal basis at `end` of the 2 most decaying (take = "stable", integrated backwards) or the 3 other
+    directions."""
     op = _C["op"]
     ev, evec = np.linalg.eig(op.companion(start, lam + 0j))
     order = np.argsort(ev.real)
@@ -270,7 +275,8 @@ def part_c(rho_cache: dict) -> None:
         results[m_max] = total
         print(f"   expansion subtracted to m = {m_max:2d}: integral {total:.6f} (remainder {remainder:+.3e}),"
               f" difference {total - pred - const:+.1e}")
-    # at |lam| = r0 the series is far outside its useful range (each derivative brings 2 pi or 4 pi), so subtract few terms
+    # at |lam| = r0 the series is far outside its useful range (each derivative brings 2 pi or 4 pi),
+    # so subtract few terms
     assert abs(results[5] - pred - const) < 1e-4
 
 

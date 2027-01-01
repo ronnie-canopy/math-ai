@@ -8,16 +8,17 @@ from flint import arb, ctx
 
 
 def main():
-    x,y,q,p,t = sp.symbols("x y q p t", real=True)
+    x, y, q, p, t = sp.symbols("x y q p t", real=True)
     inv = x+sp.I*y
-    u,v = -q*inv/2, -sp.I*p*inv**2
-    E = sp.Matrix([[0,0,0],[u,0,0],[v,u,0]])
+    u, v = -q*inv/2, -sp.I*p*inv**2
+    E = sp.Matrix([[0, 0, 0], [u, 0, 0], [v, u, 0]])
     H = (E+E.H)/2
     s = x*x+y*y
     assert ((t*sp.eye(3)-H).det()-t*(t*t-(q*q*s/2+p*p*s*s)/4)).expand() == 0
 
     ctx.prec = 160
-    k,R,rho = arb(5)/4,arb(3),arb(42)/125
+    k, R, rho = arb(5)/4, arb(3), arb(42)/125
+
     def eta(s):
         return (s/2+s*s).sqrt()/2
 
@@ -29,7 +30,7 @@ def main():
     a = (arb(3).sqrt()*k/(2*R)).acos()
     mean = (arb(3).sqrt()*R*(arb(1)/2+a.sin())-3*k/2*(arb.pi()/6+a))/arb.pi()
     slope = 2*(mean+eta(1/(R*R-k*k))+nu)/(R/k).log()
-    print("cone margin",margin,"slope",slope)
+    print("cone margin", margin, "slope", slope)
     assert arb(427684)/100000 < slope < arb(427685)/100000
     print("ALL PASS")
 

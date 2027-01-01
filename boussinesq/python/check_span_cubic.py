@@ -47,7 +47,7 @@ def system(r, ms, known=None):
     eq = s[f+2:r+1]+t[f+1:]
     deg = list(range(f+2, r+1))+list(range(f+1, r+1))
     weights = list(range(1, d+2))+list(range(1, d+1))
-    if r%3 == 0:
+    if r % 3 == 0:
         u = d*(s[d]-h[-1])
         p1 = u-h[-1]
         p0 = f*t[f]-(f+1)*b[-1]-d*h[-1]*s[d]
@@ -77,10 +77,10 @@ def add(m, t):
 
 def quotient(eq, degrees, size, weights):
     def weight(m):
-        return sum(i*j for i,j in zip(m,weights,strict=True))
+        return sum(i*j for i, j in zip(m, weights, strict=True))
     d = len(eq)
     basis, nf = [], {}
-    forms = [{m: int(c) for m,c in f.to_dict().items()} for f in eq]
+    forms = [{m: int(c) for m, c in f.to_dict().items()} for f in eq]
     assert [max(map(weight, f)) for f in forms] == degrees
     top = sum(degrees)-sum(weights)
     # Each product sums at most len(f) residues times residues.
@@ -123,10 +123,10 @@ def quotient(eq, degrees, size, weights):
             for i, val in nf[a].items():
                 dense[a][i] = val
     assert len(basis) == size and max(map(weight, basis)) == top
+
     def multiply(v):
         return nmod_mat([[nf[add(m, v)].get(j, 0) for j in range(size)] for m in basis], P)
     return basis, [multiply(tuple(int(i == j) for j in range(d))) for i in range(d)]
-
 
 
 def walk_check(r, seed):
@@ -143,7 +143,7 @@ def walk_check(r, seed):
     for _ in range(3*r+4):
         nxt = {}
         for i, val in walk.items():
-            for s, a in rows[i%3].items():
+            for s, a in rows[i % 3].items():
                 nxt[i+s] = (nxt.get(i+s, 0)+a*val) % P
         walk = nxt
         ms.append(walk.get(0, 0))
@@ -153,15 +153,16 @@ def walk_check(r, seed):
     for i, row in enumerate(rows):
         for s, a in row.items():
             q, j = divmod(i+s, 3)
-            mat[i,j] += a*x**(-q)
+            mat[i, j] += a*x**(-q)
     poly = (x*(mat-z*Matrix.eye(3)).det()).expand()
+
     def coeff(j, stop):
-        return [int(poly.coeff(z,j).coeff(x,i)) % P for i in range(1,stop+1)]
-    known = coeff(2,r//3+1)+coeff(1,r//3)
+        return [int(poly.coeff(z, j).coeff(x, i)) % P for i in range(1, stop+1)]
+    known = coeff(2, r//3+1)+coeff(1, r//3)
     eq, extra, _, _, h, b, v = system(r, ms, known)
     assert not any(eq) and not extra
-    for j, values in enumerate((v,b,h)):
-        assert all(a == b0 for a,b0 in zip(values[1:],coeff(j,len(values)-1),strict=True))
+    for j, values in enumerate((v, b, h)):
+        assert all(a == b0 for a, b0 in zip(values[1:], coeff(j, len(values)-1), strict=True))
 
 
 def verify(r):
@@ -172,7 +173,8 @@ def verify(r):
     for i, m in enumerate(mats):
         for a in mats[:i]:
             assert m*a == a*m
-    one = nmod_mat([[int(i==0) for i in range(size)]], P)
+    one = nmod_mat([[int(i == 0) for i in range(size)]], P)
+
     def apply(v, f):
         result = v*0
         for ex, c in f.to_dict().items():
@@ -203,7 +205,7 @@ def verify(r):
 
 
 def main():
-    expected = [(2,416672), (27,161827), (24,437386), (50,491233), (675,162706), (735,564215)]
+    expected = [(2, 416672), (27, 161827), (24, 437386), (50, 491233), (675, 162706), (735, 564215)]
     for r, pair in enumerate(expected, 2):
         for seed in range(3):
             walk_check(r, seed)

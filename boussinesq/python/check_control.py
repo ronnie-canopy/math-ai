@@ -7,14 +7,17 @@ lam_1, ..., lam_N, any a > 0 and any g_1, ..., g_N in SU(B) there are smooth rea
 transfer matrix from -a to a at lam_j is g_j for every j. So every finite set of real numbers other than 0 consists of
 eigenvalues of H for suitable coefficients with support in [-a, a].
 
- A. Exact: the system in these jets and the invariance of B; the relations of the proof: Ad(e^(sX)) E = E - s H - (s^2/2) X,
-    Ad(e^(sX)) Y = Y, Ad(e^(sH)) E = e^s E, Ad(e^(sH)) Y = e^(-2s) Y with H = e_11 - e_33; E - X generates a circle;
-    Y = i e_3 B(., e_3); E, X, Y generate su(B), of dimension 8; the average of Ad(k) Y over the maximal compact subgroup.
+ A. Exact: the system in these jets and the invariance of B; the relations of the proof:
+    Ad(e^(sX)) E = E - s H - (s^2/2) X, Ad(e^(sX)) Y = Y, Ad(e^(sH)) E = e^s E,
+    Ad(e^(sH)) Y = e^(-2s) Y with H = e_11 - e_33; E - X generates a circle;
+    Y = i e_3 B(., e_3); E, X, Y generate su(B), of dimension 8;
+    the average of Ad(k) Y over the maximal compact subgroup.
  B. Exact (rational lam_j): the smallest subspace of su(B)^N that contains (X, ..., X), (Y, ..., Y) and is invariant
-    under the adjoint action of these two and of (E - lam_1 Y, ..., E - lam_N Y) is everything, dimension 8 N, for N = 1, ..., 4;
-    with two equal lam_j it is not.
+    under the adjoint action of these two and of (E - lam_1 Y, ..., E - lam_N Y) is everything, dimension 8 N,
+    for N = 1, ..., 4; with two equal lam_j it is not.
  C. Numerical: smooth q_1, p with support in [-3/2, 3/2] and the two eigenvalues -8 and 3, and others with -8, 3 and 20,
-    found by a Gauss-Newton iteration; D and the number of eigenvalues (Proposition 5.12(v)) from the differential equation.
+    found by a Gauss-Newton iteration; D and the number of eigenvalues (Proposition 5.12(v)) from the differential
+    equation.
  D. Numerical: prescribed values of D at two energies that are not eigenvalues.
 """
 
@@ -87,7 +90,8 @@ def part_a() -> None:
     for m in (E, X, Y, H):
         assert in_algebra(a=m)
     s = sp.symbols("s", real=True)
-    for gen, target, expected in ((X, E, E - s * H - s**2 / 2 * X), (X, Y, Y), (H, E, sp.exp(s) * E), (H, Y, sp.exp(-2 * s) * Y)):
+    for gen, target, expected in ((X, E, E - s * H - s**2 / 2 * X), (X, Y, Y), (H, E, sp.exp(s) * E),
+                                  (H, Y, sp.exp(-2 * s) * Y)):
         g = (s * gen).exp()
         assert (g * target * (-s * gen).exp() - expected).applyfunc(sp.simplify) == sp.zeros(3, 3)
     assert bracket(a=X, b=Y) == sp.zeros(3, 3)
@@ -99,7 +103,8 @@ def part_a() -> None:
     assert generated(controls=[[X], [Y]], acting=[[E], [X], [Y]]) == 8
     print("   v' = (E - lam Y - (q/2) X - p Y) v; E, X, Y, H in su(B); the adjoint actions; E - X has the eigenvalues 0, +-i sqrt 2;")
     print("   Y = i e_3 B(., e_3); E, X, Y generate an algebra of dimension 8 = dim su(1, 2)")
-    # the average of Ad(k) Y over the stabilizer K of the positive vector u0 = (1, 0, 1)/sqrt 2: i v B(., v) for v = k e_3
+    # the average of Ad(k) Y over the stabilizer K of the positive vector u0 = (1, 0, 1)/sqrt 2:
+    # i v B(., v) for v = k e_3
     th, al, be = sp.symbols("theta alpha beta", real=True)
     u0, w1, w2 = sp.Matrix([1, 0, 1]) / sp.sqrt(2), sp.Matrix([1, 0, -1]) / sp.sqrt(2), sp.Matrix([0, 1, 0])
     null = (u0 + sp.exp(I * al) * sp.cos(th) * w1 + sp.exp(I * be) * sp.sin(th) * w2) / sp.sqrt(2)
@@ -115,7 +120,8 @@ def part_a() -> None:
     frame = sp.Matrix.hstack(u0, w1, w2)
     diag = (frame.inv() * avg * frame).applyfunc(sp.simplify)
     print(f"   the average of Ad(k) Y over the maximal compact subgroup is diagonal in the basis u0, w1, w2: {list(diag.diagonal())}")
-    assert diag == sp.diag(diag[0, 0], diag[1, 1], diag[1, 1]) and diag[0, 0] == I / 2 and sp.simplify(diag.trace()) == 0
+    assert diag == sp.diag(diag[0, 0], diag[1, 1],
+                           diag[1, 1]) and diag[0, 0] == I / 2 and sp.simplify(diag.trace()) == 0
 
 
 def part_b() -> None:
@@ -131,11 +137,13 @@ def part_b() -> None:
 # ---------------------------------------------------------------- numerical
 CENTERS: np.ndarray = np.linspace(-1.0, 1.0, 9)
 WIDTH: float = 0.5
-# Solutions found by `solve` from the start 12 exp(-3 x_i^2) for q_1 and a linear function for p (60 and 53 steps), rounded;
-# the script starts from these rounded values, at which D is not small, and solves again.
+# Solutions found by `solve` from the start 12 exp(-3 x_i^2) for q_1 and a linear function for p (60 and 53 steps),
+# rounded; the script starts from these rounded values, at which D is not small, and solves again.
 FOUND: dict[tuple[float, ...], list[float]] = {
-    (-8.0, 3.0): [1.68, 7.57, 5.65, 3.88, 5.84, 6.29, 1.83, -0.14, 12.34, -0.76, -7.48, -0.2, 2.14, -2.3, -2.65, 0.92, 3.31, -5.17],
-    (-8.0, 3.0, 20.0): [-0.34, 8.24, 4.84, 0.55, 5.21, 10.11, 5.17, 0.0, 15.2, 3.38, -3.7, 0.3, 1.76, -1.68, -3.0, -4.14, -3.64, -8.7],
+    (-8.0, 3.0): [1.68, 7.57, 5.65, 3.88, 5.84, 6.29, 1.83, -0.14, 12.34, -0.76, -7.48, -0.2, 2.14, -2.3, -2.65, 0.92,
+                  3.31, -5.17],
+    (-8.0, 3.0, 20.0): [-0.34, 8.24, 4.84, 0.55, 5.21, 10.11, 5.17, 0.0, 15.2, 3.38, -3.7, 0.3, 1.76, -1.68, -3.0,
+                        -4.14, -3.64, -8.7],
 }
 
 
@@ -191,7 +199,8 @@ def part_c() -> None:
             weights[1::2] = 4.0
             weights[[0, -1]] = 1.0
             za, zb = zeta_plus(lams[i]), zeta_plus(lams[j])
-            inner = h / 3 * np.sum(weights * a * np.conj(b)) + a[0] * np.conj(b[0]) / (za + np.conj(zb)) + a[-1] * np.conj(b[-1]) / (np.conj(za) + zb)
+            inner = h / 3 * np.sum(weights * a * np.conj(b)) + a[0] * np.conj(b[0]) / (za + np.conj(zb)) + a[
+                -1] * np.conj(b[-1]) / (np.conj(za) + zb)
             norms = np.sqrt(h / 3 * np.sum(weights * abs(a) ** 2) * h / 3 * np.sum(weights * abs(b) ** 2))
             print(f"      (psi_{i + 1}, psi_{j + 1}) / (|psi_{i + 1}| |psi_{j + 1}|) = {abs(inner) / norms:.1e}")
             assert abs(inner) / norms < 1e-7

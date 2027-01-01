@@ -58,7 +58,9 @@ def green_diag(e, xs, K=28.0):
     zeta = abs(e) ** (1 / 3) * np.exp(-1j * np.pi / 6 * np.sign(e))
     X = K / zeta.real  # contamination from the start point ~ exp(-K)
     opts = {"rtol": 1e-13, "atol": 1e-16, "method": "DOP853"}
-    jet = lambda t: np.array([1, t, t * t], dtype=complex)
+
+    def jet(t):
+        return np.array([1, t, t * t], dtype=complex)
     P = solve_ivp(rhs(e), (-X, xs[-1]), jet(zeta), t_eval=xs, **opts).y
     th = -np.conj(zeta)
     Q = solve_ivp(rhs(e), (X, xs[0]), jet(th), t_eval=xs[::-1], **opts).y[:, ::-1]

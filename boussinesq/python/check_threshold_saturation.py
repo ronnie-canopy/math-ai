@@ -63,6 +63,7 @@ def cubic(alpha, e, cut):
     init = [1.+0j, h/(e*g*g), (h*h+da-a*h)/(e*g)]
 
     init.append(0.)
+
     def rhs(s, state):
         v, b, c, _ = state
         return [e*np.cosh(s)**3*b, (2*alpha-2)*np.tanh(s)*b+c,

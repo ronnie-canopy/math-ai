@@ -1,16 +1,19 @@
 """Theorem VII.4.8 for n = 7: the central exponents vanish at rate O(eps), at r = 1 and at r = 2.
 
-check_strip_odd.py tests the proof of Theorem VII.4.8 for n = 5, where only r = 1 is an intermediate case. For n = 7 (k = 3)
-both r = 1 and r = 2 are intermediate (1 <= r <= k - 1), and r = 2 is the first case with two positive exponents on each
+check_strip_odd.py tests the proof of Theorem VII.4.8 for n = 5, where only r = 1 is an intermediate case.
+For n = 7 (k = 3) both r = 1 and r = 2 are intermediate (1 <= r <= k - 1),
+and r = 2 is the first case with two positive exponents on each
 side. Tested here:
 
 H = i d^7 + (i/2)(a d^5 + d^5 a) + (i/2)(b d^3 + d^3 b) + (i/2)(c d + d c), formally self-adjoint, with quasi-periodic
 a, b, c (frequencies 1 and sqrt 2, amplitudes 0.15, 0.15, 0.05; no closed form) around a = 7/2, b = 49/16, c = 9/16. The
-constant operator has the symbol k^7 - a k^5 + b k^3 - c k = k (k^2 - 1/4)(k^2 - 1)(k^2 - 9/4): seven real roots at lam = 0,
-five for lam in (0.0966, 0.1809) (r = 1) and three for lam in (0.1809, 0.7488) (r = 2). Expanding
-(i/2)(f d^m + d^m f) = i f d^m + (i/2) sum_{j >= 1} C(m, j) f^{(j)} d^{m-j} gives the coefficients h_j of H = sum h_j d^j.
-(A first version around k (k^2 - 1)(k^2 - 4)(k^2 - 9), at E = 18 and 60, also passed, but there all increments were about
-0.001: the symbol is so steep that the test could not tell O(eps) from smaller rates.)
+constant operator has the symbol k^7 - a k^5 + b k^3 - c k = k (k^2 - 1/4)(k^2 - 1)(k^2 - 9/4):
+seven real roots at lam = 0, five for lam in (0.0966, 0.1809) (r = 1) and three for lam in (0.1809, 0.7488) (r = 2).
+Expanding
+(i/2)(f d^m + d^m f) = i f d^m + (i/2) sum_{j >= 1} C(m, j) f^{(j)} d^{m-j} gives the coefficients h_j of H = sum h_j
+d^j.
+(A first version around k (k^2 - 1)(k^2 - 4)(k^2 - 9), at E = 18 and 60, also passed, but there all increments were
+about 0.001: the symbol is so steep that the test could not tell O(eps) from smaller rates.)
 
 A. Real energy E = 0.14 and E = 0.45 (QR over [L, 2L] on one orbit, L = 2000): the exponents are symmetric,
    gamma_j = -gamma_{8-j} (a test that the coefficients above are self-adjoint), and r = 1, resp. r = 2:
@@ -101,7 +104,8 @@ def main() -> None:
     for E, r in cases:
         g0 = res[(E, 0.0, L, False)]
         sym = np.abs(g0 + g0[::-1]).max()
-        print(f"A. E = {E}: exponents " + ", ".join(f"{v:.4f}" for v in g0) + f"   (|gamma_j + gamma_(8-j)| <= {sym:.1e})")
+        print(f"A. E = {E}: exponents " + ", ".join(f"{v:.4f}" for v in g0)
+              + f"   (|gamma_j + gamma_(8-j)| <= {sym:.1e})")
         assert sym < 3e-3, g0
         assert np.all(g0[:r] > 0.05) and np.all(np.abs(g0[r:N - r]) < 3e-3), g0
         cc = [res[(E, e, L, False)][r:4].sum() / e for e in es]

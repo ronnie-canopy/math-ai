@@ -179,16 +179,19 @@ def count_ovals(s_poly: sp.Poly, t_poly: sp.Poly) -> int:
         return 1 if value > 0 else -1
 
     signs = [sign_at(lo=sp.Rational(lo), hi=sp.Rational(hi)) for lo, hi in intervals]
-    # D < 0 near -infinity and +infinity (leading term -27 z^(2m)): the positive intervals are (r_0, r_1), (r_2, r_3), ...
+    # D < 0 near -infinity and +infinity (leading term -27 z^(2m)): the positive intervals are (r_0, r_1), (r_2, r_3),
+    # ...
     assert disc.LC() < 0 and disc.degree() % 2 == 0 and len(signs) % 2 == 0
     return sum(signs[i] == signs[i + 1] for i in range(0, len(signs), 2))
 
 
 def certify(m: int, s_poly: sp.Poly, t_poly: sp.Poly) -> bool:
-    """Exact certificate: the curve is in the family, nonsingular, and has g ovals besides the branch through P_infinity."""
+    """Exact certificate: the curve is in the family, nonsingular,
+    and has g ovals besides the branch through P_infinity."""
     in_family = (t_poly.degree() == m and t_poly.LC() == 1 and t_poly.coeff_monomial(z ** (m - 1)) == 0
                  and 3 * s_poly.degree() <= 2 * m)
-    return in_family and nonsingular(s_poly=s_poly, t_poly=t_poly) and count_ovals(s_poly=s_poly, t_poly=t_poly) == m - 1
+    return in_family and nonsingular(s_poly=s_poly, t_poly=t_poly) and count_ovals(s_poly=s_poly,
+                                                                                   t_poly=t_poly) == m - 1
 
 
 def epsilon_bound(s0: sp.Poly, t0: sp.Poly, gamma: sp.Poly) -> tuple[int, int, flint.arb]:
@@ -288,7 +291,8 @@ def lemma_tests(m_max: int) -> None:
     count = 0
     for m in (k for k in range(4, m_max + 1) if k % 3):
         k = prescribed_count(m=m)
-        for roots in ([sp.Integer(j) for j in range(1, k + 1)], [sp.Rational(j * j + 1, j + 2) for j in range(1, k + 1)]):
+        for roots in ([sp.Integer(j) for j in range(1, k + 1)],
+                      [sp.Rational(j * j + 1, j + 2) for j in range(1, k + 1)]):
             check_lemma(m=m, roots=roots)
             count += 1
     print(f"Lemma (prescribed positive roots force n more real negative roots, positive residues): "

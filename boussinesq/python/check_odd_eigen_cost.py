@@ -24,7 +24,8 @@ def report(name, ok, detail=""):
         FAIL.append(name)
 
 
-# 1. commutator, on exponentials: u = exp(a x), test function exp(b x), phi = exp(c x), integrated by parts: a + b + c = 0.
+# 1. commutator, on exponentials: u = exp(a x), test function exp(b x), phi = exp(c x), integrated by parts:
+# a + b + c = 0.
 for n in (3, 5, 7, 9):
     k = (n - 1) // 2
     a, b = sp.symbols("a b")
@@ -42,7 +43,8 @@ x = sp.symbols("x", real=True)
 
 
 def flux_sym(re, im, k):
-    d = lambda f, j: sp.diff(f, x, j)
+    def d(f, j):
+        return sp.diff(f, x, j)
     out = 0
     for f in (re, im):
         out += sum((-1)**j * d(f, j) * d(f, 2 * k - j) for j in range(k)) + sp.Rational((-1)**k, 2) * d(f, k)**2
@@ -79,7 +81,8 @@ def leibniz(A, B):
 
 
 def left_polynomial(n, sgn, w=0.05):
-    """U with i U^(n) = sgn b U, U = exp(zeta y) for y <= 0, b = 1 - S(y / w); its Taylor polynomial after the cutoff."""
+    """U with i U^(n) = sgn b U, U = exp(zeta y) for y <= 0, b = 1 - S(y / w);
+    its Taylor polynomial after the cutoff."""
     roots = np.roots([1j] + [0] * (n - 1) + [-sgn])
     zeta = roots[np.argmax(roots.real)]
     S = smooth_step(4)

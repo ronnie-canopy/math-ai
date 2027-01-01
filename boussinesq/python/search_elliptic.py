@@ -64,7 +64,8 @@ def search(m: int, s_value: sp.Expr | None, with_q0: bool) -> list[dict]:
 
     def monomials(wt: int) -> list[sp.Expr]:
         out = []
-        for i, j, k, n6, gg in itertools.product(range(wt // 2 + 1), range(2), range(wt // 4 + 1), range(wt // 6 + 1), range(wt + 1)):
+        for i, j, k, n6, gg in itertools.product(range(wt // 2 + 1), range(2), range(wt // 4 + 1), range(wt // 6 + 1),
+                                                 range(wt + 1)):
             if 2 * i + 3 * j + 4 * k + 6 * n6 + gg == wt and (with_q0 or gg == 0):
                 out.append(w**i * wp**j * g2**k * g3**n6 * gam**gg)
         return out

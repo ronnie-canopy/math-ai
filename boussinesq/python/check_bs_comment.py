@@ -9,14 +9,14 @@ B. (exact, symbolic) The counting step of Proposition 3 of the comment: for deg 
    W = 2 T' S - 3 T S' has degree 3N + d with leading coefficient (6N + 2 - 3d) s_d != 0; the bound
    floor((3N + d + floor(d/2) + 1) / 2) on compact ovals is <= 3N - 1 for d <= 2N - 1 (h_2 = 0) and equals 3N for
    d = 2N, for N <= 30.
-C. (exact) The bound is attained for N = 1: an explicit nonsingular curve with h_2 = 0 and two compact ovals (r = 3 = g),
-   found by a small integer search. Independently certify the printed polynomial by Sturm variations and rational
+C. (exact) The bound is attained for N = 1: an explicit nonsingular curve with h_2 = 0 and two compact ovals (r = 3 =
+   g), found by a small integer search. Independently certify the printed polynomial by Sturm variations and rational
    sign brackets, so changing the search order cannot silently change the example being tested.
 D. (numerical) A random hill-climbing search over N = 1 curves never finds more than two compact ovals with h_2 = 0 and
    finds three with h_2 free (consistency, not proof).
 E. (exact) The count in journal Conjecture 3 on their example (80): the classes of e_1 and e_3 in F_2^3 / H F_2^3, with
-   H = 2 Re tau mod 2 read from (80), coincide and are nonzero, so the shifts by (1/2) omega_1 and (1/2) omega_3 generate
-   2 = 2^1 translates, not 2^2.
+   H = 2 Re tau mod 2 read from (80), coincide and are nonzero,
+   so the shifts by (1/2) omega_1 and (1/2) omega_3 generate 2 = 2^1 translates, not 2^2.
 Run from inside python/. About 20 s.
 """
 

@@ -40,12 +40,14 @@ print(f"e = {e1}, {e2}, {e3};  g2 = {g2:.4f}, g3 = {g3:.4f};  period = {per:.12f
 
 def rhs(x, v, z):
     w, wp_, m = v[0].real, v[1].real, v[2:].reshape(3, 3)
-    a = np.array([[0, 1, 0], [0, 0, 1], [z + 1.5 * wp_, 3 * w, 0]], dtype=complex)  # q1 = -3W: psi''' = -q1 psi' - q1'/2 psi + z psi
+    # q1 = -3W: psi''' = -q1 psi' - q1'/2 psi + z psi
+    a = np.array([[0, 1, 0], [0, 0, 1], [z + 1.5 * wp_, 3 * w, 0]], dtype=complex)
     return np.concatenate([[wp_, 6 * w**2 - g2 / 2], (a @ m).ravel()])
 
 
 def state(x0):
-    s = solve_ivp(lambda x, v: [v[1], 6 * v[0] ** 2 - g2 / 2], (0, x0), [e3, 0.0], rtol=1e-13, atol=1e-14, method="DOP853")
+    s = solve_ivp(lambda x, v: [v[1], 6 * v[0] ** 2 - g2 / 2], (0, x0), [e3, 0.0], rtol=1e-13, atol=1e-14,
+                  method="DOP853")
     return s.y[0, -1], s.y[1, -1]
 
 
@@ -63,7 +65,8 @@ def direct(lam, x0):
     ev, er = np.linalg.eig(mon)
     inv = np.linalg.inv(er)
     # For Im lam > 0 exactly one multiplier lies outside the unit circle (Part II, Proposition 2.1(i)); the other two
-    # decay at +infinity. Near the real axis one of them is within rounding error of the circle, so do not test |ev| < 1.
+    # decay at +infinity. Near the real axis one of them is within rounding error of the circle,
+    # so do not test |ev| < 1.
     dec = [j for j in range(3) if j != int(np.argmax(np.abs(ev)))]
     q = sum(np.outer(er[:, j], inv[j, :]) for j in dec)
     g_l = q[0, 2]  # kernel of (L_3 - z)^{-1} on the diagonal (sign fixed against the free operator, see test 0)

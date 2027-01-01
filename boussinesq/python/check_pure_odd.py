@@ -1,11 +1,13 @@
 """X.4.1. Removing singular spectrum by a local perturbation in every odd order, and for systems of signature (p, q).
 
-A. One energy, order n = 3, 5, 7: the first variations of the transfer matrix in the n - 1 real coefficients span the whole
+A. One energy, order n = 3, 5, 7: the first variations of the transfer matrix in the n - 1 real coefficients span the
+   whole
    Lie algebra (dimension n^2 - 1).  The conditions D_j(M) = 0, M' = A M + M A*, and their derivatives at one point have
    rank n^2 - 1 on matrices M(0), for random Taylor coefficients.  Exact: the rank modulo a prime is a lower bound.
 B. The step of the proof at a singular pair (X, Y) of contractions with ker(1 - Y* X) of dimension mu: the derivative of
    (Im <a, Ma>, <a', Ma>, <X a~, e_i>) in the group directions has the rank 2 mu - 1 + 2 |p - q|.  Numerical.
-C. P(smallest singular value of 1 - Y* X < h) is of the order h^(1 + |p - q|) for X uniform on the isometries C^p -> C^q,
+C. P(smallest singular value of 1 - Y* X < h) is of the order h^(1 + |p - q|) for X uniform on the isometries C^p ->
+   C^q,
    also if Y is not an isometry (then smaller).  Monte Carlo.
 The spectral conclusion is not tested.
 """
@@ -48,7 +50,8 @@ def rank_mod(rows, p):
 
 
 def coefficients(im, n, g, order, p):
-    """Taylor lists mod p of h_l in H = i d^n + sum_l h_l d^l from the real functions g_j; im = +-i gives the conjugate."""
+    """Taylor lists mod p of h_l in H = i d^n + sum_l h_l d^l from the real functions g_j;
+    im = +-i gives the conjugate."""
     h = [[0] * order for _ in range(n)]
 
     def add(row, func, der, c):                                       # h_row += c * func^(der)
@@ -81,7 +84,8 @@ def part_a(rng):
         last = []
         for im in (I, p - I):                                         # u^(n) = (lam u - sum h_l u^(l)) / (+- i)
             h, inv = coefficients(im, n, g, order, p), pow(im, p - 2, p)
-            last.append([[(inv * ((lam if (l == 0 and t == 0) else 0) - h[l][t])) % p for t in range(order)] for l in range(n)])
+            last.append([[(inv * ((lam if (l == 0 and t == 0) else 0) - h[l][t])) % p for t in range(order)]
+                         for l in range(n)])
         # M_{ab}(x) = sum of u^(a) conj(v)^(b): Taylor coefficients as linear forms in M(0)
         size = n * n
         M = [[[[0] * size for _ in range(n)] for _ in range(n)]]
@@ -170,7 +174,8 @@ def part_b(rng):
                             h[i, j], h[j, i] = c, np.conj(c)
                             w, U = np.linalg.eigh(h)
                             rot = [U * np.exp(1j * s * eps * w) @ U.conj().T for s in (1, -1)]
-                            J.append((coordinates(rot[0] @ X0, Y, E, mu) - coordinates(rot[1] @ X0, Y, E, mu)) / (2 * eps))
+                            J.append((coordinates(rot[0] @ X0, Y, E, mu)
+                                      - coordinates(rot[1] @ X0, Y, E, mu)) / (2 * eps))
                 sv = np.linalg.svd(np.array(J), compute_uv=False)
                 want = 2 * mu - 1 + 2 * (q - p)
                 ok &= len(sv) == want and sv[-1] > 1e-3
@@ -180,7 +185,8 @@ def part_b(rng):
 
 def part_c(rng):
     ok = True
-    for p, q, s in ((1, 2, None), (2, 3, None), (3, 4, None), (1, 3, None), (2, 4, None), (2, 2, None), (2, 3, 0.3), (2, 3, 0.95)):
+    for p, q, s in ((1, 2, None), (2, 3, None), (3, 4, None), (1, 3, None), (2, 4, None), (2, 2, None), (2, 3, 0.3),
+                    (2, 3, 0.95)):
         Y = np.eye(q, p, dtype=complex)
         if s is not None:
             Y[p - 1, p - 1] = s

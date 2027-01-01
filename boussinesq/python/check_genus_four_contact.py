@@ -1,13 +1,17 @@
 """A periodic pair of genus four with contact of order five (notes/genus-four-contact.md, issue 373).
 
-H = D^3 - (q D + D q)/2, p = 0, q = c + eps cos x + sum_{n >= 3} 2 h_n cos(n x), period 2 pi. The h_n close the double points of index n >= 3.
-A. Exact: the three modes -1, 0, 1 at k = eps kappa give E = 2k + eps^3 F(kappa) + ..., F = const kappa - (11 + 144 s) kappa^3 - 216 kappa^5,
-   where 1 - c = (s + 3/32) eps^2. The cubic term vanishes at 1 - c = 5 eps^2/288, the value of Theorem IV.6.4.
-B. Newton's method for h_3, ..., h_7: at each double point the 2 x 2 Schur complement vanishes completely (four equations, three
-   unknowns k, E, h_n by symmetry). h_n = O(eps^n).
+H = D^3 - (q D + D q)/2, p = 0, q = c + eps cos x + sum_{n >= 3} 2 h_n cos(n x), period 2 pi.
+The h_n close the double points of index n >= 3.
+A. Exact: the three modes -1, 0, 1 at k = eps kappa give E = 2k + eps^3 F(kappa) + ...,
+   F = const kappa - (11 + 144 s) kappa^3 - 216 kappa^5, where 1 - c = (s + 3/32) eps^2.
+   The cubic term vanishes at 1 - c = 5 eps^2/288, the value of Theorem IV.6.4.
+B. Newton's method for h_3, ..., h_7: at each double point the 2 x 2 Schur complement vanishes completely (four
+   equations, three unknowns k, E, h_n by symmetry). h_n = O(eps^n).
 C. For these q the constant c with E'''(0) = 0, and E^(5)(0) eps^2 -> -216 * 120.
-D. Discriminant of the monodromy: winding number 8 near E = 0 with distinct zeros, 2 at each closed double point with a double zero.
-E. The two-pole pairs of genus two (II.4.6): number of inflections on a grid, all of contact three (numerical, no theorem)."""
+D. Discriminant of the monodromy: winding number 8 near E = 0 with distinct zeros,
+2 at each closed double point with a double zero.
+E. The two-pole pairs of genus two (II.4.6): number of inflections on a grid,
+all of contact three (numerical, no theorem)."""
 from concurrent.futures import ProcessPoolExecutor
 from itertools import pairwise
 
@@ -122,7 +126,8 @@ def taylor(c, eps, h):
             v = v/mp.norm(v)
             en = (v.T*a*v)[0]/(v.T*v)[0]
         vals.append(en)
-    return [mp.re(sum(v*mp.expjpi(-mp.mpf(2*j*q)/m) for j, v in enumerate(vals))/m/r**q*mp.factorial(q)) for q in (1, 3, 5)]
+    return [mp.re(sum(v*mp.expjpi(-mp.mpf(2*j*q)/m) for j, v in enumerate(vals))/m/r**q*mp.factorial(q))
+            for q in (1, 3, 5)]
 
 
 def discriminant(en, c, eps, h):
@@ -136,7 +141,8 @@ def discriminant(en, c, eps, h):
         # jet (u, Du, D^2 u - q u/2): D^3 u - q Du - (Dq) u/2 = E u
         a = np.array([[0, 1, 0], [q/2, 0, 1], [en, q/2, 0]], complex)
         return (1j*a@y.reshape(3, 3)).ravel()
-    m = solve_ivp(rhs, (0, 2*np.pi), np.eye(3, dtype=complex).ravel(), method='DOP853', rtol=1e-12, atol=1e-13).y[:, -1].reshape(3, 3)
+    m = solve_ivp(rhs, (0, 2*np.pi), np.eye(3, dtype=complex).ravel(), method='DOP853', rtol=1e-12,
+                  atol=1e-13).y[:, -1].reshape(3, 3)
     a, b = np.trace(m), np.trace(np.linalg.inv(m))
     return a*a*b*b-4*a**3-4*b**3+18*a*b-27
 

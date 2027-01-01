@@ -83,7 +83,8 @@ def run(m: int, homogeneous: bool) -> None:
     ds, dt = (2 * m) // 3, m - 1
     print(f"\nm={m} genus {g} gaps {gaps} phi {phi} lead {lead}")
     # unknown curve coefficients: s_0..s_ds, t_0..t_dt ; fix points and some coefficients at random
-    pts = [(Fr(random.randint(-9, 9), random.randint(1, 5)), Fr(random.randint(-9, 9), random.randint(1, 5))) for _ in range(g)]
+    pts = [(Fr(random.randint(-9, 9), random.randint(1, 5)), Fr(random.randint(-9, 9), random.randint(1, 5)))
+           for _ in range(g)]
     free = [("s", k) for k in range(ds + 1)] + [("t", k) for k in range(dt + 1)]
     fixed: dict[tuple[str, int], Fr] = {}
     if homogeneous:  # kill coefficients that the zero-constant flow cannot have is not possible for random divisors
@@ -179,10 +180,12 @@ def run(m: int, homogeneous: bool) -> None:
         Gtot += s * sum(g_o[low_n - k] * z**k for k in range(low_n + 1))
     Ftot, Gtot = sp.expand(Ftot), sp.expand(Gtot)
     Spoly, Tpoly = sp.Poly(s_dgu(Ftot, Gtot), z), sp.Poly(t_dgu(Ftot, Gtot), z)
-    print("top coefficients of S, T:", [Spoly.coeff_monomial(z**k) for k in range(ds, ds - 2, -1)], Tpoly.coeff_monomial(z ** (m - 1)))
+    print("top coefficients of S, T:", [Spoly.coeff_monomial(z**k) for k in range(ds, ds - 2, -1)],
+          Tpoly.coeff_monomial(z ** (m - 1)))
 
     # read off constants and q1, q0
-    rat = lambda e: sp.Rational(e.numerator, e.denominator)
+    def rat(e):
+        return sp.Rational(e.numerator, e.denominator)
     sub: dict[sp.Symbol, sp.Expr] = {}
     from jetlib import dx, jet
 
@@ -227,13 +230,17 @@ def run(m: int, homogeneous: bool) -> None:
         ef = sp.expand(sp.Poly(Ftot, z).coeff_monomial(z ** (n - 1)).subs(sub))
         b1 = ef.coeff(jet("q1", 0))
         c0 = ef.subs({jet("q1", 0): 0, jet("q0", 0): 0})
-        tof = lambda r: Fr(int(sp.numer(r)), int(sp.denom(r)))
+
+        def tof(r):
+            return Fr(int(sp.numer(r)), int(sp.denom(r)))
         q0s = add(Fz[n - 1], q1s, -tof(b1))
         q0s[0] -= tof(c0)
         q0s = [Fr(3, 2) * e for e in q0s]
     rep = {**sub, **jets(q1s, "q1"), **jets(q0s, "q0")}
-    okF = all(sp.expand(sp.Poly(Ftot, z).coeff_monomial(z**k).subs(rep) - rat(Fz.get(k, [Fr(0)])[0])) == 0 for k in range(n + 1))
-    okA = all(sp.expand(alpha_tot.coeff_monomial(z**k).subs(rep) - rat(al.get(k, [Fr(0)])[0])) == 0 for k in range(2 * n + 1))
+    okF = all(sp.expand(sp.Poly(Ftot, z).coeff_monomial(z**k).subs(rep) - rat(Fz.get(k, [Fr(0)])[0])) == 0
+              for k in range(n + 1))
+    okA = all(sp.expand(alpha_tot.coeff_monomial(z**k).subs(rep) - rat(al.get(k, [Fr(0)])[0])) == 0
+              for k in range(2 * n + 1))
     okS = all(sp.expand(Spoly.coeff_monomial(z**k).subs(rep) - rat(sc[k])) == 0 for k in range(ds + 1))
     okT = all(sp.expand(Tpoly.coeff_monomial(z**k).subs(rep) - rat(tc[k])) == 0 for k in range(m + 1))
     print("F matches:", okF, "| alpha matches:", okA, "| S_m = curve:", okS, "| T_m = curve:", okT)

@@ -109,6 +109,7 @@ def main() -> None:
             speed = eigvalsh(y.conj().T @ B @ y)
             worst = max(worst, max(abs(speed - np.array([-abs(v), abs(v)]))))
             # P = L - i R_pair B. Recover K = Im R_pair.
+
             def k(delta, cell=pot, energy0=e):
                 r = 1j*(projection(cell, energy0+1j*delta)-L) @ B
                 return (r-r.conj().T)/(2j)

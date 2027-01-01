@@ -1,4 +1,5 @@
-"""Part II, remark after Proposition 5.4 (`prop:threepointsmall`): three-point eigenvalues for real q_1, q_0 (McKean's case).
+"""Part II, remark after Proposition 5.4 (`prop:threepointsmall`): three-point eigenvalues for real q_1,
+q_0 (McKean's case).
 
 Claims tested. (a) The first-order formula of Proposition II.5.4(i) holds for complex P; for real q_1 = hQ and real
 q_0 = hR (P = -iR) it gives a_n^- = conj(a_n^+), so mu_n(x) moves on the segment between the two zeros of E_M, on the
@@ -65,7 +66,9 @@ def fourier(f, k, m=512):
 def first_order(n, h, c, x):
     _, q, r = pot(h, c)
     t = TW*n/np.sqrt(3)
-    big_p = lambda s: -1j*c*r(s)
+
+    def big_p(s):
+        return -1j*c*r(s)
     a = {s: 0.5*t*fourier(q, s*n) - 1j*fourier(big_p, s*n) for s in (1, -1)}
     mu1 = 1j*t**3 - 1j*h*t*fourier(q, 0) - h*fourier(big_p, 0)
     return mu1 + h/np.sqrt(3)*(W*a[1]*np.exp(TW*1j*n*x) - W**2*a[-1]*np.exp(-TW*1j*n*x)), a
@@ -78,7 +81,8 @@ def main():
         for h in (0.04, 0.02):
             p = pot(h, 1)[0]
             mu0 = 1j*(TW*n/np.sqrt(3))**3
-            e = max(abs(secant(lambda lam, x=x, p=p: d_fun(lam, x, p), mu0 + 0.01, mu0 - 0.01j) - first_order(n, h, 1, x)[0])
+            e = max(abs(secant(lambda lam, x=x, p=p: d_fun(lam, x, p), mu0 + 0.01, mu0 - 0.01j)
+                        - first_order(n, h, 1, x)[0])
                     for x in np.linspace(0, 1, 7)[:-1])
             errs.append(e)
         a = first_order(n, 0.04, 1, 0.0)[1]
@@ -96,7 +100,8 @@ def main():
                     assert np.max(abs(zmu.imag)) > 1e-2
                     print(f"    {name}, h={h}, n={n}: max |Im z(mu)| = {np.max(abs(zmu.imag)):.2f} (not real)")
                     continue
-                rs = sorted((-1j*secant(lambda lam, p=p: e_fun(lam, p), g, g + 0.05)).real for g in (mu0 + 3j*h, mu0 - 3j*h))
+                rs = sorted((-1j*secant(lambda lam, p=p: e_fun(lam, p), g, g + 0.05)).real
+                            for g in (mu0 + 3j*h, mu0 - 3j*h))
                 assert np.max(abs(zmu.imag)) < 1e-8 and rs[0] - 1e-8 < zmu.real.min() and zmu.real.max() < rs[1] + 1e-8
                 hits = []
                 for r in rs:   # (c): the real Floquet solution at the branch point and its zeros
@@ -109,7 +114,9 @@ def main():
                     v = np.linalg.svd(m - rho.real*np.eye(3))[2][-1].conj()
                     v = v*np.exp(-1j*np.angle(v[np.argmax(abs(v))]))
                     assert np.max(abs(v.imag)) < 1e-5
-                    f0 = lambda x, r=r, p=p, v=v: (monodromy(1j*r, 0.0, p, period=x) @ v.real)[0].real if x > 0 else v.real[0]
+
+                    def f0(x, r=r, p=p, v=v):
+                        return (monodromy(1j*r, 0.0, p, period=x) @ v.real)[0].real if x > 0 else v.real[0]
                     grid = np.linspace(1e-9, 1, 41)
                     vals = [f0(x) for x in grid]
                     zeros = [brentq(f0, grid[i], grid[i+1], xtol=1e-12) for i in range(40) if vals[i]*vals[i+1] < 0]

@@ -8,6 +8,7 @@ def moment(k, a, b, u, zero):
     p, q = {0: zero+1}, dict(enumerate(a))
     for t in range(2, k+1):
         out = {}
+
         def add(i, val, out=out, t=t):
             if 2*i <= k-t:
                 out[i] = out.get(i, zero)+val

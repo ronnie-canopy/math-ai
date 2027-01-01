@@ -3,8 +3,8 @@
 1. Exponents: kappa^(n-2)/Q and |E|^((n-2)/(n-1)) / (Q^(1/(n-1)) P^((n-2)/(n-1))) are invariant under dilation, agree at
    kappa = P/Q, and follow from the bound with both ranges at scale s = P/Q (sympy).
 2. The flux of r_0, g_0: the commutator with phi contains 2 g_0 phi' |u|^2 only (sympy).
-3. g_0 alone: for n = 5, 7, 9 an even piecewise constant g_0 with r_0 = 0 for which 1 is an eigenvalue. The matching is a
-   square real system. A Krawczyk test in ball arithmetic proves a zero with invertible derivative.
+3. g_0 alone: for n = 5, 7, 9 an even piecewise constant g_0 with r_0 = 0 for which 1 is an eigenvalue.
+   The matching is a square real system. A Krawczyk test in ball arithmetic proves a zero with invertible derivative.
 """
 import sys
 
@@ -27,12 +27,19 @@ def report(name, ok, detail=""):
 n, ka, Q, P, s, t = sp.symbols("n kappa Q P s t", positive=True)
 high = ka**(n - 2) / Q
 low = ka**(n * (n - 2) / (n - 1)) / (Q**(1 / (n - 1)) * P**((n - 2) / (n - 1)))
-zero = lambda e: sp.simplify(sp.expand_log(sp.log(e), force=True))
+
+
+def zero(e):
+    return sp.simplify(sp.expand_log(sp.log(e), force=True))
+
+
 dil = {ka: t * ka, Q: t**(n - 2) * Q, P: t**(n - 1) * P}
-report("dilation", zero(high.subs(dil, simultaneous=True) / high) == 0 and zero(low.subs(dil, simultaneous=True) / low) == 0)
+report("dilation",
+       zero(high.subs(dil, simultaneous=True) / high) == 0 and zero(low.subs(dil, simultaneous=True) / low) == 0)
 report("switch", zero((high / low).subs(ka, P / Q)) == 0)
 factor = P**(n - 2) / Q**(n - 1)
-report("from one scale", zero((ka / s)**(n - 2) * factor / high.subs(ka, ka).subs(s, P / Q)).subs(s, P / Q).simplify() == 0
+report("from one scale",
+       zero((ka / s)**(n - 2) * factor / high.subs(ka, ka).subs(s, P / Q)).subs(s, P / Q).simplify() == 0
        and sp.simplify(zero((ka / s)**(n * (n - 2) / (n - 1)) * factor / low).subs(s, P / Q)) == 0)
 
 # 2. flux of the coefficients, in weak form with real and imaginary parts of u
@@ -50,9 +57,9 @@ report("flux of the coefficients", sp.simplify(comm - 2 * sp.I * g * sp.diff(ph,
 
 
 # 3. g_0 alone at E = 1. Even piecewise constant g_0, h per piece, the last piece reaches the center with length h / 2.
-# A solution that decays on the left continues to one that decays on the right if (after a phase) the even entries of its
-# jet at the center are real and the odd ones imaginary. Unknowns: k complex coefficients, one real part fixed, and two of
-# the constants of g_0. These are n real equations in n unknowns.
+# A solution that decays on the left continues to one that decays on the right if (after a phase) the even entries of
+# its jet at the center are real and the odd ones imaginary. Unknowns: k complex coefficients, one real part fixed,
+# and two of the constants of g_0. These are n real equations in n unknowns.
 def generators(m):
     A = np.diag(np.ones(m - 1), 1).astype(complex)
     A[-1, 0] = -1j
@@ -63,7 +70,8 @@ def generators(m):
 
 def exponents(m):
     """Solutions of i z^m = 1 with positive real part, as multiples of pi: z = exp(i pi t)."""
-    return [t for t in (sp.Rational(4 * j - 1, 2 * m) for j in range(-m, m)) if -sp.Rational(1, 2) < t < sp.Rational(1, 2)]
+    return [t for t in (sp.Rational(4 * j - 1, 2 * m) for j in range(-m, m)) if -sp.Rational(1, 2) < t
+            < sp.Rational(1, 2)]
 
 
 def center(gs, h, m):
@@ -98,10 +106,12 @@ def certify(gs, h, m, prec=256):
     A, Z = generators(m)
     Zb = acb_mat(Z.tolist())
     Ab = acb_mat([[acb(z.real, z.imag) for z in row] for row in A])
-    V = acb_mat([[(acb(0, 1) * arb.pi() * arb(int((t * j).p)) / int((t * j).q)).exp() for t in exponents(m)] for j in range(m)])
+    V = acb_mat([[(acb(0, 1) * arb.pi() * arb(int((t * j).p)) / int((t * j).q)).exp() for t in exponents(m)]
+                 for j in range(m)])
 
     def evaluate(vals, pair, jacobian):
-        """Equations at the balls vals, and columns of the derivative in the free coefficients and the pair of constants."""
+        """Equations at the balls vals, and columns of the derivative in the free coefficients and the pair of
+        constants."""
         cb = acb_mat([[acb(vals[i], vals[k + i])] for i in range(k)])
         mats, ders = [], []
         for i in range(half):
@@ -110,7 +120,8 @@ def certify(gs, h, m, prec=256):
             if jacobian and i in pair:
                 D = Zb * H
                 big = acb_mat([[L[a_, b_] if a_ < m and b_ < m else L[a_ - m, b_ - m] if a_ >= m and b_ >= m
-                                else D[a_, b_ - m] if a_ < m else 0 for b_ in range(2 * m)] for a_ in range(2 * m)]).exp()
+                                else D[a_, b_ - m] if a_ < m else 0 for b_ in range(2 * m)]
+                               for a_ in range(2 * m)]).exp()
                 mats.append(acb_mat([[big[a_, b_] for b_ in range(m)] for a_ in range(m)]))
                 ders.append((i, acb_mat([[big[a_, b_ + m] for b_ in range(m)] for a_ in range(m)])))
             else:
@@ -165,7 +176,8 @@ for m, J, h, amp in ((5, 4, 0.4, 3), (7, 5, 0.4, 4), (9, 6, 0.4, 10)):
         return M @ np.concatenate([c.real, c.imag])
     good = None
     for seed in range(60):
-        sol = least_squares(residual, np.random.default_rng(seed).normal(size=J) * amp, max_nfev=60, xtol=1e-15, ftol=1e-15,
+        sol = least_squares(residual, np.random.default_rng(seed).normal(size=J) * amp, max_nfev=60, xtol=1e-15,
+                            ftol=1e-15,
                             gtol=1e-15)
         if np.max(abs(sol.fun)) < 1e-11 and np.max(abs(sol.x)) < 60 and certify(sol.x, h, m):
             good = sol.x

@@ -105,6 +105,7 @@ def averaged(p, q, nodes, amo=False):
     phase = lam**2
     # Weighted by dE/pi, |phi|^2 becomes |u|^2 dtheta/pi. Each row of
     # the table has one starting site for every possible phase.
+
     def block(n):
         turns, rest = divmod(n, q)
         factor = (1-phase**turns)/(1-phase)

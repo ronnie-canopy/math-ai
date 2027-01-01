@@ -1,12 +1,15 @@
 """Two-pole pairs with a rhombic lattice: genus two with contact 3, 4, 5 and 7 (notes/rhombic-contact.md, issue 381).
 
 Periods 1 and 1/2 + i h, one real zero e of C, kappa < e. Notation and the sextic F from check_two_pole_contact.py.
-Use a6 = L and a5 equal to the two leading coefficients of F in y^2 divided by 768 and 384 respectively. Contact at the point w ~ -2 y^3 is 3 + 2 j if F has degree 6 - j.
+Use a6 = L and a5 equal to the two leading coefficients of F in y^2 divided by 768 and 384 respectively.
+Contact at the point w ~ -2 y^3 is 3 + 2 j if F has degree 6 - j.
 A. Exact: resultant of the two conditions a6 = a5 = 0 after elimination of c.
-B. Interval arithmetic: a unique zero of (a6, a5) in a small box (Krawczyk), with kappa < e and A = kappa - 2 c < 0. Contact seven.
-C. Interval arithmetic at h = 1/2 (g3 = 0, c = 2 pi): L changes sign, contact five. At h = 4/5: T > 0 for one kappa, T < 0 somewhere
-   for another, L > 0 between, so T touches zero at some kappa between: contact four.
-D. The differential operator with p = 0 at the point of B: Taylor coefficients of the band at zero by a Fourier matrix in 40 digits.
+B. Interval arithmetic: a unique zero of (a6, a5) in a small box (Krawczyk), with kappa < e and A = kappa - 2 c < 0.
+Contact seven.
+C. Interval arithmetic at h = 1/2 (g3 = 0, c = 2 pi): L changes sign, contact five. At h = 4/5: T > 0 for one kappa,
+   T < 0 somewhere for another, L > 0 between, so T touches zero at some kappa between: contact four.
+D. The differential operator with p = 0 at the point of B:
+   Taylor coefficients of the band at zero by a Fourier matrix in 40 digits.
    The control has another h. These digits are not certified."""
 import mpmath as mp
 import sympy as sp
@@ -141,11 +144,13 @@ def positive_sextic(f, g2, g3, cc, k):
         u = a.union(b)
         m, d = (a+b)/2, (b-a)/2
         # mean value form
+
         def g(x):
             return sum(co[i]*(scale*x)**i*(1-x)**(6-i) for i in range(7))
 
         def dg(x):
-            return sum(co[i]*scale**i*((i*x**(i-1)*(1-x)**(6-i) if i else 0)-((6-i)*x**i*(1-x)**(5-i) if i < 6 else 0)) for i in range(7))
+            return sum(co[i]*scale**i*((i*x**(i-1)*(1-x)**(6-i) if i else 0)-((6-i)*x**i*(1-x)**(5-i) if i < 6 else 0))
+                       for i in range(7))
         val = g(m)+dg(u)*d*arb(0, 1)
         count += 1
         assert count < 20000

@@ -1,10 +1,12 @@
 """Part VII, Proposition 3.11(i): the matrix 2KB = P + P^dagger - 1 and local spectral masses at every energy.
 
-(A) Random planes V (dimension p, B >= 0) and U (dimension p, B >= 0), nearly degenerate ones included: the eigenvalues of
-    2KB lie in [-1, 1], one is an eigenvalue of multiplicity at least p - q (minus one if q > p), and 4 k_j k_(n+1-j) <= 1.
+(A) Random planes V (dimension p, B >= 0) and U (dimension p, B >= 0), nearly degenerate ones included:
+    the eigenvalues of 2KB lie in [-1, 1], one is an eigenvalue of multiplicity at least p - q (minus one if q > p),
+    and 4 k_j k_(n+1-j) <= 1.
 (B) Exact symbolic identity behind the proof: (1-l) B(a,a) = l B(b,a) and -(1+l) B(b,b) = l B(a,b).
-(C) H = i L_3 with constant q_1 and random piecewise constant p, q_0 = i p: K at complex energies from the transfer matrices, and the
-    spectral matrix of a window [E-r, E+r] by integration of K/pi. In coordinates where B = diag(1,-1,-1) the eigenvalues
+(C) H = i L_3 with constant q_1 and random piecewise constant p, q_0 = i p:
+    K at complex energies from the transfer matrices, and the spectral matrix of a window [E-r,
+    E+r] by integration of K/pi. In coordinates where B = diag(1,-1,-1) the eigenvalues
     m_1 >= m_2 >= m_3 of the window satisfy m_j m_(4-j) <= r^2 and m_1 >= r/pi.
 """
 import numpy as np
@@ -106,7 +108,8 @@ def part_c():
         for r in (0.3, 0.03):
             ev = np.linalg.eigvals(full(energy + 1j * r))
             top, far = max(top, abs(ev).max()), max(far, abs(ev + 1).min())
-            window = sum(wt * r * full(energy + r * x + 1e-9j) for x, wt in zip(nodes, weights)) @ np.linalg.inv(b) / (2 * np.pi)
+            window = sum(wt * r * full(energy + r * x + 1e-9j)
+                         for x, wt in zip(nodes, weights)) @ np.linalg.inv(b) / (2 * np.pi)
             window = c @ window @ c.conj().T
             m = np.linalg.eigvalsh((window + window.conj().T) / 2)
             prod, low = max(prod, abs(m * m[::-1]).max() / r ** 2), min(low, m[-1] / r)

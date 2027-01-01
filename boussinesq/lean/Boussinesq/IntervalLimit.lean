@@ -1,5 +1,10 @@
 import Mathlib
 
+/-!
+Paper XI, Theorem 4.1. Boundary inequalities for three real numbers of sum zero, and factorization of a limit of matrices of
+rank one. The passage to the limit is on paper, see notes/interval-cauchy.md.
+-/
+
 namespace Boussinesq.IntervalLimit
 
 /-- The normalization can be any linear functional, including trace against

@@ -41,8 +41,9 @@ def multiplier(n):
 
 
 def uniform_diagonal():
-    """The constants in the proof of VII.2.2(iii): 2 pi n J <= 13 and 2 (6/5) (13/(2 pi)) 2 < 10. Then the exact density of
-    the operators with symbol k^n + c k^(n-2), c = +-1, at r = 4 M and above against the bound 10 (M/r)^2."""
+    """The constants in the proof of VII.2.2(iii): 2 pi n J <= 13 and 2 (6/5) (13/(2 pi)) 2 < 10.
+    Then the exact density of the operators with symbol k^n + c k^(n-2), c = +-1,
+    at r = 4 M and above against the bound 10 (M/r)^2."""
     a5 = (arb.pi()/10).sin()
     assert 2/(1-4*a5**2).sqrt() < arb("2.6") and 2/(1-a5**2).sqrt() < arb("2.2") and a5 < arb("0.31")
     assert arb(16)/3*arb(3).sqrt() < arb("9.3") and 2*arb(3).sqrt() < arb("3.5")

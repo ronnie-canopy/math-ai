@@ -16,9 +16,10 @@ B. Exact (fractions; zeta = 1 by homogeneity, p = 0).  Formal nonlinear continua
    the right weight, and at the orders n = 7, 13, where that monomial is blind, the defect is exactly zero.  The same
    for m_2 with q_1 = sum_n d_n eps^n x^{3n-2}, seed x (blind orders: all odd n; the defect is zero there).
 C. Numerical, nonlinear.  q_1 = chi(x) * (truncated series of B, order 12), p = 0, with chi = 1 on [-b, 0] and 0 below
-   -2b (smooth), b = 1, eps = 1/2: |m_1 - zeta| at lam = i kappa decays like exp(-(3/2) zeta b) (bounded after the factor exp((3/2) zeta b); the fitted slope is steeper, since the cutoff is flat at -b), while
-   for the visible q_1 = chi x^2 / 2 it decays only like zeta^-3, and m_2 sees the m_1-blind series (-eps/(3 zeta^3)); the same for m_2 with its series (eps = 1/2).  Also
-   at lam on the ray arg lam = pi/4 against r(lam).
+   -2b (smooth), b = 1, eps = 1/2: |m_1 - zeta| at lam = i kappa decays like exp(-(3/2) zeta b) (bounded after the
+   factor exp((3/2) zeta b); the fitted slope is steeper, since the cutoff is flat at -b), while
+   for the visible q_1 = chi x^2 / 2 it decays only like zeta^-3, and m_2 sees the m_1-blind series (-eps/(3 zeta^3));
+   the same for m_2 with its series (eps = 1/2).  Also at lam on the ray arg lam = pi/4 against r(lam).
 Traps: m_1 and m_2 must be compared with the free values zeta, zeta^2, not with each other; forward integration of the
 Weyl solution from -2b - 2 (where the coefficients vanish) is the stable direction.
 """
@@ -56,7 +57,8 @@ def part_a() -> None:
         assert (m2q == 0) == (j % 6 == 1), (j, m2q)
         assert (m2p == 0) == (j % 6 == 3), (j, m2p)
         # the kernel formula: m_1 response to x^j in q_1 is (-1)^(j+1) j! 3^(-(j+2)/2) sin((3-j) pi/6) / zeta^(j+1)
-        pred = (-1) ** (j + 1) * sp.factorial(j) * sp.Integer(3) ** (-sp.Rational(j + 2, 2)) * sp.sin((3 - j) * sp.pi / 6)
+        pred = (-1) ** (j + 1) * sp.factorial(j) * sp.Integer(3) ** (-sp.Rational(j + 2, 2)) * sp.sin(
+            (3 - j) * sp.pi / 6)
         assert sp.simplify(m1q * z ** (j + 1) - pred) == 0, (j, m1q, pred)
         # the kernels of Proposition I.6.4(i), with int_{-inf}^0 y^j e^{s y} dy = (-1)^j j! / s^(j+1)
         om = sp.exp(2 * sp.pi * sp.I / 3)

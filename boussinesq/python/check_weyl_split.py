@@ -1,37 +1,45 @@
-"""Lemma VII.4.5 and Proposition VII.4.6: the Weyl spaces split the cocycle, Re w = T, and the Gramian over epsilon is monotone in a graph normalization.
+"""Lemma VII.4.5 and Proposition VII.4.6: the Weyl spaces split the cocycle, Re w = T,
+and the Gramian over epsilon is monotone in a graph normalization.
 
 Setting: H = i d^n + sum_{j <= n-2} h_j d^j of odd order n, lam = E + i eps, V = jets at 0 of N_-(lam) (dimension p_+),
 N_+ = jets of N_+(lam) (dimension p_-), B the form of Lemma VII.2.1(ii) (entry (b, a) multiplies f^(a) conj(g^(b))).
 
 Claims tested:
- (i)  B >= c on V and B <= -c on N_+ (unit vectors), so the angle between them is bounded below, the spectrum of the cocycle
-      splits, the exponents on V are >= 0 and those on N_+ are <= 0: kappa_i = gamma_i(lam) for i <= p_+, Re w = T(lam).
+ (i)  B >= c on V and B <= -c on N_+ (unit vectors), so the angle between them is bounded below,
+      the spectrum of the cocycle splits, the exponents on V are >= 0 and those on N_+ are <= 0:
+      kappa_i = gamma_i(lam) for i <= p_+, Re w = T(lam).
  (ii) If p_+ = p_- + 1, write B = [[0, I, 0], [I, 0, 0], [0, 0, 1]] in a basis (n_i, n'_i, c) and V as the graph
-      a = M (b, c) over the last p_+ coordinates; then Gamma = W^* B W = P_b^* M + M^* P_b + P_c^* P_c is the imaginary part of
-      the analytic matrix function 2 i P_b^* M + i P_c^* P_c, and Gamma(E + i eps)/eps is nonincreasing in eps (Loewner order).
-      If p_+ = p_- - 1, the same for the complement V^perp = N_-(conj lam) with -B (anti-analytic in lam; same monotonicity).
+      a = M (b, c) over the last p_+ coordinates; then Gamma = W^* B W = P_b^* M + M^* P_b + P_c^* P_c is the imaginary
+      part of the analytic matrix function 2 i P_b^* M + i P_c^* P_c,
+      and Gamma(E + i eps)/eps is nonincreasing in eps (Loewner order). If p_+ = p_- - 1,
+      the same for the complement V^perp = N_-(conj lam) with -B (anti-analytic in lam; same monotonicity).
 
-A. Constant coefficients (closed form: V is spanned by the exponentials e^{zeta x} with Re zeta > 0), n = 3 (symbol k^3 - 12 k,
-   bad case), n = 5 (a = 5, b = 4 as in check_acmult_odd.py; good case), n = 7 (symbol k(k^2 - 1)(k^2 - 4)(k^2 - 9); bad case):
-   the conservation of B at real lam (orientation of the form), the canonical form, the identity for Gamma, the Cauchy-Riemann
-   equations for M (finite differences), and monotonicity over eps = 0.4, 0.2, ..., 0.0125 at several E (including energies
+A. Constant coefficients (closed form: V is spanned by the exponentials e^{zeta x} with Re zeta > 0),
+   n = 3 (symbol k^3 - 12 k, bad case), n = 5 (a = 5, b = 4 as in check_acmult_odd.py; good case),
+   n = 7 (symbol k(k^2 - 1)(k^2 - 4)(k^2 - 9); bad case): the conservation of B at real lam (orientation of the form),
+   the canonical form, the identity for Gamma, the Cauchy-Riemann equations for M (finite differences),
+   and monotonicity over eps = 0.4, 0.2, ..., 0.0125 at several E (including energies
    where all roots of the symbol are real, where Gamma/eps blows up as eps -> 0).
 B. n = 5, the quasi-periodic weak coefficients of check_ergodic_odd.py (no closed form), E = 2.5 (r = 1) and E = 0.3
-   (all exponents zero): V and N_+ as dominant subspaces of orbits of length 120/eps; (i) the smallest eigenvalue of B on V and
-   the largest on N_+ for orthonormal bases, and the angle; the exponents of the cocycle on V against the top three of the full
-   cocycle over [0, 1500]; (ii) monotonicity of Gamma/eps at x = 0 for eps = 0.2, 0.1, 0.05, 0.025.
+   (all exponents zero): V and N_+ as dominant subspaces of orbits of length 120/eps;
+   (i) the smallest eigenvalue of B on V and the largest on N_+ for orthonormal bases, and the angle;
+   the exponents of the cocycle on V against the top three of the full cocycle over [0, 1500];
+   (ii) monotonicity of Gamma/eps at x = 0 for eps = 0.2, 0.1, 0.05, 0.025.
 
 C. (iv): with the isotropic block chosen inside {v_1 = 0} (e_n and a maximal isotropic subspace of B on the coordinates
-   2..n-1), e_1^T W is constant in lam, Gamma/eps is monotone, and eps * a = eps e_1^T W Gamma^-1 W^* e_1 is nondecreasing in eps:
-   constant coefficients n = 5 (E = -3, 0.3, 2.5, 20), and the quasi-periodic weak (E = 2.5, 0.3) and strong (E = 0.5, 3.0)
-   coefficients, eps = 0.2 ... 0.025.
-D. The window eigenvalues eps * rho_i(E + i eps) on each of 6 windows along one orbit, for (weak, 2.5, L = 1), (strong, 0.5, L = 1),
+   2..n-1), e_1^T W is constant in lam, Gamma/eps is monotone, and eps * a = eps e_1^T W Gamma^-1 W^* e_1 is
+   nondecreasing in eps: constant coefficients n = 5 (E = -3, 0.3, 2.5, 20),
+   and the quasi-periodic weak (E = 2.5, 0.3) and strong (E = 0.5, 3.0) coefficients, eps = 0.2 ... 0.025.
+D. The window eigenvalues eps * rho_i(E + i eps) on each of 6 windows along one orbit, for (weak, 2.5, L = 1),
+   (strong, 0.5, L = 1),
    (strong, 3.0, L = 1), (weak, 2.5, L = 3): all nondecreasing in eps there; numerical evidence only.
-E. The free operator i d^n, closed form (mpmath, 40 digits): on N_-(lam), spanned by e^{kappa x} with Re kappa > 0, the window
-   eigenvalues r_i = 2 eps rho_i are the generalized eigenvalues of C_ij = (e^{s L} - 1)/s against A_ij = 1/s, s = kappa_i + conj kappa_j
-   (int_0^L against int_{-inf}^0). Asserted: the strong form "each eps * rho_i nondecreasing" is false (n = 5, E = 1, L = 3: r_2
-   decreases on 0.1 < eps < 0.4); the largest r_1 and the product of all 1 + r_i are nondecreasing (n = 5, 7, 9; E = +-0.2, +-1, +-3;
-   L = 0.5, 3, 6); every partial sum S_j = sum_{i <= j} log(1 + r_i) satisfies S_j(delta) - S_j(eps) <= eps for delta < eps
+E. The free operator i d^n, closed form (mpmath, 40 digits): on N_-(lam), spanned by e^{kappa x} with Re kappa > 0,
+   the window eigenvalues r_i = 2 eps rho_i are the generalized eigenvalues of C_ij = (e^{s L} - 1)/s against A_ij =
+   1/s, s = kappa_i + conj kappa_j
+   (int_0^L against int_{-inf}^0). Asserted: the strong form "each eps * rho_i nondecreasing" is false (n = 5, E = 1, L
+   = 3: r_2 decreases on 0.1 < eps < 0.4); the largest r_1 and the product of all 1 + r_i are nondecreasing (n = 5, 7,
+   9; E = +-0.2, +-1, +-3; L = 0.5, 3, 6); every partial sum S_j = sum_{i <= j} log(1 + r_i) satisfies S_j(delta) -
+   S_j(eps) <= eps for delta < eps
    (the hypothesis of Proposition VII.4.6 in its form "nondecreasing up to C eps", here with C = 1).
 
 Run from python: python check_weyl_split.py   (about 4 minutes on 7 cores)
@@ -60,14 +68,14 @@ def canonical_e1(Bm):
     n = Bm.shape[0]
     Bh = herm(Bm)
     assert np.abs(Bh[n - 1, 1:]).max() < 1e-12  # e_n is B-orthogonal to {v_1 = 0}
-    C = Bh[1 : n - 1, 1 : n - 1]
+    C = Bh[1: n - 1, 1: n - 1]
     d, U = np.linalg.eigh(C)
     pos = [U[:, i] / math.sqrt(d[i]) for i in range(len(d)) if d[i] > 0]
     neg = [U[:, i] / math.sqrt(-d[i]) for i in range(len(d)) if d[i] < 0]
     cols = [np.eye(n)[:, n - 1].astype(complex)]
     for i in range(min(len(pos), len(neg))):
         v = np.zeros(n, complex)
-        v[1 : n - 1] = pos[i] + neg[i]
+        v[1: n - 1] = pos[i] + neg[i]
         cols.append(v)
     Nm = np.column_stack(cols)
     q = Nm.shape[1]
@@ -80,8 +88,8 @@ def canonical_e1(Bm):
     c = c / math.sqrt((c.conj() @ Bh @ c).real)
     T = np.column_stack([Nm, Y, c])
     can = np.zeros((n, n))
-    can[:q, q : 2 * q] = np.eye(q)
-    can[q : 2 * q, :q] = np.eye(q)
+    can[:q, q: 2 * q] = np.eye(q)
+    can[q: 2 * q, :q] = np.eye(q)
     can[-1, -1] = 1
     assert np.abs(T.conj().T @ Bh @ T - can).max() < 1e-9 and np.abs(T[0, :q]).max() < 1e-12
     return T, q
@@ -178,7 +186,8 @@ def positive_space(W, Bm, lam_dim_plus):
 
 
 def monotone_ok(gammas, epss):
-    """Gamma(eps)/eps nonincreasing in eps: Gamma(delta)/delta - Gamma(eps)/eps >= 0 for delta < eps (epss decreasing)."""
+    """Gamma(eps)/eps nonincreasing in eps: Gamma(delta)/delta - Gamma(eps)/eps >= 0 for delta < eps (epss
+    decreasing)."""
     worst = np.inf
     for a in range(len(epss) - 1):
         D = herm(gammas[a + 1] / epss[a + 1] - gammas[a] / epss[a])
@@ -327,7 +336,8 @@ def window_job(item):
 
 
 def part_c() -> None:
-    """(iv): eps * a nondecreasing in eps; e_1^T W constant in the normalization with e_1^T N = 0; Gamma/eps monotone there."""
+    """(iv): eps * a nondecreasing in eps; e_1^T W constant in the normalization with e_1^T N = 0;
+    Gamma/eps monotone there."""
     epss = [0.2, 0.1, 0.05, 0.025, 0.0125]
     h = {5: 1j, 3: 5j, 1: 4j}
     Bc = b_const(h, 5)
@@ -359,7 +369,8 @@ def part_c() -> None:
             rows.append(first_row_graph(V, T, q)[0])
         assert np.all(np.diff(ea) <= 1e-9 * max(ea)), (k, E, ea)
         assert np.abs(np.array(rows) - rows[0]).max() < 1e-6
-        print(f"   {k}, E = {E}: eps*a at eps = 0.2 ... 0.025: " + ", ".join(f"{v:.4g}" for v in ea) + " (nondecreasing in eps)")
+        print(f"   {k}, E = {E}: eps*a at eps = 0.2 ... 0.025: " + ", ".join(f"{v:.4g}" for v in ea)
+              + " (nondecreasing in eps)")
 
 
 def part_d() -> None:
@@ -404,7 +415,8 @@ def free_job(item):
 
 
 def part_e() -> None:
-    """Free operator: the strong form fails; the largest and the product are monotone; partial sums monotone up to eps."""
+    """Free operator: the strong form fails; the largest and the product are monotone;
+    partial sums monotone up to eps."""
     epss = np.geomspace(0.1, 0.4, 13)
     R = free_job((5, 1.0, 3.0, epss))[:, :3]
     drop2 = (np.diff(R[:, 1]) / R[1:, 1]).min()

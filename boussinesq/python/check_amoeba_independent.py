@@ -1,4 +1,5 @@
-"""Independent floating-point test of Paper 0R (bsq_0r_real_curves), Theorem 4.3, Corollary 4.4, Lemma 4.5 (Claude, review #34/#35, 2026-12-19).
+"""Independent floating-point test of Paper 0R (bsq_0r_real_curves), Theorem 4.3, Corollary 4.4,
+Lemma 4.5 (Claude, review #34/#35, 2026-12-19).
 
 Written without reading check_amoeba.py or check_amoeba_orders.py. Codex's scripts certify the local inequalities of the
 proofs at t = 2^-128; this script tests the conclusions directly at a moderate t, with its own lift.
@@ -11,21 +12,22 @@ Part A (Lemma 10.11). p = (1 + 4er)(u^2 - 1) + e(u^3/r - ru) - b e^2 r^2 u, e = 
     the rectangle 1/2 <= |r| <= 2, 3/4 <= |u| <= 5/4, and d(p/u)/du >= 0.5075 on the real rectangle.
 
 Part B (Theorem 10.9 and Corollary 10.10, attainment). b_t of Proposition 10.7 for n = 1, 2 at t = 1/10 with the lift
-nu = 2(i^2 + j^2) + ij on the triangle T' (lower hull checked unimodular and strict) and nu(C) minimal. The amoeba is cut
-into slices x1 = log|z| = const: the y-roots of f(e^(x1 + i theta), y) over theta give the slice, its gaps the complement.
+nu = 2(i^2 + j^2) + ij on the triangle T' (lower hull checked unimodular and strict) and nu(C) minimal.
+The amoeba is cut into slices x1 = log|z| = const: the y-roots of f(e^(x1 + i theta), y) over theta give the slice,
+  its gaps the complement.
   * The orders (winding numbers) of the bounded gaps are exactly the 3n interior vertices; X = (2n+1, 1) is not one.
   * In every sampled slice both ends of the gap of the hole of v are attained at the phase theta = 0 of
     z = eps_1 e^(x1 + i theta) (65536 phases) by real roots y with sign eps_2, eps = ((-1)^v_2, (-1)^v_1): the boundary
     of the hole is the image of real points in the predicted quadrant ('attained' up to 1e-11 relative: near theta = 0
     the boundary root is flat to 3e-13 over 0.003 radians, checked in 60 digits with mpmath for n = 2, hole (4, 1),
-    x1 = 51.06, so double rounding can move the sampled maximum by a few phases; the roots are polished by Newton steps, since
-    companion eigenvalues lose about 1e-8 for the small roots). (Comparing log|y| values directly is limited to
+    x1 = 51.06, so double rounding can move the sampled maximum by a few phases; the roots are polished by Newton steps,
+    since companion eigenvalues lose about 1e-8 for the small roots). (Comparing log|y| values directly is limited to
     about 1e-8 by the conditioning of the cubic when the coefficients span 100 orders of magnitude, n = 2.)
 Traps: near a balance of two bottom-row terms a root runs off along a tentacle within a tiny theta window, and coarse
 sampling shows false gaps (they even return the order X). Gaps are accepted only if they survive 8192-point sampling,
 keep their order, and persist in a neighbouring slice. At t = 1/2 the lift is not yet in the patchworking regime.
-Real roots of other quadrants come within 1e-6 of the gap ends but lie outside the gap (amoeba points exponentially close
-to the boundary, at the phase theta = pi), which is consistent with the single preimage of Theorem 4.3.
+Real roots of other quadrants come within 1e-6 of the gap ends but lie outside the gap (amoeba points exponentially
+close to the boundary, at the phase theta = pi), which is consistent with the single preimage of Theorem 4.3.
 Run time about 3 minutes (n = 2 dominates).
 """
 import numpy as np
@@ -62,7 +64,8 @@ def part_a():
 
     assert all(abs(v + B_ * E_ * E_) < 1e-15 for v in realvals(1.0, 1.0))
     per = min(max(realvals(rm, um)) for s in np.linspace(0, 1, 2001)
-              for (rm, um) in ((0.5, 0.75 + 0.5 * s), (2.0, 0.75 + 0.5 * s), (0.5 + 1.5 * s, 0.75), (0.5 + 1.5 * s, 1.25)))
+              for (rm, um) in ((0.5, 0.75 + 0.5 * s), (2.0, 0.75 + 0.5 * s), (0.5 + 1.5 * s, 0.75),
+                               (0.5 + 1.5 * s, 1.25)))
     rg, ug = np.meshgrid(np.linspace(0.5, 2, 601), np.linspace(0.75, 1.25, 601))
     dmin = min(((1 + 4 * E_ * s1 * rg) * (1 + 1 / ug ** 2) + 2 * E_ * s2 * ug / (s1 * rg)).min()
                for s1 in (1, -1) for s2 in (1, -1))

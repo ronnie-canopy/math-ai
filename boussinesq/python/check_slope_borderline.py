@@ -50,7 +50,9 @@ def sparse():
         ker = np.tril(np.outer(a, a))
         rare = rng.normal(size=(n, n))*np.outer(mark, mark)
         clean = ker*np.outer(~mark, ~mark)
-        sv = lambda x: np.linalg.svd(x, compute_uv=False)
+
+        def sv(x):
+            return np.linalg.svd(x, compute_uv=False)
         np.testing.assert_allclose(sv(clean+rare), np.sort(np.r_[sv(clean), sv(rare)])[::-1][:n],
                                    atol=1e-12)
         size = isqrt(n)

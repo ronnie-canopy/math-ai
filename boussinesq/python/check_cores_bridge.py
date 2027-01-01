@@ -22,39 +22,56 @@ from sympy.utilities.iterables import partitions
 
 @lru_cache(None)
 def chi(lam, mu):
-    if not mu: return 1 if sum(lam)==0 else 0
-    r,n=mu[0],len(lam); beta=[lam[i]+n-1-i for i in range(n)]; tot=0
+    if not mu:
+        return 1 if sum(lam) == 0 else 0
+    r, n = mu[0], len(lam)
+    beta = [lam[i]+n-1-i for i in range(n)]
+    tot = 0
     for b in beta:
-        nb=b-r
-        if nb<0 or nb in beta: continue
-        sign=(-1)**sum(1 for c in beta if nb<c<b)
-        newb=sorted([c for c in beta if c!=b]+[nb],reverse=True)
-        tot+=sign*chi(tuple(newb[j]-(n-1-j) for j in range(n)),mu[1:])
+        nb = b-r
+        if nb < 0 or nb in beta:
+            continue
+        sign = (-1)**sum(1 for c in beta if nb < c < b)
+        newb = sorted([c for c in beta if c != b]+[nb], reverse=True)
+        tot += sign*chi(tuple(newb[j]-(n-1-j) for j in range(n)), mu[1:])
     return tot
+
+
 def hooks(lam):
-    conj=[sum(1 for r in lam if r>j) for j in range(lam[0])] if lam else []
+    conj = [sum(1 for r in lam if r > j) for j in range(lam[0])] if lam else []
     return [lam[i]-j+conj[j]-i-1 for i in range(len(lam)) for j in range(lam[i])]
+
+
 def dim(lam):
-    p=1
-    for h in hooks(lam): p*=h
+    p = 1
+    for h in hooks(lam):
+        p *= h
     return factorial(sum(lam))//p
-def is_core(lam,h): return all(k%h for k in hooks(lam))
-for s,t in [(3,4),(3,5),(3,7),(4,5),(3,8),(5,6)]:
-    N=(s*s-1)*(t*t-1)//24
-    H={a*s+b*t for a in range(t+N) for b in range(s+N)}
-    cores=[]
+
+
+def is_core(lam, h):
+    return all(k % h for k in hooks(lam))
+
+
+for s, t in [(3, 4), (3, 5), (3, 7), (4, 5), (3, 8), (5, 6)]:
+    N = (s*s-1)*(t*t-1)//24
+    H = {a*s+b*t for a in range(t+N) for b in range(s+N)}
+    cores = []
     for n in range(N+1):
         for P in partitions(n):
-            lam=tuple(sorted([k for k,v in P.items() for _ in range(v)],reverse=True))
-            if is_core(lam,s) and is_core(lam,t): cores.append(lam)
-    ok=0
+            lam = tuple(sorted([k for k, v in P.items() for _ in range(v)], reverse=True))
+            if is_core(lam, s) and is_core(lam, t):
+                cores.append(lam)
+    ok = 0
     for lam in cores:
-        g=len(lam); V={lam[i]+g-1-i for i in range(g)}
-        inv=all(d-h<0 or d-h in V for d in V for h in (s,t))
-        n=sum(lam)
-        van=all(chi(lam,(h,)+(1,)*(n-h))==0 for h in range(2,n+1) if h in H)
-        ok+=inv and van
+        g = len(lam)
+        V = {lam[i]+g-1-i for i in range(g)}
+        inv = all(d-h < 0 or d-h in V for d in V for h in (s, t))
+        n = sum(lam)
+        van = all(chi(lam, (h,)+(1,)*(n-h)) == 0 for h in range(2, n+1) if h in H)
+        ok += inv and van
     assert len(cores) == ok == comb(s+t, s)//(s+t) and max(map(sum, cores)) == N, (s, t)
-    assert hooks(max(cores, key=sum)) and sorted({lam[i]+len(lam)-1-i for lam in [max(cores, key=sum)] for i in range(len(lam))}) == sorted(k for k in range(1, s*t) if k not in H)
+    assert hooks(max(cores, key=sum)) and sorted({lam[i]+len(lam)-1-i for lam in [max(cores, key=sum)] for i in range(
+        len(lam))}) == sorted(k for k in range(1, s*t) if k not in H)
     print(f"({s},{t}): {len(cores)} cores = rational Catalan; all invariant, chi = 0 on the semigroup; largest |lambda| = {N}")
 print("ALL PASS")

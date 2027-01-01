@@ -2,13 +2,15 @@
 
 (a) Exact: for y1'' = (Q+1/2) y1, y2'' = (Q-1/2) y2 the Wronskian u = y1' y2 - y1 y2' has u' = y1 y2 and
     K u = u'''' - 4 Q u'' - 2 Q' u' + u = 0, and i d K = i d^5 + M_3(2Q) + i d.
-(b) Exact: Green's identity behind the criterion, for M_j(f) with j = 1,...,6: conj(v) M_j(f) u - f D_j(v,u) is a derivative.
+(b) Exact: Green's identity behind the criterion, for M_j(f) with j = 1,...,6:
+conj(v) M_j(f) u - f D_j(v,u) is a derivative.
 (c) Numerical, without using (a): Q = 0 on the left, Q = -1/2 - 0.3 cos 2x on the right, random bumps between. The two
     planes of decaying solutions of K u = 0 always meet in a line. With equal ends they do not meet. A change of the
     first-order coefficient removes the intersection (in the five-dimensional solution space of i d K).
-(d) Numerical, order seven: -d^7 - d^5 + (d c d^2 + d^2 c d)/2 + d with c = 0 on the left and c = 1.1 + 0.8 cos 2x on the right.
-    The spaces of decaying solutions have dimension three. They meet in a line after bumps in the coefficients of
-    order three and five, and in zero after a bump in the coefficient of order one.
+(d) Numerical, order seven: -d^7 - d^5 + (d c d^2 + d^2 c d)/2 + d with c = 0 on the left and c = 1.1 + 0.8 cos 2x on
+    the right. The spaces of decaying solutions have dimension three.
+    They meet in a line after bumps in the coefficients of order three and five,
+    and in zero after a bump in the coefficient of order one.
 """
 from itertools import pairwise
 
@@ -86,7 +88,8 @@ class Example:
         return np.vstack([U[1], U[2], U[3] + 2 * Q * U[1], U[4] + 2 * Q * U[2] - (1 + f) * U[0], -f * U[1]]).ravel()
 
     def flow(self, x0, x1, U):
-        return solve_ivp(self.rhs, (x0, x1), U.ravel(), method='DOP853', rtol=1e-10, atol=1e-12, max_step=0.25).y[:, -1].reshape(5, -1)
+        return solve_ivp(self.rhs, (x0, x1), U.ravel(), method='DOP853', rtol=1e-10, atol=1e-12,
+                         max_step=0.25).y[:, -1].reshape(5, -1)
 
 
 def decaying(M, small):
@@ -129,7 +132,8 @@ def numerical():
 
 def order_seven(b3, b5, b1):
     x = sp.symbols('x')
-    c = (1 + sp.tanh(2 * x)) / 2 * (sp.Rational(11, 10) + sp.Rational(4, 5) * sp.cos(2 * x)) + b3 * sp.exp(-2 * (x - 1)**2)
+    c = (1 + sp.tanh(2 * x)) / 2 * (sp.Rational(11, 10)
+                                    + sp.Rational(4, 5) * sp.cos(2 * x)) + b3 * sp.exp(-2 * (x - 1)**2)
     f, g = b5 * sp.exp(-2 * (x - sp.Rational(1, 2))**2), b1 * sp.exp(-2 * x**2)
     coeffs = sp.lambdify(x, [c, c.diff(x), c.diff(x, 2), f, f.diff(x), f.diff(x, 2), f.diff(x, 3), g, g.diff(x)])
 
@@ -151,7 +155,8 @@ def order_seven(b3, b5, b1):
 
     start, end = -3 * np.pi, 4 * np.pi
     frames = []
-    for P, a in ((plane(flow(start - np.pi, start, np.eye(7)), False), start), (plane(flow(end, end + np.pi, np.eye(7)), True), end)):
+    for P, a in ((plane(flow(start - np.pi, start, np.eye(7)), False), start),
+                 (plane(flow(end, end + np.pi, np.eye(7)), True), end)):
         grid = np.linspace(a, 1.0, 7)
         for s, t in pairwise(grid):
             P = np.linalg.qr(flow(s, t, P))[0]

@@ -9,8 +9,9 @@ gives inf spec(-3d^2 - q_1) >= m_0 >= 0 exactly. Only samples with max q_1 > 0 a
 C exp(-(x - d)^2/s_2^2).
 
 Weyl lines. The left line at lambda is the forward-dominant solution from x0 - LINT; the right one enters as the
-backward-dominant solution at conj(lambda), as in lax3.green_dominant. Integration runs in chunks of 4 with renormalization.
-The jets at LINT and 1.5 LINT are compared, and the worse distance between lines is reported.
+backward-dominant solution at conj(lambda), as in lax3.green_dominant.
+Integration runs in chunks of 4 with renormalization. The jets at LINT and 1.5 LINT are compared,
+and the worse distance between lines is reported.
 
 Asserted at E in {-1, -0.2, 0.3, 1.5}, base points x0 in {-1, 0, 0.37, 2}:
   h^(2/3)|G_H(x0, x0, E + ih)| <= 3 and Re b >= h^(2/3)/3 for h = 0.1, 1e-3 (Theorem I.5.4);
@@ -46,7 +47,8 @@ def make(seed):
             y = x - c
             g = b * np.exp(-y * y / s**2)
             d1 = -a1 * w1 * np.sin(w1 * x + t1) - a2 * w2 * np.sin(w2 * x + t2) - 2 * y / s**2 * g
-            d2 = -a1 * w1**2 * np.cos(w1 * x + t1) - a2 * w2**2 * np.cos(w2 * x + t2) + (4 * y * y / s**4 - 2 / s**2) * g
+            d2 = -a1 * w1**2 * np.cos(w1 * x + t1) - a2 * w2**2 * np.cos(w2 * x + t2) + (
+                4 * y * y / s**4 - 2 / s**2) * g
             d3 = (a1 * w1**3 * np.sin(w1 * x + t1) + a2 * w2**3 * np.sin(w2 * x + t2)
                   + (-8 * y**3 / s**6 + 12 * y / s**4) * g)
             return d1, d2, d3
@@ -65,7 +67,8 @@ def make(seed):
         xs = np.linspace(-3, 3, 2401)
         qmax = max(q1(x) for x in xs)
         if qmax > 0:
-            params = {"a1": a1, "a2": a2, "b": b, "c": c, "s": s, "p": pa, "C": cb, "d": d, "s2": s2, "m0": float(m0), "qmax": float(qmax)}
+            params = {"a1": a1, "a2": a2, "b": b, "c": c, "s": s, "p": pa, "C": cb, "d": d, "s2": s2, "m0": float(m0),
+                      "qmax": float(qmax)}
             return (q1, dq1, p, lambda x: 0.0), params
 
 
@@ -89,7 +92,8 @@ def line_dist(u, v):
 
 def run(seed):
     pot, params = make(seed)
-    out = {"seed": seed, "params": params, "maxG": 0.0, "minReb": np.inf, "minsep": np.inf, "maxpair": 0.0, "maxconv": 0.0, "fails": []}
+    out = {"seed": seed, "params": params, "maxG": 0.0, "minReb": np.inf, "minsep": np.inf, "maxpair": 0.0,
+           "maxconv": 0.0, "fails": []}
     for e in ENERGIES:
         for x0 in POINTS:
             for h in HS:

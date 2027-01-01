@@ -1,20 +1,25 @@
-"""Right limits of odd-order operators are reflectionless where the right Weyl space is definite (notes/right-limits.md, #216).
+"""Right limits of odd-order operators are reflectionless where the right Weyl space is definite (notes/right-limits.md,
+#216).
 
-Notation of Theorem VII.2.4 for n = 3: V(x, z) is the B-positive line of jets of the solutions that are square integrable
-at -infinity, U(x, z) the B-orthogonal complement of those at +infinity; both lie in a complex ball of dimension two.
-Tested against: constant coefficients q_1 = 1, p = 0 (three real wave numbers for |E| < 2/(3 sqrt 3), closed form), and a
-periodic background and a smooth bump with no closed form.
+Notation of Theorem VII.2.4 for n = 3: V(x, z) is the B-positive line of jets of the solutions that are square
+integrable at -infinity, U(x, z) the B-orthogonal complement of those at +infinity;
+both lie in a complex ball of dimension two. Tested against: constant coefficients q_1 = 1,
+p = 0 (three real wave numbers for |E| < 2/(3 sqrt 3), closed form),
+ and a periodic background and a smooth bump with no closed form.
  1. constants: V = U (reflectionless), signature (1, 2), and the bump transfer is an isometry of B;
- 2. weak convergence: a bump on the left of a periodic background with three channels. The mean over a set A of energies of
-    Z_V(x, E) - Z_U(x, E) tends to zero as x grows, while the mean of its norm does not;
+ 2. weak convergence: a bump on the left of a periodic background with three channels.
+    The mean over a set A of energies of Z_V(x, E) - Z_U(x, E) tends to zero as x grows,
+    while the mean of its norm does not;
  3. at complex energy two positive lines approach each other (the contraction used in the proof);
- 4. one bump on q_1 = 1 is not reflectionless at any tested energy, so sparse bumps leave one channel; the distance of U from
-    a fixed interior point grows with the number of bumps, and the density of the two outer channels tends to zero.
- 5. Corollary D: cells of two kinds in Fibonacci order. The measure of the energies with three channels, for the periodic
-    approximants with 1, 2, 3, 5, ..., 1597 cells, decreases, as it must if the limit has one channel almost everywhere.
-Arithmetic: numpy, Runge-Kutta of order four with step 1/400, compared with the closed form for constants (error below 1e-9).
-Traps met: at complex energy the lines must be normalized at every step.
-Run time: five seconds on RD's Mac.
+ 4. one bump on q_1 = 1 is not reflectionless at any tested energy, so sparse bumps leave one channel;
+    the distance of U from a fixed interior point grows with the number of bumps,
+    and the density of the two outer channels tends to zero.
+ 5. Corollary D: cells of two kinds in Fibonacci order. The measure of the energies with three channels,
+    for the periodic approximants with 1, 2, 3, 5, ..., 1597 cells, decreases,
+    as it must if the limit has one channel almost everywhere.
+Arithmetic: numpy, Runge-Kutta of order four with step 1/400,
+compared with the closed form for constants (error below 1e-9). Traps met:
+at complex energy the lines must be normalized at every step. Run time: five seconds on an M-series Mac.
 """
 
 import numpy as np
@@ -116,7 +121,8 @@ def test_weak_limit() -> None:
     q = periodic(0)[0]
     one = transfer(0, 1, e, periodic)
     u = positive_mode(one, q)
-    left = transfer(0, 1, e, lambda x: tuple(a + b for a, b in zip(periodic(x), (bump(2.5)(x)[0] - 1, *bump(2.5)(x)[1:]), strict=True)))
+    left = transfer(0, 1, e, lambda x: tuple(a + b for a, b in zip(periodic(x), (bump(2.5)(x)[0] - 1,
+                                                                                 *bump(2.5)(x)[1:]), strict=True)))
     v = np.einsum("eij,ej->ei", left, u)  # a periodic operator with one modified cell on the left
     zu = ball(u, q)
     means, norms = [], []
@@ -143,7 +149,8 @@ def test_contraction() -> None:
         a, b = (w / np.linalg.norm(w, axis=1)[:, None] for w in (a, b))
         assert np.all(form(a, q) > 0) and np.all(form(b, q) > 0)
         gaps.append(np.linalg.norm(ball(a, q) - ball(b, q), axis=1))
-    print("3. distance of two positive lines at three complex energies:", gaps[0].round(2), "->", " ".join(f"{g:.0e}" for g in gaps[-1]))
+    print("3. distance of two positive lines at three complex energies:", gaps[0].round(2), "->",
+          " ".join(f"{g:.0e}" for g in gaps[-1]))
     assert np.max(gaps[-1]) < 1e-3
 
 

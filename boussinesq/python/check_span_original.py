@@ -46,7 +46,7 @@ def certificate(n):
         if poly[n] and (g.is_one() or g == x):
             if n <= 12:
                 for ell in (0, 1, n+1, 3*n+1):
-                    old = reduced(n, ell, [0]+[factorial(i) for i in range(1,n)], False)
+                    old = reduced(n, ell, [0]+[factorial(i) for i in range(1, n)], False)
                     assert int((aa+ell*bb).det())**2 % p == int(nmod_mat(old, p).det())**2 % p
             return p
     raise AssertionError(n)

@@ -1,12 +1,13 @@
 """Slope and expansion at zero when 0 lies in any gap of S = -d^2 - Q, S not positive (notes/zero-slope-gap.md, #239).
 
-Q = pi^2 + b_n cos(2 pi x) on the cell [n, n+1), b_n independent in {6, 9, 12}: zero lies in the first gap above the lowest band, the
-Green diagonal G(x) = G(x,x) of S at zero changes sign. H = i L_{m+1} of (VII.6), m = 2r. Claims:
+Q = pi^2 + b_n cos(2 pi x) on the cell [n, n+1), b_n independent in {6, 9, 12}: zero lies in the first gap above the
+lowest band, the Green diagonal G(x) = G(x,x) of S at zero changes sign. H = i L_{m+1} of (VII.6), m = 2r. Claims:
   E G_H(0,0,ih) = i (C_0 - C_1 h + C_2 h^2 - ...),  C_j = E K^{j+1}(0,0),  C_0 = E G^m/(2 (r!)^2),
   K(x,t) = (r!)^-2 (B if (-1)^r (x-t) >= 0, G(x)^r G(t)^r - B otherwise),
   B = sum_{p=1}^r (-1)^{p+1} C(2r,r+p)/C(2r,r) G(x,t)^{2p} (G(x)G(t))^{r-p}.
-Left: jets U_j = L_j u, transfers of order m+1 by RK4, solutions selected by QR iteration, values at five h, polynomial fit.
-Right: the two second-order solutions, trapezoidal sums (one long string). The same string for both sides.
+Left: jets U_j = L_j u, transfers of order m+1 by RK4, solutions selected by QR iteration, values at five h,
+polynomial fit. Right: the two second-order solutions, trapezoidal sums (one long string).
+The same string for both sides.
 """
 from math import comb, factorial
 
@@ -47,7 +48,8 @@ def green_side(m, h, word):
     """Mean over the middle cells of Im G_H(x,x,ih)."""
     steps = transfers(m, h)[word].reshape(-1, m+1, m+1)
     r = m//2
-    p = r+int(r % 2 == 0)                                # solutions growing to the right; the slow one belongs to them for even r
+    # solutions growing to the right; the slow one belongs to them for even r
+    p = r+int(r % 2 == 0)
     rng = np.random.default_rng(0)
     left = np.empty((len(steps)+1, m+1, p))
     left[0] = np.linalg.qr(rng.normal(size=(m+1, p)))[0]
@@ -111,7 +113,8 @@ def main():
         err = np.abs(fit/(c*np.array([1, -1, 1]))-1)
         good = err[0] < 1e-3 and err[1] < 1e-2 and err[2] < 3e-2
         ok &= good and lo < 0 < hi
-        print(f'order {2*r+1}: G in [{lo:.3f}, {hi:.3f}], min K {kmin:.2e}; C = {c}; fit {fit}; errors', ' '.join(f'{e:.1e}' for e in err),
+        print(f'order {2*r+1}: G in [{lo:.3f}, {hi:.3f}], min K {kmin:.2e}; C = {c}; fit {fit}; errors',
+              ' '.join(f'{e:.1e}' for e in err),
               'ok' if good else 'FAIL')
     print('ALL PASS' if ok else 'FAIL')
     raise SystemExit(0 if ok else 1)

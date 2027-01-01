@@ -37,7 +37,9 @@ T = sp.Function("T")(X)
 def smoothstep(x):
     """0 for x <= -0.35, 1 for x >= -0.1, C-infinity, built from exp(-1/y)."""
     y = (x + 0.35) / 0.25
-    f = lambda s: sp.Piecewise((sp.exp(-1 / s), s > 0), (0, True))
+
+    def f(s):
+        return sp.Piecewise((sp.exp(-1 / s), s > 0), (0, True))
     return f(y) / (f(y) + f(1 - y))
 
 
@@ -50,8 +52,12 @@ def build(lam0: complex, jet: tuple, t: float):
     mp.mp.dps = 60
     zm = [mp.root(-1j * mp.mpc(lam0), 3, kk) for kk in range(3)]
     am = [sum(mp.mpc(jet[mm]) * z ** (-mm) for mm in range(3)) / 3 for z in zm]
-    S = lambda zz: sp.Float(str(mp.re(zz)), 60) + sp.I * sp.Float(str(mp.im(zz)), 60)
-    Sc = lambda zz: sp.Float(str(mp.re(zz)), 60) - sp.I * sp.Float(str(mp.im(zz)), 60)
+
+    def S(zz):
+        return sp.Float(str(mp.re(zz)), 60) + sp.I * sp.Float(str(mp.im(zz)), 60)
+
+    def Sc(zz):
+        return sp.Float(str(mp.re(zz)), 60) - sp.I * sp.Float(str(mp.im(zz)), 60)
     zetas = [complex(z) for z in zm]
     f0 = sum(S(ak) * sp.exp(S(z) * X) for ak, z in zip(am, zm))
     fc = sum(Sc(ak) * sp.exp(Sc(z) * X) for ak, z in zip(am, zm))

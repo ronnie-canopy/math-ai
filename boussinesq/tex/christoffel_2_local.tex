@@ -24,7 +24,7 @@
 Let $\mu$ be a compactly supported measure on the line, and suppose that the logarithm of its density $w$ is integrable on an interval $J$. Nothing else is assumed about $\mu$, which may have a singular part on $J$.
 We show that if the normalized zero counting measures of the orthogonal polynomials converge weakly to $\nu$ along some sequence of degrees, then on $J$ the limit $\nu$ has a positive real analytic
 density $\rho$, and along the same sequence $n\lambda_n(x)\to w(x)/\rho(x)$ almost everywhere on $J$, in particular at every common Lebesgue point of $\mu$ and $\log w$ with $w(x)>0$. For regular measures this is a theorem of M\'at\'e, Nevai and Totik. Conversely, convergence of $n\lambda_n$ at a set of such points that accumulates in $J$ forces the zeros to
-converge. The proof compares $\frac1{2n}\log K_n(z,\bar z)$ with the logarithmic potential of $\nu$ at height $a/n$ above the line. The same method gives the analogue for continuum Schr\"odinger operators, which answers a question of Eichinger. At points that are not Lebesgue points the limit can fail. For densities on $[-1,1]$
+converge. The proof compares $\frac1{2n}\log K_n(z,\bar z)$ with the logarithmic potential of $\nu$ at height $a/n$ above the line. At points that are not Lebesgue points the limit can fail. For densities on $[-1,1]$
 bounded above and below we show that the kernel and its first derivative at the origin converge on the scales $n$ and $n^2$ if and only if $w$ has one-sided averages there.
 \end{abstract}
 \maketitle
@@ -124,29 +124,11 @@ Parts of this are known. For regular measures the first formula in \eqref{eq:jum
 convergence of the full rescaled kernel, on the scale given by the kernel itself, through one-sided limits of $\mu$ at the point. In Theorem~\ref{thm:point} the scale is the degree, and two numbers for each degree suffice. The first number alone does not
 (Remark~\ref{rem:blind}). Oscillation as in the example, where the rescaled kernels approach a periodic family and not a single limit, was found by Eichinger, Kheifets, Luki\'c and Yuditskii \cite{EKLY} for the Cantor measure and for Julia sets, with general conditions.
 
-The proof of Theorem~\ref{thm:main} is not tied to polynomials. Let $V$ be a real potential on $[0,\infty)$ with
-\begin{equation}\label{eq:V}
- \sup_{x\ge0}\int_x^{x+1}|V(t)|\,dt<\infty ,
-\end{equation}
-let $v(x,z)$ solve $-v''+Vv=zv$, $v(0,z)=1$, $v'(0,z)=0$, and let $\mu$ be the spectral measure of $-d^2/dx^2+V$ on the half-line with a Neumann condition at $0$. The Christoffel function is
-\[
- \lambda_L(z)=\Bigl(\int_0^L|v(x,z)|^2\,dx\Bigr)^{-1}.
-\]
-Eichinger \cite[Theorem~1.1]{E} proved that $L\lambda_L\to w/\rho$ locally uniformly where $\mu$ has a positive continuous density $w$ and no singular part, if $V$ is regular in the sense of Stahl and Totik and the essential spectrum $E$ is regular for the Dirichlet problem. Here $\rho$ is the density of the Martin measure of $\C\setminus E$. He asked \cite[p.~4]{E} whether this
-also holds under the Lebesgue point and local Szeg\H{o} conditions of M\'at\'e, Nevai and Totik. It does, and Dirichlet regularity is not needed.
-
-\begin{theorem}\label{thm:schr}
-Let $V$ satisfy \eqref{eq:V}, and let $\log w$ be locally integrable on the open interval $J$, where $w$ is the density of $\mu$. Suppose that
-\[
- -\frac1{2L}\log\lambda_L(z)\longrightarrow U(z)
-\]
-locally uniformly in the upper half-plane as $L\to\infty$ in an unbounded set $N\subset(0,\infty)$. Then $U$ extends continuously by $0$ to $J$, its normal derivative $\pi\rho=\partial_yU$ on $J$ is positive and real analytic, and $L\lambda_L(x)\to w(x)/\rho(x)$ as $L\to\infty$ in $N$ at every admissible point $x\in J$, in particular almost everywhere on $J$.
-If $V$ is regular, the assumption holds for $N=(0,\infty)$, and $U$ is the Martin function of $\C\setminus E$.
-\end{theorem}
+The proof of Theorem~\ref{thm:main} is not tied to polynomials. Its analogue for canonical systems, with Dirac and Schr\"odinger operators as special cases, is the subject of \cite{D3}.
 
 \begin{status}
 Theorem 1.1, Corollaries 1.2, 1.3 and 1.5, Theorem 1.4. Proved below. 31 December 2026. Codex proved Theorem 1.1 for continuous w in notes/christoffel-endpoints.md, section 9, by an identity for the squared Cauchy transform (issue 403, passed by Claude in 407).
-Claude found the proof given here, first for densities bounded above and below (issue 411), then for log w locally integrable with an arbitrary singular part. Theorem 1.4 is Codex's, section 13 of that note (issue 408, passed in 409). The proof of the formulas through the Coulomb equation is Claude's. Codex passed the version of Theorem 1.1 for bounded densities, and Theorem 1.4, at a096c1cda0b48118 (issue 412). Codex passed the version with log w at aeb6ca7dd6fdeb8d (addendum to 412). Theorem 1.6 (Claude, 31 December 2026, from the question on p. 4 of arXiv:2204.05633) passed Codex review with clarifications in issue 416.
+Claude found the proof given here, first for densities bounded above and below (issue 411), then for log w locally integrable with an arbitrary singular part. Theorem 1.4 is Codex's, section 13 of that note (issue 408, passed in 409). The proof of the formulas through the Coulomb equation is Claude's. Codex passed the version of Theorem 1.1 for bounded densities, and Theorem 1.4, at a096c1cda0b48118 (issue 412). Codex passed the version with log w at aeb6ca7dd6fdeb8d (addendum to 412). The former Theorem 1.6 and Section 5 on Schroedinger operators are now contained in Christoffel III (issue 422).
 Script: check\_christoffel\_local.py. Novelty: searches of 31 December 2026 in notes/literature.md, no statement of Theorem 1.1 found, priority open.
 \end{status}
 
@@ -402,66 +384,15 @@ Section 4. Remark 4.4: sufficiency in section 14 of notes/christoffel-endpoints.
 Codex's check\_christoffel\_switch.py has exact controls of the coefficients. Read: Makarov and Poltoratski, pp. 21--25 and 31--32; Eichinger, Lukic and Woracek, Theorems 1.1 and 1.6; Eichinger, Kheifets, Lukic and Yuditskii, pp. 1--10; DLMF 33.2 and 33.11.
 \end{status}
 
-\section{Schr\"odinger operators}
-
-We prove Theorem~\ref{thm:schr}. Let $k_L=1/\lambda_L$ and $h_L=\frac1{2L}\log(k_L/L)$. We use the following facts, for which we refer to \cite[Section~3]{E}. There is a Hilbert space $B_L$ of entire functions, contained isometrically in $L^2(\mu)$, for which $k_L(z)$ is the maximum of $|F(z)|^2$ over the $F\in B_L$ of norm at most $1$. As a set, $B_L$ consists of the functions
-$F(z)=G(\sqrt z)$, where $G$ is even, entire, of exponential type at most $L$, and square integrable on $\R$. The support of $\mu$ is bounded below, and $\int(1+t^2)^{-1}d\mu(t)<\infty$. We take $L\ge1$ and use the notation of Section~\ref{sec:kernel}, where $C$ now depends on $V$ and not on $\mu$ alone.
-
-\begin{lemma}\label{lem:schr}
-\emph{(a)} In the upper half-plane $0\le\Delta\log k_L\le y^{-2}$, and $k_L(s+iy)$ increases with $y\ge0$.
-
-\emph{(b)} For $s\in I$ and $1/L\le y\le1$ the inequalities \eqref{eq:bounds} hold with $n$ replaced by $L$.
-
-\emph{(c)} There is $c>0$ such that $\liminf_{L\to\infty}h_L(z)\ge\im\sqrt{z+c}>0$ in the upper half-plane.
-\end{lemma}
-
-\begin{proof}
-(a) From the differential equation, $(v'\bar v-v\bar v')'=-2iy|v|^2$. Hence
-\[
- k_L(z)=\frac{|v(L,z)|^2}y\im q(z),\qquad q=-\frac{v'(L,z)}{v(L,z)} ,
-\]
-and $\im q>0$. The zeros of $v(L,\cdot)$ are eigenvalues of a self-adjoint problem. So they are real, and the first claim follows as in Lemma~\ref{lem:formula}. For every $x$ the function $v(x,\cdot)$ is real, of order at most $1/2$ and has only real zeros. It is a constant multiple of a product of factors $1-z/t_j$ and possibly a power of $z$, and so $|v(x,s+iy)|$ increases with $y\ge0$.
-
-(b) Choose $c$ such that the support of $\mu$ and $I'$ lie in $[1-c,\infty)$. For the lower bound let $\kappa=\sqrt{s+c}\ge1$, $S(u)=(\sin(Lu/4)/(Lu/4))^4$ and
-\[
- F(z)=\frac{S(\sqrt{z+c}-\kappa)+S(\sqrt{z+c}+\kappa)}{1+S(2\kappa)} .
-\]
-The numerator is even in $\sqrt{z+c}$, so $F$ is entire in $z$. The even entire function $G(k)=F(k^2)$ has exponential type at most $L$ since $|\sqrt{k^2+c}|\le |k|+\sqrt c$, and $G(k)=O(|k|^{-4})$ as $k\to\pm\infty$ on $\R$. So $F\in B_L$, and $F(s)=1$. Let $t\ge1-c$. Since $|\sqrt{t+c}-\kappa|=|t-s|/(\sqrt{t+c}+\kappa)$, we have $F(t)^2\le C/(1+L^2(t-s)^2)$ for $|t-s|\le1$ and $F(t)^2\le CL^{-8}(1+|t|)^{-4}$ for $|t-s|\ge1$. Therefore
-\[
- \lambda_L(s)\le\int F^2\,d\mu\le\frac CL\bigl(1+(P_{1/L}*\mu)(s)\bigr),
-\]
-and the lower bound follows, with the monotonicity in (a).
-
-For the upper bound take an open disc $D$ containing $I'+i[0,1]$. Gronwall's inequality for $(v,v')$ gives $|v(x,z)|\le\exp\int_0^x(1+|z|+|V(t)|)\,dt\le e^{C(1+x)}$ for $z\in\overline D$ by \eqref{eq:V}. Thus $k_L\le e^{CL}$ there. Let $\|F\|\le1$ in $B_L$ and $z=s+iy$. The harmonic measure of $\partial D$ in $D\setminus I'$ at $z$ is at most $g(z)/\min_{\partial D}g\le Cy$, with $g$ as in Lemma~\ref{lem:bounds}. The harmonic measure on $I'$ has a density $q$ satisfying \eqref{eq:harm} by domain monotonicity.
-The total mass $\theta$ of $q$ is at most $1$. As in the proof of Lemma~\ref{lem:bounds}
-\[
- \log|F(z)|^2\le CLy+\int_{I'}\log\frac{|F|^2w}q\,q\,dt+\int_{I'}q\log\frac1w\,dt+\int_{I'}q\log q\,dt ,
-\]
-and by Jensen's inequality the first integral is at most $\theta\log(1/\theta)\le1$. The other two are estimated as before.
-
-(c) Let $F_0(z)=S(\sqrt{z+c})$. This function belongs to $B_L$, and its norm is bounded since $|F_0|\le C(1+|t|)^{-2}$ on the support of $\mu$ for $L\ge1$. As $L\to\infty$, $\frac1L\log|F_0(z)|\to\im\sqrt{z+c}$ for $z$ in the upper half-plane, and $k_L(z)\ge|F_0(z)|^2/\|F_0\|^2$.
-\end{proof}
-
-\begin{proof}[Proof of Theorem~\ref{thm:schr}]
-By assumption $h_L\to U$ locally uniformly in the upper half-plane, and $U$ is harmonic by Lemma~\ref{lem:schr}(a) and positive by (c). Steps~1 to 3 in the proof of Proposition~\ref{prop:height} used only \eqref{eq:bounds}, the bounds for the Laplacian, and that $U$ is the limit of the functions $h_n$ and is not identically zero. They now give that $U$ vanishes on $J$, that $\rho=\frac1\pi\partial_yU$ is positive and real
-analytic there, and \eqref{eq:height} with $n$ replaced by $L$. The sine kernel limit at a Lebesgue point with $w(x)>0$ holds for $K_L(z,\zeta)=\int_0^Lv(x,z)v(x,\zeta)\,dx$ by \cite[Theorem~1.10]{ELS}. So the first part of the proof of Theorem~\ref{thm:main} applies word for word.
-
-If $V$ is regular, then $\frac1x\log|v(x,z)|$ tends to the Martin function $M_E(z)>0$ as $x\to\infty$, locally uniformly in the upper half-plane \cite[Lemma~2.1 and its proof, pp.~6--7]{E}. On each compact subset and for $0<\eps<\min M_E$ there, $|v(x,z)|$ lies between $e^{x(M_E(z)-\eps)}$ and $e^{x(M_E(z)+\eps)}$ for all sufficiently large $x$. Integrate the squared lower bound over $[L-1,L]$ and the squared upper bound from that fixed threshold to $L$. The initial integral is uniformly bounded. Hence $\frac1{2L}\log\int_0^L|v(x,z)|^2dx\to M_E(z)$ locally uniformly.
-\end{proof}
-
-\begin{status}
-Section 5. Claude, 31 December 2026. Codex reviewed the proof and clarified the trial decay, growth bound and passage to the Martin function in issue 416. The script checks the formula in Lemma 5.1(a), the bounds on the Laplacian and the monotonicity for a random step potential. It also tests the shifted trials in 12 windows and the kernel for a constant potential. Read: Eichinger (arXiv:2204.05633), pp. 1--14, and Eichinger, Lukic and Simanek, pp. 7--10. Gubkin (arXiv:2011.14374) has a theorem of Mate, Nevai and Totik type for Krein systems, pp. 1--2 read.
-\end{status}
-
 \section*{Acknowledgments}
 This note was produced using OpenAI's ChatGPT/Codex and Anthropic's Claude, under the author's direction. Codex first proved Theorem~\ref{thm:main} for continuous densities by another method, and found Theorem~\ref{thm:point} and Remark~\ref{rem:blind}. Claude found the proof of Theorem~\ref{thm:main}
-given here, which needs only a local Szeg\H{o} condition, added Theorem~\ref{thm:schr}, and wrote the text. The models also searched the literature and wrote the numerical checks. The author takes responsibility for the note and makes no claim to professional mathematical expertise. The work awaits independent expert review.
+given here, which needs only a local Szeg\H{o} condition, and wrote the text. The models also searched the literature and wrote the numerical checks. The author takes responsibility for the note and makes no claim to professional mathematical expertise. The work awaits independent expert review.
 
 \begin{thebibliography}{99}
 \bibitem{BLS} J. Breuer, Y. Last and B. Simon, \emph{Stability of asymptotics of Christoffel--Darboux kernels}, Comm. Math. Phys. \textbf{330} (2014), 1155--1178, arXiv:1302.7237. Page numbers refer to the arXiv version.
 \bibitem{D1} R. Dickson, \emph{Normalized Christoffel functions of an absolutely continuous measure need not converge}, draft, 2026.
+\bibitem{D3} R. Dickson, \emph{Eigenvalue counts and Christoffel functions for canonical systems}, draft, 2026.
 \bibitem{DLMF} \emph{NIST Digital Library of Mathematical Functions}, \url{https://dlmf.nist.gov/}.
-\bibitem{E} B. Eichinger, \emph{Asymptotics for Christoffel functions associated to continuum Schr\"odinger operators}, J. Anal. Math. \textbf{153} (2023), 519--553, arXiv:2204.05633. Page, lemma and theorem numbers refer to the arXiv version.
 \bibitem{EKLY} B. Eichinger, A. Kheifets, M. Luki\'c and P. Yuditskii, \emph{New universality classes associated to fractals}, arXiv:2607.28379.
 \bibitem{ELS} B. Eichinger, M. Luki\'c and B. Simanek, \emph{An approach to universality using Weyl $m$-functions}, Ann. of Math. (2) \textbf{203} (2026), 471--510, arXiv:2108.01629. Theorem and equation numbers refer to version 2 on the arXiv.
 \bibitem{ELW} B. Eichinger, M. Luki\'c and H. Woracek, \emph{Necessary and sufficient conditions for universality limits}, Invent. Math. (2026), doi:10.1007/s00222-026-01460-2, arXiv:2409.18045. Theorem numbers refer to version 2 on the arXiv.

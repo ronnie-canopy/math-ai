@@ -13,23 +13,23 @@ def main():
         b = sp.zeros(n)
         a = sp.zeros(n)
         for i in range(n):
-            b[i,n-1-i] = (-1)**i
+            b[i, n-1-i] = (-1)**i
             if i:
-                a[i-1,i] = 1
-        a[-1,0] = -sp.I*lam
+                a[i-1, i] = 1
+        a[-1, 0] = -sp.I*lam
         row = sp.Matrix([[y**i for i in reversed(range(n))]])
         col = sp.Matrix([x**i for i in range(n)])
         parity = sp.diag(*[(-1)**i for i in range(n)])
         for j in range(n-1):
             m = j//2
             s = sp.zeros(n)
-            if j%2:
-                s[m,m+1] = sp.I*(-1)**m
-                s[m+1,m] = -s[m,m+1]
+            if j % 2:
+                s[m, m+1] = sp.I*(-1)**m
+                s[m+1, m] = -s[m, m+1]
                 entry = -(x*y)**m*(x+y)
                 coeff = 2
             else:
-                s[m,m] = (-1)**m
+                s[m, m] = (-1)**m
                 entry = sp.I*(x*y)**m
                 coeff = -sp.I
             gen = sp.I*b*s

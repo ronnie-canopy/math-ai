@@ -1,5 +1,10 @@
 import Mathlib
 
+/-!
+Gain of positive flux over one cell, and its iteration with variable factors. Observation, interlacing and the Lyapunov limit
+are on paper, see notes/weyl-gap.md.
+-/
+
 namespace Boussinesq.WeylGap
 
 /-- Both time directions use positive flux after choosing its sign. -/

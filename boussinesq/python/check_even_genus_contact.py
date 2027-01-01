@@ -1,11 +1,12 @@
 """Contact 2g + 3 from flat surfaces (#387, notes/even-genus-contact.md).
 
-If the band has contact 2g + 3 at a point, dw = d lambda - v0 dk has one zero. Half of the curve is then two upper half planes
-U1, U2 and one lower half plane L, glued along two pairs of rays and g segments. Segment i of L (from the left) has length l_i.
+If the band has contact 2g + 3 at a point, dw = d lambda - v0 dk has one zero.
+Half of the curve is then two upper half planes U1, U2 and one lower half plane L,
+glued along two pairs of rays and g segments. Segment i of L (from the left) has length l_i.
 
 1. Count of the gluings with one vertex: 2(g+1)!/(g+2) for even g, none for odd g.
-2. A variational solver for u = Im k (boundary values piecewise linear on geometric meshes) gives the periods T_i of dk. The
-   three sides of the gluing must give the same T. Known cases: genus two, l/|T|^3 = v0/|T|^2 with the values of
+2. A variational solver for u = Im k (boundary values piecewise linear on geometric meshes) gives the periods T_i of dk.
+   The three sides of the gluing must give the same T. Known cases: genus two, l/|T|^3 = v0/|T|^2 with the values of
    check_rhombic_contact.py, and genus four, T1/T2 = 2.6845988... from check_genus_four_maximal.py.
 3. Contact 2g + 3 occurs exactly at fixed directions l ~ -T(l). Numerical fixed points for g = 2, 4, 6, 8 in the
    alternating type, and absence of one in the scanned range for the other types (g = 2 all, g = 4 symmetric).
@@ -39,7 +40,8 @@ def vertices(g, U1, U2):
 
 
 def gluings(g):
-    return [(s[:c], s[c:]) for s in permutations(range(1, g + 1)) for c in range(g + 1) if vertices(g, s[:c], s[c:]) == 1]
+    return [(s[:c], s[c:]) for s in permutations(range(1, g + 1)) for c in range(g + 1) if vertices(g, s[:c], s[c:])
+            == 1]
 
 
 def symmetric(t, g):
@@ -82,7 +84,8 @@ def cells(L):
     with np.errstate(all='ignore'):
         xa, xb = aa + hi / 2, ab + hi / 2
         S = hi * (G1(xa) - G1(xb)) + hi**3 / 24 * (1 / xa - 1 / xb)
-        F = hi * hj * (np.log(abs(m)) - (hi**2 + hj**2) / (24 * m**2) - (3 * hi**4 + 10 * hi**2 * hj**2 + 3 * hj**4) / (960 * m**4))
+        F = hi * hj * (np.log(abs(m)) - (hi**2 + hj**2) / (24 * m**2)
+                       - (3 * hi**4 + 10 * hi**2 * hj**2 + 3 * hj**4) / (960 * m**4))
     c = (hi < .03 * dist) & (hi <= hj)
     D = np.where(c, S, D)
     D = np.where(c.T, S.T, D)
@@ -90,8 +93,8 @@ def cells(L):
 
 
 def periods(typ, ell, n=26, X=1e8, eps=1e-40, order=None):
-    """The increments of Re k on the segments, seen from U1, L and U2. order lists the segments on L from the left. A segment
-    on L that is on neither U1 nor U2 is free, with u = 0 there."""
+    """The increments of Re k on the segments, seen from U1, L and U2. order lists the segments on L from the left.
+    A segment on L that is on neither U1 nor U2 is free, with u = 0 there."""
     U1, U2 = typ
     order = tuple(range(1, len(ell) + 1)) if order is None else order
     glued = set(U1) | set(U2)
@@ -125,7 +128,8 @@ def periods(typ, ell, n=26, X=1e8, eps=1e-40, order=None):
         off += list(ray)
         un += [*(right if rt else [-1] * (nr - 1)), -2]
         return Line(M, mk, off), np.array(un), np.array(marks), sheet, sign
-    planes = [plane([i - 1 for i in U1], q[0], True, False, 0, 1), plane([i - 1 for i in order], q[0], True, True, 1, -1),
+    planes = [plane([i - 1 for i in U1], q[0], True, False, 0, 1),
+              plane([i - 1 for i in order], q[0], True, True, 1, -1),
               plane([i - 1 for i in U2], q[-1] - sum(ell[i - 1] for i in U2), False, True, 2, 1)]
     K, rhs, store = np.zeros((N, N)), np.zeros(N), []
     for L, un, marks, sheet, sign in planes:
@@ -182,13 +186,16 @@ def main():
         ok &= bool(good)
         print(('ok    ' if good else 'FAIL  ') + name, text, flush=True)
     count = {g: gluings(g) for g in range(1, 8)}
-    report('number of gluings with one vertex', all(len(v) == (0 if g % 2 else 2 * factorial(g + 1) // (g + 2)) for g, v in count.items()),
+    report('number of gluings with one vertex',
+           all(len(v) == (0 if g % 2 else 2 * factorial(g + 1) // (g + 2)) for g, v in count.items()),
            str({g: len(v) for g, v in count.items()}))
     sym = {g: [t for t in v if symmetric(t, g)] for g, v in count.items()}
     report('one symmetric type in genus two, four in genus four', len(sym[2]) == 1 and len(sym[4]) == 4)
-    report('the alternating type has one vertex', all(vertices(g, *alternating(g)) == 1 for g in range(2, 41, 2)), 'g <= 40')
+    report('the alternating type has one vertex', all(vertices(g, *alternating(g)) == 1 for g in range(2, 41, 2)),
+           'g <= 40')
     rng = np.random.default_rng(1)
-    jobs = [(alternating(2), [.1, 3], 40, 6), (alternating(4), [1] * 4, 26, 9), (alternating(4), rng.uniform(.1, 3, 4), 26, 9),
+    jobs = [(alternating(2), [.1, 3], 40, 6), (alternating(4), [1] * 4, 26, 9),
+            (alternating(4), rng.uniform(.1, 3, 4), 26, 9),
             (alternating(6), rng.uniform(.1, 3, 6), 20, 9), (alternating(8), [1] * 8, 16, 9)]
     grid = np.exp(np.linspace(-6, 6, 25))
     other = [t for g in (2, 4) for t in (count[2] if g == 2 else sym[4]) if t != alternating(g)]
@@ -198,11 +205,14 @@ def main():
         P = po.apply_async(periods, (alternating(2), [1., 1.], 50))
         R, Q, P = R.get(), np.array(Q.get()).reshape(-1, len(grid)), P.get()
     t = np.concatenate(P)
-    report('three sides give the same periods', np.ptp(np.concatenate([P[0], P[1][1:], P[1][:1], P[2]])) < 1e-4, str(t.round(6)))
+    report('three sides give the same periods', np.ptp(np.concatenate([P[0], P[1][1:], P[1][:1], P[2]])) < 1e-4,
+           str(t.round(6)))
     v = 51.125327 / (2 * np.pi)**2
-    report('genus two: l/|T|^3 against the known example', abs(1 / abs(t[1])**3 / v - 1) < 3e-4, f'{1 / abs(t[1])**3:.5f}, {v:.5f}')
+    report('genus two: l/|T|^3 against the known example',
+           abs(1 / abs(t[1])**3 / v - 1) < 3e-4, f'{1 / abs(t[1])**3:.5f}, {v:.5f}')
     for (typ, *_), (ell, change, good) in zip(jobs, R):
-        report(f'fixed direction, genus {len(ell)}', good and change[-1] < 1e-3, f'{(ell / ell[len(ell) // 2]).round(4)}, last change {change[-1]:.0e}')
+        report(f'fixed direction, genus {len(ell)}',
+               good and change[-1] < 1e-3, f'{(ell / ell[len(ell) // 2]).round(4)}, last change {change[-1]:.0e}')
     report('genus four: ratio of the certified curve', abs(R[1][0][0] / R[1][0][1] / 2.6845988536733 - 1) < 1e-3)
     for t, row in zip([*other, alternating(4)], Q):
         hit = [i for i in range(len(grid) - 1) if row[i] > 0 and row[i + 1] > 0 and (row[i] - 1) * (row[i + 1] - 1) < 0]

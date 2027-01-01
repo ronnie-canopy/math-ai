@@ -23,6 +23,7 @@ def frame(x, phase, cusp=False):
 def main():
     a, b, c, t, x = sp.symbols("a b c t x")
     y = sp.Symbol("y")
+
     def direction(g, u):
         return -sp.diff(g, x)/u**2-sp.diff(g, y)/u**3
 
@@ -44,8 +45,8 @@ def main():
             at = {x: phase, y: 0}
 
             hess = direction(direction(sp.log(tau), a), b)
-            assert sp.cancel(-k*k.xreplace({a:b, b:a})-1/(a-b)**2-hess.subs(at)) == 0
-            shifted = tau.subs({x:x-1/b, y:y-1/(2*b**2)})
+            assert sp.cancel(-k*k.xreplace({a: b, b: a})-1/(a-b)**2-hess.subs(at)) == 0
+            shifted = tau.subs({x: x-1/b, y: y-1/(2*b**2)})
             change = direction(sp.log(shifted/tau), a).subs(at)
             normalized = k*w[0].subs(t, a)/w[0].subs(t, b)
             assert sp.cancel(change+normalized-1/(a-b)) == 0
@@ -55,14 +56,14 @@ def main():
         else:
             expected = 1-1/(phase*t)**2 if cusp else 1-2/(phase*t)**2+4/(phase*t)**3
             assert sp.cancel(w[0]*v[2]-expected) == 0
-        forward = k*k.xreplace({a:b, b:c})*k.xreplace({a:c, b:a})
+        forward = k*k.xreplace({a: b, b: c})*k.xreplace({a: c, b: a})
         assert sp.cancel((a-b)*forward).subs(a, b) != 0
-        triple = sp.cancel((forward+forward.xreplace({a:b, b:a}))*(a*b*c)**3)
+        triple = sp.cancel((forward+forward.xreplace({a: b, b: a}))*(a*b*c)**3)
         assert all(max(m) <= 1 for m in sp.Poly(triple, a, b, c).monoms())
         if phase:
             assert sp.cancel(triple/(a*b*c)**3-direction(hess, c).subs(at)) == 0
         assert bool(triple) == bool(phase)
-    pair = [k*k.xreplace({a:b, b:a}) for k in kernels]
+    pair = [k*k.xreplace({a: b, b: a}) for k in kernels]
     diff = sp.Poly(sp.cancel((a*b)**3*(pair[1]-pair[2])), a, b)
     assert diff and all(max(m) <= 1 for m in diff.monoms())
     # Local conditions on exp(x*t+y*t^2) times a section of O(n-1).
@@ -75,7 +76,7 @@ def main():
         rhs = sp.Matrix([sum(e[i-j]/a**(j+1) for j in range(i+1)) for i in rows])
         corr = mat.inv()*rhs
         kernel = 1/(a-b)-sum(corr[j]*b**j for j in range(n))
-        pair = -kernel*kernel.xreplace({a:b, b:a})
+        pair = -kernel*kernel.xreplace({a: b, b: a})
         assert sp.cancel(pair-1/(a-b)**2-direction(direction(sp.log(theta), a), b)) == 0
     print("ALL PASS")
 

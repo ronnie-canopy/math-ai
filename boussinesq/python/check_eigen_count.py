@@ -1,14 +1,16 @@
 """Proposition IV.4.1(i): at most 2 + 4.3 a M eigenvalues for coefficients supported in [-a, a].
 
 M = max(|q_1|^(1/2), |p|^(1/3)) (sup norms), with no derivative of q_1. The proof uses the modified jet
-(u, u', u'' + q_1 u/2) and Jensen's formula for n(zeta) = 3 zeta^2 D on the discs of radii K M and R M about K M, K = 5/4, R = 3.
+(u, u', u'' + q_1 u/2) and Jensen's formula for n(zeta) = 3 zeta^2 D on the discs of radii K M and R M about K M,
+K = 5/4, R = 3.
 
  A. The constants, enclosed by ball arithmetic; the cone condition; the formulas for the entries of the perturbation
     in the Fourier basis against random matrices; the circular means against quadrature.
  B. n against D of Proposition IV.2.1 at real lam, and n entire: Cauchy's formula on a circle.
  C. Examples: random coefficients of several sizes, a rapidly oscillating q_1 (for which the derivative is large),
-    and the pairs of `check_control.py` with two and three eigenvalues. For each: the lower bound at K M, the upper bound at
-    every point of the circle, and the number of zeros in the disc by the argument principle against the bound.
+    and the pairs of `check_control.py` with two and three eigenvalues. For each: the lower bound at K M,
+    the upper bound at every point of the circle, and the number of zeros in the disc by the argument principle against
+    the bound.
 """
 
 import numpy as np
@@ -69,9 +71,11 @@ def part_a() -> None:
         herm = (x * x + x / 2).sqrt() / 2
         slope = 2 * (mean + herm + nu) / (r / k).log()
         assert slope < arb(43) / 10
-        assert mean < arb("1.34") and herm < arb("0.1461") and nu < arb("0.3913") and c0 < arb("0.3558") and norm < arb("0.4272")
+        assert mean < arb("1.34") and herm < arb("0.1461") and nu < arb("0.3913") and c0 < arb("0.3558") and norm < arb(
+            "0.4272")
         assert c0 * (1 + rho**2) < arb("0.3995") and rho * (3 * k / 2 - 1 / (3 * k) - norm) > arb("0.4133")
-        assert (r / k).log() > arb("0.8754") and 2 * (arb("1.34") + arb("0.1461") + arb("0.3913")) / arb("0.8754") < arb(43) / 10
+        assert (r / k).log() > arb("0.8754") and 2 * (arb("1.34") + arb("0.1461")
+                                                      + arb("0.3913")) / arb("0.8754") < arb(43) / 10
         print(f"   Hermitian part at K {norm}, cone {left} < {3 * k * rho / 2}, slope {slope}")
     z = K + R_BIG * np.exp(2j * np.pi * np.arange(131072) / 131072)
     assert abs(excess(z).mean() - float(mean)) < 1e-8 and hermitian(abs(z)).mean() < float(herm)
@@ -93,7 +97,8 @@ def part_a() -> None:
 def n_of_zeta(zeta, pot) -> np.ndarray:
     """n(zeta) = e^(-zeta a)(zeta^2 psi + zeta psi_x + psi_xx)(a), psi = e^(zeta x) for x <= -a, for all zeta at once.
 
-    The jets are integrated after division by e^(zeta (x + a)) and by powers of zeta, so that they are bounded for zeta > 0."""
+    The jets are integrated after division by e^(zeta (x + a)) and by powers of zeta,
+    so that they are bounded for zeta > 0."""
     zeta = np.atleast_1d(np.asarray(zeta, dtype=complex))
 
     def f(x, y):
@@ -174,7 +179,8 @@ def examine(name: str, which: str, c: np.ndarray, n_eig: int | None) -> None:
     zeros = round(winding)
     assert abs(winding - zeros) < 1e-6, winding
     bound = 2 + SLOPE * a * m
-    jensen = (np.mean(np.log(np.abs(vals))) - np.log(abs(n_center))) / np.log(R_BIG / K)  # Jensen with the actual values
+    # Jensen with the actual values
+    jensen = (np.mean(np.log(np.abs(vals))) - np.log(abs(n_center))) / np.log(R_BIG / K)
     print(f"   {name:34s} M = {m:6.3f}, a M = {a * m:6.2f}: |n(KM)| / lower bound = {abs(n_center) / lower:9.2e},"
           f" max |n| / upper bound on the circle = {np.max(np.abs(vals) / upper):8.1e};"
           f" zeros of n in the disc {zeros:3d}, eigenvalues {n_eig if n_eig is not None else '-'};"

@@ -18,9 +18,11 @@ B. The trigonal operator L = S^{-1} + b + c S + d S^2 ... is written here as
 
 C. A unitary walk with index one, U = C(n) diag(S^2, S^{-1}) on l^2(Z; C^2), (U psi)(n) = C_n (psi_1(n-2), psi_2(n+1)).
    Kitaev's flux sum over the half line equals 1 for any unitary coins (Asch-Bourget-Joye, J. Math. Phys. 61 (2020),
-   Remark 2.3).  For nonzero diagonal coin entries and nonzero lambda the solution space has dimension three; for abs(lambda) = 1 the multipliers
-   are closed under w -> 1/conj(w), one or three are unimodular, each is an eigenphase crossing of the Bloch matrix,
-   and the sum of the signs of regular crossing velocities equals the winding number +-1 of det U(theta).  For abs(lambda) < 1 the split
+   Remark 2.3).  For nonzero diagonal coin entries and nonzero lambda the solution space has dimension three; for
+   abs(lambda) = 1 the multipliers are closed under w -> 1/conj(w), one or three are unimodular,
+   each is an eigenphase crossing of the Bloch matrix,
+   and the sum of the signs of regular crossing velocities equals the winding number +-1 of det U(theta).
+    For abs(lambda) < 1 the split
    of the multipliers about the unit circle is 1 : 2 (or 2 : 1), as for the continuum operator i d^3 at nonreal z.
 
 Traps: the Bloch matrix of a span [-a, b] operator with period N < a + b has wrapped entries that must be added, not

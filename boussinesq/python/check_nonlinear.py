@@ -39,7 +39,8 @@ def sub_fg(expr: sp.Expr) -> sp.Expr:
     for _ in range(6):
         fs.append(d(fs[-1]))
         gs.append(d(gs[-1]))
-    rep = {s: (fs if s.name[0] == "F" else gs)[int(s.name.split("_")[1])] for s in expr.free_symbols if s.name[:2] in ("F_", "G_")}
+    rep = {s: (fs if s.name[0] == "F" else gs)[int(s.name.split("_")[1])] for s in expr.free_symbols
+           if s.name[:2] in ("F_", "G_")}
     return sp.expand(expr.subs(rep, simultaneous=True))
 
 
@@ -98,7 +99,12 @@ def rest_s(p: sp.Expr, r: sp.Expr, s: sp.Expr, t: sp.Expr) -> sp.Expr:
 K = 3 * N + 2
 fc: dict[int, sp.Expr] = {1: sp.Integer(0), 2: sp.Integer(1)}
 gc: dict[int, sp.Expr] = {1: sp.Integer(1)}
-get = lambda c, k: c.get(k, sp.Integer(0))
+
+
+def get(c, k):
+    return c.get(k, sp.Integer(0))
+
+
 X, Y = sp.symbols("X Y")
 for k in range(2, K + 1):
     # unknowns X = fc[k+1], Y = gc[k]; alpha at e^(k+1) : sum alpha(i,j) = fc[k+1]; S at e^k (z f g has e^-3)
@@ -112,7 +118,8 @@ for k in range(2, K + 1):
     fc[k + 1], gc[k] = sp.expand(sol[X]), sp.expand(sol[Y])
 ok = True
 for j in range(1, N + 1):
-    ok &= sp.expand(fc[3 * j + 1] - f1[j]) == 0 and sp.expand(fc[3 * j + 2] - f2[j]) == 0 and sp.expand(gc[3 * j + 1] - g1[j]) == 0
+    ok &= sp.expand(fc[3 * j + 1] - f1[j]) == 0 and sp.expand(fc[3 * j + 2]
+                                                              - f2[j]) == 0 and sp.expand(gc[3 * j + 1] - g1[j]) == 0
     ok &= sp.expand(gc[3 * j + 2] - g2[j]) == 0
 print("no-integration recursion reproduces f-hat, g-hat for j <=", N, ":", ok)
 assert ok

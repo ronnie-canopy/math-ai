@@ -1,6 +1,7 @@
 """IX.5.2–3: transfer matrices and embedded eigenvalues in odd order n = 2k + 1.
 
-Canonical coordinates: y' = (N - i lam Y + C) y, C = i B0^-1 S, S the Hermitian matrix of the quadratic form of the perturbation.
+Canonical coordinates: y' = (N - i lam Y + C) y, C = i B0^-1 S,
+S the Hermitian matrix of the quadratic form of the perturbation.
 1. The coefficient matrices preserve B0, and the canonical system reproduces H on exponentials (constant coefficients).
 2. One energy: the span of ad(N_lam + C)^i C_m is su(B0), dimension n^2 - 1, at random constant coefficients.
 3. Several energies: the generators at three energies generate su(B0)^3 (exact, modulo a prime); equal energies do not.
@@ -83,7 +84,8 @@ for n in (3, 5, 7):
         r, gap = rank_real(span, 1e-8)
         report(f"one energy, {name}, n={n}", r == n * n - 1, f"rank {r}, next {gap:.0e}")
 
-# 3. the generated Lie algebra, exactly modulo a prime with a square root of -1 (a lower bound for the complex dimension)
+# 3. the generated Lie algebra, exactly modulo a prime with a square root of -1 (a lower bound for the complex
+# dimension)
 PRIME = 1000033  # congruent to 1 modulo 4
 ROOT = next(pow(a, (PRIME - 1) // 4, PRIME) for a in range(2, 50) if pow(a, (PRIME - 1) // 2, PRIME) == PRIME - 1)
 

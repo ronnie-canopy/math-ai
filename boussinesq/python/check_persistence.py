@@ -253,13 +253,13 @@ def part_b():
 
 def reduced_chart():
     """Exact isotropic graphs, both signs, including repeated eigenvalues."""
-    for sign in (-1,1):
-        for mu in range(2,6):
+    for sign in (-1, 1):
+        for mu in range(2, 6):
             eye = sp.eye(mu)
             zero = sp.zeros(mu)
             form = zero.row_join(eye).col_join(eye.row_join(zero))
-            form = sp.diag(form,sign)
-            fixed = eye.col_join(zero).col_join(sp.zeros(1,mu))
+            form = sp.diag(form, sign)
+            fixed = eye.col_join(zero).col_join(sp.zeros(1, mu))
             for rank in range(mu):
                 p = sp.diag(*([1]*rank+[0]*(mu-rank)))
                 q = sp.Matrix([[1+sp.I]*mu])

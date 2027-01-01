@@ -15,8 +15,12 @@ def identities():
     x = sp.Symbol("x")
     f, v, h, u = (sp.Function(j)(x) for j in ("f", "v", "h", "u"))
     # For complex data apply separately to each real part.
-    d = lambda y: sp.diff(y, x)
-    energy = lambda b, w: 3*b*d(w)**2+d(b)*d(w**2)
+
+    def d(y):
+        return sp.diff(y, x)
+
+    def energy(b, w):
+        return 3*b*d(w)**2+d(b)*d(w**2)
     assert sp.expand(energy(1/f**2, f*v)-3*d(v)**2+d(d(f))/f*v**2-d(d(f)*v**2/f)) == 0
     # ds = dx/h, w = sqrt(h)*u, psi = h'/2
     psi = d(h)/2

@@ -45,8 +45,6 @@ from scipy.integrate import solve_ivp
 ROOT3: float = float(np.sqrt(3))
 
 
-
-
 def propagate(w: np.ndarray, lam: complex, start: float, end: float, pot: Potential) -> np.ndarray:
     if start == end:
         return w
@@ -111,8 +109,10 @@ def part_b(pot: Potential) -> None:
     print("\n== B: (G(x, x') - conj(G(x', x))) / i at lam + i eps, from Lemma 2.3, against phi(x) conj(phi(x')) / |B(phi, phi)|")
     eps = 1e-7
     worst = 0.0
-    for lam, x, xp in ((60.0, 0.1, 0.8), (60.0, 0.8, 0.1), (-150.0, -0.2, 0.35), (300.0, 0.5, 0.5), (-300.0, 0.9, 0.25)):
-        k_eps = (kernel(lam=lam + 1j * eps, x=x, xp=xp, pot=pot) - np.conj(kernel(lam=lam + 1j * eps, x=xp, xp=x, pot=pot))) / 1j
+    for lam, x, xp in ((60.0, 0.1, 0.8), (60.0, 0.8, 0.1), (-150.0, -0.2, 0.35), (300.0, 0.5, 0.5),
+                       (-300.0, 0.9, 0.25)):
+        k_eps = (kernel(lam=lam + 1j * eps, x=x, xp=xp, pot=pot)
+                 - np.conj(kernel(lam=lam + 1j * eps, x=xp, xp=x, pot=pot))) / 1j
         _, phi_xp = center_jet(lam=lam, x0=xp, pot=pot)
         phi_x = propagate(w=phi_xp, lam=lam, start=xp, end=x, pot=pot)
         rank_one = phi_x[0] * np.conj(phi_xp[0])
@@ -188,7 +188,8 @@ def part_c(pot: Potential, length: int, n_max: int) -> None:
         dens = np.array([abs(f_hat(lam=float(lam), pot=pot)) ** 2 for lam in lams]) / (2 * np.pi)
         integrand = np.exp(-((lams - center) ** 2) / (2 * width**2)) * dens
         step = lams[1] - lams[0]
-        line = float(step / 3 * (integrand[0] + integrand[-1] + 4 * np.sum(integrand[1:-1:2]) + 2 * np.sum(integrand[2:-1:2])))
+        line = float(step / 3 * (integrand[0] + integrand[-1] + 4 * np.sum(integrand[1:-1:2])
+                                 + 2 * np.sum(integrand[2:-1:2])))
         err = abs(box - line) / line
         worst = max(worst, err)
         print(f"   window at {center:6.0f} (width {width:.0f}):  matrix {box:.10f}   formula {line:.10f}   relative difference {err:.1e}")

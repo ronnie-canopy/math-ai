@@ -98,7 +98,9 @@ def endpoint():
                     rtol=2e-12, atol=1e-14, max_step=.01)
     assert sol.success
     paths = sol.y.reshape(2, 2, 2, -1)
-    shear = lambda s: np.array([[1., 0.], [s, 1.]])
+
+    def shear(s):
+        return np.array([[1., 0.], [s, 1.]])
     for i, k in enumerate(np.sqrt(e)):
         free = np.array([[0., 1/k], [-k, 0.]])
         observed = shear(level)@paths[i, :, :, -1]@shear(level)

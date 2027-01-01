@@ -32,7 +32,7 @@ def exact():
     assert sp.expand(det-u*(Wpp-2*p*W)+up*Wp-upp*W) == 0
     dp, b = sp.symbols("dp b")
     dflux = ((2*p*up+(dp+b)*u)*y+u*(2*p*yp+(dp-b)*y)
-             -2*dp*u*y-2*p*(up*y+u*yp))
+             - 2*dp*u*y-2*p*(up*y+u*yp))
     assert sp.expand(dflux) == 0
 
 

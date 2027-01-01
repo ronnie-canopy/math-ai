@@ -51,7 +51,8 @@ def main():
             continue
         sources = {}
         for number in papers:
-            paper, = (ROOT / "tex").glob("lead_1_*.tex" if number == "lead" else number if "*" in number else f"bsq_{number}_*.tex")
+            paper, = (ROOT / "tex").glob("lead_1_*.tex" if number == "lead" else number if "*" in number
+                                         else f"bsq_{number}_*.tex")
             sources[paper.name] = portable(paper)
         with ZipFile(folder / (title + "-tex.zip"), "w") as archive:
             for filename, body in sources.items():

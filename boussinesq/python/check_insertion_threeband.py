@@ -1,15 +1,16 @@
 """Independent test of Proposition V.4.5 across a three-channel band (Claude, review #36, 2026-12-19).
 
-Written without reading check_insertion_sum.py. Background q_1 = 0.6 + 0.4 cos 2 pi x, p = 0.3 sin 2 pi x - 0.2, which has
-three unit Floquet multipliers for E in (0.020932, 0.379068) and one elsewhere. A real eigenvalue lam0 outside that band is
-inserted with the decaying Floquet solution f (multiplier nu, |nu| < 1). Tested: the sum rule of V.3.9 at the cut a = 0,
+Written without reading check_insertion_sum.py. Background q_1 = 0.6 + 0.4 cos 2 pi x, p = 0.3 sin 2 pi x - 0.2,
+which has three unit Floquet multipliers for E in (0.020932, 0.379068) and one elsewhere.
+A real eigenvalue lam0 outside that band is inserted with the decaying Floquet solution f (multiplier nu, |nu| < 1).
+Tested: the sum rule of V.3.9 at the cut a = 0,
 
     (1/2 pi) int_R sum_u |X_u(0)|^2 / (S(0) |B(u, u)|) dE = 1,   X_u(0) = int_0^inf conj(f) u,  S(0) = int_0^inf |f|^2,
 
 with every unit-multiplier wave u counted (three inside the band). X_u(0) and S(0) come from quadrature over one period
 and the geometric series of the multipliers, not from the Lagrange formula. Quadrature: band edges by bisection in
-k = E^(1/3); inside the band E = c + h sin(pi w / 2), which removes the inverse square roots of |B| at the edges; outside,
-the same map in k on (-12, k_1) and (k_2, 12), with a fitted tail C/k^2 + D/k^3.
+k = E^(1/3); inside the band E = c + h sin(pi w / 2), which removes the inverse square roots of |B| at the edges;
+outside, the same map in k on (-12, k_1) and (k_2, 12), with a fitted tail C/k^2 + D/k^3.
 Results: lam0 = -3, 0.6, 2 give 1.000084, 1.000012, 1.000048 (band share 0.334, 0.667, 0.404). Keeping only one wave in
 the band gives about 0.68 for lam0 = 2 (the trap recorded in notes/numerical-traps.md). The residue is the tail fit.
 Run time about 20 s. Run from python.

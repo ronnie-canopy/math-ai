@@ -4,9 +4,9 @@ A. Sheet entry, Section 4. Build the fifth-order operator B = sum_k (b_k d - b_k
    the Dubrovin variables (mu_1, mu_2, v_1, v_2) by a symbolic derivation, form the 5 x 5 matrix of L acting on the jets
    of solutions of B u = z u at one point, and compare the (1,5) entries of its eigenprojectors with F(eta)/R'(eta)
    (the note's F(-y)/R'(-y), eta = -y). Also checks the eigenvalues against z^2 = -R(eta), B^2 = -R(L) on jets, the
-   zero sum of the five entries. For the physical sum of Theorem 2.1 it only confirms that q = 2 sheets decay at +infinity
-   for the chosen z (the projector entry is then the sum of their entries by construction, so this part is not a test
-   of the theorem).
+   zero sum of the five entries. For the physical sum of Theorem 2.1 it only confirms that q = 2 sheets decay at
+   +infinity for the chosen z (the projector entry is then the sum of their entries by construction, so this part is not
+   a test of the theorem).
 B. Coefficients H_n of 5f = r^2 sum H_n r^n, Section 4, by Newton iteration of the quintic as a power series (not the
    residue formula of the note), against the note's list H_0..H_6, for symbolic a, b, c, d.
 C. The sharpness pairs and the interior pair: agreement orders, the differences 2348 sqrt5 - 5260 and 669/20000, the
@@ -33,8 +33,11 @@ uu = sp.symbols("u0:12")
 
 def section_a(av, bv):
     """Sheet entries of the fifth-order member of the stationary KdV pair at one point."""
-    R = lambda e: e**5 + av * e**3 + bv * e
-    Rp = lambda e: 5 * e**4 + 3 * av * e**2 + bv
+    def R(e):
+        return e**5 + av * e**3 + bv * e
+
+    def Rp(e):
+        return 5 * e**4 + 3 * av * e**2 + bv
 
     def D(expr):
         """The x-derivation: Dubrovin flow on (mu, v) and u_k -> u_{k+1} on jets."""
@@ -46,7 +49,9 @@ def section_a(av, bv):
 
     c, d = m1 + m2, m1 * m2
     V = -2 * c
-    Lop = lambda w: -D(D(w)) + V * w
+
+    def Lop(w):
+        return -D(D(w)) + V * w
     b = {2: sp.Integer(1), 1: -c, 0: d}
     # B u = sum_k (b_k d - b_k'/2) L^k u
     Lk = [uu[0]]
@@ -94,7 +99,9 @@ def section_a(av, bv):
     ev, vecs = np.linalg.eig(J)
     inv = np.linalg.inv(vecs)
     zc = complex(zval)
-    F = lambda e: e**2 - (mu1v + mu2v) * e + mu1v * mu2v
+
+    def F(e):
+        return e**2 - (mu1v + mu2v) * e + mu1v * mu2v
     worst = 0.0
     entries = []
     for j in range(5):
@@ -111,6 +118,7 @@ def section_a(av, bv):
     # Use the jet eigenvalues of d/dx at high energy: the B-eigenfunctions behave like exp(zeta_j x) with zeta_j^5 = z.
     zeta_all = [zc ** 0.2 * cmath.exp(2j * math.pi * k / 5) for k in range(5)]
     # match each sheet (eigenvalue eta of L, eta ~ -zeta^2 since -L has eigenvalue y ~ zeta^2) to its zeta
+
     def decays(e):
         k = min(range(5), key=lambda k: abs(-zeta_all[k] ** 2 - e))
         return zeta_all[k].real < 0
@@ -166,7 +174,8 @@ def section_c(H, sym):
     diff6 = sp.radsimp(J[1][6] - J[0][6])
     assert sp.simplify(diff6 - (2348 * s - 5260)) == 0, diff6
     J2 = []
-    for av, bv, dv in ((-5, 5, sp.Rational(-9, 8)), (sp.Rational(-49, 10), sp.Rational(9629, 2000), sp.Rational(-221, 200))):
+    for av, bv, dv in ((-5, 5, sp.Rational(-9, 8)),
+                       (sp.Rational(-49, 10), sp.Rational(9629, 2000), sp.Rational(-221, 200))):
         cv = sp.Rational(3, 4)
         rts = sorted(float(t) for t in sp.Poly(eta**5 + av * eta**3 + bv * eta, eta).nroots())
         uq, vq = rts[3], rts[4]
@@ -249,7 +258,8 @@ def main():
     d6 = section_c(H, sym)
     print(f"C. sharp pair agrees through H_5 (t^15), H_6 difference 2348 sqrt5 - 5260 = {d6:.6f}; interior pair through H_4, H_5 difference 669/20000")
     o1 = monodromy_order(-5, 5)
-    o2 = monodromy_order(float(20 * math.sqrt(5) - 55), float(((9 * math.sqrt(5) - 25) / 2) * (20 * math.sqrt(5) - 55 - (9 * math.sqrt(5) - 25) / 2)))
+    o2 = monodromy_order(float(20 * math.sqrt(5) - 55),
+                         float(((9 * math.sqrt(5) - 25) / 2) * (20 * math.sqrt(5) - 55 - (9 * math.sqrt(5) - 25) / 2)))
     o3 = monodromy_order(-4.9, 9629 / 2000)
     print(f"D. monodromy group orders: Chebyshev quintic {o1}, second sharp quintic {o2}, second interior quintic {o3}")
     assert (o1, o2, o3) == (10, 120, 120)

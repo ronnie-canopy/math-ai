@@ -1,17 +1,20 @@
-"""Proposition VII.4.4: the inequality over windows of length L, and the condition of order eps on the central exponents.
+"""Proposition VII.4.4: the inequality over windows of length L,
+and the condition of order eps on the central exponents.
 
 Setting: n = 5, H = i d^5 + (i/2)(a d^3 + d^3 a) + (i/2)(b d + d b) with the quasi-periodic coefficients of
 check_ergodic_odd.py (frequencies 1 and sqrt 2; "weak" around a = 5, b = 4, "strong" around a = b = 0; no closed form).
-p_+ = 3. At lam = E + i eps, V is the Weyl space (jets of N_-(lam)), Gamma = W^* B W, O = int_x^{x+L} W^* e_1 e_1^T W dy,
-rho_1 >= rho_2 >= rho_3 the eigenvalues of Gamma^-1 O, kappa_1 >= kappa_2 >= kappa_3 the exponents of the cocycle on V.
+p_+ = 3. At lam = E + i eps, V is the Weyl space (jets of N_-(lam)), Gamma = W^* B W,
+O = int_x^{x+L} W^* e_1 e_1^T W dy, rho_1 >= rho_2 >= rho_3 the eigenvalues of Gamma^-1 O,
+kappa_1 >= kappa_2 >= kappa_3 the exponents of the cocycle on V.
 
 A. Along an orbit (lam = 2.5 + 0.25 i, weak; r(2.5) = 1), windows of length L = 1:
    - the identity Gamma(x + L) = Gamma(x) + 2 eps O(x) for the transported basis (relative error printed);
    - the inequality 2 L (kappa_{l+1} + ... + kappa_3) >= E[sum_{i > l} log(1 + 2 eps rho_i)] for l = 0, 1, 2, with
      equality for l = 0 (both sides are orbit averages; the slack allowed is the boundary term over the orbit length).
 B. The condition of Proposition VII.2.4(ii) at r = 1: kappa_2 + kappa_3 = gamma_2 + gamma_3 at lam = E + i eps (V is the
-   top-3 Oseledets space; gamma_3 > 0 > gamma_4 is checked), exponents by QR over [L, 2L] on one orbit (the start-up transient
-   cancels), and the bias of the vanishing exponents removed by subtracting the same computation at eps = 0. The ratio
+   top-3 Oseledets space; gamma_3 > 0 > gamma_4 is checked), exponents by QR over [L, 2L] on one orbit (the start-up
+   transient cancels), and the bias of the vanishing exponents removed by subtracting the same computation at eps = 0.
+   The ratio
    (gamma_2 + gamma_3)/eps then stays constant within 15% for eps = 0.08 ... 0.005 (weak, E = 2.5) and 0.04 ... 0.01
    (strong, E = 0.5), where a law c sqrt(eps) would change it by a factor 4 and 2. Numerical evidence only.
 

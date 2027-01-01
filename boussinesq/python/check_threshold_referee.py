@@ -84,7 +84,7 @@ def boundary(e, skew):
     c = 2/3*np.exp(2*np.pi*skew*np.array([-1., 1.]))
     k = (np.log(2)-3*np.euler_gamma)/2
     shift = (mass(skew)+mass(-skew)+sum(c*(k-.5*np.log(c)))
-             +np.pi/2*np.sqrt(c.prod()))/c.mean()
+             + np.pi/2*np.sqrt(c.prod()))/c.mean()
     expected = np.log(1/e)+shift+1j*np.pi/2
     g = diagonal(outgoing(e, skew, 32))
     return abs(-1/(e*g*c.mean())-expected)

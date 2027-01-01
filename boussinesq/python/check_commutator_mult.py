@@ -16,8 +16,9 @@ Tested here:
      no detected multiplicity three: g(lambda) = max_j |log|rho_j|| stays away from 0 on a grid and after
      local minimization at the best grid points (g = 0 also at collisions with all multipliers unimodular);
  (D) the published special case, Theorem 1.3 of Badanin and Korotyaev (J. Differential Equations 253 (2012)):
-     H_eps = i d^3 + eps(i P d + i d P + Q), mean-zero P, for small nonzero eps has a multiplicity-three interval near 0 if
-     h = (2/3) sum (|P_n|^2/(2 pi n)^2 - 3|Q_n|^2/(2 pi n)^4) > 0, and none if h < 0. In our notation q_1 = 2 eps P, p = -eps Q.
+     H_eps = i d^3 + eps(i P d + i d P + Q), mean-zero P,
+     for small nonzero eps has a multiplicity-three interval near 0 if h = (2/3) sum (|P_n|^2/(2 pi n)^2 - 3|Q_n|^2/(2
+     pi n)^4) > 0, and none if h < 0. In our notation q_1 = 2 eps P, p = -eps Q.
      With P = cos 2 pi x: Q = 0 (h > 0) gives multiplicity three near 0, Q = 6 cos 2 pi x (h < 0) gives none,
      although in both cases m_* < 0 (q_1 has mean zero). So m_* >= 0 is sufficient, not necessary;
  (E) the cutoff identity of the remark after the proposition: 3|(eta psi)'|^2 - q_1|eta psi|^2 minus

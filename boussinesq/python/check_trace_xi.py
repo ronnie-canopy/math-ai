@@ -11,7 +11,8 @@ int (xi - xi_0) y/(lam^2 + y^2) dlam.  Multiplying by y gives the formula, with 
 Tested here at one point x0 (argument), with:
  A. y Im log(G_H/G_0)(i y) from the monodromy matrix (the expansion side), for y up to 2000;
  B. the integral of xi - xi_0 against y^2/(lam^2 + y^2), from xi on a grid |lam| <= LAM (the spectral side);
- C. the symmetric integral int_{-LAM}^{LAM} (xi - xi_0) dlam (the principal-value form, if the boundary expansion holds).
+ C. the symmetric integral int_{-LAM}^{LAM} (xi - xi_0) dlam (the principal-value form, if the boundary expansion
+ holds).
 Usage: python check_trace_xi.py [x0]
 """
 
@@ -45,12 +46,14 @@ def rhs(x, v, z):
 def g_h(lam, x0):
     """Diagonal Green's function of H = i L_3 at x0 (sign of the projector formula fixed on the free operator)."""
     z = -1j * lam
-    s = solve_ivp(rhs, (x0, x0 + 1.0), np.eye(3, dtype=complex).ravel(), args=(z,), rtol=1e-11, atol=1e-12, method="DOP853")
+    s = solve_ivp(rhs, (x0, x0 + 1.0), np.eye(3, dtype=complex).ravel(), args=(z,), rtol=1e-11, atol=1e-12,
+                  method="DOP853")
     mon = s.y[:, -1].reshape(3, 3)
     ev, er = np.linalg.eig(mon)
     inv = np.linalg.inv(er)
     # For Im lam > 0 exactly one multiplier lies outside the unit circle (paper 2, Proposition 5.2(i)); the other two
-    # decay at +infinity. Near the real axis one of them is within rounding error of the circle, so do not test |ev| < 1.
+    # decay at +infinity. Near the real axis one of them is within rounding error of the circle,
+    # so do not test |ev| < 1.
     grow = int(np.argmax(np.abs(ev)))
     q = sum(np.outer(er[:, j], inv[j, :]) for j in range(3) if j != grow)
     return -1j * q[0, 2]
@@ -102,7 +105,8 @@ print("   odd part check: (xi - xi0)(lam) + (xi - xi0)(-lam) at |lam| ~ 1000 :",
       f"{np.interp(1000, lams, d) + np.interp(-1000, lams, d):+.2e}; odd part times lam^(2/3) / q1:",
       f"{(np.interp(1000, lams, d) - np.interp(-1000, lams, d)) / 2 * 1000 ** (2 / 3) / q1(x0):.5f} (sqrt3/(6 pi) = {np.sqrt(3) / (6 * np.pi):.5f})", flush=True)
 
-print("\n== D: second trace formula, q1(x) = 4 lim y^(2/3) int (xi - xi0) [lam/(lam^2+y^2) - lam/(lam^2+64 y^2)] dlam", flush=True)
+print("\n== D: second trace formula, q1(x) = 4 lim y^(2/3) int (xi - xi0) [lam/(lam^2+y^2) - lam/(lam^2+64 y^2)] dlam",
+      flush=True)
 print(f"   target q1(x0) = {q1(x0):.6f}", flush=True)
 for y in (5.0, 10.0, 20.0, 40.0):
     kern = lams / (lams**2 + y**2) - lams / (lams**2 + 64 * y**2)
@@ -112,4 +116,5 @@ for y in (5.0, 10.0, 20.0, 40.0):
     print(f"   y = {y:4.0f}   spectral side = {spec:.5f}   4 y^(2/3) [Re log(G/G0)(iy) - Re log(G/G0)(8iy)] = {expn:.5f}", flush=True)
 for y in (100.0, 300.0, 1000.0):
     r1, r8 = (np.log(g_h(1j * s, x0) / g0(1j * s)).real for s in (y, 8 * y))
-    print(f"   y = {y:5.0f}   expansion side only: {4 * y ** (2 / 3) * (r1 - r8):.5f}   (-> q1 = {q1(x0):.5f})", flush=True)
+    print(f"   y = {y:5.0f}   expansion side only: {4 * y ** (2 / 3) * (r1 - r8):.5f}   (-> q1 = {q1(x0):.5f})",
+          flush=True)

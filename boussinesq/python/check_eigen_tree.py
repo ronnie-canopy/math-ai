@@ -131,6 +131,7 @@ def circles(lams, params, gaps):
     samples = np.r_[LAM0 + 1.8*unit, (lams[:, None] + .05*unit).ravel()]
     theta, mats = matrices(samples, params)
     scaled = mats * np.exp(-2*B_HALF*theta[:, :1])[:, None, :, None]
+
     def combine(first, end):
         if end == first+1:
             return scaled[:, first]

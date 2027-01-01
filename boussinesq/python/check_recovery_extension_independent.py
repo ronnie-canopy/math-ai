@@ -3,14 +3,15 @@ check_recovery_extension.py.
 
 A. The coefficient formula T_n = [X^n] X^5 Q(1/X) (1 - A X^2) (1 - 3A X^2 + B0 X^3)^((n-8)/3) against direct reversion
    of U^3 = w^3 - 3 A w + B0 and expansion of Q(w(U)) in powers of U, for random rational data; T_8 = T_11 = 0.
-B. The elimination of Theorem 1.1, by solving the whole system T_{n,+} = T_{n,-}, n = 6, 7, 9, 10, 12, directly (after the
-   note's normalization A = 1 +- v, B0 = +- 3b, b = q v), not through the note's four combinations: every solution with
-   v real and 0 < v^2 < 1 is excluded, and v = 0 forces b = 0.
+B. The elimination of Theorem 1.1, by solving the whole system T_{n,+} = T_{n,-}, n = 6, 7, 9, 10, 12,
+   directly (after the note's normalization A = 1 +- v, B0 = +- 3b, b = q v), not through the note's four combinations:
+   every solution with v real and 0 < v^2 < 1 is excluded, and v = 0 forces b = 0.
 C. The sharp pair, without primitives: R(y) = Q(y - C/5), N(y) = (y - C/5)^2 - A, then 5 N/R' = r^2 sum H_n r^n with
    R(y) = r^-5 by series reversion. Agreement through H_11, difference at H_12 (r^14 = t^28), five real edges, both
    gap coordinates strictly inside their gaps, centering.
-D. Theorem 3.1, finite algebra: 1 + X + ... + X^(g-1) is invertible modulo X^p - 1 (p = 2g + 1, g <= 8), gcd(g+1, p) = 1,
-   the exponent p^2 + 2p - 1 equals 2g + 2(g+1)p, and the slope map from N_x to (H_{1,x}, ..., H_{g,x}) is unitriangular
+D. Theorem 3.1, finite algebra: 1 + X + ... + X^(g-1) is invertible modulo X^p - 1 (p = 2g + 1, g <= 8),
+   gcd(g+1, p) = 1, the exponent p^2 + 2p - 1 equals 2g + 2(g+1)p,
+   and the slope map from N_x to (H_{1,x}, ..., H_{g,x}) is unitriangular
    (symbolic, g = 1, 2, 3).
 
 Run from the repository root (about 1 minute).
@@ -166,7 +167,8 @@ def section_d():
         R = sp.expand(sp.prod([y - e for e in es]))
         n = sp.symbols(f"n0:{g}")
         Nx = sum(n[i] * y**i for i in range(g))
-        # p N_x / R' = r^g sum Hx_n r^n; check the coefficients of r^g ... r^(2g-1) are unitriangular in (n_{g-1}, ..., n_0)
+        # p N_x / R' = r^g sum Hx_n r^n; check the coefficients of r^g ...
+        # r^(2g-1) are unitriangular in (n_{g-1}, ..., n_0)
         yr = 1 / rr  # leading order suffices for the triangular structure up to corrections of higher r-order
         ser = sp.series(p * Nx.subs(y, yr) / sp.diff(R, y).subs(y, yr), rr, 0, 2 * g + 1).removeO()
         ser = sp.expand(ser)

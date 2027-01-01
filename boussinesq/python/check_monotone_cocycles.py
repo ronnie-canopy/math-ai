@@ -1,14 +1,15 @@
 """One multiplicity theorem for i J y' = (lambda W + R) y, W >= 0 of any rank, J of signature (p, q).
 
-A. Reduction of the scalar operator of odd order: with B = B_0 + E of Lemma VII.2.1, S = (B_0^{-1} B)^{1/2} is a polynomial
-   in a nilpotent matrix and S* B_0 S = B, exactly, for n = 3, 5, 7.
+A. Reduction of the scalar operator of odd order: with B = B_0 + E of Lemma VII.2.1,
+   S = (B_0^{-1} B)^{1/2} is a polynomial in a nilpotent matrix and S* B_0 S = B, exactly, for n = 3, 5, 7.
 B. Periodic systems: rank K(E + i0) = n - 2r for weights W of rank one and two, and for the matrix Schroedinger operator
    on the strip (W = diag(1, 0), J = i(0, -1; 1, 0)).
-C. Random cells of widely varying size (Pareto law cut at 3, so that rounding stays small): p exponents are positive and q negative at nonreal
-   energy although W has rank one; forward flux log determinants give T_p on V and T_n - T_p on N.
-   Quadrature also tests the partial sum bounds.
-D. Theorem VII.4.12 at the boundary, for periodic systems with weights of rank one to three: the signs of the slopes of the
-   vanishing exponents, and 2 pi nu' = sum of their absolute slopes + sigma_r, with nu' = (1/pi) mean of tr(W K(E + i0)).
+C. Random cells of widely varying size (Pareto law cut at 3, so that rounding stays small):
+   p exponents are positive and q negative at nonreal energy although W has rank one;
+   forward flux log determinants give T_p on V and T_n - T_p on N. Quadrature also tests the partial sum bounds.
+D. Theorem VII.4.12 at the boundary, for periodic systems with weights of rank one to three:
+   the signs of the slopes of the vanishing exponents, and 2 pi nu' = sum of their absolute slopes + sigma_r,
+   with nu' = (1/pi) mean of tr(W K(E + i0)).
 """
 
 import sys
@@ -172,7 +173,8 @@ def part_d(_):
                 return m
 
             def sums(lam, monodromy=monodromy):
-                return np.concatenate([[0], np.cumsum(np.sort(np.log(np.abs(np.linalg.eigvals(monodromy(lam)))))[::-1])])
+                return np.concatenate(
+                    [[0], np.cumsum(np.sort(np.log(np.abs(np.linalg.eigvals(monodromy(lam)))))[::-1])])
 
             for E in rng.uniform(-4, 4, size=4):
                 T0 = sums(E)
@@ -201,9 +203,9 @@ def part_d(_):
                         density += h * wt / 2 * np.trace(W @ spectral_matrix(J, f @ V, f @ N)[1]).real
                     m = flow(J, W, R[k], E + 1e-7j, h) @ m
                 sigma = up[r] + down[r]
-                rhs = np.sum(np.abs(d[r : n - r])) + sigma
+                rhs = np.sum(np.abs(d[r: n - r])) + sigma
                 total += 1
-                signs &= bool(np.all(d[r:p] > 0) and np.all(d[p : n - r] < 0))
+                signs &= bool(np.all(d[r:p] > 0) and np.all(d[p: n - r] < 0))
                 worst = max(worst, abs(2 * density - rhs) / (1 + abs(rhs)))
                 drift, sig = max(drift, abs(tau)), max(sig, abs(sigma))
                 counts[(p, q, r)] = counts.get((p, q, r), 0) + 1
@@ -217,7 +219,8 @@ def run(job):
 
 
 if __name__ == "__main__":
-    jobs = [(part_a, None), (part_b, None), (part_d, None)] + [(part_c, (p, q, 7 * p + q)) for p, q in [(2, 1), (1, 2), (2, 2), (3, 1)]]
+    jobs = [(part_a, None), (part_b, None),
+            (part_d, None)] + [(part_c, (p, q, 7 * p + q)) for p, q in [(2, 1), (1, 2), (2, 2), (3, 1)]]
     failed = 0
     with Pool(3) as pool:
         for name, ok, text in pool.imap(run, jobs):

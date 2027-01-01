@@ -269,7 +269,8 @@ def fredholm(lam: complex, intervals: int) -> complex:
 
     The kernel of V R_0 is V_x G_0(x, y), with the free Green's function
         G_0(x, y) = c exp(zeta (x - y)) for x <= y,
-        G_0(x, y) = -c (omega exp(omega zeta (x - y)) + omega^2 exp(omega^2 zeta (x - y))) for x >= y,   c = i / (3 zeta^2).
+        G_0(x, y) = -c (omega exp(omega zeta (x - y)) + omega^2 exp(omega^2 zeta (x - y))) for x >= y,
+          c = i / (3 zeta^2).
     It vanishes for x outside [-a, a], so the determinant on L^2(R) is that of the kernel restricted to [-a, a]^2.
     """
     zeta = zeta_plus(lam)
@@ -381,7 +382,8 @@ def moments() -> tuple[float, float, float, float]:
 def tail(z: complex, big_k: float) -> complex:
     """int over |t| > K^3 of xi_K(t) / (t - z) dt, with xi_K from the series of Proposition 5.8(v) through zeta^-5.
 
-    With t = sign u^-3 the integral is  sign int_0^(1/K) 3 xi_K / (u (1 - sign z u^3)) du, and 1/zeta_+ = u exp(sign i pi/6).
+    With t = sign u^-3 the integral is  sign int_0^(1/K) 3 xi_K / (u (1 - sign z u^3)) du,
+    and 1/zeta_+ = u exp(sign i pi/6).
     """
     i_q, i_p, i_qp, i_8 = moments()
     u, w = gauss_panels(edges=np.array([0.0, 1 / big_k]), order=20)
@@ -414,7 +416,8 @@ def part_g() -> None:
                   f" xi_K({ks[ks > 0][0] ** 3:.1e}) - xi_K({ks[ks < 0][-1] ** 3:.1e}) = {jump:.6f} (2/3 in the limit)")
             assert abs(winding) < 1e-9 and abs(jump - 2 / 3) < 1e-2
             print("   xi_K at lam = -1000, -10, -0.1, 0.1, 10, 1000: "
-                  + ", ".join(f"{float(np.interp(np.cbrt(t), ks, xi_k)):+.4f}" for t in (-1000, -10, -0.1, 0.1, 10, 1000)))
+                  + ", ".join(f"{float(np.interp(np.cbrt(t), ks, xi_k)):+.4f}"
+                              for t in (-1000, -10, -0.1, 0.1, 10, 1000)))
         results[order] = [complex(np.sum(w * 3 * ks**2 * xi_k / (ks**3 - z))) + tail(z=z, big_k=big_k) for z in points]
     for j, z in enumerate(points):
         exact = jost(lam=z)[0]
@@ -450,11 +453,13 @@ def part_h() -> None:
         print(f"   t = {t:.1f}: lam = {v[0]:.10f}, s = {v[1]:.10f}")
     lam0, s0 = float(v[0]), float(v[1])
     pot = even_family(s=s0, t=t_final)
-    # for even coefficients 3 zeta^2 D = psi(0)^2 (2 r^2 + 2i (w + r y)), psi'(0)/psi(0) = r + i y, w = Im psi''(0)/psi(0)
+    # for even coefficients 3 zeta^2 D = psi(0)^2 (2 r^2 + 2i (w + r y)), psi'(0)/psi(0) = r + i y,
+    # w = Im psi''(0)/psi(0)
     for lam in (-30.0, -5.0, 3.0, 12.0):
         u0, u1, u2 = jet_at_zero(lam=lam, pot=pot)
         r, y, w = (u1 / u0).real, (u1 / u0).imag, (u2 / u0).imag
-        left, right = 3 * zeta_plus(lam) ** 2 * right_coefficients(lam=lam, pot=pot)[0], u0**2 * (2 * r * r + 2j * (w + r * y))
+        left, right = 3 * zeta_plus(lam) ** 2 * right_coefficients(lam=lam, pot=pot)[0], u0**2 * (
+            2 * r * r + 2j * (w + r * y))
         print(f"   lam = {lam:5.1f}: 3 zeta^2 D = psi(0)^2 (2 r^2 + 2i (w + r y)) to {abs(left - right) / abs(left):.1e}")
         assert abs(left - right) < 1e-8 * abs(left)
     zeta = zeta_plus(lam0)
@@ -468,7 +473,8 @@ def part_h() -> None:
     ratio = float(np.max(np.abs(psi - beta * chi)) / np.max(np.abs(psi)))
     print(f"   psi = beta chi on [-a, a]: max |psi - beta chi| / max |psi| = {ratio:.1e}; so psi is square integrable")
     assert ratio < 1e-7
-    # D'(lam_0) = -(i / (3 zeta^2)) int psi conj(chi) dx; outside [-a, a] the integrand is beta |chi|^2 with chi explicit
+    # D'(lam_0) = -(i / (3 zeta^2)) int psi conj(chi) dx; outside [-a,
+    # a] the integrand is beta |chi|^2 with chi explicit
     inner = simpson(values=psi * np.conj(chi), step=float(grid[1] - grid[0]))
     outer = beta * (1 + 1 / abs(beta) ** 2) / (2 * zeta.real)
     formula = -1j / (3 * zeta**2) * np.exp(-2 * A_SUPPORT * zeta) * (inner + outer)

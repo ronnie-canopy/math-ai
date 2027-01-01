@@ -1,15 +1,20 @@
 """Two channels of the same direction whose velocities do not converge at one phase (notes/channel-swaps.md, #221).
 
-System -i y' + r(x) s_x y = E D y, D = diag(1, 2), s_x = [[0, 1], [1, 0]], r = r_1 + r_2 + ... real, limit periodic and small.
-One stage: K0 periods, a train, K1 periods, the same train, K2 periods. A train has N weak kicks a cos(phi_m), one for each
-period, phi_{m+1} = phi_m + nu_m, with nu_m from 0 to pi. It crosses exactly one resonance with the relative phase of the period matrix.
-Quantities: u = transfer matrix in U(2), G = int u* D u dx, so that G/x is the mean of D along the solutions from the origin.
-Tests: (1) the weight left in the channel after one train against Landau-Zener, exp(-N a^2 |c|^2 / 2); (2) flips for nearly all E in [1, 2];
- (3) two stages: the mean of D along the solution from e_1 is near 1, then 2, then 1, then 2, then 1 as x grows (Theorem 1);
- (4) the Laplace averages 2 delta int e^{-2 delta x} |y|^2 dx at the two scales: near 1/2 and 1/3 (proof of Theorem 1, s = 1).
+System -i y' + r(x) s_x y = E D y, D = diag(1, 2), s_x = [[0, 1], [1, 0]], r = r_1 + r_2 + ... real,
+limit periodic and small. One stage: K0 periods, a train, K1 periods, the same train, K2 periods.
+A train has N weak kicks a cos(phi_m), one for each period, phi_{m+1} = phi_m + nu_m, with nu_m from 0 to pi.
+It crosses exactly one resonance with the relative phase of the period matrix.
+Quantities: u = transfer matrix in U(2), G = int u* D u dx,
+so that G/x is the mean of D along the solutions from the origin. Tests:
+ (1) the weight left in the channel after one train against Landau-Zener, exp(-N a^2 |c|^2 / 2);
+ (2) flips for nearly all E in [1, 2];
+ (3) two stages: the mean of D along the solution from e_1 is near 1, then 2, then 1, then 2,
+ then 1 as x grows (Theorem 1);
+ (4) the Laplace averages 2 delta int e^{-2 delta x} |y|^2 dx at the two scales:
+ near 1/2 and 1/3 (proof of Theorem 1, s = 1).
 Tested against: unitarity, G = -i u^-1 du/dE by differences, and the decoupled system (r = 0: means 1 and 2).
-Arithmetic: numpy, products of 2 x 2 matrices; long powers by repeated squaring of the pair (u, G). Kicks are instantaneous.
-Run time: a few seconds on RD's Mac.
+Arithmetic: numpy, products of 2 x 2 matrices; long powers by repeated squaring of the pair (u, G).
+Kicks are instantaneous. Run time: a few seconds on an M-series Mac.
 """
 
 import numpy as np
@@ -80,7 +85,8 @@ def quant(x) -> str:
 
 
 def laplace(pieces, e, delta: float) -> np.ndarray:
-    """2 delta int e^{-2 delta x} |a(x)|^2 dx, a' = -delta (u* D u) a, a(0) = e_1; pieces = (piece, repetitions) from the origin."""
+    """2 delta int e^{-2 delta x} |a(x)|^2 dx, a' = -delta (u* D u) a, a(0) = e_1;
+    pieces = (piece, repetitions) from the origin."""
     a = np.broadcast_to(np.array([1, 0], dtype=complex), (len(e), 2)).copy()
     u = np.broadcast_to(np.eye(2, dtype=complex), (len(e), 2, 2)).copy()
     total, x = np.zeros(len(e)), 0.0

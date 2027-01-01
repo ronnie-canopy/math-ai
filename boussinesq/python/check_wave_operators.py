@@ -2,8 +2,8 @@
 
 Setting: H = i d^3 + (i/2)(q_1 d + d q_1) - p, with the compactly supported q_1, p of check_scattering.py, and
 H_0 = i d^3, which is multiplication by k^3 in the Fourier variable. The wave operators are
-W_-(H, H_0) = s-lim_{t -> -infinity} e^{itH} e^{-itH_0} and W_+ = s-lim_{t -> +infinity}, and S = W_+^* W_-. So for large t
-    S g ~ e^{itH_0} e^{-2itH} e^{itH_0} g,
+W_-(H, H_0) = s-lim_{t -> -infinity} e^{itH} e^{-itH_0} and W_+ = s-lim_{t -> +infinity}, and S = W_+^* W_-.
+    So for large t S g ~ e^{itH_0} e^{-2itH} e^{itH_0} g,
 and the statement is that this tends to the function with Fourier transform T(k^3) g_hat(k).
 
 Test, independent of the proof: H is discretized by the Fourier (pseudospectral) method on a circle of length 300 with
@@ -38,7 +38,8 @@ def hamiltonian(x: np.ndarray, k: np.ndarray) -> np.ndarray:
 
 
 def packet(k: np.ndarray, center: float, width: float) -> np.ndarray:
-    """A Gaussian in the Fourier variable, cut off at six widths, away from k = 0 (so the packet decays like a Gaussian in x)."""
+    """A Gaussian in the Fourier variable, cut off at six widths,
+    away from k = 0 (so the packet decays like a Gaussian in x)."""
     out = np.exp(-0.5 * ((k - center) / width) ** 2).astype(complex)
     out[np.abs(k - center) > 6 * width] = 0
     return out

@@ -106,6 +106,7 @@ def quotient(eq, degrees, size):
                     out[next(iter(nf[level[j]]))] = -int(v) % P
             nf[level[i]] = out
     assert len(basis) == size and max(map(weight, basis)) == top
+
     def multiply(v):
         return nmod_mat([[nf[add(m, v)].get(j, 0) for j in range(size)] for m in basis], P)
     return basis, [multiply(tuple(int(i == j) for j in range(d))) for i in range(d)]
@@ -114,13 +115,14 @@ def quotient(eq, degrees, size):
 def verify(r):
     d = r//2
     eq, s, _, _ = inverse_data(r, TARGET[:2*r+3]+[0])
-    degrees = list(range(d+2, r+1))+([r+2] if r%2==0 else [])
-    size = comb(r, d)*(1 if r%2 else 2)
+    degrees = list(range(d+2, r+1))+([r+2] if r % 2 == 0 else [])
+    size = comb(r, d)*(1 if r % 2 else 2)
     basis, mats = quotient(eq, degrees, size)
     for i, m in enumerate(mats):
         for a in mats[:i]:
             assert m*a == a*m
-    one = nmod_mat([[int(i==0) for i in range(size)]], P)
+    one = nmod_mat([[int(i == 0) for i in range(size)]], P)
+
     def apply(v, f):
         result = v*0
         for ex, c in f.to_dict().items():

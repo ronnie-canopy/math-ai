@@ -8,19 +8,21 @@ A. Lemma VII.4.7 (a subharmonic function decreases at most linearly off the real
        (s(E) - s(E + i eps))_+ / eps <= (1/2 pi) sum_m w_m K(E - x_m, eta_m),
        K(t, eta) = 4 eta/(t^2 + eta^2) + (1/eta) log(1 + eta^2/t^2),
    for every eps > 0, and int K(t, eta) dt = 6 pi. Checked on 2000 random E and 60 values of eps from 1e-8 to 1 (exact
-   formula, double precision): the bound holds, and the integral of the right side over E is at most 6 pi * sum w / (2 pi) = 3
+   formula, double precision): the bound holds, and the integral of the right side over E is at most 6 pi * sum w / (2
+   pi) = 3
    (Riemann sum on a grid of step 1e-5; the maximal function is finite almost everywhere but not bounded).
-B. n = 5, H = i d^5 + (i/2)(a d^3 + d^3 a) + (i/2)(b d + d b), quasi-periodic coefficients of check_ergodic_odd.py (no closed
-   form), at energies with r = 1 (weak, E = 2.5; strong, E = 0.5). With T_j(lam) = gamma_1 + ... + gamma_j of the whole cocycle
+B. n = 5, H = i d^5 + (i/2)(a d^3 + d^3 a) + (i/2)(b d + d b),
+   quasi-periodic coefficients of check_ergodic_odd.py (no closed form),
+   at energies with r = 1 (weak, E = 2.5; strong, E = 0.5). With T_j(lam) = gamma_1 + ... + gamma_j of the whole cocycle
    (QR over [L, 2L] on one orbit, L = 2000), the one-sided increments
        d_1(eps) = (T_1(E + i eps) - T_1(E))/eps   (bounded below by the lemma; also at -eps, below the axis),
        d_3(eps) = (T_3(E + i eps) - T_3(E))/eps   (bounded above, since dT_3/d eps = Im E[G]),
-   for eps = 0.04 ... 0.005; d_3 - d_1 = (kappa_2 + kappa_3)/eps up to the bias at eps = 0 (part B of check_window_odd.py:
-   about 0.11 at E = 2.5). Checked: the spread of d_1 and of d_3 over eps is below 30% of their size (no 1/sqrt(eps) growth),
-   and d_1 > -2 also at -eps.
+   for eps = 0.04 ... 0.005; d_3 - d_1 = (kappa_2 + kappa_3)/eps up to the bias at eps = 0 (part B of
+   check_window_odd.py: about 0.11 at E = 2.5). Checked: the spread of d_1 and of d_3 over eps is below 30% of their
+   size (no 1/sqrt(eps) growth), and d_1 > -2 also at -eps.
 C. The duality used for the U side: the exponents of Phi(x, conj(lam)) as x -> -infinity equal those of Phi(x, lam) as
-   x -> +infinity (Phi(x, conj lam)^{-1} = B(0)^{-1} Phi(x, lam)^* B(x)), at lam = 2.5 + 0.05 i (weak): the five exponents
-   agree to the accuracy of the finite orbits (different orbit segments; 1.2e-4 found, 3e-3 allowed).
+   x -> +infinity (Phi(x, conj lam)^{-1} = B(0)^{-1} Phi(x, lam)^* B(x)), at lam = 2.5 + 0.05 i (weak):
+   the five exponents agree to the accuracy of the finite orbits (different orbit segments; 1.2e-4 found, 3e-3 allowed).
 
 Run from python: python check_strip_odd.py   (about 45 seconds on 7 cores)
 """
@@ -60,7 +62,8 @@ def part_a() -> None:
     integral = 0.0
     for j in range(0, m, 50):
         sl = slice(j, j + 50)
-        integral += ((w[sl][None, :] * kern(grid[:, None] - xs[sl][None, :], etas[sl][None, :])).sum(axis=1)).sum() * (grid[1] - grid[0])
+        integral += ((w[sl][None, :] * kern(grid[:, None] - xs[sl][None, :],
+                                            etas[sl][None, :])).sum(axis=1)).sum() * (grid[1] - grid[0])
     integral /= 2 * np.pi
     assert integral <= 3.0 + 1e-6, integral
     print(f"A. drop/eps <= maximal-function bound at 2000 E x 60 eps (largest ratio {worst:.3f}); "
@@ -102,13 +105,15 @@ def part_bc() -> None:
         assert min(d1 + below) > -2.0, (d1, below)
         print(f"B. {k}, E = {E} (r = 1), eps = {es}:\n   d_1 = " + ", ".join(f"{v:.3f}" for v in d1)
               + "   (at -0.02, -0.01: " + ", ".join(f"{v:.3f}" for v in below) + ")\n   d_3 = "
-              + ", ".join(f"{v:.3f}" for v in d3) + "\n   d_3 - d_1 = " + ", ".join(f"{a - b:.3f}" for a, b in zip(d3, d1, strict=True)))
+              + ", ".join(f"{v:.3f}" for v in d3) + "\n   d_3 - d_1 = "
+              + ", ".join(f"{a - b:.3f}" for a, b in zip(d3, d1, strict=True)))
     fwd = res[("weak", 2.5, 0.05, L, False)]
     bwd = res[("weak", 2.5, -0.05, L, True)]
     diff = np.abs(fwd - bwd).max()
     assert diff < 3e-3, (fwd, bwd)
     print("C. exponents forward at 2.5 + 0.05i: " + ", ".join(f"{v:.4f}" for v in fwd)
-          + "\n   backward at 2.5 - 0.05i:        " + ", ".join(f"{v:.4f}" for v in bwd) + f"   (max difference {diff:.1e})")
+          + "\n   backward at 2.5 - 0.05i:        " + ", ".join(f"{v:.4f}" for v in bwd)
+          + f"   (max difference {diff:.1e})")
 
 
 def main() -> None:

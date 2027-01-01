@@ -29,10 +29,11 @@ of insertions (a coboundary): no strict inequality from dilute single insertions
 Proof of M'(0) = dm/|b| (Claude, 2026-12-19, any finite number of insertions, any periodic background): with u# the
 dressed solution equal to u at +infinity, the Lagrange identity gives (B#(u#,u#) - B(u,u))' = 2 eps (|u#|^2 - |u|^2), so
 B#(x) - B(x) = -2 eps int_x^inf (|u#|^2 - |u|^2) (the integrand decays like |muf|^(2y) at +infinity, uniformly for small
-eps). Both fluxes equal b at eps = 0, so (1/2) d/deps log(B#(x)/B(x)) at 0 is -(1/b) int_x^inf (|u#|^2 - |u|^2) at real E.
-Far to the left u# is a Floquet solution of H_1 with the multiplier of u, and (|mu|^2 - 1) B = 2 eps int over a period
-for both, so B#/B at integer x is the mass ratio of M; let x -> -infinity. Not proved: that the chain of left
-operators H_k stays in a bounded set, so that the coboundary cancels in the gas average.
+eps). Both fluxes equal b at eps = 0, so (1/2) d/deps log(B#(x)/B(x)) at 0 is -(1/b) int_x^inf (|u#|^2 - |u|^2) at real
+E. Far to the left u# is a Floquet solution of H_1 with the multiplier of u,
+and (|mu|^2 - 1) B = 2 eps int over a period for both, so B#/B at integer x is the mass ratio of M; let x -> -infinity.
+Not proved: that the chain of left operators H_k stays in a bounded set,
+so that the coboundary cancels in the gas average.
 
 Traps: the finite difference in eps is stable from 1e-4 to 1e-5; the y grid (4001 against 16001 points) does not
 move F'(0); the far-left period mean <|u|^2 (|P|^2 - 1)> is about 1e-9 (isospectrality).
@@ -121,13 +122,15 @@ def sum_rule(pot, q1, lam0, kmax=12.0, nodes=200):
         gs = np.array([excess(k ** 3, 0.7 * s_int[0], n_per=80)[0] * 3 * k * k / TP for k in ks])
         total += np.sum(wg * (kmax / 2) * gs)
         sel = abs(ks) > 0.6 * kmax
-        c, d = np.linalg.lstsq(np.vstack([np.ones(sel.sum()), 1 / abs(ks[sel])]).T, gs[sel] * ks[sel] ** 2, rcond=None)[0]
+        c, d = np.linalg.lstsq(np.vstack([np.ones(sel.sum()), 1 / abs(ks[sel])]).T, gs[sel] * ks[sel] ** 2,
+                               rcond=None)[0]
         total += c / kmax + d / (2 * kmax ** 2)
     return total
 
 
 def main():
-    zero = lambda x: 0.0 * x
+    def zero(x):
+        return 0.0 * x
     cases = {
         "free": ((zero, zero, zero, zero), 0.0 * Y, (1.0, 3.0)),
         "periodic": ((lambda x: 0.6 + 0.4 * np.cos(TP * x), lambda x: -0.4 * TP * np.sin(TP * x),

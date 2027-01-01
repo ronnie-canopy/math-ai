@@ -1,0 +1,325 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{comment}
+\excludecomment{status}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\DeclareMathOperator{\im}{Im}
+\title[Eigenvalue counts and Christoffel functions]{Eigenvalue counts and Christoffel functions for canonical systems}
+\author{Ronnie Dickson}
+\date{Draft for review, December 2026}
+\begin{document}
+\begin{abstract}
+For a half-line canonical system we compare the eigenvalue counts per unit length with the size of the Christoffel function. We assume a bound on the mean size of the coefficients and a lower bound on the determinant of the zero-energy Gram matrix on a family of disjoint intervals. On an open interval where the logarithm of the spectral density is locally integrable, convergence of the counts along a sequence of lengths implies a pointwise formula for the Christoffel function along the same sequence. Conversely, convergence of the normalized Christoffel functions on a set of admissible points accumulating inside the interval determines the limiting counts on the whole line. For Dirac and Schr\"odinger operators a bound on the mean absolute potential suffices for both coefficient conditions.
+\end{abstract}
+\maketitle
+
+\section{Two ways to measure the spectrum}
+
+Consider the real symmetric, locally integrable $2\times2$ coefficients $A\ge0$ and $B$ on $[0,\infty)$, with the convention of Eichinger, Luki\'c and Simanek \cite[(1.20)--(1.26)]{ELS},
+\[
+ j=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\qquad
+ jT'=(-zA+B)T,\qquad T(0,z)=I .
+\]
+Write $v=T e_1$ for the first column. For sufficiently large lengths $L$ consider
+\[
+ \sigma_L=\frac1L\sum_{v_1(L,t)=0}\delta_t,\qquad
+ k_L(z)=\int_0^L v(s,z)^*A(s)v(s,z)\,ds,\qquad \lambda_L(z)=1/k_L(z).
+\]
+The first counts eigenvalues with the second component zero at the left end and the first component zero at the right end. The second is the diagonal of the reproducing kernel, and its reciprocal is the Christoffel function. We ask when the counts determine $L\lambda_L$ pointwise and how much pointwise information determines the counts.
+
+Fix an unbounded set $N$ of lengths. For all sufficiently large $L\in N$ assume
+\begin{equation}\label{eq:budget}
+ \int_0^L(\|A\|+\|B\|)\,ds\le CL .
+\end{equation}
+For $D=[p,q]$ let $T_p(s,z)=T(s,z)T(p,z)^{-1}$ and put
+\[
+ G_D(z)=\int_p^q T_p(s,z)^*A(s)T_p(s,z)\,ds .
+\]
+Assume also that for each such $L$ there are at least $\eta L$ subintervals $D$ of $[0,L]$ with disjoint interiors on which
+\begin{equation}\label{eq:blocks}
+ \sqrt{\det G_D(0)}\ge d .
+\end{equation}
+Here $\eta,d>0$ are fixed. This tests only the equation at zero energy. It permits $A$ to have rank one almost everywhere.
+
+The system is limit point by Lemma~\ref{lem:blocks} below. Write $m$ for the Weyl function with initial vector $(m,1)^t$. Thus $T(s,z)(m(z),1)^t$ lies in the cone $Y^*jY/i\ge0$ for all $s\ge0$, $z\in\C_+$. Write $\mu$ for the representing measure, normalized by
+\[
+ \im m(x+iy)=b_0 y+\pi(P_y*\mu)(x),\qquad
+ P_y(t)=\frac{y}{\pi(t^2+y^2)},\quad b_0\ge0 .
+\]
+Thus $A=I,B=0$ gives $m=i$ and $d\mu=dx/\pi$. Write $d\mu=w\,dx+d\mu_s$ with $\mu_s$ singular. On an open interval $J$ with $\log w\in L^1_{\rm loc}(J)$ call $x$ admissible if $0<w(x)<\infty$ and, as $r\downarrow0$,
+\[
+ \int_{x-r}^{x+r}|w(t)-w(x)|\,dt+\mu_s((x-r,x+r))=o(r),\qquad
+ \int_{x-r}^{x+r}|\log w(t)|\,dt=O(r).
+\]
+Almost every point of $J$ is admissible.
+
+\begin{theorem}\label{thm:counts}
+Under \eqref{eq:budget} and \eqref{eq:blocks}, let $\log w\in L^1_{\rm loc}(J)$. The following are equivalent as $L\to\infty$ in $N$.
+\begin{enumerate}
+\item[(i)] The measures $\sigma_L$ converge vaguely on $\R$.
+\item[(ii)] The functions $h_L=(2L)^{-1}\log(k_L/L)$ converge locally uniformly in $\C_+$.
+\item[(iii)] $L\lambda_L(x)$ converges on a set of admissible points with an accumulation point in $J$.
+\end{enumerate}
+In this case the limit $U$ in (ii) is positive harmonic with continuous boundary value zero on $J$. The limit in (i) has positive real analytic density $\rho=\partial_yU/\pi$ on $J$, and
+\begin{equation}\label{eq:limit}
+ L\lambda_L(x)\longrightarrow w(x)/\rho(x)
+\end{equation}
+at every admissible point. Convergence is locally uniform if $w$ is continuous and positive on $J$ and $\mu_s(J)=0$.
+\end{theorem}
+
+In particular, if the counts fail to converge, the admissible points of convergence of $L\lambda_L$ have no accumulation point in $J$.
+
+\begin{corollary}\label{cor:operators}
+For Dirac systems $A=I$, condition \eqref{eq:budget} suffices and $\rho\ge1/\pi$ whenever (i) holds. For the Schr\"odinger equation $-u''+Vu=zu$ with $u(0)=1$, $u'(0)=0$ and $k_L=\int_0^L|u|^2$, both coefficient conditions follow from
+\[
+ \limsup_{L\to\infty,\ L\in N}\frac1L\int_0^L|V(s)|\,ds<\infty .
+\]
+If the integrals of $|V|$ over unit intervals are bounded and $V$ is regular in the sense of Stahl and Totik, then \emph{(ii)} holds for $N=(0,\infty)$ and $U$ is the Martin function of $\C\setminus E$, where $E$ is the essential spectrum.
+\end{corollary}
+
+For such regular potentials Eichinger \cite[Theorem~1.1]{E} proved that $L\lambda_L\to w/\rho$ locally uniformly where $w$ is positive and continuous and $\mu$ has no singular part, if $E$ is also regular for the Dirichlet problem. Here $\rho$ is the density of the Martin measure. The question raised in \cite[p.~4]{E} is whether this holds pointwise under the Lebesgue point and local Szeg\H{o} conditions of M\'at\'e, Nevai and Totik. By Theorem~\ref{thm:counts} and Corollary~\ref{cor:operators} it does, and Dirichlet regularity is not needed.
+
+For Dirac operators Eichinger, Gwaltney and Luki\'c \cite[Theorems 1.15 and 5.3]{EGL} relate regularity to convergence of the counts to the Martin measure and study compactness of logarithms of solutions. Gubkin \cite[Theorem 2]{G} proves an almost everywhere mean square limit for Krein systems under a global Szeg\H{o} condition. Eichinger, Luki\'c and Simanek \cite[Theorem 1.9]{ELS} determine the local kernel on the scale given by $k_L(x)$ itself. Our problem is to find that scale in units of $L$ for an arbitrary limiting count measure.
+
+We use the comparison at height $a/L$ from \cite[Proposition 2.3]{D}. We give the details here, using a rectangle for the upper bound. The lower bound comes from pairing the first column with the Weyl solution on the intervals in \eqref{eq:blocks}. To pass from counts to growth we normalize the endpoint logarithm by a constant that may depend on $L$. This avoids estimates on the final unit interval and on the tails of the count measures. Section~\ref{sec:examples} proves Corollary~\ref{cor:operators} and gives two examples. Proposition~\ref{prop:spikes} treats a potential whose integrals over unit intervals are unbounded.
+
+\begin{status}
+Theorem 1.1 and Corollary 1.2. Codex, 31 December 2026, from notes/christoffel-endpoints.md section 18. Passed by Claude in issues 421 and 422. The regular case in Corollary 1.2 and its proof are from the former Section 5 of Christoffel II (Claude, passed by Codex in 416), and the script check\_christoffel\_local.py tests its formulas. Script check\_christoffel\_dirac.py tests special cases. No numerical verification of limiting arguments. Priority open. See notes/literature.md, canonical systems and Dirac counts.
+\end{status}
+
+\section{Two solutions on an interval}
+
+\begin{lemma}\label{lem:blocks}
+The system is limit point. Put $r(z)=d/(1+2d|z|)^2$. For $z=x+iy$ in $\C_+$ and sufficiently large $L\in N$,
+\begin{equation}\label{eq:kernel}
+ k_L(z)\ge\frac{y(\eta L r(z))^2}{\im m(z)},\qquad
+ \liminf_{L\to\infty,\ L\in N}h_L(z)\ge\frac{\eta}2\log(1+2yr(z)).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+All transfers have determinant one since the generator has trace zero. Shorten each interval on the right by continuity until equality holds in \eqref{eq:blocks}. Its contribution to $\int_0^L T(s,0)^*A(s)T(s,0)\,ds$ is a congruence of $G_D(0)$ by $T(p,0)$. It has determinant $d^2$ and trace at least $2d$. Summation gives the limit point condition \cite[(1.21)]{ELS}.
+
+Take $S=\sqrt d\, G_D(0)^{-1/2}$, so $\det S=1$ and $S^tG_D(0)S=dI$. Define $W$ by $T_p(s,z)S=T_p(s,0)S W(s,z)$. Real matrices of determinant one preserve $j$, so
+\[
+ W'=zjHW,\quad W(p,z)=I,\quad
+ H=S^tT_p(s,0)^t A(s)T_p(s,0)S,\quad \int_D H=dI .
+\]
+For a constant column $u$ put $E=\int_D(Wu)^*H(Wu)$. Since $\int_D\|H\|\le2d$, integration and Cauchy--Schwarz give
+\[
+ \sup_D|Wu-u|\le |z|\sqrt{2dE},\qquad
+ \sqrt d\,|u|\le\sqrt E+\sqrt{2d}\sup_D|Wu-u|
+\]
+by the triangle inequality in the weighted norm. Thus
+\begin{equation}\label{eq:gram}
+ S^tG_D(z)S\ge r(z)I .
+\end{equation}
+
+Put $Y=T(m,1)^t$. The identity $(T^*jT)'=-2iyT^*AT$ and the Weyl disk condition $Y^*jY/i\ge0$ give
+\[
+ y\int_0^L Y^*AY\le\im m(z),\qquad
+ \im(\overline{v_1}v_2)(p,z)=y k_p(z).
+\]
+The columns $S^{-1}v(p,z)$ and $S^{-1}Y(p,z)$ have determinant one. By \eqref{eq:gram} and the determinant bound by the product of column lengths,
+\[
+ r(z)\le\left(\int_D v^*Av\right)^{1/2}\left(\int_D Y^*AY\right)^{1/2}.
+\]
+Sum and apply Cauchy--Schwarz to obtain the first bound in \eqref{eq:kernel}.
+
+Also $|S^{-1}v(p,z)|^2\ge2y k_p(z)$ since $S^{-1}$ preserves $j$. Thus $k_q\ge(1+2yr(z))k_p$. Start after a fixed initial segment containing one such interval, so that the kernel there is positive by \eqref{eq:gram}. Only boundedly many disjoint intervals under consideration can meet this segment, by the trace estimate for those contained in it. Iterating on the remaining intervals proves the second bound.
+\end{proof}
+
+\begin{status}
+Lemma 2.1. Script check\_christoffel\_dirac.py, 36 Gram and growth tests. Boussinesq/ChristoffelBlocks.lean verifies the column area inequality, the finite sum and one growth step from the scalar hypotheses. The Volterra and Weyl estimates are analytic inputs.
+\end{status}
+
+\section{Endpoint logarithms and spectral measures}
+
+Write $T(L,z)=\left(\begin{smallmatrix}a_L&b_L\\c_L&e_L\end{smallmatrix}\right)$. By \eqref{eq:gram}, $k_L(z)>0$ for every $z$ once $L$ contains one of the fixed intervals. Thus the flux identity gives $a_L\ne0$ on $\C_+$ and
+\begin{equation}\label{eq:flux}
+ Q_L=c_L/a_L,\qquad k_L=|a_L|^2\im Q_L/y,\qquad \im Q_L>0 .
+\end{equation}
+
+\begin{lemma}\label{lem:norm}
+The zeros of $a_L$ are real and simple for large $L$. For every $f$ with $\int_0^L f^*Af\le1$ the entire function $F(z)=\int_0^L f^*Av(\cdot,z)$ satisfies $\int|F|^2d\mu\le1$. The supremum of $|F(z)|^2$ over these $f$ is $k_L(z)$.
+\end{lemma}
+
+\begin{proof}
+For $R\ge L$ the Weyl function for first component zero at $R$ is $m_R=-b_R/a_R$. It is Herglotz by the flux identity. At a zero $t$ of $a_R$, necessarily real by \eqref{eq:flux} and conjugation, differentiate the equation in $z$ and integrate $(v^t j\partial_z v)'=-v^tAv$ to get
+\[
+ c_R(t)a_R'(t)=-k_R(t),\qquad b_R(t)c_R(t)=-1 .
+\]
+Thus the zeros are simple and the representing measure of $m_R$ is $\sum_t\delta_t/k_R(t)$ by the residues and real meromorphic continuation.
+
+The nested Weyl disks shrink to $m$ by the limit point condition, so $m_R\to m$ in $\C_+$. The measures converge vaguely to $\mu$. Indeed, weight each by $(1+t^2)^{-1}$ and place the linear coefficient at infinity on the one-point compactification. The total masses $\im m_R(i)$ are bounded. The kernels $y(1+t^2)/|z-t|^2$ extend continuously with value $y$ at infinity, so uniqueness of the Herglotz representation identifies every weak limit.
+
+Extend $f$ by zero to $R$. The two-parameter Lagrange identity gives orthogonality of the columns $v(\cdot,t)$ for distinct zeros in the weighted space on $[0,R]$. Bessel's inequality yields $\sum_t|F(t)|^2/k_R(t)\le1$. Pass to the vague limit with compact cutoffs and then remove them. Finally Cauchy--Schwarz gives the stated supremum, attained by $v(\cdot,z)/\sqrt{k_L(z)}$.
+\end{proof}
+
+\begin{lemma}\label{lem:compact}
+At each fixed real part, $|a_L|$ and $k_L$ are nondecreasing with height $y\ge0$. On $\C_+$,
+\[
+ 0\le\Delta\log k_L\le y^{-2}.
+\]
+Every sequence of lengths tending to infinity in $N$ has a subsequence on which $h_L$ tends locally uniformly in $\C_+$ to a positive harmonic function $U$. On that subsequence $\sigma_L$ tends vaguely to
+\begin{equation}\label{eq:riesz}
+ \sigma=(2\pi)^{-1}\Delta U_{\rm even},
+\end{equation}
+where $U_{\rm even}(x+iy)=U(x+i|y|)$ off the line, interpreted as a locally integrable function on the plane.
+\end{lemma}
+
+\begin{proof}
+For each $s$ every real linear combination of the components of $v(s,z)$ is entire of exponential type by Gronwall. A nontrivial real linear form vanishing on this column at a nonreal parameter forces $k_s=0$ there by the flux identity. Then $Av=0$ almost everywhere up to $s$, so the same solution solves the equation for every parameter. The combination is then identically zero. Otherwise all its zeros are real. In the Hadamard product of genus at most one the linear exponential coefficient is real by reality on the line. Exponential factors therefore have constant modulus on vertical lines, while each linear factor has nondecreasing modulus for $y\ge0$. Apply this also to the rows of $A(s)^{1/2}$ and integrate. From \eqref{eq:flux},
+\[
+ \Delta\log k_L=y^{-2}-|Q_L'|^2/(\im Q_L)^2 ,
+\]
+which gives both bounds by Schwarz--Pick.
+
+Consider the subharmonic functions on the plane
+\[
+ u_L=L^{-1}\log|a_L|+(2L)^{-1}\log(\im Q_L(i)/L).
+\]
+Harnack's inequality for $\im Q_L$ and \eqref{eq:flux} give $h_L-u_L=O_K(1/L)$ on compact subsets $K$ of $\C_+$. Gronwall and \eqref{eq:budget} give $k_L\le e^{C_K L}$ on any plane compact for $L\in N$. Hence $u_L$ is locally bounded above off the real line, and across it by vertical monotonicity and symmetry. At $i$ it is bounded below by \eqref{eq:kernel}.
+
+Subharmonic compactness now gives an even subsequential limit in $L^1_{\rm loc}(\C)$, as in the logarithmic compactness argument of \cite[Theorem 5.3]{EGL}. Off the line convergence is locally uniform by harmonicity and the mean value estimate. The upper half of the limit is positive by \eqref{eq:kernel}. Since $\Delta u_L=2\pi\sigma_L$, distributional convergence gives \eqref{eq:riesz}. Smooth tests on the line extend to smooth plane tests, and positivity gives uniform local mass bounds by smooth majorants. This proves vague convergence.
+\end{proof}
+
+\begin{status}
+Lemmas 3.1 and 3.2. Script check\_christoffel\_dirac.py checks 20 residues, the flux sign and vertical monotonicity on four systems. The compactness and measure limits are not tested. Compare Eichinger, Gwaltney and Lukic, Theorem 5.3 and proof of Theorem 1.15.
+\end{status}
+
+\section{From height to the real line}
+
+Fix closed intervals $H\subset I\subset I'\subset J$, each in the interior of the next. Set $\ell=|\log w|$ on $I'$ and zero elsewhere. Put
+\[
+ M(s)=\sup_{0<y\le2}\big((P_y*\mu)(s)+(P_y*\ell)(s)\big).
+\]
+This is finite at admissible points by summation over dyadic intervals and $\int(1+t^2)^{-1}d\mu(t)<\infty$. Choose the ends of $I$ with $M$ finite.
+
+\begin{lemma}\label{lem:local}
+For $s\in I$ and $1/L\le y\le1$ one has
+\[
+ -\frac{C+\log(1+(P_{1/L}*\mu)(s))}{2L}
+ \le h_L(s+iy)\le Cy+\frac{C+C(P_y*\ell)(s)}{2L}.
+\]
+\end{lemma}
+
+\begin{proof}
+The lower bound follows at $1/L$ from \eqref{eq:kernel} and the formula for $\im m$, then by monotonicity. For the upper bound let $F$ be as in Lemma~\ref{lem:norm}. For $F$ not identically zero, in the rectangle over $I'$ of height 2 the harmonic measure of the bottom at $s+iy$ has density $q(t)\le P_y(s-t)$ by domain inclusion. The other three sides have total harmonic measure at most $Cy$. Indeed a fixed multiple of $(x-s)^2-u^2+4u$ at $x+iu$ majorizes their boundary indicator and is at most $Cy$ at $s+iy$.
+
+On these sides $\log|F|^2\le CL$ by the bound for $k_L$. The bottom contributes at most
+\[
+ \int_{I'} q\log\frac{|F|^2w}{q}\,dt
+ +\int_{I'}q\ell\,dt+\int_{I'}q\log q\,dt
+ \le 1+(P_y*\ell)(s)+\log(1/y).
+\]
+For the first term use Jensen with $q/\theta$, $\theta=\int q\le1$, and Lemma~\ref{lem:norm}, giving at most $\theta\log(1/\theta)$. For the last use $q\le1/(\pi y)$. Apply the subharmonic maximum principle, take the supremum over $F$, and use $Ly\ge1$.
+\end{proof}
+
+\begin{proposition}\label{prop:sysheight}
+On any subsequence from Lemma~\ref{lem:compact}, $U$ has continuous boundary value zero on $J$ and $\sigma=\rho\,dx$ there, with $\pi\rho=\partial_yU>0$ real analytic. For $a\ge1$ and $x\in H$ with $M(x)<\infty$,
+\[
+ \limsup_L\left|\frac1{2\pi a}\log\frac{k_L(x+ia/L)}{L}-\rho(x)\right|
+ \le C_H\,\frac{1+M(x)+\log a}a .
+\]
+The estimate holds uniformly on sets where $M$ is bounded, with its supremum on the right.
+\end{proposition}
+
+\begin{proof}
+At fixed height Lemma~\ref{lem:local} gives $0\le U(s+iy)\le Cy$ over $I$. Reflection and the boundary point lemma give the assertion about the normal derivative. In \eqref{eq:riesz} the jump in normal derivative is $2\partial_y U$, proving the density formula.
+
+On the rectangle over $I$ between heights $1/L$ and 1 let $H_L$ be harmonic with boundary values $h_L$. Green's formula and Lemma~\ref{lem:compact} give
+\[
+ 0\le H_L(x+iy)-h_L(x+iy)
+ \le\frac1{2L}\int_{1/L}^\infty\frac{\min(u,y)}{u^2}\,du
+ =\frac{1+\log(Ly)}{2L}.
+\]
+Indeed the Green function is bounded by that of the half-plane above $1/L$, whose integral along the horizontal line of height $u$ is $2\pi(\min(u,y)-1/L)$ in the logarithmic normalization.
+
+On the top and vertical sides the supremum $\epsilon_L$ of $|h_L-U|$ tends to zero. Above any fixed height this follows from compact convergence. Below height $\delta$ at the two ends of $I$ it follows from the bound $C\delta+C/L$ of Lemma~\ref{lem:local} and $U\le Cy$. Thus these sides contribute at most $C\epsilon_L y$ to $|H_L-U|$ over $H$, by the same quadratic barrier. On the bottom use Lemma~\ref{lem:local} and $U\le C/L$. The harmonic measure there is bounded by the translated half-plane kernel $P_{y-1/L}$ for $y>1/L$. By the Poisson semigroup law and concavity of $\log(1+t)$ the contribution is at most
+\[
+ \frac C L\left(1+(P_y*\ell)(x)+\log(1+(P_y*\mu)(x))\right).
+\]
+The same bound holds directly at $y=1/L$. Take $y=a/L$, use $U(x+iy)=\pi\rho(x)y+O_H(y^2)$ and let $L\to\infty$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:counts}]
+On a subsequence as above put $f_L=w(x)k_L(x)/L$ at an admissible point. Monotonicity and Lemma~\ref{lem:local} at height $1/L$ bound $f_L$ above. The nontangential limit of $\im m/\pi$ is $w(x)$ by admissibility. Apply \cite[Theorem 1.9]{ELS} with both arguments at displacement $iaf_L$ in the rescaled variables, using the Hermitian kernel convention. For each fixed $a\ge1$,
+\[
+ \frac{k_L(x+ia/L)}{k_L(x)}
+ =\frac{\sinh(2\pi af_L)}{2\pi af_L}+o(1).
+\]
+The upper bound on $f_L$ keeps the arguments in a compact set. At $a=1$ the ratio is therefore bounded, while Lemma~\ref{lem:local} bounds the numerator below by a positive multiple of $L$. This gives a positive lower bound on $f_L$ before we take logarithms. Hence
+\[
+ \log(k_L(x+ia/L)/L)=2\pi af_L+O_x(1+\log a)+o(1).
+\]
+Proposition~\ref{prop:sysheight} gives $f_L\to\rho(x)$ by letting $L$ tend to infinity first and then $a$. Under the continuity and absence of singular measure in the theorem the Poisson limits are uniform on compact subintervals, $M$ is bounded there, and the uniform version in \cite[Theorem 1.9]{ELS} gives local uniformity.
+
+By Lemma~\ref{lem:compact}, (ii) now gives (i) and \eqref{eq:limit}, hence (iii). Under (i), the difference of any two even extensions has zero distributional Laplacian on the plane. It is harmonic and even, with zero boundary values on $J$, so both its value and its normal derivative vanish there. It is identically zero by harmonic continuation. Under (iii) the two normal derivatives agree on the given set by the subsequential formula. They agree throughout $J$ by real analyticity. Reflection and the same uniqueness argument give equality in $\C_+$. In both cases subsequence compactness gives (ii).
+\end{proof}
+
+\begin{status}
+Lemma 4.1 and Proposition 4.2. Rectangle comparison and the two limiting arguments are analytic. Script check\_christoffel\_dirac.py tests the free formula and two subsequences only. Compare Dickson, Proposition 2.3, and Eichinger, Lukic and Simanek, Theorem 1.9.
+\end{status}
+
+\section{Applications and examples}\label{sec:examples}
+
+\begin{proof}[Proof of Corollary~\ref{cor:operators}]
+For $A=I$ take unit intervals. The integrand of $G_D(0)$ has determinant one. After a constant real determinant-one congruence making the integral scalar, its trace is still at least two pointwise. Hence $\sqrt{\det G_D(0)}\ge1$. Also $k_t'=|v(t,z)|^2\ge2y k_t$ by the flux identity, so $U\ge y$ and $\rho\ge1/\pi$.
+
+For the Schr\"odinger equation take $A=\operatorname{diag}(1,0)$, $B=\operatorname{diag}(V,-1)$ and $v=(u,-u')^t$. If $\int_0^L|V|\le ML$ with $M\ge1$, at least $\lfloor L\rfloor-L/4$ whole unit intervals of the integer partition have mass at most $4M$. On each of them the integral of $|u|^2$ at energy zero is bounded below by a fixed positive multiple of the squared initial norm for every solution. Otherwise translate to $[0,1]$ and take solutions with unit initial norm and vanishing $L^2$ norms. Gronwall bounds $u,u'$ uniformly, so $u\to0$ uniformly by equicontinuity. Then $\int|u''|\le4M\sup|u|\to0$. The derivative differs uniformly by $o(1)$ from its mean $u(1)-u(0)$, contradicting the normalization. This proves \eqref{eq:blocks}.
+
+Now let $V$ be regular with bounded integrals over unit intervals. Then $\frac1s\log|v_1(s,z)|$ tends to the Martin function $M_E(z)>0$ as $s\to\infty$, locally uniformly in $\C_+$ \cite[Lemma~2.1 and its proof, pp.~6--7]{E}. On a compact set and for small $\epsilon>0$, $|v_1(s,z)|$ lies between $e^{s(M_E(z)-\epsilon)}$ and $e^{s(M_E(z)+\epsilon)}$ for large $s$. Integrating the squares over $[L-1,L]$ and $[0,L]$ gives $h_L\to M_E$ locally uniformly.
+\end{proof}
+
+\subsection*{Large mass on sparse intervals}
+For $n\ge1$ let $F(t)=n^{-2}\sin(2\pi n^3(t-2^n))$ on $[2^n,2^n+1]$, and zero elsewhere. Put $V=F'+F^2$. Then $F$ is locally absolutely continuous and integrable. On the $n$th interval $\int |V|$ differs from $4n$ by at most $n^{-4}$. So the integrals of $|V|$ over unit intervals are unbounded, while $\int_0^L|V|=O(\log^2(2+L))$.
+
+\begin{proposition}\label{prop:spikes}
+For this Neumann problem the spectral measure has a positive continuous density $w$ and no singular part on $(0,\infty)$. Locally uniformly there,
+\[
+ L\lambda_L(x)\longrightarrow 2\pi\sqrt{x}\,w(x).
+\]
+\end{proposition}
+
+\begin{proof}
+Set $h=Fu-u'$. At $z=k^2$, $k>0$, the system is $u'=Fu-h$, $h'=k^2u-Fh$. The angle of $(u,h/k)$ starting at zero solves
+\[
+ \theta'=k-F\sin(2\theta),\qquad |\theta(L,k)-kL|\le\|F\|_1 .
+\]
+It increases strictly in $k$ at $L>0$ by the scalar variational equation, and tends to zero as $k\downarrow0$ for fixed $L$. The Neumann--Dirichlet form equals $\int_0^L|u'-Fu|^2$ by integration by parts and has no zero eigenvector. Counting the crossings of $\pi/2+\pi\mathbb Z$ gives $\sigma_L((-\infty,k^2])=k/\pi+O(1/L)$.
+
+Let $D(t,k)$ be the transfer in the changed coordinates and $D_0$ its free version. On compact positive $k$ intervals $D_0$ and its inverse are uniformly bounded for all real $t$. Thus $C_R=D_0(-R,k)D(R,k)$ converges uniformly to a continuous real determinant-one matrix $C_\infty$. Indeed its differential equation has coefficient $F(R)D_0(-R,k)\operatorname{diag}(1,-1)D_0(R,k)$, bounded in norm by a constant times $|F(R)|$.
+
+Truncate $F$ after complete intervals at $R=2^n+1$. The coordinate change is the identity at $0$ and $R$. The truncated Weyl function has boundary value $C_R^{-1}\cdot(i/k)$ under the fractional linear action, since the free transfer fixes $i/k$. This expression extends analytically from above through positive energies using the local square root. Thus on this interval the truncated measure has only the density
+\[
+ w_R(k^2)=\frac{1}{\pi(k(C_R)_{11}^2+(C_R)_{21}^2/k)} .
+\]
+These densities converge locally uniformly to the same expression with $C_\infty$, positive and continuous. The measures converge vaguely by the nested disk argument of Lemma~\ref{lem:norm}, as the systems agree up to $R$. This proves the assertion about the measure. The limiting count density is $1/(2\pi\sqrt x)$, so \eqref{eq:limit} gives the result.
+\end{proof}
+
+\subsection*{Two limits for the same system}
+Take $A=a(t)I$, $B=0$ with $a$ alternately 1 and 3 on consecutive intervals of lengths $2^{n^2}$, starting at $n=1$ with value 1. This is a change of time in the free system. With $s_L=\int_0^L a$ one has $m=i$ and $v(L,z)=(\cos(zs_L),\sin(zs_L))^t$. The zeros have spacing $\pi/s_L$ and $k_L(x)=s_L$ for real $x$. Each new length dominates the sum of its predecessors. At the odd and even right endpoints the limiting count densities are respectively $1/\pi$ and $3/\pi$, and the limits of $L\lambda_L$ are 1 and $1/3$ everywhere.
+
+\begin{status}
+Proposition 5.1 and the alternating example. Script check\_christoffel\_dirac.py compares the two systems and the angle on the first three intervals at two frequencies, and checks eight alternating lengths with 160-bit count arithmetic. The spectral limits are analytic. No claim of novelty for either construction.
+\end{status}
+
+\section*{Acknowledgments}
+This paper was produced using OpenAI's ChatGPT/Codex and Anthropic's Claude, under the author's direction. Claude found the height comparison of \cite{D} and proved the Schr\"odinger case first, for potentials with bounded integrals over unit intervals. Codex found Theorem~\ref{thm:counts} and its proof and wrote the text, and Claude checked it. The work awaits review by a person.
+
+\begin{thebibliography}{99}
+\bibitem{D} R. Dickson, \emph{Zeros of orthogonal polynomials and the local size of Christoffel functions}, draft, December 2026.
+\bibitem{E} B. Eichinger, \emph{Asymptotics for Christoffel functions associated to continuum Schr\"odinger operators}, J. Anal. Math. \textbf{153} (2023), 519--553, arXiv:2204.05633. Page, lemma and theorem numbers refer to the arXiv version.
+\bibitem{EGL} B. Eichinger, E. Gwaltney and M. Luki\'c, \emph{Stahl--Totik regularity for Dirac operators}, arXiv:2012.12889.
+\bibitem{ELS} B. Eichinger, M. Luki\'c and B. Simanek, \emph{An approach to universality using Weyl $m$-functions}, Ann. of Math. (2) \textbf{203} (2026), 471--510. Numbering as in arXiv:2108.01629v2.
+\bibitem{G} P. Gubkin, \emph{M\'at\'e--Nevai--Totik theorem for Krein systems}, arXiv:2011.14374.
+\end{thebibliography}
+\end{document}

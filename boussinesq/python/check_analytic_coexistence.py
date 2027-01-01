@@ -42,8 +42,8 @@ def transfers(coeff, grid):
         modes = np.einsum("ij,ijk->ik", np.exp(2j*np.pi*x*freq/D), grid)
         field = phases[:, None]*modes[1, 1:]
         controls = (modes[0, 1:].real*weights[0, :, None]
-                    +field.real[:, None, :]*weights[1, :, None]
-                    +field.imag[:, None, :]*weights[2, :, None])
+                    + field.real[:, None, :]*weights[1, :, None]
+                    + field.imag[:, None, :]*weights[2, :, None])
         q = -.5*(-1+modes[0, 0].real+controls[:, 0, 0])
         p = controls[:, 1, 0]+controls[:, 2, 1]
         u, v, w = np.moveaxis(Y.reshape(eye.shape), 2, 0)

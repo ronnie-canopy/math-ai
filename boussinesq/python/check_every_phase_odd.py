@@ -1,14 +1,16 @@
 """Every phase where all channels are open (notes/every-phase-odd.md, #218).
 
- 1. For random maximal positive V, K = (P_V - P_{V^perp}) B^-1 / 2 is positive, 2 K B is a reflection and det(2K) = 1/|det B|,
-    for signatures (1,2), (3,2), (3,4) (n = 3, 5, 7);
+ 1. For random maximal positive V, K = (P_V - P_{V^perp}) B^-1 / 2 is positive,
+    2 K B is a reflection and det(2K) = 1/|det B|, for signatures (1,2), (3,2), (3,4) (n = 3, 5, 7);
  2. order three, periodic coefficients, energies with three channels: the exponent T_1 of the positive channel satisfies
-    T_1(E + i eps)/eps -> 2 <e_1* K_V e_1> (spatial mean) = |dk_1/dE|, the reciprocal speed, so no density is left for singular spectra;
- 3. order three, reflection principle: V(E + i eps) and U(E + i eps) approach the same line, linearly in eps, uniformly in the phase.
+    T_1(E + i eps)/eps -> 2 <e_1* K_V e_1> (spatial mean) = |dk_1/dE|, the reciprocal speed,
+    so no density is left for singular spectra;
+ 3. order three, reflection principle: V(E + i eps) and U(E + i eps) approach the same line, linearly in eps,
+ uniformly in the phase.
 Tested against: the Floquet exponents by differences in the energy. Published special case: Kotani theory for n = 2.
 Arithmetic: numpy; transfers from check_right_limits.py (Runge-Kutta, step 1/400).
 Traps met: the generalized eigenvector must be chosen by the sign of the form, not by the order of the phases.
-Run time: about 5 seconds on RD's Mac.
+Run time: about 5 seconds on an M-series Mac.
 """
 
 import numpy as np
@@ -31,7 +33,8 @@ def test_reflection() -> None:
         pv = projections(np.linalg.inv(s) @ np.vstack([np.eye(p), z]), b)
         k = (2 * pv - np.eye(n)) @ np.linalg.inv(b) / 2
         low = np.linalg.eigvalsh((k + k.conj().T) / 2).min()
-        err = max(np.abs((2 * k @ b) @ (2 * k @ b) - np.eye(n)).max(), abs(np.linalg.det(2 * k) * abs(np.linalg.det(b)) - 1))
+        err = max(np.abs((2 * k @ b) @ (2 * k @ b) - np.eye(n)).max(),
+                  abs(np.linalg.det(2 * k) * abs(np.linalg.det(b)) - 1))
         assert low > 0 and err < 1e-8, (low, err)
     print("1. K > 0, reflection and determinant for n = 3, 5, 7")
 
@@ -76,11 +79,13 @@ def test_analytic() -> None:
             for i in range(len(e)):
                 order = np.argsort(-np.abs(ev[i]))
                 v = er[i][:, order[0]]
-                u = np.linalg.svd(er[i][:, order[1:]].conj().T @ b)[2][-1].conj()  # B-orthogonal to the two decaying solutions
+                # B-orthogonal to the two decaying solutions
+                u = np.linalg.svd(er[i][:, order[1:]].conj().T @ b)[2][-1].conj()
                 c = abs(u.conj() @ b @ v) ** 2 / ((v.conj() @ b @ v).real * (u.conj() @ b @ u).real)
                 worst = max(worst, np.sqrt(max(c - 1, 0)))
         out.append(worst)
-    print("3. largest distance of V and U over energies and phases at eps = 1e-2, 1e-3:", " ".join(f"{w:.2e}" for w in out))
+    print("3. largest distance of V and U over energies and phases at eps = 1e-2, 1e-3:",
+          " ".join(f"{w:.2e}" for w in out))
     assert 5 < out[0] / out[1] < 20
 
 

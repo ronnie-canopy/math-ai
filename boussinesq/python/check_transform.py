@@ -1,23 +1,27 @@
-"""Double commutation for H = i L_3, and what xi at one point does not see (Theorem V.3.1, Propositions V.3.2 and V.3.3).
+"""Double commutation for H = i L_3, and what xi at one point does not see (Theorem V.3.1, Propositions V.3.2 and
+V.3.3).
 
 H u = i u''' + i q u' + (i/2) q' u - p u, B(u, v) = u'' conj(v) - u' conj(v') + u conj(v'') + q u conj(v).
 Let H f = lam0 f with f square integrable at +infinity, nu = Im lam0 >= 0, and
-    tau = alpha + int_x^inf |f|^2   (alpha = 0 if nu > 0, where tau = -B(f, f) / (2 nu); alpha > 0 if nu = 0, B(f, f) = 0),
-    q# = q + 3 (log tau)'',   p# = p - 3 (Im(f' conj f) / tau)',   psi# = psi - f X / tau,   X = -i B(psi, f) / (lam - conj lam0).
+    tau = alpha + int_x^inf |f|^2   (alpha = 0 if nu > 0, where tau = -B(f, f) / (2 nu); alpha > 0 if nu = 0, B(f, f) =
+    0),
+    q# = q + 3 (log tau)'',   p# = p - 3 (Im(f' conj f) / tau)',   psi# = psi - f X / tau,
+      X = -i B(psi, f) / (lam - conj lam0).
 
  A. Exact, with the jets of q, p, f, psi, chi, g as independent symbols (so for arbitrary coefficients): for any g and Y
     with Y' = -conj(f) g, H#(g - f Y / tau) = H g - (f / tau)(conj(lam0) Y - i B(g, f)), up to a multiple of
     B(f, f) + 2 nu tau; so H# psi# = lam psi#; |psi#|^2 = |psi|^2 + (|X|^2 / tau)'; B#(psi#, chi#) = B(psi, chi)
     - i (lam - conj mu) X_psi conj(X_chi) / tau; and the jets at a zero of f: q# = q, p# = p, q#' = q' - 12 nu.
- B. Exact: the example q# = 9 r^2 (2 cos t - 1) / (2 - cos t)^2, p# = 0, t = sqrt(3) r x + pi/3, lam0 = i r^3, from q = p = 0:
-    the formulas, the eigenfunctions, the commuting operator P_4 + r^2 P_2, and d_6, d_7, d_8 = 0 at x = 0. Numerical, from the monodromy matrix: the Floquet
-    multipliers are those of i d^3, and G_H(0, 0, lam) = G_0(lam), while G_H(x, x, lam) != G_0(lam) at other x.
+ B. Exact: the example q# = 9 r^2 (2 cos t - 1) / (2 - cos t)^2, p# = 0, t = sqrt(3) r x + pi/3, lam0 = i r^3,
+    from q = p = 0: the formulas, the eigenfunctions, the commuting operator P_4 + r^2 P_2, and d_6, d_7,
+    d_8 = 0 at x = 0. Numerical, from the monodromy matrix: the Floquet multipliers are those of i d^3,
+    and G_H(0, 0, lam) = G_0(lam), while G_H(x, x, lam) != G_0(lam) at other x.
  C. Numerical, for the periodic potential of check_boundary_xi.py: a solution f in N_+(lam0) with f(x0) = 0 gives
     coefficients that are not periodic, with the same G_H(x0, x0, lam); and a Floquet solution f gives periodic
     coefficients with the same multipliers. In both cases G_H# is computed from H# alone.
  D. q = p = 0 and lam0 not imaginary: q#, p# decay at both ends; int (G# - G_0) dx = -D'/D with the stated D.
- E. An eigenvalue added at a real lam0 to a background with compact support, and a second one after it: the diagonal atom
-    masses from the Weyl solutions of H#. With (H-z)^-1 these are coefficients of 1/(lam0-z).
+ E. An eigenvalue added at a real lam0 to a background with compact support, and a second one after it:
+    the diagonal atom masses from the Weyl solutions of H#. With (H-z)^-1 these are coefficients of 1/(lam0-z).
  F. N solitons: the formulas, the eigenfunctions, G_H against the Weyl solutions, and for N = 3 the 2^3 pairs with the
     same G_H(x0, x0, .). An eigenfunction that vanishes at a point: the soliton is not seen there.
 """
@@ -152,7 +156,8 @@ def free_green(lam: complex) -> complex:
 
 def multipliers(lam: complex, pot: Potential) -> np.ndarray:
     """The coefficients of the characteristic polynomial of the monodromy matrix over one period [0, 1]."""
-    s = solve_ivp(rhs, (0.0, 1.0), np.eye(3, dtype=complex).ravel(), args=(-1j * lam, pot), rtol=1e-12, atol=1e-13, method="DOP853")
+    s = solve_ivp(rhs, (0.0, 1.0), np.eye(3, dtype=complex).ravel(), args=(-1j * lam, pot), rtol=1e-12, atol=1e-13,
+                  method="DOP853")
     return np.poly(np.linalg.eigvals(s.y[:, -1].reshape(3, 3)))
 
 
@@ -185,7 +190,8 @@ def part_b() -> None:
     assert qj[0] == 0 and sp.simplify(qj[1] + 12 * r**3) == 0
     d6 = 16 * qj[0]**3 + 60 * qj[0] * qj[2] + 45 * qj[1] ** 2 + 12 * qj[4]
     d8 = (-sp.Rational(11, 972) * qj[0] ** 4 - qj[0] ** 2 * qj[2] / 9 - sp.Rational(55, 324) * qj[0] * qj[1] ** 2
-          - sp.Rational(2, 27) * qj[0] * qj[4] - sp.Rational(35, 162) * qj[1] * qj[3] - sp.Rational(49, 324) * qj[2] ** 2 - qj[6] / 81)
+          - sp.Rational(2, 27) * qj[0] * qj[4] - sp.Rational(35, 162) * qj[1] * qj[3]
+          - sp.Rational(49, 324) * qj[2] ** 2 - qj[6] / 81)
     assert sp.simplify(d6) == 0 and sp.simplify(d8) == 0
     print(f"   exact: tau, q#, q#(0) = 0, q#'(0) = -12 r^3, d_6(0) = d_7(0) = d_8(0) = 0 although q#''''(0) = {sp.factor(qj[4])}")
 
@@ -235,7 +241,8 @@ def part_b() -> None:
 class Transformed:
     """q#, q#', p# from a function that returns the jet (f, f', f'') and from alpha (alpha = 0 for nu > 0)."""
 
-    def __init__(self, base: Potential, jet: Callable[[float], np.ndarray], nu: float, tail: Callable[[float], float] | None = None) -> None:
+    def __init__(self, base: Potential, jet: Callable[[float], np.ndarray], nu: float,
+                 tail: Callable[[float], float] | None = None) -> None:
         self.base, self.jet, self.nu, self.tail = base, jet, nu, tail
 
     def tau(self, x: float) -> float:
@@ -261,7 +268,8 @@ def decaying_solution(lam0: complex, x0: float, pot: Potential, reach: float) ->
     """The jet of the solution in N_+(lam0) with f(x0) = 0, on [x0 - reach, x0 + reach]."""
     start = x0 + reach + 12.0
     v0 = np.array([[1, 0.3], [0.2j, 1], [0.5, -0.4j]], dtype=complex)
-    first = solve_ivp(rhs, (start, x0 + reach), v0.ravel(), args=(-1j * lam0, pot), rtol=1e-12, atol=1e-13, method="DOP853")
+    first = solve_ivp(rhs, (start, x0 + reach), v0.ravel(), args=(-1j * lam0, pot), rtol=1e-12, atol=1e-13,
+                      method="DOP853")
     basis = np.linalg.qr(first.y[:, -1].reshape(3, 2))[0]
     sol = solve_ivp(rhs, (x0 + reach, x0 - reach), basis.ravel(), args=(-1j * lam0, pot), rtol=1e-12, atol=1e-13,
                     method="DOP853", dense_output=True)
@@ -275,7 +283,8 @@ def part_c() -> None:
     print("\n== C: the periodic potential of check_boundary_xi.py, G_H# from the Weyl solutions of H# alone")
     pot = periodic()
     x0 = 0.3
-    for lam0 in (4 + 9j, -6 + 12j):  # the two decay rates must not differ much, or the numerical basis of N_+ degenerates
+    # the two decay rates must not differ much, or the numerical basis of N_+ degenerates
+    for lam0 in (4 + 9j, -6 + 12j):
         tr = Transformed(base=pot, jet=decaying_solution(lam0=lam0, x0=x0, pot=pot, reach=14.0), nu=lam0.imag)
         new = tr.potential()
         shift = tr.at(x0)[1] - pot[1](x0)
@@ -333,7 +342,8 @@ def part_d() -> None:
         rts = np.roots([1, 0, 0, -lam])
         k = rts[int(np.argmin(rts.imag))]
         f = jet(x)[0]
-        x_psi = 1j * np.exp(1j * k * x) * (np.exp(-1j * np.conj(a) * x) / (k - np.conj(a)) - np.exp(-1j * np.conj(b) * x) / (k - np.conj(b)))
+        x_psi = 1j * np.exp(1j * k * x) * (np.exp(-1j * np.conj(a) * x) / (k - np.conj(a))
+                                           - np.exp(-1j * np.conj(b) * x) / (k - np.conj(b)))
         x_chic = -1j * np.exp(-1j * k * x) * (np.exp(1j * a * x) / (k - a) - np.exp(1j * b * x) / (k - b))
         tau = tr.tau(x=x)
         prod = (1 - f * x_psi * np.exp(-1j * k * x) / tau) * (1 - np.conj(f) * x_chic * np.exp(1j * k * x) / tau)
@@ -349,7 +359,8 @@ def part_d() -> None:
         g = green_dominant(lam=lam, x0=0.4, pot=new)
         assert abs(g - free_green(lam=lam) - waves(lam=lam, x=0.4)) < 1e-9
         assert abs(green_dominant(lam=lam, x0=0.0, pot=new) / free_green(lam=lam) - 1) < 1e-9
-        total = sum(1j**j * quad(lambda s, j=j, lam=lam: (waves(lam=lam, x=s) / 1j**j).real, -60, 60, limit=800, epsabs=1e-11)[0] for j in (0, 1))
+        total = sum(1j**j * quad(lambda s, j=j, lam=lam: (waves(lam=lam, x=s) / 1j**j).real, -60, 60, limit=800,
+                                 epsabs=1e-11)[0] for j in (0, 1))
         h = 1e-5
         want = -(big_d(lam=lam + h) - big_d(lam=lam - h)) / (2 * h) / big_d(lam=lam)
         print(f"   lam = {lam}: int (G# - G_0) dx = {total:.9f}, -D'/D = {want:.9f}")
@@ -369,7 +380,9 @@ def insert(base: Potential, lam0: float, alpha: float, reach: float) -> tuple[Po
     v0[3] = 1 / (2 * k.imag)  # the integral of |exp(ik(x - reach))|^2 beyond x = reach
     sol = solve_ivp(system, (reach, -reach), v0, rtol=1e-12, atol=1e-14, method="DOP853", dense_output=True)
     scale = np.exp(-k.imag * reach)
-    tail = lambda x: alpha + scale**2 * sol.sol(x)[3].real
+
+    def tail(x):
+        return alpha + scale**2 * sol.sol(x)[3].real
     tr = Transformed(base=base, jet=lambda x: scale * sol.sol(x)[:3], nu=0.0, tail=tail)
     return tr.potential(), lambda x: alpha * scale**2 * abs(sol.sol(x)[0]) ** 2 / tail(x) ** 2
 
@@ -461,7 +474,8 @@ def part_f() -> None:
     sol = Solitons(c=-1.0, p_inf=0.4, u=np.array([-0.5, 0.2, 0.8]), weights=np.array([1.5, 0.6, 4.0]))
     eigenvalues = sol.big_lambda(k=sol.k)
     assert np.max(np.abs(eigenvalues.imag)) < 1e-13
-    worst = max(abs(green_weyl(lam=lam, x=x, sol=sol) / sol.green(lam=lam, x=x) - 1) for lam in (3 + 4j, -7 + 5j, 1 + 9j) for x in (-0.6, 0.1, 0.9))
+    worst = max(abs(green_weyl(lam=lam, x=x, sol=sol) / sol.green(lam=lam, x=x) - 1)
+                for lam in (3 + 4j, -7 + 5j, 1 + 9j) for x in (-0.6, 0.1, 0.9))
     grid = np.linspace(-30, 30, 60001)
     hs = np.array([sol.h(x=float(s))[2] for s in grid])
     gram = hs.T @ np.conj(hs) * (grid[1] - grid[0])

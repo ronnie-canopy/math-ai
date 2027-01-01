@@ -26,8 +26,9 @@ C. Exact: the formal series. chi = zeta + sum b_k zeta^-k solves the Riccati equ
    chi'' + 3 chi chi' + chi^3 + q_1 chi + q_1'/2 + i p = zeta^3 (jets of q_1, p as symbols); W = det(1; chi_j;
    chi_j^2 + chi_j') over chi_j = chi(w^j zeta); W / W_0 is a series in zeta^-3, and -2 log(W / W_0) gives c_1, c_2, c_3
    with Re c_n = 3 d_{3n} (exact) and c_1 = -2 p - (i/3) q_1'.
-D. The separation used in the proof: the free multipliers e^{w^j zeta} have ratios e^w with |w| = sqrt 3 |zeta|, which is
-   2 pi (m + 1/2) on the circles; the minimum of |e^w - 1| there is printed (the proof needs only that it is positive).
+D. The separation used in the proof: the free multipliers e^{w^j zeta} have ratios e^w with |w| = sqrt 3 |zeta|,
+   which is 2 pi (m + 1/2) on the circles; the minimum of |e^w - 1| there is printed (the proof needs only that it is
+   positive).
 E. Numerical, two nonconstant periodic pairs, three points x, circles m = 1..6 (R up to 13110): the moments of log Phi
    against 3 d_{3n}(x) and (m <= 3, see below) of log Phi_D against c_n(x), n = 1, 2, 3; max over the circle of
    |log Phi - 3 sum_{n<=3} d_{3n} lam^-n|; winding numbers of Phi, Phi_D and E_M / E_0 (all zero, so the counts are
@@ -53,7 +54,8 @@ from scipy.integrate import solve_ivp
 X = sp.Symbol("x")
 EXAMPLES = {
     1: (2 * sp.cos(2 * sp.pi * X), sp.Rational(3, 2) * sp.sin(2 * sp.pi * X) + sp.Rational(7, 10)),
-    2: (3 + 4 * sp.cos(2 * sp.pi * X) + sp.sin(4 * sp.pi * X), 2 * sp.cos(2 * sp.pi * X) - sp.sin(4 * sp.pi * X) + sp.Rational(1, 2)),
+    2: (3 + 4 * sp.cos(2 * sp.pi * X) + sp.sin(4 * sp.pi * X),
+        2 * sp.cos(2 * sp.pi * X) - sp.sin(4 * sp.pi * X) + sp.Rational(1, 2)),
 }
 CONFIGS = ((1, 0.3), (1, 0.71), (2, 0.15))
 MS = (1, 2, 3, 4, 5, 6)
@@ -214,7 +216,8 @@ def part_c() -> dict[int, sp.Expr]:
 
 def c_values(c: dict[int, sp.Expr], ex: int, x0: float) -> dict[int, complex]:
     q1, p = EXAMPLES[ex]
-    sub = {**{JQ[i]: sp.diff(q1, X, i).subs(X, x0) for i in range(14)}, **{JP[i]: sp.diff(p, X, i).subs(X, x0) for i in range(14)}}
+    sub = {**{JQ[i]: sp.diff(q1, X, i).subs(X, x0) for i in range(14)},
+           **{JP[i]: sp.diff(p, X, i).subs(X, x0) for i in range(14)}}
     return {n: complex(sp.N(v.subs(sub), 20)) for n, v in c.items()}
 
 

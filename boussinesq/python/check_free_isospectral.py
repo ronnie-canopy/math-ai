@@ -1,4 +1,5 @@
-"""Separate note isospectral_1_free_operator. Self-adjoint H = i d^3 + i p d + i d p + q with the Floquet spectrum of i d^3.
+"""Separate note isospectral_1_free_operator. Self-adjoint H = i d^3 + i p d + i d p + q with the Floquet spectrum of i
+d^3.
 
 (A) Exact: H_t = [B, H], B = i(d^2 + 4p/3), on p_t = q_x, q_t = (p_xx + 4p^2)_x/3, and the one-mode solution.
 (B) For rough random mean-zero p0 solve the half-line integral equation by iteration and form q0. Every fibre must

@@ -92,7 +92,7 @@ def composed(amps, energy):
     jets = np.array(jets[::-1])
     local = abs(jets[:, :2]).max(axis=1)/abs(jets[:, 2])
     full = abs(jets[:, :2]).max()/abs(jets[:, 2]).min()
-    print(energy,'global', full,'local', local,'scales',abs(jets[:, 2]))
+    print(energy, 'global', full, 'local', local, 'scales', abs(jets[:, 2]))
     return full
 
 

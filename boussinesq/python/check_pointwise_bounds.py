@@ -1,13 +1,17 @@
-"""Pointwise bounds for q_1 and p when one interval is a zigzag, and monotone averages (#268, notes/pointwise-bounds.md).
+"""Pointwise bounds for q_1 and p when one interval is a zigzag,
+and monotone averages (#268, notes/pointwise-bounds.md).
 
 J_k = (a, b) is the only zigzag, r = ((b - a)/4)^(1/3), m = (a + b)/2.  Claims:
   q_1(x) >= 3 r^2,   p(x) + m = -s (q_1(x) - 3 r^2),  s between the extremes of eta/2 over the other intervals,
   eta(l) the real root of eta^3 - 3 r^2 eta = l - m;  the average of q_1 increases with J and is at most 3 (L/4)^(2/3).
-A. Slit half plane: linear programs over all admissible differentials (extreme values of q_1 and of p + m + s (q_1 - 3 r^2)).
-B. The operator of genus two of check_glued_operator.py: q_1, p along the flow, all four splittings, inside the ranges of A.
+A. Slit half plane: linear programs over all admissible differentials (extreme values of q_1 and of p + m + s (q_1 - 3
+r^2)).
+B. The operator of genus two of check_glued_operator.py: q_1, p along the flow, all four splittings,
+inside the ranges of A.
 C. Averages for increasing sets and against the interval that spans J.
-D. Several zigzags, bands shrunk to points: y^3 = prod (l - t_i)^(1, 2, 1, 2, ...).  The average of q_1 is positive, and S has
-   one zero in every (t_{2j}, t_{2j+2}) up to the position of the sign change (the step of the proof), negative at +infinity.
+D. Several zigzags, bands shrunk to points: y^3 = prod (l - t_i)^(1, 2, 1, 2, ...).  The average of q_1 is positive,
+   and S has one zero in every (t_{2j}, t_{2j+2}) up to the position of the sign change (the step of the proof),
+   negative at +infinity.
 Numerical (double precision).
 """
 import itertools
@@ -49,7 +53,8 @@ def eta(lam, a, b):
 
 
 class Cone:
-    """v = -Im w - sum of Green potentials of charges on the slits, constant on each slit (constants c_j).  The densities on
+    """v = -Im w - sum of Green potentials of charges on the slits, constant on each slit (constants c_j).
+     The densities on
     both sides of the slits and on the real axis are affine in c, and so are q_1 and p."""
 
     def __init__(self, a, b, others, n=40):
@@ -89,7 +94,8 @@ class Cone:
 
 
 def part_a():
-    cases = [(-1, 1.2, [(-6, -2), (2, 5)]), (0, 1, [(-1, -0.3)]), (0, 1, [(-1, -0.001)]), (0, 1, [(-9, -8)]), (0, 1, [(2, 2.01)]),
+    cases = [(-1, 1.2, [(-6, -2), (2, 5)]), (0, 1, [(-1, -0.3)]), (0, 1, [(-1, -0.001)]), (0, 1, [(-9, -8)]),
+             (0, 1, [(2, 2.01)]),
              (0, 1, [(-0.5, -0.2), (1.3, 1.6), (2, 4)]), (0, 0.05, [(-2, -1), (1, 2)]), (0, 0.05, [(1, 2)])]
     ok, worst, over = True, np.inf, 0
     for a, b, others in cases:
@@ -131,13 +137,16 @@ def part_b():
         seen += [dq.min(), dq.max()]
     report('B integrated errors on all grid intervals', max(errors) < 3,
            f'largest q and p errors {max(errors[::2]):.6g}, {max(errors[1::2]):.6g}')
-    report('B operator of genus two', ok, f'averages agree; q_1 - 3r^2 in [{min(seen):.4f}, {max(seen):.4f}] along the flow, '
+    report('B operator of genus two',
+           ok, f'averages agree; q_1 - 3r^2 in [{min(seen):.4f}, {max(seen):.4f}] along the flow, '
            f'possible range [{lo:.4f}, {hi:.4f}]')
 
 
 def part_c():
-    chains = [[(0, 1, [(1.5, 2)]), (0, 1, [(1.5, 3)]), (0, 1, [(1.2, 3), (4, 5)]), (-0.2, 1, [(1.1, 3), (3.5, 5)]), (-0.2, 1, [(1.1, 5)])],
-              [(0, 0.2, [(-1, -0.9)]), (0, 0.2, [(-1, -0.5), (0.6, 0.7)]), (0, 0.3, [(-1, -0.2), (0.4, 0.8)]), (-0.1, 0.35, [(-1, -0.2), (0.4, 0.8)])]]
+    chains = [[(0, 1, [(1.5, 2)]), (0, 1, [(1.5, 3)]), (0, 1, [(1.2, 3), (4, 5)]), (-0.2, 1, [(1.1, 3), (3.5, 5)]),
+               (-0.2, 1, [(1.1, 5)])],
+              [(0, 0.2, [(-1, -0.9)]), (0, 0.2, [(-1, -0.5), (0.6, 0.7)]), (0, 0.3, [(-1, -0.2), (0.4, 0.8)]),
+               (-0.1, 0.35, [(-1, -0.2), (0.4, 0.8)])]]
     ok, out = True, []
     for chain in chains:
         v = [constant(b - a) + Cone(a, b, o).q1[0] for a, b, o in chain]
@@ -149,7 +158,8 @@ def part_c():
 
 
 def switches(t, n=60):
-    """Average of q_1 for K^+ with J empty and the gluing changing at the 2m+1 points t_i.  theta = R prod(l - t_even) dl/y^2
+    """Average of q_1 for K^+ with J empty and the gluing changing at the 2m+1 points t_i.
+     theta = R prod(l - t_even) dl/y^2
     + S dl/y with deg R = m, R monic, deg S = m - 1, and real periods; e_2 is the leading coefficient of S."""
     t = np.sort(np.array(t, float))
     m, ex = len(t) // 2, np.where(np.arange(len(t)) % 2 == 0, 1, 2)
@@ -165,14 +175,16 @@ def switches(t, n=60):
             x, w = jacobi_nodes(n, power[i + 1], power[i])
             lam = (a + b) / 2 + (b - a) / 2 * x
             f = w * np.prod([abs(lam - t[j]) ** power[j] for j in others], axis=0) if others else w
-            return sign * ((b - a) / 2) ** (power[i] + power[i + 1] + 1) * np.array([np.sum(f * lam ** k) for k in range(m + 1)])
+            return sign * ((b - a) / 2) ** (power[i] + power[i + 1]
+                                            + 1) * np.array([np.sum(f * lam ** k) for k in range(m + 1)])
         first = quad(np.where(ex == 2, 1, 0) - 2 * ex / 3, sign_e)
         second = quad(-ex / 3, sign_y)
         M[i], rhs[i] = np.r_[first[:m], -second[:m]], -first[m]
     s = np.linalg.solve(M, rhs)[m:]                                  # coefficients of S, lowest first
     zeros = np.roots(s[::-1])
     signs = np.all(abs(zeros.imag) < 1e-9 * (1 + abs(zeros))) and len(zeros) == m - 1
-    # S keeps the sign of prod(l - t_odd) at one point of each interval, so its zeros separate t_1 < t_2 < ... in this sense
+    # S keeps the sign of prod(l - t_odd) at one point of each interval, so its zeros separate t_1 < t_2 < ...
+    # in this sense
     signs = signs and all(t[2 * j + 1] < z < t[2 * j + 3] for j, z in enumerate(np.sort(zeros.real)))
     return -3 * s[-1], signs
 
@@ -183,7 +195,8 @@ def part_d():
         v = [switches(np.cumsum(np.exp(rng.normal(0, 1.5, 2 * m + 1)))) for _ in range(500)]
         out.append(min(t[0] for t in v))
         signs &= all(t[1] for t in v)
-    # closed form for (-1, 0, 1): average = 3 A/B, A = int l^(2/3) (1-l^2)^(-2/3), B = int l^(-2/3) (1-l^2)^(-1/3) over (0, 1)
+    # closed form for (-1, 0, 1): average = 3 A/B, A = int l^(2/3) (1-l^2)^(-2/3),
+    # B = int l^(-2/3) (1-l^2)^(-1/3) over (0, 1)
     x, w = jacobi_nodes(80, -2 / 3, 2 / 3)
     y, v = jacobi_nodes(80, -1 / 3, -2 / 3)
     x, y = (1 + x) / 2, (1 + y) / 2

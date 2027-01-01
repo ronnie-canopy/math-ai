@@ -23,7 +23,7 @@ def integrate(energy, coefficients, start):
     n = len(energy)
 
     def unpack(y):
-        return y[: 3 * n].reshape(3, n), y[3 * n :].reshape(n, n)
+        return y[: 3 * n].reshape(3, n), y[3 * n:].reshape(n, n)
 
     def rhs(x, y):
         (f, d, h), _ = unpack(y)

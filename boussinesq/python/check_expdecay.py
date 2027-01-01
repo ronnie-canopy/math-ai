@@ -9,8 +9,8 @@ A. Exact (sympy), the decaying soliton of Proposition V.2.4 with c = p_inf = 0 (
        N = 1 eigenvalue; the Levinson count: the total change of arg D over the intervals is pi (N - (2 - m)/3) = pi;
    (d) the time delay at real lam: int (|phi|^2 - |lam|^(-2/3)/3) dx = d arg T / d lam with B(phi, phi) = -1.
 B. Numerical, coefficients without closed forms: q_1 = 2 sech^2 x, p = sech x tanh x + (1/2) sech^2(x - 1).
-   (a) n(zeta) from Volterra solutions in the free jets near zeta = 0 (both sides of the sector) is analytic: its values on
-       a small circle reproduce it inside by Cauchy's formula; m = order of the zero at 0;
+   (a) n(zeta) from Volterra solutions in the free jets near zeta = 0 (both sides of the sector) is analytic:
+       its values on a small circle reproduce it inside by Cauchy's formula; m = order of the zero at 0;
    (b) the count: the change of arg D along the real axis gives N = (number of eigenvalues) = integer, consistent with
        (2 - m)/3 at zero;
    (c) log D at large lam against the expansion through zeta^-5 with A_k = int a_k dx by quadrature.
@@ -101,7 +101,9 @@ def part_a() -> None:
             return (2 * (ddu * np.conj(u0)).real - abs(du) ** 2 + q * abs(u0) ** 2)
         bphi = b_form(0.3)
         assert abs(b_form(-1.7) - bphi) < 1e-12 and bphi < 0
-        integrand = lambda xx, k=k, bphi=bphi, lam=lam: ((k - kcv) ** 2 + np.tanh(xx) ** 2) / abs(bphi) - abs(lam) ** (-2 / 3) / 3
+
+        def integrand(xx, k=k, bphi=bphi, lam=lam):
+            return ((k - kcv) ** 2 + np.tanh(xx) ** 2) / abs(bphi) - abs(lam) ** (-2 / 3) / 3
         lhs = quad(integrand, -60, 60, limit=400)[0]
         h = 1e-5
 
@@ -136,7 +138,8 @@ def jet_at_zero(zeta: complex, lam: complex, theta: complex, start: float) -> np
 
 
 def n_of_zeta(zeta: complex, length: float = 40.0) -> complex:
-    """n = 3 zeta^2 D = B_0(psi, chi) at x = 0, psi ~ e^(zeta x) at -inf, chi ~ e^(-conj(zeta) x) at +inf, lam = i zeta^3."""
+    """n = 3 zeta^2 D = B_0(psi, chi) at x = 0, psi ~ e^(zeta x) at -inf, chi ~ e^(-conj(zeta) x) at +inf,
+    lam = i zeta^3."""
     lam = 1j * zeta**3
     wpsi = jet_at_zero(zeta, lam, zeta, -length)
     wchi = jet_at_zero(np.conj(zeta), np.conj(lam), -np.conj(zeta), length)
@@ -190,7 +193,9 @@ def part_b() -> None:
     def integ(f):
         return quad(f, -50, 50, limit=500, epsabs=1e-13)[0]
     h = 1e-4
-    dq1 = lambda x: (q1f(x + h) - q1f(x - h)) / (2 * h)
+
+    def dq1(x):
+        return (q1f(x + h) - q1f(x - h)) / (2 * h)
     i_q1, i_p, i_q1p = integ(q1f), integ(pf), integ(lambda x: q1f(x) * pf(x))
     i_c5 = integ(lambda x: q1f(x) ** 3 / 81 + pf(x) ** 2 / 9 - dq1(x) ** 2 / 108)
     for lam in (2e3, -2e3, 2e3j, 2e4):

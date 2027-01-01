@@ -83,8 +83,10 @@ def compute(n, log_e, cut, match=125.):
 def finite(n, num=10001):
     s = np.linspace(0., 20., num)
     g = np.cosh(s)
+
     def head(y, rate):
         return cumulative_simpson(y*g**rate, x=s, initial=0)/g**rate
+
     def tail(y, rate):
         v = cumulative_simpson((y/g**rate)[::-1], x=-s[::-1], initial=0)[::-1]*g**rate
         return v + y[-1]*(g/g[-1])**rate/rate
@@ -92,17 +94,18 @@ def finite(n, num=10001):
     h = np.ones_like(s)
     moments = []
     for j in range(1, n):
-        m = tail(h,6*n-3*j)
-        f = tail(m,3*n-3*j)
+        m = tail(h, 6*n-3*j)
+        f = tail(m, 3*n-3*j)
         moments.append((m[0], f[0]))
-        h = head(f,3*j)
+        h = head(f, 3*j)
     if n == 4 and num == 100001:
         (half, r1), (m1, r2), (m2, _) = moments
         assert abs(2*m1-r1**2) < 1e-11
         print("density factors", 2*r2**2/(np.pi*(2*half)**2),
               2*predicted(n)/r2, 2*(m2-r1*r2)/half)
-    val = cumulative_simpson(t*h/predicted(n)-3,x=s)[-1]
-    return val + 3*np.log(6)+2*sum(1/j for j in range(1,n))+1/n-3*np.euler_gamma
+    val = cumulative_simpson(t*h/predicted(n)-3, x=s)[-1]
+    return val + 3*np.log(6)+2*sum(1/j for j in range(1, n))+1/n-3*np.euler_gamma
+
 
 def mellin(a):
     # Compare the product of moment factors with the single gamma quotient.
@@ -113,7 +116,7 @@ def mellin(a):
     for j in range(1, m+1):
         prod /= (1-j*a)*j*a*(1+j*a)
     coeff = (prod/a*(a**3/1j)**x*gamma(x)*gamma(A+x)*gamma(2*A+x)
-             /(gamma(A)*gamma(2*A)))
+             / (gamma(A)*gamma(2*A)))
     exact = gamma(-A)/gamma(2*A)*(1j/a**3)**A
     assert abs(coeff/exact-1) < 1e-11
 

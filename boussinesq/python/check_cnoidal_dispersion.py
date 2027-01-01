@@ -3,10 +3,12 @@
 U_t + U U_x + U_xxx = 0, U = c_0 - 12 W, W(x) = wp(x + i t/2), periods 1 and i t. L g = -(g'' - 12 W g)'.
 A. Symbolic: with psi'/psi = (W' - wp'(u))/(2 (W - wp(u))), f = psi^2, one has L f' = -4 wp'(u) f'.
 B. Fourier matrices of L against lambda = -4 wp'(u), i xi = 2 (c u - zeta(u)), on both real curves.
-C. An independent proof by elliptic integrals of the inequalities (the note uses the variance of W, check_cnoidal_variance.py). The inequalities 12 c^2 < g_2 and V(e_3) < V(e_2) < 0 < V(e_1), V(y) = (3 y^2 - g_2/4)/(y + c), exactly in terms of
-   m = k^2 and R = E/K on the region sqrt(1 - m) < R < 1 - m/2, and with intervals of m by python-flint.
-D. From Fourier matrices only: the eigenvalues are imaginary, distinct for xi not 0, and one second difference changes sign
-   exactly at the eigenvalue zero.
+C. An independent proof by elliptic integrals of the inequalities (the note uses the variance of W,
+   check_cnoidal_variance.py). The inequalities 12 c^2 < g_2 and V(e_3) < V(e_2) < 0 < V(e_1), V(y) = (3 y^2 - g_2/4)/(y
+   + c), exactly in terms of m = k^2 and R = E/K on the region sqrt(1 - m) < R < 1 - m/2, and with intervals of m by
+   python-flint.
+D. From Fourier matrices only: the eigenvalues are imaginary, distinct for xi not 0,
+   and one second difference changes sign exactly at the eigenvalue zero.
 E. Control: the same discriminant test fails for a constant c outside the proved range."""
 import flint
 import mpmath as mp

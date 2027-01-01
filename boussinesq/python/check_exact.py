@@ -1,20 +1,21 @@
 """Independent energies, and exactly prescribed eigenvalues for compact support (Proposition IV.2.5, Theorem IV.2.6).
 
-For different real lam_1, ..., lam_N let V be the real span in su(B)^N of (Ad(Phi_j(x)^-1) X)_j and (Ad(Phi_j(x)^-1) Y)_j, where
-Phi_j is the transfer matrix of v' = A v, A = E - lam_j Y - (q_1/2) X - p Y (see check_control.py). V is, up to a translation,
-the range of the derivative of (q_1, p) -> (transfer matrices at lam_1, ..., lam_N). Proposition 5.15:
+For different real lam_1, ..., lam_N let V be the real span in su(B)^N of (Ad(Phi_j(x)^-1) X)_j and (Ad(Phi_j(x)^-1)
+Y)_j, where Phi_j is the transfer matrix of v' = A v, A = E - lam_j Y - (q_1/2) X - p Y (see check_control.py). V is, up
+to a translation, the range of the derivative of (q_1, p) -> (transfer matrices at lam_1, ..., lam_N). Proposition 5.15:
     dim V = 8 N - #{m <= 3 N - 4 : 3 does not divide m, and an operator of order m commutes with L_3}.
 
- A. Exact: for a matrix P = J(F, G) (first paper, Section 3) in the jets of Theorem 5.14, tr(P Y) = i F, tr(P X) = 2 G, and
-    P' = [A, P] if and only if E_1 = E_2 = 0; and U(z) = sum_j prod_{l != j} (z - z_l) (F_j, G_j) satisfies E_1 = E_2 = 0 for
-    all z if every (F_j, G_j) does at z_j and sum_j (F_j, G_j) = 0.
- B. Exact ranks over the rationals, N = 1, ..., 6: zero coefficients (operators of all orders commute), the genus-one and
-    genus-four examples of check_commuting.py (orders 2, 4, 5, 7, ... and 5, 8, 10, 11, ...), and polynomial coefficients with
-    which no operator commutes. For analytic coefficients V is spanned by the derivatives at one point, which are rational.
- C. Numerical: the rank 8 N for a pair of compact support, also at energies lam and -lam and at 0, and the rank 6 N + 2 for
-    zero coefficients, from the differential equation.
- D. Numerical: the step of the proof of Theorem 5.16 that removes eigenvalues. A pair with the eigenvalues -8, 3, 20 is changed
-    a little, with -8 and 3 fixed, and 20 is no eigenvalue any more; the Levinson-type formula counts two.
+ A. Exact: for a matrix P = J(F, G) (first paper, Section 3) in the jets of Theorem 5.14, tr(P Y) = i F, tr(P X) = 2 G,
+    and P' = [A, P] if and only if E_1 = E_2 = 0; and U(z) = sum_j prod_{l != j} (z - z_l) (F_j, G_j) satisfies E_1 =
+    E_2 = 0 for all z if every (F_j, G_j) does at z_j and sum_j (F_j, G_j) = 0.
+ B. Exact ranks over the rationals, N = 1, ..., 6: zero coefficients (operators of all orders commute),
+    the genus-one and genus-four examples of check_commuting.py (orders 2, 4, 5, 7, ... and 5, 8, 10, 11, ...),
+    and polynomial coefficients with which no operator commutes.
+    For analytic coefficients V is spanned by the derivatives at one point, which are rational.
+ C. Numerical: the rank 8 N for a pair of compact support, also at energies lam and -lam and at 0,
+    and the rank 6 N + 2 for zero coefficients, from the differential equation.
+ D. Numerical: the step of the proof of Theorem 5.16 that removes eigenvalues. A pair with the eigenvalues -8, 3,
+    20 is changed a little, with -8 and 3 fixed, and 20 is no eigenvalue any more; the Levinson-type formula counts two.
 """
 
 from collections.abc import Callable, Sequence
@@ -41,7 +42,8 @@ Jet = list[tuple[fmpq, fmpq]]  # values of the derivatives of (q_1, p) at one po
 
 
 # ---------------------------------------------------------------- A
-def linear_equations(f: sp.Expr, g: sp.Expr, q: sp.Expr, q0: sp.Expr, z: sp.Expr, x: sp.Symbol) -> tuple[sp.Expr, sp.Expr]:
+def linear_equations(f: sp.Expr, g: sp.Expr, q: sp.Expr, q0: sp.Expr, z: sp.Expr,
+                     x: sp.Symbol) -> tuple[sp.Expr, sp.Expr]:
     """E_1 and E_2 of the first paper, Section 3."""
     def dx(e: sp.Expr, n: int = 1) -> sp.Expr:
         return sp.diff(e, x, n)
@@ -63,9 +65,11 @@ def part_a() -> None:
     rows = [sp.Matrix([[sp.diff(f, x, 2) / 6 + sp.Rational(2, 3) * q * f - sp.diff(g, x), g - sp.diff(f, x) / 2, f]])]
     for _ in range(2):
         rows.append(sp.diff(rows[-1], x) + rows[-1] * companion)
-    change = sp.eye(3) + q / 2 * sp.Matrix(3, 3, lambda r, c: 1 if (r, c) == (2, 0) else 0)  # usual jets -> jets of 5.14
+    # usual jets -> jets of 5.14
+    change = sp.eye(3) + q / 2 * sp.Matrix(3, 3, lambda r, c: 1 if (r, c) == (2, 0) else 0)
     mat = (change * sp.Matrix.vstack(*rows) * change.inv()).applyfunc(sp.expand)
-    assert sp.expand((mat * Y).trace() - I * f) == 0 and sp.expand((mat * X).trace() - 2 * g) == 0 and sp.expand(mat.trace()) == 0
+    assert sp.expand((mat * Y).trace() - I * f) == 0 and sp.expand((mat * X).trace()
+                                                                   - 2 * g) == 0 and sp.expand(mat.trace()) == 0
     generator = E - lam * Y - q / 2 * X - p * Y
     defect = (sp.diff(mat, x) - generator * mat + mat * generator).applyfunc(sp.expand)
     e1, e2 = linear_equations(f=f, g=g, q=q, q0=q0, z=z, x=x)
@@ -87,7 +91,8 @@ def part_a() -> None:
     coeff = [sp.prod([zz - zs[k] for k in range(3) if k != j]) for j in range(3)]
     total = [sum(c * pr[i] for c, pr in zip(coeff, pairs, strict=True)) for i in range(2)]
     lhs = linear_equations(f=total[0], g=total[1], q=q, q0=q0, z=zz, x=x)
-    rhs = [sum(c * linear_equations(f=pr[0], g=pr[1], q=q, q0=q0, z=zj, x=x)[i] for c, pr, zj in zip(coeff, pairs, zs, strict=True))
+    rhs = [sum(c * linear_equations(f=pr[0], g=pr[1], q=q, q0=q0, z=zj, x=x)[i]
+               for c, pr, zj in zip(coeff, pairs, zs, strict=True))
            for i in range(2)]
     full = sp.prod([zz - zj for zj in zs])
     sums = [sum(pr[i] for pr in pairs) for i in range(2)]
@@ -97,7 +102,8 @@ def part_a() -> None:
 
 
 # ---------------------------------------------------------------- B
-def derivatives(q: sp.Expr, p: sp.Expr, dx: Callable[[sp.Expr], sp.Expr], at: list[tuple[sp.Symbol, sp.Expr]], order: int) -> Jet:
+def derivatives(q: sp.Expr, p: sp.Expr, dx: Callable[[sp.Expr], sp.Expr], at: list[tuple[sp.Symbol, sp.Expr]],
+                order: int) -> Jet:
     out: Jet = []
     for _ in range(order):
         values = [sp.Rational(sp.nsimplify(e.subs(at))) for e in (sp.sympify(q), sp.sympify(p))]
@@ -141,7 +147,8 @@ NE, NX, NY = (number(m=m) for m in (E, X, Y))
 
 
 def span_rows(jet: Jet, lam: fmpq, order: int) -> list[list[fmpq]]:
-    """Rows: the derivatives of order 0, ..., order - 1 at the point of Ad(Phi^-1) X and Ad(Phi^-1) Y, 18 real coordinates each.
+    """Rows: the derivatives of order 0, ..., order - 1 at the point of Ad(Phi^-1) X and Ad(Phi^-1) Y,
+    18 real coordinates each.
 
     The derivative of Ad(Phi^-1) M is Ad(Phi^-1)(M' - [A, M]). M is kept as its own Taylor jet at the point."""
     binom = [[fmpq(comb(n, k)) for k in range(order)] for n in range(order)]
@@ -156,7 +163,8 @@ def span_rows(jet: Jet, lam: fmpq, order: int) -> list[list[fmpq]]:
             rows.append([part for line in taylor[0] for entry in line for part in entry])
             left = order - 1 - k
             taylor = [combine(terms=[(fmpq(1), taylor[n + 1])]
-                              + [(-binom[n][i], bracket(a=gens[i], b=taylor[n - i])) for i in active if i <= n]) for n in range(left)]
+                              + [(-binom[n][i], bracket(a=gens[i], b=taylor[n - i])) for i in active if i <= n])
+                      for n in range(left)]
     return rows
 
 
@@ -173,7 +181,8 @@ def part_b() -> None:
     x = sp.symbols("x")
     energies = (2, -2, 0, 1, -5, 3)
     # a rational point of wp'^2 = 4 wp^3 - g2 wp - g3: w = 1, wp = 1, g2 = 2 gives g3 = 1
-    point: list[tuple[sp.Symbol, sp.Expr]] = [(w, sp.Integer(1)), (wp, sp.Integer(1)), (g2, sp.Integer(2)), (g3, sp.Integer(1)),
+    point: list[tuple[sp.Symbol, sp.Expr]] = [(w, sp.Integer(1)), (wp, sp.Integer(1)), (g2, sp.Integer(2)),
+                                              (g3, sp.Integer(1)),
                                               (gam, sp.Rational(2, 3)), (p0, sp.Rational(1, 5))]
     q_one = -3 * w + sp.Rational(3, 4) * gam**2
     cases: list[tuple[str, sp.Expr, sp.Expr, bool, Callable[[int], bool]]] = [
@@ -210,7 +219,8 @@ def numerical_rank(pot: Potential, lams: Sequence[float], points: int = 241) -> 
         def rhs(x: float, v: np.ndarray, lam: float = lam) -> np.ndarray:
             return ((e - lam * y - pot[0](x) / 2 * xm - pot[2](x) * y) @ v.reshape(3, 3)).ravel()
 
-        phi = solve_ivp(rhs, (-A_SUPPORT, A_SUPPORT), np.eye(3, dtype=complex).ravel(), t_eval=grid, rtol=1e-12, atol=1e-13,
+        phi = solve_ivp(rhs, (-A_SUPPORT, A_SUPPORT), np.eye(3, dtype=complex).ravel(), t_eval=grid, rtol=1e-12,
+                        atol=1e-13,
                         method="DOP853").y.T.reshape(-1, 3, 3)
         inverse = np.linalg.inv(form) @ phi.conj().transpose(0, 2, 1) @ form
         block = np.concatenate([inverse @ m @ phi for m in (xm, y)]).reshape(2 * points, 9)
@@ -232,7 +242,8 @@ def part_c() -> None:
 
 # ---------------------------------------------------------------- D
 def coordinate(lam: float, c: np.ndarray) -> np.ndarray:
-    """The coordinate gamma = (Im(zeta^2 D conj(beta)) / |beta|^2, alpha / beta) in R^3 of the proof; gamma = 0 at eigenvalues."""
+    """The coordinate gamma = (Im(zeta^2 D conj(beta)) / |beta|^2, alpha / beta) in R^3 of the proof;
+    gamma = 0 at eigenvalues."""
     d, alpha, beta = right_coefficients(lam=lam, pot=family(c=c))
     first = (zeta_plus(lam) ** 2 * d * np.conj(beta)).imag / abs(beta) ** 2
     return np.array([first, (alpha / beta).real, (alpha / beta).imag])
@@ -244,7 +255,8 @@ def part_d() -> None:
     start = solve(lams=lams, targets=(None, None, None), start=np.array(FOUND[lams]))
     step = 1e-4
     tangent = (coordinate(lam=20.0 + step, c=start) - coordinate(lam=20.0 - step, c=start)) / (2 * step)
-    relation = [abs(np.cbrt(lam) ** 2 * abs(v[1]) ** 2 - 2 * (zeta_plus(lam) ** 2 * v[0] * np.conj(v[2])).real) / np.linalg.norm(v) ** 2
+    relation = [abs(np.cbrt(lam) ** 2 * abs(v[1]) ** 2
+                    - 2 * (zeta_plus(lam) ** 2 * v[0] * np.conj(v[2])).real) / np.linalg.norm(v) ** 2
                 for lam in (-5.0, 7.0) for v in [right_coefficients(lam=lam, pot=family(c=start))]]
     print(f"   relation of Proposition 5.12(i) at two energies: {max(relation):.1e}; d gamma / d lam at 20: {np.round(tangent, 5)}")
     assert max(relation) < 1e-8
@@ -258,14 +270,16 @@ def part_d() -> None:
         if np.max(np.abs(value)) < 1e-11:
             break
         h = 1e-5
-        jac = np.column_stack([np.concatenate([(coordinate(lam=lam, c=changed + h * unit) - coordinate(lam=lam, c=changed - h * unit)) / (2 * h)
+        jac = np.column_stack([np.concatenate([(coordinate(lam=lam, c=changed + h * unit)
+                                                - coordinate(lam=lam, c=changed - h * unit)) / (2 * h)
                                                for lam in lams]) for unit in np.eye(changed.size)])
         assert np.linalg.matrix_rank(jac, tol=1e-6) == 9, "the derivative is onto R^9"
         changed = changed - np.linalg.pinv(jac) @ value
     print(f"   residual {np.max(np.abs(value)):.1e}; largest change of one of the 18 coefficients: {np.max(np.abs(changed - start)):.4f}")
     assert np.max(np.abs(value)) < 1e-9
     window = np.linspace(18.0, 22.0, 161)
-    before, after = (min(float(np.linalg.norm(coordinate(lam=float(lam), c=c))) for lam in window) for c in (start, changed))
+    before, after = (min(float(np.linalg.norm(coordinate(lam=float(lam), c=c))) for lam in window)
+                     for c in (start, changed))
     print(f"   min |gamma| for 18 <= lam <= 22: {before:.1e} before, {after:.1e} after")
     assert before < 1e-9 and after > eps / 2
     ks = np.concatenate([np.linspace(-20.0, -0.01, 300), np.linspace(0.01, 20.0, 300)])

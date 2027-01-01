@@ -2,17 +2,21 @@
 
 W(X; a) = [sigma(a - D)/sigma(a)] exp(zeta(a) D) H(X), D = d/dX, deg H = N = number of poles in Krichever's count.
 (A) Exact: W_n of check_halphen_modular.py has this form, n = 4, 5, 7 (N = 5, 8, 16), with unique H_n.
-(B) Exact: the same for the Lame equation y'' = (n(n+1) wp + B) y, n = 1..6, N = n(n+1)/2. For n = 2, 3, 4 the form is (2.13), (2.14)
-    of Chen, Kuo and Lin, arXiv:2105.04734, with Z = -X.
-(C) Numerical: det(X - p + phi(x_i - x_j; a)) has this form for random points and momenta, with the same H for different a.
-(D) At X = -Z_{r,s} the form is a quotient of theta series (tested numerically). Exact: its order at the cusp for the Lame equation, from the first terms,
-    agrees with their Theorem 1.1: a_n phi(N) + b_n phi(N/2). Same for Halphen's operator.
-(E) L_3 with two poles, q_1 = 3 (k - wp(x-s) - wp(x+s)), q_0 = b (wp(x-s) - wp(x+s)), b^2 = 9 (wp(2s) - k). Exact: no logarithms, and
-    the energy 4 X^3 + 6 k X - 2 wp'(a) on the curve X^2 = wp(a) - k. Numerical: the solution itself.
-(F) Numerical, independent: for a rectangular lattice, x on R + tau/2, s real and b imaginary, H = i L_3 is self-adjoint with real smooth
-    q_1, p; its Floquet multipliers, integrated directly at real energies, are those of the three points of the curve.
-(G) Exact: with X = iY the curve is a real cubic in Y; its discriminant is a cubic in E^2. Numerical: the number of multipliers of
-    modulus one, integrated directly, is three where the discriminant is positive and one elsewhere, on both sides of every edge.
+(B) Exact: the same for the Lame equation y'' = (n(n+1) wp + B) y, n = 1..6, N = n(n+1)/2. For n = 2, 3,
+    4 the form is (2.13), (2.14) of Chen, Kuo and Lin, arXiv:2105.04734, with Z = -X.
+(C) Numerical: det(X - p + phi(x_i - x_j; a)) has this form for random points and momenta,
+with the same H for different a.
+(D) At X = -Z_{r,s} the form is a quotient of theta series (tested numerically). Exact:
+    its order at the cusp for the Lame equation, from the first terms, agrees with their Theorem 1.1:
+    a_n phi(N) + b_n phi(N/2). Same for Halphen's operator.
+(E) L_3 with two poles, q_1 = 3 (k - wp(x-s) - wp(x+s)), q_0 = b (wp(x-s) - wp(x+s)), b^2 = 9 (wp(2s) - k). Exact:
+    no logarithms, and the energy 4 X^3 + 6 k X - 2 wp'(a) on the curve X^2 = wp(a) - k. Numerical: the solution itself.
+(F) Numerical, independent: for a rectangular lattice, x on R + tau/2, s real and b imaginary,
+    H = i L_3 is self-adjoint with real smooth q_1, p; its Floquet multipliers, integrated directly at real energies,
+    are those of the three points of the curve.
+(G) Exact: with X = iY the curve is a real cubic in Y; its discriminant is a cubic in E^2. Numerical:
+    the number of multipliers of modulus one, integrated directly,
+    is three where the discriminant is positive and one elsewhere, on both sides of every edge.
 """
 from itertools import permutations
 
@@ -106,16 +110,20 @@ def lame(n):
 
 
 def part_ab():
-    halph = {4: generator(halphen(4, h ** 2 / 12), h ** 2 / 12), 5: generator(halphen(5, None)), 7: generator(halphen(7, 49 * h ** 2 / 2700), 49 * h ** 2 / 2700)}
+    halph = {4: generator(halphen(4, h ** 2 / 12), h ** 2 / 12), 5: generator(halphen(5, None)),
+             7: generator(halphen(7, 49 * h ** 2 / 2700), 49 * h ** 2 / 2700)}
     print("(A) H for Halphen's operator exists and is unique, n = 4, 5, 7:", all(v is not None for v in halph.values()))
     print("    H_4 =", halph[4], "\n    H_5 =", halph[5])
     forms = {n: lame(n) for n in range(1, 7)}
     lam_h = {n: generator(v) for n, v in forms.items()}
     z = -X
     known = {2: -(z ** 3 - 3 * P * z - Q),
-             3: z ** 6 - 15 * P * z ** 4 - 20 * Q * z ** 3 + (sp.Rational(27, 4) * g2 - 45 * P ** 2) * z ** 2 - 12 * P * Q * z - sp.Rational(5, 4) * Q ** 2,
-             4: z ** 10 - 45 * P * z ** 8 - 120 * Q * z ** 7 + (sp.Rational(399, 4) * g2 - 630 * P ** 2) * z ** 6 - 504 * P * Q * z ** 5
-             - sp.Rational(15, 4) * (280 * P ** 3 - 49 * g2 * P - 115 * g3) * z ** 4 + 15 * (11 * g2 - 24 * P ** 2) * Q * z ** 3
+             3: z ** 6 - 15 * P * z ** 4 - 20 * Q * z ** 3 + (sp.Rational(27, 4) * g2 - 45 * P ** 2) * z ** 2
+             - 12 * P * Q * z - sp.Rational(5, 4) * Q ** 2,
+             4: z ** 10 - 45 * P * z ** 8 - 120 * Q * z ** 7 + (sp.Rational(399, 4) * g2 - 630 * P ** 2) * z ** 6
+             - 504 * P * Q * z ** 5
+             - sp.Rational(15, 4) * (280 * P ** 3 - 49 * g2 * P - 115 * g3) * z ** 4
+             + 15 * (11 * g2 - 24 * P ** 2) * Q * z ** 3
              - sp.Rational(9, 4) * (140 * P ** 4 - 245 * g2 * P ** 2 + 190 * g3 * P + 21 * g2 ** 2) * z ** 2
              - (40 * P ** 3 - 163 * g2 * P + 125 * g3) * Q * z + sp.Rational(3, 4) * (25 * g2 - 3 * P ** 2) * Q ** 2}
     print("    equal to the published forms for n = 2, 3, 4:", [reduced(forms[n] - v) == 0 for n, v in known.items()])
@@ -144,10 +152,12 @@ def sigma(z, tau=TAU):
 
 def part_c():
     m.mp.dps = 40
-    pts, mom = [m.mpc(0), m.mpc("0.21", "0.13"), m.mpc("-0.32", "0.27"), m.mpc("0.4", "0.11")], [m.mpf("0.7"), m.mpc("-0.3", "0.8"), m.mpf("1.9"), m.mpf("-1.1")]
+    pts, mom = [m.mpc(0), m.mpc("0.21", "0.13"), m.mpc("-0.32", "0.27"),
+                m.mpc("0.4", "0.11")], [m.mpf("0.7"), m.mpc("-0.3", "0.8"), m.mpf("1.9"), m.mpf("-1.1")]
     size, found = len(pts), []
     for a in (m.mpc("0.31", "0.22"), m.mpc("-0.17", "0.41")):
-        taylor = m.taylor(lambda t, a=a: sigma(a - t) / sigma(a), 0, size)          # here with zeta(a) t left out: use the variable X + zeta(a)
+        # here with zeta(a) t left out: use the variable X + zeta(a)
+        taylor = m.taylor(lambda t, a=a: sigma(a - t) / sigma(a), 0, size)
         z = -taylor[1]
         point = [m.mpf(k) for k in range(size + 1)]
         values = []
@@ -160,8 +170,10 @@ def part_c():
             values.append(m.det(mat))
         van = m.matrix(size + 1, size + 1)
         for i in range(size + 1):
-            for j in range(size + 1):                                                # sigma(a-D)/sigma(a) applied to k^j
-                van[i, j] = sum(m.binomial(j, l) * m.factorial(l) * taylor[l] * point[i] ** (j - l) for l in range(j + 1))
+            # sigma(a-D)/sigma(a) applied to k^j
+            for j in range(size + 1):
+                van[i, j] = sum(m.binomial(j, l) * m.factorial(l) * taylor[l] * point[i] ** (j - l)
+                                for l in range(j + 1))
         found.append(m.lu_solve(van, m.matrix(values)))
     gap = max(abs(found[0][j] - found[1][j]) for j in range(size + 1))
     ok = gap < 1e-20 and abs(found[0][size] - 1) < 1e-20
@@ -170,8 +182,10 @@ def part_c():
 
 
 def cusp_order(poly, half, terms, sign=1, *, leading=False):
-    """Order in q of W(-Z_{r,s}) at i infinity for s = 0 (half = False) or s = 1/2, generic r, from exact theta series in units pi = 1."""
-    t, y = sp.symbols("t y")                                       # q = t^2, y^2 = exp(2 pi i r); X = -2 pi i nu, scaled by pi
+    """Order in q of W(-Z_{r,s}) at i infinity for s = 0 (half = False) or s = 1/2, generic r,
+    from exact theta series in units pi = 1."""
+    # q = t^2, y^2 = exp(2 pi i r); X = -2 pi i nu, scaled by pi
+    t, y = sp.symbols("t y")
     top = terms + 1
 
     def cut(expr):
@@ -197,7 +211,8 @@ def cusp_order(poly, half, terms, sign=1, *, leading=False):
         nu = sp.Integer(i) if half else sp.Rational(2 * i + 1, 2)
         power = nu ** 2 - start                                       # q^(nu^2/2) = t^(nu^2)
         if power < top:
-            total += sp.Integer(-1) ** i * t ** power * y ** int(2 * nu) * sum(co * (-2 * sp.I * nu) ** j for j, co in full.items())
+            total += sp.Integer(-1) ** i * t ** power * y ** int(2 * nu) * sum(co * (-2 * sp.I * nu) ** j
+                                                                               for j, co in full.items())
     total = sp.Poly(sp.expand(sp.expand(total) * y ** 15), t)
     orders = [k for (k,), co in total.terms() if k < top and sp.expand(co) != 0]
     if leading:
@@ -212,15 +227,19 @@ HALPHEN_N = 4
 
 def part_d(halph, lam_h):
     global HALPHEN_N
-    # W(-Z_{r,s}) = sum of K(-2 pi i nu) (-1)^m q^(nu^2/2) e^(2 pi i nu r) over nu = m + 1/2 + s, divided by the same sum with K = 1
+    # W(-Z_{r,s}) = sum of K(-2 pi i nu) (-1)^m q^(nu^2/2) e^(2 pi i nu r) over nu = m + 1/2 + s,
+    # divided by the same sum with K = 1
     m.mp.dps, r, s = 30, m.mpf("0.23"), m.mpf("0.41")
     la = series()
     eta, ks = m.pi ** 2 / 3 * (1 - 24 * sum(k * v for k, v in zip(KS, la))), list(KS)
     a = r + s * TAU
     za = eta * a + m.pi * m.cot(m.pi * a) + 4 * m.pi * sum(v * m.sin(2 * m.pi * k * a) for k, v in zip(ks, la))
-    pa = -eta + (m.pi / m.sin(m.pi * a)) ** 2 - 8 * m.pi ** 2 * sum(k * v * m.cos(2 * m.pi * k * a) for k, v in zip(ks, la))
-    qa = -2 * m.pi ** 3 * m.cos(m.pi * a) / m.sin(m.pi * a) ** 3 + 16 * m.pi ** 3 * sum(k * k * v * m.sin(2 * m.pi * k * a) for k, v in zip(ks, la))
-    inv = {g2: 4 * m.pi ** 4 / 3 * (1 + 240 * sum(k ** 3 * v for k, v in zip(ks, la))), g3: 8 * m.pi ** 6 / 27 * (1 - 504 * sum(k ** 5 * v for k, v in zip(ks, la)))}
+    pa = -eta + (m.pi / m.sin(m.pi * a)) ** 2 - 8 * m.pi ** 2 * sum(k * v * m.cos(2 * m.pi * k * a)
+                                                                    for k, v in zip(ks, la))
+    qa = -2 * m.pi ** 3 * m.cos(m.pi * a) / m.sin(m.pi * a) ** 3 + 16 * m.pi ** 3 * sum(
+        k * k * v * m.sin(2 * m.pi * k * a) for k, v in zip(ks, la))
+    inv = {g2: 4 * m.pi ** 4 / 3 * (1 + 240 * sum(k ** 3 * v for k, v in zip(ks, la))),
+           g3: 8 * m.pi ** 6 / 27 * (1 - 504 * sum(k ** 5 * v for k, v in zip(ks, la)))}
     hecke = za - r * eta - s * (TAU * eta - 2j * m.pi)
     direct = sp.lambdify((X, P, Q, g2, g3), halphen(5, None), "mpmath")(-hecke, pa, qa, inv[g2], inv[g3])
     heat = sum(sp.diff(halph[5], X, 2 * k) * sp.Symbol("e") ** k / 2 ** k / sp.factorial(k) for k in range(5))
@@ -275,13 +294,17 @@ def part_e():
         results.append((sol[co[1]], free))
     print("(E) x^0 coefficient at the two poles:", [r[0] for r in results], "; obstructions:", [r[1] for r in results])
     good = 3 * p0 - b ** 2 / 3
-    exact = all(sp.expand(z.subs(c, good)) == 0 for r in results for z in r[1]) and [r[0] for r in results] == [-b / 3, b / 3]
+    exact = all(sp.expand(z.subs(c, good)) == 0 for r in results
+                for z in r[1]) and [r[0] for r in results] == [-b / 3, b / 3]
 
-    # energy from the coefficient of 1/x at x = s; slope = (wp'(a) + wp'(2s))/(2 (wp(a) - wp(2s))), phi'(2s)/phi(2s) = X - slope
+    # energy from the coefficient of 1/x at x = s; slope = (wp'(a) + wp'(2s))/(2 (wp(a) - wp(2s))),
+    # phi'(2s)/phi(2s) = X - slope
     slope, r = sp.Symbol("slope"), -(X + b / 3)
-    d2, d3 = (X ** 2 - P) / 2 + r * (X - slope), (X ** 3 - 3 * P * X + Q) / 6 + r * (X ** 2 - 2 * X * slope + P + 2 * p0) / 2
+    d2, d3 = (X ** 2 - P) / 2 + r * (X - slope), (X ** 3 - 3 * P * X
+                                                  + Q) / 6 + r * (X ** 2 - 2 * X * slope + P + 2 * p0) / 2
     value = sp.Poly(sp.expand(-3 * d3 + b * d2 - b * p0 + 3 * p1 / 2), slope)
-    split = value.coeff_monomial(1) - 3 * (Q + p1) / 2 if sp.expand(value.coeff_monomial(slope) + 3 * (X ** 2 - b ** 2 / 9)) == 0 else 0
+    split = value.coeff_monomial(1) - 3 * (Q + p1) / 2 if sp.expand(value.coeff_monomial(slope)
+                                                                    + 3 * (X ** 2 - b ** 2 / 9)) == 0 else 0
     target = 4 * X ** 3 + 6 * (p0 - b ** 2 / 9) * X - 2 * Q
     energy_ok = value.degree() == 1 and sp.rem(sp.expand(split - target), X ** 2 - P + p0 - b ** 2 / 9, X) == 0
     print("    energy 4 X^3 + 6 k X - 2 wp'(a), exact:", energy_ok)
@@ -296,7 +319,8 @@ def part_e():
     def wp(z):
         z = z - np.round(z.imag / tau.imag) * tau
         return (-eta + (np.pi / np.sin(np.pi * z)) ** 2 - 8 * np.pi ** 2 * (ks * la * np.cos(2 * np.pi * ks * z)).sum(),
-                -2 * np.pi ** 3 * np.cos(np.pi * z) / np.sin(np.pi * z) ** 3 + 16 * np.pi ** 3 * (ks ** 2 * la * np.sin(2 * np.pi * ks * z)).sum())
+                -2 * np.pi ** 3 * np.cos(np.pi * z) / np.sin(np.pi * z) ** 3
+                + 16 * np.pi ** 3 * (ks ** 2 * la * np.sin(2 * np.pi * ks * z)).sum())
 
     cv = 3 * wp(2 * s0)[0] - bv ** 2 / 3
     za = eta * a + np.pi / np.tan(np.pi * a) + 4 * np.pi * (la * np.sin(2 * np.pi * ks * a)).sum()
@@ -340,12 +364,14 @@ def part_f():
     def wp(z):
         z = z - np.round(z.imag / tau.imag) * tau
         return (-eta + (np.pi / np.sin(np.pi * z)) ** 2 - 8 * np.pi ** 2 * (ks * la * np.cos(2 * np.pi * ks * z)).sum(),
-                -2 * np.pi ** 3 * np.cos(np.pi * z) / np.sin(np.pi * z) ** 3 + 16 * np.pi ** 3 * (ks ** 2 * la * np.sin(2 * np.pi * ks * z)).sum())
+                -2 * np.pi ** 3 * np.cos(np.pi * z) / np.sin(np.pi * z) ** 3
+                + 16 * np.pi ** 3 * (ks ** 2 * la * np.sin(2 * np.pi * ks * z)).sum())
 
     def zeta(z):
         k = np.round(z.imag / tau.imag)
         z = z - k * tau
-        return eta * z + np.pi / np.tan(np.pi * z) + 4 * np.pi * (la * np.sin(2 * np.pi * ks * z)).sum() + k * (tau * eta - 2j * np.pi)
+        return eta * z + np.pi / np.tan(np.pi * z) + 4 * np.pi * (la * np.sin(2 * np.pi * ks
+                                                                              * z)).sum() + k * (tau * eta - 2j * np.pi)
 
     g2v = 4 * np.pi ** 4 / 3 * (1 + 240 * (ks ** 3 * la).sum())
     g3v = 8 * np.pi ** 6 / 27 * (1 - 504 * (ks ** 5 * la).sum())
@@ -360,13 +386,16 @@ def part_f():
 
         (u, _), (v, _) = wp(0.137 + tau / 2 - s0), wp(0.137 + tau / 2 + s0)
         reality = max(reality, abs(np.imag(u)), abs(np.imag(v)))
-        mono = solve_ivp(rhs, (0, 1), np.eye(3, dtype=complex).ravel(), method="DOP853", rtol=1e-11, atol=1e-11).y[:, -1].reshape(3, 3)
+        mono = solve_ivp(rhs, (0, 1), np.eye(3, dtype=complex).ravel(), method="DOP853", rtol=1e-11,
+                         atol=1e-11).y[:, -1].reshape(3, 3)
         eig = np.linalg.eigvals(mono)
         predicted = []
         lv = -1j * energy
-        for big in np.roots([8 * lv, 12 * kap ** 2 - 4 * g2v, 12 * kap * lv, -lv ** 2 + 4 * (4 * kap ** 3 - g2v * kap - g3v)]):
+        for big in np.roots([8 * lv, 12 * kap ** 2 - 4 * g2v, 12 * kap * lv,
+                             -lv ** 2 + 4 * (4 * kap ** 3 - g2v * kap - g3v)]):
             pv, dv = big ** 2 + kap, (4 * big ** 3 + 6 * kap * big - lv) / 2
-            a = 0.31 + 0.2j                                            # solve wp(a) = pv by Newton steps from several starts
+            # solve wp(a) = pv by Newton steps from several starts
+            a = 0.31 + 0.2j
             for start in (0.31 + 0.2j, 0.1 + 0.1j, 0.05 + 0.4j, 0.45 + 0.05j, 0.45 + 0.5j, 0.02 + 0.03j):
                 a = start
                 for _ in range(60):
@@ -388,45 +417,55 @@ def part_g():
     y, en, e = sp.symbols("Y E e")
     first, last = 12 * X ** 2 - 4 * g2, 4 * (4 * X ** 3 - g2 * X - g3)  # X stands for the constant k
     disc = (-1728 * e ** 3 + 6912 * (3 * X ** 3 + g2 * X + 2 * g3) * e ** 2
-            - 256 * (g2 ** 3 - 18 * g2 ** 2 * X ** 2 + 108 * g2 * g3 * X - 27 * g2 * X ** 4 + 108 * g3 ** 2 - 540 * g3 * X ** 3 + 324 * X ** 6) * e
+            - 256 * (g2 ** 3 - 18 * g2 ** 2 * X ** 2 + 108 * g2 * g3 * X - 27 * g2 * X ** 4 + 108 * g3 ** 2
+                     - 540 * g3 * X ** 3 + 324 * X ** 6) * e
             + 4 * first ** 3 * last)
-    exact = sp.expand(sp.discriminant(8 * en * y ** 3 + first * y ** 2 - 12 * X * en * y - en ** 2 - last, y) - disc.subs(e, en ** 2)) == 0
+    exact = sp.expand(sp.discriminant(8 * en * y ** 3 + first * y ** 2 - 12 * X * en * y - en ** 2 - last, y)
+                      - disc.subs(e, en ** 2)) == 0
     tau, ks = 1.1j, np.arange(1, 60)
     la = np.array([complex(v) for v in series(tau)]).real
     eta = np.pi ** 2 / 3 * (1 - 24 * (ks * la).sum())
-    inv = {g2: 4 * np.pi ** 4 / 3 * (1 + 240 * (ks ** 3 * la).sum()), g3: 8 * np.pi ** 6 / 27 * (1 - 504 * (ks ** 5 * la).sum())}
+    inv = {g2: 4 * np.pi ** 4 / 3 * (1 + 240 * (ks ** 3 * la).sum()),
+           g3: 8 * np.pi ** 6 / 27 * (1 - 504 * (ks ** 5 * la).sum())}
 
     def wp(z):
         z = z - np.round(z.imag / tau.imag) * tau
         return (-eta + (np.pi / np.sin(np.pi * z)) ** 2 - 8 * np.pi ** 2 * (ks * la * np.cos(2 * np.pi * ks * z)).sum(),
-                -2 * np.pi ** 3 * np.cos(np.pi * z) / np.sin(np.pi * z) ** 3 + 16 * np.pi ** 3 * (ks ** 2 * la * np.sin(2 * np.pi * ks * z)).sum())
+                -2 * np.pi ** 3 * np.cos(np.pi * z) / np.sin(np.pi * z) ** 3
+                + 16 * np.pi ** 3 * (ks ** 2 * la * np.sin(2 * np.pi * ks * z)).sum())
 
     ok, report = exact, []
-    for kap, s0, shift, bands in ((14.7, 0.21, tau / 2, 3), (7.0, 0.25, tau / 2, 2), (-6.8, 0.25j, 0.0, 1), (-10.9, 0.2j, 0.0, 0)):
+    for kap, s0, shift, bands in ((14.7, 0.21, tau / 2, 3), (7.0, 0.25, tau / 2, 2), (-6.8, 0.25j, 0.0, 1),
+                                  (-10.9, 0.2j, 0.0, 0)):
         b = np.sqrt(9 * (wp(complex(2 * s0))[0] - kap) + 0j)
         if shift:
             assert abs(b.real) < 1e-11 and abs(b.imag) > 1e-8
         else:
             assert abs(b.imag) < 1e-11 and abs(b.real) > 1e-8
         value = sp.lambdify(e, disc.subs({X: kap, **inv}))
-        edges = [np.sqrt(z.real) for z in np.roots([float(v) for v in sp.Poly(disc.subs({X: kap, **inv}), e).all_coeffs()]) if abs(z.imag) < 1e-6 and z.real > 0]
+        edges = [np.sqrt(z.real) for z in np.roots([float(v) for v in sp.Poly(disc.subs({X: kap, **inv}), e).all_coeffs(
+            )]) if abs(z.imag) < 1e-6 and z.real > 0]
         energies = [1.0, 500.0] + [sg * z * f for z in edges for f in (0.97, 1.03) for sg in (1, -1)]
         for energy in energies:
             def rhs(x, u, energy=energy, kap=kap, s0=s0, shift=shift, b=b):
                 u = u.reshape(3, 3)
                 (v, dv), (w, dw) = wp(x + shift - s0), wp(x + shift + s0)
-                return np.array([u[1], u[2], (-1j * energy + 1.5 * (dv + dw) - b * (v - w)) * u[0] - 3 * (kap - v - w) * u[1]]).ravel()
+                return np.array([u[1], u[2], (-1j * energy + 1.5 * (dv + dw) - b * (v - w)) * u[0]
+                                 - 3 * (kap - v - w) * u[1]]).ravel()
 
-            mono = solve_ivp(rhs, (0, 1), np.eye(3, dtype=complex).ravel(), method="DOP853", rtol=1e-10, atol=1e-10).y[:, -1].reshape(3, 3)
+            mono = solve_ivp(rhs, (0, 1), np.eye(3, dtype=complex).ravel(), method="DOP853", rtol=1e-10,
+                             atol=1e-10).y[:, -1].reshape(3, 3)
             ok = ok and (abs(abs(np.linalg.eigvals(mono)) - 1) < 1e-6).sum() == (3 if value(energy ** 2) > 0 else 1)
         report.append((kap, [round(float(z), 3) for z in sorted(edges)]))
         ok = ok and len(edges) == bands                                 # 2 len(edges) edges +-E, two for each band
-    print("(G) discriminant exact:", exact, "; multiplicity three against the discriminant:", ok, "; edges E > 0:", report)
+    print("(G) discriminant exact:", exact, "; multiplicity three against the discriminant:", ok, "; edges E > 0:",
+          report)
     return ok
 
 
 if __name__ == "__main__":
     halph_h, lame_h = part_ab()
-    good = [all(v is not None for v in (*halph_h.values(), *lame_h.values())), part_c(), part_d(halph_h, lame_h), part_e(), part_f(), part_g()]
+    good = [all(v is not None for v in (*halph_h.values(), *lame_h.values())), part_c(), part_d(halph_h, lame_h),
+            part_e(), part_f(), part_g()]
     print("ALL PASS" if all(good) else f"FAIL {good}")
     raise SystemExit(0 if all(good) else 1)

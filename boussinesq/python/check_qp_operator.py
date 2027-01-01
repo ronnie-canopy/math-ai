@@ -90,6 +90,7 @@ def local():
                            for b in np.eye(3)])
     de = (chart(bare(h, base))-chart(bare(-h, base)))/(2*h)
     # Incident exponential has amplitude 1/sqrt(2) at the left edge.
+
     def density(x):
         return .5*np.exp(2*quad(lambda s: profile(s)[0], -1., x, epsabs=1.e-12)[0])
     norm = .5+quad(density, -1., 1.)[0]

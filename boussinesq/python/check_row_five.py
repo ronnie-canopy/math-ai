@@ -44,6 +44,7 @@ def rational():
     for s in range(1, 13):
         # Sum over the fifth roots: only k^(5j) survives.
         poly = P.applyfunc(lambda e, s=s: sum(5*e.coeff(k, 5*j-s)*z**j for j in range(5)))
+
         def entry(e, s=s):
             num = sp.expand(5*t**4*e.subs(k, 1/t))
             return sum((j+1)*z**j*num.coeff(t, s-1-5*j) for j in range((s-1)//5+1))

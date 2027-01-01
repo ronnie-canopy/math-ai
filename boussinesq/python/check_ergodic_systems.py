@@ -172,7 +172,8 @@ def part_b(rng):
         floor = eps / np.linalg.norm(J, 2)
         ok = err < 0.02 and errn < 0.02 and slack > -tol and proj <= 1 and low > -1e-9
         ok = ok and g[p - 1] > floor - tol and g[p] < -floor + tol
-        report(f"B ({p},{q})", ok, f"T_p = {Tp:.4f}, eps E tr M off by {err:.1e}, right side by {errn:.1e}; least slack "
+        report(f"B ({p},{q})",
+               ok, f"T_p = {Tp:.4f}, eps E tr M off by {err:.1e}, right side by {errn:.1e}; least slack "
                f"{slack:.1e}; |P|/(3|J| max M) <= {proj:.2f}; least eigenvalue of K {low:.1e}; r = {r} of n = {n}")
 
 
@@ -186,7 +187,8 @@ def part_c(rng):
         print("     eps = {:.3f}: E smallest eigenvalue of M {:.3f}, largest {:.1f}, (T_2 - T_1)/eps {:.3f}, eps E tr M {:.4f},"
               " median k2/k1 {:.2e}".format(*rows[-1]))
     a = np.array(rows)
-    ok = a[:, 1].max() < 2 * a[:, 1].min() and a[-1, 2] > 10 * a[0, 2] and np.all(np.diff(a[:, 5]) < 0) and a[-1, 5] < 0.05
+    ok = a[:, 1].max() < 2 * a[:, 1].min() and a[-1, 2] > 10 * a[0, 2] and np.all(np.diff(a[:, 5])
+                                                                                  < 0) and a[-1, 5] < 0.05
     report("C", ok, "one bounded and one unbounded eigenvalue, K close to rank one")
 
 

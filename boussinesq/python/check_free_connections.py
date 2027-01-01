@@ -40,7 +40,7 @@ def check(sign):
         tau, w, R = values(sign, d, x, t)
         for flip in product((False, True), repeat=m):
             ix = np.flatnonzero(np.tile(flip, 2))
-            scale = np.prod(w[ix])*np.prod([R[i,j] for i,j in combinations(ix, 2)])
+            scale = np.prod(w[ix])*np.prod([R[i, j] for i, j in combinations(ix, 2)])
             d1 = d*np.prod(R[:, ix], axis=1)
             d1[ix] = 1/d1[ix]
             signs = np.where(flip, -np.array(sign), sign)
@@ -50,6 +50,7 @@ def check(sign):
             err = max(err, abs(shifted*scale/tau-1))
         balanced = d/abs(d)/np.sqrt(np.prod(R, axis=1))
         h = 1e-5
+
         def ratio(y, balanced=balanced):
             a = values(sign, balanced, y, .07)[0]
             b = values(sign, balanced, y, -.07)[0]

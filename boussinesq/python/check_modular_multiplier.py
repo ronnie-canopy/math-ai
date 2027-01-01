@@ -25,11 +25,13 @@ def zeta(u, tau):
 
 
 def wp(u, tau):
-    return -eta(tau) + (PI * m.csc(PI * u)) ** 2 - 8 * PI ** 2 * sum(n * c * m.cos(2 * PI * n * u) for n, c in terms(tau))
+    return -eta(tau) + (PI * m.csc(PI * u)) ** 2 - 8 * PI ** 2 * sum(n * c * m.cos(2 * PI * n * u)
+                                                                     for n, c in terms(tau))
 
 
 def dwp(u, tau):
-    return -2 * PI ** 3 * m.cot(PI * u) * m.csc(PI * u) ** 2 + 16 * PI ** 3 * sum(n * n * c * m.sin(2 * PI * n * u) for n, c in terms(tau))
+    return -2 * PI ** 3 * m.cot(PI * u) * m.csc(PI * u) ** 2 + 16 * PI ** 3 * sum(n * n * c * m.sin(2 * PI * n * u)
+                                                                                  for n, c in terms(tau))
 
 
 def hecke(r, s, tau):
@@ -51,6 +53,7 @@ def main():
         mult = m.exp(m.quad(chi, [x, x + 0.5, x + 1]))
         # Evaluate the second multiplier by theta quotients, avoiding
         # the strip restriction of the Fourier expansion of zeta.
+
         def wave(z, tau=tau, a=a):
             nome = m.exp(1j*PI*tau)
             theta = m.jtheta(1, PI*(z-a), nome)/m.jtheta(1, PI*z, nome)
@@ -68,7 +71,8 @@ def main():
         pts = [a]
         for e in sorted(cubic, key=lambda e, tau=tau, a=a: abs(e - wp(a, tau)))[1:]:
             grid = [(i + 0.5) / 12 + (j + 0.5) / 12 * tau for i in range(12) for j in range(12)]
-            u = m.findroot(lambda t, tau=tau, e=e: wp(t, tau) - e, min(grid, key=lambda t, tau=tau, e=e: abs(wp(t, tau) - e)))
+            u = m.findroot(lambda t, tau=tau, e=e: wp(t, tau) - e,
+                           min(grid, key=lambda t, tau=tau, e=e: abs(wp(t, tau) - e)))
             pts.append(u if abs(dwp(u, tau) - c) < abs(dwp(u, tau) + c) else -u)
         t = sum(pts)
         k = m.nint(m.im(t) / m.im(tau))

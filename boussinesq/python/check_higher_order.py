@@ -1,30 +1,31 @@
 """Test of Proposition 7.4 (the Green's differential of an operator L_p of any order). Exact arithmetic throughout.
 
 Notation: L_p = d^p + u_{p-2} d^{p-2} + ... + u_0, r = psi_x / psi, B_0 = 1, B_{i+1} = B_{i,x} + r B_i (so that
-psi^{(i)} = B_i psi), b_k = sum_{j>=k} binom(j, k) u_j B_{j-k}, Q = sum_{k>=1} b_k d^{k-1}, so psi^{-1} (L_p - z) psi = Q d
-when R(r) = sum_j u_j B_j = z. f = psi psi^* = (1 / (p zeta^(p-1))) (1 + sum_s K_s zeta^-s), zeta^p = z.
+psi^{(i)} = B_i psi), b_k = sum_{j>=k} binom(j, k) u_j B_{j-k}, Q = sum_{k>=1} b_k d^{k-1}, so psi^{-1} (L_p - z) psi =
+Q d when R(r) = sum_j u_j B_j = z. f = psi psi^* = (1 / (p zeta^(p-1))) (1 + sum_s K_s zeta^-s), zeta^p = z.
 
-1. Formal part, p = 3, 4, 5, coefficients symbolic functions of x. r is solved from R(r) = z with r = zeta + O(1/zeta), and
-   f from Q^t f = 1 with leading term 1 / (p zeta^(p-1)), coefficient by coefficient (the triangular recursion of
+1. Formal part, p = 3, 4, 5, coefficients symbolic functions of x. r is solved from R(r) = z with r = zeta + O(1/zeta),
+   and f from Q^t f = 1 with leading term 1 / (p zeta^(p-1)), coefficient by coefficient (the triangular recursion of
    Proposition 7.4(ii)). Checked: K_1 = 0, K_2 = u_{p-2} / p, K_{s+1} = res L_p^{s/p} for s = 1, ..., 4 (residues of
    pseudo-differential operators computed independently), K_s = 0 for s = 1 mod p up to s = 6. For p = 3, K_2 = q_1/3
-   as in Theorem 6.1 (a_4 = q_1/3). For p = 4 the formulas of Proposition 7.4(iii) recover u_2, u_1, u_0 from K_2, K_3, K_4.
+   as in Theorem 6.1 (a_4 = q_1/3). For p = 4 the formulas of Proposition 7.4(iii) recover u_2, u_1, u_0 from K_2, K_3,
+   K_4.
 2. Closed form: the rational operators L_p T = T d^p, T = d - 1/x (p = 4, 5, 6), with psi = (zeta - 1/x) e^(zeta x) and
    psi^* = (zeta + 1/x) e^(-zeta x) / (p zeta^(p+1)). Checked: L_p psi = z psi, L_p^t psi^* = z psi^*, the bilinear
    concomitant C(psi, psi^*) = 1, and Q^t f = C(psi, psi^*) with r = psi_x / psi and f = psi psi^*, the identity used in
    the proof; and f = (1 - 1/(x zeta)^2) / (p zeta^(p-1)).
-3. A commuting pair with a nonsingular curve: the genus-6 pair (L_4, P_5) built as in check_anyp.py (random rational jets,
-   seed 11). With (a_ij) = adj(y - J), on the curve, exactly modulo F:
+3. A commuting pair with a nonsingular curve: the genus-6 pair (L_4, P_5) built as in check_anyp.py (random rational
+   jets, seed 11). With (a_ij) = adj(y - J), on the curve, exactly modulo F:
    (i) rank one, a_{2k} a_{14} = a_{24} a_{1k}; the row recursion M_{j+1} = (r - d) M_j + u_{p-j-1} M_0 with
        M_j = a_{1, p-j}, r = a_{24} / a_{14}, j = 0, 1, 2 (d/dx of adj(y - J) from the jets of J);
    (ii) the expansion at P_infinity of a_{14} dz / F_y: K_0 = 1, K_1 = 0, and the formulas of (iii) for u_2, u_1, u_0
         at x = 0, K_5 = 0;
-   (iii) K_s = e_s - sum_k c_{k,s-1} wp_{1k} for s = 2, ..., 5, with c_{k,r} and e_j as in (36) of the paper, kappa = 1/zeta:
-        phi_{2g} dz / F_y = sum_j e_j zeta^-j d zeta, phi_k dz / F_y = sum_r c_{k,r} zeta^(-r-1) d zeta; the wp_{1k} are read
-        off from a_{14} by Proposition 7.3. Checked: c_{k,r} = 0 for r < k, c_{k,k} = 1 (k = 1, 2, 3, 6), e_1 = 0, hence
-        u_2 = 4 e_2 - 4 wp_11.
-Not tested: the residue formula K_{s+1} = res L_p^{s/p} beyond p = 5, s = 4 (see check_residue_orders.py for further tests).
-Run time: about 75 seconds.
+   (iii) K_s = e_s - sum_k c_{k,s-1} wp_{1k} for s = 2, ..., 5, with c_{k,r} and e_j as in (36) of the paper,
+        kappa = 1/zeta: phi_{2g} dz / F_y = sum_j e_j zeta^-j d zeta, phi_k dz / F_y = sum_r c_{k,r} zeta^(-r-1) d zeta;
+        the wp_{1k} are read off from a_{14} by Proposition 7.3. Checked: c_{k,r} = 0 for r < k,
+        c_{k,k} = 1 (k = 1, 2, 3, 6), e_1 = 0, hence u_2 = 4 e_2 - 4 wp_11.
+Not tested: the residue formula K_{s+1} = res L_p^{s/p} beyond p = 5,
+s = 4 (see check_residue_orders.py for further tests). Run time: about 75 seconds.
 """
 
 import random
@@ -132,7 +133,8 @@ def part_formal():
             if s % N == 1:
                 assert K[s] == 0, (N, s, K[s])
         if N == 4:
-            K4 = {2: a / 4, 3: (b - a.diff(x)) / 2, 4: 3 * c / 4 - 3 * a**2 / 32 + a.diff(x, 2) / 16 - 3 * b.diff(x) / 8}
+            K4 = {2: a / 4, 3: (b - a.diff(x)) / 2,
+                  4: 3 * c / 4 - 3 * a**2 / 32 + a.diff(x, 2) / 16 - 3 * b.diff(x) / 8}
             assert all(sp.simplify(K[s] - v) == 0 for s, v in K4.items())
             aa = 4 * K[2]
             bb = aa.diff(x) + 2 * K[3]
@@ -164,7 +166,8 @@ def part_rational():
         assert sp.simplify(apply_l(u, N, apply_t(g)) - apply_t(sp.diff(g, x, N))) == 0
         psi = (zeta - 1 / x) * sp.exp(zeta * x)
         psis = (zeta + 1 / x) * sp.exp(-zeta * x) / (N * zeta ** (N + 1))
-        assert sp.simplify(apply_l(u, N, psi) - zeta**N * psi) == 0 and sp.simplify(apply_lt(u, N, psis) - zeta**N * psis) == 0
+        assert sp.simplify(apply_l(u, N, psi) - zeta**N * psi) == 0 and sp.simplify(apply_lt(u, N, psis)
+                                                                                    - zeta**N * psis) == 0
         C = 0  # v L u - u L^t v = d C(u, v)
         for j in range(1, N + 1):
             for m in range(j):
@@ -211,7 +214,9 @@ def part_pair():
     f_poly, A0, A1, u = build_pair()
     Fp = sp.Poly(f_poly, y)
     assert Fp.LC() == 1 and Fp.degree() == N
-    red = lambda e: sp.rem(sp.expand(e), f_poly, y)
+
+    def red(e):
+        return sp.rem(sp.expand(e), f_poly, y)
     M = [A0[0, N - 1 - j] for j in range(N)]
     dM = [A1[0, N - 1 - j] for j in range(N)]
     for k in range(N):

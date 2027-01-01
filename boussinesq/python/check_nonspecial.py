@@ -2,12 +2,13 @@
 
 The proof: the normalized eigenvector (1, chi_1, chi_2) of J(z, x) at P = (z, y) has components chi_j with poles only
 on D(x) in the affine curve and pole order exactly j at P_infinity; so z^a chi_j (3a + j <= k) are k + 1 functions in
-L(D + k P_infinity) with different pole orders, which is all of it for large k by Riemann-Roch; hence no nonzero function
-in L(D - P_infinity), and h^0(D - P_infinity) = i(D) = 0, i.e. D(x) is nonspecial and sigma(u(D(x))) != 0. The argument
-is algebraic at a fixed x: it uses only that J(z) is the matrix built from the first row (H, G - F'/2, F) at one point.
+L(D + k P_infinity) with different pole orders, which is all of it for large k by Riemann-Roch;
+hence no nonzero function in L(D - P_infinity), and h^0(D - P_infinity) = i(D) = 0, i.e.
+D(x) is nonspecial and sigma(u(D(x))) != 0. The argument is algebraic at a fixed x:
+it uses only that J(z) is the matrix built from the first row (H, G - F'/2, F) at one point.
 
-Tests, for m = 4 (g = 3) and m = 5 (g = 4), at 40 digits (mpmath), with random rational values of the jets of q_1 and q_0
-at x (no stationarity needed), 40 trials each:
+Tests, for m = 4 (g = 3) and m = 5 (g = 4), at 40 digits (mpmath),
+with random rational values of the jets of q_1 and q_0 at x (no stationarity needed), 40 trials each:
 A. det(y - J) = y^3 + S y - T with S, T polynomials in z of the right degrees (trace zero), and the Krylov determinant
    Delta(z) has degree g (Theorem 4.4(iii)).
 B. Over each zero z_i of Delta of multiplicity k there are exactly k roots y of F(z_i, y) at which the first row of
@@ -68,8 +69,9 @@ def trial(J: sp.Matrix, m: int, g: int) -> float:
     col3 = [sp.lambdify((z, y), adj[k, 2], "mpmath") for k in range(3)]
     Ff = sp.lambdify((z, y), Fc, "mpmath")
     pts = []
-    # Factor Delta square-free over Q, so that every root is computed from a polynomial with simple roots (full precision).
-    # A zero of multiplicity k can carry k distinct points of D(x) over the same z (two sheets): m = 4 with these seeds has one.
+    # Factor Delta square-free over Q, so that every root is computed from a polynomial with simple roots (full
+    # precision). A zero of multiplicity k can carry k distinct points of D(x) over the same z (two sheets): m = 4 with
+    # these seeds has one.
     for factor, k in delta.sqf_list()[1]:
         for zi in mp.polyroots([mp.mpf(c.p) / c.q for c in factor.all_coeffs()], maxsteps=200, extraprec=200):
             ys = mp.polyroots([1, 0, S_eval(S, zi), -S_eval(T, zi)], maxsteps=200, extraprec=200)
@@ -89,7 +91,8 @@ def trial(J: sp.Matrix, m: int, g: int) -> float:
     # C: pole orders of chi_j = a_{j3}/a_{13} at P_infinity (zeta = z^(1/3), y = zeta^m (1 + o(1)))
     zeta = mp.mpf(10) ** 4 * mp.exp(0.3j)
     zz = zeta**3
-    yy = min(mp.polyroots([1, 0, S_eval(S, zz), -S_eval(T, zz)], maxsteps=500, extraprec=400), key=lambda r: abs(r / zeta**m - 1))
+    yy = min(mp.polyroots([1, 0, S_eval(S, zz), -S_eval(T, zz)], maxsteps=500, extraprec=400),
+             key=lambda r: abs(r / zeta**m - 1))
     a13 = col3[0](zz, yy)
     assert abs(yy / zeta**m - 1) < 1e-2
     assert abs(col3[1](zz, yy) / a13 / zeta - 1) < 1e-2 and abs(col3[2](zz, yy) / a13 / zeta**2 - 1) < 1e-2

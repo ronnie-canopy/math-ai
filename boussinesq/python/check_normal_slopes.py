@@ -27,7 +27,7 @@ def potential():
         return (line + mass@atoms)/(2*np.pi)
 
     for h in (1.e-4, 1.e-6, 1.e-8):
-        err = max(abs(slope(sign*h)-(0.5+sign*off)) for sign in (1,-1))
+        err = max(abs(slope(sign*h)-(0.5+sign*off)) for sign in (1, -1))
         assert err < 2*h, err
         print(f"h={h:.0e}: two normal slopes {slope(h):.9f}, {slope(-h):.9f}, error {err:.2e}")
     assert abs(slope(h)+slope(-h)-1) < 4*h

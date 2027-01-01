@@ -1,4 +1,4 @@
-"""Run the check scripts of the three papers and report PASS/FAIL with run times.
+"""Run the check scripts of the papers and report PASS/FAIL with run times.
 
 Usage (from the repository root):
     python tools/run_checks.py                  # every check_*.py in python/, and the self-test of lax3.py
@@ -87,7 +87,8 @@ def stale(scripts: list[Path], julia: bool = False) -> list[Path]:
 
 def commit() -> str:
     out = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True, check=False)
-    dirty = subprocess.run(["git", "status", "--porcelain", "--", "."], cwd=ROOT, capture_output=True, text=True, check=False)
+    dirty = subprocess.run(["git", "status", "--porcelain", "--", "."], cwd=ROOT, capture_output=True, text=True,
+                           check=False)
     return out.stdout.strip() + ("+uncommitted" if dirty.stdout.strip() else "")
 
 
@@ -120,10 +121,12 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("words", nargs="*", help="run only scripts whose name contains one of these")
     ap.add_argument("--jobs", type=int)
-    ap.add_argument("--julia", action="store_true", help="use Julia for the supported transfer checks, one job by default")
+    ap.add_argument("--julia", action="store_true",
+                    help="use Julia for the supported transfer checks, one job by default")
     ap.add_argument("--timeout", type=float, default=3600)
     ap.add_argument("--skip-slow", action="store_true")
-    ap.add_argument("--stale", action="store_true", help="only scripts whose inputs changed since their last recorded PASS")
+    ap.add_argument("--stale", action="store_true",
+                    help="only scripts whose inputs changed since their last recorded PASS")
     ap.add_argument("--list-stale", action="store_true", help="list them and exit")
     args = ap.parse_args()
     if args.jobs is None:

@@ -31,9 +31,10 @@ for lam in (mp.mpf(5), mp.mpf(-5)):
     print(f"xi_0({lam}) = {mp.nstr(xi, 15)}")
     assert abs(xi - (mp.mpf(5) / 6 if lam > 0 else mp.mpf(1) / 6)) < 1e-15
 
-# The remark "Why 5/6 and 1/6" of Part I: at lambda + i0, Im G_0 = pi * (density of states) = 1/(6 |lambda|^(2/3)), from the one
-# real root of k^3 = lambda, while |G_0| = 1/(3 |lambda|^(2/3)); so sin(pi xi_0) = 1/2, and Re G_0 (the principal value) is odd in
-# lambda, negative for lambda > 0. For -d^2 the principal value vanishes on the spectrum and xi = 1/2 there.
+# The remark "Why 5/6 and 1/6" of Part I: at lambda + i0, Im G_0 = pi * (density of states) = 1/(6 |lambda|^(2/3)),
+# from the one real root of k^3 = lambda, while |G_0| = 1/(3 |lambda|^(2/3)); so sin(pi xi_0) = 1/2,
+# and Re G_0 (the principal value) is odd in lambda, negative for lambda > 0.
+# For -d^2 the principal value vanishes on the spectrum and xi = 1/2 there.
 for lam in (mp.mpf(5), mp.mpf(-5), mp.mpf("0.3"), mp.mpf(-7)):
     g = g_residues(mp.mpc(lam, 1e-25))
     a = abs(lam) ** (mp.mpf(2) / 3)

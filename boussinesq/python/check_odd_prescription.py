@@ -80,6 +80,7 @@ def wedge(n, energy):
     assert abs(roots[k].real) < 1e-12
     v = np.array([[t**j for t in roots] for j in range(n)])
     # The growing k-plane dominates only on the exterior power.
+
     def transfer(c, g, width):
         a = np.array(generator(n, c-energy, g), dtype=complex)
         return np.linalg.solve(v, expm(width*a)@v)
@@ -88,6 +89,7 @@ def wedge(n, energy):
     want = np.linalg.det(left[:k, :k])*np.linalg.det(right[:k, :k])
     # Cauchy-Binet after removing the sum of the k growing exponents.
     from itertools import combinations
+
     def normalized(gap):
         out = 0j
         for idx in combinations(range(n), k):

@@ -21,11 +21,11 @@ def main():
         for d in range(1, n-1):
             a = n-1-d
             for b in range(a, n-1):
-                for exponent in (a,b):
+                for exponent in (a, b):
                     weight = length**(n-1-exponent)
                     assert weight/length**(2*k) == length**(-exponent)
                     assert sp.simplify(kappa**exponent / (weight*kappa**(2*k))
-                                       -(kappa*length)**(exponent-2*k)) == 0
+                                       - (kappa*length)**(exponent-2*k)) == 0
                 for order in range(n-1-b, d+1):
                     assert a <= n-1-order <= b
                     # Two factors and the differentiated multiplier.
@@ -33,8 +33,8 @@ def main():
                         flux = length**(1-j)*length**(-(order-j))
                         assert flux*length**(-(n-1-order)) == length**(1-2*k)
             # With a scalar term, compare the long-cell test at E h^(n-1)=1.
-            h = energy**(-sp.Rational(1,n-1))
-            assert sp.simplify(energy**sp.Rational(n-2,n-1)*h**(2*k)-h) == 0
+            h = energy**(-sp.Rational(1, n-1))
+            assert sp.simplify(energy**sp.Rational(n-2, n-1)*h**(2*k)-h) == 0
         print(n, "free determinant", obs.det())
     print("ALL PASS")
 

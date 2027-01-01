@@ -4,18 +4,20 @@ Claims tested, for n = 5 and quasi-periodic coefficients:
   * the Lyapunov exponents at real lam are symmetric, gamma_j = -gamma_{n+1-j}, with gamma_{k+1} = 0 and sum zero;
   * the Lagrange form of Lemma VII.2.1(ii), with the derivatives of the coefficients, is conserved: B(f, g) constant for
     H f = lam f, H g = conj(lam) g (a test of the variable-coefficient matrix B(x) used below);
-  * with r = #{j <= k: gamma_j > 0}, the rank of K(lam + i0) (Theorem VII.2.4) satisfies 1 <= rank <= n - 2r; the rank is
-    read off from the eigenvalues of K(lam + i eps), eps = 0.16, 0.04, 0.01: those that stay are counted, those that fall
-    like eps (ratio 1/16) are not.
+  * with r = #{j <= k: gamma_j > 0}, the rank of K(lam + i0) (Theorem VII.2.4) satisfies 1 <= rank <= n - 2r;
+    the rank is read off from the eigenvalues of K(lam + i eps), eps = 0.16, 0.04, 0.01: those that stay are counted,
+    those that fall like eps (ratio 1/16) are not.
 
 H = i d^5 + (i/2)(a d^3 + d^3 a) + (i/2)(b d + d b), so h_3 = i a, h_2 = (3i/2) a', h_1 = (3i/2) a'' + i b,
-h_0 = (i/2) a''' + (i/2) b'. Two families: a weak quasi-periodic perturbation of a = 5, b = 4 (whose constant operator has
-5, 3, 1 real roots of the symbol at lam = 0.3, 2.5, 40) and a strong one around a = 0, b = 0.
-The Weyl spaces: V(lam + i eps) is the p_+ = 3 dimensional space of solutions decaying at -infinity, obtained by integrating
-3 vectors forward from -L to 0 with QR after every unit step (it is the dominant subspace forward); U = N_+(lam - i eps)
-likewise backward from +L. L = 100 / eps, and convergence is checked by a second start at 3/4 of the length.
-Trap: the gap gamma_3 - gamma_4 at lam + i eps is about eps / 4 where the middle exponents vanish at lam, so the dominant
-subspace converges like exp(-eps L / 4); the first version (L = 400, 700, 1200 at eps = 0.04, 0.02, 0.01) was not converged.
+h_0 = (i/2) a''' + (i/2) b'. Two families: a weak quasi-periodic perturbation of a = 5,
+b = 4 (whose constant operator has 5, 3, 1 real roots of the symbol at lam = 0.3, 2.5, 40) and a strong one around a =
+0, b = 0. The Weyl spaces: V(lam + i eps) is the p_+ = 3 dimensional space of solutions decaying at -infinity,
+obtained by integrating 3 vectors forward from -L to 0 with QR after every unit step (it is the dominant subspace
+forward); U = N_+(lam - i eps) likewise backward from +L. L = 100 / eps, and convergence is checked by a second start at
+3/4 of the length.
+Trap: the gap gamma_3 - gamma_4 at lam + i eps is about eps / 4 where the middle exponents vanish at lam,
+so the dominant subspace converges like exp(-eps L / 4);
+the first version (L = 400, 700, 1200 at eps = 0.04, 0.02, 0.01) was not converged.
 Trap: Lyapunov exponents near zero converge like 1/L; r counts only exponents above 0.03.
 """
 
@@ -151,7 +153,8 @@ EPS = (0.16, 0.04, 0.01)
 
 
 def job(item):
-    """One unit of work for parallel.pmap: ("lyap", kind, lam, 0) or ("K", kind, lam, eps); returns 5 values and conv."""
+    """One unit of work for parallel.pmap: ("lyap", kind, lam, 0) or ("K", kind, lam, eps);
+    returns 5 values and conv."""
     what, kind, lam, eps = item
     coeffs = family(kind)
     if what == "lyap":
@@ -161,7 +164,8 @@ def job(item):
     U = dominant(coeffs, lam - 1j * eps, L, 0, 3)
     V2 = dominant(coeffs, lam + 1j * eps, -int(0.75 * L), 0, 3)
     U2 = dominant(coeffs, lam - 1j * eps, int(0.75 * L), 0, 3)
-    conv = max(np.linalg.norm(V @ V.conj().T - V2 @ V2.conj().T, 2), np.linalg.norm(U @ U.conj().T - U2 @ U2.conj().T, 2))
+    conv = max(np.linalg.norm(V @ V.conj().T - V2 @ V2.conj().T, 2),
+               np.linalg.norm(U @ U.conj().T - U2 @ U2.conj().T, 2))
     return np.r_[np.sort(np.linalg.eigvalsh(K_matrix(V, U, Bmat(coeffs, 0.0))))[::-1], conv]
 
 
@@ -170,7 +174,8 @@ def main() -> None:
 
     check_B_conserved()
     cases = [("weak", 0.3), ("weak", 2.5), ("weak", 40.0), ("strong", 0.5), ("strong", 6.0), ("strong", -25.0)]
-    items = [("lyap", kind, lam, 0.0) for kind, lam in cases] + [("K", kind, lam, e) for kind, lam in cases for e in EPS]
+    items = [("lyap", kind, lam, 0.0) for kind, lam in cases] + [("K", kind, lam, e) for kind, lam in cases
+                                                                 for e in EPS]
     out = dict(zip(items, pmap(job, items), strict=True))
     print("(A, B) exponents (L = 1500) and the rank of K(lam + i0)")
     for kind, lam in cases:

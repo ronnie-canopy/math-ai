@@ -1,17 +1,18 @@
 """The chiral channel of H (Theorem III.2.5): absolutely continuous spectrum on all of R.
 
-At a real energy E with gamma(E) > 0 the solutions decaying at -infinity and at +infinity span two lines L_-, L_+ on which the
-Lagrange form B vanishes, with B(L_-, L_+) != 0; the solution psi_0 with jets B-orthogonal to both has exponent 0 and
-B(psi_0, psi_0) < 0. The theorem says that the boundary lines [v(E + i0)], [u(E + i0)] of the Weyl solutions are L_- and
+At a real energy E with gamma(E) > 0 the solutions decaying at -infinity and at +infinity span two lines L_-,
+L_+ on which the Lagrange form B vanishes, with B(L_-, L_+) != 0;
+the solution psi_0 with jets B-orthogonal to both has exponent 0 and B(psi_0, psi_0) < 0.
+The theorem says that the boundary lines [v(E + i0)], [u(E + i0)] of the Weyl solutions are L_- and
 L_+, and then, since the (1,1) entry of the inverse of the matrix of B on jets is zero,
     Im G_H(x, x, E + i0) = Re(l_-,1 conj(l_+,1) / B(l_-, l_+)) = |psi_0,1(x)|^2 / (2 |B(psi_0, psi_0)|) > 0.
 
- A. Exact (sympy, rational numbers): for null jets l_-, l_+ of the form at q_1 and psi_0 their B-orthogonal complement, the
-    identity 2 Re(l_-,1 conj(l_+,1) / B(l_-, l_+)) = |psi_0,1|^2 / |B(psi_0, psi_0)|, and B(psi_0, psi_0) < 0.
+ A. Exact (sympy, rational numbers): for null jets l_-, l_+ of the form at q_1 and psi_0 their B-orthogonal complement,
+    the identity 2 Re(l_-,1 conj(l_+,1) / B(l_-, l_+)) = |psi_0,1|^2 / |B(psi_0, psi_0)|, and B(psi_0, psi_0) < 0.
  B. Constant coefficients q_1 = 12, p = 0 (the roots in closed form), E = 20, 40, -30 (gamma > 0): Im G(E + i eps) from
     the Weyl solutions tends to the right side, with an error linear in eps.
- C. Period one (the shifted family of `check_thouless_real.py`), E = 25, 30, -25: L_+-, psi_0 from the Floquet multipliers;
-    the same limit, and [v(E + i eps)] tends to L_- (not L_+), [u] to L_+.
+ C. Period one (the shifted family of `check_thouless_real.py`), E = 25, 30, -25: L_+-,
+    psi_0 from the Floquet multipliers; the same limit, and [v(E + i eps)] tends to L_- (not L_+), [u] to L_+.
  D. Quasi-periodic (beta = sqrt 2, as in `check_kotani.py`; no closed form), E = 25, -20, 18: L_+- by integrating the
     dominant direction at E from -+300; Im G at eps = 0.1, 0.05, 0.02 from the Weyl solutions, extrapolated linearly to
     eps = 0, against the right side.

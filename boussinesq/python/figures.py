@@ -1,7 +1,8 @@
 """Figures for the paper, from the genus-3 solution in genus3.py.
 
 Figure 1: the real curve with its three finite ovals and the divisor; the potential q1(x,t).
-Figure 2: the diagonal Green's function from the curve against a direct computation; convergence of the z^(-1/3) expansion.
+Figure 2: the diagonal Green's function from the curve against a direct computation;
+convergence of the z^(-1/3) expansion.
 """
 
 import sys
@@ -55,7 +56,8 @@ def figure_curve(state: np.ndarray) -> None:
 
 
 def green_direct(state: np.ndarray, z: complex, xs: np.ndarray, pad: float = 14.0) -> np.ndarray:
-    """Diagonal of the resolvent kernel of L_3 on the line, from the decaying solutions at +inf and -inf (no curve used)."""
+    """Diagonal of the resolvent kernel of L_3 on the line,
+    from the decaying solutions at +inf and -inf (no curve used)."""
     grid = np.linspace(xs[0] - pad, xs[-1] + pad, int((xs[-1] - xs[0] + 2 * pad) * 200) + 1)
     first = g3.move(state=state, k=1, s=np.array([0.0, grid[0]]))[-1]
     st = g3.move(state=first, k=1, s=grid)
@@ -128,7 +130,8 @@ def expansion_errors(state: np.ndarray, zs: list[complex], kmax: int) -> tuple[d
     z = [[mp.mpf(float(v))] for v in state[:3]]
     y = []
     for i in range(3):  # put the starting points exactly on the curve
-        y.append([mp.findroot(lambda t, i=i: t**3 + mp.polyval(S, z[i][0]) * t - mp.polyval(T, z[i][0]), float(state[3 + i]))])
+        y.append([mp.findroot(lambda t, i=i: t**3 + mp.polyval(S, z[i][0]) * t - mp.polyval(T, z[i][0]),
+                              float(state[3 + i]))])
 
     Ser = list
 
@@ -196,7 +199,8 @@ def expansion_errors(state: np.ndarray, zs: list[complex], kmax: int) -> tuple[d
         return ad(e, mul(der(u), der(v)), mp.mpf(-1) / 4)
 
     def rs(u: Ser, r: Ser, v: Ser, t: Ser) -> Ser:
-        R = lambda a_, b_: mp.mpf(a_) / b_
+        def R(a_, b_):
+            return mp.mpf(a_) / b_
         e = zero
         if u is not zero and v is not zero:
             e = sc(R(-1, 12), ad(mul(der(u, 4), v), mul(u, der(v, 4))))
@@ -237,7 +241,8 @@ def expansion_errors(state: np.ndarray, zs: list[complex], kmax: int) -> tuple[d
             if k >= 2:
                 errs.append(float(abs(f - part) / abs(f)))
         out[zz] = errs
-    disc = np.polysub(-4 * np.polymul(np.polymul(g3.S_COEF, g3.S_COEF), g3.S_COEF), 27 * np.polymul(g3.T_COEF, g3.T_COEF))
+    disc = np.polysub(-4 * np.polymul(np.polymul(g3.S_COEF, g3.S_COEF), g3.S_COEF),
+                      27 * np.polymul(g3.T_COEF, g3.T_COEF))
     return out, float(np.abs(np.roots(disc)).max())
 
 

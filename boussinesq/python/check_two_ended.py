@@ -1,13 +1,14 @@
 """The two-sided form of the projection bound in notes/mean-multiplicity.md (#228).
 
-H = i d^3 + i q d + i q'/2 - p, z = E + i/L, jets (y, y', y''). P = P(z) projects onto the left Weyl space V(z) along the
-right one. G_-(z), G_+(z) are the means of |y|^2 over [-L, 0] and [0, L] for solutions at the energy z itself, and gamma is
-the least eigenvalue of (I + G_-)^(-1) + (I + G_+)^(-1). Claim: c / |P|^2 <= gamma <= C / |P| at every real E, L >= 1.
+H = i d^3 + i q d + i q'/2 - p, z = E + i/L, jets (y, y', y'').
+P = P(z) projects onto the left Weyl space V(z) along the right one. G_-(z), G_+(z) are the means of |y|^2 over [-L,
+0] and [0, L] for solutions at the energy z itself, and gamma is the least eigenvalue of (I + G_-)^(-1) + (I +
+G_+)^(-1). Claim: c / |P|^2 <= gamma <= C / |P| at every real E, L >= 1.
 
 Coefficients: the pair with the embedded eigenvalue 8/(3 sqrt 3) of check_mean_multiplicity.py, and two bumps with no
-symmetry. Tested: the flux identity behind the lower bound (w*G_-w <= B(w,w)/2 on V, the same on the right), the lower bound
-with the constant that the proof gives, and the upper bound, whose constant is only bounded over the sample. P is computed
-from the exact exponentials at |x| = 18.
+symmetry. Tested: the flux identity behind the lower bound (w*G_-w <= B(w,w)/2 on V, the same on the right),
+the lower bound with the constant that the proof gives, and the upper bound,
+whose constant is only bounded over the sample. P is computed from the exact exponentials at |x| = 18.
 """
 import numpy as np
 from numpy.polynomial.legendre import leggauss
@@ -42,7 +43,8 @@ def solve(z, pot, side, start, data, points=None):
     def rhs(x, y):
         return (matrix(x, z, pot)@y.reshape(3, -1)).ravel()
     end = 0. if points is None else points[-1]
-    sol = solve_ivp(rhs, (start, end), data.astype(complex).ravel(), method="DOP853", rtol=1e-11, atol=1e-13, t_eval=points)
+    sol = solve_ivp(rhs, (start, end), data.astype(complex).ravel(), method="DOP853", rtol=1e-11, atol=1e-13,
+                    t_eval=points)
     assert sol.success
     return sol.y
 
@@ -64,7 +66,8 @@ def flux(pot):
 
 def main():
     worst = [np.inf, 0.]
-    for name, pot, energies in (("soliton", soliton, [8/(3*np.sqrt(3)), 1., -1.]), ("bumps", bumps, [-2., -.3, .4, 1.5])):
+    for name, pot, energies in (("soliton", soliton, [8/(3*np.sqrt(3)), 1., -1.]),
+                                ("bumps", bumps, [-2., -.3, .4, 1.5])):
         b = flux(pot)
         for energy in energies:
             for length in (1, 2, 4, 8, 16):

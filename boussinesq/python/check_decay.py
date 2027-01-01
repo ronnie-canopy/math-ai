@@ -11,12 +11,15 @@ A. The decaying soliton of Proposition V.2.4 (c = 0, p_inf = 0): q_1 = 3 kappa^2
 B. The same soliton at real lam: T = conj(D) / D against the transmission factor (k - conj k_1)/(k - k_1) of the bounded
    solution e^(ikx)(k - k_c + i kappa tanh) of Proposition V.2.4, k the real cube root.
 C. Coefficients that decay like x^-2 (integrable, not exponentially): D computed with the Volterra solutions started at
-   -L and +L converges as L grows (differences of order 1/L), and |D - 1| |zeta| stays bounded at high energy (part (i)).
-D. Analytic continuation (part (i), added 2026-12-18): for lam off the ray -i[0, infinity), zeta_plus continued (the principal
-   cube root of -i lam, |arg| < pi/3) is strictly the root with the largest real part, so the Volterra series for psi and chi
+   -L and +L converges as L grows (differences of order 1/L),
+   and |D - 1| |zeta| stays bounded at high energy (part (i)).
+D. Analytic continuation (part (i), added 2026-12-18): for lam off the ray -i[0,
+   infinity), zeta_plus continued (the principal cube root of -i lam,
+   |arg| < pi/3) is strictly the root with the largest real part, so the Volterra series for psi and chi
    converge for integrable coefficients and D is analytic on C minus that ray. Tested (D1) on the soliton below the real
-   axis against the closed form continued (it is analytic in zeta), and (D2) on the x^-2 coefficients of C below the axis:
-   the values converge as L grows, like 1/L, as above the axis (for each fixed L the function is analytic anyway, so the
+   axis against the closed form continued (it is analytic in zeta),
+   and (D2) on the x^-2 coefficients of C below the axis: the values converge as L grows, like 1/L,
+   as above the axis (for each fixed L the function is analytic anyway, so the
    content is the convergence), and the converged values satisfy Cauchy's formula on a circle around a real lam_0 that
    crosses the axis. On the cut two roots tie. The bound 1 holds on both lips, with different root choices.
 """
@@ -33,8 +36,6 @@ Y = np.array([[0, 0, 0], [0, 0, 0], [1j, 0, 0]], dtype=complex)
 
 def b0(v: np.ndarray, w: np.ndarray) -> complex:
     return complex(v[2] * np.conj(w[0]) - v[1] * np.conj(w[1]) + v[0] * np.conj(w[2]))
-
-
 
 
 def jost(lam: complex, theta: complex, q1, p, start: float, end: float, dense: bool = False):
@@ -96,7 +97,8 @@ def part_a_b() -> None:
     assert abs(dprime - formula) < 1e-6 * abs(dprime)
     mid = np.abs(x) <= 5  # forward integration of psi to +40 amplifies rounding along the growing solution
     ratio = psi[200000] / chi[200000]
-    assert np.max(np.abs((psi - ratio * chi)[mid])) < 1e-8 * np.max(np.abs(psi[mid])), "psi = beta chi at the eigenvalue"
+    assert np.max(np.abs((psi - ratio
+                          * chi)[mid])) < 1e-8 * np.max(np.abs(psi[mid])), "psi = beta chi at the eigenvalue"
     print("   at lam_b, psi is a multiple of chi (square integrable eigenfunction).  PASS")
 
     print("B. real lam: T = conj(D)/D against the transmission factor of the explicit bounded solution")

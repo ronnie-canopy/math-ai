@@ -49,7 +49,7 @@ def example(k, z):
                 q = order-i-j
                 s += (comb(order, i)*comb(order-i, j)*factorial(deg)**2
                       / (factorial(deg-i)*factorial(deg-j))*t**(deg-i)
-                      *(1-t)**(deg-j)*(-1)**j*m**q*np.cos(m*t+q*np.pi/2))
+                      * (1-t)**(deg-j)*(-1)**j*m**q*np.cos(m*t+q*np.pi/2))
         return s*4**deg
 
     def solve(kind, m):

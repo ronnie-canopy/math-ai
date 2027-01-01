@@ -2,7 +2,8 @@
 
 (A) Exact: for a flux form B and a positive matrix A with eigenvalues a_1 <= ... <= a_n and |x* B y|^2 <= x*Ax y*Ay, the
     products a_i a_(n+1-i) are at least s^2, s the least singular value of B. Random indefinite B, A = |B| conjugated.
-(B) Symbolic: a tail c cos((k'-k)x)/x couples two simple real frequencies by a matrix N/x with N^2 = -c^2/(4 P'(k) P'(k')).
+(B) Symbolic: a tail c cos((k'-k)x)/x couples two simple real frequencies by a matrix N/x with N^2 = -c^2/(4 P'(k)
+P'(k')).
 (C) Orders three and five at energy zero, P(-i d) + v with v a sum of such tails. The solutions on both half-lines are
     integrated, bases adapted to the two isotropic flags and with the same flux matrix are joined (the compact
     transfer of IX.5.2), and the mean matrix A_L is compared with diag(L^(2 s_j)).
@@ -87,7 +88,8 @@ def part_c(roots, exps, top=3000.0, x0=5.0):
 
         ev, vec = np.linalg.eig(sign * nmat)                 # on the left t = -x reverses the sign of N
         vec = vec[:, np.argsort(ev.real)]
-        sol = solve_ivp(rhs, (top, x0), (vec * top ** s).astype(complex).ravel(), method="DOP853", rtol=1e-9, atol=1e-12,
+        sol = solve_ivp(rhs, (top, x0), (vec * top ** s).astype(complex).ravel(), method="DOP853", rtol=1e-9,
+                        atol=1e-12,
                         t_eval=grid[::-1])
         y = sol.y[:, ::-1].T.reshape(-1, n, n)
         std = standardize(y[0], flux)

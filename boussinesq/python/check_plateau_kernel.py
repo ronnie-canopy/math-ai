@@ -108,6 +108,7 @@ def cantor():
         centres = ((digits[:, None]+centres)/8).ravel()
     radii = ((digits[1:, None]+centres)/8).ravel()
     log_r = np.log(radii)
+
     def shell(j):
         # Shell mass 3/4^(j+1), kernel contributes 4^j times this integrand.
         return .75*np.mean(radii**(-2/3)/np.logaddexp(2., j*np.log(8.)-log_r))

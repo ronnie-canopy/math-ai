@@ -2,7 +2,8 @@
 
 At a full free-label collision of a monic N-periodic array of span [-r,1] (notes/span-stability.md, §2), the first
 diagonal reading b_s at site s sees the transverse shear directions V_i of the two path edges incident to the residue
-of s, with entries -theta_{s-1} and theta_s. Claim: for distinct reading sites with possibly repeated residues the generic rank of these rows is
+of s, with entries -theta_{s-1} and theta_s. Claim: for distinct reading sites with possibly repeated residues the
+generic rank of these rows is
 
     (d-1) - max over pairwise disjoint vertex intervals I = [i, j] of {1..d} with j > i
             of sum_I ( (j - i) - #{selected sites with residue in I} )_+ ,

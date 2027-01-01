@@ -73,7 +73,7 @@ def main() -> None:
     head("reminders")
     print("claim work before starting it: python tools/claim.py start <model> '<work>' --files <files>")
     print("after editing a paper: python tools/ledger.py --update; record reviews in notes/review-ledger.md")
-    print("at the end: release claims (tools/claim.py done <model>), add a handoff log entry; commit only when RD asks")
+    print("at the end: release claims (tools/claim.py done <model>), add a handoff log entry; commit only when asked")
 
 
 if __name__ == "__main__":

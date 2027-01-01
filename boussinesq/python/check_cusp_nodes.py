@@ -1,4 +1,5 @@
-"""Cusp values of the pre-modular forms of the Lame equation from the nodes of the limit curve (notes/cusp-nodes.md, #251).
+"""Cusp values of the pre-modular forms of the Lame equation from the nodes of the limit curve (notes/cusp-nodes.md,
+#251).
 
 Units pi = 1.  Everything is exact.
 A  The limit q -> 0: f = prod (d - j cot x) exp(ikx) solves y'' = (n(n+1)/sin^2 x - k^2) y, the Wronskian of f(k), f(-k)
@@ -6,8 +7,9 @@ A  The limit q -> 0: f = prod (d - j cot x) exp(ikx) solves y'' = (n(n+1)/sin^2 
 B  The number of points of the fibre and the orders a_n, b_n/2 of Chen, Kuo and Lin, for n <= 60.
 C  For 0 < s < 1 the cusp polynomial is prod_j prod_m (X - i(j+1-2m)), against the generators H for n <= 6.
 D  The full leading coefficients at s = 0 and s = 1/2, against the theta series for n <= 6.
-E  Halphen's operator, n = 4, 5, 7: every pole u of T is a node u, u - 2l with multiplicity l, the sum of the l is (n^2-1)/3,
-   the product over the nodes is the cusp polynomial of the generator H, and for n = 4 the coefficients at s = 1/2.
+E  Halphen's operator, n = 4, 5, 7: every pole u of T is a node u, u - 2l with multiplicity l,
+   the sum of the l is (n^2-1)/3, the product over the nodes is the cusp polynomial of the generator H,
+   and for n = 4 the coefficients at s = 1/2.
 """
 import sympy as sp
 from check_elliptic_weight import X, cusp_order, g2, g3, generator, h, halphen, lame
@@ -43,19 +45,23 @@ def part_b(top=60):
     ok = True
     for n in range(1, top + 1):
         half = sp.Rational(1, 2)
-        counts = {s: sum(1 for j in range(1, n + 1) for m in range(j + 1) if 0 < m - s < j) for s in (0, sp.Rational(1, 3), half)}
+        counts = {s: sum(1 for j in range(1, n + 1) for m in range(j + 1) if 0 < m - s < j)
+                  for s in (0, sp.Rational(1, 3), half)}
         ok &= counts[0] + n == counts[half] == counts[sp.Rational(1, 3)] == n * (n + 1) // 2
-        order = {s: sum(sp.Rational(j, 2) for j in range(1, n + 1) for m in range(j + 1) if 0 < m - s < j and j == 2 * (m - s))
+        order = {s: sum(sp.Rational(j, 2) for j in range(1, n + 1) for m in range(j + 1) if 0 < m - s < j and j
+                        == 2 * (m - s))
                  for s in counts}
         low, high = n // 2, (n + 1) // 2
-        ok &= order[0] == sp.Rational(low * (low + 1), 2) and order[half] == sp.Rational(high ** 2, 2) and order[sp.Rational(1, 3)] == 0
+        ok &= order[0] == sp.Rational(low * (low + 1),
+                                      2) and order[half] == sp.Rational(high ** 2, 2) and order[sp.Rational(1, 3)] == 0
     return ok
 
 
 def leading(n, half):
     s, value = sp.Rational(int(half), 2), sp.Integer(1)
     for j in range(1, n + 1):
-        residue = sp.prod([sp.Integer(j + i) for i in range(1, n + 1)]) / sp.prod([sp.Integer(j - i) for i in range(1, n + 1) if i != j])
+        residue = sp.prod([sp.Integer(j + i) for i in range(1, n + 1)]) / sp.prod([sp.Integer(j - i)
+                                                                                   for i in range(1, n + 1) if i != j])
         for m in range(j + 1):
             if 0 < m - s < j:
                 gap = j - 2 * (m - s)
@@ -74,7 +80,8 @@ def part_cd(top=6):
         while der != 0:
             total += der / (6 ** i * sp.factorial(i))             # exp(eta_1 D^2/2), eta_1 = 1/3
             der, i = sp.diff(der, X, 2), i + 1
-        ok_c &= sp.expand(total - sp.prod([X - I * (j + 1 - 2 * m) for j in range(1, n + 1) for m in range(1, j + 1)])) == 0
+        ok_c &= sp.expand(total - sp.prod([X - I * (j + 1 - 2 * m) for j in range(1, n + 1)
+                                           for m in range(1, j + 1)])) == 0
         for half in (False, True):
             low = (n + int(half)) // 2
             power = low ** 2 if half else low * (low + 1)
@@ -84,7 +91,8 @@ def part_cd(top=6):
 
 
 def limit_transfer(n, shift):
-    """T(k) for y_xxx + q y_x + q_x y/2 = lam y, q = shift - (n^2-1)(c^2 + 2/3), and the constant C = k^2 + k k' + k'^2."""
+    """T(k) for y_xxx + q y_x + q_x y/2 = lam y, q = shift - (n^2-1)(c^2 + 2/3),
+    and the constant C = k^2 + k k' + k'^2."""
     big = n * n - 1
     names = sp.symbols(f"a0:{n}")
     f = sum(a * c ** j for j, a in enumerate(names))
@@ -117,7 +125,8 @@ def part_e():
             ok &= len(sizes) == 1
             nodes.append((u, sizes[0]))
         ok &= sum(m for _, m in nodes) == sp.Rational(n * n - 1, 3)
-        ok &= all(sp.im(u) != 0 or u == m or abs(u - m) > m for u, m in nodes)      # no zero for real s, except at p = 0
+        # no zero for real s, except at p = 0
+        ok &= all(sp.im(u) != 0 or u == m or abs(u - m) > m for u, m in nodes)
         poly = generator(halphen(n, sub), sub)
         cusp = sp.expand(poly.subs({g2: sp.Rational(4, 3), g3: sp.Rational(8, 27), h: shift}))
         total, der, i = 0, cusp, 0

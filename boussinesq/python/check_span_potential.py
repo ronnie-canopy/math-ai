@@ -5,14 +5,16 @@ The limiting system (9.5) of discrete_3 is the critical point equation of
 with deg P_i < k_(r+1-i), k_i = ceil(iN/r), and an additional fixed term sigma z^(k_e) in P_(r+1-e), e = r/gcd(N,r).
 
 A. Exact (sympy): dPsi/dP_i = [x^(r+1-i)] log P for r = 2..7.
-B. Exact: for all 2 <= N, r <= 60 the edge degree k_e = N/h is at most N-1 and (r+1)/(r+1-e) lies strictly between 1 and 2.
-C. Numerical: every solution of (9.5) for (N, r) = (3,3), (4,3), (4,4), (5,4) from random Newton starts; the number is the
-   product of binomials, theta = [z^(N-1)] P_1 is distinct on all of them, J = -(r/(r+1)) eps theta, and
-   dJ/dnu_k = [z^k] Psi by central differences. For (3,3) and (4,4) also sigma != 0, all edge values together.
-D. Numerical: for (3,6) exactly 9 of the 225 solutions have theta = 0, and these are the ones even in x. So theta alone does not
-   separate the limiting system when r is a proper multiple of N, and the irreducibility step of the proof is needed.
-The search gives a lower bound for the number of solutions, Bezout the upper bound. check_span_potential_balls.py certifies the
-roots of part C by interval arithmetic.
+B. Exact: for all 2 <= N, r <= 60 the edge degree k_e = N/h is at most N-1 and (r+1)/(r+1-e) lies strictly between 1 and
+2.
+C. Numerical: every solution of (9.5) for (N, r) = (3,3), (4,3), (4,4), (5,4) from random Newton starts;
+   the number is the product of binomials, theta = [z^(N-1)] P_1 is distinct on all of them, J = -(r/(r+1)) eps theta,
+   and dJ/dnu_k = [z^k] Psi by central differences. For (3,3) and (4,4) also sigma != 0, all edge values together.
+D. Numerical: for (3,6) exactly 9 of the 225 solutions have theta = 0, and these are the ones even in x.
+   So theta alone does not separate the limiting system when r is a proper multiple of N,
+   and the irreducibility step of the proof is needed.
+The search gives a lower bound for the number of solutions, Bezout the upper bound.
+check_span_potential_balls.py certifies the roots of part C by interval arithmetic.
 """
 
 import sys

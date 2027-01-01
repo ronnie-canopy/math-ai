@@ -14,13 +14,16 @@ then the lam-coefficient gives T = [[tau,0,0],[a,b,0],[c,d,tau]], the lam^0-coef
 c = tau'', d = 2 tau', and -3 tau' = 0; so T = I, q_1 = q~_1 and alpha = alpha~ (alpha = -i p - q_1'/2), i.e. p = p~.
 Also the identity (A u) x v + u x (A v) = -A^T (u x v) for trace-free A, used to integrate u ^ v (part B).
 B (ODE). (i) => (ii) and the rate is attained: coefficients equal on [-b, 0], different on (-2, -b) (a C^1 bump in q_1
-and p: a C^3 bump makes the difference at -b of size r^-5, near the noise of the integration at |zeta| = 70), zero for x < -2 (so the Weyl solution there is e^{zeta x}). Delta m_j = (u ^ v)_j / (u_0 v_0), with
-u ^ v integrated by its own equation (no cancellation). On rays arg lam = pi/2, pi/4, pi/12, 0.02 the fit
-log|Delta m_j| = c + k log|zeta| - A r(lam) over |zeta| in [12, 70] gives A = b to 1.5% (0.6% observed), and k <= -1 (m_1), k <= 0 (m_2).
-C (ODE). The rate reads off the interval of agreement: on lam in i R_+ the quantity of (iii),
-|Delta m_1|/|zeta| + |Delta m_2|/|zeta|^2, recovers b = 0.5, 1, 1.5 to 0.015. (Each Delta m_j alone oscillates there, since
-the two exponents omega zeta, omega^2 zeta have equal real parts; the fit window has 15 points, |zeta| in [12, 70].)
-D (ODE, the known second-order case, Gesztesy-Simon arXiv:math/9910089, Theorem 2.3). For -u'' + q u = z u on
+and p: a C^3 bump makes the difference at -b of size r^-5,
+near the noise of the integration at |zeta| = 70), zero for x < -2 (so the Weyl solution there is e^{zeta x}). Delta m_j
+= (u ^ v)_j / (u_0 v_0), with u ^ v integrated by its own equation (no cancellation). On rays arg lam = pi/2, pi/4,
+pi/12, 0.02 the fit log|Delta m_j| = c + k log|zeta| - A r(lam) over |zeta| in [12,
+70] gives A = b to 1.5% (0.6% observed), and k <= -1 (m_1), k <= 0 (m_2). C (ODE).
+The rate reads off the interval of agreement: on lam in i R_+ the quantity of (iii),
+|Delta m_1|/|zeta| + |Delta m_2|/|zeta|^2, recovers b = 0.5, 1, 1.5 to 0.015.
+(Each Delta m_j alone oscillates there, since the two exponents omega zeta, omega^2 zeta have equal real parts; the fit
+window has 15 points, |zeta| in [12, 70].) D (ODE, the known second-order case, Gesztesy-Simon arXiv:math/9910089,
+Theorem 2.3). For -u'' + q u = z u on
 (-inf, 0], the same computation gives |m - m~| ~ e^{-2 Im(z^(1/2)) a} along three rays: fitted a to 1%.
 E (ODE). The cone of the proof: in the coordinates w = D V v (D = diag(1, zeta, zeta^2), V = (omega^{(i-1)(j-1)})),
 the Weyl line at 0 has |v_2 / v_1| + |v_3 / v_1| <= C |zeta|^-2: the product with |zeta|^2 stays bounded, on four rays.

@@ -1,15 +1,19 @@
-"""notes/halphen-modular.md: multipliers of Halphen's operator L = d^3 + (h - (n^2-1) wp) d - (n^2-1)/2 wp' and modular forms.
+"""notes/halphen-modular.md: multipliers of Halphen's operator L = d^3 + (h - (n^2-1) wp) d - (n^2-1)/2 wp' and modular
+forms.
 
-(A) Exact: both resonances of L psi = lam psi at x = 0 are free of logarithms for n = 2, for n = 5, for n = 4 if h^2 = 12 g_2 and
-    for n = 7 if h^2 = 2700 g_2/49 (the values of Unterkofler, 2001, (3.8)).
-(B) Exact: the ansatz psi = sum C_j phi^(j), phi = e^(cx) sigma(a-x)/(sigma(a) sigma(x)), c = zeta(a) + X, leaves two weighted
-    homogeneous equations of weights n-1 and n+1 in lam (weight 3) and X; the resultant W_n has weight and X-degree (n^2-1)/3.
-(C) Exact: values of W_4, W_5, W_7 at the cusp with X = -Z_{r,s}, 0 <= s < 1; for n = 5, 7 no zero (exact root counts on [0, 1]).
-(D) Exact: the product of W_5 over the points of order N = 2, 3 is a form in g_2, g_3 of weight 8 Psi(N) with 2 Psi(N)/3 zeros,
-    none at the cusp; for N = 2 the only zero is j = 432/169.
-(E) Numerical: the monodromy of L along 1 and tau, integrated directly for n = 4, 5, has the predicted common eigenvector.
-(F) Numerical, independent of (B): for n = 5 on the lattice with j = 432/169 both monodromies have a common eigenvector with multipliers
-    +-1 at the predicted energies +-lam, and on a neighbouring lattice at no energy nearby.
+(A) Exact: both resonances of L psi = lam psi at x = 0 are free of logarithms for n = 2, for n = 5,
+    for n = 4 if h^2 = 12 g_2 and for n = 7 if h^2 = 2700 g_2/49 (the values of Unterkofler, 2001, (3.8)).
+(B) Exact: the ansatz psi = sum C_j phi^(j), phi = e^(cx) sigma(a-x)/(sigma(a) sigma(x)), c = zeta(a) + X,
+    leaves two weighted homogeneous equations of weights n-1 and n+1 in lam (weight 3) and X;
+    the resultant W_n has weight and X-degree (n^2-1)/3.
+(C) Exact: values of W_4, W_5, W_7 at the cusp with X = -Z_{r,s}, 0 <= s < 1; for n = 5,
+7 no zero (exact root counts on [0, 1]).
+(D) Exact: the product of W_5 over the points of order N = 2, 3 is a form in g_2,
+    g_3 of weight 8 Psi(N) with 2 Psi(N)/3 zeros, none at the cusp; for N = 2 the only zero is j = 432/169.
+(E) Numerical: the monodromy of L along 1 and tau, integrated directly for n = 4, 5,
+has the predicted common eigenvector.
+(F) Numerical, independent of (B): for n = 5 on the lattice with j = 432/169 both monodromies have a common eigenvector
+    with multipliers +-1 at the predicted energies +-lam, and on a neighbouring lattice at no energy nearby.
 """
 import mpmath as m
 import numpy as np
@@ -68,7 +72,8 @@ def equations(n, shift=0):
 
     big = [sp.Integer(0)] * (n - 1)
     for q in range(n - 2, -1, -1):
-        big[q] = sp.expand((b[n - 2 - q] - sum(big[j] * coef(j, -q - 1) for j in range(q + 1, n - 1))) / coef(q, -q - 1))
+        big[q] = sp.expand((b[n - 2 - q]
+                            - sum(big[j] * coef(j, -q - 1) for j in range(q + 1, n - 1))) / coef(q, -q - 1))
     at = [sp.expand(sum(big[j] * coef(j, p) for j in range(n - 1))) for p in range(3)]
     return sp.expand(at[0] - b[n - 1]), sp.expand(at[2] - b[n + 1].subs(beta, at[1]))
 
@@ -95,7 +100,8 @@ def part_a():
     shifted = [sp.expand(z.subs(g2, h ** 2 / 12)) for z in local(4, h, 8, g3)[1]]
     shifted += [sp.expand(z.subs(g2, 49 * h ** 2 / 2700)) for z in local(7, h, 14, g3)[1]]
     ok = all(z == 0 for z in logs[2] + logs[5] + shifted) and logs[4][0] != 0 and sp.expand(logs[7][0].subs(g2, 0)) == 0
-    print("(A) no logarithms for n = 2, 5 and for n = 4 with h^2 = 12 g_2, n = 7 with h^2 = 2700 g_2/49:", ok, "; n = 7 obstruction", logs[7][0])
+    print("(A) no logarithms for n = 2, 5 and for n = 4 with h^2 = 12 g_2, n = 7 with h^2 = 2700 g_2/49:", ok,
+          "; n = 7 obstruction", logs[7][0])
     return ok
 
 
@@ -103,8 +109,10 @@ def part_c(w4, w5):
     trig = {X: -2 * PI * sp.I * (s - sp.Rational(1, 2)), P: -PI ** 2 / 3, Q: 0}
     five = sp.factor(sp.expand(w5.as_expr().subs(trig | {g2: 4 * PI ** 4 / 3})) / PI ** 8)
     c = sp.Symbol("c")
-    zero = sp.expand(w5.as_expr().subs({X: -PI * c, P: -PI ** 2 / 3 + PI ** 2 * (1 + c ** 2), Q: -2 * PI ** 3 * c * (1 + c ** 2), g2: 4 * PI ** 4 / 3}))
-    ok = sp.Poly(sp.numer(sp.together(five)), s).count_roots(0, 1) == 0 and zero == -sp.Rational(1792, 81) * PI ** 8 and five.subs(s, 0) == -sp.Rational(1792, 81)
+    zero = sp.expand(w5.as_expr().subs({X: -PI * c, P: -PI ** 2 / 3 + PI ** 2 * (1 + c ** 2),
+                                        Q: -2 * PI ** 3 * c * (1 + c ** 2), g2: 4 * PI ** 4 / 3}))
+    ok = sp.Poly(sp.numer(sp.together(five)), s).count_roots(0, 1) == 0 and zero == -sp.Rational(
+        1792, 81) * PI ** 8 and five.subs(s, 0) == -sp.Rational(1792, 81)
     print("(C) n = 5, value at the cusp / pi^8:", five)
     four = [sp.factor(sp.expand(w4.as_expr().subs(trig | {h: q * PI ** 2})) / PI ** 5) for q in (4, -4)]
     print("    n = 4, h = 4 pi^2 and -4 pi^2:", four)
@@ -114,7 +122,8 @@ def part_c(w4, w5):
     zero_sub = {X: -PI * c, P: -PI ** 2 / 3 + PI ** 2 * (1 + c ** 2), Q: -2 * PI ** 3 * c * (1 + c ** 2)}
     for sign in (1, -1):
         at = {h: sign * sp.Rational(60, 7) * PI ** 2}
-        inner, edge = (sp.expand(sp.resultant(*[sp.expand(e.subs(sub | at)) for e in e7], lam) / PI ** 16) for sub in (trig, zero_sub))
+        inner, edge = (sp.expand(sp.resultant(*[sp.expand(e.subs(sub | at)) for e in e7], lam) / PI ** 16)
+                       for sub in (trig, zero_sub))
         count = sp.Poly(sp.numer(sp.together(inner)), s).count_roots(0, 1)
         ok = ok and count == 0 and edge.is_number and edge != 0
         print(f"    n = 7, h = {60 * sign}/7 pi^2: zeros in [0, 1]: {count}; for s = 0 independent of r and nonzero: {edge.is_number and edge != 0}")
@@ -142,7 +151,8 @@ def part_d(w5):
         poly = sp.Poly(sp.expand(norm), g2, g3)
         good = {4 * a + 6 * b for a, b in poly.monoms()} == {weight}
         cusp = sp.simplify(poly.as_expr().subs({g2: 3, g3: 1}))          # discriminant g2^3 - 27 g3^2 = 0
-        t = sp.factor(sp.expand(poly.as_expr().subs(g3 ** 2, (g2 ** 3 - 1728 * g2 ** 3 / j) / 27))) if order == 2 else None
+        t = sp.factor(sp.expand(poly.as_expr().subs(g3 ** 2, (g2 ** 3 - 1728 * g2 ** 3 / j)
+                                                    / 27))) if order == 2 else None
         ok = ok and good and cusp != 0
         copies = 1 if order == 2 else 2
         print(f"(D) N = {order}: weight {copies * weight} = 8*{psi}, zeros {sp.Rational(copies * weight, 12)} = 2*{psi}/3, cusp value {'nonzero' if cusp != 0 else 0}")
@@ -170,7 +180,8 @@ def part_e(eqs):
 
     def dwp(u):
         u = reduce(u)
-        return -2 * np.pi ** 3 * np.cos(np.pi * u) / np.sin(np.pi * u) ** 3 + 16 * np.pi ** 3 * (ks ** 2 * lamb * np.sin(2 * np.pi * ks * u)).sum()
+        return -2 * np.pi ** 3 * np.cos(np.pi * u) / np.sin(np.pi * u) ** 3 + 16 * np.pi ** 3 * (
+            ks ** 2 * lamb * np.sin(2 * np.pi * ks * u)).sum()
 
     a = r + q * tau
     za = eta * a + np.pi / np.tan(np.pi * a) + 4 * np.pi * (lamb * np.sin(2 * np.pi * ks * a)).sum()
@@ -180,7 +191,8 @@ def part_e(eqs):
         vals = {P: wp(a), Q: dwp(a), g2: g2v, h: hv}
         poly = sp.Poly(w.as_expr().subs(vals), X)
         worst = 0.0
-        for root in np.array(m.polyroots([m.mpmathify(complex(z)) for z in poly.all_coeffs()], maxsteps=300, extraprec=100), complex)[:3]:
+        for root in np.array(m.polyroots([m.mpmathify(complex(z)) for z in poly.all_coeffs()], maxsteps=300,
+                                         extraprec=100), complex)[:3]:
             energy = complex(sp.solve(e1.subs(vals).subs(X, root), lam)[0])
             vecs = []
             for period, second in ((1, eta), (tau, tau * eta - 2j * np.pi)):
@@ -215,7 +227,8 @@ def part_f():
     def eisenstein(tau):
         nome = np.exp(2j * np.pi * tau)
         lamb = nome ** ks / (1 - nome ** ks)
-        return 4 * np.pi ** 4 / 3 * (1 + 240 * (ks ** 3 * lamb).sum()), 8 * np.pi ** 6 / 27 * (1 - 504 * (ks ** 5 * lamb).sum())
+        return 4 * np.pi ** 4 / 3 * (1 + 240 * (ks ** 3 * lamb).sum()), 8 * np.pi ** 6 / 27 * (
+            1 - 504 * (ks ** 5 * lamb).sum())
 
     def jay(tau):
         a, b = eisenstein(tau)
@@ -234,7 +247,8 @@ def part_f():
             nome, y = np.exp(2j * np.pi * tau), x - np.round(x.imag / tau.imag) * tau
             lamb = nome ** ks / (1 - nome ** ks)
             base = -np.pi ** 2 / 3 * (1 - 24 * (ks * lamb).sum()) + (np.pi / np.sin(np.pi * y)) ** 2
-            deriv = -2 * np.pi ** 3 * np.cos(np.pi * y) / np.sin(np.pi * y) ** 3 + 16 * np.pi ** 3 * (ks ** 2 * lamb * np.sin(2 * np.pi * ks * y)).sum()
+            deriv = -2 * np.pi ** 3 * np.cos(np.pi * y) / np.sin(np.pi * y) ** 3 + 16 * np.pi ** 3 * (
+                ks ** 2 * lamb * np.sin(2 * np.pi * ks * y)).sum()
             return base - 8 * np.pi ** 2 * (ks * lamb * np.cos(2 * np.pi * ks * y)).sum(), deriv
 
         assert abs(wp(point)[1] ** 2 - 4 * wp(point)[0] ** 3 + a * wp(point)[0] + b) < 1e-7 * abs(b)
@@ -245,7 +259,8 @@ def part_f():
                 y = y.reshape(3, 3)
                 return (period * np.array([y[1], y[2], energy * y[0] + 12 * d * y[0] + 24 * p * y[1]])).ravel()
 
-            mono = solve_ivp(rhs, (0, 1), np.eye(3, dtype=complex).ravel(), method="DOP853", rtol=1e-11, atol=1e-11).y[:, -1].reshape(3, 3)
+            mono = solve_ivp(rhs, (0, 1), np.eye(3, dtype=complex).ravel(), method="DOP853", rtol=1e-11,
+                             atol=1e-11).y[:, -1].reshape(3, 3)
             rows.append((mono - sign * np.eye(3)) / np.linalg.norm(mono))
         return np.linalg.svd(np.vstack(rows))[1][-1]
 
@@ -266,9 +281,11 @@ if __name__ == "__main__":
     e2, w2 = eliminate(2)[0], X
     e4, w4 = eliminate(4, h)
     e5, w5 = eliminate(5)
-    print("(B) weights n-1, n+1 and (n^2-1)/3 confirmed for n = 4, 5; n = 2 gives X = 0:", sp.expand(e2 / e2.coeff(X)) == X)
+    print("(B) weights n-1, n+1 and (n^2-1)/3 confirmed for n = 4, 5; n = 2 gives X = 0:",
+          sp.expand(e2 / e2.coeff(X)) == X)
     print("    W_4 =", sp.collect(w4.as_expr(), X))
     print("    W_5 =", sp.collect(w5.as_expr(), X))
-    good = [first, sp.expand(e2 / e2.coeff(X)) == X, part_c(w4, w5), part_d(w5), part_e({4: (e4, w4), 5: (e5, w5)}), part_f()]
+    good = [first, sp.expand(e2 / e2.coeff(X)) == X, part_c(w4, w5), part_d(w5), part_e({4: (e4, w4), 5: (e5, w5)}),
+            part_f()]
     print("ALL PASS" if all(good) else f"FAIL {good}")
     raise SystemExit(0 if all(good) else 1)

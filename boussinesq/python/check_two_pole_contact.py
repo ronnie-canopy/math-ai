@@ -1,12 +1,15 @@
-"""Every band of the two-pole pairs of Proposition II.4.6 has contact at most three (notes/two-pole-contact.md, issue 379).
+"""Every band of the two-pole pairs of Proposition II.4.6 has contact at most three (notes/two-pole-contact.md, issue
+379).
 
-Curve w^2 = -C(kappa - y^2), lambda = 4 y^3 - 6 kappa y + 2 w, k_y = (w - 2 y z)/w, z = kappa - y^2 - mu, mu = -2 zeta(1/2).
+Curve w^2 = -C(kappa - y^2), lambda = 4 y^3 - 6 kappa y + 2 w, k_y = (w - 2 y z)/w, z = kappa - y^2 - mu,
+mu = -2 zeta(1/2).
 A. Exact: velocity formula, lambda_kk = T/(w - 2 y z)^3 with T = Q + 8 y w R, norm T T' = F(y^2) of degree six in y^2.
-B. Exact, case (a): with kappa = e1 + H, y^2 = kappa - e3 + X, e2 - e3 = p, e1 - e2 = q, c = phi(e1) - eta all coefficients of F are > 0.
-   phi(e1) = (p^2 + 16 p q + 16 q^2)/(24 (p + 2 q)).
+B. Exact, case (a): with kappa = e1 + H, y^2 = kappa - e3 + X, e2 - e3 = p, e1 - e2 = q,
+   c = phi(e1) - eta all coefficients of F are > 0. phi(e1) = (p^2 + 16 p q + 16 q^2)/(24 (p + 2 q)).
 C. Exact: E/K < (4 - m)(4 - 3 m)/(8 (2 - m)) by the Riccati equation, equivalent to c < phi(e1).
 D. Exact, case (b): signs of the pole polynomial 4 A z^2 - 12 s z + r0 at the ends of the oval, and of the numerators.
-E. Fourier matrices of H for (a) and (b): bands against the curve, velocities, and the number and place of the inflections."""
+E. Fourier matrices of H for (a) and (b): bands against the curve, velocities,
+and the number and place of the inflections."""
 import mpmath as mp
 import numpy as np
 import sympy as sp
@@ -146,7 +149,8 @@ def fourier(case, size, kappa, s, q0, r):
         return np.linalg.eigvalsh(h)
     ks = np.linspace(-np.pi, np.pi, 801)+1e-3
     lam = np.array([bands(k) for k in ks])
-    fq, fr = sp.lambdify(y, q0.subs({K: kappa, G2: g2, G3: g3, c: cc})), sp.lambdify(y, r.subs({K: kappa, G2: g2, G3: g3, c: cc}))
+    fq, fr = sp.lambdify(y, q0.subs({K: kappa, G2: g2, G3: g3,
+                                     c: cc})), sp.lambdify(y, r.subs({K: kappa, G2: g2, G3: g3, c: cc}))
     comps = []
     if case == 'a':
         lo, hi = np.sqrt(kappa-e[0]), np.sqrt(kappa-e[1])
@@ -173,7 +177,8 @@ def fourier(case, size, kappa, s, q0, r):
         ok = np.where((abs(la) < 3000) & (abs(ww) > 1e-3) & (abs(vel) > 5))[0]
         ok = ok[::max(1, len(ok)//25)]
         for i in ok:
-            # every quasi-momentum of the grid with this energy, refined by bisection. One of them has the slope of the curve
+            # every quasi-momentum of the grid with this energy, refined by bisection.
+            # One of them has the slope of the curve
             count += 1
             j = np.argwhere((lam[1:]-la[i])*(lam[:-1]-la[i]) <= 0)
             best = np.inf

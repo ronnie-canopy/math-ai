@@ -38,13 +38,15 @@ w11, w12 = jet("w11", 0), jet("w12", 0)
 
 
 def sub(e: sp.Expr) -> sp.Expr:
-    rep = {s: (-3 * dx(w11, int(s.name[3:])) if s.name.startswith("q1") else -R(3, 2) * dx(w12, int(s.name[3:]))) for s in e.free_symbols}
+    rep = {s: (-3 * dx(w11, int(s.name[3:])) if s.name.startswith("q1") else -R(3, 2) * dx(w12, int(s.name[3:])))
+           for s in e.free_symbols}
     return sp.expand(e.subs(rep, simultaneous=True))
 
 
 q0 = jet("q0", 0)
 print("s1 =", sub(R(4, 3) * q0 * q1 + R(2, 3) * dx(q0, 2)))
-print("t2 =", sub(-R(2, 3) * q0**2 + R(4, 27) * q1**3 + R(1, 3) * q1 * dx(q1, 2) + R(1, 6) * dx(q1) ** 2 + R(1, 18) * dx(q1, 4)))
+print("t2 =", sub(-R(2, 3) * q0**2 + R(4, 27) * q1**3 + R(1, 3) * q1 * dx(q1, 2) + R(1, 6) * dx(q1) ** 2
+                  + R(1, 18) * dx(q1, 4)))
 print("wp15 =", sub(-(q0**2 / 9 + q1**3 / 27 + q1 * dx(q1, 2) / 27 - dx(q1) ** 2 / 36)))
 
 print("== smooth non-algebro-geometric potential: q1 = exp(-x^2) + cos(x)/2, q0 = sin(2x)/3 exp(-x^2/4), at x = 0.4")
@@ -58,7 +60,9 @@ f1 = sp.lambdify(xs, Q1)
 def direct(z: complex, x0: float) -> complex:
     roots = [np.exp(2j * np.pi * k / 3) * complex(z) ** (1 / 3) for k in range(3)]
     n = sum(r.real < 0 for r in roots)
-    rhs = lambda x, w: (np.array([[0, 1, 0], [0, 0, 1], [z - f0(x), -f1(x), 0]], complex) @ w.reshape(3, -1)).ravel()
+
+    def rhs(x, w):
+        return (np.array([[0, 1, 0], [0, 0, 1], [z - f0(x), -f1(x), 0]], complex) @ w.reshape(3, -1)).ravel()
     L = 45 / abs(z) ** (1 / 3)
     out = []
     for dim, sgn in ((n, 1), (3 - n, -1)):

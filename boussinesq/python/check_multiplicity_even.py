@@ -3,8 +3,9 @@ where G is the number of bounded gaps.
 
 A. Exhaustive search over chains of matchings of k + k sheets, orders 2, 4, 6 (exact).
 B. The gluing of the proof (one cyclic exchange in each band) for random functions, orders 2 to 14 (exact).
-C. Genus one, order four: H = L^2 + b A + c L with the commuting Lame pair L, A, A^2 = R(L): at most one gap and variation
-   at most 10, both attained; the unimodular Floquet multipliers of H are counted by the real points (numerical).
+C. Genus one, order four: H = L^2 + b A + c L with the commuting Lame pair L, A, A^2 = R(L):
+   at most one gap and variation at most 10, both attained;
+   the unimodular Floquet multipliers of H are counted by the real points (numerical).
 """
 import itertools
 import random
@@ -169,7 +170,8 @@ def part_c():
         ok &= var <= 10 and gaps <= 1
         best.setdefault((gaps, var), (b, c))
     tops = [max((v for v in best if v[0] == s), key=lambda t: t[1]) for s in (0, 1) if any(v[0] == s for v in best)]
-    report('C at most one gap and variation at most 10', ok and max(v[1] for v in best) == 10 and any(v[0] == 1 for v in best),
+    report('C at most one gap and variation at most 10',
+           ok and max(v[1] for v in best) == 10 and any(v[0] == 1 for v in best),
            f'(gaps, variation) found: {sorted(best)}')
     for t in tops:
         floquet(best[t], es, t)

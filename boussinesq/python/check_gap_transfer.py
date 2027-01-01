@@ -1,16 +1,19 @@
 """Adding ovals at fixed contact (#391, notes/gap-transfer.md).
 
 1. Genus zero to one. For E = w^3 + 3w and a slit of half-length delta at P = i sqrt 3, E(P) = 0, the new oval has
-   int dk = 2 pi a with a = Im P / log(4 Im P |E'(P)| / delta) up to a power of delta. Compared with the exact elliptic curve.
-2. Genus three with contact seven, from formulas that do not use the slit: E^2 = X = p'(u) - be p(u) - ga on an elliptic curve
-   (p, p' Weierstrass functions), dk = (p' + al p + b) du/E. X has three simple zeros u1 < u2 < u3 on the real circle. Real
-   periods: the integrals of dk over (0, u1) and (u2, u3) vanish. The velocity is v = X'/(2(p' + al p + b)), a function of u,
-   and contact seven at u3 means v' = v'' = 0 there.
-   The solution for u2 - u1 = 2 d L is found from many starts, for d from 1e-15 to 0.08, and tested: other critical points of v,
-   order of contact on the new oval, periods, and the limit v0/T^2 = 1.29504 of genus two (check_rhombic_contact.py).
+   int dk = 2 pi a with a = Im P / log(4 Im P |E'(P)| / delta) up to a power of delta.
+   Compared with the exact elliptic curve.
+2. Genus three with contact seven, from formulas that do not use the slit:
+   E^2 = X = p'(u) - be p(u) - ga on an elliptic curve
+   (p, p' Weierstrass functions), dk = (p' + al p + b) du/E. X has three simple zeros u1 < u2 < u3 on the real circle.
+   Real periods: the integrals of dk over (0, u1) and (u2, u3) vanish. The velocity is v = X'/(2(p' + al p + b)),
+   a function of u, and contact seven at u3 means v' = v'' = 0 there.
+   The solution for u2 - u1 = 2 d L is found from many starts, for d from 1e-15 to 0.08, and tested:
+   other critical points of v, order of contact on the new oval, periods,
+   and the limit v0/T^2 = 1.29504 of genus two (check_rhombic_contact.py).
 3. A value of d with equal periods of dk: a periodic operator with p = 0 and contact seven in genus three.
-4. Nondegeneracy in the flat model of check_even_genus_contact.py: the derivative of log(-T) in log l at the fixed direction has
-   no eigenvalue one, g = 2, 4, 6, 8.
+4. Nondegeneracy in the flat model of check_even_genus_contact.py:
+   the derivative of log(-T) in log l at the fixed direction has no eigenvalue one, g = 2, 4, 6, 8.
 Numerical. About 40 s on eight processes."""
 import sys
 from multiprocessing import Pool
@@ -174,8 +177,9 @@ def ratio(d):
 
 
 def genus_one(t):
-    """E = -c p'/2 and dk = c^(1/3) (p + e) du on a rectangular lattice, c such that the nonreal branch values are +-2i, as for
-    w^3 + 3w. The oval over w/2 has the branch values +-delta. The constant e makes the imaginary period zero, by Legendre's relation."""
+    """E = -c p'/2 and dk = c^(1/3) (p + e) du on a rectangular lattice, c such that the nonreal branch values are +-2i,
+    as for w^3 + 3w. The oval over w/2 has the branch values +-delta. The constant e makes the imaginary period zero,
+    by Legendre's relation."""
     x = np.sqrt(1 / 12)                                       # p'' = 0 at p = +-x, g2 = 1, g3 = t
     P, up, low = Weierstrass(1., t), t + x - 4 * x**3, x - 4 * x**3 - t
     c = 4 / np.sqrt(up)
@@ -205,7 +209,8 @@ def main():
     starts = [(.01, ph, m) for ph in np.linspace(.1, 6.2, 14) for m in np.linspace(.05, .45, 8)]
     dirs = [(2, 40), (4, 26), (6, 20), (8, 14)]
     with Pool(8) as po:
-        sol, scan = po.map_async(solve, [(d, 3.25, .21) for d in ds], chunksize=1), po.map_async(solve, starts, chunksize=4)
+        sol, scan = po.map_async(solve, [(d, 3.25, .21) for d in ds],
+                                 chunksize=1), po.map_async(solve, starts, chunksize=4)
         ells = []
         for g, n in dirs:                                     # flat model
             ell = np.ones(g)
@@ -213,11 +218,14 @@ def main():
                 ell = flux((alternating(g), ell, n))
                 ell *= g / ell.sum()
             ells.append(ell)
-        jobs = [(alternating(g), ell * np.exp(.02 * s * (np.arange(g) == j)), n) for (g, n), ell in zip(dirs, ells) for j in range(g) for s in (1, -1)]
+        jobs = [(alternating(g), ell * np.exp(.02 * s * (np.arange(g) == j)), n) for (g, n), ell in zip(dirs, ells)
+                for j in range(g) for s in (1, -1)]
         R = iter(po.map(flux, jobs, chunksize=1))
         sol, scan = sol.get(), [s for s in scan.get() if s is not None]
-        eig = [np.linalg.eigvals(np.array([(np.log(next(R)) - np.log(next(R))) / .04 for _ in range(g)])) for g, _ in dirs]
-    report('genus three: one solution from all starts that converge', len(scan) > 50 and np.ptp(np.array(scan), axis=0).max() < 1e-6,
+        eig = [np.linalg.eigvals(np.array([(np.log(next(R)) - np.log(next(R))) / .04 for _ in range(g)]))
+               for g, _ in dirs]
+    report('genus three: one solution from all starts that converge',
+           len(scan) > 50 and np.ptp(np.array(scan), axis=0).max() < 1e-6,
            f'{len(scan)} of {len(starts)}')
     lim = []
     for d, p in zip(ds, sol):
@@ -233,7 +241,8 @@ def main():
         # with E = k^3 + ..., C^3 = 1/16: v0/C divided by (C T)^2
         q = 16 * v[0] / abs(T)**2
         lim.append((d, a, q, c.oval() / abs(T)))
-        good = max(abs(v[1]), abs(v[2])) < 1e-6 * abs(v[3]) and abs(T.imag) < 1e-7 * abs(T) and np.all(main_arc * v[0] > 0) and change == 0
+        good = max(abs(v[1]), abs(v[2])) < 1e-6 * abs(v[3]) and abs(T.imag) < 1e-7 * abs(T) and np.all(
+            main_arc * v[0] > 0) and change == 0
         report(f'd = {d}: contact seven, only simple inflections elsewhere', good and v[0] > 0,
                f'v0/T^2 = {q:.6f}, periods {abs(T):.6f}, {2 * np.pi * a:.6f}, {change} zeros of v_u on the new oval')
     s, q = np.array([r[3] for r in lim[:4]]), np.array([r[2] for r in lim[:4]])

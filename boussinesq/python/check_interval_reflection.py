@@ -45,7 +45,7 @@ def count(n, kind):
         edges += [(j+i, j+slit[i]) for i in ID for j in (0, 3)]
         reached = {0}
         for _ in range(6):
-            reached |= {v for a, b in edges for u, v in ((a,b),(b,a)) if u in reached}
+            reached |= {v for a, b in edges for u, v in ((a, b), (b, a)) if u in reached}
         assert reached == {0, 4, 5}
         accepted.add(min(word, tuple(conj(SWAP, p) for p in word)))
     return len(accepted)

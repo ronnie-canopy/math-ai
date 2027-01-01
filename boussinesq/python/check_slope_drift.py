@@ -10,40 +10,41 @@ import sympy as sp
 
 def transfer():
     t = sp.Symbol("t", positive=True)
-    A = sp.diag(t,1/t)
-    B = sp.Matrix([[0,1],[-1,0]])
-    for k in range(1,6):
+    A = sp.diag(t, 1/t)
+    B = sp.Matrix([[0, 1], [-1, 0]])
+    for k in range(1, 6):
         assert B*B*A**k == -A**k
         assert B*A**k*B == -A**(-k)
 
 
 def records():
-    p = F(3,5)
+    p = F(3, 5)
     q = 1-p
     b = q/p
-    for d in range(1,6):
+    for d in range(1, 6):
         # Ruin from 0, lower endpoint -d and upper endpoint 1.
-        f = {i:(b**i-b)/(b**(-d)-b) for i in range(-d,2)}
+        f = {i: (b**i-b)/(b**(-d)-b) for i in range(-d, 2)}
         assert f[-d] == 1 and f[1] == 0
-        assert all(f[i] == p*f[i+1]+q*f[i-1] for i in range(-d+1,1))
+        assert all(f[i] == p*f[i+1]+q*f[i-1] for i in range(-d+1, 1))
         u = f[0]
         assert (1-b)*b**d <= u <= b**d
-        for bits in product((0,1),repeat=10):
-            chosen = [i for i,v in enumerate(bits) if v and i>=d and not any(bits[i-d:i])]
-            assert all(j-i>d for i,j in pairwise(chosen))
+        for bits in product((0, 1), repeat=10):
+            chosen = [i for i, v in enumerate(bits) if v and i >= d and not any(bits[i-d:i])]
+            assert all(j-i > d for i, j in pairwise(chosen))
         # Exact expected occupation on the full line solves Green recursion.
+
         def occupation(i, b=b):
-            return b**max(-i,0)/(p-q)
-        for i in range(-5,6):
-            assert occupation(i) == int(i==0)+p*occupation(i-1)+q*occupation(i+1)
+            return b**max(-i, 0)/(p-q)
+        for i in range(-5, 6):
+            assert occupation(i) == int(i == 0)+p*occupation(i-1)+q*occupation(i+1)
 
 
 def truncation():
     # dyadic multiplier with alpha below, at and above one.
-    for b in (F(3,4), F(1,2), F(1,3), F(1,4), F(1,8)):
-        for d in range(1,30):
-            h = F(1,2**d)
-            value = h*h*F(4,3)+sum(b**j*(h*2**j)**2 for j in range(1,d))+b**d/(1-b)
+    for b in (F(3, 4), F(1, 2), F(1, 3), F(1, 4), F(1, 8)):
+        for d in range(1, 30):
+            h = F(1, 2**d)
+            value = h*h*F(4, 3)+sum(b**j*(h*2**j)**2 for j in range(1, d))+b**d/(1-b)
             assert b**d <= value <= 10*(h+b**d)
 
 

@@ -70,8 +70,8 @@ def returns():
     w = x**(-.5)
     signal = np.fft.fft(w*np.exp(29j*x*x))/size
     for t in (2, 4, 8, 16, 32):
-        low = np.mean(w**2*(w<=t))
-        high = np.mean(w*(w>t))
+        low = np.mean(w**2*(w <= t))
+        high = np.mean(w*(w > t))
         assert abs(low-2*log(t)) < .002
         assert high <= 2/t
         for shift in (-55, 0, 100):
@@ -89,7 +89,7 @@ def visits():
                 for j in range(n):
                     x = abs(Q(i, m)-Q(j, n))
                     overlap += max(0, min(2*b, a+b-min(x, 1-x)))
-            assert abs(overlap-4*a*b*m*n) <= 4*gcd(m,n)*b
+            assert abs(overlap-4*a*b*m*n) <= 4*gcd(m, n)*b
     # Numerator gcd differs from gcd with the denominator.
     assert gcd(6, 9) == 3 and gcd(6, 9, 11) == 1
 

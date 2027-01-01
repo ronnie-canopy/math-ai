@@ -90,7 +90,8 @@ if __name__ == '__main__':
         print(f'A. lambda = {e}: identity {defect:.1e}, trace formula {err:.1e} relative, |D\'/D| = {size:.3f}')
         assert defect < 1e-7 and err < 1e-5
     err = pmap(expansion, [4., 8., 16.])
-    print('B. errors of log D at |zeta| = 4, 8, 16:', *(f'{v:.1e}' for v in err), ' ratios', err[0]/err[1], err[1]/err[2])
+    print('B. errors of log D at |zeta| = 4, 8, 16:', *(f'{v:.1e}' for v in err), ' ratios', err[0]/err[1],
+          err[1]/err[2])
     assert err[1] < err[0]/60
     radii = 2.**np.arange(-9, 6.25, .25)
     for kind, m in ((0, 0), (1, 2)):

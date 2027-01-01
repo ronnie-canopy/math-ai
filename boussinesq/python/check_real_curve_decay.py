@@ -63,6 +63,7 @@ def equal_velocities():
         assert abs(p.deriv()(centre)-1) < 1e-13
         assert all(abs(p.deriv(j)(centre)) < 1e-12 for j in (2, 3, 4))
         assert abs(p.deriv(5)(centre)/120-16/5) < 1e-12
+
     def factor(s):
         return 1+1j*np.exp(-1j*s*np.pi/2)
     assert abs(factor(-1)) < 1e-14 and abs(factor(1)-2) < 1e-14
@@ -79,8 +80,10 @@ def real_divisor():
     # sn(sqrt(2)x,1/2) has initial derivative sqrt(2) and flux -2.
     def jacobi(x):
         return ellipj(np.sqrt(2)*x, .5)[:3]
+
     def q(x):
         return 3*(1-jacobi(x)[0]**2)
+
     def dq(x):
         return -6*np.sqrt(2)*np.prod(jacobi(x))
     pot = q, dq, lambda x: 0., lambda x: 0.
@@ -101,6 +104,7 @@ def cubic_involution():
     x = sp.Symbol('x', real=True)
     w, p, q, dq = sp.symbols('w p q dq', real=True)
     f = sp.Function('f', real=True)(x)
+
     def conjugated(w, p):
         def shift(y):
             return sp.diff(y, x) + sp.I*w*y

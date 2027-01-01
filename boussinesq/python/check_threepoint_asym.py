@@ -1,9 +1,11 @@
-"""Check of Theorem II.5.3 and Proposition II.5.4: large three-point eigenvalues, simplicity, product formulas, small coefficients.
+"""Check of Theorem II.5.3 and Proposition II.5.4: large three-point eigenvalues, simplicity, product formulas,
+small coefficients.
 
 For smooth 1-periodic q_1, p let D(lam, x) = m_12 (M^2)_13 - m_13 (M^2)_12 be the characteristic function of the
 three-point problem u(x) = u(x+1) = u(x+2) = 0 (Lemma II.5.1). With nu = 2 pi / sqrt 3, N = nu n, the theorem says:
 for |n| >= n_0 there is exactly one zero mu_n(x) of D(., x) near i N^3, it is simple, and
-    mu_n = i zeta_n^3 + O(n^-K) for every K,  where  zeta - sum_{j = 1 mod 3} B_j zeta^-j + sum_{j = 2 mod 3} B_j zeta^-j = N,
+    mu_n = i zeta_n^3 + O(n^-K) for every K,  where  zeta - sum_{j = 1 mod 3} B_j zeta^-j + sum_{j = 2 mod 3} B_j
+    zeta^-j = N,
 B_j = <b_j> the averages over a period of the coefficients of the Riccati series chi = zeta + sum b_j zeta^-j of
 Theorem II.5.2. So mu_n(x) - mu_n(y) = O(n^-K): the expansion does not depend on x. Explicitly
     mu_n = i N^3 - i <q_1> N - <p> + (<q_1 p> - <q_1><p>)/(3 N^2)
@@ -12,9 +14,10 @@ with no term in N^-1. The two zeros of the discriminant E_M near i N^3 are withi
     D(lam, x) = lim_m prod_{|mu_j| < R_m} (mu_j - lam) / prod_{n=1}^m N^6,   D_0(lam) = prod_{n >= 1} (1 + lam^2 / N^6),
     E_M(lam) = 27 lim_m prod_{|eps_l| < R_m} (eps_l - lam) / prod_{n=1}^m N^12   (part (v)).
 
-A. Exact (sympy): b_1, ..., b_5 from the Riccati recursion; b_4 + i p q_1/9 and b_5 - (p^2/9 + q_1^3/81 - q_1'^2/108) are
-   x-derivatives of explicit differential polynomials (so B_4, B_5 are as stated); the inversion of the equation for zeta
-   gives the coefficients of z_n = -i mu_n to N^-4, and the coefficient of N^-1 is identically zero.
+A. Exact (sympy): b_1, ..., b_5 from the Riccati recursion;
+   b_4 + i p q_1/9 and b_5 - (p^2/9 + q_1^3/81 - q_1'^2/108) are x-derivatives of explicit differential polynomials (so
+   B_4, B_5 are as stated); the inversion of the equation for zeta gives the coefficients of z_n = -i mu_n to N^-4, and
+   the coefficient of N^-1 is identically zero.
 B. Constant coefficients, 50 digits (mpmath): there the eigenvalues solve k_a - k_b = 2 pi i n exactly for two roots of
    k^3 + c k + q_0 = z; the series to N^-4 against these roots for n = 10, 40, -40, 160 (error times N^5 bounded). The
    coefficient of 1/N is zero; the term 4 p_0^2/(3 nu n) of (1.13) of Badanin and Korotyaev (arXiv:1903.07411,
@@ -29,22 +32,25 @@ C. Numerical, three examples (two with q_0 = i p, p real, as in Theorem II.5.2, 
    R_{|n|} (two zeros per annulus, so these are all of them by Theorem II.5.2(ii)); the error of the explicit series
    (to N^-4) and of i zeta_n^3 from B_1, ..., B_12 (computed on a grid by the recursion and FFT derivatives); the
    x-independence |mu_n(x) - mu_n(y)|; at lam = mu_n the two multipliers of equal size nearly coincide.
-E. The zeros of E_M (x-independent): in each U_n, 0 < |n| <= 14, from the contour moments (on |zeta - t_n| = 1/2, spectral
-   derivative) of h = (r_2 - r_3)^2/(r_2 r_3) for the two multipliers of equal size; r_2 + r_3 = tr A - 1/tau and
-   r_2 r_3 = tau, with A = M^-1 (n > 0) or M (n < 0) and tau the dominant eigenvalue of the other, which is stable at large
+E. The zeros of E_M (x-independent): in each U_n, 0 < |n| <= 14,
+   from the contour moments (on |zeta - t_n| = 1/2, spectral derivative) of h = (r_2 - r_3)^2/(r_2 r_3) for the two
+   multipliers of equal size; r_2 + r_3 = tr A - 1/tau and r_2 r_3 = tau,
+   with A = M^-1 (n > 0) or M (n < 0) and tau the dominant eigenvalue of the other, which is stable at large
    |lam|. Two zeros per U_n; their mean against mu_n; their splitting is below the noise floor (about 1e-6 in zeta, the
-   square root of the error of h). The six zeros in |lam| < R_1 from the moments of log(E_M/E_0) and Newton's method (the
-   four near +-i t_1^3 against the pairs from h). Then E_M = 27 lim prod (eps - lam)/prod t_n^12 at five lam, and
+   square root of the error of h). The six zeros in |lam| < R_1 from the moments of log(E_M/E_0) and Newton's method
+   (the four near +-i t_1^3 against the pairs from h). Then E_M = 27 lim prod (eps - lam)/prod t_n^12 at five lam, and
    E_0 = 27 lam^2 D_0^2.
 D. The product formula at five lam with |lam| <= 60, where D from the monodromy over [x, x+2] is accurate: the
    product over |n| <= 14 of the computed mu_n, then the series for 14 < |n| <= 2e5, then the remainder
    -2 <q_1> / (nu^2 2e5) of the logarithm.
-F. Proposition II.5.4 (q_1 = h Q, p = h P, first order in h). Exact (sympy): the first-order expansion of the three-point
-   determinant in the free eigenbasis, rho (rho - rho_1)^2 (D23 + D33 - D22 - D32), and the third column 1/(3 k_j^2) of
-   U^-1. Numerical: Q = cos 6 pi x + 3/10, P = (5/2) sin(6 pi x + 1) + 2/5 (an ellipse, not a segment), n = +-3, eight x,
-   h = 0.2 and 0.05: mu_n(x) against (i) and the zeros of E_M against (ii); the errors fall by about 16 (order h^2).
-   Fixed coefficients and large n (outside the proposition): q_1 with Fourier coefficients 2^-|k| (k != 0), p = 0,
-   n = 2..9: the distance of the two zeros of E_M near mu_n divided by (2/sqrt 3) t_n |q_1^(n)| tends to 1, and divided by
+F. Proposition II.5.4 (q_1 = h Q, p = h P, first order in h). Exact (sympy):
+   the first-order expansion of the three-point determinant in the free eigenbasis,
+   rho (rho - rho_1)^2 (D23 + D33 - D22 - D32), and the third column 1/(3 k_j^2) of
+   U^-1. Numerical: Q = cos 6 pi x + 3/10, P = (5/2) sin(6 pi x + 1) + 2/5 (an ellipse, not a segment), n = +-3,
+   eight x, h = 0.2 and 0.05: mu_n(x) against (i) and the zeros of E_M against (ii);
+   the errors fall by about 16 (order h^2). Fixed coefficients and large n (outside the proposition):
+   q_1 with Fourier coefficients 2^-|k| (k != 0), p = 0, n = 2..9:
+   the distance of the two zeros of E_M near mu_n divided by (2/sqrt 3) t_n |q_1^(n)| tends to 1, and divided by
    the distance from (1.15) of Badanin and Korotyaev (arXiv:1112.4973v1) it tends to 1/sqrt 3: their statement has lost
    the factor 1/sqrt 3 that the last lines of their proof of Theorem 1.1(iii) contain.
 
@@ -65,9 +71,12 @@ TWO_PI = 2 * math.pi
 NU = TWO_PI / math.sqrt(3)
 EXAMPLES = {  # (q_1, p); q_0 = i p
     1: (2 * sp.cos(2 * sp.pi * X), sp.Rational(3, 2) * sp.sin(2 * sp.pi * X) + sp.Rational(7, 10)),
-    2: (3 + 4 * sp.cos(2 * sp.pi * X) + sp.sin(4 * sp.pi * X), 2 * sp.cos(2 * sp.pi * X) - sp.sin(4 * sp.pi * X) + sp.Rational(1, 2)),
-    3: (2 + 2 * sp.cos(2 * sp.pi * X),  # q_0 = 0.6 sin + 0.4 cos 4 pi x + 0.3, real (Badanin-Korotyaev: p = 1 + cos, q = q_0)
-        -sp.I * (sp.Rational(3, 5) * sp.sin(2 * sp.pi * X) + sp.Rational(2, 5) * sp.cos(4 * sp.pi * X) + sp.Rational(3, 10))),
+    2: (3 + 4 * sp.cos(2 * sp.pi * X) + sp.sin(4 * sp.pi * X),
+        2 * sp.cos(2 * sp.pi * X) - sp.sin(4 * sp.pi * X) + sp.Rational(1, 2)),
+    # q_0 = 0.6 sin + 0.4 cos 4 pi x + 0.3, real (Badanin-Korotyaev: p = 1 + cos, q = q_0)
+    3: (2 + 2 * sp.cos(2 * sp.pi * X),
+        -sp.I * (sp.Rational(3, 5) * sp.sin(2 * sp.pi * X) + sp.Rational(2, 5) * sp.cos(4 * sp.pi * X)
+                 + sp.Rational(3, 10))),
 }
 CONFIGS = ((1, 0.3), (1, 0.71), (2, 0.15), (2, 0.55), (3, 0.2), (3, 0.6))
 NS = [s * k for k in range(1, 15) for s in (1, -1)]
@@ -87,7 +96,8 @@ def riccati_b(top: int) -> dict[int, sp.Expr]:
     b: dict[int, sp.Expr] = {}
     for k in range(1, top + 1):
         chi = 1 / t + sum(v * t**j for j, v in b.items()) + u * t**k
-        res = sp.diff(chi, X, 2) + 3 * chi * sp.diff(chi, X) + chi**3 + q * chi + sp.diff(q, X) / 2 + sp.I * p - 1 / t**3
+        res = sp.diff(chi, X, 2) + 3 * chi * sp.diff(chi, X) + chi**3 + q * chi + sp.diff(
+            q, X) / 2 + sp.I * p - 1 / t**3
         c = sp.expand(sp.series(sp.expand(res), t, 0, k - 1).removeO().coeff(t, k - 2))
         b[k] = sp.expand(sp.solve(c, u)[0])
     return b
@@ -174,7 +184,8 @@ def part_b() -> None:
         zeta = complex(-1j * lam) ** (1 / 3)
         om = [np.exp(2j * math.pi * k / 3) for k in range(3)]
         e = [np.exp(o * zeta) for o in om]
-        vd = (e[1] - e[0]) * (e[2] - e[0]) * (e[2] - e[1]) / (zeta**3 * (om[1] - om[0]) * (om[2] - om[0]) * (om[2] - om[1]))
+        vd = (e[1] - e[0]) * (e[2] - e[0]) * (e[2] - e[1]) / (zeta**3 * (om[1] - om[0]) * (om[2] - om[0])
+                                                              * (om[2] - om[1]))
         nn = NU * np.arange(1, 200001)
         prod = np.exp(np.sum(np.log1p(lam**2 / nn**6)))
         assert abs(vd / prod - 1) < 1e-12, (lam, vd, prod)
@@ -186,12 +197,14 @@ def part_b() -> None:
 def funs(ex: int):
     if ex not in _FUN:
         q1, p = EXAMPLES[ex]
-        _FUN[ex] = (sp.lambdify(X, q1, "math"), sp.lambdify(X, sp.diff(q1, X), "math"), sp.lambdify(X, sp.I * p, "cmath"))
+        _FUN[ex] = (sp.lambdify(X, q1, "math"), sp.lambdify(X, sp.diff(q1, X), "math"),
+                    sp.lambdify(X, sp.I * p, "cmath"))
     return _FUN[ex]
 
 
 def averages(ex: int, kmax: int = 12, m: int = 256) -> dict[int, complex]:
-    """B_j = <b_j>, j <= kmax, by the Riccati recursion on a grid with FFT derivatives (the examples are trig polynomials)."""
+    """B_j = <b_j>, j <= kmax, by the Riccati recursion on a grid with FFT derivatives (the examples are trig
+    polynomials)."""
     q1, p = EXAMPLES[ex]
     xs = np.arange(m) / m
     q = np.array([complex(sp.N(q1.subs(X, v))) for v in xs])
@@ -220,7 +233,8 @@ def averages(ex: int, kmax: int = 12, m: int = 256) -> dict[int, complex]:
         for i, u in s.items():
             for j, v in s.items():
                 ssd[i + j] = ssd.get(i + j, 0) + u * d(v)
-        rhs = (d(d(b[k - 2])) + 3 * d(b[k - 1]) + 3 * coef(ssd, k - 2) + 3 * coef(s2, k - 1) + coef(s3, k - 2) + q * b[k - 2]
+        rhs = (d(d(b[k - 2])) + 3 * d(b[k - 1]) + 3 * coef(ssd, k - 2) + 3 * coef(s2, k - 1) + coef(s3, k - 2)
+               + q * b[k - 2]
                + (q if k == 1 else 0) + (q0 if k == 2 else 0))
         b[k] = -rhs / 3
     return {k: complex(np.mean(b[k])) for k in range(1, kmax + 1)}
@@ -279,7 +293,8 @@ def transfer(lam: complex, x0: float, x1: float, ex: int) -> np.ndarray:
         m = y.reshape(3, 3)
         return np.vstack([m[1], m[2], (z - 0.5 * fq1x(s) - fq0(s)) * m[0] - fq1(s) * m[1]]).ravel()
 
-    return solve_ivp(rhs, (x0, x1), np.eye(3, dtype=complex).ravel(), method="DOP853", rtol=1e-13, atol=1e-16).y[:, -1].reshape(3, 3)
+    return solve_ivp(rhs, (x0, x1), np.eye(3, dtype=complex).ravel(), method="DOP853", rtol=1e-13,
+                     atol=1e-16).y[:, -1].reshape(3, 3)
 
 
 def job(item) -> np.ndarray:
@@ -330,7 +345,8 @@ def part_c(bbs: dict[int, dict[int, complex]]) -> dict:
             print(f"      {ex}  {x:<5} {n:>3}:   {e1:10.3e}              {e2:10.3e}                    {e3:10.3e}           {e4:9.2e}")
             if n == 14:
                 nn = NU * n
-                assert e1 * nn**5 < 500 and e2 / nn**3 < 2e-13 and e3 / nn**3 < 1e-12 and e4 < 1e-10, (ex, x, e1, e2, e3, e4)
+                assert e1 * nn**5 < 500 and e2 / nn**3 < 2e-13 and e3 / nn**3 < 1e-12 and e4 < 1e-10, (
+                    ex, x, e1, e2, e3, e4)
     return mus
 
 
@@ -349,7 +365,8 @@ def part_d(mus: dict, bbs: dict) -> None:
         nmax, ntail = 14, 200000
         ns = np.arange(nmax + 1, ntail + 1)
         for lam in (7.0, 25j, -30 + 10j, 55 - 3j, -12 - 40j):
-            lg = sum(np.log((mus[(ex, x, n)] - lam) * (mus[(ex, x, -n)] - lam) / (NU * n) ** 6) for n in range(1, nmax + 1))
+            lg = sum(np.log((mus[(ex, x, n)] - lam) * (mus[(ex, x, -n)] - lam) / (NU * n) ** 6)
+                     for n in range(1, nmax + 1))
             mp_ = np.array([mu_series(int(n), bb) for n in ns[:2000]])
             mm_ = np.array([mu_series(-int(n), bb) for n in ns[:2000]])
             lg += np.sum(np.log((mp_ - lam) * (mm_ - lam) / (NU * ns[:2000]) ** 6))
@@ -395,7 +412,8 @@ def job_h(item) -> np.ndarray:
 
 
 def pair_moments(hv: np.ndarray, n: int) -> tuple[int, list[complex]]:
-    """Winding of h on the circle and the power sums sum zeta_k^p, p = 1..6, of its zeros inside (spectral derivative)."""
+    """Winding of h on the circle and the power sums sum zeta_k^p, p = 1..6,
+    of its zeros inside (spectral derivative)."""
     th = 2 * math.pi * np.arange(KE) / KE
     ang = np.unwrap(np.angle(hv))
     wind = round((ang[-1] - ang[0] + (np.angle(hv[0]) - ang[-1] + math.pi) % (2 * math.pi) - math.pi) / (2 * math.pi))
@@ -447,7 +465,8 @@ def free_d(lam: complex) -> complex:
     zeta = (-1j * lam) ** (1 / 3)
     om = [np.exp(2j * math.pi * k / 3) for k in range(3)]
     rho = [np.exp(zeta * o) for o in om]
-    return ((rho[1] - rho[0]) * (rho[2] - rho[0]) * (rho[2] - rho[1])) / (zeta**3 * (om[1] - om[0]) * (om[2] - om[0]) * (om[2] - om[1]))
+    return ((rho[1] - rho[0]) * (rho[2] - rho[0]) * (rho[2] - rho[1])) / (zeta**3 * (om[1] - om[0]) * (om[2] - om[0])
+                                                                          * (om[2] - om[1]))
 
 
 def part_e(mus: dict, bbs: dict) -> None:
@@ -512,7 +531,8 @@ def part_e(mus: dict, bbs: dict) -> None:
             lg += 2 * np.sum(np.log(up * dn / nn**6))
             lg += 4 * 3 * bb[1] / (NU**2 * ntail)
             worst = max(worst, abs(np.exp(lg) / e_direct(lam, ex) - 1))
-    free = max(abs(27 * lam**2 * free_d(lam) ** 2 / (27 * lam**2 * np.prod([(1 + lam**2 / (NU * k) ** 6) ** 2 for k in range(1, 200001)])) - 1)
+    free = max(abs(27 * lam**2 * free_d(lam) ** 2
+                   / (27 * lam**2 * np.prod([(1 + lam**2 / (NU * k) ** 6) ** 2 for k in range(1, 200001)])) - 1)
                for lam in (7.0, 25j, -30 + 10j))
     print(f"      E_M(lam) = 27 lim prod_(|eps| < R_m) (eps - lam) / prod t_n^12 at five lam, three examples: max relative"
           f" difference {worst:.2e}; free: E_0 = 27 lam^2 D_0^2 = 27 lam^2 prod (1 + lam^2/t_n^6)^2 to {free:.0e}")
@@ -581,7 +601,8 @@ def job_fh(item) -> np.ndarray:
 
 
 SMALL = (sp.cos(6 * sp.pi * X) + sp.Rational(3, 10), sp.Rational(5, 2) * sp.sin(6 * sp.pi * X + 1) + sp.Rational(2, 5))
-POISSON = (2 * (sp.cos(2 * sp.pi * X) / 2 - sp.Rational(1, 4)) / (sp.Rational(5, 4) - sp.cos(2 * sp.pi * X)), sp.Integer(0))
+POISSON = (2 * (sp.cos(2 * sp.pi * X) / 2 - sp.Rational(1, 4)) / (sp.Rational(5, 4) - sp.cos(2 * sp.pi * X)),
+           sp.Integer(0))
 
 
 def pair_zeros(hv: np.ndarray, n: int) -> list[complex]:

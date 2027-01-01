@@ -1,7 +1,7 @@
 """Proposition XII.7.3: growth of the coefficients C_j of the zero-energy expansion for S = -d^2 - Q >= delta > 0.
 
-A. Q = -1, m = 2, exactly: C_j from the power series of the inverse of E = xi^3 + 4 xi, and the first ones by composition
-   of the kernel (eq:gapkernel); C_j^(1/j) -> 3 sqrt(3)/16.
+A. Q = -1, m = 2, exactly: C_j from the power series of the inverse of E = xi^3 + 4 xi,
+   and the first ones by composition of the kernel (eq:gapkernel); C_j^(1/j) -> 3 sqrt(3)/16.
 B. Periodic Q, m = 2 and 4, the kernel on a grid: C_{j+1}/C_j and the same ratio at one point converge to one number.
 """
 from math import factorial as f

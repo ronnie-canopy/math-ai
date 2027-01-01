@@ -2,8 +2,8 @@
 
 A. The constants of the proof, with rational upper bounds: energy cutoff, local bound for u_x, oscillation, final sum.
 B. The energy cutoff m = |q_1|_1/(2 kappa) + |p|_1/kappa^2 >= pi/2 at an eigenvalue, kappa = |E|^(1/3), and the size of
-   the ratio sqrt|E| / Lambda^(3/2), on explicit eigenfunctions exp(int(s + i t)) of many shapes, with the search for the
-   largest ratios. The equation is checked for the shapes by a residual.
+   the ratio sqrt|E| / Lambda^(3/2), on explicit eigenfunctions exp(int(s + i t)) of many shapes,
+   with the search for the largest ratios. The equation is checked for the shapes by a residual.
 C. The local bound for u_x on solutions of the equation on an interval of length h with int(|q_1| + |p|) = 1/(8h), where
    q_1 is concentrated on short intervals (no bound on its height).
 """
@@ -105,8 +105,10 @@ def residual(par):
 def part_b():
     rng = np.random.default_rng(3)
     ratio, margin, res, mixed = [], np.inf, 0.0, 0.0
-    pars = [np.concatenate([rng.uniform(0.2, 2.5, 1), rng.normal(0, 0.6, 1), rng.uniform(0.2, 2.5, 1), rng.normal(0, 0.6, 1),
-                            rng.uniform(0.2, 2.5, 1), rng.normal(0, 0.6, 1), rng.uniform(0.2, 2.5, 1), rng.normal(0, 2, 1)])
+    pars = [np.concatenate([rng.uniform(0.2, 2.5, 1), rng.normal(0, 0.6, 1), rng.uniform(0.2, 2.5, 1),
+                            rng.normal(0, 0.6, 1),
+                            rng.uniform(0.2, 2.5, 1), rng.normal(0, 0.6, 1), rng.uniform(0.2, 2.5, 1),
+                            rng.normal(0, 2, 1)])
             for _ in range(1500)]
     for i, par in enumerate(pars):
         a, b = norms(par)

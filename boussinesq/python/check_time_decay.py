@@ -120,7 +120,8 @@ def main():
             whole = variation(parts)
             inner = (abs(k) > 2 * lo) & (abs(k) < top / 2)
             short = variation([p[inner] for p in parts])
-            tail = abs(k[-1]) * max(abs(parts[0][-1] - 1).max(), abs(s[-1] - 1), abs(left[-1]).max(), abs(right[-1]).max())
+            tail = abs(k[-1]) * max(abs(parts[0][-1] - 1).max(), abs(s[-1] - 1), abs(left[-1]).max(),
+                                    abs(right[-1]).max())
             print(f"{name} k{'+' if sign > 0 else '-'}: variation {np.round(whole, 3)}, without the end octaves {np.round(short, 3)},",
                   f"k * deviation at the top: {tail:.3f}, sup |phi(., k)| at small k: {abs(phi[0]).max():.4f}")
             assert (whole < short + 0.5).all()

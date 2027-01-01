@@ -34,7 +34,7 @@ def normal_form():
     H = x**3+sextic.nth(4)*x/2+sextic.nth(3)/2
     assert (sextic-sp.Poly(H**2, x)).degree() == 2
     zero(scale**3*H.subs(x, x/scale)-x**3-scale**2*sextic.nth(4)*x/2
-         -scale**3*sextic.nth(3)/2)
+         - scale**3*sextic.nth(3)/2)
 
 
 def reduction():

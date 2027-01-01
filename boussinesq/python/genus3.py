@@ -5,8 +5,8 @@ The divisor D = {(z_i, y_i)}, i = 1, 2, 3, has one point on each finite oval and
 
     sum_i phi_k(P_i) dz_i / F_y(P_i) = -delta_{k1} dx - delta_{k2} dt,   phi = (y, z, 1).
 
-wp_{11}, wp_{12}, wp_{15} solve wp_{11} y_i + wp_{12} z_i + wp_{15} = z_i^2, and q1 = -3 wp_{11} + s2, q0 = -(3/2) wp_{12}.
-With t = t_2 these satisfy q1_t = 2 q0' and q0_t = -(1/6) q1''' - (2/3) q1 q1'.
+wp_{11}, wp_{12}, wp_{15} solve wp_{11} y_i + wp_{12} z_i + wp_{15} = z_i^2, and q1 = -3 wp_{11} + s2,
+q0 = -(3/2) wp_{12}. With t = t_2 these satisfy q1_t = 2 q0' and q0_t = -(1/6) q1''' - (2/3) q1 q1'.
 """
 
 import numpy as np

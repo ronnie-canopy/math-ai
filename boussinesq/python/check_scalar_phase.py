@@ -63,7 +63,8 @@ def main():
             sol = solve_ivp(rhs, (0, .5), T.ravel(), method="DOP853", rtol=2e-13, atol=2e-14)
             assert sol.success
             T = sol.y[:, -1].reshape(3, 3)
-            A += quad(lambda t, s=s, beta=beta, k=k, theta=theta, slope=slope: np.exp(-s-t)*(1-np.exp(-beta-k*t)*np.cos(3*(theta+slope*t))), 0, .5)[0]
+            A += quad(lambda t, s=s, beta=beta, k=k, theta=theta, slope=slope: np.exp(-s-t)
+                      * (1-np.exp(-beta-k*t)*np.cos(3*(theta+slope*t))), 0, .5)[0]
             length += 2*np.expm1((1-k)/2)/(b0*(1-k))
             predicted += quad(lambda t, s=s, beta=beta, k=k: 2*np.exp(s+t-beta-k*t), 0, .5)[0]
             beta += k/2

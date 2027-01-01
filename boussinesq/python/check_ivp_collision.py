@@ -38,6 +38,7 @@ def evaluate(a, b, c):
     n = len(a)
     zero, one = const(0, n), const(1, n)
     # In Q[[x]][Z]/(Z^2-aZ+b) represent a function as (constant, linear).
+
     def reduce_pair(coeff):
         lo, hi = zero, zero
         for value in reversed(coeff):

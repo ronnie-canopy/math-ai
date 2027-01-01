@@ -23,9 +23,9 @@ def closed_form():
 
 def paths():
     # a=2/3, b=1/2, k=2. Conditional variances 8 and 9.
-    P = [[F(2,3), F(1,3)], [F(1,2), F(1,2)]]
-    pi = [F(3,5), F(2,5)]
-    c = [F(9,2), F(-3,2)]
+    P = [[F(2, 3), F(1, 3)], [F(1, 2), F(1, 2)]]
+    pi = [F(3, 5), F(2, 5)]
+    c = [F(9, 2), F(-3, 2)]
     n = 8
     for height in (2, 5, 8):
         mean = square = budget = resets = 0
@@ -49,7 +49,7 @@ def paths():
             square += prob*z*z
             budget += prob*(d*d+losses)
             resets += prob*count
-        assert mean == 0 and square == budget == n*F(42,5)
+        assert mean == 0 and square == budget == n*F(42, 5)
         assert height**2*resets <= square <= (height+4)*(height+(height+8)*resets)
 
 

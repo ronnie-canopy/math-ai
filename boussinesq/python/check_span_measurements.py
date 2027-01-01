@@ -88,6 +88,7 @@ def main():
     for (triple, e), a in split.items():
         other = tuple(p for p in points if p not in triple)
         # Convert (bottom, diagonal, -1, -2) to shift order.
+
         def standard(data):
             return tuple((b, c, d, lead) for lead, b, c, d in data)
         assert reflect(standard(a)) == standard(split[other, 8-e])

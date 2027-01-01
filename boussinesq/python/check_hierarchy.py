@@ -1,10 +1,12 @@
 """Exact rational test of the sigma-function form of the whole hierarchy, for m = 3n+1 and m = 3n+2.
 
 A curve y^3 + S(z) y - T(z) = 0 is put through g random rational points.  The points move in x so that the Abel image
-moves in the direction of u_1, as power series over Q.  wp_{1k}(x) is defined by: phi_{2g} - sum_k wp_{1k} phi_k vanishes
+moves in the direction of u_1, as power series over Q.  wp_{1k}(x) is defined by:
+phi_{2g} - sum_k wp_{1k} phi_k vanishes
 on the divisor (Bernatska and Leykin, Theorems 3 and 4).  With kappa = z^(-1/3) and y = kappa^(-m) Y(kappa), put
 
-    du_k / d kappa = sum_r c[k][r] kappa^(r-1),      3 Y^b / (3 Y^2 + kappa^(2m) S) = sum_j E[j] kappa^j   (phi_2g = z^a y^b).
+    du_k / d kappa = sum_r c[k][r] kappa^(r-1),      3 Y^b / (3 Y^2 + kappa^(2m) S) = sum_j E[j] kappa^j   (phi_2g = z^a
+    y^b).
 
 Claims tested (Theorem 8.1, with the absent second gap omitted for m = 2):
   (a) q1 = 3 (E[2] - wp_11),  q0 = (3/2) (E[3] - c[1][2] wp_11 - wp_12)                      (definitions)
@@ -129,7 +131,8 @@ def run(m: int, normalized: bool, order: int, r_max: int, seed: int) -> bool:
         big_y = add(big_y, mul(val, inv(add([3 * e for e in pw(big_y, 2)], sig))), Fr(-1))
     assert not any(add(add(pw(big_y, 3), mul(sig, big_y)), tau, Fr(-1)))
     dens = inv(add([3 * e for e in pw(big_y, 2)], sig))
-    c = {k: {r: (mul([3 * e for e in pw(big_y, phi[k][1])], dens)[r - k] if r >= k else Fr(0)) for r in range(1, r_max + 1)} for k in gaps}
+    c = {k: {r: (mul([3 * e for e in pw(big_y, phi[k][1])], dens)[r - k] if r >= k else Fr(0))
+             for r in range(1, r_max + 1)} for k in gaps}
     big_e = mul([3 * e for e in pw(big_y, lead[1])], dens)
     print(f"  c[1][2] = {c[1][2]},  E[1] = {big_e[1]},  E[2] = {big_e[2]},  E[3] = {big_e[3]},  top of S = {sc[ds]}")
 
@@ -141,11 +144,13 @@ def run(m: int, normalized: bool, order: int, r_max: int, seed: int) -> bool:
         """dz_i, dy_i for the motion in which the Abel image moves in the given direction."""
         fy = [add([3 * e for e in mul(y_, y_)], poly(sc, x)) for x, y_ in zip(zs, ys, strict=True)]
         ln = len(zs[0])
-        mt = [[mul(mul(pw(x, phi[k][0]), pw(y_, phi[k][1])), inv(f)) for x, y_, f in zip(zs, ys, fy, strict=True)] for k in gaps]
+        mt = [[mul(mul(pw(x, phi[k][0]), pw(y_, phi[k][1])), inv(f)) for x, y_, f in zip(zs, ys, fy, strict=True)]
+              for k in gaps]
         zd = solve(mt, [const(-direction[k], ln) for k in gaps])
         yd = []
         for x, y_, f, d in zip(zs, ys, fy, zd, strict=True):
-            fz = add(mul(poly([k * sc[k] for k in range(1, len(sc))], x), y_), poly([k * tc[k] for k in range(1, len(tc))], x), Fr(-1))
+            fz = add(mul(poly([k * sc[k] for k in range(1, len(sc))], x), y_),
+                     poly([k * tc[k] for k in range(1, len(tc))], x), Fr(-1))
             yd.append([-e for e in mul(mul(fz, d), inv(f))])
         return zd, yd
 
@@ -157,7 +162,8 @@ def run(m: int, normalized: bool, order: int, r_max: int, seed: int) -> bool:
         ys = [s + [d[k] / (k + 1)] for s, d in zip(ys, yd, strict=True)]
 
     mt = [[mul(pw(x, phi[k][0]), pw(y_, phi[k][1])) for k in gaps] for x, y_ in zip(zs, ys, strict=True)]
-    wp1 = dict(zip(gaps, solve(mt, [mul(pw(x, lead[0]), pw(y_, lead[1])) for x, y_ in zip(zs, ys, strict=True)]), strict=True))
+    wp1 = dict(zip(gaps, solve(mt, [mul(pw(x, lead[0]), pw(y_, lead[1])) for x, y_ in zip(zs, ys, strict=True)]),
+                   strict=True))
 
     full = order + 1
     q1s = [3 * e for e in add(const(big_e[2], full), wp1[1], Fr(-1))]

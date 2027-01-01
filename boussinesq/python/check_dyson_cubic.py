@@ -108,11 +108,11 @@ def run(h, p, rng, samples, steps):
     # The two heights are h and sqrt(h). Compare with uniform quantiles
     # using one sample per independent trajectory, not shared snapshots.
     length = float(-mp.log(h))
-    ratios = [np.log(x[-1,:,0]/x[-1,:,2])/length,
-              2*np.log(abs(z[-1,:,0])/abs(z[-1,:,1]))/length]
+    ratios = [np.log(x[-1, :, 0]/x[-1, :, 2])/length,
+              2*np.log(abs(z[-1, :, 0])/abs(z[-1, :, 1]))/length]
     midpoints = (2*np.arange(samples)+1)/samples-1
     distances = [np.mean(abs(np.sort(r)-midpoints)) for r in ratios]
-    print("   log ratio distances to uniform (cubic, second)", np.round(distances,4))
+    print("   log ratio distances to uniform (cubic, second)", np.round(distances, 4))
     if length > 250:
         # Finite length and sampling diagnostic, not an asymptotic error bound.
         assert max(distances) < .13

@@ -1,14 +1,18 @@
 """Prescribed size of the density of states at zero energy (Theorem XII.6.2, #238).
 
-p = 0, q_1 = -4(Psi''/Psi + V), Psi = exp(tent of height n over a block of length 2n), V >= 0 a bump at the seams between
-the blocks, n independent with P(n >= k) = g(exp(-4(k-1)))/g(1). Claim: nu((-h,h)) is comparable to g(h).
+p = 0, q_1 = -4(Psi''/Psi + V), Psi = exp(tent of height n over a block of length 2n),
+V >= 0 a bump at the seams between the blocks, n independent with P(n >= k) = g(exp(-4(k-1)))/g(1). Claim:
+nu((-h,h)) is comparable to g(h).
 
-(A) symbolic: Psi^2 solves L_3 u = 0 for q_1 = -4 Psi''/Psi; the kernel (y1(x)y2(t)-y2(x)y1(t))^2/2 has the jet (0,0,1) on
-    the diagonal and solves the equation, for y2 = Psi int Psi^-2.
-(B) numerical, with idealized cells (tents with corners: the potential Psi''/Psi + V of -d^2 + ... is 1 with point masses
-    -2 at the wells and 2 + s at the seams). h int Im G_H(x,x,ih) dx over a block with given n, neighbours random, from the
-    two positive definite jet matrices; average over n with the exact weights. For g(h) = h^theta the fitted exponent is
-    compared with theta, and the ratio to g stays bounded for g(h) = log^-2(e/h).
+(A) symbolic: Psi^2 solves L_3 u = 0 for q_1 = -4 Psi''/Psi;
+    the kernel (y1(x)y2(t)-y2(x)y1(t))^2/2 has the jet (0,0,1) on the diagonal and solves the equation,
+    for y2 = Psi int Psi^-2.
+(B) numerical, with idealized cells (tents with corners: the potential Psi''/Psi + V of -d^2 + ... is 1 with point
+    masses
+    -2 at the wells and 2 + s at the seams). h int Im G_H(x,x,ih) dx over a block with given n, neighbours random, from
+    the two positive definite jet matrices; average over n with the exact weights.
+    For g(h) = h^theta the fitted exponent is compared with theta,
+    and the ratio to g stays bounded for g(h) = log^-2(e/h).
 (C) Theorem XII.6.1(iii), constant coefficients, orders 3 to 9: with a real symbol P(k) and nu the image of dk/(2 pi),
     the integral of log(1 + (t-E)^-2)/2 against nu equals Re w(E+i) - Re w(E), Re w = sum of the positive parts of -Im k
     over P(k) = lambda. At E = 0 for i d^n this is a closed form.
@@ -39,7 +43,9 @@ def symbolic():
     ok &= sp.simplify(e) == 0
     w = sp.symbols('w', positive=True)
     a, b, c, d = sp.symbols('a b c d')      # y1, y1', y2, y2' at t with a*d-b*c = w
-    k = lambda u, v: (u*c-v*a)**2/(2*w**2)
+
+    def k(u, v):
+        return (u*c-v*a)**2/(2*w**2)
     X = sp.symbols('X')
     y1s, y2s = a+b*X, c+d*X                  # first order in x - t suffices for the second derivative at the diagonal
     ker = sp.expand(k(y1s, y2s))
@@ -65,7 +71,8 @@ SEAM = sym(np.array([[1, 0], [2.0+S_SEAM, 1]]))
 
 
 def entrance(h, sample, rng, blocks=60):
-    """Normalized jet matrix just after a seam, from the blocks on the left. By reflection the same law serves on the right."""
+    """Normalized jet matrix just after a seam, from the blocks on the left.
+    By reflection the same law serves on the right."""
     X = np.array([1.0, 0, 1.0])
     B = {}
     for n in sample(rng, blocks):
@@ -164,7 +171,8 @@ def main():
         s = np.polyfit(np.log(hs), np.log(v), 1)[0]
         good = abs(s-th) < 0.05
         ok &= good
-        print(f'g = h^{th}: h E Im G =', ' '.join(f'{x:.3e}' for x in v), f' exponent {s:.3f}', 'ok' if good else 'FAIL')
+        print(f'g = h^{th}: h E Im G =', ' '.join(f'{x:.3e}' for x in v), f' exponent {s:.3f}',
+              'ok' if good else 'FAIL')
     v = [expected(h, lambda k: 1.0/(1+4*(k-1))**2, 30, rng, 20)*np.log(np.e/h)**2 for h in hs]
     good = max(v)/min(v) < 3
     ok &= good

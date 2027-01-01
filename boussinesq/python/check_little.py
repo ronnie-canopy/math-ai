@@ -45,20 +45,22 @@ def check(n):
     if n == 2:
         p, q, r, s = 4*(X+Y)+8, 4*(X-Y)-8, -12*t-11, -12*t+11
         assert 4096*f == ((p**3-24*p**2+192*p+16*r-336)
-                          *(q**3+24*q**2+192*q+16*s+336)
-                          +36*(p*q+10*p-6*q-56)*(p*q+6*p-10*q-56))
+                          * (q**3+24*q**2+192*q+16*s+336)
+                          + 36*(p*q+10*p-6*q-56)*(p*q+6*p-10*q-56))
     fx = f.derivative(0)
     fxx = fx.derivative(0)
     fxxx = fxx.derivative(0)
     fy = f.derivative(1)
     assert not (f*fxxx.derivative(0)-4*fx*fxxx+3*fxx**2
-                -4*(f*fx.derivative(2)-fx*f.derivative(2))
-                -12*(f*fxx-fx**2)+12*(f*fy.derivative(1)-fy**2))
+                - 4*(f*fx.derivative(2)-fx*f.derivative(2))
+                - 12*(f*fxx-fx**2)+12*(f*fy.derivative(1)-fy**2))
     z = sp.Symbol("z")
+
     def h(k):
         return sum(z**(k-3*j)/(factorial(k-3*j)*factorial(j)) for j in range(k//3+1))
     poly = sp.Poly(sp.Matrix(n, n, lambda i, j: h(2*i+1-j)).det(), z).monic()
     assert poly.is_sqf
+
     def evaluate(p, x):
         return sum(x**k*t**((p.degree()-k)//3)*int(c) for (k,), c in p.terms())
     a, b = X+Y, X-Y

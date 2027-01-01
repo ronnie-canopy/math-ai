@@ -90,7 +90,6 @@ def smeared():
             assert all(1.022 < v < 1.024 for v in smeared_result)
 
 
-
 def two_stage():
     """Independent enclosures at x=0 for the two point-mass stages in the draft figure.
 
@@ -323,7 +322,7 @@ def power_controls():
                     for t in range(k+parity):
                         coeff /= fmpq(2*t+1, 2)
                 assert coeff == fmpq((-1)**(i+j), (2*b-1)*factorial(2*i+parity)
-                                     *factorial(2*j+parity))
+                                     * factorial(2*j+parity))
     print(f"{cases} exact inverse entries, quadratic lift, 128 sinc coefficients and power scales passed")
 
 
@@ -334,7 +333,7 @@ def jump_controls():
     for alpha in (fmpq(-1, 2), fmpq(0), fmpq(1, 3), fmpq(1), fmpq(2)):
         a = arb(alpha)
         target = (4*pi*(1+a).gamma()*(2+a).gamma()
-                  /(arb(2)**(1+a)*abs(acb(1+a/2, tau).gamma())**2))
+                  / (arb(2)**(1+a)*abs(acb(1+a/2, tau).gamma())**2))
         if not alpha:
             assert abs(target-3*pi/arb(4).log()) < arb("1e-100")
             assert abs(target-2*pi) > arb("0.5")
@@ -491,6 +490,7 @@ def mixed_controls():
     r = Polynomial([0, 1])
     bump = (4*r*(1-r))**5
     # On t in [1,2], integral t*bump*(r-mean) vanishes by beta integrals.
+
     def moment(i):
         return Q(factorial(5+i)*factorial(5), factorial(11+i))
 

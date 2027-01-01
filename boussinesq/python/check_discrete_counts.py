@@ -1,4 +1,5 @@
-"""How many monic period-N operators of span [-2, 1] share one diagonal Green function?  (notes/discrete-analogue.md, §5)
+"""How many monic period-N operators of span [-2, 1] share one diagonal Green function?  (notes/discrete-analogue.md,
+§5)
 
 L psi(n) = psi(n+1) + b_n psi(n) + c_n psi(n-1) + d_n psi(n-2).  The germ of G_0 at infinity determines the Bloch curve
 F(z, w) = -w^2 det(z - L(w)) and the site-zero minor A (discrete_1_trigonal_green.tex, proof of Theorem 1.1; the field
@@ -11,6 +12,7 @@ g + g between the right divisor D and the left divisor E).  For two sheets (Jaco
  N = 2: Groebner basis over Q, genus 1, count 2 = C(2,1).
  N = 3: 20 = C(6,3) (check_discrete_inverse_independent.py, part A, and the note's Theorem 1.1).
  N = 4: monodromy, genus 4, count 70 = C(8,4) (about 2 min).
+ N = 4 (option --wolfram, about a minute, needs a local Wolfram Engine): an exact Groebner basis over Q, count 70.
  N = 5 (option --period5, about 40 min): genus 6, count 924 = C(12,6).  Run of 20 December 2026: 924 after 16
         loops, no new solution in the 17th; all 924 genuine (min abs(d) 3e-5, product of d fixed), return moments
         j <= 30 equal to 1e-9 relative, 196 real.
@@ -18,7 +20,8 @@ g + g between the right divisor D and the left divisor E).  For two sheets (Jaco
 Monodromy: loops y0 -> y1 -> y2 -> y_end in the space of generating operators, y_end a known solution, so the
 (possibly overdetermined) system stays consistent and the generated group is transitive.  Trap: closed loops
 y0 -> y1 -> y2 -> y0 only generate the stabilizer of y0's sheet (7 of 70 found for N = 4).  Monodromy finds a lower
-bound for the count; agreement with C(2g, g) and stalling of further loops is evidence, not proof.
+bound for the count; agreement with C(2g, g) and stalling of further loops is evidence, not proof. The exact count for
+N = 4 is also an upper bound, so the 70 solutions found are all of them, and each is simple.
 """
 
 from __future__ import annotations
@@ -78,8 +81,12 @@ def monodromy_count(N: int, y0: np.ndarray, seed: int = 5, stale_loops: int = 3)
     syms, polys, _, _ = data_polys(N)
     Ef = sp.lambdify([syms], polys, "numpy")
     Jf = sp.lambdify([syms], sp.Matrix(polys).jacobian(syms), "numpy")
-    E = lambda x: np.array(Ef(x), dtype=complex)
-    J = lambda x: np.asarray(Jf(x), dtype=complex)
+
+    def E(x):
+        return np.array(Ef(x), dtype=complex)
+
+    def J(x):
+        return np.asarray(Jf(x), dtype=complex)
     assert np.linalg.matrix_rank(J(y0)) == 3 * N
     rng = np.random.default_rng(seed)
 
@@ -143,7 +150,15 @@ def main() -> None:
     n2 = groebner_count(eqs, syms)
     assert (g2, n2) == (1, comb(2, 1)), (g2, n2)
     print(f"N=2: genus {g2}, Groebner count {n2} = C(2,1)")
-    runs = [(4, [-2, 1, 3, -1, 3, 1, 2, 4, 1, 2, 3, 2])]
+    vals4 = [-2, 1, 3, -1, 3, 1, 2, 4, 1, 2, 3, 2]
+    if "--wolfram" in sys.argv:
+        from groebner_count import count
+        syms, polys, _, _ = data_polys(4)
+        sub = dict(zip(syms, vals4))
+        n4 = count([p - p.subs(sub) for p in polys], syms)
+        assert n4 == comb(8, 4), n4
+        print(f"N=4: exact Groebner count over Q {n4} = C(8,4), by the Wolfram Engine")
+    runs = [(4, vals4)]
     if "--period5" in sys.argv:
         runs.append((5, [-2, 1, 3, -1, 2, 3, 1, 2, 4, 2, 1, 2, 3, 1, 2]))
     for N, vals in runs:

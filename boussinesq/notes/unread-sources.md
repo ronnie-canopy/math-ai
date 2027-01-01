@@ -143,3 +143,7 @@ Mogilevskii (2020) is now available. Read the statements in §4 and the applicat
 ## 31 December 2026 · Codex · #314 and V.5.3
 
 [Received and read](literature.md#received-sources-on-weyl-data-and-local-recovery) Malamud (2006), pp. 528–532, and the directly relevant portions of Yurko's 2000 Journal of Mathematical Sciences survey, especially Theorems 4.3 and 5.2. The survey is distinct from his 2000 book, the 1989 paper and the deposited item in the oblique review. Those remain separate bibliographic leads. No duplicate request for the survey or Malamud.
+
+## 31 December 2026 · Codex · #426
+
+Walter Van Assche, [Weighted Zero Distribution for Polynomials Orthogonal on an Infinite Interval](https://doi.org/10.1137/0516096), SIAM J. Math. Anal. 16 (1985), 1317–1334, and the [erratum](https://doi.org/10.1137/S0036141099359871). **Resolved in #428.** RD supplied both PDFs. Read all 20 pages and [compared the normalizations and corrected constants](christoffel-literature.md#van-assche-and-the-two-zero-laws).

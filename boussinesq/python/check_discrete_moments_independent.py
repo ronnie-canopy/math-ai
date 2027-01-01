@@ -15,8 +15,8 @@ and with continuous-time walks with jumps +1, -1, -2. This script does not use t
     nine equations "invariants of (b, c, d) = target" are solved by Newton from 20000 random complex starts and
     polished at 50 digits. Each has 20 distinct nonsingular solutions, all real, 12 with positive off-diagonal
     entries: 40 real operators per moment list. For each positive one, F(12, w) has exactly two positive roots and
-    12 is the Perron eigenvalue of L(w) there: 48 walks for each delta. (That there are no more than 20 is the
-    grevlex count of check_discrete_inverse_independent for the example, and the theory of the note.)
+    12 is the Perron eigenvalue of L(w) there: 48 walks for each delta. An exact grevlex Groebner
+    basis for each tuple gives 20 solutions with multiplicity, so there are no others.
     Trap: b1 and c0 are not separating coordinates for a lex eliminant here, and closed monodromy loops in data
     space found only 12 of the 20.
  D. Theorem 1.1. For random positive rational rates, the nine derivatives of the table are computed from Q^r. The
@@ -37,6 +37,7 @@ from fractions import Fraction
 
 import numpy as np
 import sympy as sp
+from check_discrete_inverse_independent import count_solutions
 
 t, w = sp.symbols("t w")
 INV = sp.symbols("u v l alpha beta dd e k W")
@@ -76,7 +77,9 @@ def series_C(j: int, order: int) -> list:
     X = t ** 3 * w + t ** 2 * (dd + e * t) / w + t ** 3 * W / w ** 2
     # 1/T as a truncated series
     invT = sp.series(1 / T, t, 0, order + 1).removeO()
-    trunc = lambda ex: sum(sp.expand(ex).coeff(t, r) * t ** r for r in range(order + 1))
+
+    def trunc(ex):
+        return sum(sp.expand(ex).coeff(t, r) * t ** r for r in range(order + 1))
     total, Xn, invTn = 0, 1, invT
     for _ in range(order // 2 + 1):
         total += trunc(Xn * invTn)
@@ -147,8 +150,8 @@ def part_C(A: dict, results: dict) -> None:
     """Newton from 20000 random complex starts per target, then polishing at 50 digits.
 
     A lex Groebner basis over Q was too slow for these data, and closed monodromy loops found only 12 of the 20
-    (not pursued). The grevlex count of check_discrete_inverse_independent.same_germ_equations gives 20 with
-    multiplicity for the starting example; here all 20 are found, distinct and nonsingular, for each target.
+    (not pursued). A grevlex basis takes about a second and gives 20 with multiplicity for each target. Newton finds
+    20 distinct ones, so the list is complete.
     """
     import mpmath as mp
     Bs, Cs, Ds = A["syms"]
@@ -162,6 +165,7 @@ def part_C(A: dict, results: dict) -> None:
     for sols in results.values():
         walks = 0
         for sol in sols:
+            assert count_solutions([sp.expand(q - sol[x]) for q, x in zip(polys, INV, strict=True)], syms) == 20
             p0 = np.array([complex(sol[x]) for x in INV])
             pool = []
             for _ in range(20000):
@@ -198,8 +202,11 @@ def part_C(A: dict, results: dict) -> None:
                 if pos:
                     # walks: exactly two w > 0 with Perron eigenvalue of L(w) equal to 12
                     b, c, d = polished[-1][:3], polished[-1][3:6], polished[-1][6:]
-                    Lw = lambda wv, b=b, c=c, d=d: np.array([[b[0], 1 + d[0] / wv, c[0] / wv],
-                                                            [c[1], b[1], 1 + d[1] / wv], [wv + d[2], c[2], b[2]]])
+
+                    def Lw(wv, b=b, c=c, d=d):
+                        return np.array([[b[0], 1 + d[0] / wv, c[0] / wv],
+                                                                                [c[1], b[1], 1 + d[1] / wv],
+                                         [wv + d[2], c[2], b[2]]])
                     cubic = np.polyfit(np.arange(1, 9.0), [-wv ** 2 * np.linalg.det(12 * np.eye(3) - Lw(wv))
                                                           for wv in np.arange(1, 9.0)], 3)
                     wr = [r.real for r in np.roots(cubic) if abs(r.imag) < 1e-9 and r.real > 0]
@@ -210,7 +217,7 @@ def part_C(A: dict, results: dict) -> None:
             P = np.array(polished)
             assert min(np.abs(P[a] - P[b]).max() for a in range(20) for b in range(a)) > 1e-3
         assert walks == 48, walks
-    print("C  each of the 4 candidate tuples: 20 distinct preimages (random Newton), polished to 1e-40 at 50 "
+    print("C  each of the 4 candidate tuples: exactly 20 solutions (Groebner), 20 distinct preimages (random Newton), polished to 1e-40 at 50 "
           "digits, all real, 12 positive: 40 real operators per moment list; for each delta 48 walks (two Perron multipliers w > 0 "
           "with rho(w) = 12 per positive operator)")
 

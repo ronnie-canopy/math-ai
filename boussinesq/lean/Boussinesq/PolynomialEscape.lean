@@ -1,5 +1,10 @@
 import Mathlib
 
+/-!
+Paper X, Corollary 5.1(i). The sum of the multiplicities is at most the dimension of the polynomial space, given enough
+eigenvectors at each energy. Their construction is on paper, see notes/first-coefficient-removal.md.
+-/
+
 namespace Boussinesq.PolynomialEscape
 open Module
 

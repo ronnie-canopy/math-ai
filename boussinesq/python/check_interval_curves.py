@@ -1,13 +1,14 @@
 """Part V, Theorem 2.11: prescribed intervals of multiplicity three.
 
 A. The gluing count: involutions sigma_0, ..., sigma_N on the N + 1 intervals of multiplicity one, connected, totally
-   ramified at infinity; genus N - 1; dividing exactly when one sheet is moved by every sigma_k; 2^(N-1) classes, one for
-   each odd set of zigzags; number of real components (exact, N <= 6).
+   ramified at infinity; genus N - 1; dividing exactly when one sheet is moved by every sigma_k; 2^(N-1) classes,
+   one for each odd set of zigzags; number of real components (exact, N <= 6).
 B. Genus one: for prescribed end points all real curves of Proposition V.2.2 are computed from the discriminant. There
    are 27 = 3 * 9 complex solutions and three real ones; two are dividing. For these two the operator is built from the
    Weierstrass function, and its monodromy matrix has three unimodular eigenvalues exactly on the prescribed intervals.
 C. Genus two: quartic plane models with one node and six prescribed branch points. Nine real covers are refined by
-   Newton's method from stored values, and a random search finds no other; the gluing read off from the sheets over the upper half plane gives the nine classes of A, four
+   Newton's method from stored values, and a random search finds no other;
+   the gluing read off from the sheets over the upper half plane gives the nine classes of A, four
    of them dividing, one for each odd set.
 D. The expansions at infinity: q_1 = -3 e_2, p = -(3/2) e_3, and q_1, p are real (exact algebra).
 E. The curve of Proposition II.4.6 with three intervals: the only zigzag is the central one.
@@ -264,7 +265,8 @@ def newton(ends, batch, rounds, seed):
 
 def part_c():
     sols = newton(ENDS, 1500, ROUNDS, 1)
-    # A(c) = B(c) = 0 also gives a double zero of the discriminant: a smooth point of threefold ramification, genus three
+    # A(c) = B(c) = 0 also gives a double zero of the discriminant: a smooth point of threefold ramification,
+    # genus three
     s = max(map(abs, ENDS))
     sols = [v for v in sols if abs(P.polyval(v[7], v[:3])) > 1e-4 * (s + abs(v[7])) ** (8 / 3)
             or abs(P.polyval(v[7], np.r_[v[3:7], 1.0])) > 1e-4 * (s + abs(v[7])) ** 4]

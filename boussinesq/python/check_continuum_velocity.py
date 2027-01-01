@@ -12,13 +12,15 @@ Tests:
   A  free operator: W = i, the Green's function, v = 2 sqrt(E) = 1/(pi k') = 2 pi k, symbolically; the prediction of (V)
      for a Gaussian equals 4 ||P f||^2, the exact limit (X(t) = X + 2 t P).
   B  period one, V = 1.5 cos 2 pi x + 0.6 sin(4 pi x + 0.4): the Weyl solution from the monodromy (fourth-order Magnus
-     cells), (G) as eps -> 0, (M) against the Bloch velocity, (B); (V) for three phases: direct split-step evolution of a
-     Gaussian (fourth-order Forest-Ruth splitting, extrapolated in 1/t) against the prediction computed from phi alone.
+     cells), (G) as eps -> 0, (M) against the Bloch velocity, (B); (V) for three phases: direct split-step evolution of
+     a Gaussian (fourth-order Forest-Ruth splitting, extrapolated in 1/t) against the prediction computed from phi
+     alone.
   C  quasi-periodic V = 0.5 (cos 2 pi x + cos 2 pi (alpha x + s)), alpha golden: (M) at three energies, Weyl solution at
      E + i eps by backward propagation over 1.2e5 (cell products by pairwise reduction), Richardson in eps, against the
      Bloch velocity of the approximant 55/89 (plane-wave basis).
-  D  the same potential, (V) pathwise for three phases: direct evolution against sum_j |<f, e_j>|^2 v(E_j)^2 with e_j the
-     eigenvectors of a periodic box of length 300 (Fourier pseudo-spectral) and v from the approximant.
+  D  the same potential, (V) pathwise for three phases: direct evolution against sum_j |<f,
+     e_j>|^2 v(E_j)^2 with e_j the eigenvectors of a periodic box of length 300 (Fourier pseudo-spectral) and v from the
+     approximant.
   E  (B) on the Bloch table of the approximant: v <= 2 pi k and v <= 2 sqrt(E + ||V||); v/(2 pi k) <= 0.9975 below
      E = 10 and tends to one at high energy (equality for V = 0).
 Results (2026-12-18): B agreement 3e-4 with the phases 9% apart; C means within 0.1% of the approximant; D agreement
@@ -118,7 +120,8 @@ def part_a():
     assert sp.simplify(w - sp.I) == 0
     g = sp.I * sp.exp(-sp.I * k * x) * sp.exp(sp.I * k * y) / (2 * k)  # i conj(phi(x)) phi(y), x <= y
     assert sp.simplify(sp.diff(g, y, 2) + k**2 * g) == 0  # (-d^2 - E) G = 0 off the diagonal
-    jump = sp.diff(g, y).subs(y, x) - sp.diff(g.subs({x: y, y: x}, simultaneous=True), y).subs(y, x)  # G_y(x+) - G_y(x-)
+    # G_y(x+) - G_y(x-)
+    jump = sp.diff(g, y).subs(y, x) - sp.diff(g.subs({x: y, y: x}, simultaneous=True), y).subs(y, x)
     assert sp.simplify(jump + 1) == 0  # (-d^2 - E) G = delta
     e = sp.symbols("E", positive=True)
     kids = sp.sqrt(e) / sp.pi  # integrated density of states of -d^2
@@ -313,7 +316,8 @@ def approximant_table(p, q, s, kmax=22.0, nt=160):
     ns = np.arange(-n0, n0 + 1)
     dim = len(ns)
     vmat = np.zeros((dim, dim), complex)
-    for d, amp in ((q, LC / 2), (-q, LC / 2), (p, LC / 2 * np.exp(2j * np.pi * s)), (-p, LC / 2 * np.exp(-2j * np.pi * s))):
+    for d, amp in ((q, LC / 2), (-q, LC / 2), (p, LC / 2 * np.exp(2j * np.pi * s)),
+                   (-p, LC / 2 * np.exp(-2j * np.pi * s))):
         idx = np.arange(max(0, -d), min(dim, dim - d))
         vmat[idx + d, idx] += amp
     es, vs = [], []

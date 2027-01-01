@@ -8,9 +8,9 @@ with c_N(e) an integer polynomial in e alone. The q-degree of the product, N(N+1
 so all q-dependence sits in factors positive for e >= 1, q >= 0. Nonvanishing on the required range then reduces to
 c_N(e) != 0 for integers e >= 1, a one-variable question.
 
-The block is rebuilt here from the formulas of span-minimal §4 alone (rows: N groups of the coefficients of x^0..x^{N-1};
-columns: curve monomials (k,f), 0 <= f <= N-k, with i = Ne - q - ef, and numerator monomials (k,f), f < N-k), with exact
-integer determinants. Independent of check_span_blocks.py.
+The block is rebuilt here from the formulas of span-minimal §4 alone (rows: N groups of the coefficients of
+x^0..x^{N-1}; columns: curve monomials (k,f), 0 <= f <= N-k, with i = Ne - q - ef, and numerator monomials (k,f),
+f < N-k), with exact integer determinants. Independent of check_span_blocks.py.
 
 - N = 3: the closed form (6e+1)(18e^2-6e+1) prod(...) stated in span-minimal, at many points.
 - N = 3, 4, 5: the identity as polynomials in (e,q), using more values of e and q than the degree bounds

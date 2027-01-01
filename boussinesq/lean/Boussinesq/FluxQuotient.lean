@@ -1,5 +1,10 @@
 import Mathlib
 
+/-!
+Paper X, Proposition 5.2. Two inferences on dimensions, after the quotient by the radical of the flux form and for avoiding
+polynomial jets. The bounds on the subspaces are hypotheses, see notes/smooth-parity.md.
+-/
+
 namespace Boussinesq.FluxQuotient
 
 /-- Dimensions in the quotient by the radical. The two isotropic images

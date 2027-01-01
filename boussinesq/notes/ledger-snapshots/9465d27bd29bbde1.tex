@@ -1,0 +1,12 @@
+% christoffel_3_systems.tex Lemma 3.1 lem:norm
+The zeros of $a_L$ are real and simple for large $L$. For every $f$ with $\int_0^L f^*Af\le1$ the entire function $F(z)=\int_0^L f^*Av(\cdot,z)$ satisfies $\int|F|^2d\mu\le1$. The supremum of $|F(z)|^2$ over these $f$ is $k_L(z)$.
+
+For $R\ge L$ the Weyl function for first component zero at $R$ is $m_R=-b_R/a_R$. It is Herglotz by the flux identity. At a zero $t$ of $a_R$, necessarily real by \eqref{eq:flux} and conjugation, differentiate the equation in $z$ and integrate $(v^t j\partial_z v)'=-v^tAv$ to get
+\[
+ c_R(t)a_R'(t)=-k_R(t),\qquad b_R(t)c_R(t)=-1 .
+\]
+Thus the zeros are simple and the representing measure of $m_R$ is $\sum_t\delta_t/k_R(t)$ by the residues and real meromorphic continuation.
+
+The nested Weyl disks shrink to $m$ by the limit point condition, so $m_R\to m$ in $\C_+$. The measures converge vaguely to $\mu$. Indeed, weight each by $(1+t^2)^{-1}$ and place the linear coefficient at infinity on the one-point compactification. The total masses $\im m_R(i)$ are bounded. The kernels $y(1+t^2)/|z-t|^2$ extend continuously with value $y$ at infinity, so uniqueness of the Herglotz representation identifies every weak limit.
+
+Extend $f$ by zero to $R$. The two-parameter Lagrange identity gives orthogonality of the columns $v(\cdot,t)$ for distinct zeros in the weighted space on $[0,R]$. Bessel's inequality yields $\sum_t|F(t)|^2/k_R(t)\le1$. Pass to the vague limit with compact cutoffs and then remove them. Finally Cauchy--Schwarz gives the stated supremum, attained by $v(\cdot,z)/\sqrt{k_L(z)}$.

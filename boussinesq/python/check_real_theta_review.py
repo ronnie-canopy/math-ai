@@ -56,7 +56,7 @@ def pde():
     q = 3*e+3*sp.diff(f, x, 2)
     potential = 9*sp.diff(f, t, 2)+sp.diff(q, x, 2)+2*q**2
     assert sp.expand(sp.diff(potential, x, 2)-3*sp.diff(q, t, 2)
-                     -sp.diff(q, x, 4)-2*sp.diff(q**2, x, 2)) == 0
+                     - sp.diff(q, x, 4)-2*sp.diff(q**2, x, 2)) == 0
     # The double-zero model splits on opposite time sides for opposite signs.
     for sign in (1, -1):
         tau = x**2+2*sign*t

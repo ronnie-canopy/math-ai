@@ -11,7 +11,8 @@ xi(lam, x) in closed form, from Proposition 5.6 and the matrix J(x, lam) of Q on
 Targets, with the regularizations of Theorem 4.6 (d_5 = (2/9)(p'' + q_1 p), d_7 = (2/27) q_1 (p'' + q_1 p)):
   j = 0:  int_0^R (xi(t) + xi(-t) - 1) dt                                                  ->  (2/3) p
   j = 1:  int_0^R t (xi(t) - 5/6 - xi(-t) + 1/6) dt - (sqrt3/4pi) q_1 R^(4/3) + (sqrt3/12pi) q_1^2 R^(2/3)
-                                                    ->  -(108 p^2 + 16 q_1^3 + 60 q_1 q_1'' + 45 q_1'^2 + 12 q_1'''') / 324
+                                                    ->  -(108 p^2 + 16 q_1^3 + 60 q_1 q_1'' + 45 q_1'^2 + 12 q_1'''') /
+                                                    324
   j = 2:  int_0^R t^2 (xi(t) + xi(-t) - 1) dt - (sqrt3/2pi)(-(3/2) d_5 R^(4/3) + 3 d_7 R^(2/3))  ->  -d_9 (Theorem 4.6)
 The remainders are O(R^(-2/3)); the limits are extrapolated (Richardson in R^(-2/3)) from R = 1e5 ... 1e8.
 """
@@ -106,8 +107,10 @@ def _case(args: tuple) -> str:
         last = r
         qv, d5v, d7v = fns["q1"](w0, w1), fns["d5"](w0, w1), fns["d7"](w0, w1)
         vals[0].append(acc[0])
-        vals[1].append(acc[1] - S3 / (4 * mp.pi) * qv * r ** (mp.mpf(4) / 3) + S3 / (12 * mp.pi) * qv**2 * r ** (mp.mpf(2) / 3))
-        vals[2].append(acc[2] - S3 / (2 * mp.pi) * (-mp.mpf(3) / 2 * d5v * r ** (mp.mpf(4) / 3) + 3 * d7v * r ** (mp.mpf(2) / 3)))
+        vals[1].append(acc[1] - S3 / (4 * mp.pi) * qv * r ** (mp.mpf(4) / 3)
+                       + S3 / (12 * mp.pi) * qv**2 * r ** (mp.mpf(2) / 3))
+        vals[2].append(acc[2] - S3 / (2 * mp.pi) * (-mp.mpf(3) / 2 * d5v * r ** (mp.mpf(4) / 3)
+                                                    + 3 * d7v * r ** (mp.mpf(2) / 3)))
     ratio = mp.mpf(10) ** (mp.mpf(2) / 3)
     targets = {0: 2 * fns["p"](w0, w1) / 3, 1: fns["t1"](w0, w1), 2: fns["t2"](w0, w1)}
     line = f"   W = {mp.nstr(w0, 3):>5}, W' {'+' if sign_w1 > 0 else '-'} (signs {signs[1]:+d}, {signs[-1]:+d}):"

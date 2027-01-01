@@ -9,8 +9,9 @@ C. The kernel identity: for differentials with one pole the fibre sums vanish be
 D. Genus one, order five: lambda = w (e + b) + a e^2 + c e on w^2 = (e - e1)(e - e2)(e - e3); the variation of
    the number of real points is at most 2(n - 1) + 4g = 12, and 12 occurs; for one example the number of unimodular
    Floquet multipliers of the fifth-order operator equals the number of real points.
-E. The gluing count with simple real branch points, summed over all level sequences, against the framed simple purely real
-   Hurwitz numbers with one real pole of order 3 or 5, computed from the equation of Kazarian, Lando and Natanzon.
+E. The gluing count with simple real branch points, summed over all level sequences,
+   against the framed simple purely real Hurwitz numbers with one real pole of order 3 or 5,
+   computed from the equation of Kazarian, Lando and Natanzon.
 A, C and E exact, B exact on samples, D numerical.
 """
 import itertools
@@ -125,7 +126,8 @@ def part_c():
             # sum of t^j / P'(t) over the roots of P = lam
             f = sp.Poly(pol - lam, t)
             inv = sp.invert(sp.Poly(dp, t, domain=sp.QQ.frac_field(lam)), sp.Poly(f, t, domain=sp.QQ.frac_field(lam)))
-            m = sp.rem(sp.Poly(t ** j, t, domain=sp.QQ.frac_field(lam)) * inv, sp.Poly(f, t, domain=sp.QQ.frac_field(lam)))
+            m = sp.rem(sp.Poly(t ** j, t, domain=sp.QQ.frac_field(lam)) * inv,
+                       sp.Poly(f, t, domain=sp.QQ.frac_field(lam)))
             tr = 0
             for i, c in enumerate(reversed(m.all_coeffs())):
                 tr += c * power_sum(f, i)
@@ -182,9 +184,10 @@ def part_d():
 
 
 def floquet_test(par, es):
-    """The fifth-order operator H = A (L + b) + a L^2 + c L, L = -d^2 + V, V = e1 + e2 + e3 - 2 mu, where mu runs over the
-    gap, mu'^2 = -4 R(mu), and A = i (d^3 - (3/2) V d - (3/4) V' + d0 d) commutes with L and has A^2 = R(L).
-    The composition is exact; the 5 x 5 period matrix is integrated and its unimodular eigenvalues are counted."""
+    """The fifth-order operator H = A (L + b) + a L^2 + c L, L = -d^2 + V, V = e1 + e2 + e3 - 2 mu,
+    where mu runs over the gap, mu'^2 = -4 R(mu), and A = i (d^3 - (3/2) V d - (3/4) V' + d0 d) commutes with L and has
+    A^2 = R(L). The composition is exact; the 5 x 5 period matrix is integrated and its unimodular eigenvalues are
+    counted."""
     mu, nu = sp.symbols('mu nu')                        # mu and mu'
     e1, e2, e3 = map(sp.nsimplify, es)
     R = sp.expand((mu - e1) * (mu - e2) * (mu - e3))
@@ -261,7 +264,8 @@ def floquet_test(par, es):
     seen = sorted(set(count[use].tolist()))
     worst = max(np.sort(q)[k - 1] for q, k in zip(logs[use], count[use]))
     least = min(np.sort(q)[k] for q, k in zip(logs[use], count[use]) if k < 5)
-    report('D unimodular multipliers of the fifth-order operator = real points', ok and np.array_equal(uni[use], count[use]),
+    report('D unimodular multipliers of the fifth-order operator = real points',
+           ok and np.array_equal(uni[use], count[use]),
            f'{use.sum()} of {len(lams)} energies, multiplicities {seen}, |log|rho|| <= {worst:.1e} or >= {least:.1e}')
 
 

@@ -1,9 +1,11 @@
 """#280. A zero mode of i(real) survives every M_3(f); after a real part S with S u = 0 it does not.
 
-H_V = i d^5 + M_3(2V) + i d with the zero mode u = y1' y2 - y1 y2' of X.5.1(iv). Add S = d s d + b, b = -(s u')'/u, with s a bump where u has
-no zero, so that u stays a zero mode of H = H_V + S, now without real structure. Shooting: the spaces of decaying solutions meet
-for f = 0 in both cases. For f != 0 they still meet if S = 0, and do not if S != 0: the smallest singular value is then of the size of s f.
-(c) S = d s d keeps the constants as solutions. The zero mode is lost for all tested f, although a constant solution remains. Also (exact) the identities of steps 1 and 3 for m = 0, ..., 4.
+H_V = i d^5 + M_3(2V) + i d with the zero mode u = y1' y2 - y1 y2' of X.5.1(iv). Add S = d s d + b, b = -(s u')'/u,
+with s a bump where u has no zero, so that u stays a zero mode of H = H_V + S, now without real structure. Shooting:
+the spaces of decaying solutions meet for f = 0 in both cases. For f != 0 they still meet if S = 0,
+and do not if S != 0: the smallest singular value is then of the size of s f.
+(c) S = d s d keeps the constants as solutions. The zero mode is lost for all tested f,
+although a constant solution remains. Also (exact) the identities of steps 1 and 3 for m = 0, ..., 4.
 """
 import numpy as np
 import sympy as sp

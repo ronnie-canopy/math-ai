@@ -1,12 +1,14 @@
 """Part I, Theorem 5.7: one-sided propagation and the analyticity strip.
 
 A = -3d^2 - q_1 >= m gives ||e^{-sx} e^{-itH} e^{sx}|| <= exp(-s(m - s^2) t), s > 0, t >= 0.
-(A) Exactly: d/dt int rho |u|^2 = int rho'(3|u'|^2 - q_1|u|^2) - int rho''' |u|^2, and for rho = 1/(eps + e^{2sx}), rho' = -eta^2,
-    the identity 2 eta'^2 - eta eta'' = s^2 eta^2 without error term.
-(B) Random periodic coefficients, p of any size: the numerical range and the semigroup of e^{-sx} H e^{sx} on Bloch fibres. Control: the
-    bound fails with m replaced by a larger number.
-(C) Sharpness: constant coefficients, branch points of the energy at distance 2 (m/3)^(3/2), and the Airy tail of the free kernel.
-(D) Local decay (g, e^{-itH} g) on the line for a random potential against the bound; the same quantity for a Schroedinger operator is not small.
+(A) Exactly: d/dt int rho |u|^2 = int rho'(3|u'|^2 - q_1|u|^2) - int rho''' |u|^2, and for rho = 1/(eps + e^{2sx}),
+    rho' = -eta^2, the identity 2 eta'^2 - eta eta'' = s^2 eta^2 without error term.
+(B) Random periodic coefficients, p of any size: the numerical range and the semigroup of e^{-sx} H e^{sx} on Bloch
+    fibres. Control: the bound fails with m replaced by a larger number.
+(C) Sharpness: constant coefficients, branch points of the energy at distance 2 (m/3)^(3/2),
+and the Airy tail of the free kernel.
+(D) Local decay (g, e^{-itH} g) on the line for a random potential against the bound;
+the same quantity for a Schroedinger operator is not small.
 """
 
 import mpmath as mp
@@ -145,7 +147,8 @@ def decay():
     corr, schr = corr / corr[0], schr / schr[0]
     # g(x) ~ exp(-x^2/(2 width^2)); ||e^{-sx}g|| ||e^{sx}g|| / ||g||^2 = exp(s^2 width^2).
     bound = np.exp(s**2 * width**2 - delta * ts)
-    print("(D) third order ", " ".join(f"{abs(c):.1e}" for c in corr), "\n    bound       ", " ".join(f"{c:.1e}" for c in bound),
+    print("(D) third order ", " ".join(f"{abs(c):.1e}" for c in corr), "\n    bound       ",
+          " ".join(f"{c:.1e}" for c in bound),
           "\n    Schroedinger", " ".join(f"{abs(c):.1e}" for c in schr))
     assert np.all(abs(corr) <= bound + 1e-12) and abs(schr[-1]) > 1e-3
 

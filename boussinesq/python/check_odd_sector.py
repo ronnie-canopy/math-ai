@@ -13,7 +13,7 @@ import numpy as np
 def check(n):
     m = (n+1)//2
     sigma = (-1)**m
-    a = np.exp(1j*np.pi*(2*np.arange(n)+m%2)/n)
+    a = np.exp(1j*np.pi*(2*np.arange(n)+m % 2)/n)
     for sign, edge in product((-1, 1), (True, False)):
         angle = sign*(np.pi/(2*n)-1e-10 if edge else .025)
         r = 3000*np.exp(1j*angle)

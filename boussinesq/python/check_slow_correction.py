@@ -68,7 +68,7 @@ def smooth_power(a, log_r):
     actual = 2*r.real**2/np.pi/abs(2*z+r*r)**2
     if a > 2:
         z0 = (2*gamma(-2/a)*gamma(-1/a)/(gamma(1/a)*gamma(2/a))
-              *(1j/a**3)**(2/a))
+              * (1j/a**3)**(2/a))
         expected = numerator/abs(2*z0+r0*r0)**2
     else:
         mass = np.sqrt(np.pi)*gamma((2-a)/2)/gamma((3-a)/2)

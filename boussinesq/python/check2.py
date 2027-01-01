@@ -71,7 +71,8 @@ def recursion(eps: int, n: int) -> tuple[list[sp.Expr], list[sp.Expr]]:
 def fg(m: int) -> tuple[sp.Expr, sp.Expr]:
     n, eps = divmod(m, 3)
     f, g = recursion(eps, n)
-    return (sp.expand(sum(f[n - k] * z**k for k in range(n + 1))), sp.expand(sum(g[n - k] * z**k for k in range(n + 1))))
+    return (sp.expand(sum(f[n - k] * z**k for k in range(n + 1))),
+            sp.expand(sum(g[n - k] * z**k for k in range(n + 1))))
 
 
 def n_derivs(t: sp.Expr) -> int:

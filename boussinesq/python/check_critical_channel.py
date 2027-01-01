@@ -1,7 +1,8 @@
 """The critical example of mean-determinant.md (#233), (12)-(15), on the differential operator, n = 3.
 
 H = i(d^3 + 4Q d + 2Q') with Q from upper-exponent.md at d = 1/4 has the solutions y^2, yv, v^2 at energy zero.
-The imaginary part N(L) of the Green matrix at i/L, in this basis at x = 0, agrees to O(1/L) with F for the special dual tests of critical-jet-review.md.
+The imaginary part N(L) of the Green matrix at i/L, in this basis at x = 0,
+agrees to O(1/L) with F for the special dual tests of critical-jet-review.md.
 Predicted: L N_22 = (3/64) log L + O(1) (this is (14), with 2|d|^2 kappa = 2*(1/16)*(3/8)),
 N_11 bounded above and below, L/N_00 = (3/4) log L + O(1), and N comparable to its diagonal.
 Finite differences of the bounded remainder need not tend to zero. Slope checks are diagnostics only.
@@ -77,7 +78,7 @@ def poisson_error():
     # x = (t/r)^2. The factored remainders show the sharp constant 5/3.
     assert sp.cancel(5*gain/3-(1-p)-x*(1-x)/((4+x)*(1+x))) == 0
     assert sp.cancel(5*gain/3-p-4*(x-1)/((4+x)*(1+x))) == 0
-    assert sp.integrate(sp.cos(x)**4,(x,0,sp.pi))/sp.pi == sp.Rational(3,8)
+    assert sp.integrate(sp.cos(x)**4, (x, 0, sp.pi))/sp.pi == sp.Rational(3, 8)
 
 
 def main():

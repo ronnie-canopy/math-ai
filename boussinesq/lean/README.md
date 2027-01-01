@@ -113,8 +113,8 @@ by induction with the Schur complement: `PosSemidef.fromBlocks₁₁`, `det_from
 Mathlib (the version pinned here, August 2026) has Sylvester's law of inertia but not this criterion. A web search on
 2026-12-19 found no Mathlib pull request. It did find a port for real matrices in a separate project
 (facebookresearch/atlas-lean, pull request 683). Before proposing it to Mathlib: search the Lean Zulip and current Mathlib
-master; follow Mathlib's contribution and AI-use guidelines; open the pull request from RD's GitHub account only with
-RD's approval. The 3 × 3 lemma `herm_pos` in Cubic.lean stays as it is (it gives explicit LDL* constants).
+master; follow Mathlib's contribution and AI-use guidelines; open the pull request only with
+the approval of the repository owner. The 3 × 3 lemma `herm_pos` in Cubic.lean stays as it is (it gives explicit LDL* constants).
 
 ## What is out of reach for now
 
@@ -335,6 +335,29 @@ For [X.5.2–3](../notes/odd-parity-criterion.md) run `lake build Boussinesq.Par
 
 For [X.5.2](../notes/smooth-parity.md) run `lake build Boussinesq.FluxQuotient` and `lake env lean AuditFluxQuotient.lean`. The two lemmas derive equality in the isotropic dimension bounds after quotienting and the rank lower bound for avoiding polynomial jets. The geometric hypotheses and parameter argument remain external.
 
+### Scalar steps recorded in the notes
+
+Built with the default target. Each module proves only the algebra or the scalar estimates named here.
+
+| Module | Result | What is checked |
+|---|---|---|
+| [ContactCrossing](Boussinesq/ContactCrossing.lean) | [IV.6.19](../notes/maximal-contact.md) | At most one zero in the admissible interval. Continuity and the positive derivative at each zero are assumed |
+| [CountPhase](Boussinesq/CountPhase.lean) | [IV.4.1, #317](../notes/count-phase.md) | The characteristic identity. The norm and Jensen arguments are separate |
+| [CubicSamples](Boussinesq/CubicSamples.lean) | [#320](../notes/nonlinear-cubic.md) | Endpoint transfer bounds and the exceptional oblique polarization. Interpolation is separate |
+| [FiniteThreshold](Boussinesq/FiniteThreshold.lean) | [#299](../notes/odd-finite-threshold.md) | Scalar estimates before the shifted Plancherel step |
+| [FixedCost](Boussinesq/FixedCost.lean) | [#313](../notes/fixed-cost.md) | The three endpoint functionals and the trial in the scaled Riccati equation. The minimization is separate |
+| [GoldenThreshold](Boussinesq/GoldenThreshold.lean) | [#296](../notes/odd-sharp-frequency.md) | The weighted sum at low frequency and the angular loss |
+| [LiftedTransfer](Boussinesq/LiftedTransfer.lean) | [#304](../notes/lifted-transfer.md) | A common correction for finitely many errors in a generating additive submonoid. The construction of the monoid and the error bound are on paper |
+| [ObliqueFlux](Boussinesq/ObliqueFlux.lean) | [#321](../notes/nonlinear-cubic.md) | The quadratic form and absorption in the flux pairing. The continuation to real energies is on paper |
+| [OddPhase](Boussinesq/OddPhase.lean) | VII.5.11, IV.4.1 | The uniform nonresonant sum bound and rational bounds |
+| [OneTurn](Boussinesq/OneTurn.lean) | [#307](../notes/one-turn.md) | Signs of the two changes of norming constants, endpoint corrections and the number of poles in each gap |
+| [ProtectedProfile](Boussinesq/ProtectedProfile.lean) | [X.5.1, #302](../notes/protected-profile.md) | Inversion of the Wronskian jet and the reconstruction identity |
+| [ShiftedBall](Boussinesq/ShiftedBall.lean) | [#297](../notes/odd-density-two.md) | Completion of the square for the shifted resolvent. The isometries and the contraction are hypotheses |
+| [ShortTransfer](Boussinesq/ShortTransfer.lean) | [#303](../notes/simultaneous-transfer.md) | The entries of two pulses around a short free flight, with bounded errors |
+| [TransferInterlacing](Boussinesq/TransferInterlacing.lean) | [#305](../notes/transfer-interlacing.md) | The triangular factorization of a transfer matrix and the splitting of indices. Inverse spectral theory is separate |
+| [UniformDensity](Boussinesq/UniformDensity.lean) | [#295](../notes/odd-uniform-density.md) | The last scalar inequalities. The resolvent and multiplier bounds are separate |
+| [WeylSamples](Boussinesq/WeylSamples.lean) | [#319](../notes/odd-weyl-jets.md) | The algebra of the multiplier bound for paired box convolutions |
+
 ### Christoffel functions that do not converge
 
 `Boussinesq/Christoffel.lean` (31 December 2026, Claude and Codex) proves Theorem 1.1 of [Christoffel I](../papers/christoffel_1_oscillation.pdf), including uniformity on compact subsets of (−1,1). The file constructs the measure, trial polynomials and both sequences of degrees. Run `lake build Boussinesq.Christoffel` and `lake env lean AuditChristoffel.lean`.
@@ -349,3 +372,9 @@ For [X.5.2](../notes/smooth-parity.md) run `lake build Boussinesq.FluxQuotient` 
 | `lam_all_up`, `lam_high`, `low_bound` | The three estimates in the proofs of (i) and (ii), as inequalities with explicit constants. |
 
 The explicit stage sizes differ from the paper. The formal proof uses local estimates in the degree and the spatial variable together. Compactness in `compact_bound` gives one cutoff for the whole compact set. The proof of `all_clusters` uses boundedness for the endpoints and first upward crossings for the interior. Claude proved the construction and the pointwise divergence. Codex extended the formal statement to the exact cluster interval and compact uniformity. Corollary 1.2 on zeros and Proposition 5.1 at the endpoints remain outside Lean.
+
+### Christoffel kernel estimates
+
+[ChristoffelSampling.lean](Boussinesq/ChristoffelSampling.lean) verifies the determinant identity, differential inequality and gap argument in [§15](../notes/christoffel-endpoints.md#15-testing-for-a-common-mean-with-squared-derivatives), assuming the analytic inputs stated in the module. [ChristoffelBlocks.lean](Boussinesq/ChristoffelBlocks.lean) checks the complex area inequality, finite sum giving (18.5) and one growth step in [§18](../notes/christoffel-endpoints.md#18-counts-and-kernels-for-canonical-systems). These statements leave the Weyl theory and limiting arguments outside Lean.
+
+In the same module, `rectangle` proves the edge estimates for the corrected barrier in Christoffel III, Lemma 4.1. `half_turn` proves the integration step in [(19.2)](../notes/christoffel-endpoints.md#19-removing-both-coefficient-bounds) given absolute continuity, a trace bound on the angular speed and the integrated trace after the change of basis. The angle equation and the change of basis remain analytic inputs.

@@ -6,19 +6,20 @@ for each phase separately:
 
   A  free Jacobi a = const: v = 2 a sin(theta) = 1/(pi k'), and <n^2>/t^2 = 2 a^2 = (1/pi^2) int dE/k' (Bessel sum);
   B  period three, a = (1, 0.55, 1.4), b = (0.3, -0.5, 0.2), two energies in each band:
-     (W) W_n(conj phi, phi) = i at every n; (G) G(n, m; E + i0) = i conj(phi(min)) phi(max) against a sparse resolvent at
-     E + i eps, eps = 1e-3, 5e-4, 2.5e-4 (Richardson to second order in eps); (M) mean abs(phi)^2 over a cell = 1 / (Bloch group velocity) = pi k'(E), and the mean
+     (W) W_n(conj phi, phi) = i at every n; (G) G(n, m; E + i0) = i conj(phi(min)) phi(max) against a sparse resolvent
+     at E + i eps, eps = 1e-3, 5e-4, 2.5e-4 (Richardson to second order in eps);
+     (M) mean abs(phi)^2 over a cell = 1 / (Bloch group velocity) = pi k'(E), and the mean
      of phi^2 over 3000 sites is small;
   C  for each of the three phases, (1/pi) int_Z v^2 abs(phi(0, E))^2 dE (Gauss-Legendre in the Floquet angle) against
      direct evolution <n^2>/t^2 of delta_0 at t = 300, 600, 1200 (Richardson in t); the mean of the three predictions is
      (1/pi^2) int dE/k'; and v <= 2 max a on the Bloch table (the bound of the theorem).
-  D  period two with b = 0 (pure off-diagonal disorder, a = (1, 0.4)): the same as C, and the phase mean equals the closed
-     form 2 min(a)^2 = 0.32 (the bands are E^2 = a1^2 + a2^2 + 2 a1 a2 cos theta);
-  E  the Deift-Simon bound of Proposition 9.3: v <= 2 abar sin(pi k) with abar = exp(mean log a), on the Bloch tables of B
-     and D, with equality for constant a; and abs(Z) <= 4 abar;
+  D  period two with b = 0 (pure off-diagonal disorder, a = (1, 0.4)): the same as C,
+     and the phase mean equals the closed form 2 min(a)^2 = 0.32 (the bands are E^2 = a1^2 + a2^2 + 2 a1 a2 cos theta);
+  E  the Deift-Simon bound of Proposition 9.3: v <= 2 abar sin(pi k) with abar = exp(mean log a),
+     on the Bloch tables of B and D, with equality for constant a; and abs(Z) <= 4 abar;
   F  the periodic identities of Remark 9.2 (exact Wronskian telescoping, psi(0) = 1, d/dE by central differences):
-     sum over one period of abs(phi)^2 = theta'(E) and sum over N periods of psi^2 = (e^{2iN theta} - 1) W_0(d psi/dE, psi);
-     and the Cauchy-Riemann reading gamma(E + i eps)/eps -> pi k'(E) = 1/v(E) (eps = 1e-6).
+     sum over one period of abs(phi)^2 = theta'(E) and sum over N periods of psi^2 = (e^{2iN theta} - 1) W_0(d psi/dE,
+     psi); and the Cauchy-Riemann reading gamma(E + i eps)/eps -> pi k'(E) = 1/v(E) (eps = 1e-6).
 
 Traps: the Weyl solution is the Floquet solution with W(conj psi, psi)/(2i) > 0 (the boundary value of the solution that
 is square summable at +infinity), not the one with abs(multiplier) < 1, which does not exist on a band; the direct
@@ -166,7 +167,8 @@ def part_b(a, b):
 
 
 def k_of(e, a, b):
-    """Integrated density of states of the periodic Jacobi matrix: (bands below + theta/pi from the band's lower end) / p."""
+    """Integrated density of states of the periodic Jacobi matrix:
+    (bands below + theta/pi from the band's lower end) / p."""
     p = len(a)
     for j, (lo, hi) in enumerate(band_edges(a, b)):
         if lo <= e <= hi:

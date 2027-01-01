@@ -85,7 +85,8 @@ def group(roots, a, k, b0, n):
 
 
 def second_root(m):
-    """The other solution of nine moments: scan the pencil of Section 2 for the last equation, solved by secant steps."""
+    """The other solution of nine moments: scan the pencil of Section 2 for the last equation,
+    solved by secant steps."""
     p, q, r = m[1], m[2], m[3]
     mm = [mp.mpf(1)]+m
 

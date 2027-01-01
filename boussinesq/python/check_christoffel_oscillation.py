@@ -1,11 +1,14 @@
 """Checks for tex/christoffel_1_oscillation.tex (normalized Christoffel functions that do not converge).
 
-1. The constants of Sections 2 and 4 for several distances c and epsilon: the factor D_y is at most one on [-1,1] and at most G on [-2,2],
-   the degree loss, the growth 2^(3N) and the gain on the short intervals. Exact rationals or Arb where a bound is used;
+1. The constants of Sections 2 and 4 for several distances c and epsilon:
+   the factor D_y is at most one on [-1,1] and at most G on [-2,2], the degree loss,
+   the growth 2^(3N) and the gain on the short intervals. Exact rationals or Arb where a bound is used;
    a grid test of |D_y| <= 1 as a control.
-2. The constants of Section 3: Markov's inequality on [-2,2], the mesh m = H^2 and the cutoff. The constants of Section 5.
-3. A two-stage example with point masses in place of the short intervals, by the three-term recurrence in high precision.
-   This does not use the low-rank kernel formula of check_christoffel_switch.py and is compared with its values.
+2. The constants of Section 3: Markov's inequality on [-2,2], the mesh m = H^2 and the cutoff.
+The constants of Section 5.
+3. A two-stage example with point masses in place of the short intervals,
+   by the three-term recurrence in high precision. This does not use the low-rank kernel formula of
+   check_christoffel_switch.py and is compared with its values.
 4. The gaps between zeros next to 0 for the same example, from the Jacobi matrix in double precision.
 
 The scales of the example are its own. It illustrates the mechanism and proves nothing about the limits.
@@ -91,7 +94,8 @@ def endpoint() -> None:
 
 
 def recurrence(stages: list, nmax: int, probes: tuple, bits: int = 6) -> tuple[np.ndarray, np.ndarray]:
-    """n/K_n(x,x) at the probes and the off-diagonal Jacobi coefficients, for arcsine law on [-1,1] plus point masses."""
+    """n/K_n(x,x) at the probes and the off-diagonal Jacobi coefficients,
+    for arcsine law on [-1,1] plus point masses."""
     ctx.prec = bits * nmax + 400
     size = nmax + 2 + nmax % 2  # Gauss-Chebyshev nodes: exact for all products that occur
     t = [(arb.pi() * (2 * i + 1) / (2 * size)).cos() for i in range(size // 2)]
@@ -173,10 +177,12 @@ def figure(u: np.ndarray) -> None:
     n = np.arange(1, len(u) + 1)
     # means of two neighbours: for a symmetric measure u_n at 0 has a parity effect of size 1/n
     ax.plot(n[7:-1], (u[7:-1] + u[8:]) / 2, color=blue, lw=2, solid_capstyle="round")
-    for level, text in ((2, "limit for a regular measure on $[-2,2]$ with the same density on $(-1,1)$"), (1, "limit without the outer masses")):
+    for level, text in ((2, "limit for a regular measure on $[-2,2]$ with the same density on $(-1,1)$"),
+                        (1, "limit without the outer masses")):
         ax.axhline(level, color=muted, lw=0.8, zorder=0)
         ax.text(8, level + 0.025, text, fontsize=8, color=muted, va="bottom")
-    ax.set(xscale="log", xlim=(7.5, 1300), ylim=(0.93, 2.15), xlabel="$n$", ylabel=r"$n\lambda_n(0)$", yticks=[1, 1.5, 2])
+    ax.set(xscale="log", xlim=(7.5, 1300), ylim=(0.93, 2.15), xlabel="$n$", ylabel=r"$n\lambda_n(0)$",
+           yticks=[1, 1.5, 2])
     ax.set_xticks([10, 30, 100, 300, 1000], ["10", "30", "100", "300", "1000"])
     ax.minorticks_off()
     fig.savefig(Path(__file__).resolve().parent.parent / "tex" / "fig_christoffel.png", dpi=300)

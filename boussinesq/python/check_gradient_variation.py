@@ -8,62 +8,64 @@ import numpy as np
 from sympy import QQ
 from sympy.polys.rings import ring
 
-R,r,u=ring("r,u",QQ)
+R, r, u = ring("r,u", QQ)
 
-def polynomial(w,d,sign,side,C):
+
+def polynomial(w, d, sign, side, C):
     # D=1 section of the homogeneous residual, with t=|v|.
-    a=QQ(1,4)-C/3
-    x=side*r*u
-    y=r*(1-u)
-    S=(1-y+x)/2
-    A=(1-y-x)/2
-    t=4*y
-    H=(3+4*a)*S*t**2+(1-2*a)*sign*t**3+x**2*(S+2*A)+3*sign*w[0]*t*x*A
-    G=R.zero
+    a = QQ(1, 4)-C/3
+    x = side*r*u
+    y = r*(1-u)
+    S = (1-y+x)/2
+    A = (1-y-x)/2
+    t = 4*y
+    H = (3+4*a)*S*t**2+(1-2*a)*sign*t**3+x**2*(S+2*A)+3*sign*w[0]*t*x*A
+    G = R.zero
     # Terms from differentiating the primitive. G is its t-derivative divided by a(x).
-    co=iter(w[1:])
+    co = iter(w[1:])
     for j in range(d+1):
         for i in range(d+1-j):
-            if i+j<2:
+            if i+j < 2:
                 continue
-            f=x**i*y**j
-            c=next(co)
-            H+=sign*t*c*(f+2*S*((2-i-j)*f+i*x**max(i-1,0)*y**j))
-            G+=QQ(1,4)*c*((2-i-j)*f+j*x**i*y**max(j-1,0))
+            f = x**i*y**j
+            c = next(co)
+            H += sign*t*c*(f+2*S*((2-i-j)*f+i*x**max(i-1, 0)*y**j))
+            G += QQ(1, 4)*c*((2-i-j)*f+j*x**i*y**max(j-1, 0))
     return (4*a*H-S*G**2).exquo(r**2)
 
 
 def bernstein(p):
-    den,z=p.clear_denoms()
+    den, z = p.clear_denoms()
     assert den > 0
-    m,n=z.degrees()
+    m, n = z.degrees()
     # Positive factorial scaling clears every Bernstein denominator.
+
     def change(d):
-        return np.array([[comb(i,j)*factorial(j)*factorial(d-j) for j in range(d+1)] for i in range(d+1)],object)
-    M=np.zeros((m+1,n+1),object)
-    for (i,j),val in z.items():
-        M[i,j]=int(val)
+        return np.array([[comb(i, j)*factorial(j)*factorial(d-j) for j in range(d+1)] for i in range(d+1)], object)
+    M = np.zeros((m+1, n+1), object)
+    for (i, j), val in z.items():
+        M[i, j] = int(val)
     return change(m)@M@change(n).T
 
 
 def halves(mat):
-    n=len(mat)-1
-    l,r=[],[]
+    n = len(mat)-1
+    l, r = [], []
     for j in range(n+1):
         l.append(mat[0]*2**(n-j))
         r.append(mat[-1]*2**(n-j))
-        mat=mat[:-1]+mat[1:]
-    return np.array(l),np.array(r[::-1])
+        mat = mat[:-1]+mat[1:]
+    return np.array(l), np.array(r[::-1])
 
 
-def verify(mat,depth=0):
-    if mat.min()>=0:
-        return 1,depth
-    assert depth<40 and mat[0,0]>0, depth
-    p,q=halves(mat.T)
-    i,j=verify(p,depth+1)
-    k,l=verify(q,depth+1)
-    return i+k,max(j,l)
+def verify(mat, depth=0):
+    if mat.min() >= 0:
+        return 1, depth
+    assert depth < 40 and mat[0, 0] > 0, depth
+    p, q = halves(mat.T)
+    i, j = verify(p, depth+1)
+    k, l = verify(q, depth+1)
+    return i+k, max(j, l)
 
 
 DEGREE = 10

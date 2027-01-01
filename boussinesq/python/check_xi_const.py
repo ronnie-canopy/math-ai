@@ -1,4 +1,5 @@
-"""xi for constant coefficients q_1 = c (real), q_0 = i d (d real): an exact test of Theorem I.4.4 and Proposition II.2.1(iii).
+"""xi for constant coefficients q_1 = c (real), q_0 = i d (d real):
+an exact test of Theorem I.4.4 and Proposition II.2.1(iii).
 
 H = i L_3 acts on e^{ikx} as k^3 - c k - d, so G_H(mu) = (1/2 pi) int dk/(k^3 - c k - d - mu) = i sum 1/(3 k_j^2 - c)
 over the roots k_j of k^3 - c k - d - mu in the upper half plane. For mu = lam + i0 a real root k moves to
@@ -6,7 +7,8 @@ k + i0/(3k^2 - c), so it counts if and only if 3k^2 - c > 0. This gives xi(lam) 
 
 Tested (mpmath, 30 digits):
  0. G_H from residues against the integral at a complex mu;
- 1. Proposition 5.2(iii) and the example after it: xi = 1/2 where k^3 - c k = lam + d has three real roots (c > 0), and not elsewhere;
+ 1. Proposition 5.2(iii) and the example after it: xi = 1/2 where k^3 - c k = lam + d has three real roots (c > 0),
+ and not elsewhere;
  2. Theorem 4.4(i): int (xi - xi0) y^2/(lam^2 + y^2) dlam -> 2d/3;
  3. Theorem 4.4(iii): y^(2/3) int (xi - xi0) [lam/(lam^2 + y^2) - lam/(lam^2 + 64 y^2)] dlam -> c/4;
  4. the coefficient -(5/96) c^2 of the remainder in Theorem 4.4(iii).
@@ -69,7 +71,8 @@ for y in (10, 100, 1000, 10000):
     errs[("i", y)] = abs(v - 2 * D / 3)
 print("3. Theorem 4.4(iii): target c/4 =", mp.nstr(C / 4, 12))
 for y in (10, 100, 1000, 10000):
-    v = y ** (mp.mpf(2) / 3) * integral(lambda lam, y=y: (xi(lam) - xi0(lam)) * (lam / (lam**2 + y**2) - lam / (lam**2 + 64 * y**2)))
+    v = y ** (mp.mpf(2) / 3) * integral(lambda lam, y=y: (xi(lam) - xi0(lam)) * (lam / (lam**2 + y**2)
+                                                                                 - lam / (lam**2 + 64 * y**2)))
     print(f"   y = {y:6d}  {mp.nstr(v, 12)}   error {mp.nstr(v - C / 4, 3)}")
     errs[("ii", y)] = abs(v - C / 4)
 for part in ("i", "ii"):

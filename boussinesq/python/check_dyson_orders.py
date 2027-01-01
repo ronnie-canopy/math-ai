@@ -5,10 +5,10 @@ Q = pi^2/4 (rotation by a right angle, exchanges the two eigenlines). H = i L_{m
 products of m solutions of y'' + Q y = 0, m even.
 
 Use continuous tensor coordinates across jumps, a model for the smooth cells. For k=m/2 and sign=(-1)^(k+1),
-at energy i sign h the solutions of L_{m+1} g = sign h g are followed on the tensor (y^m, y^{m-1}y', ..., y'^m): the source is in
-the last entry only. Exactly k roots of r^(2k+1) = sign have positive real part. The sum G of the positive exponents is the growth rate of the exterior
-power of degree m/2, and the logarithmic (Thouless) formula gives, with N(t) = nu((-t,t)),
-    G(h) = int_0^oo h^2/(t^2+h^2) N(t) dt/t.
+at energy i sign h the solutions of L_{m+1} g = sign h g are followed on the tensor (y^m, y^{m-1}y', ..., y'^m):
+the source is in the last entry only. Exactly k roots of r^(2k+1) = sign have positive real part.
+The sum G of the positive exponents is the growth rate of the exterior power of degree m/2,
+    and the logarithmic (Thouless) formula gives, with N(t) = nu((-t,t)), G(h) = int_0^oo h^2/(t^2+h^2) N(t) dt/t.
 So N(h) ~ C v/log^2(1/h) implies G(h) ~ C v/log(1/h), with v = kappa^2 P/(1-P).
 Codex's theorem: C = m(m+1)(m+2)/6 = 4, 20, 56. The square of the order of the power alone would be 4, 16, 36.
 
@@ -38,7 +38,8 @@ def sym_power(M, m):
 
 
 def cell(Q, m, h):
-    """Transfer of the tensor over a unit cell, w_k' = (m-k) w_{k+1} - k Q w_{k-1}, source sign h w_0/m! in the last entry."""
+    """Transfer of the tensor over a unit cell, w_k' = (m-k) w_{k+1} - k Q w_{k-1},
+    source sign h w_0/m! in the last entry."""
     A = mp.matrix(m + 1, m + 1)
     for k in range(m + 1):
         if k < m:

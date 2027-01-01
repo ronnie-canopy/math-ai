@@ -7,10 +7,13 @@ F(z, y) = det(y - J), a = adj(y - J)_13 (numerator of the Green's function) and
     genus-one pair with nonconstant q_0 (order two) and the genus-four pair of order five.
 (B) H = iL, Q = i^m P on Bloch fibres: g_* has no zero at a real point of the curve, V = F_eta(H, Q) g_*(H, Q)^(-1) has
     the band slopes as eigenvalues, and -3d^2 - q_1 + i[H, K] = V with K bounded.
-(C) Genus one: V = -(3P^2 - g_2/4)(P - <W>)^(-1), and <W> lies in the gap of P. Control: without the row part of M the identity fails.
-(D) thm:perposition, smooth periodic coefficients without a commuting operator: the transport generator G(k) of the Bloch
-    projections is bounded uniformly in the cutoff and in k, with entries O(1/(kappa_j^2 + kappa_l^2)). For Schroedinger operators the
-    entry at the n-th gap grows like kappa/gap. The corrected position i(d/dk - G) is exactly linear in time (finite differences in k).
+(C) Genus one: V = -(3P^2 - g_2/4)(P - <W>)^(-1), and <W> lies in the gap of P. Control:
+without the row part of M the identity fails.
+(D) thm:perposition, smooth periodic coefficients without a commuting operator:
+    the transport generator G(k) of the Bloch projections is bounded uniformly in the cutoff and in k,
+    with entries O(1/(kappa_j^2 + kappa_l^2)). For Schroedinger operators the
+    entry at the n-th gap grows like kappa/gap. The corrected position i(d/dk - G) is exactly linear in time (finite
+    differences in k).
 """
 
 import sys
@@ -294,7 +297,8 @@ def periodic():
 
     def corrected(tt):
         _, u, g, _ = generator(k, n, 3)
-        d = (8 * (moved(k + step, tt) - moved(k - step, tt)) - moved(k + 2 * step, tt) + moved(k - 2 * step, tt)) / (12 * step)
+        d = (8 * (moved(k + step, tt) - moved(k - step, tt)) - moved(k + 2 * step, tt)
+             + moved(k - 2 * step, tt)) / (12 * step)
         return 1j * (d - u @ (g @ (u.conj().T @ moved(k, tt))))
 
     ev, u, _, vel = generator(k, n, 3)

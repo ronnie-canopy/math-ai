@@ -2,13 +2,15 @@
 
 H = i d^n + one term of order j >= 1 of Paper IX, (divform): r_m (j = 2m) or g_m (j = 2m + 1), n = 2k + 1.
 
-1. Numerical, n = 3..11 (exact counterpart in check_single_symbol.py): det(z - A_lambda - c C) = z^n + i lambda - c (symbol) z^j up to the constant, and the matrix of C in the
+1. Numerical, n = 3..11 (exact counterpart in check_single_symbol.py):
+   det(z - A_lambda - c C) = z^n + i lambda - c (symbol) z^j up to the constant, and the matrix of C in the
    eigenbasis of A_lambda is (left factor)(z'^m z^m) or (left factor) z'^m z^m (z + z'), hence without zero entries.
-2. Certified (Krawczyk test in ball arithmetic, python-flint), n = 5, 7, 9 and every j from 1 to n - 2: a coefficient equal to c on
+2. Certified (Krawczyk test in ball arithmetic, python-flint), n = 5, 7, 9 and every j from 1 to n - 2:
+   a coefficient equal to c on
    (-w, w) and zero elsewhere for which E = 1 is an eigenvalue. The real n x n system for (w, c, null vector) has an
    invertible Jacobian, so smoothing both edges and retuning width and height preserves the eigenvalue 1.
-3. Controls: r_0 alone has no such example (the smallest singular value of the matching matrix stays away from zero), and
-   a smooth profile for n = 5, r_1 is solved by Newton's method with an independent integrator.
+3. Controls: r_0 alone has no such example (the smallest singular value of the matching matrix stays away from zero),
+   and a smooth profile for n = 5, r_1 is solved by Newton's method with an independent integrator.
 4. Exact (Gaussian integers), n = 5..13, g_m with m >= 1: the commutators and weights used in the existence proof, and
    the sign change of the first simple root string (absent for m = k - 1).
 """
@@ -23,7 +25,8 @@ ctx.prec = 160
 
 # starting points (n, type, m): (half width w, height c), found by minimizing the smallest singular value
 START = {
-    (5, "g", 0): (1.931258, -1.458139), (5, "r", 1): (1.9461693635, -3.582349975), (5, "g", 1): (1.3792135833, 1.8364803318),
+    (5, "g", 0): (1.931258, -1.458139), (5, "r", 1): (1.9461693635, -3.582349975),
+         (5, "g", 1): (1.3792135833, 1.8364803318),
     (7, "g", 0): None, (7, "r", 1): (2.0663612077, -3.9720601632), (7, "g", 1): (1.6569996431, -2.4127785063),
     (7, "r", 2): (1.6559606460, 4.5331818182), (7, "g", 2): (2.0349714516, 3.7337870763),
     (9, "g", 0): None, (9, "r", 1): (2.1089122972, -4.1628097252), (9, "g", 1): (1.7729418041, 2.7073427384),
@@ -198,7 +201,8 @@ def smallest(n, typ, m, w, c):
 def start(n, typ, m):
     """A starting point by a grid and local minimization, for the entries without one in START."""
     from scipy.optimize import minimize
-    grid = sorted((smallest(n, typ, m, w, c), w, c) for w in np.arange(0.6, 3.4, 0.1) for c in np.arange(-6, 6.1, 0.4) if c)
+    grid = sorted((smallest(n, typ, m, w, c), w, c) for w in np.arange(0.6, 3.4, 0.1) for c in np.arange(-6, 6.1, 0.4)
+                  if c)
     for _, w, c in grid[:12]:
         r = minimize(lambda x: np.log(smallest(n, typ, m, abs(x[0]), x[1]) + 1e-15), (w, c), method="Nelder-Mead",
                      options={"xatol": 1e-12, "fatol": 1e-6, "maxiter": 400})

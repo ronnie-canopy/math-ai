@@ -19,9 +19,8 @@ def exps(lam):
     return np.sort(np.log(np.abs(np.linalg.eigvals(lax3.monodromy(lam, 0.0, pot)))))[::-1]
 
 
-
 def main() -> None:
-    for E in     (3.0, -5.0, 20.0, 0.6, 0.5, 0.4):
+    for E in (3.0, -5.0, 20.0, 0.6, 0.5, 0.4):
         lam = E + 0.03j
         a, b = exps(lam), exps(np.conj(lam))
         T = np.concatenate([[0], np.cumsum(a)])

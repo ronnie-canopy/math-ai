@@ -18,6 +18,7 @@ def channels():
         kap = roots[np.argmax(roots.imag)]
         assert kap.imag > 0
         # -dm = |int_0^infty exp(i(k-conj kap)x) dx|^2 / S.
+
         def weight(k, kap=kap):
             return 2*kap.imag / (TP*abs(k-kap)**2)
 

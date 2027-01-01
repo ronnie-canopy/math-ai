@@ -1,8 +1,9 @@
 """Many eigenvalues at a fixed size of the coefficients, by gluing copies (Proposition IV.4.1(ii)).
 
-Proposition 2.9(i) bounds the number N of eigenvalues by c_1 + c_2 a M. Part (ii): N copies of one pair with an eigenvalue,
-each retuned in three real parameters and placed at gaps l, have N eigenvalues; with l = (2 log N + C) / gamma this is
-proved, so a M <= C N log(N + 1). The single copy is the even pair of the note after Proposition 2.2,
+Proposition 2.9(i) bounds the number N of eigenvalues by c_1 + c_2 a M. Part (ii):
+N copies of one pair with an eigenvalue, each retuned in three real parameters and placed at gaps l, have N eigenvalues;
+with l = (2 log N + C) / gamma this is proved, so a M <= C N log(N + 1).
+    The single copy is the even pair of the note after Proposition 2.2,
     q_1 = s beta(x/b), p = t beta(x/b) + u (x/b) beta(x/b),   b = 3/2,
 with the eigenvalue lam_0 = -19.5957892927 at s = 36.0844744518, t = 2, u = 0 (proved there in ball arithmetic).
 
@@ -55,7 +56,8 @@ def dbump(t: float) -> float:
 
 
 def transfer(lam: float, c: np.ndarray) -> np.ndarray:
-    """Transfer matrix of the jets (psi, psi', psi'') from -b to b for the copy with parameters c = (s, t, u), by RK4."""
+    """Transfer matrix of the jets (psi, psi', psi'') from -b to b for the copy with parameters c = (s, t, u),
+    by RK4."""
     s, t, u = c
     q1 = s * BUMP
     a20 = -1j * lam - 1j * (t * BUMP + u * TT * BUMP) - 0.5 * s * DBUMP

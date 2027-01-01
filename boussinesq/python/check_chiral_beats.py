@@ -42,6 +42,7 @@ def multiply(w, a):
 def beat(detuning):
     zero = (0, 0)
     h = (-1, 1)
+
     def freq(i):
         return 2*mp.pi*(i[0]+mp.sqrt(2)*i[1])
 
@@ -49,6 +50,7 @@ def beat(detuning):
     left = -(2*beta + mp.pi)/3
     middle = left + beta
     right = middle + mp.pi
+
     def poly(k):
         return (k-left)*(k-middle)*(k-right)
 
@@ -56,6 +58,7 @@ def beat(detuning):
     energy = poly(k)
     small = mp.mpf('1e-6')
     w = {zero: 1, h: small, (1, -1): small, (2, 1): mp.mpf('0.02'), (-2, -1): mp.mpf('0.02')}
+
     def symbol(i):
         return poly(k+freq(i))
 

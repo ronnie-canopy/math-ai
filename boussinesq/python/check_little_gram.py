@@ -1,4 +1,5 @@
-"""The two-cusp determinant of notes/little.md (#105) is a constant times a known Gram determinant (notes/little-gram.md).
+"""The two-cusp determinant of notes/little.md (#105) is a constant times a known Gram determinant
+(notes/little-gram.md).
 
 Exact rational arithmetic, Z and its conjugate treated as independent rationals z, w (the identity is polynomial).
 det[L_(a,j)(z^k)] = (-1)^N 2^(2 N^2) det[ [s^(2j-1) r^(2k-1)] g(s) g(r) exp(z s + t s^3 + w r + t r^3)/(2 + s + r) ],
@@ -50,7 +51,8 @@ def power(slope, n, size):
 def cusp_rows(n, a, odd):
     size = 2*n
     g = mul(power(Q(a, 2), -n, size), exponential(odd, size))
-    return [[sum(g[m-i]*comb(k, i)*Q(a)**(k-i) for i in range(min(k, m)+1)) for k in range(size)] for m in range(1, size, 2)]
+    return [[sum(g[m-i]*comb(k, i)*Q(a)**(k-i) for i in range(min(k, m)+1)) for k in range(size)]
+            for m in range(1, size, 2)]
 
 
 def gram(n, plus, minus, exponent):

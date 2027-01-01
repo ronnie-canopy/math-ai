@@ -28,7 +28,7 @@ def determinants():
     a, c = n.coeff(eta), n.subs(eta, 0)
     assert (a*nx.subs(eta, 0)-c*nx.coeff(eta)-left-right).expand() == 0
     assert (sp.resultant((eta*sp.eye(3)-j).det(), n, eta)
-            +left*right).expand() == 0
+            + left*right).expand() == 0
     for m in [4, 5, 7, 8, 10, 11]:
         u = sp.Matrix([[0, 1, 0], [0, 0, 1], [-sp.I*lam, 0, 0]])
         base = sp.I**m*u**m

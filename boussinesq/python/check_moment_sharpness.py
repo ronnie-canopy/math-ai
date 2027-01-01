@@ -2,9 +2,11 @@
 
 A fixed pair of compact support near 0 plus N copies r^2 Q(r x - X_m) of a bump at distances X_{m+1} - X_m = d.
 In the variable s = k/r the transmission factor tends to const * T_Q(s)^N as r -> 0 and d -> infinity.
-A. Error of this limit, for a nonresonant pair and for a resonant one (three real parameters of a bump pair adjusted by Newton's method).
+A. Error of this limit, for a nonresonant pair and for a resonant one (three real parameters of a bump pair adjusted by
+Newton's method).
 B. The weighted norm of the copies, with weight |x|^(1 - eps), tends to zero with r while N is fixed.
-C. T_Q is not exp(i(a s + b)): size of (arg T_Q)'' on [0.8, 1.6], and arg T_Q against the first term (int Q)/(3 s) for large s.
+C. T_Q is not exp(i(a s + b)): size of (arg T_Q)'' on [0.8, 1.6],
+and arg T_Q against the first term (int Q)/(3 s) for large s.
 D. The multiplier T_Q^N on two packets: growth N^|1/p - 1/2|."""
 import numpy as np
 from scipy.integrate import quad, solve_ivp
@@ -27,7 +29,8 @@ def transfer(lam, q, p):
         a, b = q(x), p(x)
         m = np.array([[0, 1, 0], [-a/2, 0, 1], [-1j*lam-1j*b, -a/2, 0]])
         return (m@y.reshape(3, 3)).ravel()
-    return solve_ivp(rhs, (-1, 1), np.eye(3, dtype=complex).ravel(), method='DOP853', rtol=1e-12, atol=1e-13).y[:, -1].reshape(3, 3)
+    return solve_ivp(rhs, (-1, 1), np.eye(3, dtype=complex).ravel(), method='DOP853', rtol=1e-12,
+                     atol=1e-13).y[:, -1].reshape(3, 3)
 
 
 def zero(x):
@@ -59,7 +62,8 @@ def pair(par):
 
 
 def resonant():
-    """psi_0 constant on the right: two complex conditions on the first column of the transfer at zero energy, three parameters."""
+    """psi_0 constant on the right: two complex conditions on the first column of the transfer at zero energy,
+    three parameters."""
     par = np.array([12., 20., -20.])
 
     def f(v):
@@ -102,14 +106,19 @@ def main():
             t = np.array([composite(pr, r, d, 5, s, m) for s, m in zip(ss, mq, strict=True)])
             ratio = t.conj()/t/tq**5
             errs.append(abs(ratio-ratio.mean()).max())
-        print(f'A. {name}: spread of T/T_Q^5 over s for (r, d) = (.1, 6), (.01, 12), (.001, 24):', *(f'{e:.1e}' for e in errs))
+        print(f'A. {name}: spread of T/T_Q^5 over s for (r, d) = (.1, 6), (.01, 12), (.001, 24):',
+              *(f'{e:.1e}' for e in errs))
         assert errs[-1] < .02 and errs[-1] < errs[0]/5
     n, d, eps = 50, 24., .1
     mass = quad(well, -1, 1)[0]
-    weight = lambda x: (1+abs(x))**(1-eps)
-    cost = [[sum(quad(lambda y, r=r, m=m, j=j: r**(1+j)*weight(((m+1)*d+y)/r)**(1+j)*abs(well(y)), -1, 1)[0] for m in range(n))
+
+    def weight(x):
+        return (1+abs(x))**(1-eps)
+    cost = [[sum(quad(lambda y, r=r, m=m, j=j: r**(1+j)*weight(((m+1)*d+y)/r)**(1+j)*abs(well(y)), -1, 1)[0]
+                 for m in range(n))
              for r in (1e-6, 1e-20, 1e-40)] for j in (0, 1)]
-    print('B. weighted norms of 50 copies for r = 1e-6, 1e-20, 1e-40: weight |x|^0.9 on q_1', *(f'{c:.1e}' for c in cost[0]),
+    print('B. weighted norms of 50 copies for r = 1e-6, 1e-20, 1e-40: weight |x|^0.9 on q_1',
+          *(f'{c:.1e}' for c in cost[0]),
           ', weight |x|^1.8 on p', *(f'{c:.1e}' for c in cost[1]))
     for c in cost:
         assert c[2] < .5*c[1] < .25*c[0]
@@ -137,7 +146,8 @@ def main():
         def field(amp, x=x):
             return np.concatenate([np.exp(1j*np.outer(y, k))@amp for y in np.array_split(x, 1+len(x)//500)])
         plain, turned, back = field(chi), field(chi*np.exp(1j*n*arg(k))), field(chi*np.exp(-1j*n*arg(k)))
-        rows.append((abs(turned).sum()/abs(plain).sum(), (abs(plain)**4).sum()**.25/(abs(back)**4).sum()**.25, abs(plain).max()/abs(back).max()))
+        rows.append((abs(turned).sum()/abs(plain).sum(), (abs(plain)**4).sum()**.25/(abs(back)**4).sum()**.25,
+                     abs(plain).max()/abs(back).max()))
     slope = np.log2(np.array(rows[-1])/np.array(rows[-2]))
     print('D. growth exponents for p = 1, 4, infinity (1/2, 1/4, 1/2 predicted):', np.round(slope, 3))
     assert abs(slope-[.5, .25, .5]).max() < .06

@@ -24,7 +24,7 @@ def exact():
 
     energy = i*((2+3*kappa)*u-u**3)
     assert sp.cancel(shifted(shifted(shifted(f)))+q*shifted(f)
-                     +(deriv(q)/2+3*d*(U-V)-energy)*f) == 0
+                     + (deriv(q)/2+3*d*(U-V)-energy)*f) == 0
     transfer = f.subs(c, -i)/f.subs(c, i)
     assert sp.cancel(transfer-((u+1)**2-1+d**2)/((u-1)**2-1+d**2)) == 0
     for sign in (-1, 1):

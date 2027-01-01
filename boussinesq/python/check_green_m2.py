@@ -15,7 +15,8 @@ for m in (2, 4):
     f, g = fg(m)
 
     def put(e: sp.Expr, f: sp.Expr = f, g: sp.Expr = g) -> sp.Expr:
-        rep = {s: dx(f if s.name[0] == "F" else g, int(s.name.split("_")[1])) for s in e.free_symbols if s.name[:2] in ("F_", "G_")}
+        rep = {s: dx(f if s.name[0] == "F" else g, int(s.name.split("_")[1])) for s in e.free_symbols
+               if s.name[:2] in ("F_", "G_")}
         return sp.expand(e.subs(rep, simultaneous=True))
 
     al = put(sp.expand(alpha))
@@ -26,7 +27,8 @@ for m in (2, 4):
     flip = {s: (-1) ** int(s.name.split("_")[1]) * s for s in D.free_symbols if "_" in s.name}
     Ds = sp.expand(D.subs(flip, simultaneous=True))
     diff = sp.expand(nrm - D * Ds)
-    print(m, "norm - D(x-deriv sign flip) D:", diff if len(str(diff)) < 300 else f"{len(sp.Add.make_args(diff))} terms (before using stationarity)")
+    print(m, "norm - D(x-deriv sign flip) D:",
+          diff if len(str(diff)) < 300 else f"{len(sp.Add.make_args(diff))} terms (before using stationarity)")
 
 print("== numeric resolvent test: m = 2, q1 = -3 wp, shifted off the real axis so it is smooth and periodic")
 mp.mp.dps = 30
@@ -36,7 +38,9 @@ w1, w3 = mp.mpf(1), mp.mpc(0, "0.8")  # half periods
 def make_wp():
     tau = w3 / w1
     q = mp.exp(1j * mp.pi * tau)
-    th = lambda n, v, d=0: mp.jtheta(n, v, q, d)
+
+    def th(n, v, d=0):
+        return mp.jtheta(n, v, q, d)
     c = mp.pi / (2 * w1)
     return lambda x: -eta_fix(c, th) - c**2 * d2log(th, c * x)
 
@@ -52,22 +56,33 @@ def eta_fix(c, th):
 
 wp = make_wp()
 print("wp ~ 1/x^2:", mp.nstr(wp(mp.mpf("0.01")) * mp.mpf("0.0001"), 12))
-W = lambda x: wp(x + w3)  # real, smooth, period 2 w1
-W1 = lambda x: mp.diff(W, x)
+
+
+def W(x):
+    return wp(x + w3)  # real, smooth, period 2 w1
+
+
+def W1(x):
+    return mp.diff(W, x)
+
+
 e1, e2_, e3_ = wp(w1), wp(w1 + w3), wp(w3)
 g2 = -4 * (e1 * e2_ + e1 * e3_ + e2_ * e3_)
 g3 = 4 * e1 * e2_ * e3_
 print("e1+e2+e3 =", mp.nstr(e1 + e2_ + e3_, 5), " g2,g3 =", mp.nstr(g2, 8), mp.nstr(g3, 8))
 
 for zz in (mp.mpc(2, "0.7"), mp.mpc(-3, "1.1"), mp.mpc("0.6", -4)):
-    rhs = lambda x, v, zz=zz: [v[1], v[2], (zz + mp.mpf(3) / 2 * W1(x)) * v[0] + 3 * W(x) * v[1]]
+    def rhs(x, v, zz=zz):
+        return [v[1], v[2], (zz + mp.mpf(3) / 2 * W1(x)) * v[0] + 3 * W(x) * v[1]]
     per = 2 * w1
     n = 400
     h = per / n
 
     def transport(x0, steps, M0, zz=zz, h=h):
         M, x = M0.copy(), x0
-        A = lambda s: mp.matrix([[0, 1, 0], [0, 0, 1], [zz + mp.mpf(3) / 2 * W1(s), 3 * W(s), 0]])
+
+        def A(s):
+            return mp.matrix([[0, 1, 0], [0, 0, 1], [zz + mp.mpf(3) / 2 * W1(s), 3 * W(s), 0]])
         for _ in range(steps):
             a1, a2, a3 = A(x), A(x + h / 2), A(x + h)
             k1 = a1 * M
@@ -92,5 +107,6 @@ for zz in (mp.mpc(2, "0.7"), mp.mpc(-3, "1.1"), mp.mpc("0.6", -4)):
     al = -W(x0)  # alpha = q1/3 for F = 1, G = 0
     terms = [(yy + al) / (3 * yy**2 - g2 / 4) for yy in ys]
     print("z =", mp.nstr(zz, 4), "| #decaying at +inf:", len(dec), "| numeric G(x,x) =", mp.nstr(g_num, 10))
-    print("    single-sheet candidates  +(Fy+a)/(3y^2+S):", [mp.nstr(t, 10) for t in terms], " sum:", mp.nstr(sum(terms), 3))
+    print("    single-sheet candidates  +(Fy+a)/(3y^2+S):", [mp.nstr(t, 10) for t in terms], " sum:",
+          mp.nstr(sum(terms), 3))
     mp.mp.dps = 30

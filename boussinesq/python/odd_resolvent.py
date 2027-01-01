@@ -1,11 +1,13 @@
 """The expansion of the diagonal Green's function for odd order n (Part III, Section 3), by formal diagonalization.
 
-H = i d^n + sum_{j <= n-2} h_j d^j. Jets w = (u, u', ..., u^(n-1)), w = D V v with D = diag(theta^b), V = (omega^(ab)): then
-v' = (theta Omega + R) v, R = sum_{m=1}^{n-1} theta^-m R_m, R_m = i h_(n-1-m) V^-1 E_(n-1, n-1-m) V. The formal diagonalization
-v = T u, T = 1 + sum T_m theta^-m (no diagonal part), u' = (theta Omega + Lambda) u, gives the formal projector onto the root theta
+H = i d^n + sum_{j <= n-2} h_j d^j. Jets w = (u, u', ..., u^(n-1)), w = D V v with D = diag(theta^b), V = (omega^(ab)):
+then v' = (theta Omega + R) v, R = sum_{m=1}^{n-1} theta^-m R_m, R_m = i h_(n-1-m) V^-1 E_(n-1, n-1-m) V.
+The formal diagonalization v = T u, T = 1 + sum T_m theta^-m (no diagonal part), u' = (theta Omega + Lambda) u,
+gives the formal projector onto the root theta
 (index 0), and its (1, n) entry is theta^-(n-1) r(theta),
     r(theta) = (1/n) (sum_c T_c0) (sum_d (T^-1)_0d omega^d) = sum_m rho_m theta^-m,   rho_0 = 1/n.
-The rho_m are differential polynomials in the h_j with rational coefficients (computed here in high precision, then rationalized).
+The rho_m are differential polynomials in the h_j with rational coefficients (computed here in high precision, then
+rationalized).
 
 Differential polynomials are dicts {monomial: coefficient}, a monomial a sorted tuple of ((name, order), power).
 """
@@ -174,7 +176,8 @@ def log_coefficients(n: int, rho: list[Poly]) -> list[Poly]:
     """c_m with log(G_H / G_0) = sum_{m >= 1} c_m zeta^-m, zeta = z^(1/n) principal, z = -i lam."""
     s_idx = stable_indices(n)
     sig = [sum(mp.exp(-2j * mp.pi * b * (n - 1 + m) / n) for b in s_idx) for m in range(len(rho))]
-    g = [p_scale(rho[m], sig[m] / (rho[0][()] * sig[0])) for m in range(len(rho))]  # G_H / G_0 = sum g_m zeta^-m, g_0 = 1
+    # G_H / G_0 = sum g_m zeta^-m, g_0 = 1
+    g = [p_scale(rho[m], sig[m] / (rho[0][()] * sig[0])) for m in range(len(rho))]
     # log(1 + y), y = sum_{m >= 1} g_m zeta^-m
     order = len(rho) - 1
     c: list[Poly] = [{} for _ in range(order + 1)]

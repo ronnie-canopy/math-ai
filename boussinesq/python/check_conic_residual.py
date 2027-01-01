@@ -1,9 +1,9 @@
 """Paper II, Proposition 5.5: mu_1(x) lies on no conic if q_1, p have first harmonics only and p is not zero.
 
 The roots are computed at finite h (three-point determinant of the monodromy, Newton's method), independently of the
-frame used in the proof. 1. The second-order coefficients at frequencies 2 and -2 against the closed formulas, for random
-complex harmonics. 2. The best conic through 48 points: residual divided by h against its predicted limit. 3. p = 0 stays
-on a line. 4. Codex's example with a sixth harmonic (issue 340).
+frame used in the proof. 1. The second-order coefficients at frequencies 2 and -2 against the closed formulas,
+for random complex harmonics. 2. The best conic through 48 points: residual divided by h against its predicted limit. 3.
+p = 0 stays on a line. 4. Codex's example with a sixth harmonic (issue 340).
 """
 import numpy as np
 from scipy.linalg import expm

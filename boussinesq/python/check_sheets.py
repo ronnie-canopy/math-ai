@@ -1,4 +1,5 @@
-"""The diagonal Green's function on the three sheets of the curve, and xi at the ends of the bands of multiplicity three.
+"""The diagonal Green's function on the three sheets of the curve,
+and xi at the ends of the bands of multiplicity three.
 
 Paper 2, Proposition 5.9. Setting of Propositions 5.4 and 5.6: Q is formally symmetric, [Q, H] = 0, and on ker(H - lam)
 it acts on the jets (u, u', u'') at x by the matrix J(x, lam). For a point P = (lam, eta) of the curve
@@ -14,7 +15,8 @@ Statements tested here:
        for the roots beta_l of E and mu_j of M (d_3 = -(2/3) p, d_6 and d_9 as in Theorem 4.6). M(mu) = 0 if and only if
        an eigenfunction of Q in ker(H - mu) or in ker(H - conj mu) vanishes at x.
  (iii) for real lam: on S_3 the three values are i (positive), -i (positive), -i (positive); on S_1 they are
-       G, -conj(G), -2 i Im G with G = G_H(x, x, lam + i0), and s = sin^2(pi xi) solves 4 s e_2^3 + (4 s - 1)^3 e_3^2 = 0.
+       G, -conj(G), -2 i Im G with G = G_H(x, x, lam + i0),
+       and s = sin^2(pi xi) solves 4 s e_2^3 + (4 s - 1)^3 e_3^2 = 0.
  (iv)  at an end point e of an interval of S_3: xi -> 1 as lam decreases to e from an interval of S_1 on the right,
        xi -> 0 as lam increases to e from an interval of S_1 on the left, with a difference of order |lam - e|^(1/2).
        The same for periodic coefficients with no commuting operator (monodromy matrix in place of J).
@@ -24,11 +26,12 @@ and, for (iv), on the periodic potential of check_periodic_resolution.py, which 
 
 Part E tests Proposition 5.10 on that periodic potential: the same statements with the monodromy matrix M_x(lam) on the
 jets at x in place of J, the multiplier rho in place of eta, and tau(lam, rho) = (conj lam, 1 / conj rho):
- - the three values i [Pi_k]_13 add up to zero, GG(tau P) = -conj GG(P), GG(P) = i psi_P conj(psi_tauP) / B(psi_P, psi_tauP),
+ - the three values i [Pi_k]_13 add up to zero, GG(tau P) = -conj GG(P),
+   GG(P) = i psi_P conj(psi_tauP) / B(psi_P, psi_tauP),
    and G_H(x, x, lam) is the value on the sheet of the multiplier outside the unit circle (G_H computed without
    Floquet theory, from the dominant solutions);
- - e_3 = i NN / DD with DD the discriminant of det(rho - M) and NN = prod_k N(rho_k) = det(M_13 M + M_12 M_23 - M_13 M_22);
-   DD and NN are real on the real axis; DD < 0 exactly where three multipliers have modulus one;
+ - e_3 = i NN / DD with DD the discriminant of det(rho - M) and NN = prod_k N(rho_k) = det(M_13 M + M_12 M_23 - M_13
+   M_22); DD and NN are real on the real axis; DD < 0 exactly where three multipliers have modulus one;
  - for real lam the values of part (iii) above, with "multiplier outside, inside, on the unit circle" for S_1;
  - at a zero mu of NN (found by the secant method) a Floquet solution at mu or at conj(mu) vanishes at x.
 
@@ -177,7 +180,8 @@ def part_b(num: Numerics, ex: Example, exact: Exact) -> None:
             worst["form"] = max(worst["form"], abs(formula - vals[k]) / abs(vals[k]))
         e2 = vals[0] * vals[1] + vals[0] * vals[2] + vals[1] * vals[2]
         e3 = vals[0] * vals[1] * vals[2]
-        worst["cubic"] = max(worst["cubic"], abs(e2 - e2_fn(w0, w1, lam0)) / abs(e2), abs(e3 - e3_fn(w0, w1, lam0)) / abs(e3),
+        worst["cubic"] = max(worst["cubic"], abs(e2 - e2_fn(w0, w1, lam0)) / abs(e2),
+                             abs(e3 - e3_fn(w0, w1, lam0)) / abs(e3),
                              abs(vals.sum()) / np.abs(vals).max())
     print(f"   B1. four lam with Im lam > 0: G_H against the value on the sheet of psi_-: {worst['green']:.1e};"
           f" GG(tau P) = -conj GG(P): {worst['tau']:.1e};")
@@ -195,7 +199,8 @@ def part_b(num: Numerics, ex: Example, exact: Exact) -> None:
             n3 += 1
             assert int(np.sum(vals.imag > 0)) == 1 and int(np.sum(vals.imag < 0)) == 2, (lam0, vals)
             pos = int(np.argmax(vals.imag))
-            worst3 = max(worst3, float(np.abs(vals.real).max() / np.abs(vals).min()), abs(vals[pos] - green) / abs(green))
+            worst3 = max(worst3, float(np.abs(vals.real).max() / np.abs(vals).min()),
+                         abs(vals[pos] - green) / abs(green))
             continue
         n1 += 1
         expected = [green, -np.conj(green), -2j * green.imag]
@@ -228,7 +233,8 @@ def part_b(num: Numerics, ex: Example, exact: Exact) -> None:
 def report_edge(label: str, dev: list[float], deltas: tuple[float, ...]) -> None:
     ratios = [dev[i + 1] / dev[i] for i in range(len(dev) - 1)]
     expected = [float(np.sqrt(deltas[i + 1] / deltas[i])) for i in range(len(dev) - 1)]
-    print(f"      {label}: " + ", ".join(f"{v:.2e}" for v in dev) + "   ratios " + ", ".join(f"{r:.3f}" for r in ratios))
+    print(f"      {label}: " + ", ".join(f"{v:.2e}" for v in dev) + "   ratios "
+          + ", ".join(f"{r:.3f}" for r in ratios))
     assert dev[-1] < 0.05 and all(abs(r / e - 1) < 0.25 for r, e in zip(ratios, expected, strict=True)), (label, dev)
 
 
@@ -249,7 +255,8 @@ def part_c(num: Numerics) -> None:
             xi = float(np.angle(green) / np.pi)
             assert 0 < xi < 1, (lam0, xi)
             dev.append(1 - xi if left3 else xi)
-        report_edge(label=f"e = {e:9.5f}, S_3 on the {'left: 1 - xi' if left3 else 'right:    xi'}", dev=dev, deltas=deltas)
+        report_edge(label=f"e = {e:9.5f}, S_3 on the {'left: 1 - xi' if left3 else 'right:    xi'}", dev=dev,
+                    deltas=deltas)
 
 
 def count_three(lam0: float, pot: Potential) -> bool:
@@ -282,10 +289,12 @@ def part_d() -> None:
             xi = float(np.angle(green_monodromy(lam=complex(lam0, 0.0), x0=0.3, pot=pot)) / np.pi)
             assert 0 < xi < 1, (lam0, xi)
             dev.append(1 - xi if left3 else xi)
-        report_edge(label=f"e = {e:9.5f}, S_3 on the {'left: 1 - xi' if left3 else 'right:    xi'}", dev=dev, deltas=deltas)
+        report_edge(label=f"e = {e:9.5f}, S_3 on the {'left: 1 - xi' if left3 else 'right:    xi'}", dev=dev,
+                    deltas=deltas)
 
 
-def periodic_sheets(lam0: complex, x0: float, pot: Potential) -> tuple[np.ndarray, np.ndarray, np.ndarray, complex, complex]:
+def periodic_sheets(lam0: complex, x0: float, pot: Potential) -> tuple[np.ndarray, np.ndarray, np.ndarray, complex,
+                                                                       complex]:
     """For the monodromy matrix M_x0(lam0): the multipliers rho_k (decreasing modulus), the Floquet jets at x0, the
     three values i [Pi_k]_13, the discriminant of det(rho - M), and the product of N(rho_k) = [adj(rho_k - M)]_13."""
     ev, er = monodromy(lam=lam0, x0=x0, pot=pot)
@@ -365,11 +374,13 @@ def part_e() -> None:
             assert int(np.sum(vals.imag > 0)) == 1 and int(np.sum(vals.imag < 0)) == 2, (lam0, vals)
             pos = int(np.argmax(vals.imag))
             direct = [1j * abs(er[0, k]) ** 2 / lagrange_form(u=er[:, k], v=er[:, k], x0=x0, pot=pot) for k in range(3)]
-            worst3 = max(worst3, float(np.abs(vals.real).max() / np.abs(vals).min()), abs(vals[pos] - green) / abs(green),
+            worst3 = max(worst3, float(np.abs(vals.real).max() / np.abs(vals).min()),
+                         abs(vals[pos] - green) / abs(green),
                          max(abs(direct[k] - vals[k]) / abs(vals[k]) for k in range(3)))
             continue
         n1 += 1
-        assert int(np.sum(unit)) == 1 and disc.real > 0, "one multiplier of modulus one where the discriminant is positive"
+        assert int(np.sum(
+            unit)) == 1 and disc.real > 0, "one multiplier of modulus one where the discriminant is positive"
         k_phi = int(np.argmax(unit))
         assert k_phi == 1, "the multipliers are sorted by modulus"
         direct_phi = 1j * abs(er[0, 1]) ** 2 / lagrange_form(u=er[:, 1], v=er[:, 1], x0=x0, pot=pot)

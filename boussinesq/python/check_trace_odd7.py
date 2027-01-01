@@ -10,19 +10,20 @@ A. The series. The coefficients h_j built here agree with check_odd_order.symmet
    formula -Re(i c_7) the constant e enters as -(6/7) e, the shift of xi_0, which jumps by 1 - 1/7 at 0. The script
    prints -Re(i c_7), the right side of the zeroth trace formula for n = 7.
 B. Constant coefficients, symbol sigma(k) = k^7 + sum_j h_j (ik)^j: G_H(lam + i0) = i sum 1/sigma'(k) over the roots of
-   sigma = lam with Im k > 0 or real with sigma' > 0 (exact). (i) The expansion to m = 16 on |lam| = 1e4, 3e4, 1e5, seven
-   arguments in [0, pi] (both ends real): |G_H - series| / |G_H| <= C |zeta|^-17 with C about 0.1. (Not at larger |lam|:
-   at 3e6, |zeta|^17 = 5e15 multiplies the rounding error 1e-14 of np.roots.) (iii) int_{-R}^{R} lam^j (xi - xi_0)
-   by quadrature against D_j(R) plus the limit -Re(i^(j+1) c_{7(j+1)}), for j = 0, 1 and R = 1e4, 1e5.
-C. Variable coefficients (the derivative terms): a, ..., e = const + amp cos or sin(0.3 pi x), not periodic with period 1
+   sigma = lam with Im k > 0 or real with sigma' > 0 (exact). (i) The expansion to m = 16 on |lam| = 1e4, 3e4, 1e5,
+   seven arguments in [0, pi] (both ends real): |G_H - series| / |G_H| <= C |zeta|^-17 with C about 0.1.
+   (Not at larger |lam|: at 3e6, |zeta|^17 = 5e15 multiplies the rounding error 1e-14 of np.roots.) (iii) int_{-R}^{R}
+   lam^j (xi - xi_0) by quadrature against D_j(R) plus the limit -Re(i^(j+1) c_{7(j+1)}), for j = 0, 1 and R = 1e4, 1e5.
+C. Variable coefficients (the derivative terms): a, ..., e = const + amp cos or sin(0.3 pi x),
+   not periodic with period 1
    (the projector needs no periodicity; with period 1 every derivative brings 2 pi and c_7 = -420 i is dominated by
    b_xxxx, so the series converges too slowly at |zeta| <= 20). G_H(x_0, x_0, lam) at lam = i y and y e^{i pi/4},
    y = 1e5 ... 1e9, from the projector onto the 4 solutions decaying at +infinity along the 3 decaying at -infinity
    (subspaces integrated with orthonormalization), against the series: (log(G_H/G_0) - sum_{m<=6} c_m zeta^-m) zeta^7
    - c_7 - c_8/zeta - c_9/zeta^2 = O(|zeta|^-3), so c_7, the coefficient of the zeroth trace formula, is tested with
    its derivative terms. Observed: the remainder times |zeta|^3 is 0.06 to 0.10 on both rays, |lam| = 1e5 ... 1e9.
-   Trap: integrate scaled jets diag(|zeta|^-j) w; unscaled jets differ in size by |zeta|^6 and lost G_H (the small (1, 7)
-   entry) to 1e-9 at |lam| = 1e8.
+   Trap: integrate scaled jets diag(|zeta|^-j) w; unscaled jets differ in size by |zeta|^6 and lost G_H (the small (1,
+   7) entry) to 1e-9 at |lam| = 1e8.
 Run from inside python.
 """
 

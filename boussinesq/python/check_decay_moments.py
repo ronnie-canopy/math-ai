@@ -1,22 +1,24 @@
 """Proposition IV.3.3 (prop:moments): zero energy for coefficients with moments instead of exponential decay.
 
-A. Exact (sympy): at lam = 0 the jets v = (u, u', u'' + q_1 u / 2) satisfy v' = (E + Q) v. With V = (v_1, x v_2, x^2 v_3) and
-   tau = log abs(x), dV/dtau = (A_0 + R) V with A_0 = [[0,1,0],[0,1,1],[0,0,2]] and
-   R = [[0,0,0],[-x^2 q_1/2,0,0],[-i x^3 p,-x^2 q_1/2,0]], so int abs(R) dtau = int (abs(x) abs(q_1)/2 + x^2 abs(p) + ...) dx/abs(x)
-   is finite under the moment condition; A_0 has the eigenvalues 0, 1, 2 with eigenvectors (1,0,0), (1,1,0), (1,2,2), whose first
-   components are 1 (so the three Levinson solutions are abs(x)^j (1 + o(1)), j = 0, 1, 2).
-B. Numerical, q_1 = 2/(1+x^2)^2, p = x/(1+x^2)^(5/2) + 0.5/(1+(x-1)^2)^2 (algebraic decay x^-4, not exponential): the smallest
-   eigenvalue of the Gram matrix int_{1 <= abs(x) <= L} u_i conj(u_j) dx of a basis of solutions of H u = 0 grows linearly in L on
-   each half-line, so no solution is square integrable at either end (0 is not an eigenvalue).
+A. Exact (sympy): at lam = 0 the jets v = (u, u', u'' + q_1 u / 2) satisfy v' = (E + Q) v.
+   With V = (v_1, x v_2, x^2 v_3) and tau = log abs(x), dV/dtau = (A_0 + R) V with A_0 = [[0,1,0],[0,1,1],[0,0,2]] and
+   R = [[0,0,0],[-x^2 q_1/2,0,0],[-i x^3 p,-x^2 q_1/2,0]],
+   so int abs(R) dtau = int (abs(x) abs(q_1)/2 + x^2 abs(p) + ...) dx/abs(x)
+   is finite under the moment condition; A_0 has the eigenvalues 0, 1, 2 with eigenvectors (1,0,0), (1,1,0), (1,2,2),
+   whose first components are 1 (so the three Levinson solutions are abs(x)^j (1 + o(1)), j = 0, 1, 2).
+B. Numerical, q_1 = 2/(1+x^2)^2, p = x/(1+x^2)^(5/2) + 0.5/(1+(x-1)^2)^2 (algebraic decay x^-4, not exponential):
+   the smallest eigenvalue of the Gram matrix int_{1 <= abs(x) <= L} u_i conj(u_j) dx of a basis of solutions of H u = 0
+   grows linearly in L on each half-line, so no solution is square integrable at either end (0 is not an eigenvalue).
 C. Sharpness of the weights: for p = b/x^3 (q_1 = 0) on x <= -1, u = abs(x)^s solves H u = 0 exactly when
    s(s-1)(s-2) = -i b, and for b = 10 one root has Re s < -1/2: a solution square integrable at -infinity,
    while int x^2 abs(p) diverges only logarithmically.
    Separately check a smooth integrable whole-line coefficient with a zero eigenvalue when the moment diverges.
-D. Continuity of n = 3 zeta^2 D at zeta = 0 for the example of B: n(0) = B_0(psi_0, chi_0) from the zero-energy solutions with jets
-   tending to e_1 at -infinity and +infinity (extrapolated in the starting point L), and n(zeta) at zeta = zeta_+(lam), lam = +-10^-k,
+D. Continuity of n = 3 zeta^2 D at zeta = 0 for the example of B:
+   n(0) = B_0(psi_0, chi_0) from the zero-energy solutions with jets tending to e_1 at -infinity and +infinity
+   (extrapolated in the starting point L), and n(zeta) at zeta = zeta_+(lam), lam = +-10^-k,
    tends to n(0) != 0; so D has no zeros near 0 and Z is finite.
-Traps: starting the Volterra solutions at a finite L leaves an error of the order of the tail int_L^inf (1+y)^2 abs(Q), here 1/L;
-extrapolate in 1/L.
+Traps: starting the Volterra solutions at a finite L leaves an error of the order of the tail int_L^inf (1+y)^2 abs(Q),
+here 1/L; extrapolate in 1/L.
 """
 
 import numpy as np
@@ -41,7 +43,8 @@ def part_a():
     q1, p = sp.Function("q1")(x), sp.Function("p")(x)
     v1, v2, v3 = (sp.Function(f"v{i}")(x) for i in (1, 2, 3))
     # v' = (E + Q) v at lam = 0, Q = -q1/2 X - p Y
-    dv = {sp.Derivative(v1, x): v2, sp.Derivative(v2, x): v3 - q1 * v1 / 2, sp.Derivative(v3, x): -q1 * v2 / 2 - sp.I * p * v1}
+    dv = {sp.Derivative(v1, x): v2, sp.Derivative(v2, x): v3 - q1 * v1 / 2,
+          sp.Derivative(v3, x): -q1 * v2 / 2 - sp.I * p * v1}
     big_v = [v1, x * v2, x**2 * v3]
     a0 = sp.Matrix([[0, 1, 0], [0, 1, 1], [0, 0, 2]])
     r = sp.Matrix([[0, 0, 0], [-x**2 * q1 / 2, 0, 0], [-sp.I * x**3 * p, -x**2 * q1 / 2, 0]])

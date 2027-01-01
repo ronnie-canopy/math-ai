@@ -10,15 +10,16 @@ A. m = 5, 8, 11 (n = 1, 2, 3) with the pairs of Proposition 3.2 for t_k = k (fro
    eps = 1/100 as there: for the listed eta, the curve is nonsingular (resultants) and has exactly 3n compact ovals.
 B. The example y^3 - 21 z (z+6) y = z^5/10^6 + z (z+6)^3 + 343 z^2 - 7/100 (beta = z + 6, gamma = 7).
 C. The shift of z that makes the monic T free of z^(m-1) keeps deg S = 2n.
-Three oval counters agree: count_ovals of check_m_curves.py (signs of T S at the roots of the discriminant), count
-of check_h2_sharp.py (joint isolation of the discriminant and T) and a bisection counter written here (n = 1 only,
-for speed). Trap: eta too large destroys ovals. A scan over eta = 10^-k gave all 3n ovals from k = 6, 14, 22
-(m = 5, 8, 11) up to the largest k tried (12, 22, 36); at m = 5, eta = 10^-3 gives two. Negative eta needs k >= 10, 20, 34 and is not used.
-Runtime about 160 seconds, mostly the resultants for m = 11.
+Four oval counters agree: count_certified written here (certified root enclosures of FLINT, signs of T S on them), count
+of check_h2_sharp.py (joint isolation of the discriminant and T), count_ovals of check_m_curves.py (n <= 2 only, its
+refinement in sympy takes more than a minute for n = 3) and a bisection counter written here (n = 1 only). Trap: eta too large destroys ovals. A scan over eta = 10^-k gave all 3n ovals from k = 6, 14, 22
+(m = 5, 8, 11) up to the largest k tried (12, 22, 36); at m = 5, eta = 10^-3 gives two. Negative eta needs k >= 10, 20,
+34 and is not used. Runtime about 5 seconds.
 """
 
 from itertools import pairwise
 
+import flint
 import sympy as sp
 from check_h2_sharp import count
 from check_m_curves import count_ovals, nonsingular, rational_curve
@@ -42,9 +43,34 @@ def count_bisect(S, T):
     return sum(1 for (_, b1, s1), (a2, _, s2) in pairwise(ends) if D.eval((b1 + a2)/2) > 0 and s1 == s2)
 
 
-def oval_count(S, T, bisect=False):
-    c = count_ovals(S, T)
+def count_certified(S, T):
+    """Independent counter: disjoint enclosures of the real roots of D by FLINT, and the sign of T S on each."""
+    D, Q = (flint.fmpz_poly([int(a) for a in p.clear_denoms(convert=True)[1].all_coeffs()[::-1]])
+            for p in (-4*S**3 - 27*T**2, T*S))
+    assert D.gcd(D.derivative()).degree() == 0 and D.gcd(Q).degree() == 0
+    saved = flint.ctx.prec
+    try:
+        for prec in (64, 256, 1024, 4096):
+            flint.ctx.prec = prec
+            roots = [r.real for r, _ in D.complex_roots() if r.imag.is_zero()]
+            roots.sort(key=lambda r: r.mid())
+            values = [flint.arb_poly(Q)(r) for r in roots]
+            if all(a < b for a, b in pairwise(roots)) and all(v > 0 or v < 0 for v in values):
+                break
+        else:
+            raise ArithmeticError("signs not decided at 4096 bits")
+    finally:
+        flint.ctx.prec = saved
+    # D < 0 near both infinities, so the roots pair up as ends of the intervals with D > 0.
+    signs = [bool(v > 0) for v in values]
+    return sum(a == b for a, b in zip(signs[::2], signs[1::2], strict=True))
+
+
+def oval_count(S, T, refine=True, bisect=False):
+    c = count_certified(S, T)
     assert count(-S, T) == c
+    if refine:
+        assert count_ovals(S, T) == c
     if bisect:
         assert count_bisect(S, T) == c
     return c
@@ -70,7 +96,7 @@ def main():
         assert T.degree() == m
         keeps_sstar(s0, T, n)
         assert nonsingular(s0, T)
-        c = oval_count(s0, T, bisect=(n == 1))
+        c = oval_count(s0, T, refine=(n <= 2), bisect=(n == 1))
         print(f"m={m}, eta={eta}: deg S={s0.degree()}, nonsingular, compact ovals={c}", flush=True)
         assert c == 3*n
 
@@ -80,7 +106,7 @@ def main():
     assert beta == sp.Poly(z + 6, z, domain="QQ") and gamma == sp.Poly(7, z, domain="QQ")
     assert S == s0 and T == t0 - gamma.mul_ground(eps) + sp.Poly(z**5/10**6, z, domain="QQ")
     assert nonsingular(S, T) and oval_count(S, T, bisect=True) == 3
-    print("m=5 example in the remark: nonsingular, 3 compact ovals (three counters)")
+    print("m=5 example in the remark: nonsingular, 3 compact ovals (four counters)")
     print("ALL PASS")
 
 

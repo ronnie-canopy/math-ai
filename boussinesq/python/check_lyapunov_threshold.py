@@ -22,10 +22,12 @@ arguments in an arc, given as a ball: the three leading principal minors of each
 are enclosed by balls with positive real parts (Sylvester's criterion).  Arcs are bisected until this succeeds.
 The SDP is only a way to find A; it plays no role in the proof.
 
-Comparisons.  (a) The diagonal form A = diag(1, -1, -1) with the shift sqrt(3)/4 used in Theorem I.4.5 is guaranteed to work
-above 4.45 and may also work below it (tested at 4.3 and 4.6 on the real axis, here in floating point).
-(b) Constant coefficients q1 = 1, p = -1 have three real wave numbers for abs(lambda - 1) < 2/(3 sqrt(3)), so no splitting
-of type (1, 2) exists there, and the SDP with all eight vertices cannot have positive margin at lambda = 1.3.  (With that single
+Comparisons.  (a) The diagonal form A = diag(1, -1, -1) with the shift sqrt(3)/4 used in Theorem I.4.5 is guaranteed to
+work above 4.45 and may also work below it (tested at 4.3 and 4.6 on the real axis, here in floating point).
+(b) Constant coefficients q1 = 1, p = -1 have three real wave numbers for abs(lambda - 1) < 2/(3 sqrt(3)),
+so no splitting
+of type (1, 2) exists there, and the SDP with all eight vertices cannot have positive margin at lambda = 1.3.
+ (With that single
 vertex alone it is feasible, with A of inertia (0, 3): the inertia (1, 2) is forced only because the vertex set has 0 in
 its convex hull, where Lyapunov's inertia theorem applies to Theta/r - kappa.)
 Traps: the principal cube root must be taken of z = -i lambda (not lambda); V^{-1} = conj(V)/3.

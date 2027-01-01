@@ -7,7 +7,7 @@ with one positive exponent next to two zero ones. Published special case: period
 Lukic and Yessen, Theorem 1.6). Arithmetic: numpy in double precision; tolerances printed with the errors.
 The mass integral has square root singularities at the band edges and is only a coarse test; the moments do not.
 Not tested: aperiodic blocks at mixed multiplicity, the line, singular spectrum.
-Run time: about 4 seconds on RD's Mac.
+Run time: about 4 seconds on an M-series Mac.
 """
 
 import numpy as np

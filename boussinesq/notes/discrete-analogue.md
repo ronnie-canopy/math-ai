@@ -229,7 +229,7 @@ germ of G_0. RD noted that 20 = C(6, 3). The counts in other periods fit the sam
 |---|---|---|---|---|
 | 2 | 1 | 2 (Groebner) | 2 | 2 |
 | 3 | 3 | 20 (Groebner; Codex's proof) | 20 | 4 |
-| 4 | 4 | 70 (monodromy) | 70 | 8 |
+| 4 | 4 | 70 (monodromy; exact Groebner count over the rationals for the same example, `--wolfram`) | 70 | 8 |
 | 5 | 6 | 924 (monodromy, 40 min) | 924 | 16 |
 
 **Conjecture.** For every N >= 2 a generic germ has exactly C(2g, g) monic preimages.

@@ -1,7 +1,8 @@
 """Proposition prop:smallwindow of Paper VIII, parts (ii), (iii): eigenvalues of 1_I E_H(J) 1_I for H = i d^3.
 
-The operator is K K^* for the kernel sqrt(h/2 pi) exp(i h x u) on I x [-1,1]. mpmath SVD of the Gauss discretization with
-high precision, so that eigenvalues far below machine precision are resolved.
+The operator is K K^* for the kernel sqrt(h/2 pi) exp(i h x u) on I x [-1,1].
+mpmath SVD of the Gauss discretization with high precision,
+so that eigenvalues far below machine precision are resolved.
 """
 import mpmath as mp
 

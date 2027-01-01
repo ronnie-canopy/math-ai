@@ -133,7 +133,8 @@ def smallest_theta(tau: Array, starts: int = 200) -> float:
         value = theta(v=1j * tau.imag @ c, tau=tau)
         return [value.real, value.imag]
 
-    return min(float(np.hypot(*least_squares(f, rng.uniform(-1, 1, 3), xtol=1e-14, ftol=1e-14).fun)) for _ in range(starts))
+    return min(float(np.hypot(*least_squares(f, rng.uniform(-1, 1, 3), xtol=1e-14, ftol=1e-14).fun))
+               for _ in range(starts))
 
 
 for name, data in CURVES.items():
@@ -152,4 +153,5 @@ for name, data in CURVES.items():
         print(f"a-period {col + 1}: largest difference from the printed values {error:.1e}")
         assert error < 1e-5
     print("smallest |theta| on u[K] + R^3:", f"{smallest_theta(tau=tau_matrix):.1e}")
-    print("zeros at real (x, t), |x|, |t| < 6.5:", [np.round(p, 4).tolist() for p in zeros_in_plane(omega_matrix, tau_matrix)])
+    print("zeros at real (x, t), |x|, |t| < 6.5:",
+          [np.round(p, 4).tolist() for p in zeros_in_plane(omega_matrix, tau_matrix)])
