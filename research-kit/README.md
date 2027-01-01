@@ -10,12 +10,23 @@ Shared tools and guidance for the mathematics projects in [math-ai](../README.md
 | [run_checks.py](tools/run_checks.py) | Run a folder of check scripts in parallel |
 | [theorem_search.py](tools/theorem_search.py) | Search published theorem statements, with a recall test |
 | [ps_text.py](tools/ps_text.py) | Extract the text of a PostScript preprint |
+| [wolfram_bench.py](tools/wolfram_bench.py) | Compare local Python and [Wolfram Language](tools/wolfram_bench.wls) on four synthetic problems |
 | [lean](lean/) | Shared Lean 4.33.0 project, and the one copy of Mathlib |
 | [environments](environments/README.md) | SageMath and Julia, pinned |
 
+## Local Wolfram evaluation
+
+On an Apple silicon Mac with Wolfram Engine installed, double-click [Run-Wolfram-Benchmarks.command](tools/Run-Wolfram-Benchmarks.command) in Finder. The launcher tests local execution first. If that fails, it checks [Wolfram Cloud](https://www.wolframcloud.com/) before opening WolframScript’s sign-in prompt. A network failure or HTTP 5xx stops the launcher before sign-in. Once local execution works the comparison runs and prints the temporary results path. See the [activation FAQ](https://www.wolfram.com/engine/faq/) for help with license keys.
+
+From the repository root, run `.venv.nosync/bin/python research-kit/tools/wolfram_bench.py` after activating a local Wolfram Engine. Pass `--python-only` for a baseline or `--json /private/tmp/wolfram-bench.json` to save the individual times and checks. The benchmark uses no project data.
+
+Each median covers three in-process runs. Startup, input construction and result checks are outside the timer. The systems can use different algorithms and internal caches. For Katsura-4, SymPy computes a graded basis then converts to lexicographic order. Wolfram is asked for lexicographic order directly. The checks compare the basis size and a univariate polynomial signature, expansion statistics, exact linear residuals and solution residues, and 20 Bessel zeros rounded to 50 decimal places. These are performance tests, not proof certificates.
+
+See the [free engine terms](https://legal.wolfram.com/terms/wolfram-engine/) before using it beyond evaluation.
+
 ## Use it in a project
 
-Add one line to the project's CLAUDE.md and AGENTS.md:
+Add one line to the project's AGENTS.md:
 
     For Lean, certified numerics and literature searches, read ~/Documents/GitHub/math-ai/research-kit/SKILL.md first.
 

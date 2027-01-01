@@ -5,7 +5,7 @@ description: Shared tools and rules for the mathematics projects on this Mac. Us
 
 # Research kit
 
-Shared by the mathematics projects in `~/Documents/GitHub/math-ai`. A project's own CLAUDE.md or AGENTS.md comes first where they differ. Commands use `K=~/Documents/GitHub/math-ai/research-kit/tools`.
+Shared by the mathematics projects in `~/Documents/GitHub/math-ai`. A project's own AGENTS.md comes first where they differ. Commands use `K=~/Documents/GitHub/math-ai/research-kit/tools`.
 
 ## Which tool
 
