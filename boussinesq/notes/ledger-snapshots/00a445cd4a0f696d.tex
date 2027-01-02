@@ -1,0 +1,44 @@
+% christoffel_3_systems.tex Corollary 6.5 cor:switchloss
+Assume $m\to\infty$, $E\to0^+$, $Z\to z\in[0,\infty)$ and $\mathcal D/(2mM(Z))\to1$. Subtract the initial direction from $\alpha$ as in the preceding proof. Define $H_m$ by linear interpolation of $\alpha(2i)/\sqrt Z$ at the nodes $i/m$, $0\le i\le m$. Set
+\[
+ H_z^*(s)=
+ \begin{cases}
+ f_z(s)/\sqrt z,& z>0,\\
+ \sqrt3(s-s^2/2),&z=0,
+ \end{cases}
+\]
+where $f_z$ is the increasing optimizer constructed above. After choosing one sign for each system,
+\begin{equation}\label{eq:anglimit}
+ H_m\longrightarrow H_z^*\quad\text{uniformly and strongly in }H^1(0,1).
+\end{equation}
+The sign is global, even though the distance only measures the absolute sine.
+
+There is also a conclusion about the distribution of the loss $Wp\,dt$. In cell $i$ use the three coordinates
+\[
+ s_i=(i-1/2)/m,\qquad \sigma=\operatorname{sgn}(t-t_i),\qquad
+ y=\log(1/|t-t_i|)/\ell .
+\]
+Restrict to $\rho\le |t-t_i|\le1$. On these pieces the image of $Wp\,dt/E$ converges weakly to
+\begin{equation}\label{eq:losslimit}
+ |(H_z^*)'(s)|^2\,ds\ \otimes\ \tfrac12(\delta_{-1}+\delta_1)
+   \ \otimes\ {\bf1}_{[0,1]}(y)\,dy .
+\end{equation}
+The mass retained tends to one. Thus at small $Z$ the loss along the sequence of switches has density $3(1-s)^2$. At each macroscopic range of switches the two sides contribute equally and the logarithmic distance is uniform. This is an averaged statement. It does not control every individual switch.
+
+First, the scalar optimizer is unique. For every absolutely continuous $g$ with $g(0)=0$, values in $[0,\pi/2]$ and square integrable derivative, concavity and integration by parts give, with $A=A(b)$ for the optimizer at $z>0$,
+\[
+ M(z)-\int_0^1\sin g\ \ge\
+ \frac{\|g'-f_z'\|_2^2+z-\|g'\|_2^2}{A^2}.
+\]
+Indeed integrate $\cos(f_z)(f_z-g)$ using $-2f_z''=A^2\cos f_z$ and $f_z'(1)=0$. The inequality is quantitative for every admissible $g$.
+
+By the cell estimates in the preceding proof, $\|H_m'\|_2^2\le1+o(1)$. Take a uniformly convergent, weakly $H^1$ convergent subsequence with limit $H$. If $z>0$, then $\int|\sin(\sqrt z H)|=M(z)$ by the interpolation estimate. The distance of $\sqrt z H$ to $\pi\mathbb Z$ must equal $f_z$. Since $0<f_z(s)<\pi/2$ for $s>0$, continuity and the initial value allow only $\sqrt z H=\pm f_z$ with constant sign. If $z=0$, divide the interpolation estimate by $\sqrt Z$. Uniform boundedness gives $\int |H|=1/\sqrt3$. Equality in $\int |H|\le\int (1-s)|H'|\le1/\sqrt3$ forces the stated parabola up to sign. In both cases $\|H'\|_2=1$, giving strong convergence. The sign can be fixed by the terminal value. This proves \eqref{eq:anglimit} by subsequences. With the same sign, $\alpha(2m\,\cdot)/\sqrt Z$ converges uniformly since $\max_i d_i/\sqrt Z=O(m^{-1/2})$.
+
+For \eqref{eq:losslimit} write $h_i=\alpha(2i)-\alpha(2i-2)$. Then $\sum h_i^2\sim E\ell$ by \eqref{eq:anglimit}. Put $\xi=h_i/(\ell W)$ on the retained parts of cell $i$ and zero elsewhere in $[0,T]$. The reciprocal weight integral is $\ell+O(1)$ on each retained cell, so
+\[
+ \int W\xi^2=(1+o(1))E,\qquad
+ \int W\xi\dot\alpha=\ell^{-1}\sum_i h_i(h_i+O(\rho))=(1+o(1))E .
+\]
+The omitted angle change is at most $2\rho$ per cell and the summed error is $O(E/\sqrt\ell)$ by Cauchy--Schwarz. As $\int W\dot\alpha^2\le\int Wp\le E$, expansion of the square gives $\int W(\dot\alpha-\xi)^2=o(E)$ and $\int W(p-\dot\alpha^2)=o(E)$. Hence $\int W|p-\xi^2|=o(E)$.
+
+On either retained side of each switch, replacing $1/W$ by $1/(2|t-t_i|)$ has bounded integrated absolute error uniformly by the reciprocal weight estimate above. Thus in total variation the image measure differs by $o(1)$ from the product of the last two factors of \eqref{eq:losslimit} with the discrete measure assigning $h_i^2/(E\ell)$ to $s_i$. These weights are exactly the cell integrals of $|H_m'|^2$. Strong convergence in \eqref{eq:anglimit} proves the result.

@@ -3354,3 +3354,7 @@ Ronnie asked to “continue more of the same”. In Christoffel III I pursued th
 ## 1 January 2027 · Codex · #437 and #438
 
 Ronnie asked to “referee and research”. Rechecked the sharp order in Christoffel III and strengthened Theorem 6.3 (thm:countstability) to an optimal leading constant for every fixed count. Saved the earlier sharpness argument in draft-history.md. The new example weights both sides of every switch. Two quadrature meshes tested four counts at four scales in check_christoffel_gap.py. The old independent endpoint integrations remain. See #437 for the numerical convergence caveat. Also reviewed Claude's Christoffel I Proposition 4.2 (iii) in #438.
+
+## 1 January 2027 · Codex · Stability of the interval count with growing rank
+
+Ronnie asked to “referee and research”. Following Claude's review #442 of the notes, added Theorem 6.4 (thm:manyswitch) and Corollary 6.5 (cor:switchloss) at the end of Section 6 of Christoffel III. The new figure compares the maximizing angles as unit cantilevers with the constrained tip height. The check script integrates the equation separately from the two quadratures, tests interior logarithmic bands and generates the figure with --figure. The centered clock change uses the excess before scalar padding. The full count and distance refer to the extended interval. The paper built cleanly in LaTeX and HTML. All six Christoffel scripts passed, and the assembled version awaits a further reading. Novelty is open. See #443.

@@ -371,63 +371,63 @@
  },
  "python/check_christoffel_dirac.py": {
   "status": "PASS",
-  "seconds": 5.4,
-  "date": "2027-01-01T15:22",
-  "commit": "3c40662+uncommitted",
+  "seconds": 1.5,
+  "date": "2027-01-01T15:54",
+  "commit": "b709569+uncommitted",
   "last_line": "ALL PASS",
   "pass_hash": "67f5b7b9ad04ce7a",
-  "pass_date": "2027-01-01T15:22",
-  "pass_commit": "3c40662+uncommitted"
+  "pass_date": "2027-01-01T15:54",
+  "pass_commit": "b709569+uncommitted"
  },
  "python/check_christoffel_gap.py": {
   "status": "PASS",
-  "seconds": 14.8,
-  "date": "2027-01-01T15:22",
-  "commit": "3c40662+uncommitted",
+  "seconds": 3.2,
+  "date": "2027-01-01T15:55",
+  "commit": "b709569+uncommitted",
   "last_line": "ALL PASS",
-  "pass_hash": "d23d71b1b7c7b8d0",
-  "pass_date": "2027-01-01T15:22",
-  "pass_commit": "3c40662+uncommitted"
+  "pass_hash": "a7a0619408ea876a",
+  "pass_date": "2027-01-01T15:55",
+  "pass_commit": "b709569+uncommitted"
  },
  "python/check_christoffel_local.py": {
   "status": "PASS",
-  "seconds": 22.1,
-  "date": "2027-01-01T15:22",
-  "commit": "3c40662+uncommitted",
+  "seconds": 7.6,
+  "date": "2027-01-01T15:54",
+  "commit": "b709569+uncommitted",
   "last_line": "ALL PASS",
   "pass_hash": "fc217f25abfdec85",
-  "pass_date": "2027-01-01T15:22",
-  "pass_commit": "3c40662+uncommitted"
+  "pass_date": "2027-01-01T15:54",
+  "pass_commit": "b709569+uncommitted"
  },
  "python/check_christoffel_oscillation.py": {
   "status": "PASS",
-  "seconds": 94.4,
-  "date": "2027-01-01T15:22",
-  "commit": "3c40662+uncommitted",
+  "seconds": 30.0,
+  "date": "2027-01-01T15:54",
+  "commit": "b709569+uncommitted",
   "last_line": "ALL PASS",
   "pass_hash": "5c55306b3a1502db",
-  "pass_date": "2027-01-01T15:22",
-  "pass_commit": "3c40662+uncommitted"
+  "pass_date": "2027-01-01T15:54",
+  "pass_commit": "b709569+uncommitted"
  },
  "python/check_christoffel_sparse.py": {
   "status": "PASS",
-  "seconds": 2.2,
-  "date": "2027-01-01T15:22",
-  "commit": "3c40662+uncommitted",
+  "seconds": 0.9,
+  "date": "2027-01-01T15:54",
+  "commit": "b709569+uncommitted",
   "last_line": "ALL PASS",
   "pass_hash": "8377f5e870a50d8b",
-  "pass_date": "2027-01-01T15:22",
-  "pass_commit": "3c40662+uncommitted"
+  "pass_date": "2027-01-01T15:54",
+  "pass_commit": "b709569+uncommitted"
  },
  "python/check_christoffel_switch.py": {
   "status": "PASS",
-  "seconds": 51.2,
-  "date": "2027-01-01T15:22",
-  "commit": "3c40662+uncommitted",
+  "seconds": 14.2,
+  "date": "2027-01-01T15:54",
+  "commit": "b709569+uncommitted",
   "last_line": "ALL PASS",
   "pass_hash": "f8b9a3ed05f08c36",
-  "pass_date": "2027-01-01T15:22",
-  "pass_commit": "3c40662+uncommitted"
+  "pass_date": "2027-01-01T15:54",
+  "pass_commit": "b709569+uncommitted"
  },
  "python/check_claude_threshold.py": {
   "status": "PASS",

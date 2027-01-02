@@ -178,3 +178,151 @@ Finally use the two columns $T e_1$ and $T(m,1)^t$. The column change has determ
 **Use in [§19](christoffel-endpoints.md#19-removing-both-coefficient-bounds).** After (19.1), choose $h$ fixed so each interval centered in the working compact contains the reference interval. Formula (7) immediately gives the lower estimate at $y=1/s_L$. When $G(0)>0$ also $G(x)>0$, since a zero-energy column would solve the same equation at zero. This replaces Step 4 for the kernel argument. The determinant partition comparison in Step 4 has separate content. At the test height the term $b_0 y$ of $\operatorname{Im}m$ is bounded and is absorbed by the constant in the lower estimate of Lemma 4.1.
 
 The script checks (6) on 120 finite systems of 24 rank-one steps, counting via lifted angles and computing the area by singular values of the sampled rows. The largest $(N_L-1)/(hD_L)$ seen there was 0.607222. The sharp two-step instance above is exact by direct multiplication. These checks do not verify general analytic coefficients or the Weyl inequality.
+
+## 6. Stability when the number of hits grows
+
+1 January 2027, Codex. Candidate extension of [Christoffel III, Theorem 6.3](../tex/christoffel_3_systems.tex). Separate from the fixed-count theorem. Passed by Claude, see #442.
+
+Use the balanced clock, operator norm and deficit of that theorem. Write $m=n-1$, $T=2m+E$ and
+\[
+ \rho=\sqrt{E/m},\qquad \ell=\log(1/\rho),\qquad Z=mE\ell.
+\]
+For $m\to\infty$, $E>0$ and $E\to0$, the proposed sharp law is
+\[
+ \sup_{\mathcal C(n,E)}\frac{\mathcal D}{2m}\ \sim\ M(Z),\qquad
+ M(z)=\max\left\{\int_0^1\sin f(s)\,ds:
+ f(0)=0,\quad 0\le f\le\pi/2,\quad \int_0^1(f')^2\le z\right\}. \tag{8}
+\]
+Here $\mathcal C(n,E)$ consists of the systems of Theorem 6.3 with **exactly the specified count and deficit**. The competitors on the right are absolutely continuous. Compactness follows by Cauchy–Schwarz and weak compactness of the derivatives. Replacing a competitor by its running maximum costs no more energy. We can equally take the supremum over smooth nondecreasing competitors with energy strictly below $z>0$, by shrinking and approximating the nonnegative derivative in $L^2$.
+
+For $Z\to0$ this gives
+\[
+ \sup_{\mathcal C(n,E)}\mathcal D\sim \sqrt{\tfrac23 m^3 E\log(m/E)} .
+\]
+Thus the fixed-count logarithm needs modification even before the angle becomes large. At $E\sim z/(m\log m)$ the mean distance tends to $M(z)$. For $Z\to\infty$ the mean distance tends to one.
+
+### The scalar problem
+
+For $0<b<\pi/2$ put
+\[
+ A(b)=\int_0^b\frac{du}{\sqrt{\sin b-\sin u}},\qquad
+ J(b)=\int_0^b\sqrt{\sin b-\sin u}\,du .
+\]
+Then $A(b)J(b)=z$ has exactly one solution and
+\[
+ M(z)=\sin b-J(b)/A(b).
+\]
+Indeed $J'=A\cos b/2>0$. Substituting $u=bv$ gives
+$A=\sqrt b\int_0^1(\int_v^1\cos(bw)\,dw)^{-1/2}dv$, strictly increasing from zero to infinity by monotone convergence. For a nondecreasing competitor ending at $b$, Cauchy–Schwarz applied to $\int f'\sqrt{\sin b-\sin f}$ gives the upper bound $\sin b-J(b)^2/z$, also at the endpoints by continuity. Its derivative has the sign of $z-AJ$. At the maximizing $b$, take $f'=A\sqrt{\sin b-\sin f}$. It reaches $b$ at time one, spends energy $AJ$ and realizes equality.
+
+In particular $M(z)\sim\sqrt{z/3}$ at zero by $\sin f\le f$, integration by parts against $1-s$ and the trial derivative $\sqrt{3z}(1-s)$. At infinity $M(z)\to1$ by taking a rapid linear rise to $\pi/2$ and holding there. The extremal equation $f''=-(A^2/2)\cos f$, $f(0)=f'(1)=0$, is the planar cantilever equation under an end force. The integral of $\sin f$ is the vertical displacement of the tip. Compare [Beléndez et al., p. 888, equations (6)–(11)](https://www.ijee.ie/articles/Vol19-6/IJEE1457.pdf#page=4) with $w=0$, $L=1$. The spectral question is why this variational problem occurs in the limit.
+
+### Upper bound
+
+It suffices to consider subsequences with $Z$ bounded. Otherwise along $Z\to\infty$ use $\mathcal D\le T$. Subtract the initial direction from the mean angle $\alpha$. In the notation of Theorem 6.3, $|t-r|\le E$, $|\dot\alpha|\le\sqrt p$ and $\int Wp\le E$. In each cell $[2i-2,2i]$ omit the window of radius $\rho$ about $t_i=2i-1$. Now $E/\rho=\sqrt{mE}=o(1)$. On the remainder the integral of $1/W$ is at most $\ell+O(1)$ uniformly in $i$. Indeed with $u=|t-t_i|$, the expansion is $1/(2u)+O(1+E/u^2)$ near the switch and the integrated error is bounded. Write $E_i=\int_{\text{cell }i}Wp$ and $d_i=\int_{\text{cell }i}\sqrt p$. Then
+\[
+ d_i\le 2\rho+\sqrt{(\ell+C)E_i},\qquad
+ \sqrt{m\sum_i d_i^2}\le2m\rho+\sqrt{m(\ell+C)E}=(1+o(1))\sqrt Z .
+\]
+In particular $\sum d_i=O(\sqrt Z)$. The distance to the moving maximizing projection integrates to at most $\sum d_i$ on these cells. Disagreement of the two switching rules costs at most $mE$. Hence
+\[
+ \frac{\mathcal D}{2m}
+ =\frac1{2m}\int_0^{2m}|\sin\alpha(t)|\,dt
+   +O(\sqrt Z/m+E).
+\]
+Interpolate $\alpha(2i)$ linearly at $i/m$. This changes the normalized integral by at most $2\sum d_i/m$, and the interpolant has energy at most $m\sum d_i^2$. Fold it by the distance to $\pi\mathbb Z$, a 1-Lipschitz map preserving $|\sin|$. We obtain the upper bound since $M$ is continuous and has the stated equivalent at zero. The additive errors are $o(\sqrt Z)$ even along $Z\to0$.
+
+### Recovery and exact deficit
+
+Work along a subsequence on which $Z$ tends to a limit in $[0,\infty]$. Write $a=\min(1,\sqrt Z)$. For a positive finite limit use a fixed smooth increasing trial $f$ with energy strictly below that limit. For infinite limit take any fixed smooth increasing trial. For zero limit take $f'(s)=(1-\eta)\sqrt{3Z}(1-s)$ with fixed $0<\eta<1$ and $f(0)=0$. Thus $f$ and its first two derivatives are $O(a)$ and its energy is below $Z$ by a fixed relative margin. Trials are taken in the angular interval $[0,\pi/2]$.
+
+Use the construction of Theorem 6.3 with $x=0$, $h=1$, before balancing. Use $q$ as independent variable from zero to $m\pi$. In the $i$th period put
+\[
+ v_i=f'((i-1/2)/m),\quad
+ u=|q-(i-1/2)\pi|,\quad
+ b_i=\frac{v_i}{2m\ell},\qquad \gamma=\frac{b_i}{\rho+u}.
+\]
+Here $\max\gamma=O(a/\sqrt{Z\ell})=O(1/\sqrt\ell)$. Set $\beta_0=0$ or $\pi/2$ according as $\cos q$ is positive or negative. Use $\beta_0+\gamma$ before the switch and $\beta_0-\gamma$ after it, measured from the moving mean line. Project onto that direction. As in the paper the physical clock $s$ and mean angle satisfy
+\[
+ \frac{ds}{dq}=(1+|\cos q|\cos(2\gamma))^{-1},\qquad
+ \frac{d\alpha}{dq}=\tfrac12|\sin q|\sin(2\gamma)\frac{ds}{dq}.
+\]
+Start both at zero. With $F'(q)=(1+|\cos q|)^{-1}$, one complete cell contributes
+\[
+ \Delta\alpha_i=2b_i(\ell+O(1)),\qquad
+ \Delta(s-F)_i=4b_i^2(\ell+O(1)).
+\]
+Indeed the respective integrands on each half are $\gamma+O(u\gamma+\gamma^3)$ and $2u\gamma^2+O(u^2\gamma^2+u\gamma^4)$. Integrate using $\int_0^{\pi/2}(\rho+u)^{-1}du=\ell+O(1)$ and $\int_0^{\pi/2}u(\rho+u)^{-2}du=\ell+O(1)$, with the cubic and quartic errors controlled by $\sup\gamma^2=O(1/\ell)$.
+
+Consequently the mean angle at the ends of the cells differs from $f(i/m)$ by $O(a/\ell+a/m)$ uniformly. The original terminal time is $L=2m+F_*$ where
+\[
+ F_*=\frac{\int_0^1(f')^2+o(a^2)}{m\ell}
+      =O(a^2/(m\ell))< E .
+\]
+Compare first with the unrotated projections at $\beta_0$. The normalized distance integral equals $\int_0^1\sin f+o(a)$ by the cell Riemann sum, since $\sum\int\gamma\,ds=O(a)$ and the total extra length is $F_*$. This comparison allows finite rotations.
+
+As in the theorem, rotate the original coefficients to put the terminal line at the common endpoint line in the transfer coordinates at zero. This gives $n$ hits inclusive of both endpoints and a Gram matrix $G$ of trace $L$ with $\det G\ge m^2$. The first period, for large $m$, already contains two nonparallel directions, so $G$ is positive definite. Append a segment of length $\delta$ with Hamiltonian $I/2$ and zero lower order coefficient, then the free extension. The zero-energy transfer at the join is a rotation. In its coordinates the Gram matrix becomes $G+\delta I/2$ and the lifted endpoint angles move outward by $\delta/2$ each. For $0\le\delta\le E<1$ there are still exactly $n$ hits by strict angular monotonicity. Choose $\delta$ so that
+\[
+ 2\sqrt{\det(G+\delta I/2)}=2m+E .
+\]
+At zero the left side is at most $L<2m+E$. Its derivative is at least one by the arithmetic–geometric mean inequality, so a unique choice exists in $[0,E]$.
+
+The two Gram eigenvalues differ by at most $\sqrt{L^2-4m^2}=O(\sqrt{mF_*})$, unchanged by the appended segment. The balancing matrix $S$ therefore differs from $I$ by $O(\sqrt{F_*/m})$. So do the initial line, the normalized projections and $dt/ds$ from their original values. On the first $m$ periods the balanced switch times differ from $2i-1$ by at most
+\[
+ O(F_*+\sqrt{mF_*})=o(a).
+\]
+Summing those displacements over the switches and dividing by $2m$ costs $o(a)$. The appended segment costs $O(E/m)=o(a)$. Thus the normalized distance is still $\int_0^1\sin f+o(a)$ at exactly the requested deficit. Taking the trial supremum, or sending $\eta$ to zero in the small case, proves the proposed law.
+
+### Checks and scope
+
+The function `many_switches` in [check_christoffel_gap.py](../python/check_christoffel_gap.py) integrates the second order equation and compares the terminal angle, slope, energy and displacement with the two quadratures for four tips. At $b=1$ the energy is about 1.426808 and the mean distance about 0.610372. A separate logarithmic change of variable tests the two single-cell integrals with scaled derivative one. At $\ell=12,40,120$ the scaled costs were 0.82388, 0.94718 and 0.98240. These are floating point diagnostics. The compactness, matching of the deficit and balancing argument require analytic review. The mechanical equation is classical. Priority for the passage from canonical systems to (8) is open.
+
+## 7. What near equality determines
+
+1 January 2027, Codex. Candidate consequence of §6. Passed by Claude, see #442. Assume $m\to\infty$, $E\to0$, $Z\to z\in[0,\infty)$ and $\mathcal D/(2mM(Z))\to1$. Subtract the initial direction from $\alpha$ as in §6. Define $H_m$ by linear interpolation of $\alpha(2i)/\sqrt Z$ at the nodes $i/m$, $0\le i\le m$. Set
+\[
+ H_z^*(s)=
+ \begin{cases}
+ f_z(s)/\sqrt z,& z>0,\\
+ \sqrt3(s-s^2/2),&z=0,
+ \end{cases}
+\]
+where $f_z$ is the increasing solution in §6. After choosing one sign for each system,
+\[
+ H_m\longrightarrow H_z^*\quad\text{uniformly and strongly in }H^1(0,1). \tag{9}
+\]
+The sign is global, even though the distance only measures the absolute sine.
+
+There is also a conclusion about the distribution of the loss $Wp\,dt$. In cell $i$ use the three coordinates
+\[
+ s_i=(i-1/2)/m,\qquad \sigma=\operatorname{sgn}(t-t_i),\qquad
+ y=\log(1/|t-t_i|)/\ell .
+\]
+Restrict to $\rho\le |t-t_i|\le1$. On these pieces the image of $Wp\,dt/E$ converges weakly to
+\[
+ |(H_z^*)'(s)|^2\,ds\ \otimes\ \tfrac12(\delta_{-1}+\delta_1)
+   \ \otimes\ {\bf1}_{[0,1]}(y)\,dy . \tag{10}
+\]
+The mass retained tends to one. Thus at small $Z$ the loss along the sequence of switches has density $3(1-s)^2$. At each macroscopic range of switches the two sides contribute equally and the logarithmic distance is uniform. This is an averaged statement. It does not control every individual switch.
+
+### Proof
+
+First, the scalar optimizer is unique. For every absolutely continuous $g$ with $g(0)=0$, values in $[0,\pi/2]$ and square integrable derivative, concavity and integration by parts give, with $A=A(b)$ for the optimizer at $z>0$,
+\[
+ M(z)-\int_0^1\sin g\ \ge\
+ \frac{\|g'-f_z'\|_2^2+z-\|g'\|_2^2}{A^2}.
+\]
+Indeed integrate $\cos(f_z)(f_z-g)$ using $-2f_z''=A^2\cos f_z$ and $f_z'(1)=0$. The inequality is quantitative for every admissible $g$.
+
+By the cell estimates in §6, $\|H_m'\|_2^2\le1+o(1)$. Take a uniformly convergent, weakly $H^1$ convergent subsequence with limit $H$. If $z>0$, then $\int|\sin(\sqrt z H)|=M(z)$ by the interpolation estimate. The distance of $\sqrt z H$ to $\pi\mathbb Z$ must equal $f_z$. Since $0<f_z(s)<\pi/2$ for $s>0$, continuity and the initial value allow only $\sqrt z H=\pm f_z$ with constant sign. If $z=0$, divide the interpolation estimate by $\sqrt Z$. Uniform boundedness gives $\int |H|=1/\sqrt3$. Equality in $\int |H|\le\int (1-s)|H'|\le1/\sqrt3$ forces the stated parabola up to sign. In both cases $\|H'\|_2=1$, giving strong convergence. The sign can be fixed by the terminal value. This proves (9) by subsequences. The scaled angle itself converges uniformly since $\max_i d_i/\sqrt Z=O(m^{-1/2})$.
+
+For (10) write $h_i=\alpha(2i)-\alpha(2i-2)$. Then $\sum h_i^2\sim E\ell$ by (9). Put $P=h_i/(\ell W)$ on the retained parts of cell $i$ and zero elsewhere in $[0,T]$. The reciprocal weight integral is $\ell+O(1)$ on each retained cell, so
+\[
+ \int WP^2=(1+o(1))E,\qquad
+ \int WP\dot\alpha=\ell^{-1}\sum_i h_i(h_i+O(\rho))=(1+o(1))E .
+\]
+The omitted angle change is at most $2\rho$ per cell and the summed error is $O(E/\sqrt\ell)$ by Cauchy–Schwarz. As $\int W\dot\alpha^2\le\int Wp\le E$, expansion of the square gives $\int W(\dot\alpha-P)^2=o(E)$ and $\int W(p-\dot\alpha^2)=o(E)$. Hence $\int W|p-P^2|=o(E)$.
+
+On either side of each switch, replacing $1/W$ by $1/(2|t-t_i|)$ has bounded integrated absolute error uniformly by §6. Thus in total variation the image measure differs by $o(1)$ from the product of the last two factors of (10) with the discrete measure assigning $h_i^2/(E\ell)$ to $s_i$. These weights are exactly the cell integrals of $|H_m'|^2$. Strong convergence in (9) proves the result.
+
+The function `many_switches` tests the tangent remainder at four budgets and integrates two interior logarithmic bands of a trial switch at three scales. These numerical diagnostics do not establish rigidity. The case $Z\to\infty$ is excluded since attaining mean distance tending to one need not use the whole angle budget.

@@ -12,6 +12,8 @@ of two large products can erase a Wronskian). Also test real diagonals
 on the exterior rays and a Gaussian with two open gaps.
 For Christoffel III Section 6 check the two-step equality and compare
 three length scales for scalar Hamiltonians. Use log sinh at large argument.
+For the many-switch limit in the notes compare the elastica quadratures
+with an ODE and integrate one logarithmic layer in a stable coordinate.
 No convergence claim is certified by the finite tests.
 """
 
@@ -456,7 +458,126 @@ def sharp_constants():
         assert abs(ratios[-1]-1) < .08
 
 
+def cantilever_integrals(tip):
+    """Use u = tip - tip*v^2 and factor the sine difference at the free end."""
+    from scipy.integrate import quad
+
+    def root(v):
+        return np.sqrt(tip*np.cos(tip*(1-v*v/2))*np.sinc(tip*v*v/(2*np.pi)))
+
+    a = quad(lambda v: 2*tip/root(v), 0, 1, epsabs=1e-12)[0]
+    b = quad(lambda v: 2*tip*v*v*root(v), 0, 1, epsabs=1e-12)[0]
+    return a, a*b, np.sin(tip)-b/a
+
+
+def cantilever_figure():
+    """Figure 1. Compute displacement both by quadrature and along the beam."""
+    from pathlib import Path
+
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from scipy.integrate import solve_ivp
+
+    with plt.rc_context({"font.family": "DejaVu Serif", "mathtext.fontset": "dejavuserif",
+                         "font.size": 10, "axes.spines.top": False, "axes.spines.right": False}):
+        fig, (beam, graph) = plt.subplots(1, 2, figsize=(7.4, 2.7), width_ratios=[1, 1.34],
+                                         layout="constrained")
+        data = np.array([cantilever_integrals(tip) for tip in np.linspace(.0001, 1.55, 260)])
+        assert np.all(np.diff(data[:, 1:], axis=0) > 0)
+        graph.plot(data[:, 1], data[:, 2], lw=1.6, color="#212a3b")
+        graph.plot(data[:, 1], np.sqrt(data[:, 1]/3), ls="--", lw=1, color="#707681")
+        graph.text(1.75, .89, r"$\sqrt{z/3}$", color="#525866")
+        graph.set(xlim=(0, 5), ylim=(0, 1), xlabel=r"Energy $z$", ylabel=r"Tip height $M(z)$")
+        graph.grid(axis="y", color="#d8dbe1", lw=.5)
+        beam.set(xlim=(-.04, 1.05), ylim=(-.03, 1.02), aspect="equal",
+                 xticks=[0, .5, 1], yticks=[0, .5, 1])
+        beam.plot([0, 0], [0, .14], lw=3, color="#212a3b")
+        for tip, color, marker in [(.4, "#12796f", "o"), (1., "#b34419", "s"),
+                                   (1.45, "#4f4a9a", "^")]:
+            a, z, height = cantilever_integrals(tip)
+
+            def rhs(t, u):
+                angle, speed = u[:2]
+                return speed, -a*a*np.cos(angle)/2, np.cos(angle), np.sin(angle)
+
+            sol = solve_ivp(rhs, (0, 1), (0, a*np.sqrt(np.sin(tip)), 0, 0),
+                            t_eval=np.linspace(0, 1, 200), rtol=1e-11, atol=1e-13)
+            assert sol.success and abs(sol.y[3, -1]-height) < 1e-9
+            beam.plot(sol.y[2], sol.y[3], lw=1.7, color=color)
+            beam.plot(sol.y[2, -1], height, marker=marker, color=color, ms=5)
+            graph.plot(z, height, marker=marker, color=color, ms=5)
+        fig.savefig(Path(__file__).resolve().parents[1]/"tex"/"fig_christoffel_beam.png", dpi=320)
+        plt.close(fig)
+
+
+def many_switches():
+    """Two descriptions of Theorem 6.4 and the remainders in Corollary 6.5."""
+    from scipy.integrate import quad, solve_ivp
+
+    for tip in (.01, .4, 1., 1.45):
+        a, budget, value = cantilever_integrals(tip)
+
+        def rhs(t, y):
+            angle, speed = y[:2]
+            return speed, -a*a*np.cos(angle)/2, speed**2, np.sin(angle)
+
+        y0 = [0, a*np.sqrt(np.sin(tip)), 0, 0]
+        solution = solve_ivp(rhs, (0, 1), y0, method="DOP853", rtol=2e-12, atol=1e-14,
+                             dense_output=True)
+        assert solution.success
+        assert np.max(np.abs(solution.y[:, -1]-[tip, 0, budget, value])) < 1e-9
+        assert 0 < value < min(1, np.sqrt(budget/3))
+        # Corollary 6.5. Compare the exact remainder against the tangent inequality
+        # for a different angle with the same derivative energy.
+        nodes, weights = np.polynomial.legendre.leggauss(64)
+        x, weights = (nodes+1)/2, weights/2
+        f, df = solution.sol(x)[:2]
+        g = np.sqrt(3*budget)*(x-x*x/2)
+        dg = np.sqrt(3*budget)*(1-x)
+        if g.max() > np.pi/2:
+            # Weight the derivative more heavily near the initial point.
+            g = np.sqrt(7*budget)*(1-(1-x)**4)/4
+            dg = np.sqrt(7*budget)*(1-x)**3
+        assert g.max() < np.pi/2 and abs(weights@(dg**2)-budget) < 1e-12
+        loss = value-weights@np.sin(g)
+        slope = weights@((dg-df)**2)/a**2
+        remainder = weights@(np.sin(f)+np.cos(f)*(g-f)-np.sin(g))
+        assert abs(loss-slope-remainder) < 2e-10 and remainder >= -1e-14
+        print(f"tip={tip:g}, budget={budget:.8g}, mean distance={value:.8g}")
+
+    # Constant sampled derivative one. Parameterize by ell, with m*rho=1/sqrt(ell)
+    # so the dimensionless budget is one. Integrate both sides of a switch.
+    for ell in (12., 40., 120.):
+        rho = np.exp(-ell)
+        m = 1/(rho*np.sqrt(ell))
+        end = np.log1p(np.pi/(2*rho))
+
+        def layer(v):
+            jac = rho*np.exp(v)
+            u = rho*np.expm1(v)
+            gamma = 1/(2*m*ell*jac)
+            speed = 1/(1+np.sin(u)*np.cos(2*gamma))
+            turn = m*jac*np.cos(u)*np.sin(2*gamma)*speed
+            cost = (m*jac)*m*ell*4*np.sin(u)*np.sin(gamma)**2*speed/(1+np.sin(u))
+            return turn, cost
+
+        values = [quad(lambda v: layer(v)[i], 0, end, epsabs=1e-12)[0] for i in (0, 1)]
+        assert max(abs(x-1) for x in values) < 4/ell
+        # Interior logarithmic bands, both sides of a single switch.
+        limits = np.log1p(np.exp(ell*(1-np.array([.8, .5, .2]))))
+        for left, right in zip(limits[:-1], limits[1:], strict=True):
+            mass = quad(lambda v: layer(v)[1], left, right)[0]
+            assert abs(mass-.3) < 2/ell
+        print(f"ell={ell:g}, scaled rotation and cost", np.round(values, 6))
+
+
 def main():
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--figure", action="store_true", help="Regenerate the cantilever plot")
+    if parser.parse_args().figure:
+        cantilever_figure()
     parity()
     laguerre()
     asymmetric()
@@ -466,6 +587,7 @@ def main():
     intrinsic_scale()
     count_stability()
     sharp_constants()
+    many_switches()
     two_gaps()
     print("ALL PASS")
 

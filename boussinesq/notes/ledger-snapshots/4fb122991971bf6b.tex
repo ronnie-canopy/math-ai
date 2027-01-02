@@ -1,0 +1,89 @@
+% christoffel_3_systems.tex Theorem 6.4 thm:manyswitch
+As $m\to\infty$ and $E\downarrow0$,
+\[
+ \sup_{\mathcal C(n,E)}\frac{\mathcal D}{2m}\sim M(Z).
+\]
+For $Z\to0$ this gives
+\[
+ \sup_{\mathcal C(n,E)}\mathcal D\sim \sqrt{\tfrac23 m^3 E\log(m/E)} .
+\]
+For $E\sim z/(m\log m)$ with $0<z<\infty$ the supremum of the mean distance tends to $M(z)$. For $Z\to\infty$ it tends to one.
+
+\emph{The scalar problem.}
+Replacing a competitor by its running maximum costs no more energy. We can equally take the supremum over smooth nondecreasing competitors with energy strictly below $z$, by shrinking and approximating the nonnegative derivative in $L^2$.
+
+For $0<b<\pi/2$ put
+\[
+ A(b)=\int_0^b\frac{du}{\sqrt{\sin b-\sin u}},\qquad
+ J(b)=\int_0^b\sqrt{\sin b-\sin u}\,du .
+\]
+Then $A(b)J(b)=z$ has exactly one solution and
+\[
+ M(z)=\sin b-J(b)/A(b).
+\]
+Indeed $J'=A\cos b/2>0$. Substituting $u=bv$ gives
+$A=\sqrt b\int_0^1(\int_v^1\cos(bw)\,dw)^{-1/2}dv$, strictly increasing from zero to infinity by monotone convergence. For a nondecreasing competitor ending at $b$, Cauchy--Schwarz applied to $\int f'\sqrt{\sin b-\sin f}$ gives the upper bound $\sin b-J(b)^2/z$, also at the endpoints by continuity. Its derivative has the sign of $z-AJ$. At the maximizing $b$, take $f'=A\sqrt{\sin b-\sin f}$. It reaches $b$ at time one, spends energy $AJ$ and realizes equality.
+
+In particular $M(z)\sim\sqrt{z/3}$ at zero by $\sin f\le f$, integration by parts against $1-s$ and the trial derivative $\sqrt{3z}(1-s)$. At infinity $M(z)\to1$ by taking a rapid linear rise to $\pi/2$ and holding there. The extremal equation $f''=-(A^2/2)\cos f$, $f(0)=f'(1)=0$, is the planar cantilever equation under an end force. The integral of $\sin f$ is the vertical displacement of the tip. See \cite[eqs.~(6)--(11)]{BNB} with $w=0$, $L=1$, and Figure~\ref{fig:beam}.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.92\linewidth]{fig_christoffel_beam.png}
+\caption{Left, unit length cantilevers with tip angles $0.4$, $1$ and $1.45$ radians. Right, the same tip heights on the graph of $M$. The dashed curve gives the small energy approximation.}\label{fig:beam}
+\end{figure}
+
+\smallskip\noindent
+\emph{Upper bound.}
+For $Z\to\infty$ use $\mathcal D\le T$. Otherwise consider a subsequence with $Z$ bounded. Subtract the initial direction from the mean angle $\alpha$. In the notation of Theorem~\ref{thm:countstability}, $|t-r|\le E$, $|\dot\alpha|\le\sqrt p$ and $\int Wp\le E$. In each cell $[2i-2,2i]$ omit the window of radius $\rho$ about $t_i=2i-1$. Now $E/\rho=\sqrt{mE}=o(1)$. On the remainder the integral of $1/W$ is at most $\ell+O(1)$ uniformly in $i$. Indeed with $u=|t-t_i|$, the expansion is $1/(2u)+O(1+E/u^2)$ near the switch and the integrated error is bounded. Outside fixed neighborhoods of the switches $W$ is bounded below uniformly since $|t-r|\le E$. Write $E_i=\int_{2i-2}^{2i}Wp\,dt$ and $d_i=\int_{2i-2}^{2i}\sqrt p\,dt$. Then
+\[
+ d_i\le 2\rho+\sqrt{(\ell+C)E_i},\qquad
+ \sqrt{m\sum_i d_i^2}\le2m\rho+\sqrt{m(\ell+C)E}=(1+o(1))\sqrt Z .
+\]
+In particular $\sum d_i=O(\sqrt Z)$. The distance to the moving maximizing projection integrates to at most $\sum d_i$ on these cells. Disagreement of the two switching rules costs at most $mE$. Hence
+\[
+ \frac{\mathcal D}{2m}
+ =\frac1{2m}\int_0^{2m}|\sin\alpha(t)|\,dt
+   +O(\sqrt Z/m+E).
+\]
+Interpolate $\alpha(2i)$ linearly at $i/m$. This changes the normalized integral by at most $2\sum d_i/m$, and the interpolant has energy at most $m\sum d_i^2$. Fold it by the distance to $\pi\mathbb Z$, a 1-Lipschitz map preserving $|\sin|$. We obtain the upper bound since $M$ is continuous and has the stated equivalent at zero. The additive errors are $o(\sqrt Z)$ even along $Z\to0$.
+
+\smallskip\noindent
+\emph{Attainment at prescribed deficit.}
+Work along a subsequence on which $Z$ tends to a limit in $[0,\infty]$. Write $a=\min(1,\sqrt Z)$. For a positive finite limit use a fixed smooth increasing trial $f$ with energy strictly below that limit. For infinite limit take any fixed smooth increasing trial. For zero limit take $f'(s)=(1-\eta)\sqrt{3Z}(1-s)$ with fixed $0<\eta<1$ and $f(0)=0$. Thus $f$ and its first two derivatives are $O(a)$ and its energy is below $Z$ by a fixed relative margin. Trials are taken in the angular interval $[0,\pi/2]$.
+
+Use the construction of Theorem~\ref{thm:countstability} with $x=0$, $h=1$, before balancing. Use $q$ as independent variable from zero to $m\pi$. In the $i$th period put
+\[
+ v_i=f'((i-1/2)/m),\quad
+ u=|q-(i-1/2)\pi|,\quad
+ b_i=\frac{v_i}{2m\ell},\qquad \gamma=\frac{b_i}{\rho+u}.
+\]
+Here $\max\gamma=O(a/\sqrt{Z\ell})=O(1/\sqrt\ell)$. Set $\beta_0=0$ or $\pi/2$ according as $\cos q$ is positive or negative. Use $\beta_0+\gamma$ before the switch and $\beta_0-\gamma$ after it, measured from the moving mean line. Project onto that direction. As in the fixed-count construction the physical clock $s$ and mean angle satisfy
+\[
+ \frac{ds}{dq}=(1+|\cos q|\cos(2\gamma))^{-1},\qquad
+ \frac{d\alpha}{dq}=\tfrac12|\sin q|\sin(2\gamma)\frac{ds}{dq}.
+\]
+Start both at zero. With $F'(q)=(1+|\cos q|)^{-1}$, one complete cell contributes
+\[
+ \Delta\alpha_i=2b_i(\ell+O(1)),\qquad
+ \Delta(s-F)_i=4b_i^2(\ell+O(1)).
+\]
+Indeed the respective integrands on each half are $\gamma+O(u\gamma+\gamma^3)$ and $2u\gamma^2+O(u^2\gamma^2+u\gamma^4)$. Integrate using $\int_0^{\pi/2}(\rho+u)^{-1}du=\ell+O(1)$ and $\int_0^{\pi/2}u(\rho+u)^{-2}du=\ell+O(1)$, with the cubic and quartic errors controlled by $\sup\gamma^2=O(1/\ell)$.
+
+Consequently the mean angle at the ends of the cells differs from $f(i/m)$ by $O(a/\ell+a/m)$ uniformly. Before appending the final segment the terminal time is $L=2m+F_*$ where
+\[
+ F_*=\frac{\int_0^1(f')^2+o(a^2)}{m\ell}
+      =O(a^2/(m\ell))< E .
+\]
+Compare first with the unrotated projections at $\beta_0$. The normalized distance integral equals $\int_0^1\sin f+o(a)$ by the cell Riemann sum, since $\sum\int\gamma\,ds=O(a)$ and the total extra length is $F_*$. This comparison allows finite rotations.
+
+As in Theorem~\ref{thm:countstability}, use a smooth rotation from the identity through $\pi/2-\alpha(m\pi)-m\pi/2$ to send the common endpoint line to $\R e_2$. This gives $n$ hits inclusive of both endpoints and a Gram matrix $G$ of trace $L$ with $\det G\ge m^2$. The first period, for large $m$, already contains two nonparallel directions, so $G$ is positive definite. Append a segment of length $\delta$ with Hamiltonian $I/2$ and zero lower order coefficient, then the free extension. The zero-energy transfer at the join is a rotation. In its coordinates the Gram matrix becomes $G+\delta I/2$ and the lifted endpoint angles move outward by $\delta/2$ each. For $0\le\delta\le E<1$ there are still exactly $n$ hits by strict angular monotonicity. Choose $\delta$ so that
+\[
+ 2\sqrt{\det(G+\delta I/2)}=2m+E .
+\]
+The prescribed $T=2m+E$ and count $n$ refer to the system including this segment. At $\delta=0$ the left side is at most $L<2m+E$. Its derivative is at least one by the arithmetic--geometric mean inequality, so a unique choice exists in $[0,E]$.
+
+The two Gram eigenvalues differ by at most $\sqrt{L^2-4m^2}=O(\sqrt{mF_*})$, unchanged by the appended segment. The balancing matrix $S$ therefore differs from $I$ by $O(\sqrt{F_*/m})$. So do the initial line, the normalized projections and $dt/ds$ from their original values. On the first $m$ periods the balanced switch times differ from $2i-1$ by at most
+\[
+ O(F_*+\sqrt{mF_*})=o(a).
+\]
+Summing those displacements over the switches and dividing by $2m$ costs $o(a)$. The appended segment costs $O(E/m)=o(a)$. Thus the normalized distance is still $\int_0^1\sin f+o(a)$ at exactly the requested deficit. Taking the trial supremum, or sending $\eta$ to zero in the small case, gives the lower bound.
