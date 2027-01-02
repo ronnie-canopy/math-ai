@@ -1931,13 +1931,13 @@
  },
  "python/check_free_isospectral.py": {
   "status": "PASS",
-  "seconds": 2.0,
-  "date": "2026-12-31T22:08",
-  "commit": "e6083ac+uncommitted",
+  "seconds": 1.9,
+  "date": "2027-01-01T19:42",
+  "commit": "5fe8114+uncommitted",
   "last_line": "ALL PASS",
   "pass_hash": "9b1f9e2c1838cb78",
-  "pass_date": "2026-12-31T22:08",
-  "pass_commit": "e6083ac+uncommitted"
+  "pass_date": "2027-01-01T19:42",
+  "pass_commit": "5fe8114+uncommitted"
  },
  "python/check_free_obstruction.py": {
   "status": "PASS",
@@ -2461,13 +2461,13 @@
  },
  "python/check_infinite_modes.py": {
   "status": "PASS",
-  "seconds": 0.9,
-  "date": "2026-12-31T22:08",
-  "commit": "e6083ac+uncommitted",
+  "seconds": 1.4,
+  "date": "2027-01-01T19:42",
+  "commit": "5fe8114+uncommitted",
   "last_line": "ALL PASS",
-  "pass_hash": "8bbae27cbf47b997",
-  "pass_date": "2026-12-31T22:08",
-  "pass_commit": "e6083ac+uncommitted"
+  "pass_hash": "acab9abe63f52de3",
+  "pass_date": "2027-01-01T19:42",
+  "pass_commit": "5fe8114+uncommitted"
  },
  "python/check_infinite_solitons.py": {
   "status": "PASS",

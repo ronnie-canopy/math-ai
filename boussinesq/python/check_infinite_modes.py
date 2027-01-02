@@ -4,6 +4,11 @@ Check the Schur evolution exactly for a generic finite Lax matrix and by
 time differences for the actual Fourier problem. Test missing indices among
 active ones for all eight signs. Finite truncations cannot prove the
 high-frequency cutoff or classify infinite sequences.
+
+For Theorem 6.2 take determinants with coefficients of any size. Compute the
+Floquet function with mean one from the Fourier matrix alone, on a circle that
+encloses its poles, and read their number from the rank of the Hankel matrix of
+its Laurent moments. Compare the eigenspaces at the double multipliers.
 """
 from itertools import product
 
@@ -64,9 +69,68 @@ def rate_conventions():
     print("Forward and backward rate conventions passed")
 
 
+def determinant_pair(active, signs, d, grid=256):
+    """Coefficients on a grid from the residue system, amplitudes d of any size."""
+    n = np.concatenate([active, -np.array(active)])
+    sign = np.concatenate([signs, signs])
+    d = np.concatenate([d, np.conj(d)])
+    k = W*n
+    root = np.exp(2j*np.pi/3)
+    zeta = np.where(sign == 1, -root**2, root)*k/S3
+    cauchy = 1/(zeta[:, None]-zeta.conj()[None, :])
+    x = np.arange(grid)/grid
+    e = 1j*k*d*np.exp(1j*np.outer(x, k))
+    rate = -sign*k**2/S3
+    system = np.eye(len(k))+e[:, :, None]*cauchy
+    f = np.linalg.solve(system, e[:, :, None])
+    # f = e (1 - cauchy f), so (1 + K) f_t = rate f.
+    u_t = np.linalg.solve(system, rate[None, :, None]*f).sum(axis=(1, 2))
+    freq = 2j*np.pi*np.fft.fftfreq(grid, 1/grid)
+    u_x = np.fft.ifft(freq*np.fft.fft(f.sum(axis=(1, 2))))
+    assert np.linalg.det(system).real.min() > 0
+    return 1.5*u_x, 1.5*u_t
+
+
+def fourier_matrix(p, q, zeta, size=48):
+    j = np.arange(-size, size+1)
+    mu = zeta+1j*W*j
+    at = j[:, None]-j[None, :]
+    p, q = np.fft.fft(p)/len(p), np.fft.fft(q)/len(q)
+    return np.diag(mu**3-zeta**3)+(mu[:, None]+mu[None, :])*p[at]-1j*q[at]
+
+
+def pole_count():
+    rng = np.random.default_rng(3)
+    cases = (([1], [1], .8), ([1, 2], [1, -1], .9), ([1, 2], [1, 1], 2.5),
+             ([2, 3], [-1, 1], 1.2), ([1, 2, 4], [1, -1, 1], .7))
+    for active, signs, size in cases:
+        phase = np.exp(1j*W*rng.random(len(active)))
+        p, q = determinant_pair(active, signs, size*(.5+rng.random(len(active)))*phase)
+        assert max(abs(p.imag).max(), abs(q.imag).max()) < 1e-9*abs(q).max()
+        radius = W/S3*(max(active)+6.5)
+        circle = np.exp(1j*W*np.arange(256)/256)
+        value = []
+        for zeta in radius*circle:
+            h = fourier_matrix(p, q, zeta)
+            keep = np.arange(len(h)) != len(h)//2
+            value.append(1-np.linalg.solve(h[np.ix_(keep, keep)], h[keep, len(h)//2]).sum())
+        m = 2*len(active)+4
+        moment = [(np.array(value)*circle**j).mean() for j in range(1, 2*m)]
+        hankel = np.array([moment[i:i+m] for i in range(m)])
+        s = np.linalg.svd(hankel, compute_uv=False)
+        poles = 2*len(active)
+        assert s[poles-1] > 1e-8*s[0] and s[poles] < 1e-12*s[0]
+        for n in range(1, 7):
+            h = fourier_matrix(p, q, W*n*(-1/S3-1j)/2)
+            null = (np.linalg.svd(h, compute_uv=False) < 1e-6*n**2).sum()
+            assert null == (1 if n in active else 2)
+        print(f"Active {active}: largest |p| {abs(p).max():.0f}, {poles} poles, eigenspaces agree")
+
+
 def main():
     algebra()
     rate_conventions()
+    pole_count()
     dt = 2e-6
     missing = error = 0.
     active = np.inf

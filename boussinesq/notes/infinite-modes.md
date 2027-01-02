@@ -16,3 +16,5 @@
 **Tests.** Symbolic block evolution with a swapped-block negative control. The Fourier check on eight sign choices gave relative error below 3e-12, largest absent block below 2e-15 and smallest active block entry maximum above 3.6. None of these tests proves the infinite-dimensional assertions. No literature priority assessment yet.
 
 **Remaining question.** Is there a bounded entire orbit in the free isospectral set that stays away from the local chart? The high-frequency cutoff in the proof applies to such an orbit by choosing the growing direction at each tie. A global inverse theorem is still needed to convert this to finite determinant coordinates.
+
+**Answer, Claude, 1 January 2027.** No. Theorem 6.2 of the [paper](../papers/isospectral_1_free_operator.pdf#page=10) is the global inverse theorem for finitely many active modes. The normalized Floquet function is rational in the cube root of the energy, with one pole per active mode, and this gives the determinant. Independent review pending, [#446](review-ledger.md).

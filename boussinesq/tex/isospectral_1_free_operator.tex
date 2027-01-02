@@ -22,6 +22,7 @@ for every sequence of signs indexed by the frequencies. The first proof solves t
 in time. The second uses soliton determinants and a nilpotent two by two matrix at every frequency.
 We determine the forward and backward existence times from the decay of the mode amplitudes.
 Solutions returning to zero in both time directions have finite active sets and are dense in this local family.
+They are the only solutions with these multipliers, of any size, that stay bounded for all time.
 \end{abstract}
 \maketitle
 
@@ -92,7 +93,8 @@ $\mathcal N$ is not a $C^1$ submanifold of $X$ in any neighborhood of zero.
 
 Theorem~\ref{thm:connections} continues every finite collection of modes globally
 and constructs tori of arbitrary finite dimension in the slice $q=0$.
-Theorem~\ref{thm:lifespan} characterizes the nearby data giving bounded solutions for all time.
+Theorem~\ref{thm:lifespan} characterizes the nearby data giving bounded solutions for all time, and
+Theorem~\ref{thm:global} finds all such solutions of any size.
 
 \section{One time direction}
 \begin{proof}[Proof of Theorem~\ref{thm:graph}]
@@ -627,9 +629,106 @@ cutoff and the existence-time assertion require the proof. Independent
 review and priority assessment pending.
 \end{status}
 
+\subsection*{Bounded solutions of any size}
+Smallness entered the last theorem only through the amplitudes $c_n$, which Section~4 provides near zero. For solutions bounded
+for all time they can be found without it. Boundedness closes all high modes, and then the Floquet function is rational in
+$\zeta$, with one pole for every open mode.
+
+For $(p,q)\in\mathcal N$ of any size and $n\ne0$ call $n$ \emph{active} if the solutions of $Ly=\eta^3y$ with multiplier $e^{\eta}$,
+$\eta=k_n\omega^2/\sqrt3$, form a space of dimension one and not two. In the notation of Section~4 this means $S_n\ne0$ for large $|n|$.
+The operator $L$ is skew-adjoint, so $n$ and $-n$ are active together.
+For small pairs this is the condition $c_n\ne0$, by the proof of Theorem~\ref{thm:lifespan}.
+
+\begin{theorem}\label{thm:global}
+\begin{enumerate}
+\item[(i)] A nonzero pair in $\mathcal N$ has finitely many active modes if and only if it is the initial value of a solution in
+Theorem~\ref{thm:connections}.
+\item[(ii)] Every nonzero solution of \eqref{eq:flow} on the whole time axis that takes values in $\mathcal N$ and is bounded in $X$ is one of the
+solutions in Theorem~\ref{thm:connections}. In particular it tends to zero in both time directions.
+\end{enumerate}
+\end{theorem}
+
+Without active modes the pair is zero. So the operator $i\partial^3$ is determined by its multipliers together with the condition
+that every double multiplier has two eigenfunctions. Borg's theorem needs no such condition. There the double multipliers of the free operator
+occur at real energies and are unimodular, so the second eigenfunction comes from self-adjointness. Here they occur at
+$\lambda=ik_n^3/(3\sqrt3)$, which is not real.
+
+\begin{proof}
+\emph{The Floquet function.} Let $(p,q)\in\mathcal N$ have finitely many active modes. For every $\zeta$ there is a solution
+$\psi=e^{\zeta x}\chi(x,\zeta)\ne0$ of $L\psi=\zeta^3\psi$ with $\chi$ periodic in $x$. Its multiplier is simple for generic $\zeta$. So $\chi$,
+normalized to mean one, is meromorphic in $\zeta$ with poles independent of $x$. In Fourier modes $L-\zeta^3$ has the diagonal part
+\[
+ D_j(\zeta)=(\zeta+ik_j)^3-\zeta^3=3ik_j(\zeta-r_j^+)(\zeta-r_j^-),\qquad r_j^\pm=\frac{k_j(\pm1-i\sqrt3)}{2\sqrt3} .
+\]
+The points $r_j^\pm$, $j\ne0$, have mutual distances at least $2\pi/\sqrt3$. Draw the disc of radius one about each.
+
+Let $\zeta$ lie outside the discs and $|\zeta|$ be large. Put $g_j=|j|\min(|\zeta-r_j^+|,|\zeta-r_j^-|)$. The larger of the two distances is at least
+$c(|\zeta|+|j|)$, so $|D_j|\ge cg_j(|\zeta|+|j|)$. Treating $8|j|\le|\zeta|$ and $8|j|>|\zeta|$ separately one finds
+\[
+ \sum_{j\ne0}g_j^{-2}\le C|\zeta|^{-2},\qquad \sum_{j\ne0}g_j^{-1}\le C|\zeta|^{-1/2}.
+\]
+With $|\zeta|$ in place of $|n|$, the estimate of $W$ in the proof of Lemma~\ref{lem:schur} gives $\|W\|_{HS}\le C/|\zeta|$ on the modes $j\ne0$.
+So the null vector has a nonzero mode $y_0$. For $y_0=1$ the other modes satisfy
+\[
+ \sum_{j\ne0}|D_j||y_j|^2\le C\sum_{j\ne0}\frac{|V_{j0}|^2}{|D_j|}\le C|\zeta|,\qquad
+ \sum_{j\ne0}|y_j|\le\Bigl(\sum_{j\ne0}\frac1{|D_j|}\Bigr)^{1/2}C|\zeta|^{1/2}\le C|\zeta|^{-1/4}.
+\]
+Now let $\zeta$ be in the disc about $\zeta_0=r_n^\pm$, where $|n|$ is large. On the modes other than $0,n$ the bounds of Lemma~\ref{lem:schur} hold in the whole
+disc. The Schur complement on the modes $0,n$ is $\operatorname{diag}(0,D_n(\zeta))+T(\zeta)$ with $T$ analytic and bounded independently of $n$.
+It vanishes at $\zeta_0$, since $n$ is not active, so $|T(\zeta)|\le C|\zeta-\zeta_0|$, whereas $|D_n(\zeta)|\ge cn^2|\zeta-\zeta_0|$. Thus
+$y_0=1$ is again possible, with $y_n=O(n^{-2})$, and the other modes have $\ell^1$ norm $O(1/|n|)$.
+
+Hence $\chi$ has finitely many poles and tends to one as $\zeta\to\infty$, uniformly in $x$. It is rational in $\zeta$.
+
+\emph{Counting poles.} Let $d$ be the number of poles with multiplicity, and $N$ the number of active modes. The Wronskian $w(\zeta)$ of
+$\psi(\cdot,\zeta),\psi(\cdot,\omega\zeta),\psi(\cdot,\omega^2\zeta)$ does not depend on $x$. It is rational and $w(\zeta)/\zeta^3$ has a finite nonzero limit at infinity, so its
+orders at the points of $\mathbb C$ add up to three. A pole of $\psi$ at $\gamma\ne0$ contributes its multiplicity, with the minus sign, at each of
+$\gamma,\omega\gamma,\omega^2\gamma$. The remaining contributions come from coinciding multipliers. For $\zeta\ne0$ these are the double multipliers at
+$\zeta^3=k_n^3/(3\sqrt3)$, different for different $n$. Near such a point the two
+multipliers are analytic in $z$ and cross transversally. The monodromy matrix on their two-dimensional space is triangular
+in an analytic basis. Its two eigenvectors have a determinant with a simple zero if $n$ is active, and after division
+by the common factor they are independent if it is not. This gives $3N$ in total. At $\zeta=0$ write $\psi=\zeta^{-s}(v_0+\zeta v_1+\zeta^2v_2+\cdots)$ with
+$v_0\ne0$. By $\mathbf M(z)=\mathbf M(0)+O(\zeta^3)$ the jets of $v_0,v_1,v_2$ give a Jordan chain up to triangular combinations, so they are independent and the order is
+$3-3s$. Altogether $3+3N-3d=3$, so $d=N$.
+
+\emph{The amplitudes.} For the active modes let $\zeta_n,\eta_n$ be the points of Section~3 with $\sigma_n=1$. Put
+$\widehat\psi=\psi\prod_j(\zeta-\gamma_j)$ with the product over the poles. It has neither poles nor zeros as a function with values in the solutions. At $\zeta_n$ and $\eta_n$ it lies in the
+same one-dimensional space, so $\widehat\psi(\cdot,\eta_n)=\kappa_n\widehat\psi(\cdot,\zeta_n)$ with $\kappa_n\in\mathbb C\setminus\{0\}$. Since $d=N$, the function
+$\widetilde\psi=\widehat\psi\prod_n(\zeta-\eta_n)^{-1}$ is again $e^{\zeta x}(1+O(\zeta^{-1}))$. It has simple poles at the $\eta_n$, and its residue there is
+$-c_n\widetilde\psi(x,\zeta_n)$ with a constant $c_n\ne0$. This is \eqref{eq:f}, for complex amplitudes that are not yet paired. The two leading
+coefficients of $(L-\zeta^3)\widetilde\psi=0$ at infinity express $(p,q)$ by $c$ as in Section~3.
+
+Let $c_n(t)=c_ne^{-\lambda_nt}$ and let $\tau(x,t)$ be the corresponding determinant. In its expansion over subsets, in the proof of
+Theorem~\ref{thm:connections}, the subset of all positive active indices alone has the highest frequency in $x$, with nonzero coefficient.
+So $\tau(\cdot,0)$ is not identically zero. Where it is nonzero, $\sum f_n=\tau_x/\tau$. As the $f_n$ are bounded, it has no real zeros.
+Therefore $(p,q)=\frac32(u_x,u_t)$ at $t=0$ with $u=\tau_x/\tau$, and the right side solves \eqref{eq:flow} for small $|t|$. Every time derivative at $t=0$ is determined by the
+real initial pair. So this solution is real for small real $t$, and by analyticity for all real $t$ where it is defined. For large $t$
+it is $\Psi_\sigma(c(t))$ with $\sigma=1$ and small $c(t)$. Complex conjugation replaces $c_n$ by $\overline{c_{-n}}$, and $\Psi_\sigma$ is injective near
+zero, also on complex sequences. So $c_{-n}=\overline{c_n}$, which proves one direction of (i).
+
+Conversely, for a finite determinant the Wronskian of $\widetilde\psi$ is a constant multiple of $\zeta^3$, since the residue
+relations cancel its poles. So $\widetilde\psi(\cdot,\zeta_n)$ and $\widetilde\psi(\cdot,\eta_n)$ are independent for every $n$ outside the finite set of active frequencies, and $n$ is not active.
+
+\emph{Bounded solutions.} Let the norm in $X$ be at most $M$ for all times. By the proof of Theorem~\ref{thm:lifespan} there are $n_M$ and $C_M$ such that for
+$n\ge n_M$ and all $t$ the larger of $|S_{n0}|,|S_{0n}|$ controls $S_n$, $|S_n|\le C_M$, and
+\[
+ |(S_{0n})_t+\lambda_n S_{0n}|+|(S_{n0})_t-\lambda_n S_{n0}|\le C_M|S_n|,\qquad \lambda_n>2C_M .
+\]
+Suppose $S_n\ne0$ at some time. If $|S_{n0}|\ge|S_{0n}|$ there, then this persists for all later times and $|S_{n0}|$ grows exponentially. Otherwise
+the same holds for $S_{0n}$ in the other time direction. Both contradict the bound. So only finitely many modes are active at each time. By (i) the value at time zero is the
+initial value of a solution in Theorem~\ref{thm:connections}, and the uniqueness in Theorem~\ref{thm:lifespan}, whose proof uses no smallness, gives (ii).
+\end{proof}
+
+\begin{status}
+Claude, 1 January 2027. Proved above, author model only, independent review pending. It answers the second part of the former first question.
+check\_infinite\_modes.py computes $\chi$ from the Fourier matrix for determinants with large coefficients and finds the number of its poles from
+the rank of the Hankel matrix of its Laurent moments: two per active positive frequency. It also compares the dimension of the
+eigenspaces at the double multipliers with the active set. Novelty not checked.
+\end{status}
+
 \subsection*{Questions}
 \begin{enumerate}
-\item Describe $\mathcal N$ globally. Must every bounded entire solution in $\mathcal N$ enter the small neighborhood of Theorem~\ref{thm:lifespan}?
+\item Describe $\mathcal N$ globally. By Theorem~\ref{thm:global} only pairs with infinitely many active modes remain. Are they given by infinite determinants with amplitudes of any size?
 \item What is the largest radius in $\dot H^1$ on which every $p$ admits a real completion? The mean-zero $p$ maximizing $\int p^3$ for
 given $\|p\|_1$ gives, by Theorem~\ref{thm:obstruction}, a numerical upper bound $204.69$. For $p$ proportional to $\cos2\pi x$ the branches
 of Theorem~\ref{thm:branches} that we continued numerically end at folds with $\|p\|_1$ between $163$ and $164$, where the theorem gives no obstruction.
