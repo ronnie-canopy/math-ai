@@ -1,0 +1,77 @@
+% bsq_4_scattering_embedded.tex Theorem 5.3 thm:decaywaves
+Let $q_1$, $p$ be as in Proposition~\ref{prop:decay}.
+\begin{enumerate}
+\item[(i)] Let $\delta>0$ and let $P_\delta$ be the projection onto the frequencies $|k|\ge\delta$. The operators $W_\pm P_\delta$ are bounded on $L^p(\R)$ for $1<p<\infty$, and the estimates of Theorem~\ref{thm:timedecay}(ii) hold for $e^{-itH}P_{\rm ac}\mathbf1_{\{|H|\ge\delta^3\}}$. The constants depend on $\delta$.
+\item[(ii)] If $\int_\R\bigl((1+|x|)|q_1|+(1+x^2)|p|\bigr)dx<\infty$, then parts (i) and (ii) of Theorem~\ref{thm:timedecay} hold for $H$.
+\item[(iii)] If in addition $Hu=0$ has no bounded solution except $u=0$, then for all $x$, $y$ and $t\ne0$ the kernel of $e^{-itH}P_{\rm ac}$ satisfies
+\[
+ |K_t(x,y)|\le C\,\frac{(1+|x|)(1+|y|)}{|t|} ,
+\]
+and $K_t(x,y)=o(|t|^{-1})$ as $|t|\to\infty$, uniformly on compact sets.
+\end{enumerate}
+
+In the jets \eqref{eq:canonical} the form is $B_0(a,b)=a_3\bar b_1-a_2\bar b_2+a_1\bar b_3$. Define $[a,b]\in\C^3$ by $B_0(c,[a,b])=\det(c,a,b)$ for all $c$. It is antilinear in $a$ and $b$, and its first component is $\overline{a_1b_2-a_2b_1}$. If $M$ preserves $B_0$ and $\det M=1$, then $[Ma,Mb]=M[a,b]$. So $[v_\psi,v_\chi]$ is the
+jet of a solution for real $\lambda$. It is orthogonal to $\psi$ and $\chi$, hence a multiple of $\varphi$. At $-\infty$ the coefficient of $e^{-\bar\zeta x}$ in $\chi$ is $\overline D$ and $\bar\zeta-\zeta=ik$. This gives the factor in \eqref{eq:wronskian}, that is $v_\varphi=-[v_\psi,v_\chi]/(\sqrt3|k|D)$. As before let $\alpha(x,k)=e^{-ikx}\varphi(x,k^3)$.
+
+(i) By Proposition~\ref{prop:decay}(i) the functions $\overline{\psi(x,\bar\lambda)}$, $\overline{\chi(x,\lambda)}$ and $D(\lambda)$ are analytic in $k$ in the sectors $|\arg(\pm k)|<\frac\pi6$. So \eqref{eq:wronskian} continues $\alpha(x,\cdot)$ to these sectors, with poles at most at the zeros of $D$. By \eqref{eq:volterra} the functions $e^{-\zeta x}(\psi,\zeta^{-1}\psi_x)$ and
+$e^{\bar\zeta x}(\chi,\bar\zeta^{-1}\chi_x)$ differ from $(1,1)$ and $(1,-1)$ by $O(1/|k|)$ for $|k|\ge\delta/2$, uniformly for $x\in\R$. In a narrow closed sector the only zeros of $D$ with $|k|\ge\delta/2$ are the finitely many points of $Z$. They are simple and the numerator vanishes there. By the maximum principle on small disks $\alpha$ is bounded in this
+region, and $\alpha-1=O(1/|k|)$. Cauchy's estimate gives $|\partial_k\alpha(x,k)|\le C_\delta k^{-2}$ for real $|k|\ge\delta$, uniformly for $x\in\R$. The formula for $W_-$ in the proof of Proposition~\ref{prop:decay}(iv) reads, on frequencies $k\ge\delta$,
+\[
+ W_-f(x)=\alpha(x,\delta)P_{>\delta}f(x)+\int_\delta^\infty\partial_s\alpha(x,s)\,(P_{>s}f)(x)\,ds ,
+\]
+and its norm on $L^p$ is at most $C\bigl(1+\int_\delta^\infty s^{-2}ds\bigr)$ by M.~Riesz's theorem. The same holds for $k\le-\delta$, and $W_+$ is $W_-$ after the Fourier multiplier $\overline T$, $T(k)=\lim_{x\to\infty}\alpha(x,k)$. The time decay follows as in Theorem~\ref{thm:timedecay}(ii), where only the bounded variation of $\alpha(x,\cdot)$ is used, uniformly in $x$.
+
+(ii) It remains to consider small $r=|k|$. We use the notation of the proof of Proposition~\ref{prop:momentdelay}(iii), and $g(y)=|y||q_1(y)|+y^2|p(y)|$. Choose $r_0\le1$ such that for $0<r\le r_0$ there are no points of $Z$, and $|n|$ is bounded below if $n(0)\ne0$, $|D|$ if $n(0)=0$. The norm $\|\cdot\|_{\rm bv}$ refers to the variable $r\in(0,r_0]$ for a fixed sign of $k$.
+
+\emph{The amplitudes.} We claim that, uniformly in $x$,
+\begin{equation}\label{eq:lowbv}
+ \|\alpha(x,\cdot)\|_{\rm bv}\le C,\qquad \bigl\|\mathbf1_{\{r|x|\ge1\}}e^{-ikx}D_r^{-1}v_\varphi(x)\bigr\|_{\rm bv}\le C .
+\end{equation}
+By symmetry let $x\ge0$. Put $h_\psi=D_r^{-1}U_+(x)^{-1}v_\psi(x)$ and $h_\chi=D_r^{-1}U_+(x)^{-1}v_\chi(x)$. The second and third steps of that proof bound $e^{\bar\zeta x}D_r^{-1}v_\chi(x)$ for $rx\ge1$ and $h_\chi$ for $rx\le1$ in $\|\cdot\|_{\rm bv}$, since they apply with the end point $x$ in place of $1/r$ and $0$,
+and the additional indicator functions have variation at most two. At $x=0$ we have $h_\psi=(D_r^{-1}gD_r)h_-$ with the constant matrix $g$ and the function $h_-$ of that proof. If $n(0)\ne0$, then $D^{-1}=3\zeta^2/n$ and the entries of $r^2D_r^{-1}gD_r$ are polynomials in $r$. If $n(0)=0$, then those of $D_r^{-1}gD_r$ are, and $D^{-1}$ has bounded variation. So
+$\overline D{}^{-1}h_\psi$ has bounded variation at $x=0$, and the linear equation for $h$ preserves this for $0\le rx\le1$, both for fixed $x$ and for fixed $rx$. The latter gives bounded variation of $D_r^{-1}v_\psi/\overline D$ and $D_r^{-1}v_\varphi$ at the moving point $1/r$, by the first step of that proof. For $rx\ge1$ continue by \eqref{eq:volterra} from $1/r$ to $x$. The propagators $e^{(\theta_j-\zeta)(x-y)}$ and the perturbation, with norm at most $Cg(y)$, are as in the second step. So $\overline D{}^{-1}e^{-\zeta x}D_r^{-1}v_\psi(x)$ is bounded in
+$\|\cdot\|_{\rm bv}$. Finally $[D_ra,D_rb]=rD_r[a,b]$, and so
+\[
+ v_\varphi=-\tfrac1{\sqrt3}\,U_+D_r\bigl[\overline D{}^{-1}h_\psi,h_\chi\bigr],\qquad
+ D_r^{-1}v_\varphi=-\tfrac1{\sqrt3}\bigl[\overline D{}^{-1}D_r^{-1}v_\psi,D_r^{-1}v_\chi\bigr].
+\]
+The first formula, with the bounds for the first row of $U_+D_r$ in the third step, gives \eqref{eq:lowbv} for $rx\le1$, and the second gives it for $rx\ge1$. In particular $T$ has bounded variation, and the time decay follows as before.
+
+\emph{A kernel bound.} Suppose that $\|a(x,\cdot)\|_{\rm bv}\le C$ and $\int_0^{r_0}|a(x,r)|\,dr\le C/|x|$. Then
+\begin{equation}\label{eq:hilbert}
+ \Bigl|\int_0^{r_0}e^{ir(x-z)}a(x,r)\,dr\Bigr|\le\frac{C'}{|x|+|z|},
+\end{equation}
+by the second bound if $|z|\le2|x|$, and otherwise by an integration by parts. By Hilbert's inequality such a kernel defines a bounded operator on $L^p$, $1<p<\infty$.
+
+\emph{Low energies in $L^p$.} We may take $k=r>0$ and $x>0$. The part $r x\le1$ of $\alpha$ satisfies the hypotheses of \eqref{eq:hilbert} by \eqref{eq:lowbv}. Let $rx\ge1$. In the basis $\mathsf P$ of eigenvectors for the roots $\theta_1=\zeta$, $\theta_2=ik$, $\theta_3=-\bar\zeta$ let $b=\mathsf P^{-1}v_\varphi$ and $f=\mathsf P^{-1}\mathsf Qv_\varphi$, so that $\varphi=b_1+b_2+b_3$. As in the proof
+of Proposition~\ref{prop:decay}(iv), with $x_r=1/r$,
+\begin{gather*}
+ b_1=-\int_x^\infty e^{\zeta(x-y)}f_1(y)\,dy,\qquad b_2=T(k)e^{ikx}-\int_x^\infty e^{ik(x-y)}f_2(y)\,dy,\\
+ b_3=e^{-\bar\zeta(x-x_r)}b_3(x_r)+\int_{x_r}^xe^{-\bar\zeta(x-y)}f_3(y)\,dy .
+\end{gather*}
+Let $m_{j,y}(r)=\mathbf1_{\{ry\ge1\}}e^{-iky}f_j(y)$. By \eqref{eq:lowbv} and the scaling of $\mathsf Q$, $\|m_{j,y}\|_{\rm bv}\le Cg(y)$. The contributions to $\alpha=e^{-ikx}\varphi$ are the following.
+\begin{enumerate}
+\item[(a)] $T(k)\mathbf1_{\{rx\ge1\}}$ is $T(k)$, a Fourier multiplier, minus a term to which \eqref{eq:hilbert} applies.
+\item[(b)] The first term of $b_3$ gives $e^{-(\bar\zeta+ik)x}$ times a function of $r$ of bounded variation, since $e^{\bar\zeta x_r}$ is constant and $b_3(x_r)$ has bounded variation. As $\operatorname{Re}\bar\zeta\ge cr$, \eqref{eq:hilbert} applies.
+\item[(c)] For fixed $y$ the integral in $b_3$ gives $\mathbf1_{x>y}e^{-(\bar\zeta+ik)(x-y)}m_{3,y}(r)$. The proof of \eqref{eq:hilbert} bounds its kernel by $Cg(y)/(|x-y|+|z-y|)$. So its norm on $L^p$ is at most $Cg(y)$.
+\item[(d)] For fixed $y>x$ the integrals in $b_1$, $b_2$ give $e^{(\zeta-ik)(x-y)}m_{1,y}(r)$ and $m_{2,y}(r)$, minus their parts with $y^{-1}\le r<x^{-1}$. The discarded intervals have length at most $1/x$ and cutting them out preserves the variation bound $Cg(y)$. Thus \eqref{eq:hilbert} applies to the discarded parts. The first of the two functions is treated as in (c), and the second is a multiplier followed by the restriction to $x<y$.
+\end{enumerate}
+Since $g$ is integrable, integration over $y$ bounds the sum. For $x<0$ the argument is the same with $1$ in place of $T$. With (i) for $|k|\ge r_0$ this proves the bound for $W_-$. That for $W_+$ follows as in (i), and those for the adjoints by duality.
+
+(iii) By Proposition~\ref{prop:moments}(ii), $n(0)\ne0$. Let $X=1+|x|$, $Y=1+|y|$. We claim that
+\begin{equation}\label{eq:smallwave}
+ |\varphi(x,k^3)|\le C\min(1,rX),\qquad \Bigl\|\mathbf1_{\{rX\le1\}}\frac{\varphi(x,k^3)}r\Bigr\|_{\rm bv}\le CX .
+\end{equation}
+Let $x\ge0$ and $rx\le1$. At $x=0$ the first two components of $\overline D{}^{-1}h_\psi$ are $r^2$ and $r$ times functions of bounded variation, because $D^{-1}=3\zeta^2/n$. In the equation for $h$ in the proof of Proposition~\ref{prop:moments}(ii) the first two components of $\theta^3D_r^{-1}U_+^{-1}e_3$ are $O(r^3(1+s)^2)$ and $O(r^2(1+s))$ at the point $s$, and their
+integrals up to $x$ are $O(rX)$. So the two components are $rX$ times functions bounded in $\|\cdot\|_{\rm bv}$. The same is then true of the first component of $[\overline D{}^{-1}h_\psi,h_\chi]$. The other two enter $\varphi$ with the factors $rU_{+,12}=O(rX)$ and $r^2U_{+,13}=O(r^2X^2)$. This proves \eqref{eq:smallwave}.
+
+By symmetry let $X\ge Y$. On $r\le1/X$ write $\varphi(x)\overline{\varphi(y)}=k^2F(k)$. The variation of $F$ is at most $CXY$ and $k^2e^{-itk^3}$ has a primitive bounded by $1/|t|$. This part of the integral is $O(XY/|t|)$. Let $R=\max(X^{-1},(X/|t|)^{1/2})$. For $X^{-1}\le r\le R$ the integrand is $O(rY)$, and the integral is
+$O(YR^2)$, which is $O(XY/|t|)$ unless the interval is empty. For $r\ge R$ the phase $k(x-y)-tk^3$ has a derivative of modulus at least $|t|k^2$. The amplitude $G=\alpha(x,k)\overline{\alpha(y,k)}$ is $O(rY)$, and $\int_{r\ge1/X}k^{-2}|dG|\le CXY$ by \eqref{eq:lowbv}, \eqref{eq:smallwave} and (i). Indeed on $s\le r\le2s$ the variation of the factor at $x$ is bounded, and the supremum and variation at $y$ are $O(\min(1,sY))$. For $2sY\le1$ use $\varphi/r$ and the bounded variation of $e^{-iky}$ there. Sum $Cs^{-2}\min(1,sY)$ over dyadic $s$ starting at $1/X$. One integration by parts gives $O(XY/|t|)$.
+
+For the last assertion use the energy $\lambda=k^3$ as variable. The amplitude of the kernel is then, by \eqref{eq:wronskian} and $n=3\zeta^2D$,
+\[
+ A(\lambda;x,y)=\frac{\varphi(x,\lambda)\overline{\varphi(y,\lambda)}}{3k^2}=\beta(x,\lambda)\overline{\beta(y,\lambda)},\qquad
+ \beta=\frac{\overline{\psi_x\chi-\psi\chi_x}}n ,
+\]
+since the unit factors $(\zeta/|k|)^2$ cancel. For fixed $x$ the jets of $\psi$, $\chi$ and $n$ have bounded variation near zero and tend to those at zero energy from both sides. So $A$ is continuous at $\lambda=0$ and $\partial_\lambda A$ is integrable there. On compact spatial sets the derivative has a common integrable majorant near zero. Indeed transfer from $0$ and its energy derivative are uniformly bounded, and the initial data are analytic off zero with integrable derivative on each side. At nonzero matching zeros use the removable continuation in (i). For large $|k|$ the derivative
+$\partial_kA$ is $O(k^{-2})$ by (i), uniformly on compact sets, and $A\to0$. Thus $2\pi itK_t(x,y)=\int_\R e^{-it\lambda}\partial_\lambda A\,d\lambda$. As $\partial_\lambda A\in L^1(\R)$ depends continuously on $(x,y)$, the Riemann--Lebesgue lemma is uniform on compact sets.

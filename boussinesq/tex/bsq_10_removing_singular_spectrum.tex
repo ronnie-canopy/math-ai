@@ -165,7 +165,7 @@ $|B(a,v)|^2\le\frac CL\|y\|^2_{L^2(|x|\ge L/2)}\,v^*G_\pm v$. For $v=(1+G_\pm)^{
 \end{proof}
 
 For instance, suppose the jets split into invariant spaces $S,Z,T$ with uniformly bounded projections. Suppose $S,T$ decay uniformly exponentially in forward and backward space respectively, and $Z$ grows at a strictly smaller exponential rate in both directions.
-If the mean squared norm of transfer on $Z$ stays bounded along a sequence towards the left, split the initial jets into $Z+T$ on the left and $S$ on the right. This gives bounded cost and hence (ii). The other end works the same way.
+If the mean squared norm of transfer on $Z$ stays bounded along a sequence toward the left, split the initial jets into $Z+T$ on the left and $S$ on the right. This gives bounded cost and hence (ii). The other end works the same way.
 When $\dim Z=1$ this condition is automatic. Conservation and the rates give $Z\perp_B(S+T)$, so the bounded projection onto $Z$ and the uniform inverse bound for $\mathbf B$ give uniform definiteness on $Z$. Hence its transfer is bounded.
 For half-line block Jacobi operators Oliveira and Carvalho \cite[Theorem~1.2]{OC21} characterize the multiplicities by averages of squared singular values of the solution matrices, taken separately at each site. Here a direction is fixed over the
 whole interval before the average is taken.
@@ -185,7 +185,7 @@ In the proof of Theorem~\ref{thm:finitecount} write $P=P(z)$ for the projection 
 Indeed the proof of \eqref{eq:mixedflux} works with both energies equal to $z$, with $2/L$ in place of $1/L$. For the other inequality split $v=Pv+(1-P)v$. By the half-line flux identities the cost of this splitting for a unit vector is at most $C\|P\|^2$.
 
 The lower power is sharp. For $H=i\partial^3$, $E=0$, $t=L^{-1/3}$, the modes have exponents $t,t e^{\pm2\pi i/3}$. With $b=(t^2,t,1)^T$,
-$P=(1,t,t^2)^T b^*/(3t^2)$. On either ellipsoid $v^*(1+G_\pm(z,L))v\le1$ the terminal jet at $\pm L$ is $O(\sqrt L)$ by the unit interval estimate. Inverting the mode matrix shows that every coefficient at zero of a mode growing towards that end is $O(t^{-2}\sqrt L e^{-tL/2})$. Thus the coefficient of the first mode is bounded on both ellipsoids, using also $|v_1|\le1$ on the left. It equals $b^*v/(3t^2)$. Maximizing gives $\gamma_L(z)\le Ct^4$. At the real energy the polynomial solutions instead give $\gamma_L(0)\asymp L^{-4}$ by scaling. The example below attains the upper power.
+$P=(1,t,t^2)^T b^*/(3t^2)$. On either ellipsoid $v^*(1+G_\pm(z,L))v\le1$ the terminal jet at $\pm L$ is $O(\sqrt L)$ by the unit interval estimate. Inverting the mode matrix shows that every coefficient at zero of a mode growing toward that end is $O(t^{-2}\sqrt L e^{-tL/2})$. Thus the coefficient of the first mode is bounded on both ellipsoids, using also $|v_1|\le1$ on the left. It equals $b^*v/(3t^2)$. Maximizing gives $\gamma_L(z)\le Ct^4$. At the real energy the polynomial solutions instead give $\gamma_L(0)\asymp L^{-4}$ by scaling. The example below attains the upper power.
 
 For a Sturm--Liouville equation Reiffenstein \cite[Theorem~1.2]{Rei22} uses the determinant of the integrated Gram matrix of two solutions to choose the length for estimating the imaginary part of the Weyl coefficient. For a discrete whole-line comparison and the passage to interval mass see Li, You and Zhou \cite[Corollary~3.1 and Lemma~5.9]{LYZ24}. Here we estimate the spectral matrix in all directions at once.
 
@@ -384,7 +384,7 @@ At almost every $E$ for the singular part of the trace measure, $\operatorname{t
 \]
 
 \emph{Frequencies.} Let $\xi_1<\dots<\xi_n$ be the powers $2,4,\dots,2^n$ minus their mean, $p_1(\xi)=(-1)^{k+1}\prod_j(\xi-\xi_j)$ and $p(\xi)=T^np_1(\xi/T)$ with $T$ large. Then $p(\xi)=E$ has simple real roots $\xi_1(E)<\dots<\xi_n(E)$ for $E\in\mathcal E$. The differences of two of the powers are all different,
-so after scaling the differences of different pairs of roots stay in disjoint intervals. For neighbours the difference is strictly monotone in $E$, because $\xi_j'(E)=1/p'(\xi_j(E))$ changes sign between them. So each number $\delta_{E,l}=\xi_{2l}(E)-\xi_{2l-1}(E)$ occurs only once among the positive differences at all energies in $\mathcal E$.
+so after scaling the differences of different pairs of roots stay in disjoint intervals. For neighbors the difference is strictly monotone in $E$, because $\xi_j'(E)=1/p'(\xi_j(E))$ changes sign between them. So each number $\delta_{E,l}=\xi_{2l}(E)-\xi_{2l-1}(E)$ occurs only once among the positive differences at all energies in $\mathcal E$.
 
 \emph{The tails.} At each end let $x$ be the coordinate up to a translation chosen later, and put there
 \[
@@ -394,7 +394,7 @@ with $s_l=\frac12|v_l|$ at $+\infty$ and $s_l=\frac12|w_l|$ at $-\infty$. Fix $E
 \[
  N=-\frac{ic_l}2\begin{pmatrix}0&1/p'(\xi_{2l-1})\\1/p'(\xi_{2l})&0\end{pmatrix},\qquad N^2=s_l^2,
 \]
-because $p'$ changes sign between neighbouring roots. The other terms are $x^{-1}$ times exponentials of nonzero frequency. A substitution $a\mapsto(1+O(x^{-1}))a$ removes them up to $O(x^{-2})$. In the variable $\log x$ this is an exponentially small perturbation of a constant system. So there is a basis
+because $p'$ changes sign between neighboring roots. The other terms are $x^{-1}$ times exponentials of nonzero frequency. A substitution $a\mapsto(1+O(x^{-1}))a$ removes them up to $O(x^{-2})$. In the variable $\log x$ this is an exponentially small perturbation of a constant system. So there is a basis
 of solutions with jets $O(x^{s})$, $s=\pm s_l,0$, that remain uniformly independent after division by these powers. For $x<0$ the same holds with $-N$, which has the same eigenvalues.
 
 \emph{Joining the ends.} At either end and for each $\sigma>0$ the solutions that are $O(|x|^{-\sigma})$ form an isotropic space, since their flux is constant and tends to zero. The solutions that are $O(|x|^s)$, $s\ge0$, are the flux complement of those that are $o(|x|^{-s})$: the flux vanishes, and the dimensions agree.
@@ -624,7 +624,7 @@ the trace-free Lie algebra for every $E\notin F$ and all values of the $t_\ell$,
  Q=\chi\partial^m\chi^{-1}=(\partial-\chi_x/\chi)^m,\qquad
  H=(-1)^m i Q^*\partial^{n-2m}Q .
 \]
-This formally symmetric expression has bounded smooth coefficients with bounded derivatives, leading term $i\partial^n$ and cancelling terms of order $n-1$.
+This formally symmetric expression has bounded smooth coefficients with bounded derivatives, leading term $i\partial^n$ and canceling terms of order $n-1$.
 The $m$ functions $\chi x^l$, $0\le l<m$, lie in its domain and are killed by both $Q$ and $\mathcal M_j(g)$.
 
 (iv) First let $n=5$. For a smooth real potential $V$ put

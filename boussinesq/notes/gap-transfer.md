@@ -1,8 +1,8 @@
 # Adding ovals at fixed contact (#391)
 
-Claude, 28 December 2026. Setting and notation of IV.6.24: C is a real curve of genus g divided by its real locus into C⁺ and its conjugate, E has a single pole P∞ of odd order n ≥ 3, dk is real normalized, φ = Im k is positive on C⁺ and zero on C_ℝ. M is the largest contact of the band with a tangent. IV.6.24 turns such data into self-adjoint operators with sharp decay |t|^(−1/M).
+Claude, 28 December 2026. Setting and notation of Dispersion 6.1: C is a real curve of genus g divided by its real locus into C⁺ and its conjugate, E has a single pole P∞ of odd order n ≥ 3, dk is real normalized, φ = Im k is positive on C⁺ and zero on C_ℝ. M is the largest contact of the band with a tangent. Dispersion 6.1 turns such data into self-adjoint operators with sharp decay |t|^(−1/M).
 
-**Result.** Cut C⁺ along a short slit over a real energy interval and double. The genus grows by one, the curve still divides, and the band outside the slit changes by O(1/log). A nondegenerate contact therefore survives. For order three this gives, with IV.6.20, 6.25, 6.27 and 6.28:
+**Result.** Cut C⁺ along a short slit over a real energy interval and double. The genus grows by one, the curve still divides, and the band outside the slit changes by O(1/log). A nondegenerate contact therefore survives. For order three this gives, with Dispersion 5.4, 6.3, 6.27 and 6.28:
 
 | genus | all possible M |
 |---|---|
@@ -11,7 +11,7 @@ Claude, 28 December 2026. Setting and notation of IV.6.24: C is a real curve of 
 | 4, 5 | 3, 4, …, 11 |
 | g ≥ 6 | contains 3, …, 11, contained in 3, …, 2g + 3 (2g + 1 for odd g) |
 
-The values 3 to 7 occur with periodic coefficients in every genus g ≥ 2, and 3 to 9 in every genus g ≥ 4. With p = 0, 7 occurs with a period in every genus g ≥ 2, and **11 occurs with a period in every even genus g ≥ 6 and every odd genus g ≥ 7**. The rows for g ≥ 4 depend on the interval computations of IV.6.25 and 6.28.
+The values 3 to 7 occur with periodic coefficients in every genus g ≥ 2, and 3 to 9 in every genus g ≥ 4. With p = 0, 7 occurs with a period in every genus g ≥ 2, and **11 occurs with a period in every even genus g ≥ 6 and every odd genus g ≥ 7**. The rows for g ≥ 4 depend on the interval computations of Dispersion 6.3 and 6.28.
 
 The mechanism is that a point has capacity zero. In terms of the operator, a new oval over (λ₀ − δ, λ₀ + δ) is a very short band of two additional channels at a momentum that was nonreal before.
 
@@ -23,7 +23,7 @@ Let P ∈ C⁺ with E(P) = λ₀ real and dE(P) ≠ 0. Such points exist for eve
 
 *Proof.* Near S put z = δ(ζ + 1/ζ)/2, |ζ| > 1. The slit becomes the circle |ζ| = 1, reflection is ζ ↦ 1/ζ̄, and E = λ₀ + δ(ζ + 1/ζ)/2 is real there and extends. The double of a surface of genus h with b boundary circles has genus 2h + b − 1, and b grows by one. C⁺ \ S is connected. ∎
 
-Equivalently, cut the two sheets of E at P and τP along the interval and join them crosswise. For several slits take points P₁, …, P_m with distinct energies. If an antiholomorphic involution στ of C⁺ reverses E, take the slits invariant: one over λ₀ = 0 at a fixed point of στ, or pairs over ±λ₀. The new data then have the same symmetry, hence p = 0 for the operators of IV.6.24 in order three.
+Equivalently, cut the two sheets of E at P and τP along the interval and join them crosswise. For several slits take points P₁, …, P_m with distinct energies. If an antiholomorphic involution στ of C⁺ reverses E, take the slits invariant: one over λ₀ = 0 at a fixed point of στ, or pairs over ±λ₀. The new data then have the same symmetry, hence p = 0 for the operators of Dispersion 6.1 in order three.
 
 Let G(·, P) be the Green function of C⁺ with zero boundary values and singularity −log|z| at P. Put s_j = 1/log(1/δ_j) and |s| = max s_j.
 
@@ -56,7 +56,7 @@ At a point Q of contact M₀ write the curvature E_kk as a unit times a monic po
 
 **Theorem B (periods).** Suppose in addition that u together with the ratios of a basis of the period group of dk are local coordinates on a family, at a point with rational ratios, or that u and a maximal independent set of these ratios are. Then the data of genus g + m can be taken with periodic coefficients. For m ≥ 1 they can also be taken without a period.
 
-*Proof.* Fix a nonzero base period T. Take δ_j with s_j = t_j/N, t_j in a compact interval of (0, ∞). By Lemmas 2 and 4 the map from (p, t) to (u_δ, ratios of the base periods, 2πN a_j/T) converges uniformly as N → ∞ to (u, ratios, 2πφ(P_j) t_j/T), a local homeomorphism. By degree, all values near its value at an interior point are attained for large N. Prescribe the last entries rational, or one of them irrational. The criterion is that of IV.6.24. ∎
+*Proof.* Fix a nonzero base period T. Take δ_j with s_j = t_j/N, t_j in a compact interval of (0, ∞). By Lemmas 2 and 4 the map from (p, t) to (u_δ, ratios of the base periods, 2πN a_j/T) converges uniformly as N → ∞ to (u, ratios, 2πφ(P_j) t_j/T), a local homeomorphism. By degree, all values near its value at an interior point are attained for large N. Prescribe the last entries rational, or one of them irrational. The criterion is that of Dispersion 6.1. ∎
 
 A family symmetric under στ and symmetric slits may be used in both theorems. Then only the symmetric coefficients of u and the symmetric ratios count.
 
@@ -64,13 +64,13 @@ A family symmetric under στ and symmetric slits may be used in both theorems. 
 
 **Corollary C.** In every genus g ≥ 2 the orders 3, 4, 5, 6, 7 occur with periodic coefficients. In every genus g ≥ 4 so do 8 and 9, and 10 and 11 occur. With p = 0, every g ≥ 2 admits 3, 4, 5, 7 with a period. Hence the possible orders are exactly 3 to 7 in genus three and exactly 3 to 11 in genus five.
 
-*Proof.* The upper bounds are IV.6.26 (2g + 1 for odd g). Contact seven in genus two is nondegenerate with a single inflection by IV.6.21 and 6.27, contact eleven in genus four by IV.6.25 and 6.28. Theorem A gives all orders up to 7 and 11.
+*Proof.* The upper bounds are Dispersion 6.2 (2g + 1 for odd g). Contact seven in genus two is nondegenerate with a single inflection by Dispersion 5.5 and 6.27, contact eleven in genus four by Dispersion 6.3 and 6.28. Theorem A gives all orders up to 7 and 11.
 
-*Periods.* At contact six in genus two and at contact eight in genus four the lower coefficients of the split factor and the period ratios together are coordinates (IV.6.29), and the starting point may be periodic. Apply Theorem B there. All other inflections at these points are simple. For seven use p = 0. On the family of IV.6.19 the coefficients u₁, u₃ are coordinates. The involution στ of C⁺ reverses orientation, so on H₁(C⁺) = ℤ² it has determinant −1, and the periods vanish on its (+1)-eigenline. The base period group is thus cyclic for all symmetric data and nontrivial. The third condition of Theorem B is empty. Over energy zero there are Q and a nonreal pair P, τP. Since στ preserves C⁺ and E⁻¹(0), it fixes P. Thus one slit at P and pairs over ±λ_j give every genus g ≥ 2, and the two ovals of a pair have equal a_j. For nine use the symmetric examples of IV.6.25. On the curve of polynomials with the root pattern (0,0,0,1) in k² the period ratio has nonzero derivative at small parameters, so with the three transverse coefficients it gives coordinates at a point of rational ratio. ∎
+*Periods.* At contact six in genus two and at contact eight in genus four the lower coefficients of the split factor and the period ratios together are coordinates (Dispersion 7.3), and the starting point may be periodic. Apply Theorem B there. All other inflections at these points are simple. For seven use p = 0. On the family of Dispersion 5.2 the coefficients u₁, u₃ are coordinates. The involution στ of C⁺ reverses orientation, so on H₁(C⁺) = ℤ² it has determinant −1, and the periods vanish on its (+1)-eigenline. The base period group is thus cyclic for all symmetric data and nontrivial. The third condition of Theorem B is empty. Over energy zero there are Q and a nonreal pair P, τP. Since στ preserves C⁺ and E⁻¹(0), it fixes P. Thus one slit at P and pairs over ±λ_j give every genus g ≥ 2, and the two ovals of a pair have equal a_j. For nine use the symmetric examples of Dispersion 6.3. On the curve of polynomials with the root pattern (0,0,0,1) in k² the period ratio has nonzero derivative at small parameters, so with the three transverse coefficients it gives coordinates at a point of rational ratio. ∎
 
 **Theorem D.** With p = 0, contact eleven occurs with periodic coefficients in genus six and in every larger genus.
 
-*Proof.* Let X₀ be the example of IV.6.25, S₀ the ratio of its two periods, T its first period. By Lemma 1 we must change S₀ to a rational number at fixed contact, and one pair of slits over ±λ has two parameters, λ and s.
+*Proof.* Let X₀ be the example of Dispersion 6.3, S₀ the ratio of its two periods, T its first period. By Lemma 1 we must change S₀ to a rational number at fixed contact, and one pair of slits over ±λ has two parameters, λ and s.
 
 *First variation.* Correct the symmetric parameters so that u stays zero. By Lemma 2, on the solutions,
 
@@ -78,11 +78,11 @@ S − S₀ = −2 s φ(P_λ) h(P_λ) + o(s), a = s φ(P_λ)(1 + O(s)).
 
 Here P_λ is the point of C⁺ over λ, and h(P) = ℓ(G(·, P)) for a real linear functional ℓ that takes the first variation of the two periods and of the Taylor coefficients of φ at Q. The factor two uses that ℓ is invariant under στ. As a function of P, h is harmonic in C⁺, and it tends to zero at C_ℝ \ {Q} and at P∞.
 
-*h is not zero.* The part of ℓ on the Taylor coefficients at Q contains −∂S/∂u₇ times the variation of u₇, and the derivative is nonzero by IV.6.25. This variation contains the highest Taylor coefficient of φ among those in ℓ, with a nonzero factor. So h has a singularity at Q of the corresponding order, whereas the period terms are bounded there.
+*h is not zero.* The part of ℓ on the Taylor coefficients at Q contains −∂S/∂u₇ times the variation of u₇, and the derivative is nonzero by Dispersion 6.3. This variation contains the highest Taylor coefficient of φ among those in ℓ, with a nonzero factor. So h has a singularity at Q of the corresponding order, whereas the period terms are bounded there.
 
 *h(P_λ) is not constant.* As λ → ±∞ the point P_λ tends to P∞, so a constant would be zero. For nonreal z the number of points of C⁺ over z is constant on each half plane, since E(C_ℝ) ⊂ ℝ. Near P∞ it is two for Im z > 0 and one for Im z < 0. Hence E maps the open set U = {Im E < 0} ⊂ C⁺ bijectively onto the lower half plane. On C_ℝ the energy increases in the boundary orientation (v > 0), so near C_ℝ \ {P∞} the points of C⁺ have Im E > 0. The boundary of U is therefore {P_λ : λ ∈ ℝ} ∪ {P∞}, away from Q. If h vanished on all P_λ, the bounded harmonic function h would vanish on U and then on C⁺, a contradiction.
 
-*Solution.* By analyticity h(P_λ) takes different values at some λ₁ < λ₂, both nonzero and with [λ₁, λ₂] off zero. Let h* lie strictly between them. For large N take the target values 2πa/T = 1/N and S = S₁ rational with S₁ − S₀ = −h* T/(πN) + o(1/N). Rational numbers are dense, so S₁ exists. With s = t/N the equations u = 0, N(S − S₁) = 0 and 2πNa/T = 1 converge uniformly to a system whose map on (p, λ, t) has nonzero degree on a suitable box: p by the coordinates u, t by the last equation, λ by the change of sign of h(P_λ) − h*. So there is a solution for large N. The period group lies in a cyclic group, and IV.6.24 gives a period.
+*Solution.* By analyticity h(P_λ) takes different values at some λ₁ < λ₂, both nonzero and with [λ₁, λ₂] off zero. Let h* lie strictly between them. For large N take the target values 2πa/T = 1/N and S = S₁ rational with S₁ − S₀ = −h* T/(πN) + o(1/N). Rational numbers are dense, so S₁ exists. With s = t/N the equations u = 0, N(S − S₁) = 0 and 2πNa/T = 1 converge uniformly to a system whose map on (p, λ, t) has nonzero degree on a suitable box: p by the coordinates u, t by the last equation, λ by the change of sign of h(P_λ) − h*. So there is a solution for large N. The period group lies in a cyclic group, and Dispersion 6.1 gives a period.
 
 For larger genus add a slit over zero and further pairs, with integrals T/(2πN′) for a sufficiently large multiple N′. By Lemma 2 their effect tends to zero as N′ → ∞ at fixed N, and the degree persists. The slit over zero adds one to the genus. ∎
 
@@ -90,7 +90,7 @@ In genus four periodicity at eleven is a question about the one number S₀ ≈ 
 
 ## 4. Consequence for the general question
 
-If contact 2g + 3 exists and is nondegenerate for one even genus g₀, then all orders 3 to 2g₀ + 3 occur in every genus g ≥ g₀, and the lists for g₀ and g₀ + 1 are complete by IV.6.26. So the whole problem in order three is reduced to one nondegenerate example of top contact in each even genus. In the flat model of [even-genus-contact.md](even-genus-contact.md) these are fixed directions of ℓ ↦ −T(ℓ).
+If contact 2g + 3 exists and is nondegenerate for one even genus g₀, then all orders 3 to 2g₀ + 3 occur in every genus g ≥ g₀, and the lists for g₀ and g₀ + 1 are complete by Dispersion 6.2. So the whole problem in order three is reduced to one nondegenerate example of top contact in each even genus. In the flat model of [even-genus-contact.md](even-genus-contact.md) these are fixed directions of ℓ ↦ −T(ℓ).
 
 *Nondegeneracy there.* Near a surface with one vertex the lengths ℓ and v₀ are coordinates on surfaces with one vertex, and real data satisfy the g equations ℓ + v₀T(ℓ) = 0. The kernel of du on real data modulo energy translation consists of the variations inside this set, including scaling. Since T is homogeneous of degree 1/3, the kernel is only scaling if and only if ∂ log(−T)/∂ log ℓ has no eigenvalue one. Numerically its eigenvalues are real, the largest is 1/3 (scaling), and the least is −0.0914:
 

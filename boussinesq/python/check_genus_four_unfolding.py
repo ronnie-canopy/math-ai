@@ -1,10 +1,10 @@
-"""#393. Interval variational equations at the contact-eleven curve of IV.6.25.
+"""#393. Interval variational equations at the contact-eleven curve of Dispersion 6.3.
 
 Add (l*z, m, n*z, o) to the four polynomial coefficients A,B,C,D
 and (eta*z+theta*r) to the numerator of dk. All six columns break
 the symmetry. Differentiate along the moving branch paths, factoring
 out the endpoint before division. At the real point use z as parameter,
-and the reciprocal of dk/dz for velocity. All six inputs to IV.6.25
+and the reciprocal of dk/dz for velocity. All six inputs to Dispersion 6.3
 range over its whole certified box. No finite differences in the proof.
 """
 from multiprocessing import Pool

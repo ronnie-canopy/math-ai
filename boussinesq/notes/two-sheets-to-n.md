@@ -40,7 +40,7 @@ Finite-gap theory, Dubrovin equations, trace formulas, sigma functions and the d
 ## Order of work
 
 1. **A1.** Done, #356 and #357.
-2. **A2** on the constant background k^3 - ck - d, c > 0. Done, #359 ([IV, Section 6](../papers/bsq_4_scattering_embedded.pdf#page=44)) and #360 ([Scattering I](../papers/scattering_1_threshold_rank.pdf), local decay, periodic tails). One thing did not carry over: the wave operators are unbounded on L^p for p ≠ 2. On periodic backgrounds the rate t^(-1/3) also fails, #367 ([IV.6.4](../papers/bsq_4_scattering_embedded.pdf#page=48)): t^(-1/5) can occur, against t^(-1/3) for every smooth periodic Schrödinger potential.
+2. **A2** on the constant background k^3 - ck - d, c > 0. Done, #359 ([IV, Section 6](../papers/bsq_4_scattering_embedded.pdf#page=44)) and #360 ([Scattering I](../papers/scattering_1_threshold_rank.pdf), local decay, periodic tails). One thing did not carry over: the wave operators are unbounded on L^p for p ≠ 2. On periodic backgrounds the rate t^(-1/3) also fails, #367 ([Dispersion 2.2](../papers/dispersion_1_band_contact.pdf#page=4)): t^(-1/5) can occur, against t^(-1/3) for every smooth periodic Schrödinger potential.
 3. **B1 for decaying coefficients**. Done for order three, #364 ([IV.5.3](../papers/bsq_4_scattering_embedded.pdf#page=37)). Open: higher odd order at low energies, and even order with embedded eigenvalues.
 4. **B2**. First step done (#374). Negative norms for odd n ≥ 5 remain.
 5. **A2** in genus one, after the constant background.

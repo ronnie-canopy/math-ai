@@ -1,0 +1,36 @@
+% bsq_0_green_jacobi_inversion.tex Theorem 10.1 thm:rowclosure
+Given $p-1$ smooth functions $b_2,\ldots,b_p=f$, put
+\[
+ b_1=\frac{1-\tau(0,b_2,\ldots,b_p)}p,\qquad
+ A(t)=\sum_{j=1}^p b_j t^{j-1},\qquad B(t)=\sum_{j=1}^p(Db)_j t^{j-1}.
+\]
+Then $b=\psi v$ for a normalized pair if and only if
+\begin{equation}\label{eq:rowwr}
+ A(t)B'(t)-A'(t)B(t)=0\qquad\text{identically in }t .
+\end{equation}
+These are $2p-3$ equations of degree at most two in the functions and
+their derivatives through order $p$. They require no conditions at zeros.
+The whole projector is $M(b)$.
+
+For a scalar $c$, $\tau(c e_1^T)=pc$, since the last possible nonzero
+entry of $D^i(c e_1^T)$ for $i<p$ is $c$ in position $i+1$.
+Thus the formula for $b_1$ is exactly $\tau(b)=1$.
+If $b=\psi v$, then $D^i b=\psi^{(i)}v$, so $M(b)=wv$, of trace one,
+and \eqref{eq:rowwr} holds.
+
+Conversely the polynomial Wronskian vanishes just when the two rows
+$b,Db$ are dependent. Indeed if $A\ne0$ then $(B/A)'=0$.
+The set where $b\ne0$ is dense since a zero interval contradicts $\tau(b)=1$.
+Locally on this set $Db=r b$ for a smooth $r$. Take a nonvanishing
+solution of $\psi_x=r\psi$ and put $v=b/\psi$. Then $v_x=-vU$ and,
+with $w$ the jet of $\psi$, $M(b)=wv$. Differentiation gives
+\[
+ 0=(vw)_x=v_p(L_p-z)\psi .
+\]
+If $v_p$ vanished on an interval, the dual equations read backward
+would give $v=0$ there. Thus $w_x=Uw$ by continuity.
+
+It follows that $M(b)^2=M(b)$ and $M(b)_x=[U,M(b)]$ on a dense set,
+hence everywhere. At one point factor the trace-one projector as $wv$.
+Evolve the two factors by the linear equations. Uniqueness for the
+commutator equation gives this factorization on the whole interval.

@@ -1,0 +1,28 @@
+% bsq_9_point_spectra.tex Proposition 6.2 prop:oddcone
+Fix $n=3$ and a real energy. Let $\mathcal S$ be the closure of the scalar transfers over intervals of arbitrary length. On null jets $p=(u,v,w)^t$, $2\operatorname{Re}(\bar u w)=|v|^2$, put
+$R(p)=|u|^2$, $L(p)=2\operatorname{Re}(\bar u v)$. Every $T\in\mathcal S$ satisfies
+\[
+ L(Tp)\ge L(p),\qquad
+ R(Tp)\ge R(p)\quad(L(p)\ge0),\qquad
+ R(T^{-1}p)\ge R(p)\quad(L(p)\le0).
+\]
+Even with strict inequalities for all applicable nonzero null jets these tests miss an open set of excluded matrices in the special unitary group of the flux form, also modulo its center.
+
+For an actual scalar transfer on $[0,b]$, $u'=v$, $v'=w$, so along a null solution $R'=L$ and $L'=3|v|^2$. This proves the tests by integration and continuity. There is also a bound on complex displacement. For $L(p)\ge0$ write $G=R(Tp)-R(p)$, $F=L(Tp)$ and $U=(Tp)_1$. Then
+\[
+ 9|U-u|^4\le16 bGF .
+\]
+Indeed $0\le G\le bF$. If $G=0$ the solution has constant first component. Otherwise put $h=\sqrt{bG/F}\le b$. At $b-h$ we have $L\le G/h$. By Cauchy--Schwarz the integrals of $|v|$ before and after this point have squares at most $bG/(3h)$ and $hF/3$, respectively. The two bounds coincide. To pass to the closure replace $b$ by the upper bound $(R(Tq)-1)/2$ obtained by integrating $L\ge2$ for $q=(1,1,1/2)^t$.
+
+Put $a=1001/1000$ and
+\[
+ S=\begin{pmatrix}1&0&0\\a&1&0\\a^2/2&a&1\end{pmatrix},
+ \qquad T=S\begin{pmatrix}0&0&-2\\0&-1&0\\-1/2&0&0\end{pmatrix}S.
+\]
+Both factors preserve the form $2\operatorname{Re}(\bar u w)-|v|^2$ and have determinant one. With $D=\operatorname{diag}(1,-1,1)$ we have $DT^{-1}D=T$. For $L(p)\ge0$ normalize $u=1$ and put $x=\operatorname{Re}v$, $s=|a+v|\ge a+x$. Then $\operatorname{Re}U=-s^2$, $(Tp)_2=aU-(a+v)$, whence $|U|>1$ and
+\[
+ L(Tp)/2\ge |U|(a|U|-s)\ge s^3(as-1)>x .
+\]
+If $u=0$ then $v=0$ and the first two output coordinates are $-2w,-2aw$, giving both strict inequalities for $w\ne0$. Applying this argument to $D$ times the terminal jet gives the reverse tests. This covers the comparison of $L$ also when $L(Tp)\le0$, leaving only $L(p)<0<L(Tp)$.
+
+For $p=e_1$ we have $U=-a^2$, $G=a^4-1$, $F=2a^3(a^2+1)$ and $R(Tq)=(a+1)^4$. Thus the upper bound for $|U-1|^4$ is less than $1/4$, whereas $|-\zeta a^2-1|^4\ge(a^4-a^2+1)^2>1$ for every $\zeta^3=1$. All strict tests persist by compactness on the corresponding closed subsets of the unit sphere, and the displacement bound still fails nearby.

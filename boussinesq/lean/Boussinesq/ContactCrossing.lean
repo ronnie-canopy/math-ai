@@ -3,7 +3,7 @@ import Mathlib.Topology.Order.Compact
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Linarith
 
-/-! IV.6.19. The analytic input is continuity and a positive derivative
+/-! Dispersion 5.2. The analytic input is continuity and a positive derivative
 at each zero, only on the admissible parameter interval. -/
 namespace Boussinesq.ContactCrossing
 open Set Filter Topology

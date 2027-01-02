@@ -1,0 +1,164 @@
+% bsq_6_ballistic_transport.tex Theorem 9.8 thm:rateobstruction
+Let $J_\omega$ be a lattice family as in Theorem~\ref{thm:hulltransport} with purely absolutely continuous spectrum
+at every phase, and let $\Sigma$ be the common closed spectrum. If $\Sigma$ has infinitely many gaps, then at every phase
+\[
+ \lim_{T\to\infty}\frac1T\int_0^T\|Y_\omega(t)\|\,dt=+\infty .
+\]
+For every $B$ the times $t$ with $\|Y_\omega(t)\|\le B$ even have uniform density zero.
+Thus among reflectionless Jacobi matrices with homogeneous spectrum, the averaged
+current has error $O(1/t)$ in operator norm if and only if there are finitely many gaps.
+
+If $\Sigma$ is a Cantor set, then
+\begin{equation}\label{eq:meanremainder}
+ \lim_{T\to\infty}\int_\Omega M_T(\omega)\,d\mu(\omega)=+\infty,\qquad
+ M_T(\omega)=\frac1T\int_0^T\|Y_\omega(t)\delta_0\|^2\,dt .
+\end{equation}
+Both divergence limits above hold uniformly in the starting time if $[0,T]$ is
+replaced by $[s,s+T]$. Moreover $\limsup_{T\to\infty}M_T(\omega)=+\infty$ on a
+dense $G_\delta$ set of phases. These conclusions apply to the almost Mathieu operator for every
+irrational frequency and $0<|\lambda|<1$.
+
+\emph{A spectral cut.}
+Minimality gives the same closed spectrum at all phases. Translates are unitarily
+equivalent and their strong limits have spectrum contained in the same closed set
+by continuous functional calculus. Interchange the phases for equality.
+Cut $\Sigma$ at finitely many points of its open gaps. For a nonempty piece $I$
+between successive cuts (allowing exterior pieces) write $P=P_I=\mathbf1_I(J)$ and
+\[
+ \alpha(I)=\sup_{\omega\in\Omega}\langle\delta_0,P_I(J_\omega)\delta_0\rangle,
+ \qquad b(I)=\frac{\alpha(I)^{-2}-1}{12}.
+\]
+By translation every diagonal entry of $P$ is at most $\alpha(I)$.
+Uniformly as $\operatorname{diam}I\to0$, $\alpha(I)\to0$. Otherwise take converging
+subsequences of phases and points in the shrinking pieces. Weak convergence of
+the diagonal measures would give an atom at the limiting point, by testing with
+continuous functions equal to one near that point.
+
+The projection $P$ preserves $D(X)$ and $[X,P]$ is bounded uniformly in phase
+for each fixed cut. Indeed $P$ is a smooth compactly supported function of $J$,
+and the Fourier formula applies since $\|[X,U_s]\|\le |s|\,\|A\|$.
+Put $C=(1-P)XP$, a bounded operator. We claim
+\begin{equation}\label{eq:cutspread}
+ \|C\|^2\ge b(I),\qquad
+ \|[X,P]\delta_0\|^2\ge b(I)\langle\delta_0,P\delta_0\rangle .
+\end{equation}
+For any unit vector $\psi\in P\ell^2(\Z)\cap D(X)$, $|\psi(n)|^2\le\alpha(I)$ by
+Cauchy--Schwarz. Spread each such mass uniformly over the unit interval centered
+at $n$. Among probability densities bounded by $\alpha(I)$ the least second
+moment about $x$ is $1/(12\alpha(I)^2)$, obtained by filling the interval of length
+$1/\alpha(I)$ centered at $x$, since any displaced mass is farther away.
+Spreading adds $1/12$ to the second moment, so $\|(X-x)\psi\|^2\ge b(I)$.
+Apply this first to a normalized eigenvector of $PXP$ on $P\ell^2(\Z)$ with eigenvalue $x$.
+Such a vector exists because $X-C-C^*$ is a bounded self-adjoint perturbation
+of $X$, hence self-adjoint with compact resolvent, and is reduced by $P$.
+Then $(X-x)\psi=C\psi$. For the second inequality take $x=0$ and normalize
+$P\delta_0$ when it is nonzero.
+
+Write $\langle\cdot\rangle_{s,T}$ for the time average on $[s,s+T]$.
+If $I$ is separated from the remaining spectrum by distance at least $\Delta>0$,
+then, suppressing phase,
+\begin{equation}\label{eq:cuterror}
+ (1-P)Y(t)P=U_t^* C U_t-C,\qquad
+ \big\|\langle U_t^* C U_t\rangle_{s,T}\big\|
+ \le\frac{2}{T\Delta}\|C\| .
+\end{equation}
+The identity follows since $\mathcal V$ commutes with $P$. Put
+$D=\langle U_t^* C U_t\rangle_{s,T}$, and let $J_o,J_i$ be the restrictions
+to the complement and the piece. Center the smallest closed interval containing
+the piece at $c$ and let its radius be $r$. Then
+$\|J_i-c\|\le r$ and $|J_o-c|\ge r+\Delta$. Thus
+\[
+ \Delta\|D\|\le \|(J_o-c)D-D(J_i-c)\|
+ =\frac1T\|U_{s+T}^*CU_{s+T}-U_s^*CU_s\|\le\frac2T\|C\|,
+\]
+by integration of the derivative. This proves \eqref{eq:cuterror}. Hence
+\[
+ \big\langle\|Y(t)\|\big\rangle_{s,T}
+ \ge \left(1-\frac{2}{T\Delta}\right)_+\sqrt{b(I)} .
+\] With infinitely many gaps there are nonempty pieces of arbitrarily
+small diameter, by taking two distinct gaps arbitrarily close together.
+This proves the first assertion and, with Theorem~\ref{thm:finitegapvelocity},
+the equivalence.
+
+\emph{Density.} Since $\mathcal V$ commutes with $U_t$, we have $Y(t+u)=Y(u)+U_u^*Y(t)U_u$, and hence
+$\|Y(t)-Y(u)\|=\|Y(t-u)\|$. As $\|Y\|$ is unbounded, for each $N$ there are times $t_1,\dots,t_N$ at which it
+increases by more than $2B$ from each to the next. Then $\|Y(t_i-t_j)\|>2B$ for $i\ne j$, so by the triangle inequality the
+translates by $t_i$ of the set of times with $\|Y(t)\|\le B$ are disjoint. This set has upper uniform density at most $1/N$.
+
+\emph{A single initial site after phase averaging.}
+For bounded measurable covariant families put
+$\tau(B)=\int_\Omega\langle\delta_0,B_\omega\delta_0\rangle\,d\mu$ and
+$\|B\|_{2,\tau}^2=\tau(B^*B)$. Covariance means that shifting the phase
+translates both matrix indices. To verify traciality of $\tau$, expand the product at
+$(0,0)$, translate each term by its summation index using invariance of $\mu$,
+and reverse the index. Cauchy--Schwarz justifies summation. All the bounded
+families used here are covariant, including $Y(t)$ by the strong current limit,
+and $[X,P]$ since the translated position differs by a scalar.
+For the related use of the trace with currents and spectral functions see
+Schulz-Baldes and Bellissard \cite[Section~2.7, (19)]{SB97}.
+
+Let $Q$ project onto a nonempty piece of $\Sigma$, possibly all of $\Sigma$.
+Subdivide that piece by further gap cuts with projections $P_i$.
+Take $\Delta>0$ no larger than the separation of any piece $I_i$ from its
+complement in $\Sigma$. The same proof of \eqref{eq:cuterror} works in $\|\cdot\|_{2,\tau}$.
+Indeed $(J_o-c)^2\ge(r+\Delta)^2$ on the outer space gives
+$\|(J_o-c)D\|_{2,\tau}\ge(r+\Delta)\|D\|_{2,\tau}$, and traciality gives
+$\|D(J_i-c)\|_{2,\tau}\le r\|D\|_{2,\tau}$ and unitary invariance.
+
+Put $c_T=(1-2/(T\Delta))_+$. By traciality
+$\|YQ\|_{2,\tau}^2=\sum_i\|YP_i\|_{2,\tau}^2$. Dropping the part of each
+$YP_i$ in the range of $P_i$ and using \eqref{eq:cuterror} gives
+\[
+ \begin{aligned}
+ \big\langle\|Y(t)Q\|_{2,\tau}^2\big\rangle_{s,T}
+ &\ge \sum_i\big\langle\|(1-P_i)Y(t)P_i\|_{2,\tau}^2\big\rangle_{s,T}\\
+ &\ge 2c_T\sum_i\|(1-P_i)XP_i\|_{2,\tau}^2
+   =c_T\sum_i\|[X,P_i]\|_{2,\tau}^2\\
+ &\ge c_T\,\tau(Q)\min_i b(I_i).
+ \end{aligned}
+\]
+Indeed the two squares from the difference in \eqref{eq:cuterror} have equal
+trace, and the averaged cross term is controlled by the preceding estimate
+and Cauchy--Schwarz. The two blocks of $[X,P_i]$ are negatives of one another's
+adjoints. The last bound is \eqref{eq:cutspread}.
+Here $\tau(Q)>0$ since otherwise all its diagonal entries vanish almost surely
+by covariance, contradicting $Q\ne0$. For a Cantor spectrum the mesh can be
+made arbitrarily small by choosing finitely many gap cuts. First let $T\to\infty$
+at fixed cuts, then refine. The lower bound diverges uniformly in $s$. For $Q=1$ this proves \eqref{eq:meanremainder}.
+
+\emph{A dense $G_\delta$ set of phases.}
+Each $M_T$ is continuous by strong continuity of $\mathcal V_\omega$ in
+Theorem~\ref{thm:hulltransport}. Suppose on some nonempty open set $O$ that
+$M_T\le L$ for all $T\ge1$. Take $d\ge1$ and $\omega_0\in O$ with
+$\mathcal T^d\omega_0\in O$, writing $\mathcal T$ for the base transformation.
+Thus on a neighborhood of $\omega_0$ the same time-mean bound holds at both
+sites $0,d$ by covariance.
+
+The recurrence gives
+$\delta_d=p_\omega(J)\delta_1+q_\omega(J)\delta_0$
+with coefficients continuous in phase and $p_\omega$ of degree $d-1$ with
+nonzero leading coefficient. Choose a nonempty piece of the Cantor spectrum
+away from the finitely many zeros of $p_{\omega_0}$ and denote its projection by $Q$.
+On a smaller open neighborhood $O'$ the polynomials $p_\omega$ are bounded
+away from zero on this piece. Hence
+\[
+ Q\delta_1=g_\omega(J)\delta_d-(g_\omega q_\omega)(J)\delta_0 ,
+\]
+where $g_\omega$ is a smooth cutoff divided by $p_\omega$, equal to $1/p_\omega$
+on the piece and zero on the remaining spectrum. Use a fixed cutoff supported
+where the denominator stays away from zero, so all derivatives are uniformly bounded.
+
+For any such spectral multiplier $F$,
+$[Y(t),F]=U_t^*[X,F]U_t-[X,F]$ is uniformly bounded, by the same Fourier
+estimate as for $P$. We may therefore move the multipliers past $Y(t)$ at bounded
+cost. The time means of $\|Y(t)Q\delta_j\|^2$ for $j=0,1$ are uniformly bounded
+on $O'$. The Jacobi recurrence in both directions gives the same for each fixed
+$j\in\Z$ by polynomial multipliers. Finitely many translates of $O'$ cover
+$\Omega$ by minimality. Thus the bound for $j=0$ holds on all of $\Omega$
+by covariance, contradicting the divergence just proved for $Q$.
+Consequently the closed sets $\{\sup_{T\ge1}M_T\le L\}$ have empty interior.
+Baire's theorem and boundedness on bounded time intervals prove the assertion.
+
+Finally, in the stated almost Mathieu case Corollary~\ref{cor:continuumhull}(b)
+applies and the spectrum is a Cantor set by Avila and Jitomirskaya
+\cite[Main Theorem]{AJ09}.

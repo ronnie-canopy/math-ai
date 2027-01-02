@@ -25,7 +25,7 @@ def zero(expr):
 
 
 def equations():
-    # Same local parameter as IV.6.18. Expand the square root directly.
+    # Same local parameter as Dispersion 5.3. Expand the square root directly.
     u = sp.Symbol('u')
     w = sp.series(-sp.sqrt(4-12*k*u+(12*k*k-x)*u**2+(-4*k**3+x*k+y)*u**3), u, 0, 5).removeO()
     lam = sp.cancel(2*(w+2-3*k*u)/u**2)  # lambda/s
@@ -77,7 +77,7 @@ def seventh(f):
 
 
 def curvature():
-    # Evaluate the division-free norm from IV.6.17 in a fresh polynomial ring.
+    # Evaluate the division-free norm from Dispersion 5.1 in a fresh polynomial ring.
     ring0, r, v = ring('r,v', sp.QQ)
     arg = -1-r
     xx = v**2-6

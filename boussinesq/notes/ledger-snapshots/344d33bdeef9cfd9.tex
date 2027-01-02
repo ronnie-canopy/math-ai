@@ -1,0 +1,81 @@
+% bsq_2_floquet_three_point.tex Proposition 2.6 prop:res
+\begin{enumerate}
+\item[(i)] Let $\lambda\in\mathfrak S_1^Q$, let $\varphi$ be the eigenfunction of $Q$ in $\ker(H-\lambda)$ with the real
+eigenvalue, and $\psi$, $\chi$ those with the eigenvalues $\eta$ and $\bar\eta$, $\operatorname{Im}\eta\ne0$. Then
+\[
+B(\psi,\psi)=B(\chi,\chi)=B(\varphi,\psi)=B(\varphi,\chi)=0,\qquad B(\psi,\chi)\ne0,\qquad B(\varphi,\varphi)<0 .
+\]
+The labels can be chosen so that, as $\lambda'\to\lambda$ with $\operatorname{Im}\lambda'>0$, the Weyl solutions
+$\psi_-(\cdot,\lambda')$ and $\chi_+(\cdot,\bar\lambda')$ of Lemma~I.\ref{I-lem:weyl} tend to multiples of $\psi$ and of
+$\chi$. The Green's function $G_H(x,x',\cdot)$ extends continuously to $\lambda$, by the two formulas of
+Theorem~I.\ref{I-thm:ac}(iv), and
+\[
+\frac1{2\pi i}\Bigl(G_H(x,x',\lambda+i0)-\overline{G_H(x',x,\lambda+i0)}\Bigr)
+=\frac{\varphi(x)\overline{\varphi(x')}}{2\pi\,|B(\varphi,\varphi)|} .
+\]
+In particular $\operatorname{Im}G_H(x,x,\lambda+i0)=|\varphi(x)|^2/(2|B(\varphi,\varphi)|)$, and $0<\xi(\lambda,x)<1$
+wherever $\varphi(x)\ne0$.
+\item[(ii)] Let $\lambda\in\mathfrak S_3^Q$, let $\psi_1=\psi$ be the eigenfunction of Proposition~\ref{prop:Q}, with
+$B(\psi_1,\psi_1)>0$, and $\psi_2$, $\psi_3$ the other two. Then $G_H(x,x',\cdot)$ extends continuously to $\lambda$,
+\[
+G_H(x,x',\lambda+i0)=\begin{cases}
+\dfrac{i\,\psi_1(x)\overline{\psi_1(x')}}{B(\psi_1,\psi_1)},&x\le x',\\[2ex]
+i\displaystyle\sum_{k=2}^3\frac{\psi_k(x)\overline{\psi_k(x')}}{|B(\psi_k,\psi_k)|},&x\ge x',
+\end{cases}
+\]
+and
+\[
+\frac1{2\pi i}\Bigl(G_H(x,x',\lambda+i0)-\overline{G_H(x',x,\lambda+i0)}\Bigr)
+=\frac1{2\pi}\sum_{k=1}^3\frac{\psi_k(x)\overline{\psi_k(x')}}{|B(\psi_k,\psi_k)|} .
+\]
+\item[(iii)] On each interval of $\R\setminus\Lambda$ choose the eigenfunctions of (i) and (ii) continuous in
+$\lambda$, using $\psi_1=\varphi$ and $n(\lambda)=1$ on $\mathfrak S_1^Q$, and $n(\lambda)=3$ on
+$\mathfrak S_3^Q$. Normalize just these $n(\lambda)$ functions by $|B(\psi_k,\psi_k)|=1$. For $f\in L^2(\R)$ with compact support let $\hat f_k(\lambda)=\int_\R\overline{\psi_k(x,\lambda)}f(x)\,dx$,
+$k\le n(\lambda)$. Then for such $f$, $g$ and every Borel set $\Delta\subset\R\setminus\Lambda$,
+\[
+\langle f,E(\Delta)g\rangle=\frac1{2\pi}\int_\Delta\sum_{k=1}^{n(\lambda)}\overline{\hat f_k(\lambda)}\,\hat
+g_k(\lambda)\,d\lambda ,
+\]
+and $f\mapsto(\hat f_k)$ extends to a unitary map of the range of $E(\R\setminus\Lambda)$ onto
+$L^2(\mathfrak S_1^Q,\frac{d\lambda}{2\pi})\oplus L^2(\mathfrak S_3^Q,\frac{d\lambda}{2\pi};\C^3)$ that carries $H$ to
+the multiplication by $\lambda$. So the spectrum of $H$ is $\R$; off the finite set $\Lambda$ it is purely
+absolutely continuous, of multiplicity one on $\mathfrak S_1^Q$ and three on $\mathfrak S_3^Q$; and the singular
+part of $H$ consists at most of eigenvalues in $\Lambda$.
+\end{enumerate}
+
+(i) By Lemma~\ref{lem:Q}(ii), $B(u,v)=0$ for eigenfunctions $u$, $v$ unless the eigenvalue of $u$ is the complex
+conjugate of that of $v$. This leaves only $B(\varphi,\varphi)$, $B(\psi,\chi)$ and $B(\chi,\psi)$, and the rest
+follows from the signature of $B$, as in the proof of Theorem~I.\ref{I-thm:ac}(ii). Near $\lambda$ the eigenvalues of
+$\mathcal J(x,\cdot)$ are distinct analytic functions $\eta_j$, and their eigenprojections are analytic, in a whole
+disk around $\lambda$. As in the proof of Proposition~\ref{prop:Q}(ii), the jet of $\psi_-(\cdot,\lambda')$ is an
+eigenvector of $\mathcal J(x,\lambda')$ with the eigenvalue $\eta_j(\lambda')$, the same $j$ for all $\lambda'$ in a
+half disk; so it is the eigenprojection of $\eta_j$ applied to a fixed vector, up to a factor, and it tends to the
+jet of an eigenfunction with the eigenvalue $\eta_j(\lambda)$. By Lemma~I.\ref{I-lem:weyl}(i), $B(\psi_-,\psi_-)>0$; with
+the jets normalized at one point, the limit has $B\ge0$, so it is not $\varphi$. Call it $\psi$. By
+Lemma~\ref{lem:Q}(iv) the eigenvalue of $\chi_+(\cdot,\bar\lambda')$ is $\overline{\eta_j(\lambda')}$, which tends to
+$\bar\eta$; so $\chi_+$ tends to a multiple of $\chi$. Lemma~I.\ref{I-lem:weyl}(iii) and $B(\psi,\chi)\ne0$ give the
+continuous extension $i\psi(x)\overline{\chi(x')}/B(\psi,\chi)$ for $x\le x'$. For $x\ge x'$ the jet of
+$G_H(\cdot,x',\lambda)$ at $x'$ from the right is the jet from the left minus $ie_3$, and the solution $u$ with the jet
+$e_3$ at $x'$ has $B(u,v)=\overline{v(x')}$; by the pattern of $B$,
+\[
+u=\frac{\overline{\varphi(x')}}{B(\varphi,\varphi)}\,\varphi+\frac{\overline{\chi(x')}}{B(\psi,\chi)}\,\psi
++\frac{\overline{\psi(x')}}{B(\chi,\psi)}\,\chi ,
+\]
+which gives the second formula of Theorem~I.\ref{I-thm:ac}(iv), and (v) of that theorem follows in the same way. Where
+$\varphi(x)\ne0$ the imaginary part of $G_H(x,x,\lambda+i0)$ is positive, so its argument lies in $(0,\pi)$.
+
+(ii) By the proof of Proposition~\ref{prop:Q}(ii) both Weyl solutions tend to multiples of $\psi_1$, which gives the
+formula for $x\le x'$. Now the eigenfunctions are orthogonal for $B$, the solution with the jet $e_3$ at $x'$ is
+$\sum_k\overline{\psi_k(x')}\,\psi_k/B(\psi_k,\psi_k)$, and $B(\psi_k,\psi_k)<0$ for $k=2,3$; this gives the formula
+for $x\ge x'$. For $x\le x'$ the left side of the last formula is
+$i\psi_1(x)\overline{\psi_1(x')}/B(\psi_1,\psi_1)+i\sum_{k\ge2}\psi_k(x)\overline{\psi_k(x')}/|B(\psi_k,\psi_k)|$
+divided by $2\pi i$; both sides are Hermitian in $(x,x')$.
+
+(iii) The extensions in (i) and (ii) are built from eigenprojections that are analytic in a disk around each point
+of $\R\setminus\Lambda$, so $G_H(x,x',\cdot)$ extends continuously to $\{\operatorname{Im}\lambda\ge0\}$ near every
+compact subset of $\R\setminus\Lambda$, locally uniformly in $(x,x')$. From here the proof of
+Theorem~I.\ref{I-thm:ac}(vi) applies with one change: if $h=(h_k)$ is orthogonal to the range, then for almost every
+$\lambda$ the solution $\sum_k\overline{h_k(\lambda)}\,\overline{\psi_k(\cdot,\lambda)}$ of the conjugate equation has
+integral zero over every interval with rational end points, so it vanishes, and $h(\lambda)=0$ because the $\psi_k$
+are linearly independent. Every point of $\R\setminus\Lambda$ is in the spectrum, and the spectrum is closed. A
+finite set carries no continuous measure, so the singular part of $E$ lives on eigenvalues in $\Lambda$.

@@ -3,7 +3,7 @@
 Test the exponents and the free profile with the gamma integral, then
 compare two contours and a real truncation with an explicit tail bound.
 A separate Fourier calculation uses the actual nonconstant period-one
-potential of IV.6.18 on a shrinking window in momentum. It tests the
+potential of Dispersion 5.3 on a shrinking window in momentum. It tests the
 velocity, periodic factor and normalization. It cannot prove a global
 kernel estimate. Subtract the linear phase before multiplying by time.
 """
@@ -176,7 +176,7 @@ def grid_norm(count, nodes):
 
 
 def ninth():
-    # Use the arc of IV.6.19 at kappa = -1. Expand lambda and k up
+    # Use the arc of Dispersion 5.2 at kappa = -1. Expand lambda and k up
     # to s^9 with s = 1/y. The coefficient of k^9 includes k(s)^7.
     t = sp.Symbol('t')
     x, y = t*t-6, -(t**3-t**2-9*t+13)/4
@@ -204,7 +204,7 @@ def ninth():
 
 
 def moving_ray():
-    # The two-saddle integral in IV.6.23 with the scale set by the
+    # The two-saddle integral in Dispersion 5.7 with the scale set by the
     # exact coefficients at the numerically located crossing. Restrict to
     # |z| <= 1.35*a by an even cutoff, equal to one near both saddles.
     u = 2.00931931442

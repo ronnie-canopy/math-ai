@@ -1,6 +1,6 @@
 # Fourth-order contact at every genus from two on · #377 · 28 December 2026
 
-[Paper IV, Theorem 6.14](../papers/bsq_4_scattering_embedded.pdf#page=67) · [Check](../python/check_contact_folding.py) · [Genus-two case](quartic-contact.md)
+[contact folding](contact-folding.md) · [Check](../python/check_contact_folding.py) · [Genus-two case](quartic-contact.md)
 
 Take an odd multiple L of the original period. At the constant limit the smaller momentum zone puts 2(L−1) additional real intersections in the same fibers. An integer gap calculation rules out triple intersections. Simply repeating the coefficients leaves the genus unchanged. The construction prescribes a small coupling at any chosen subset of these intersections and keeps all the rest closed. Each opening produces two simple branch values and raises the genus by one. For genus g choose L with 2(L−1) ≥ g−2.
 

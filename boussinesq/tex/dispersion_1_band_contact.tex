@@ -1,0 +1,1329 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xr-hyper}
+\usepackage[hidelinks]{hyperref}
+% References such as I.\ref{I-thm:ac} are to Part I of this series, read from its .aux file
+% (sh tools/build_pdf.sh builds the papers it needs first).
+\externaldocument[I-]{bsq_1_weyl_trace}
+\externaldocument[II-]{bsq_2_floquet_three_point}
+\externaldocument[V-]{bsq_5_recovery_nonuniqueness}
+\externaldocument[IV-]{bsq_4_scattering_embedded}
+\setlength{\emergencystretch}{2em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+% Status notes (what is proved, what is tested, what was read) are printed by default. To leave them out, for a
+% copy to send, build with  sh tools/build_pdf.sh --no-status dispersion_1_band_contact
+\usepackage{comment}
+\newif\ifdraftnotes\draftnotestrue
+\ifdefined\nostatus\draftnotesfalse\fi
+\ifdraftnotes\newtheorem*{status}{Status}\else\excludecomment{status}\fi
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Dd}{\mathcal{D}}
+
+\title[Decay and the contact of bands]{Dispersive decay for periodic differential operators of odd order and the contact of a band with its tangent}
+\author{Ronnie Dickson}
+\date{Draft, December 2026.}
+
+\begin{document}
+
+\begin{abstract}
+Let $H$ be a self-adjoint differential operator of odd order $n\ge3$ with smooth periodic coefficients. For long times the norm of $e^{-itH}$ from $L^1$ to $L^\infty$ is comparable to $|t|^{-1/M}$, where $M\ge3$ is the greatest order of contact of an energy band with its tangent. At fixed order $n$ there is no bound on $M$. It is at most $n$ plus a constant times the period and a frequency scale of the coefficients. For $D^n+(aD+Da)/2-p$ with $1\le a\le A$, $|p|\le A$ we obtain a power of decay depending only on $n,A$, even without periodicity.
+
+If $H$ commutes with an operator of order prime to $n$, then $M\le2g+n$ with the genus $g$ of the spectral curve. In order three we find all values of $M$ for $g\le5$. They are three for $g\le1$, three through seven for $g=2$ and $3$, and, with quasi-periodic coefficients, three through eleven for $g=4$ and $5$. Every $g\ge6$ has periodic examples with each of these orders through eleven. Contact seven in genus two occurs for just one symmetric curve up to scaling. We describe the kernel of the evolution near it. The results in genus four and above use interval arithmetic.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+A wave packet of momentum near $k$ travels with the velocity $E'(k)$, the derivative of the energy. It spreads because neighboring momenta have different velocities. Where $E''(k)=0$ the velocities agree to first order, the packet spreads more slowly, and its peak decays more slowly. For the free equation of order three the energy is $k^3$, the velocity $3k^2$ is stationary at $k=0$, and the peak of the Airy function decays like $|t|^{-1/3}$.
+
+In a periodic medium the energy is a function $E(k)$ of the quasimomentum on each band. For Schr\"odinger operators with a smooth periodic potential the rate $|t|^{-1/3}$ persists (Cuccagna \cite{Cu08}). What happens for operators of odd order? We consider
+\[
+ H=D^n+\sum_{j=0}^{n-1}v_j(x)D^j,\qquad D=-i\partial_x,
+\]
+formally self-adjoint with smooth periodic coefficients. The case $n=3$ is the Lax operator $i(\partial^3+q_1\partial+\frac12q_{1,x})-p$ of the Boussinesq hierarchy. If the tangent at a point of a band has contact of order $j$ with it, a packet there has the peak $|t|^{-1/j}$. Theorem~\ref{thm:periodicdecay} shows that nothing else matters for long times. The norm of $e^{-itH}$ from $L^1$ to $L^\infty$ is comparable to $|t|^{-1/M}$, with the maximum contact $M\ge3$ over all bands.
+
+Already a cosine of arbitrarily small amplitude, added to a suitable constant, gives $M=5$ in order three (Theorems~\ref{thm:flatband} and~\ref{thm:globalcontact}). There is no bound on $M$ at fixed order. If a coefficient varies slowly, the momentum of a wave is averaged, and averages of translates of one function can be made affine to any order. By placing such pieces one after another we obtain coefficients that tend to zero at infinity and an evolution with no power of decay at all (Theorem~\ref{thm:noflatrate}). For this the potential $p$ has to be large compared with the transport term. A positive lower bound on that term and upper bounds on all coefficients give a common power (Theorem~\ref{thm:uniformdispersion}). Without the sign, contact is bounded by the period and the size (Proposition~\ref{prop:contactsize}).
+
+A sharper bound is available when $H$ commutes with an operator of order prime to $n$, as it does for the algebro-geometric solutions of the hierarchies. Then the velocity is a meromorphic function on a compact curve of genus $g$. It takes each value at most $2g+n-1$ times, and contact of order $M$ means that it takes one value $M-1$ times at one point. So $M\le2g+n$ (Theorem~\ref{thm:contactgenus}). For odd genus the topology of the real curve lowers the bound by two (Corollary~\ref{cor:contactovals}).
+
+Which values occur? We answer this in order three. For genus zero and one $M=3$ (Theorem~\ref{thm:leastcontact}). In genus two each of $3,4,5,6,7$ occurs (Theorem~\ref{thm:fulltwo}). Under a symmetry that reverses the energy, which holds if $p=0$, six is impossible (Theorem~\ref{thm:rhombiccontact}) and seven occurs on just one curve up to scaling (Theorem~\ref{thm:maximalcontact}, Corollary~\ref{cor:symmetricdata}). Near that curve several waves with nearly equal velocities merge, and we give the leading profile of the kernel with a sharp error (Theorem~\ref{thm:seventhprofile}, Corollary~\ref{cor:seventherror}).
+
+For higher genus we start from the curve instead of the operator. The law $|t|^{-1/M}$ extends to the quasi-periodic operators of a real curve divided by its real points (Theorem~\ref{thm:realcurvedecay}). A curve of genus four with contact eleven, the largest value the bound permits, is found with interval arithmetic (Theorem~\ref{thm:eleven}). Its deformations give every value from three to eleven (Theorem~\ref{thm:fullfour}). Cutting slits in a curve raises the genus, moves the contacts only slightly and adds enough free periods to make the coefficients periodic. This gives the lists in genera three and five and periodic examples with every contact through eleven from genus six on (Theorems~\ref{thm:slitcontact} and~\ref{thm:slitperiods}). Whether ten and eleven occur with periodic coefficients in genera four and five remains open.
+
+For constant backgrounds, perturbations of compact support and wave operators see Part IV \cite{PartIV}. References such as Proposition~II.\ref{II-prop:twopole} are to the parts of the series \cite{PartI,PartII,PartIV,PartV}. All bands are considered with analytic branches separated at crossings, and $\asymp$ means that the ratio of two quantities lies between positive constants.
+
+\section{The sharp rate for a periodic operator}\label{sec:rate}
+For a real analytic band $E(k)$ define its order of contact with its tangent at $k$ to be the least $j\ge2$ with $E^{(j)}(k)\ne0$. At a crossing use the analytic branches separately.
+
+\begin{theorem}\label{thm:periodicdecay}
+Let $n\ge3$ be odd, $D=-i\partial_x$ and
+\[
+ H_b=D^n+\sum_{j=0}^{n-1}v_j(x)D^j
+\]
+be formally self-adjoint with smooth periodic coefficients of common period. The maximum $M$ of the orders of contact over all bands and momenta is finite and at least three. With constants depending on the operator,
+\[
+ \|e^{-itH_b}\|_{L^1\to L^\infty}\asymp
+ \begin{cases}
+ |t|^{-1/n},&0<|t|\le1,\\
+ |t|^{-1/M},&|t|\ge1 .
+ \end{cases}
+\]
+\end{theorem}
+
+\begin{proof}
+Take period $2\pi$ by rescaling. Conjugation by $e^{ig}$ with $g_x=-v_{n-1}/n$ removes the real coefficient of $D^{n-1}$. It translates the quasimomentum by a constant and preserves the norms. Use the fibers obtained by replacing $D$ by $D+k$ on periodic functions, with cell measure $dx/(2\pi)$.
+
+\emph{Large momenta.} Write $K=k+m$, $m\in\mathbb Z$, $|k|\le1/2$. Factoring out $e^{iKx}$ leaves the free diagonal $(K+j)^n$, $j\in\mathbb Z$. For large $|K|$ the branch issued from $j=0$ has energy $E(K)$ and periodic factor $u(K,x)$ of cell norm one with
+\begin{align*}
+ E^{(a)}(K)&=(K^n)^{(a)}+O(|K|^{n-2-a}),\qquad 0\le a\le2,\\
+ \|u-1\|_\infty&=O(|K|^{-1}),\qquad
+ \|\partial_Ku\|_\infty=O(|K|^{-2}).
+\end{align*}
+Indeed, for $|\zeta-K|<\delta |K|$ with $\delta$ small,
+\[
+ |(\zeta+j)^n-\zeta^n|\ge c_n |j|(|K|+|j|)^{n-1}.
+\]
+For real $K$ this follows by homogeneity and strict increase of the odd power, including the limiting divided difference at $j=0$. A small complex change preserves the estimate by the polynomial difference formula. On the circle about $\zeta^n$ of radius $b|K|^{n-1}$ with $b>0$ sufficiently small, let $R_0$ be the free resolvent. Then
+\[
+ \|R_0\|\le C|K|^{1-n},\qquad
+ \|(H_b(\zeta)-(D+\zeta)^n)R_0\|\le C|K|^{-1}
+\]
+both on Fourier $\ell^2$ and on $\ell^1$, since the coefficient sequences are summable. Take $b$ small enough that the disks in each real fiber are disjoint. Each contour projection has rank one since it differs from the free coordinate projection by $O(|K|^{-1})$ in both norms. Apply it to $1$ and divide by its constant coefficient. The zeroth row of the equation then gives $E(\zeta)-\zeta^n=O(|K|^{n-2})$, since the coefficients decay rapidly. Cauchy's estimates and normalization for real $K$ give the assertions. The prescription depends only on $K$, so successive zones give one integral on each tail. These projections exhaust the high energies. Indeed for large real energy outside all the indicated circles and their interiors take the nearest free level $K^n$, so $|K|\asymp|\text{energy}|^{1/n}$. Its distance to the energy is at least $b|K|^{n-1}$, and the distance of each other level is at least half its gap from $K^n$. This gives the same Neumann estimate.
+
+\emph{Finite energies.} Start the tails at $|K|=B$ for a large half-integer $B$, using one-sided endpoints of the zone. This leaves a fixed finite number of branches, since the outer levels are simple and separated. Locally the remaining eigenvalues and orthonormal eigenvectors can be taken real analytic in $k$, with vectors in the periodic Sobolev space $H^n$. To see this, isolate each cluster by a contour and orthonormalize projected vectors analytically. The projection is analytic into $H^n$ by the resolvent identity with fixed domain. For the resulting Hermitian matrix subtract its normalized trace and divide out the first nonzero power of $k-k_0$. Unless the matrix was scalar this splits it at $k_0$ into smaller spectral clusters, so induction applies.
+
+No branch is affine on an interval. Otherwise the monodromy at energy $ak+b$ would have multiplier $e^{2\pi ik}$ for all real $k$ by analyticity of the characteristic equation. This is impossible for $a=0$ by finite dimension, and for $a\ne0$ by the large momentum derivative estimate and simplicity. Thus every contact order is finite, and a finite cover of the compact remainder gives a common bound. On the tails the order is two.
+
+There must be an inflection. Continue the positive high momentum branch along the real axis. This is possible through each crossing by the local construction, and $|E'|\le C(1+|E|)^{1-1/n}$ prevents escape at finite momentum. This bound follows from the large momentum estimates above and compactness of the remaining patches, repeated by integer translation. If its second derivative never vanished it would be strictly convex. Its derivative cannot be negative anywhere, since then $E$ would tend to $+\infty$ on the left, where all high energy slopes are positive. A finite limit there is impossible since the limiting monodromy would have every unit multiplier. Thus $E$ tends to $-\infty$ on the left, contrary to negative curvature at large negative energies.
+
+\emph{Upper bounds.} The Bloch integral for the kernel is a sum of integrals with phase $K(x-y)-tE(K)$ and amplitude $u(K,x)\overline{u(K,y)}/(2\pi)$, using $k$ on the finite patches. There one may use a smooth partition, with a derivative of order $j$ between two and $M$ bounded away from zero on each piece. The amplitudes have uniformly bounded variation there and on each entire tail. Van der Corput's lemma gives $O(|t|^{-1/M})$ on the finite pieces and $O(|t|^{-1/2})$ on the tails for $|t|\ge1$. For small times use length up to $|K|=R$ with $R=C|t|^{-1/n}$, $C>B$, and the second derivative bound $C'(|t|R^{n-2})^{-1/2}$ beyond. These estimates hold for finite truncations and pass to the group by strong $L^2$ convergence in pairings.
+
+\emph{Lower bounds.} At a point $k_0$ of order $M$ use a smooth cutoff equal to one near $k_0$ on one analytic branch, supported in a small interval. The corresponding Bloch integral gives fixed rapidly decreasing data. At $x=tE'(k_0)+O(1)$ its evolution, apart from a phase of modulus one, has leading term
+\[
+ |t|^{-1/M}u(k_0,x)\int_\R e^{-i\,\mathrm{sgn}(t)a s^M}\,ds,\qquad
+ a=E^{(M)}(k_0)/M!\ne0 ,
+\]
+using measure $dk$ in the packet. Indeed a smooth change of variable reduces the phase after subtraction of its tangent to $a \xi^M$, with $\xi'(k_0)=1$. After scaling, integration by parts outside $|s|\le A$ gives a uniform $O(A^{2-M})$ remainder in the scaled integral. The real part of the integral is $2\Gamma(1+1/M)\cos(\pi/(2M))|a|^{-1/M}$. Choose $x$ in one period about the ray where $|u(k_0,x)|$ is maximal.
+
+For short times put $h=|t|^{1/n}$ and dilate $x=hy$. The rescaled generator $h^n H_b$ is $D_y^n$ plus terms $h^{n-j}v_j(hy)D_y^j$. Duhamel's formula on a fixed Schwartz function gives convergence in $L^2$ at times $\pm1$ to the free group. A nonzero pairing with a Schwartz test function thus gives a lower bound of order $h^{-1}$ by scaling both $L^1$ norms. On compact time intervals away from zero the norm is positive and lower semicontinuous by testing on smooth compactly supported functions.
+\end{proof}
+\begin{status}
+Codex, issue 368, 28 December 2026. Proved above. \texttt{check\_periodic\_decay.py} checks the high energy estimates on samples in orders 3, 5 and 7, including both signs and the change of zone, and the central ray integral for free phases to $2\cdot10^{-4}$. Neither the uniform estimates nor the maximum contact order of a given nonconstant operator is computed. Claude checked the proof. Priority open.
+\end{status}
+
+\subsection*{A small periodic perturbation}
+For Schr\"odinger operators with a smooth periodic potential the evolution decays like $|t|^{-1/3}$ from $L^1$ to $L^\infty$ (Cuccagna \cite{Cu08}), as it does in order three on a constant background \cite[Theorem~\ref{IV-thm:constbackground}]{PartIV}. In order three this bound does not
+survive a small periodic perturbation. Write
+\[
+ H_b=i(\partial^3+q_1\partial+\tfrac12q_{1,x})-p_b=D^3-\tfrac12(q_1D+Dq_1)-p_b .
+\]
+Complex conjugation maps $H_b$ to $-H_b$ if $p_b=0$. So the band through zero energy is an odd function $E(k)$ of the quasimomentum, and $E''(0)=E''''(0)=0$.
+A single parameter then suffices to make $E'''(0)$ vanish.
+
+\begin{theorem}\label{thm:flatband}
+There are $\epsilon_0>0$ and a real analytic even function $q(\epsilon)=1-\frac5{288}\epsilon^2+O(\epsilon^4)$ on $(-\epsilon_0,\epsilon_0)$ such that for $0<|\epsilon|<\epsilon_0$ the operator $H_b$ with
+\[
+ q_1(x)=q(\epsilon)+\epsilon\cos x,\qquad p_b=0,
+\]
+has a band with order of contact five at momentum zero. Let $H=H_b+V$ with $V=v_1D+v_0$ formally symmetric and $v_0,v_1\in C_c^\infty(\R)$. Then the norms from $L^1$ to $L^\infty$ of $e^{-itH_b}$, $e^{-itH}$ and $e^{-itH}P_{\rm ac}(H)$ are at least $c\,t^{-1/5}$ for all $t\ge t_0$, with some $c,t_0>0$.
+\end{theorem}
+
+\begin{proof}
+On functions $e^{ikx}\sum_ja_je^{ijx}$ the operator $H_b=D^3-\frac12(q_1D+Dq_1)$ is the matrix with diagonal entries $(k+j)^3-q(k+j)$ and entries $-\frac\epsilon4(2k+2j+1)$
+between $j$ and $j+1$. Put $k=\epsilon s$, $q=1-\eta\epsilon^2$ and $E=\epsilon e$. At $\epsilon=0$, $q=1$, $k=0$ the diagonal entries vanish exactly for $j=0,\pm1$. Eliminate the other modes by a Schur
+complement. The equation for the modes $1,0,-1$, divided by $\epsilon$, is analytic in $(s,\eta,\epsilon,e)$. Its matrix at $\epsilon=0$ is
+\[
+ A_0=\begin{pmatrix}2s&-\frac14&0\\-\frac14&-s&\frac14\\0&\frac14&2s\end{pmatrix},
+\]
+with the eigenvalue $2s$ for $u_0=(1,0,1)^T/\sqrt2$. It is simple for $s$ near $0$, since the eigenvalues at $s=0$ are $0,\pm\sqrt2/4$. So there is a band $E=\epsilon e(s,\eta,\epsilon)$ with $e$ analytic and $e(s,\eta,0)=2s$.
+
+The next term of the matrix is $\epsilon A_1$ with
+\[
+ A_1=\begin{pmatrix}R&-\frac s2&0\\-\frac s2&0&-\frac s2\\0&-\frac s2&-R\end{pmatrix},\qquad R=3s^2+b,\quad b=\eta-\tfrac3{32}.
+\]
+The number $\frac3{32}=(\frac34)^2/6$ comes from the modes $\pm2$, whose diagonal entries are $\pm6$ and whose couplings to $\pm1$ are $\mp\frac{3\epsilon}4$, to leading order. The diagonal part of order $\epsilon^2$ contributes $s^3$ and terms linear in $s$.
+Since $\langle u_0,A_1u_0\rangle=0$, there is no term of order $\epsilon$. On the complement of $u_0$, with basis $w=(1,0,-1)^T/\sqrt2$ and $(0,1,0)^T$, the vector $A_1u_0$ is $(R,-s/\sqrt2)$ and
+\[
+ A_0-2s=\begin{pmatrix}0&-\gamma\\-\gamma&-3s\end{pmatrix},\qquad\gamma=\frac1{2\sqrt2}.
+\]
+Second order perturbation theory gives, up to linear terms in $s$, the coefficient of $\epsilon^2$ in $e$ as $s^3-24sR^2-4sR$. Thus
+\begin{equation}\label{eq:flatexpansion}
+ e=2s+\epsilon^2\bigl(\ell(\eta)s-(11+144b)s^3-216s^5\bigr)+O(\epsilon^3).
+\end{equation}
+The translation $x\mapsto x+\pi$ changes the sign of $\epsilon$, and complex conjugation that of $k$ and $E$. So for fixed $k$ and $q$ the band is even in $\epsilon$ and odd in $k$. In particular $e$ is odd in $s$ and even in $\epsilon$.
+Let $e_3(\eta,\epsilon)$ be the coefficient of $s^3$ in $(e-2s)/\epsilon^2$. By \eqref{eq:flatexpansion} it vanishes for $\epsilon=0$ at $b=-\frac{11}{144}$, that is, at $\eta=\frac5{288}$, and $\partial_\eta e_3=-144$ there. The implicit function theorem gives an analytic
+even $\eta(\epsilon)$ with $e_3(\eta(\epsilon),\epsilon)=0$. Put $q(\epsilon)=1-\eta(\epsilon)\epsilon^2$. Then
+\[
+ E(k)=vk+\kappa k^5+O(k^7),\qquad \kappa=-216\,\epsilon^{-2}+O(1)\ne0 .
+\]
+
+The contact is five. Let $e^{ikx}u(x,k)$ be the Bloch waves of this band near $k=0$ and $f=\int\chi(k)e^{ikx}u(x,k)\,dk$ with a smooth cutoff $\chi$ near zero. Let $g$ be $u(x,0)$ times the indicator function of a period containing $vt$. The proof of the lower bound in Theorem~\ref{thm:periodicdecay} gives $|\langle g,e^{-itH_b}f\rangle|\ge2c\,t^{-1/5}$ for large $t$, and the norms of $f$ and $g$ do not depend on $t$.
+
+For $H=H_b+V$ take $\chi$ supported where $E'>1$, which is possible since $v$ is close to $2$. Translate $f$ and $g$ to the right by $N$ periods. For $\tau\ge0$ the translated packet moves away from the support of $V$. There the phase $(x-2\pi N)k-\tau E(k)$ has a derivative
+in $k$ of modulus at least $c(N+\tau)$, and partial integration gives $\|Ve^{-i\tau H_b}f_N\|_2\le C_m(N+\tau)^{-m}$ for every $m$. By Duhamel's formula $e^{-itH}f_N$ and $e^{-itH_b}f_N$ differ in $L^2$ by at most $C_mN^{1-m}$, uniformly for $t\ge0$. The limit of
+$e^{i\tau H}e^{-i\tau H_b}f_N$ as $\tau\to\infty$ exists, lies in the absolutely continuous subspace of $H$ and differs from $f_N$ by as little. So $\|P_{\rm ac}(H)f_N-f_N\|_2\le C_mN^{1-m}$. As $\|g_N\|_2$ does not depend on $N$, a large $N$ for each $t$ gives both assertions for $H$.
+\end{proof}
+\begin{status}
+Claude, 28 December 2026, issue 367. Codex obtained the same tuning and fifth coefficient independently from the infinite Fourier system, and the packet bound, and proved the assertion on the absolutely continuous part (notes/review-367.md). \texttt{check\_flat\_dispersion.py}: the expansion \eqref{eq:flatexpansion} from the determinant with five modes, exactly; the zero of $E'''(0)$ and the coefficient of $k^5$ with 40 digits for three values of $\epsilon$; the band against the monodromy matrix; packet rates $0.187$, $0.195$ on successive decades ($\frac15$ predicted) and $\frac13$ away from the critical $q$. A second example with $p\ne0$ is in notes/flat-dispersion.md. Priority open.
+\end{status}
+
+\subsection*{The cubic term at zero}
+For $p_b=0$ the sign question at zero has a simple answer under a second order positivity condition. In the strictly positive case the sign also follows from the density expansion in Theorem~XII.7.2. The formula below includes the bottom of the spectrum.
+
+\begin{proposition}\label{prop:cubicsign}
+Let $q_1$ be smooth, real and periodic of period $l$, $p_b=0$ and
+$S=-\partial_x^2-q_1/4\ge0$ on the line. In particular one may take $q_1\le0$.
+The periodic eigenvalue zero of $H_b$ is simple. Write $w$ for its positive eigenfunction normalized by $\int_0^l dx/w=l$, and set
+\[
+ s=\int_0^x\frac{du}{w(u)},\qquad
+ c=w_x^2-2ww_{xx}-q_1w^2,\qquad \rho(s)=w(x)^3 .
+\]
+Then $c$ is a nonnegative constant. With brackets denoting the mean in $s$, put $v=c/\langle\rho\rangle$ and let $z$ be the periodic solution of
+\[
+ -z_{ss}+cz=v\rho,\qquad \langle z\rangle=1.
+\]
+The band through zero for multiplier $e^{ikl}$ satisfies
+\[
+ E(k)=vk+\frac{\langle z^3\rangle}{\langle\rho\rangle}k^3+O(k^5),
+ \qquad \langle z^3\rangle\ge1 .
+\]
+Equality in the inequality holds precisely when $c=0$ or $q_1$ is constant.
+\end{proposition}
+\begin{proof}
+The lowest periodic eigenfunction $h$ of $S$ is positive by minimization with the absolute value and uniqueness for the differential equation. Its eigenvalue $\lambda$ is nonnegative by cutting off over many periods. If $\lambda=0$ take $w$ proportional to $h^2$. Otherwise $Sy=0$ has two positive solutions $y_\pm$ with reciprocal positive multipliers distinct from one. Indeed, for $y=hf$ the system for $(f,h^2f_x)$ has positive off-diagonal entries $h^{-2},\lambda h^2$ and zero diagonal. The period transfer has determinant one and strictly positive entries, hence trace greater than two. Neither real Floquet solution can vanish, since two zeros contradict $(h^2 f_x)_x=\lambda h^2 f$ by integration. Take $w$ proportional to $y_+y_-$. In either case $H_bw=0$ by differentiation, and $c$ is the squared Wronskian of the two factors, with the normalization included.
+
+With $D_s=-i\partial_s$, substitution gives
+\[
+ H_b(wU)=w^{-2}(D_s^3+cD_s)U .
+\]
+This proves simplicity by the periodic Fourier series. The band and eigenfunction are analytic near zero by the simple spectral projection after removal of $e^{ikx}$. The band is odd by conjugation. Take $U=1$ at $k=0$, so that $r=-iU_s/U$ is periodic and analytic for small $k$, with $\langle r\rangle=k$ by the multiplier. The equation becomes
+\[
+ -r_{ss}-3irr_s+r^3+cr=E\rho,\qquad
+ E\langle\rho\rangle=ck+\langle r^3\rangle .
+\]
+Thus $E'(0)=v$ and $\partial_k r|_{k=0}=z$. For $c=0$ the mean condition gives $z=1$. Otherwise the equation already fixes the mean, and $z>0$ by the minimum principle. The expansion and the inequality follow by averaging and strict convexity. For $c>0$, constant $z$ is equivalent to constant $w$, hence to constant $q_1$ by the formula for $c$ and simplicity.
+\end{proof}
+\begin{status}
+Codex, issue 368, 28 December 2026. Proved above. \texttt{check\_cubic\_sign.py} compares with Fourier eigenvalues for the free operator, a constant, a negative potential, a sign-changing one and a critical one. Largest error in the slope and cubic term below $10^{-6}$. The critical cubic coefficient is about 0.909. The calculation in the original variable uses the measure $dx/w$. The sign strictly below the Hill spectrum also follows by local inversion of the one-band density in XII.7.2. Claude checked the proof. Priority of the formula and critical case open.
+\end{status}
+
+\begin{theorem}\label{thm:globalcontact}
+In Theorem~\ref{thm:flatband} the maximum is $M=5$ for sufficiently small nonzero $\epsilon$. Thus
+\[
+ \|e^{-itH_b}\|_{L^1\to L^\infty}\asymp |t|^{-1/5},\qquad |t|\ge1 .
+\]
+More precisely, let $q_1=1-\eta\epsilon^2+\epsilon\cos x$ and $p_b=0$. Take $\eta$ in any fixed compact interval containing $5/288$ in its interior and $\epsilon>0$ sufficiently small. Let $\eta_*(\epsilon)=5/288+O(\epsilon^2)$ denote the tuning of Theorem~\ref{thm:flatband}. For $\eta\ne\eta_*(\epsilon)$ one has $M=3$.
+
+Counting on all the bands with momentum taken modulo one, there are three inflections for $\eta\ge\eta_*(\epsilon)$ and five for $\eta<\eta_*(\epsilon)$. All are simple zeros of the second derivative except the triple zero at momentum zero at equality. The comparison constants for decay are for each fixed operator.
+\end{theorem}
+
+\begin{proof}
+Translation by $\pi$ reduces to $\epsilon>0$. The high momentum estimates of Theorem~\ref{thm:periodicdecay} are uniform here since the coefficients stay bounded in every smooth norm. The limiting dispersions $(k+j)^3-(k+j)$, $j\in\mathbb Z$, have nonzero curvature and are simple except for the three modes $j=0,\pm1$ at $k=0$ modulo one. Indeed $(k+m)^3-(k+m)=k^3-k$ with an integer $m\ge1$ is $3k^2+3mk+m^2-1=0$, which has real roots only for $m=1$, where they are $0$ and $-1$, and for $m=2$, where the root is $-1$. Thus by analytic perturbation and compactness it suffices to study these three modes as $k\to0$. By reflection we take $k\ge0$.
+
+\emph{Bounded $s=k/\epsilon$.} In the reduction of Theorem~\ref{thm:flatband} the three limiting roots for $E/\epsilon$ are
+\[
+ 2s,\qquad (s\pm\sqrt{9s^2+1/2})/2 .
+\]
+They are simple on the real axis and the last two have nonzero curvature. Thus \eqref{eq:flatexpansion} holds on every bounded real $s$-interval for the middle branch, with derivatives, since the complementary determinant in the perturbation calculation is $-1/8$ for every $s$. Write $e=E/\epsilon$ on this branch. By oddness and the symmetry under change of sign of $\epsilon$,
+\[
+ \frac{e_{ss}}{\epsilon^2 s}
+   =6(5/2-144\eta)-4320s^2+O(\epsilon^2),
+\]
+analytically in $s^2$ at zero, with the same error after differentiation in $s^2$ or $\eta$. This is strictly decreasing in $s^2$ on each fixed interval for small $\epsilon$. Its value at zero changes sign from positive to negative at $\eta_*(\epsilon)$, and its value at a sufficiently large fixed $s$ is negative throughout the parameter interval. This accounts for the inflection at zero and the possible additional pair. For fixed $\eta<5/288$ the latter have $k/\epsilon\to\pm\sqrt{(5/288-\eta)/5}$.
+
+\emph{Unbounded $s$.} Put $u=\epsilon/k$ and consider $u,k\to0$ with $k>0$. Primes on $E$ denote momentum derivatives at fixed $\epsilon$. Divide the three-mode matrix by $k$, writing $E=kz$. It is analytic in $k,u,z$ for bounded $z$, since $\epsilon=ku$ and the eliminated modes stay separated. At $k=0$ its eigenvalue equation is that of
+\[
+ \begin{pmatrix}2&-u/4&0\\-u/4&-1&u/4\\0&u/4&2\end{pmatrix}.
+\]
+The simple root near $-1$ is even in $u$ by translation. At $u=0$ it is $-1+k^2$. Hence
+\[
+ E=-k+k^3+\frac{\epsilon^2}{k}B(k,u),\qquad B(0,0)=-1/24,
+ \qquad E''=6k+\frac{\epsilon^2}{k^3}(-1/12+o(1)).
+\]
+Indeed $k\partial_k$ at fixed $\epsilon$ acts on $B$ as $k\partial_k-u\partial_u$. A zero in this regime requires $k/\sqrt\epsilon\to72^{-1/4}$. In the variable $x=k/\sqrt\epsilon$ $E''/\sqrt\epsilon$ converges with its first derivative near the indicated point to $6x-1/(12x^3)$, giving exactly one positive simple zero.
+
+For the other two roots eliminate mode zero as well. Near $z=2$ the remaining equation is the determinant of
+\[
+ (2-z+k^2)I+3k\operatorname{diag}(1,-1)+u^2 C(k,u,z),
+ \qquad C(0,0,2)=\frac1{48}\begin{pmatrix}1&-1\\-1&1\end{pmatrix}.
+\]
+Indeed the coupling to mode zero at $k=0$ gives the displayed value. The remaining perturbation entries before eliminating that mode are divisible by $u^2$, since the first harmonic does not join $1$ to $-1$ or contribute to their diagonals. The mean correction and excursions outside the three modes are $O(ku^2)$ after division by $k$. Translation by $\pi$ acts as a scalar on these two modes, so $C$ is even in $u$.
+
+Set $v=k/u^2=k^3/\epsilon^2$. If $v\to\infty$, substitute $u^2=kw$, $z=2+kZ$ and divide the matrix by $k$. The roots $Z$ are analytic near $(k,w)=(0,0)$ with limits $\pm3$. Hence $E''=\pm6+o(1)$ since $k\partial_k w=-3w$.
+For bounded $v$ put $k=u^2v$, $z=2+u^2 F$ and divide by $u^2$. The simple roots are analytic locally in $(u,v)$ with
+\[
+ E=2k+\frac{\epsilon^2}k F_\pm(u,v),\qquad
+ F_\pm(0,v)=(1\pm r)/48,\qquad r=\sqrt{1+20736v^2}.
+\]
+With $L=3v\partial_v-u\partial_u$ we have $E''=(\epsilon^2/k^3)(L-1)(L-2)F_\pm$. At $u=0$ the last factor is
+\[
+ \frac{(1\pm r)(2r^3+9r\mp9)}{48r^3},
+\]
+nonzero for $v>0$. At $v=0$ only the minus sign needs care. There $F_-(u,0)=0$ since the matrix at $k=0$ has the exact root $2$. Each root is even in $v$ near zero since reversing $v$ reverses $k,\epsilon$ together, preserving $z$ by reflection and translation. Thus $F_-=v^2(-216+o(1))$ with analytic quotient. Applying $(L-1)(L-2)$ gives $v^2(-4320+o(1))$, excluding zeros also as $v\to0$ through positive values.
+
+Thus for some fixed large $S$ and all sufficiently small $\epsilon$ the only zero with $s>S$ in the neighborhood is the simple one near $\sqrt\epsilon/72^{1/4}$. Otherwise a sequence of additional zeros with $s\to\infty$ would have a subsequence in one of the cases just excluded. Use the bounded analysis on $[0,S]$. Reflection gives the negative momenta and Theorem~\ref{thm:periodicdecay} gives the rate.
+\end{proof}
+\begin{status}
+Codex, issue 375, 28 December 2026. Proved above. \texttt{check\_global\_contact.py} checks the two limiting matrices and curvature formulas exactly. Fourier eigenvector derivatives and monodromy test the constant case, the cosine and a third harmonic of size $0.23\epsilon^3$ at $\epsilon=0.08,0.04,0.02$. The count for all momenta is analytic. Priority open.
+\end{status}
+
+\section{How large can the contact be?}\label{sec:bounds}
+\subsection*{No common rate}
+For the Korteweg--de Vries equation linearized at a cnoidal wave, Rodrigues \cite[Assumption~$A_0$ and Theorem~1.2]{Ro17} proves $|t|^{-1/3}$ decay in modulated norms assuming that the second and third derivatives of the spectral curves in the Floquet exponent never vanish together. For the self-adjoint operators here the order of contact can be arbitrarily large, even at fixed differential order.
+
+\begin{theorem}\label{thm:noflatrate}
+\begin{enumerate}
+\item[(i)] Let $n\ge3$ be odd. For every $m\ge3$ there is a smooth periodic real $p_b$ such that a band of $D^n+D-p_b$ has order of contact exactly $m$ with its tangent at some point. So $M\ge m$ in Theorem~\ref{thm:periodicdecay}.
+\item[(ii)] There are smooth real $q_1\le0$ and $p$ that tend to zero at infinity with all their derivatives, such that $H=i(\partial^3+q_1\partial+q_{1,x}/2)-p$ satisfies
+\[
+ \sup_{t\ge1}\,t^\gamma\|e^{-itH}\|_{L^1\to L^\infty}=\infty\qquad\text{for every }\gamma>0 .
+\]
+\end{enumerate}
+\end{theorem}
+
+For $n=3$ the operators in (i) have $q_1=-1$. Their spectrum and that of $H$ in (ii) is simple and purely absolutely continuous (Theorem~I.\ref{I-thm:nonpositive}). The dilation $D^n+r^{n-1}D-r^np_b(rx)$, $r\to0$, makes the coefficients in (i) as small as one likes.
+The reason is that a single oscillating wave is not reflected. In a slowly varying $p_b$ its momentum is averaged, and averages of translates of one function can be made affine to any order.
+
+\begin{proof}
+\emph{A convexity argument.} Let $G(w)$ be the real solution of $G^n+G=w$. It is real analytic with $G'>0$, and $G(w)=w^{1/n}(1+O(|w|^{-1+1/n}))$ for large $|w|$ by a convergent expansion, which can be differentiated. So $G^{(j)}(w)\sim a_jw^{1/n-j}$ as $w\to+\infty$, with $a_j\ne0$. We claim that $0$ is an interior point of the convex hull of
+\[
+ \{(G''(s),\dots,G^{(m)}(s)):\ s\in\R\}\subset\R^{m-1}.
+\]
+Otherwise there is $c\ne0$ with $h(s)=\sum_{j=2}^mc_jG^{(j)}(s)\ge0$ for all $s$. For $j\ge2$ we have $G^{(j-1)}(s)\to0$ as $s\to\pm\infty$. So $\int_\R h\,ds=0$ and $h=0$. But if $j$ is the smallest index with $c_j\ne0$, then $h(s)\sim c_ja_js^{1/n-j}$ as $s\to\infty$, a contradiction.
+
+So there are finitely many $s_i$ such that $0$ is interior to the convex hull of the points $\Gamma_i=(G^{(j)}(s_i))_{2\le j\le m}$, and weights $t_i^0>0$ of sum $1$ with $\sum t_i^0\Gamma_i=0$. The affine map $t\mapsto\sum t_i\Gamma_i$ from $\{\sum t_i=1\}$ to $\R^{m-1}$ is onto.
+For $t$ near $t^0$ and small $\eta>0$ let $P_t$ be a smooth function of period one that equals $s_i$ on an interval of length at least $t_i-\eta$, has values between $\min s_i$ and $\max s_i$, and depends continuously on $t$ in $C^1$. Convolve the step function with widths $t_i$ on the circle with a nonnegative smooth mollifier of support in $[-\eta/2,\eta/2]$.
+
+\emph{Slow variation.} Let $p_b(x)=P_t(\epsilon x)$. For real $w$ the polynomial $k^n+k-w$ is increasing in $k$, so its other $n-1$ roots $k_\nu(w)$ are not real, and they are simple. Indeed a repeated root would satisfy $nk^{n-1}=-1$ and $w=(1-1/n)k$, impossible for real $w$. Hence by compactness of the range there are $\delta,\kappa>0$ independent of $\eta$ such that $|\operatorname{Im}G|\le\kappa$ and $|\operatorname{Im}k_\nu|\ge3\kappa$ at $w=E+P_t(y)$ for $|E|\le\delta$, all $y$ and $t$ near $t^0$.
+In a basis of eigenvectors, analytic in $w$, the first order system of $(D^n+D-p_b)u=Eu$ becomes
+\[
+ Dz=\bigl(\operatorname{diag}(G,k_2,\dots,k_n)+\epsilon C(\epsilon x)\bigr)z ,
+\]
+with $C=iT^{-1}T_w P_t^\prime$ bounded and of period one, where $T(w)$ is the frame for the jets $(u,Du,\ldots,D^{n-1}u)$. We look for a solution $z=z_1(1,\beta)$ with $\beta$ of period $1/\epsilon$. Then
+$D\beta_\nu=(k_\nu-G)\beta_\nu+\epsilon Q_\nu(\epsilon x,\beta)$ with polynomials $Q_\nu$ in $\beta$. As $|\operatorname{Im}(k_\nu-G)|\ge2\kappa$, the linear part is invertible on periodic functions with a bound that does not depend on $\epsilon$. So for small $\epsilon$ there is a unique
+small solution by contraction. Indeed one integrates each scalar inhomogeneity from $-\infty$ for positive imaginary gap and from $+\infty$ for negative gap, with norm at most $1/(2\kappa)$ in the supremum norm. It is $O(\epsilon)$, analytic in $E$ and continuous in $t$. The equation for $z_1$ gives a multiplier $e^{i\theta(E)/\epsilon}$ over the period $1/\epsilon$ with
+\begin{equation}\label{eq:averagedmomentum}
+ \theta(E)=\int_0^1G(E+P_t(y))\,dy+O(\epsilon^2),
+\end{equation}
+uniformly for $|E|\le\delta$ and $t$ near $t^0$ at fixed $\eta$. Indeed the only first order term is the mean of $C_{11}$, zero since it is the derivative of a primitive evaluated along $E+P_t$.
+
+The other roots can have equal imaginary parts. Write $f$ for the block of indices $2,\ldots,n$. Subtracting the invariant graph gives $b=z_f-\beta z_1$ with
+\[
+ Db=(\operatorname{diag}(k_\nu)+\epsilon(C_{ff}-\beta C_{1f}))b .
+\]
+For a multiplier of this system of modulus $e^{\alpha/\epsilon}$ with $|\alpha|\le2\kappa$, the function $e^{-\alpha x}b$ would be bounded on the line. The shifted diagonal entries $k_\nu+i\alpha$ have imaginary parts of modulus at least $\kappa$. The same scalar inverses on bounded functions have norm at most $1/\kappa$, so the $O(\epsilon)$ perturbation can be absorbed, forcing $b=0$. The slow multiplier lies strictly inside this annulus and is simple. For real $E$ the multipliers are invariant under $\mu\mapsto1/\bar\mu$ by the conserved nondegenerate boundary form, so $\theta(E)$ is real.
+
+Choose first $\eta$ and then $\epsilon$ small. By \eqref{eq:averagedmomentum} and Cauchy's estimates $t\mapsto(\theta^{(j)}(0))_{2\le j\le m}$ is a continuous map uniformly close to $t\mapsto\sum t_i\Gamma_i$ near $t^0$. Indeed the transitions have total length at most $m_0\eta$ for $m_0$ plateaux. Restrict to $t=t^0+Bu$, with $B$ a right inverse of the linear part on the zero-sum subspace. On a small closed ball about zero the resulting map $F(u)$ is uniformly close to $u$. For small $y$, $u\mapsto y+u-F(u)$ maps the ball into itself, so Brouwer's theorem gives $F(u)=y$. Take $y=(0,\dots,0,d)$ for a small $d\ne0$. For this $t$ we have $\theta'(0)>0$, since $\sum t_iG'(s_i)>0$.
+The inverse function $E(\theta)$ is a band with quasimomentum $\theta$, and at $\theta(0)$ its derivatives of orders $2,\dots,m-1$ vanish while $E^{(m)}=-d\,\theta'(0)^{-m-1}\ne0$.
+
+(ii) For $m\ge2$ let $H_m$ be an operator of (i) with $n=3$ and contact of order $m+1$, dilated so that $q_1$, $p$ and their first $m$ derivatives are at most $1/m$ in modulus. Since $1/M\le1/(m+1)<2/m$, the lower bound of Theorem~\ref{thm:periodicdecay} and density give $t_m\ge m$ and $f_m,g_m\in C_c^\infty(\R)$ of norm one in $L^1$ with
+$|\langle g_m,e^{-it_mH_m}f_m\rangle|\ge2t_m^{-2/m}$. Place the coefficients of $H_m$ on disjoint intervals $I_m$ of length $L_m$, one after another toward $+\infty$, multiplied by cutoffs $0\le\chi_m\le1$ that are $1$ except near the ends of $I_m$ and whose derivatives are bounded independently of $m$. This gives smooth $q_1\le0$ and $p$ that tend to
+zero with all derivatives. Translate $f_m$, $g_m$ by a multiple of the period of $H_m$ to the middle of $I_m$. Since $f_m\in H^3$, the orbit is continuous in the graph norm and hence in $H^1$. Thus the functions $e^{-i\tau H_m}f_m$ and their first derivatives form a compact set in $L^2$ for $0\le\tau\le t_m$, so the parts outside a large interval are uniformly small. By Duhamel's formula $e^{-it_mH}f_m-e^{-it_mH_m}f_m$ tends to zero in $L^2$ as $L_m\to\infty$, uniformly in the coefficients on the other intervals.
+So for large $L_m$ we have $|\langle g_m,e^{-it_mH}f_m\rangle|\ge t_m^{-2/m}$. If $2/m<\gamma/2$, then $t_m^\gamma$ times this is at least $m^{\gamma/2}$.
+\end{proof}
+\begin{status}
+Claude and Codex, 28 December 2026, issue 369. Claude's construction, with exact contact, cancellation of the first correction and the estimate on the complementary block by Codex. \texttt{check\_arbitrary\_flatness.py} tests weights in orders three and five, the averaged momentum, two Fourier examples and a packet with fitted power about 0.20. The examples are numerical. \texttt{check\_contact\_jets.py} verifies rational weights in the averaged cubic model with final derivative of either sign at orders 3 through 10. No numerical claim about the gluing or exact contact of a particular trigonometric polynomial. Claude checked the corrected quotient argument. Priority open.
+\end{status}
+
+\subsection*{A rate independent of the period}
+The arbitrarily small exponents in Theorem~\ref{thm:noflatrate}(i) require unbounded $\sup p_b-\inf p_b$ (adding a constant only translates energy) if the coefficient of $D$ is kept equal to one. A positive lower bound on the transport coefficient and upper bounds on both coefficients give a common power, even without periodicity.
+
+\begin{theorem}\label{thm:uniformdispersion}
+Let $n\ge3$ be odd, $A\ge1$ and
+\[
+ H=D^n+\tfrac12(aD+Da)-p,\qquad 1\le a\le A,\quad |p|\le A ,
+\]
+where $a,p$ are smooth real functions bounded with all derivatives. There are $C$ and an integer $N\ge n$, depending only on $n,A$, such that
+\[
+ \|e^{-itH}\|_{L^1\to L^\infty}\le C
+ \begin{cases}|t|^{-1/n},&0<|t|\le1,\\
+ |t|^{-1/N},&|t|\ge1 .
+ \end{cases}
+\]
+One can choose $N\le \exp(C_n A^{n/(n-1)})$, and $N\le \exp(C_n A)$ for $a=1$. One can take $N=n$ if $\|a-a_0\|_\infty+\|p-p_0\|_\infty$ is sufficiently small in terms of $n,A$ for some constants $a_0,p_0$ in the same ranges.
+In particular every periodic pair in the class has $M\le N$ in Theorem~\ref{thm:periodicdecay}, independently of its period and Fourier degree.
+\end{theorem}
+
+\begin{proof}
+It suffices to prove the estimate for periodic coefficients with arbitrary period $l$. On expanding intervals take smooth cutoffs $0\le\chi\le1$ equal to one on growing compact sets. Repeat $a_0+\chi(a-a_0)$ and $p_0+\chi(p-p_0)$ periodically. Use the comparison constants in the small perturbation assertion, and $(1,0)$ otherwise. The ranges and the sup norm bounds on the differences are preserved. On $C_c^\infty$ the operators eventually agree with $H$. This is a core by relative boundedness with bound zero with respect to $D^n$, so the groups converge strongly at each time by strong resolvent convergence. Test the estimates in pairings.
+
+\emph{One multiplier in an annulus.}
+Use the jet $Y=(u,Du,\ldots,D^{n-2}u,D^{n-1}u+au/2)^T$, indexed from zero. Then $DY=B(z)Y$ at energy $z$, where $B$ has ones on the superdiagonal, $z+p$ at $(n-1,0)$, $-a/2$ at $(n-2,0),(n-1,1)$ and zeros elsewhere. Write $J$ for the reversal matrix. At a real energy $E$, $JB(E)$ is Hermitian, so $Y^*JY$ is conserved.
+
+Fix a small $b>0$ depending only on $n$. For $\beta=\pm b$ and real $\xi$,
+\[
+ \beta^{-1}\operatorname{Im}(\xi+i\beta)^n\ge-1/2 ,
+\]
+since the minimum is $b^{n-1}$ times the minimum of an even polynomial with positive leading term. Consequently, for $|\operatorname{Im}z|<b/4$,
+\begin{equation}\label{eq:shiftcoercive}
+ \|(H(D+i\beta)-z)f\|_2\ge (b/4)\|f\|_2 .
+\end{equation}
+Here every $D$ is shifted. Take the imaginary part of the quadratic form and use $a\ge1$. The estimate holds on the line and on cells with unitary boundary phase. Hence no multiplier has modulus $e^{\pm bl}$. At $z=0$, $a=1$, $p=0$, just one lies between these circles, by the roots of $k^n+k=0$ and smallness of $b$. By deformation the same holds throughout the strip for every pair. This multiplier is simple and for real energy has modulus one by conservation of $J$. Write $P(x,z)$ for its projection in the jets based at $x$.
+
+\emph{Uniform projection bounds.} On compact subsets of the strip, $P$ is holomorphic in $z$ and bounded independently of $x,l,a,p$. We give the details of uniformity. For $\beta=\pm b$, the shifted system
+\[
+ (D+i\beta-B(z))Y=F
+\]
+has a unique bounded solution for bounded forcing on the line. Indeed the shifted period matrix has no unit multiplier. Integrate in the contracting directions from the left and in the expanding directions from the right, summing geometric series over periods. The inverse norm in the supremum norm is uniform. Otherwise translate and normalize a sequence with $\|Y\|_\infty=1$, $|Y(0)|\ge1/2$ and $\|F\|_\infty\to0$. Equicontinuity and weak star compactness of the coefficients give a nonzero bounded solution of the limiting homogeneous system, with the same coefficient bounds. Its first component $u$ and its derivatives through order $n-1$ are bounded, and it solves the shifted scalar equation distributionally. For a smooth cutoff $\chi$ equal to one near zero and of compact support, $f=\chi(x/R)u$ has residual of norm $O(R^{-1/2})$ by the commutator, since no derivative of $a$ occurs there. Estimate~\eqref{eq:shiftcoercive} still applies. Indeed $f\in H^{n-1}$, the residual lies in $L^2$, and the form pairing is continuous on $H^{n-1}$ also for bounded measurable coefficients. Letting $R\to\infty$ forces $u=0$, hence $Y=0$.
+
+For clarity, let $U(s,x)$ propagate the shifted system and let $Q(x)$ be its stable projection. Use forcing $F(s)=-i\chi_0(s-x)U(s,x)v$ with $\chi_0$ smooth of integral one supported in $(-1,0)$. The bounded solution at $x$ is $Q(x)v$. The propagation over a unit interval is uniformly bounded, proving the assertion since $P$ is the difference of the two stable projections. This formula and the identity $T_1^{-1}-T_2^{-1}=T_1^{-1}(B_1-B_2)T_2^{-1}$ for $T_j=D+i\beta-B_j$ give uniform continuity of the projections in the sup norm of the coefficients.
+
+\emph{High energies.}
+Set $K=|E|^{1/n}$ and rescale space to $Kx$. The new coefficients are $K^{1-n}a,K^{-n}p$ evaluated at $x$ in the old variable. The jet is transformed by $S_K=\operatorname{diag}(K^{-j})_{j=0}^{n-1}$. For $|z-E|<c_n K^n$ the scaled system is close to the free system at scaled energy $z/K^n$ near $1$ or $-1$. Use fixed small shifts separating the single real root at the center from all the other roots in imaginary part. The free shifted inverses on bounded functions are uniformly bounded on this disk, by diagonalization and exponential integration. For $K$ sufficiently large in terms of $n,A$, a Neumann series and the preceding projection formula show that the scaled central projection differs from the free one by $O_A(K^{1-n})$ there. Indeed the local propagation in the formula changes by the same order. It agrees with $S_K P S_K^{-1}$ on real energies in the disk by uniqueness of the unit multiplier, hence gives its analytic continuation. For the free jet $(1,\xi,\ldots,\xi^{n-1})^T$ the flux is $n\xi^{n-1}$. Thus, writing
+\[
+ \rho(x,z)=P(x,z)_{0,n-1},
+\]
+we have on the disk, with the root real at the center,
+\begin{equation}\label{eq:localrho}
+ \rho(x,z)=\frac{1}{n(z^{1/n})^{n-1}}+O_A(K^{2-2n}).
+\end{equation}
+The errors can be differentiated by Cauchy's estimates on smaller disks.
+
+\emph{The phase.}
+On the real axis choose a Bloch solution $Y$ with $Y^*JY=1$. Indeed the central line is nondegenerate by simplicity and $J$-unitarity, and positive by continuation from high energy. Thus $P=YY^*J$ and $\rho=|u|^2$. Write the multiplier $e^{ilk(E)}$. Differentiation of the equation gives
+\[
+ \partial_x(Y^*J\partial_E Y)=i|u|^2,\qquad
+ lk'(E)=\int_0^l\rho(s,E)\,ds>0 .
+\]
+In particular the spectral kernel of the group, initially truncated to $|E|\le\Lambda$, is
+\[
+ \frac1{2\pi}\int e^{-itE}u(x,E)\overline{u(y,E)}\,dE .
+\]
+Indeed in the Bloch formula the squared cell norm with mean measure is $k'(E)$, canceling the Jacobian. Each energy has only one unit multiplier, so unfolding counts it once.
+
+Extract a real phase $\Phi$ with
+\[
+ \partial_E\Phi=\int_y^x \rho(s,E)\,ds .
+\]
+Then $e^{-i\Phi}Y(x)Y(y)^*$ and its first energy derivative are uniformly bounded on compact energy intervals. To see this, $Y$ is bounded by the projection formula, and
+\[
+ \partial_E Y=P_E Y+Y(Y^*J\partial_E Y).
+\]
+The last scalar is purely imaginary, and its difference at the endpoints cancels the derivative of the phase. These identities are local in energy and independent of the chosen common phase of $Y$.
+
+\emph{Bounded energies.}
+Fix the threshold for the tails as below, depending only on $n,A$, and use the remaining compact energy interval. For $x\ne y$ the functions
+\[
+ F(z)=\frac1{x-y}\int_y^x \rho(s,z)\,ds
+\]
+form a locally bounded holomorphic family on the strip. No locally uniform limit is constant, by the uniform positive leading term in \eqref{eq:localrho} and decay at infinity. Consequently on every fixed compact real interval there are $d>0$ and an integer $N\ge n$ such that
+\[
+ \max_{1\le j<N}|F^{(j)}(E)|\ge d .
+\]
+Otherwise take a converging subsequence of points and a locally uniformly converging subsequence of the functions to obtain a limit with every positive derivative zero at one point. For pairs close in sup norm to constants one can take $N=n$ on this interval. Indeed for constants $F$ is the derivative of the inverse of $k^n+a_0 k-p_0$. Its first derivative is nonzero except at $k=0$, where its derivative of order $n-1$ is nonzero. Use compactness of the constant parameters, continuity of the projections and Cauchy's estimates.
+
+For $|t|\ge1$ and $|x-y|\le c|t|$ with $c$ small, integrate once by parts in the phase $\Phi-tE$ to obtain $O(|t|^{-1})$, using also $|\Phi''|\le C|x-y|$. Otherwise a derivative of order between two and $N$ has modulus at least $d|x-y|$ at each point. Uniform bounds on the next derivatives of $F$ give a subdivision into a bounded number of intervals with one such lower bound halved on each. Van der Corput's lemma gives $O(|t|^{-1/N})$. For shorter times use the bounded amplitude.
+
+\emph{Tails.}
+Set $E=k^n$ and consider a dyadic piece $R\le |k|\le2R$ on either tail. Here $k$ denotes the real root, not the preceding Floquet exponent. With $\Phi$ composed with this change of variable, \eqref{eq:localrho} gives
+\[
+ \Phi_k=(x-y)(1+O_A(R^{1-n})),\qquad
+ \Phi_{kk}=O_A(|x-y|R^{-n}).
+\]
+The amplitude $n k^{n-1}e^{-i\Phi}u(x)\overline{u(y)}$ is uniformly bounded with derivative $O_A(R^{-1})$. Indeed apply the same phase cancellation to $R^{(n-1)/2}S_RY$ on this piece. This constant change preserves $J$, and the scaled projections have $k$ derivative $O_A(R^{-1})$ by the high energy disk estimates.
+
+If $|x-y|\ge C_n|t|R^{n-1}$ with $C_n$ large, integration by parts bounds the integral by $C/|x-y|$. Otherwise the second derivative of $\Phi-tk^n$ has modulus at least $c_n|t|R^{n-2}$ for sufficiently large $R$ depending only on $n,A$. Thus when $|t|R^n\ge1$ either bound is at most $C(|t|R^{n-2})^{-1/2}$. Sum the geometric series, using the length bound $CR$ on pieces with $|t|R^n<1$. This gives $O(|t|^{-1/2})$ for long times and $O(|t|^{-1/n})$ for short times. These bounds hold uniformly for the truncations. Pass to the limit by strong $L^2$ convergence in pairings on $L^1\cap L^2$. The bound on contact follows from the lower bound in Theorem~\ref{thm:periodicdecay}.
+
+\emph{Size of the exponent.}
+We show that one can take
+\[
+ N\le \exp(C_n L),\qquad L=\max\{\|a\|_\infty^{n/(n-1)},\|p\|_\infty\}
+\]
+when the coefficient bounds are fixed at these sup norms. Equivalently use the class $1\le a\le L^{1-1/n}$, $|p|\le L$, $L\ge1$. In the tail argument one can start at $R=C_n L^{1/n}$, since the two scaled coefficients are bounded by $L^{1-1/n}R^{1-n}$ and $LR^{-n}$. In particular on the bounded part $|E|\le E_*=C'_n L$ we need only bound the multiplicity of a zero of $F'$ for limits along $|x-y|\to\infty$. Indeed for bounded distances integration by parts applies once $|t|$ is large enough, and the bounded amplitude suffices for the intervening times. If the finite derivative test fails for every lower distance cutoff, take a sequence with distances tending to infinity.
+
+Write $G(z)=\int_0^z F(w)\,dw$ and $T=U_0(x,y,z)P(y,z)$, where $U_0$ propagates the unshifted system. For real energies $T=Y(x)Y(y)^*J$. The phase identity above and analytic continuation give
+\[
+ Z_z=P_z(x,z) Z+ZP_z(y,z),\qquad
+ Z=e^{-i(x-y)G(z)}T .
+\]
+At zero energy the norm of $Z$ is bounded above and below by positive constants since $Y^*JY=1$. The differential equation preserves two-sided bounds on compact subsets of the strip uniformly in the endpoints. On the same sets $\|T\|\le C e^{b|x-y|}$, by the shifted stable propagation for $x\ge y$ and unstable propagation for $x\le y$. Indeed for the shift $-b$ the central line is stable, and the localized forcing used to recover its stable projection also bounds the subsequent shifted solution. For the shift $b$ use forcing on the right and propagate backward. Use the estimate also with $x,y$ exchanged, which leaves $F,G$ unchanged. Since $\|Z\|=e^{(x-y)\operatorname{Im}G}\|T\|$, the constants depending on $n,L$ and the compact set contribute only $O(1/|x-y|)$ to the bound on $|\operatorname{Im}G|$. Thus every limiting primitive along distances tending to infinity has $|\operatorname{Im}G|\le b$ on the strip.
+
+Consequently for every such limit $|F'|=|G''|\le C_n$ on $|\operatorname{Im}z|<b/8$, by interior derivative estimates for the bounded harmonic imaginary part. By the scaled estimates and differentiation, increasing $C'_n$ if necessary,
+\[
+ |F'(E_*)|\ge c_n E_*^{1/n-2}.
+\]
+Indeed there the relative errors in the scaled projection and its derivative in the scaled energy are arbitrarily small. If $F'$ has a zero of order $r$ at $E_0$ with $|E_0|\le E_*$, map the smaller strip to the unit disk by $\tanh(2\pi(z-E_0)/b)$. Schwarz's lemma gives
+\[
+ c_n E_*^{1/n-2}\le C_n\tanh(4\pi E_*/b)^r .
+\]
+Since $-\log\tanh s\ge2e^{-2s}$ for $s>0$, we obtain $r+2\le\exp(C_n L)$ after enlarging $C_n$. Taking $N$ to be the maximum of $n$ and two plus the largest possible multiplicity therefore gives the finite derivative test for some $d>0$ at all sufficiently large distances. The prefactor in the decay estimate is not evaluated.
+\end{proof}
+\begin{status}
+Codex, issue 371, 28 December 2026. Proved above. \texttt{check\_uniform\_dispersion.py} checks shifts, flux, the projection and the energy derivative of the transfer on the central line, in orders 3, 5 and 7. For two nonconstant profiles the mass formula for the derivative of the phase agrees within $3\cdot10^{-9}$, and the derivative after removing the phase changes by less than $3\cdot10^{-5}$ over $10^4$ periods. It samples the scaled density at both ends. The estimates on arbitrary intervals and the uniform exponent are analytic. The constants in the exponential bound are not evaluated. Claude noted the need to cut off relative to the comparison constants. Priority open.
+\end{status}
+
+\subsection*{A bound using the period}
+Dropping positivity, we give a bound linear in the period times a frequency scale. Keeping derivatives on both sides of a coefficient avoids differentiating it in the bound.
+
+\begin{proposition}\label{prop:contactsize}
+For odd $n\ge3$ let
+\[
+ H_b=D^n+\sum_{r=0}^R\sum_{s=0}^S D^r v_{rs}D^s,\qquad R+S\le n-1 ,
+ \qquad B=\max_{r,s}\|v_{rs}\|_\infty^{1/(n-r-s)}
+\]
+be formally self-adjoint with smooth coefficients of period $l$. The maximum contact order in Theorem~\ref{thm:periodicdecay} satisfies
+\[
+ M\le n+C_n lB .
+\]
+In particular for the cubic pair one can take $B=\max\{(\|q_1\|_\infty/2)^{1/2},\|p_b\|_\infty^{1/3}\}$.
+\end{proposition}
+
+\begin{proof}
+Taking the formal adjoint if necessary, assume $S\ge R$. A change of variable $x\mapsto Kx$ and division by $K^n$ replace $l,B$ by $Kl,B/K$ without changing contact. At energy $E$ use the coordinates
+\[
+ y_0=u,\qquad y_j=D y_{j-1}+\sum_{s=0}^S v_{n-j,s}D^s u
+ \quad(1\le j\le n),\qquad y_n=Eu ,
+\]
+with absent coefficients zero. Since $y_s=D^su$ for $s\le S$, the first $n$ coordinates satisfy a system $DY=\mathsf B(E)Y$ with ones on the superdiagonal and all entries above it zero. The other entries are affine in $E$ and the coefficients.
+
+\emph{Location.} A contact of order at least three has $|E|\le C_n B^n$. Indeed at higher energies scale by $K=|E|^{1/n}$. The scaled matrix is a uniformly small perturbation of the free one on a fixed small disk about $1$ or $-1$ in scaled energy $z$. As in the high energy step of Theorem~\ref{thm:uniformdispersion}, diagonalize the free system and use opposite fixed small shifts. The perturbed bounded inverses exist by a Neumann series. Thus neither boundary circle of the multiplier annulus contains a multiplier, since one there would give a bounded shifted solution. By deformation there is one multiplier in the annulus. It is on the unit circle for real energy by formal self-adjointness and the nondegenerate boundary form. The central projection is uniformly close to the free one on the disk by the localized forcing formula. These arguments only use smallness of the matrix perturbation.
+
+On its range $y_0$ never vanishes for a nonzero vector, by closeness to the free line. Thus $Dy_0/y_0$ on that line is analytic in $z$ and uniformly close to the corresponding root $z^{1/n}$, real at the center. The period mean of this quotient is a quasimomentum by integration of the scalar equation. By Cauchy's estimates its first two derivatives are close to those of the root at the center, both nonzero. Thus $E^{\prime\prime}=-k^{\prime\prime}/(k^\prime)^3\ne0$ in scaled variables, proving the location claim.
+
+\emph{Bound on the slope.} Suppose $B>0$ and scale to $B=1$. For $|E|\le C_n$ we have uniformly in the coefficients and period
+\[
+ |Y(x)|^2\le C'_n\int_x^{x+1}|u(t)|^2\,dt .
+\]
+Otherwise, after translation with unit initial vectors, take a locally uniform limit on the unit interval and weak star limits of the bounded matrix entries. The limiting first component vanishes, forcing all the others to vanish successively by the superdiagonal ones. Integrating the estimate over one period controls the cell norms of $D^ju$, $j\le S$, by that of $u$. Differentiate the fiber eigenvalue on an analytic normalized branch. Its slope $\sigma$ is the expectation of the derivative of the fiber operator. This is bounded by $C_n$ since the lower terms only require derivatives through $S$ on either side after integration by parts, and the leading term requires order $(n-1)/2$. If $S<(n-1)/2$, the coordinates are unmodified through $(n-1)/2$ as well, since $R\le S$.
+
+\emph{Counting contact.}
+Let $\mathcal T$ denote the period transfer in the present coordinates, and consider a contact of order $m\ge3$ at momentum $k$. The entire function
+\[
+ f(w)=\det\bigl(\mathcal T(E+\sigma w)-e^{il(k+w)}I\bigr)
+\]
+vanishes at $w=0$ to order at least $m$ by substitution of the tangent into the characteristic equation. On $|w|\le2T$, $T\ge1$, we have $|E+\sigma w|\le C_n T$. Scaling once more by $T^{1/n}$ gives a bounded system on an interval of length $lT^{1/n}$. Thus the eigenvalues of $\mathcal T$ are bounded in modulus by $\exp(C_n lT^{1/n})$.
+Choose $T=C'_n(1+1/l)$ so large that $C_n T^{1/n}\le T/2$ and $lT\ge2$. At $w=-iT$ the scalar in the determinant has modulus $e^{lT}$, so
+\[
+ (e^{lT}/2)^n\le |f(-iT)|\le 2^{-m}\max_{|w|\le2T}|f(w)|
+ \le 2^{-m}(2e^{2lT})^n .
+\]
+The middle inequality is Schwarz's lemma. Hence $m\le 2n+nlT/\log 2$, proving $M\le C_n(1+lB)$ in the original units.
+
+\emph{Small periods.} Scale instead to period one, so the new size is $lB$. For $lB\to0$ the transfer converges locally uniformly in energy to the free transfer. Its characteristic determinant at $E=k=0$ for the free operator has a simple zero in energy, since
+$\prod_{\xi^n=E}(e^{i\xi}-1)$ has nonzero linear term. Thus near $k=0$ there is just one analytic energy branch near zero, converging on a fixed complex disk to $k^n$ by the argument principle. Its $n$th derivative stays nonzero on a smaller disk. All contacts of order at least three must lie there for $lB$ sufficiently small, by the location bound and convergence of the multipliers to one as $E\to0$ and $lB\to0$. Hence $M\le n$ in this case. This includes $B=0$ and gives the stated bound after increasing the constant elsewhere.
+\end{proof}
+\begin{status}
+Codex, issue 371, 28 December 2026. Proved above. \texttt{check\_contact\_size.py} tests the free tangent determinant in orders 3, 5 and 7 and compares a Fourier calculation for periodic divergence form in orders 3 and 5 with the modified jets. Residuals below $10^{-7}$ and ratios near four when the increment at an ordinary contact is halved. Claude reviewed the proof conditional on the high energy projection estimates. No numerical value of $C_n$ or claim of optimal growth. Priority open.
+\end{status}
+
+\section{A bound by the genus}\label{sec:genus}
+\begin{theorem}\label{thm:contactgenus}
+Let $H_b$ be as in Theorem~\ref{thm:periodicdecay} and commute with a differential operator $P$ of positive order $h$ relatively prime to $n$. Let $g$ be the genus of the normalization of the curve of the pair. Then $M\le2g+n$. More precisely, the orders of contact minus two have sum at most $6g+n-2$ over all bands and all momenta modulo the reciprocal lattice.
+\end{theorem}
+
+For constant coefficients $g=0$ and $M\le n$, with equality for $D^n$. Theorem~\ref{thm:maximalcontact} gives equality also for $g=2$, $n=3$. The reason for the bound is that the group velocity is a meromorphic function on the curve, of degree at most $2g+n-1$.
+
+\begin{proof}
+\emph{Common eigenfunctions.}
+Write $l$ for the period. The multipliers are simple at generic complex energy. Indeed along a generic ray the $n$ free roots have distinct imaginary parts. After scaling as in Proposition~\ref{prop:contactsize}, the system is a small perturbation of the free one. Shifts between successive imaginary parts separate the moduli of all multipliers by the same bounded inverse argument. The discriminant is therefore nonzero except at isolated energies.
+
+The operator $P$ is $l$-periodic. Any commuting differential operator has constant leading coefficient by the top term of the commutator. Thus the difference under translation by $l$ lowers order and still commutes. Iteration shows that translation by $jl$ gives polynomial dependence on the integer $j$. On the solution space at generic energy these translates act by conjugation by powers of the period matrix. In the Floquet basis each entry is geometric in $j$, hence constant if polynomial. The difference therefore kills all solutions at generic energies and is zero, since nonzero solutions at distinct energies are linearly independent on any interval.
+
+Normalize $P$ to have leading term $D^h$. Its matrix on the solution space in ordinary jets is polynomial in $E$, by the equation for $D^n u$. Put $E=\kappa^n$. In jets $\kappa^{-j}D^j u$, $0\le j<n$, the matrix of $\kappa^{-h}P$ is analytic in $1/\kappa$ near zero and tends to the $h$th power of the cyclic shift, uniformly on a period. Indeed reduction of $\kappa^{-j}D^j u$ for $j\ge n$ replaces $j$ by $j-n$ up to terms of order $1/\kappa$. The limiting eigenvalues are distinct by coprimality. Going around infinity cycles the $n$ sheets transitively, so the characteristic equation defines an irreducible curve with one point over infinity on its compact normalization $\widehat\Gamma$.
+
+The multiplier $\mu$ on the joint eigenline is holomorphic and nonzero at finite points of $\widehat\Gamma$. At exceptional points use removability, since the period matrix and its inverse are locally bounded. Near infinity take the branch whose scaled jet tends in direction to $(1,\ldots,1)$. The ratio $Du/u$ has a convergent expansion $\kappa+a(x)+O(1/\kappa)$ by simplicity. Its period mean $K$ gives $\mu=e^{ilK}$. Hence $dK=d\mu/(il\mu)$ has just a double pole at infinity and $2g$ zeros. The velocity $v=dE/dK$ has a pole of order $n-1$ at infinity and poles of total order at most $2g$ elsewhere.
+
+Take an analytic branch $E(K)$ of Theorem~\ref{thm:periodicdecay} with its eigenfunction. The branch is nonconstant since a fixed energy admits at most $n$ multipliers. Except at isolated $K$ the eigenvalue $E(K)$ is simple in its fiber. Otherwise the monodromy would have a double multiplier on an interval of $E$ and so for all $E$, contrary to generic simplicity. Hence the eigenfunction is an eigenfunction of $P$ with an eigenvalue $y(K)$, analytic in $K$ by pairing with the normalized analytic eigenfunction and continuing through the exceptional points. The equation gives analytic dependence also of its higher derivatives by successive differentiation. The map $K\mapsto(E(K),y(K))$ lifts to $\widehat\Gamma$ by normalization, including at singular points since the germ is nonconstant. A local logarithm of $\mu$ divided by $il$ composed with the lift is $K$ up to a period. So $dK\ne0$ at its points, $K$ is a local coordinate there. Two branches through the same point would have the same momentum modulo the reciprocal lattice and the same germ $E(K)$, contrary to generic simplicity.
+
+At a point of contact of order $j$ the function $v-v(K_0)$ vanishes to order $j-1$. This is at most the degree $2g+n-1$ of $v$, and $j\le2g+n$. The differential $dv$ vanishes to order $j-2$. It has a pole of order $n$ at infinity and other poles of total order at most $4g$, so at most $4g+n+2g-2$ zeros.
+\end{proof}
+\begin{status}
+Claude and Codex, issue 370, 28 December 2026. Proved above. Codex supplied the periodicity argument and the calculation at infinity. Priority open.
+\end{status}
+
+\subsection*{Genus at most one}
+\begin{theorem}\label{thm:leastcontact}
+Let $n=3$ and $g\le1$ in Theorem~\ref{thm:contactgenus}. Then $M=3$, so $\|e^{-itH_b}\|_{L^1\to L^\infty}\asymp|t|^{-1/3}$ for all $t\ne0$. In particular this holds if $H_b$ commutes with an operator of order two.
+\end{theorem}
+\begin{proof}
+If there is a commuting operator of order two, the curve carries functions whose only pole is at infinity and has order two or three there. Hence one is the only gap in the pole orders and $g\le1$ by Weierstrass's gap theorem. By Theorem~\ref{thm:periodicdecay} we have $M\ge3$, and for $g=0$ Theorem~\ref{thm:contactgenus} gives equality. Let $g=1$.
+
+\emph{The real structure.} On the normalized curve the transformation $(E,\mu)\mapsto(\bar E,1/\bar\mu)$ defines an antiholomorphic involution, by the conserved form pairing the two energies. Indeed where the multipliers are simple this specifies the point uniquely. The map extends over the exceptional fibers by removability in local coordinates over the energy plane, and fixes infinity. Its finite fixed points are exactly the points with $|\mu|=1$. To see the converse, $E$ is real there by self-adjointness of the fiber. The preimage of the unit circle under the nonconstant holomorphic multiplier consists locally of arcs. Their generic points are fixed, hence so are their limits. The real locus separates the curve by the sign of $\log|\mu|$.
+
+Uniformize the torus with infinity at $u=0$ and the involution $u\mapsto-\bar u$. The lattice is rectangular. Indeed normalize its least positive real period to one. The other generator has real part zero or $1/2$ modulo one by reflection. In the second case the lines $\operatorname{Re}u\in\frac12\mathbb Z$ project to a single nonseparating circle. Thus the periods are $1,it$. With $y=\wp(u)$ the only pole of $E$ has order three and that of $dK$ order two, so
+\[
+ E=iA\wp'(u)+B y+C,\qquad dK=iD(y+c)\,du,
+ \qquad A,B,C,D\in\R,\quad AD\ne0 .
+\]
+Indeed $1,y,\wp'$ span the functions with poles bounded by $3[0]$. Reality on the imaginary axis fixes the phases of the coefficients, and the real periods of $dK$ force $c=2\zeta(1/2)$ by integration along the horizontal period.
+
+\emph{The velocity.} Write $e_1>e_2>e_3$ for the values of $\wp$ at $1/2$, $(1+it)/2$, $it/2$. The fixed points form the lines $\operatorname{Re}u\in\frac12\mathbb Z$. There $\wp'$ is imaginary and $y$ is real, with $y\le e_3$ or $e_2\le y\le e_1$. For real $x$ the function $W(x)=\wp(x+it/2)$ is real with values between $e_3$ and $e_2$, and $W_{xx}=6W^2-g_2/2$. By the quasi-period of $\zeta$ its period mean is $m_W=-c$. So $e_3<m_W<e_2$, and $dK\ne0$ on the bands. Let $s>0$ be the variance of $W$. Integration of the equation for $W_{xx}$ gives $g_2/12=s+m_W^2$, and the mean of $(e_2-W)(W-e_3)$ is positive, so
+\begin{equation}\label{eq:variance}
+ 0<s<(e_2-m_W)(m_W-e_3).
+\end{equation}
+Put $z=y-m_W$ and $r_0=4(e_1-m_W)(e_2-m_W)(m_W-e_3)>0$. Then $\wp'(u)^2=r$ with
+\[
+ r=4z^3+12m_Wz^2-12sz+r_0 .
+\]
+Since $\wp''=6y^2-g_2/2=6(z^2+2m_Wz-s)$, the velocity satisfies
+\begin{equation}\label{eq:genusonevelocity}
+ D\,\frac{dE}{dK}=6A\Bigl(z+2m_W-\frac sz\Bigr)-iB\,\frac{\wp'(u)}z .
+\end{equation}
+The $u$-derivatives of the bracket and of $\wp'(u)/z$ are $(z^2+s)\wp'(u)/z^2$ and $N/z^2$ with $N=z\wp''(u)-r=2z^3+6sz-r_0$. At a contact of order at least four the first two $u$-derivatives of the velocity vanish. As $A\ne0$, the Wronskian of the two displayed derivatives would vanish there. By direct calculation it is
+\begin{equation}\label{eq:contactwronskian}
+ -z^{-5}\Bigl[(z^2+s)N^2-r\bigl(r_0(3z^2+s)-8sz^3\bigr)\Bigr].
+\end{equation}
+On the bands $\wp'(u)$ is imaginary, so $r\le0$. The factor $r_0(3z^2+s)-8sz^3$ is positive. This is clear for $z<0$. On the second band $0<z\le e_1-m_W$, and \eqref{eq:variance} gives $r_0>4sz$, so the factor exceeds $4sz^3$. If $r=0$ then $u$ is a half period and $N=z\wp''(u)\ne0$. Hence \eqref{eq:contactwronskian} has no zero and $M\le3$.
+\end{proof}
+\begin{status}
+Claude and Codex, issues 370 and 376, 28 December 2026. Proved above. On 1 January 2027 Claude merged the calculation for a commuting operator of order two with the uniformization for genus one, which contains it. \texttt{check\_contact\_genus.py} verifies \eqref{eq:contactwronskian} exactly, compares the velocity with Fourier matrices of $H_b$ and samples the two curves for nine pairs. Codex supplied the variance identities. Priority open.
+\end{status}
+
+\subsection*{Velocity on a quotient curve}
+\begin{corollary}\label{cor:quotientcontact}
+In Theorem~\ref{thm:contactgenus} suppose there is a holomorphic involution of the normalized curve taking $(E,\mu)$ to $(-E,1/\mu)$. At any band point not fixed by the involution the contact order is at most $g+(n+1)/2$. In particular this applies at nonzero energy. For $n=3$, $g=2$ the bound four is attained (Theorem~\ref{thm:rhombiccontact}).
+\end{corollary}
+\begin{proof}
+Both $dE$ and $dK$ change sign. Thus $v=dE/dK$ descends to the quotient with degree at most $(2g+n-1)/2$. Away from fixed points the quotient map is a local isomorphism, so the order of $v-v(K_0)$ is at most that degree. Contact is one more than this order. At a finite fixed band point the energy is odd in centered momentum, so contact is odd. The involution exists for $H_b$ with $iH_b$ real by composing conjugation with the multiplier involution of Theorem~\ref{thm:leastcontact}. The action extends over exceptional fibers as in that proof.
+\end{proof}
+\begin{status}
+Claude and Codex, issue 379, 28 December 2026. Proved above. The quotient bound is Claude's. Priority open.
+\end{status}
+
+\section{Genus two with a symmetry}\label{sec:two}
+\subsection*{The rectangular family}
+\begin{theorem}\label{thm:twopolecontact}
+For the families (a) and (b) of Proposition~II.\ref{II-prop:twopole} the maximum contact is $M=3$. Thus the sharp rate is $|t|^{-1/3}$ for all $t\ne0$. Counting modulo the reciprocal lattice, there is one inflection in case (b), $\kappa<e_3$, and there are five in case (a), $\kappa>e_1$.
+\end{theorem}
+\begin{proof}
+\emph{The quotient.} In the notation of \cite[Proposition~\ref{II-prop:twopole}]{PartII}, put $C(t)=4t^3-g_2t-g_3$ with roots $e_1>e_2>e_3$. The curve and the momentum differential are
+\[
+ t=\kappa-y^2,\qquad w^2=-C(t),\qquad
+ \lambda=4y^3-6\kappa y+2w,\qquad dk=(w-2yz)\,dy/w,
+ \qquad z=t+c ,
+\]
+where $c=2\zeta(1/2)$. Indeed differentiate the logarithm of the multiplier there using $\wp(a)=t$, $\wp'(a)=iw$. The six branch points over $y$ are distinct. This genus-two curve represents the normalized multiplier surface by generic simplicity and the three solutions in that proof. Its real points away from the pole are the bands, first over simple multipliers and then by continuation. Hence $k$ is a local coordinate there by Theorem~\ref{thm:contactgenus}.
+
+The involution $(y,w)\mapsto(-y,-w)$ fixes just the two points at infinity. Write $P_\pm$ for those with $w\sim\pm2y^3$. At $P_+$ the energy has its triple pole, at $P_-$ it is zero. The quotient has genus one, with coordinates $z,\omega=w/y$. The velocity $v=d\lambda/dk$ descends since both differentials change sign, and has degree at most three on it by Corollary~\ref{cor:quotientcontact}. It has a simple pole there at the image of $P_+$. At $P_-$ the quotient coordinate is $1/y^2$, so contact is three if the descended velocity is unramified there.
+
+Let $\mu=-c$ and $s=g_2/12-\mu^2$ be the mean and variance in \eqref{eq:variance}. Put
+\[
+ A=\kappa+2\mu,\qquad r_0=C(\mu),\qquad Q=4y^2z^2-w^2=4Az^2-12sz+r_0 .
+\]
+Differentiation gives
+\[
+ v=-6t+\frac{6y^2}{Q}\bigl[r_0-4sz-2\omega(Az-2s)\bigr].
+\]
+
+\emph{Case (b), $\kappa<e_3$.} Write $a=e_1-\mu$, $b=e_2-\mu$, $d=\mu-e_3$ and $h=e_3-\kappa$, all positive. Then $3s=ad+bd-ab$ and $r_0=4abd$. Over $-d\le z\le b$ one has $y^2<0$ and $\omega^2=-C(t)/y^2\ge0$. This defines a real oval of the quotient disjoint from the images of the bands. Since
+\[
+ Q(-d)=-4hd^2,\qquad Q(0)=r_0,\qquad Q(b)=-4b^2(b+d+h),
+\]
+there is one root in each of $(-d,0),(0,b)$. At each root the point $\omega=2z$ gives a pole. Indeed the bracket there is $2(r_0-4sz)>0$, since $r_0-4sb=4b(2ad-bd+ab)/3$. Traverse the positive $\omega$ arc in increasing $z$ and return on the negative arc. At the positive root on the way out and the negative root on return, $Q/y^2$ changes from negative to positive. Hence $1/v$ crosses zero in the same direction at both poles. These are the only poles on this oval by the degree bound. The map to the real projective line has absolute topological degree two, so every real value is taken there at least twice. There can be no ramification over real values elsewhere. This leaves exactly the inflection at $P_-$.
+
+\emph{Case (a), $\kappa>e_1$.} The two real ovals over $e_2\le t\le e_1$ map isomorphically to the same oval on the quotient. There $v$ is real and finite. Its maximum and minimum are unique and simple as critical points, since otherwise an extremal fiber has multiplicity at least four. Each intermediate value has a preimage on each of the two arcs between the extrema. A further critical point would give total multiplicity at least four, since each intermediate value has odd total multiplicity on each arc. This gives two simple inflections on each original oval.
+
+It remains to treat $t\le e_3$. We give a finite polynomial sign check. First set $P=e_2-e_3$, $R=e_1-e_2$ and
+\[
+ \phi=\frac{P^2+16PR+16R^2}{24(P+2R)} .
+\]
+Then $c<\phi$. Indeed for $m=P/(P+R)$ the period mean of $W$ in the proof of Theorem~\ref{thm:leastcontact} is $e_3+(P+R)(1-\mathcal E/\mathcal K)$, by substituting $W=e_3+P\sin^2\theta$ in the mean with measure $dW/\sqrt{C(W)}$. Here $\mathcal K,\mathcal E$ are the integrals on $[0,\pi/2]$ of $(1-m\sin^2\theta)^{\mp1/2}$ respectively. Thus the desired bound is
+\[
+ (4-m)(4-3m)\mathcal K-8(2-m)\mathcal E>0 .
+\]
+After division by $\pi/2$ the two series have coefficients $b_j=\binom{2j}j^2/16^j$ and $b_j/(1-2j)$ by binomial expansion. The displayed difference starts in degree four, with coefficients for $j\ge4$ equal to
+\[
+ b_j\,\frac{48j(j-1)(j-2)(j-3)}{(2j-1)^2(2j-3)^2}>0 .
+\]
+
+Put $\mathcal D=w\partial_y+yC'(t)\partial_w$, $B=w-2yz$ and
+\[
+ T=B\mathcal D^2\lambda-(\mathcal D\lambda)\mathcal D B,\qquad
+ \lambda_{kk}=T/B^3.
+\]
+The product $F=T(y,w)T(y,-w)$ reduces to a polynomial in $Y=y^2$. With
+\[
+ \kappa=e_1+H,\quad Y=\kappa-e_3+X,\quad c=\phi-\eta,\quad e_3=-(2P+R)/3
+\]
+all of $H,P,R,\eta$ are positive. The choice of $\phi$ makes the coefficient of $X^6$ vanish at $H=\eta=0$. The following computer algebra calculation (\texttt{check\_two\_pole\_certificate.py}) gives the signs of the coefficients of $[24(P+2R)]^2F$. Use $t=e_3-X$ and write $C,C',C''$ at $t$. Set
+\[
+ a=12Y-6\kappa,\qquad b=2C',\qquad U=-24C+aC',\qquad V=b-4YC'',
+\]
+\[
+ T_0=-2YzU-VC-bYC'+aC(4Y-2z),\qquad T_1=U-aC'-4Yb+2z(b-V).
+\]
+Then $T=T_0+ywT_1$. Expand $[24(P+2R)]^2(T_0^2+YCT_1^2)$, collecting like monomials. For $X^0$ through $X^6$ the numbers of positive terms are respectively $101,96,90,83,72,56,28$, with no negative terms or higher powers. Thus $F>0$ for $X\ge0$, with positive leading coefficient, excluding every finite inflection on this part.
+
+At $P_+$, $\lambda\sim8y^3$, $dk/dy\sim2$ and $B\sim4y^3$, so $T$ has a pole of order ten. Since $F$ has order twelve, $T$ has a pole of order two at $P_-$. There $B\sim Ay$ with $A>e_1-2\phi=P^2/(4(P+2R))>0$. Thus $\lambda_{kk}$ has a simple zero in $1/y$ at $P_-$. This supplies the fifth inflection and finishes the proof.
+\end{proof}
+\begin{status}
+Claude and Codex, issue 379, 28 December 2026. Proved above. Claude supplied the quotient and the sign check, Codex the series bound and order comparison. \texttt{check\_two\_pole\_contact.py} checks the velocity and the sextic, and compares velocity magnitudes with Fourier fibers for four examples. \texttt{check\_two\_pole\_certificate.py} independently verifies the series identity and the 526 positive coefficients using the displayed polynomial operations. Priority open.
+\end{status}
+
+\subsection*{The rhombic family}
+In case (c) of Proposition~II.\ref{II-prop:twopole} the cubic $C$ has one real zero $e$, and $\kappa<e$. The case $\kappa=\wp(2i\sigma)$ is included. It has $p_b=0$ and
+\[
+ q_1(x)=3\big(\kappa-\wp(x-i\sigma)-\wp(x+i\sigma)\big),
+\]
+which is real, even and regular on the real axis. Every $\kappa<e$ occurs in this way, since along the imaginary axis $\wp$ increases from $-\infty$ to $e$ up to its first half-period. We allow any real period $l$. The curve and the momentum differential are those in the proof of Theorem~\ref{thm:twopolecontact}, with $c=2\zeta(l/2)/l$. They do not depend on $\sigma$ at fixed $\kappa$.
+
+At $P_-$ set $s=1/y$, $u=s^2$, $W=s^3w=\sum W_j u^j$. Then
+\[
+ W_0=-2,\quad W^2=4-12\kappa u+(12\kappa^2-g_2)u^2-C(\kappa)u^3,\quad
+ \lambda=2s^{-3}(W+2-3\kappa u).
+\]
+With $k$ measured from this point and $A=\kappa-2c$ one has
+\[
+ k_s=-\frac{W+2-2(\kappa+c)u}{uW},\qquad
+ k_s(0)=A/2,\qquad v_0=4W_2/A .
+\]
+Write $J_j$ for the coefficient of $u^j$ in $64AW(\lambda_s-v_0 k_s)$. Comparing coefficients,
+\begin{equation}\label{eq:rhombicjets}
+ J_j=64\left(2A\sum_{i=0}^j(2i+1)W_{i+2}W_{j-i}+4W_2W_{j+1}\right).
+\end{equation}
+Write $\lambda=v_0 k+\alpha k^3+\beta k^5+\gamma k^7+O(k^9)$. Then $(J_1,J_2)$ is obtained from $(\alpha,\beta)$ by a triangular matrix of analytic functions with nonzero diagonal.
+
+\begin{theorem}\label{thm:maximalcontact}
+For each rhombic lattice in case (c) of Proposition~II.\ref{II-prop:twopole} there is exactly one $\kappa<e$ giving contact at least five at $P_-$. At this tuning the contact is five, except for one lattice up to positive scaling, where it is seven. The cubic and quintic coefficients of the band in centered momentum have independent differentials there in the family modulo scaling.
+
+Along the tuned family the set of energies of multiplicity three has either two intervals or none, up to finitely many points. There is just one transition up to scaling. At contact seven there are no such intervals.
+\end{theorem}
+\begin{proof}
+Write $X=g_2$, $Y=g_3$, $C(z)=4z^3-Xz-Y$, $X^3<27Y^2$. The real period is $l$, and $c=2\zeta(l/2)/l$. We use
+\[
+ c>e/2,\qquad c<e/2+\frac{3e^2-X}{24e}\quad(e>0).
+\]
+Indeed put $a=3e/2$, $b=(3e^2-X)/4>0$, $U=r^2+a$, $D=(U^2+b)^{1/2}$. Substitution $\wp=e+r^2$ on the real half-period gives
+\[
+ \frac l2=\int_0^\infty\frac{dr}{D},\qquad
+ (c-e/2)\frac l2=\int_0^\infty(1-U/D)\,dr .
+\]
+For the second identity integrate $\zeta'=-\wp$ from $\epsilon$ to $l/2$, using $\zeta(\epsilon)-\sqrt{\wp(\epsilon)-e}\to0$. Thus $c-e/2$ is the average of $b/(D+U)>0$ with weight $1/D$. For $a>0$ the integrand being averaged is less than $b/(2U)$. The average of this upper bound increases on replacing the weight by $1/U$, since the ratio $D/U$ and $1/U$ both decrease (integrate the product of their differences at two points). The new average is $b/(4a)$.
+
+Put $G=X-3\kappa^2$, $d=Y-\kappa^3$. By \eqref{eq:rhombicjets} the cubic term vanishes exactly when
+\[
+ 24d(c-\kappa/2)=G^2.
+\]
+Since $c>e/2>\kappa/2$, we have $d>0$, as $G=d=0$ would give a singular lattice. On $\kappa<\min(e,Y^{1/3})$ compare $c$ with
+\[
+ R=\kappa/2+G^2/(24d),\qquad R_\kappa=(\kappa^3-X\kappa+2Y)^2/(8d^2).
+\]
+Here cube roots are real. The function $R$ increases strictly from $-\infty$. At the right end it tends to $+\infty$ if $e\le0$, and otherwise to $e/2+(3e^2-X)/(24e)$. Hence $c=R$ has exactly one solution, continuous in the lattice. At this solution $G<0$. Indeed if $X\ge0$ and $Y<0$ then $Y^{1/3}<-\sqrt{X/3}$. If $X\ge0$ and $Y>0$ then $\sqrt{X/3}<e$ and $R$ there is below $c$.
+
+\emph{Variation of the real period.} For a path $(X,Y)$ let
+\[
+ (X',Y')=a_1(-3Y/2,-X^2/12)+a_2(2X,3Y).
+\]
+Then
+\[
+ c'=a_1(-c^2/4-X/48)+a_2c .
+\]
+The second direction is scaling. For the first take the periods $I,J$ of $dz/\sqrt C,z\,dz/\sqrt C$ along the real cycle displaced from the pole, so $c=-J/I$. Differentiate on a fixed projected contour. The derivatives of the two forms are $-z\,dz/(4\sqrt C)$ and $X\,dz/(48\sqrt C)$ modulo the exact differentials of
+$(z^2/2-X/12)/\sqrt C$ and $(Xz/24+Y/8)/\sqrt C$, respectively. This gives the formula.
+
+\emph{Contact seven.} With $c=R$, vanishing of the quintic term reduces to
+\[
+ F=X^3-\kappa^2X^2-8\kappa XY-13\kappa^4X-16Y^2+56\kappa^3Y+5\kappa^6=0 .
+\]
+Indeed the resultant in $c$ of $J_1/64,J_2/64$ is $-3GF/32$. Since $G<0$, this is equivalent to the second condition. For $\kappa=0$ it would give $X^3=16Y^2>0$, contradicting $G=X<0$. We use the scaling of $(\kappa,X,Y,c)$ with weights $(1,2,3,1)$. If $\kappa>0$, scale it to one. The discriminant of $F$ in $Y$ is $64(X-3)^2(X+6)$. Thus for some real $t$,
+\[
+ X=t^2-6,\qquad Y=(t^3-t^2-9t+13)/4,\qquad -3<t<3 .
+\]
+Here $C(1)=-(t-3)(t+3)^2/4>0$, impossible. Hence scale $\kappa$ to $-1$. Now
+\[
+ X=t^2-6,\quad Y=-(t^3-t^2-9t+13)/4,\quad R=-\frac{t^2+3t-12}{6(t-1)} .
+\]
+Since $4d=-(t-3)(t-1)(t+3)$ and
+\[
+ X^3-27Y^2=-(t-3)^3(t+3)P(t)/16,\qquad P(t)=11t^2+12t-99 ,
+\]
+the range is $1<t<t_+$, where $t_+$ is the positive root of $P$. Conversely throughout this interval $C(-1)<0$ and $d>0$.
+
+At any zero of $c-R$ the variation formula gives
+\[
+ (c-R)'=-\frac{15(t-3)^2(t+3)}{2(t-1)^2P(t)}>0 .
+\]
+There is exactly one zero. Indeed $R$ tends to $+\infty$ at $1$ with $c$ finite, while at $12/5<t_+$ one has $Y>0$ and $R<0<c$. Since $F_Y=8t(t^2-9)\ne0$ along this arc, the crossing is transverse in $(X,Y)$ at $\kappa=-1$. The elimination used a nonzero coefficient of $c$ and $G\ne0$, so $J_1,J_2$ have independent differentials there. The degree bound of Theorem~\ref{thm:contactgenus} excludes contact above seven. The triangular relation after \eqref{eq:rhombicjets} gives the assertion on Taylor coefficients.
+
+\emph{Intervals.} By Proposition~II.\ref{II-prop:twopole}(iii) with $G<0$ there are two intervals for $E<0$ and none otherwise, where
+\[
+ E=243\kappa^4-54X\kappa^2-72Y\kappa-X^2 .
+\]
+On the arc above $E=(9-t^2)(t^2+18t+33)>0$. Since $E=-G(G-12\kappa^2)+72\kappa C(\kappa)$ and $G<0$, we have $E<0$ for $\kappa\ge0$. Thus at $E=0$ we must have $\kappa<0$. Scale it to $-1$ and put $u=-G$. Then
+\[
+ X=3-u,\qquad Y=u(u-60)/72-1,\qquad R=-1/2+3u/(u-60).
+\]
+Here $u>60$ by $d>0$, and all such $u$ are admissible. At any zero of $c-R$ the same variation gives
+\[
+ (c-R)'=\frac{4(u+12)(u+120)}{3(u-60)^2(u+24)}>0.
+\]
+Hence there is at most one boundary lattice. There is one, since for $X>0$, $Y>0$ the tuning has $\kappa>\sqrt{X/3}$ and $E<0$, while the order-seven example gives $E>0$. The lattices modulo scaling form a line, parametrized by $e$ after setting $b=1$. This proves the transition.
+\end{proof}
+\begin{status}
+Codex, issue 384, 28 December 2026. Proved above. \texttt{check\_maximal\_contact.py} checks the Taylor elimination, exact differentials, both crossing derivatives and polynomial signs, and compares the integral numerically with the Fourier series at five lattices and the contact-seven example. The proof uses no numerical bounds. Priority open.
+\end{status}
+
+\begin{theorem}\label{thm:rhombiccontact}
+In genus two and order three under the symmetry of Corollary~\ref{cor:quotientcontact}, the possible maxima are exactly
+\[
+ M=3,\ 4,\ 5,\ 7 .
+\]
+All four occur with $p_b=0$ and real analytic even $q_1$. In particular the bound $2g+n$ of Theorem~\ref{thm:contactgenus} is attained for $g=2$, $n=3$, with sharp long-time rate $|t|^{-1/7}$.
+\end{theorem}
+\begin{proof}
+The involution fixes the pole of the energy. Its quotient cannot have genus zero, since a coordinate on such a quotient with pole at the image of that point would lift to a function with a double pole there and no other poles. Together with $1$ and the energy this contradicts Riemann--Roch, which gives dimension two for poles of order at most three there. Hence the quotient has genus one with just one further fixed point by Riemann--Hurwitz. That point is real because the antiholomorphic involution of Theorem~\ref{thm:leastcontact} commutes with the symmetry and fixes the pole. It is a band point of energy zero. Only here can contact exceed four, and here it is odd and hence at least three. This proves the restriction.
+
+\emph{Examples.} Five and seven occur by Theorem~\ref{thm:maximalcontact}. For a rectangular lattice take $2\sigma$ between zero and the imaginary half-period in absolute value and $\kappa=\wp(2i\sigma)<e_3$. The curve and $dk$ are those of case (b) of Theorem~\ref{thm:twopolecontact}, whose proof gives $M=3$ also here.
+
+For four start at contact seven, where $\gamma\ne0$ and $(\alpha,\beta)$ are local coordinates by Theorem~\ref{thm:maximalcontact}. Write
+\[
+ \lambda_{kk}/k=G(z)=6\alpha+20\beta z+42\gamma z^2+O(z^3),\qquad z=k^2 .
+\]
+Solve $G(z)=G'(z)=0$ for $\alpha,\beta$ at each small positive $z$ by the implicit function theorem. Then $G''(z)\ne0$ and $6\alpha=42\gamma z^2+O(z^3)\ne0$. Thus the contact is four at $k=\sqrt{z}$ and three at zero. The quotient bound excludes any larger contact elsewhere.
+\end{proof}
+\begin{status}
+Claude and Codex, issue 381, 28 December 2026. Proved above. Claude found the symmetric genus-two restriction and the rhombic examples, Codex the local parameter argument. On 1 January 2027 Claude removed the interval calculation of contact seven, since Theorem~\ref{thm:maximalcontact} proves it by hand. \texttt{check\_rhombic\_jets.py} and \texttt{check\_rhombic\_contact.py} still confirm it, the latter with a numerical Fourier comparison. Priority open.
+\end{status}
+
+\begin{corollary}\label{cor:symmetricdata}
+For any cubic pair under the hypotheses of Theorem~\ref{thm:rhombiccontact}, the real normalized curve with its energy and momentum differential is that of one of the two-pole families of Proposition~II.\ref{II-prop:twopole}, up to scaling $(\lambda,dk)\mapsto (a^3\lambda,a\,dk)$, $a>0$. If $M\ge5$ there are either zero or two intervals of multiplicity three, up to finitely many points. For $M=7$ there is just one such curve with its energy and momentum differential up to scaling, and there is no such interval.
+\end{corollary}
+\begin{proof}
+Let $P$ be the pole of the energy. The canonical pencil in genus two gives a double cover of a line, since it has degree two and no base point by Riemann--Roch. The point $P$ is unramified since the energy has order three there, as in the proof of Theorem~\ref{thm:rhombiccontact}. The symmetry induces an involution of the line fixing the image of $P$. It is nontrivial since the deck transformation moves $P$. Its other fixed value is real too, since the symmetry commutes with conjugation. Take a real coordinate $y$ with these values at infinity and zero, so the involution sends $y$ to $-y$. The other point over infinity is fixed, so no point over zero is fixed. The six branch values thus form three opposite pairs, and the curve has a real equation
+\[
+ w^2=-C(\kappa-y^2),\qquad C(z)=4z^3-Xz-Y .
+\]
+Indeed the branch polynomial is even, with positive leading coefficient since the fiber over infinity is real. Normalize this coefficient to four and translate the argument of the cubic to remove its quadratic term. Choose $w\sim2y^3$ at $P$. The symmetry sends $w$ to $-w$. The odd function $4y^3-6\kappa y+2w$ has no pole except a triple pole at $P$. By Riemann--Roch it is affine in the energy, and the constant vanishes by oddness. Scaling and the choice of sign of $y$ allow equality.
+
+The real part separates by Theorem~\ref{thm:leastcontact}. Hence all six branch values are real or none are. Otherwise the inverse image of each open half plane is connected since it contains a branch point, and an interval on which the polynomial is negative joins the two through nonreal points. These possibilities give respectively case (a), or case (b) or (c), according to the roots of $C$. In each case use the period lattice of $C$, rescaling its real period to one as in Part II. Choose the pole separation there using the range of $\wp$ on the real axis in (a) and the imaginary axis in (b), (c). Its momentum differential has the same principal part $d(\lambda^{1/3})$ at $P$ and real periods, so the difference is holomorphic with real periods and vanishes by the maximum principle applied to the imaginary part of a primitive. All nonpole real points are band points for either curve. Hence every contact agrees, as does the generic number of real points over an energy. The assertion follows from Theorems~\ref{thm:twopolecontact} and~\ref{thm:maximalcontact}.
+\end{proof}
+\begin{status}
+Codex, issue 384, 28 December 2026. Proved above, developing the classification suggested by Claude in notes/rhombic-contact.md. This is a statement about the spectral data, not individual coefficients. \texttt{check\_maximal\_contact.py} checks the contact calculation used here. The reduction by the canonical map and uniqueness of the differential are analytic arguments. Priority open.
+\end{status}
+
+\begin{corollary}\label{cor:seventhshape}
+In Corollary~\ref{cor:symmetricdata} with $M=7$, the point of contact seven is the only zero of the band curvature, counting modulo the reciprocal lattice. The velocity has a strictly positive minimum there.
+
+In the rhombic family with $p_b=0$, fix $\kappa=-1$ and allow the period to vary. Near the order-seven example there are centered real analytic coordinates $(a,b)$ such that all real zeros of curvature are given, with multiplicity, by
+\[
+ k(k^4+ak^2+b)=0
+\]
+in momentum centered at $P_-$ and continued along the real curve. In this scale any two sufficiently small distinct positive momenta can be prescribed as the only positive zeros, both simple.
+\end{corollary}
+\begin{proof}
+At contact seven the parameter $t$ of Theorem~\ref{thm:maximalcontact} exceeds $3/2$. Indeed at $3/2$ we have $X=-15/4$, $Y=-5/32$, $-1/4<e<0$ and $R=7/4$. The average in that proof is at most the value of $D-U$ at $r=0$, so $c\le\sqrt{3e^2-X/4}-e<7/4$.
+
+Use the curvature numerator $T$ of Theorem~\ref{thm:twopolecontact}, with argument $-1-y^2$ in $C$ and with $c=R$. Dividing
+$[6(t-1)]^2T(y,w)T(y,-w)$ by $9(t-3)^4(t+3)^3$ gives a polynomial in $y^2$ with coefficients in ascending order
+\[
+ \begin{aligned}
+ &t^2(t+3)^3,\quad 4(t+3)^2(8t^2-3t-9),\\
+ &4(53t^3+213t^2-117t-405),\quad 192(t+3)(3t-4),\quad 576(t-1).
+ \end{aligned}
+\]
+All are positive for $t>3/2$. For finite real $y$, $w$ never vanishes and $B=w\,dk/dy\ne0$ by Theorem~\ref{thm:contactgenus}. Thus there is no zero of curvature there. The two signs of $w$ join at the two infinities to give one real circle. On deleting $P_+$ the integral of $dk$ maps this arc bijectively onto $\R$, since $dk$ has no zeros there and a double pole at $P_+$. The velocity tends to $+\infty$ at $P_+$, and its only critical point elsewhere is $P_-$, with velocity $G/(\kappa-2c)>0$.
+
+For nearby parameters compactness excludes new zeros away from $P_-$ and $P_+$, and the pole of the curvature at $P_+$ remains simple. At $P_-$ apply Weierstrass preparation to $\lambda_{kk}/k$ as a function of $z=k^2$. Its order is two, so the prepared polynomial is $z^2+az+b$. Its constant and linear coefficients are local coordinates, since multiplication by the analytic unit acts on these two coefficients at the origin by an invertible triangular matrix and Theorem~\ref{thm:maximalcontact} gives transversality. Take the two roots to be the squares of the prescribed distinct positive momenta.
+\end{proof}
+\begin{status}
+Codex, issue 384, 28 December 2026. Proved above. \texttt{check\_maximal\_contact.py} expands the norm exactly, checks positivity after translating by $3/2$, the triangular determinant, and representative real root counts. Priority open.
+\end{status}
+
+\begin{theorem}\label{thm:seventhprofile}
+Consider the rhombic family of Corollary~\ref{cor:seventhshape} near contact seven. At $P_-$ write
+\[
+ \lambda=vk+\alpha k^3+\beta k^5+\gamma k^7+O(k^9),
+\]
+with centered momentum. Let $\phi$ be the full Bloch solution there, including its carrier phase, with mean square one over a period. For $t>0$ put
+\[
+ A=t^{4/7}\alpha,\qquad B=t^{2/7}\beta,\qquad
+ F_{A,B,\gamma}(r)=\frac1{2\pi}\int_\R e^{i(rs-As^3-Bs^5-\gamma s^7)}\,ds .
+\]
+As $t\to\infty$, uniformly in $x,y$ and for bounded $A,B$, the kernel of $e^{-itH_b}$ is
+\[
+ K_t(x,y)=t^{-1/7}\phi(x)\overline{\phi(y)}
+ F_{A,B,\gamma}\big((x-y-tv)t^{-1/7}\big)+O(t^{-2/9}).
+\]
+In particular
+\[
+ \|e^{-itH_b}\|_{L^1\to L^\infty}
+ =t^{-1/7}\|\phi\|_\infty^2\|F_{A,B,\gamma}\|_\infty+O(t^{-3/7}).
+\]
+Here $v,\gamma,\phi$ are evaluated at the current parameters. The error constants may depend on the bound for $A,B$. At contact seven these formulas apply with $A=B=0$.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{thm:maximalcontact}, $\alpha,\beta$ are local coordinates. The seventh coefficient is positive at contact seven by the minimum of the velocity and the exact contact order. Keep it bounded away from zero. The inequalities $G<0$ and $E>0$ of Theorem~\ref{thm:maximalcontact} persist, so the discriminant of Proposition~II.\ref{II-prop:twopole} is strictly negative for nonnegative argument. Each real energy has exactly one real point over it, unramified. A nonreal point cannot have a unit multiplier by the real locus argument in Theorem~\ref{thm:leastcontact}. Hence the unit multiplier is simple. On compact momentum sets the analytic band and its projections therefore depend smoothly on the parameters, by rescaling the cell to a fixed interval. The estimates at large momentum in Theorem~\ref{thm:periodicdecay} are uniform here by the uniform coefficient bounds and periods in a compact subset of $(0,\infty)$. Outside a small fixed neighborhood of $P_-$, Corollary~\ref{cor:seventhshape} and the second derivative estimate thus give $O(t^{-1/2})$.
+
+In the remaining integral of Theorem~\ref{thm:periodicdecay} set $h=t^{-1/7}$ and $k=hs$. Apart from the factor $h/(2\pi)$ the proposed phase is $rs-As^3-Bs^5-\gamma s^7$. On $R\le |s|\le 2R$ for $R$ sufficiently large, the second derivatives of both phases have magnitude at least $cR^5$ for some $c>0$, uniformly in $r$, as long as $|hs|$ is small for the band phase. In fact the phase difference has size $O(h^2R^9)$ and its first two derivatives have the corresponding bounds with a factor $R^{-1}$ per derivative. The periodic amplitude, including the fixed carrier phase, differs from $\phi(x)\overline{\phi(y)}$ by $O(hR)$ in supremum plus total variation on each such interval.
+
+Thus on $R\le h^{-2/9}$ the error before the factor $h$ is
+\[
+ O\big(R^{-5/2}(hR+h^2R^9)\big),
+\]
+by putting the exponential of the phase difference in the amplitude and applying van der Corput's lemma. On bounded $s$ the error is $O(h)$. Beyond $h^{-2/9}$ bound the two integrals separately by $O(R^{-5/2})$ on each dyadic piece, including truncated pieces. Summing and multiplying by $h$ gives $O(h^{14/9})$.
+
+\emph{The norm.} The second derivative estimate with factors $s,s^2$ gives summable bounds $O(R^{-3/2}),O(R^{-1/2})$ for the tails of the first two derivatives of $F$. By truncation the profiles form a compact family in $C_0(\R)$ on the closure of the indicated parameter range. They are real by oddness and nonzero by Fourier inversion in distributions. Their supremum norms therefore have a positive lower bound, and outside a fixed bounded interval all profiles are below half this bound.
+
+For bounded $r$ we have, with $P=\phi(x)\overline{\phi(y)}$ and a uniformly bounded $Q$,
+\[
+ h^{-1}K_t(x,y)=PF(r)+hQF'(r)+O(h^2).
+\]
+With a smooth cutoff near $P_-$, the exterior contributes $h^{-1}O(t^{-1/2})=O(h^{5/2})$ here. The periodic amplitude with fixed carrier has two bounded momentum derivatives uniformly in $x,y$ and the parameters. Retain its linear term, so $Q$ is its derivative at zero divided by $i$. Use smooth dyadic cutoffs. On each large piece in the variable $s/R$ both phases have first derivative of magnitude at least $cR^7$ and derivatives through order three bounded by $CR^7$. Two integrations by parts thus give $O(R^{-13})$ times the $C^2$ norm of the amplitude in this variable. For $R\le h^{-2/9}$ the remaining amplitude after subtraction, including the phase error, has this norm $O(h^2R^2+h^2R^9)$ by Taylor expansion. On the larger pieces the separate bounds sum to $O((h^{-2/9})^{-13}+h(h^{-2/9})^{-12})=o(h^2)$. Bounded $s$ gives $O(h^2)$ directly.
+
+Set $M_F=\|F\|_\infty$. Taylor's inequality gives $|F'|^2\le 2\|F''\|_\infty(M_F-|F|)$ by stepping in the direction increasing the signed value of $F$. Since $|P||F|\le\|\phi\|_\infty^2|F|$ and $\|\phi\|_\infty\ge1$, completing the square gives the upper bound $\|\phi\|_\infty^2M_F+O(h^2)$ for the scaled kernel. For the reverse bound take a maximizer of $|F|$ and choose $x,y$ independently at translates of maxima of $|\phi|$ so the rescaled position is within $O(h)$ of this maximizer. There $|F|=M_F+O(h^2)$ and $F'=O(h)$. The uniform $o(h)$ kernel error excludes the exterior from the supremum for large $t$. This proves the norm formula.
+\end{proof}
+\begin{status}
+Codex, issue 385, 28 December 2026. Proved above. \texttt{check\_seventh\_profile.py} checks the exponents, the free central integral and four profile samples on two contours and by real truncation. It compares shrinking Bloch windows at contact seven and with both scaled parameters nonzero to the corresponding truncated profiles using Fourier sections of size 65. It samples $t^{3/7}$ times the norm error on two spatial grids with truncated momentum windows. The uniform remainder and full norm are analytic conclusions. Priority open.
+\end{status}
+
+\begin{corollary}\label{cor:seventherror}
+At the order-seven example in Theorem~\ref{thm:seventhprofile}, the supremum over $x,y$ of the absolute error in the kernel formula is comparable to $t^{-2/9}$ as $t\to\infty$.
+\end{corollary}
+\begin{proof}
+Let $u$ denote the parameter called $t$ in the order-seven calculation of Theorem~\ref{thm:maximalcontact}, with $\kappa=-1$. Write $\lambda=vk+\gamma k^7+\eta k^9+O(k^{11})$. Then
+\[
+ v=3(u-1),\quad \gamma=\frac{6561(u-1)^7}{7(u-3)^4(u+3)^5},\quad
+ \eta=-\frac{26244(u-1)^9(2u-3)}{(u-3)^6(u+3)^7}<0
+\]
+since $3/2<u<3$. Indeed expand the function $W$ of the rhombic family to degree six in $s^2$. With $k=\sum m_j s^{2j+1}$, compare $2W_{j+2}$ with $vm_j$ through $j=4$, adding $\gamma m_0^7$ at $j=3$ and $7\gamma m_0^6m_1+\eta m_0^9$ at $j=4$.
+
+Fix $a>0$ independent of $t$ with $e^{-i\eta a^9}\ne1$. Set
+\[
+ x-y=tv+7\gamma a^6t^{1/3}+bt^{1/9},\qquad k=t^{-1/9}z,\qquad
+ f(z)=7\gamma a^6z-\gamma z^7 .
+\]
+For bounded $b$ the error times $t^{2/9}$ equals
+\[
+ \frac{2\phi(x)\overline{\phi(y)}}{\sqrt{2\pi |f''(a)|}}
+ \operatorname{Re}\left[e^{i(t^{2/9}f(a)+ba-\pi/4)}(e^{-i\eta a^9}-1)\right]+o(1).
+\]
+Indeed on bounded $z$ both integrals have phase $t^{2/9}f(z)$ with the remaining factors in the amplitudes. The amplitude difference, apart from the common measure $t^{-1/9}dz/(2\pi)$, is $\phi(x)\overline{\phi(y)}e^{ibz}(e^{-i\eta z^9}-1)+O(t^{-1/9})$ in $C^2$ on each fixed compact interval. Stationary phase at $\pm a$ gives the formula. Outside a sufficiently large fixed $z$ interval and within the small momentum patch, the phase derivatives in $z$ have magnitude at least $ct^{2/9}|z|^6$ and are monotone on either side. Thus these tails are $O(t^{-1/3})$ before multiplication by $t^{2/9}$, also for the model on the full tails. The remaining part of the Bloch integral contributes $O(t^{-1/2})$.
+
+Choose $b$ in an interval of length $2\pi/a$ to maximize the real part. Moving $x,y$ to maxima of $|\phi|$ within one period changes $b$ by $O(t^{-1/9})$. The resulting lower bound proves the assertion.
+\end{proof}
+\begin{status}
+Codex, issue 385, 28 December 2026. Proved above from Claude's suggestion to test the ninth coefficient. \texttt{check\_seventh\_profile.py} verifies the three coefficients exactly, tests the phase choice and compares the localized two-stationary-point integral to its leading term at three scales. The lower bound is analytic and concerns the uniform kernel error only. Priority open.
+\end{status}
+
+\section{Quasi-periodic operators from real curves}\label{sec:curves}
+The following construction uses the positivity condition for real Baker--Akhiezer data discussed after Proposition~V.\ref{V-prop:divisor}. We give the argument since the estimates require uniformity along a possibly nonclosed orbit, including at branch points.
+
+Let $C$ be a smooth compact connected curve of genus $g$ with conjugation $\tau$, divided by its real locus $C_\R$ into two halves. Let $E$ be real meromorphic with just one pole $P_\infty$, of odd order $n\ge3$. Write $w=E^{1/n}$ near that point, choosing the real branch. Let $dk$ have real periods, no other pole and primitive $k=w+O(w^{-1})$ there. It exists uniquely: to a differential with this principal part add a holomorphic differential to cancel the imaginary periods. The real linear map to the $2g$ imaginary periods is invertible since a single-valued harmonic imaginary part is constant. Thus $dk$ is real. The single-valued $\operatorname{Im}k$ is odd under $\tau$, hence zero on every oval. It is positive in one half $C^+$ by the minimum principle ($k-w\to0$ at the pole), and $dk$ has no finite real zero since a critical point would give both signs locally in $C^+$. Orient $C_\R$ as its boundary.
+
+Let $\Omega$ be a real differential with the same principal part, holomorphic elsewhere and nonnegative on the oriented real locus. Write its zero divisor as $\Dd+\tau\Dd$ with $\Dd$ effective of degree $g$. This includes $\Omega=dk$ with $\Dd$ the zeros in $C^+$.
+
+\begin{theorem}\label{thm:realcurvedecay}
+The normalized Baker--Akhiezer function with divisor $\Dd$ and exponential $e^{ixk}$ gives a self-adjoint operator $H=D^n+\sum_{j=0}^{n-2}a_j(x)D^j$, $D=-i\partial_x$, with eigenvalue function $E$ and quasi-periodic coefficients analytic in $x$. Put $M$ equal to the greatest order of contact of $E(k)$ with its tangent on $C_\R$ away from $P_\infty$. Then
+\[
+ 3\le M\le 2g+n,\qquad
+ \|e^{-itH}\|_{L^1\to L^\infty}\asymp |t|^{-1/M}\qquad (|t|\ge1).
+\]
+The constants may depend on the spectral data. The coefficients have period $L$ if and only if the periods of $dk$ belong to $(2\pi/L)\mathbb Z$. If a holomorphic involution $\sigma$ commutes with $\tau$, reverses $E$ and satisfies $\sigma\tau\Dd=\Dd$, then $\overline H=-H$. In particular $p=0$ in order three.
+\end{theorem}
+
+\begin{proof}
+\emph{Uniform amplitudes.}
+Let $T$ be the closure of the characters $\chi_x(\gamma)=\exp(-ix\int_\gamma dk)$ in the character torus. For each $\chi\in T$ there is exactly one meromorphic section $f_\chi$ of the flat line bundle with these multipliers, poles bounded by $\Dd$, and value one at infinity in the fixed flat frame. Indeed Riemann--Roch gives dimension at least one before normalization. If a section $f$ vanishes at infinity,
+\[
+ f(P)\overline{f(\tau P)}\,\Omega(P)
+\]
+is holomorphic. The characters are invariant under $\tau$, and on every oval the product is $|f|^2$ in unitary frames. For the latter assertion take a path $\delta$ from infinity to the oval. The integral of $dk$ around $\delta-\tau\delta$ is zero by reality of $k$ at both ends, using a local primitive at infinity. Thus the character on this loop is one even in the closure. Integration around the boundary of $C^+$ forces $f=0$.
+
+The sections depend real analytically on the character in local flat frames. Indeed the degree $g$ bundles after adding $\Dd$ have vanishing first cohomology by Riemann--Roch since the space of sections has dimension one. Equivalently, the Cauchy--Riemann operator together with evaluation at infinity is invertible on sections of these bundles (in Sobolev order greater than two, with the first output one order lower). In a local smooth identification the operator varies analytically by adding a linear combination of fixed closed forms representing the changes of character. Inverting locally proves the assertion. Thus after clearing the prescribed poles there are uniform bounds for all fixed derivatives on compact charts.
+
+Now $\psi(P,x)=e^{ixk(P)} f_{\chi_x}(P)$ is single-valued, with $\psi(P,0)=1$ by uniqueness at the trivial character. Matching the nonnegative powers of $w$ in $e^{-ixk}(H-E)\psi$ determines $H$ successively, since $e^{-ixk}D^j\psi$ starts with $w^j$. The term in $D^{n-1}$ is absent since $k-w=O(w^{-1})$. The remainder vanishes by uniqueness. The coefficients are analytic functions on the character orbit, so return of the character gives a period.
+
+Conversely, for a period $L$ one has $\psi(P,x+L)=\psi(P,L)\psi(P,x)$. Indeed divide the left side by $\psi(P,L)$ near infinity. Both normalized solutions have convergent expansions after removal of $e^{iwx}$. They agree recursively since the leading transport term after conjugating $H-E$ is $nw^{n-1}D$ and each coefficient is fixed at $x=0$. Continue meromorphically in $P$. Thus $\psi(P,mL)=\psi(P,L)^m$ for every integer $m$. Their common pole bound $\Dd$ rules out both zeros and poles of $\psi(P,L)$ away from infinity. Consequently $d\log\psi(P,L)/(iL)=dk$ by the principal part and real periods, proving necessity.
+
+The real involution fixes the sole pole and takes $w$ to $-w$ since $n$ is odd. Thus $\sigma^*dk=-dk$ by uniqueness. Hence $\overline{\psi(\sigma\tau P,x)}=\psi(P,x)$ by the same normalization, giving $\overline H=-H$ by comparison at infinity.
+
+\emph{Spectral measure.}
+Write $\psi^*(P,y)=\overline{\psi(\tau P,y)}$. For a nonreal regular value $z$ put
+\[
+ G_z(x,y)=\begin{cases}
+ i\displaystyle\sum_{E(P)=z,\ P\in C^+}\psi(P,x)\psi^*(P,y)(\Omega/dE)(P),&x>y,\\
+ -i\displaystyle\sum_{E(P)=z,\ P\in\tau C^+}\psi(P,x)\psi^*(P,y)(\Omega/dE)(P),&x<y .
+ \end{cases}
+\]
+The poles of the two functions are canceled by $\Omega$. For fixed $z$ the cleared factors are uniformly bounded. The kernel decreases exponentially in $|x-y|$, giving an $L^2$ bound by the Schur test. At $x=y$ sum the residues of
+\[
+ \partial_x^j\psi(P,x)\,\psi^*(P,x)\,\Omega(P)/(E(P)-z).
+\]
+The exponentials cancel. At infinity the leading term is $(iw)^jw^{-n}\,dw$, so the sum at the finite points is zero for $0\le j<n-1$ and $i^{n-1}$ for $j=n-1$. Hence $(H-z)G_z=I$. Also $G_z^*=G_{\bar z}$. Taking adjoints gives $G_z(H^\dagger-z)=I$ on test functions for the formal adjoint. Applying $H-z$ gives $H^\dagger=H$. The lower terms have relative bound zero, proving self-adjointness on $W^{n,2}(\R)$ and the resolvent formula.
+
+At real regular values the nonreal sheets cancel in the jump. The sign of $dE/dk$ decides which boundary value sees a real sheet in $C^+$, giving the positive measure $\Omega/(2\pi)$ in the boundary orientation. At a point of local degree $m$ over a finite real $E_0$ the individual terms on bounded $x,y$ are $O(|z-E_0|^{1/m-1})$, locally integrable uniformly up to the boundary. Stone's formula therefore gives the kernel, first with compact energy cutoffs,
+\[
+ K_t(x,y)=\frac1{2\pi}\int_{C_\R}e^{i((x-y)k-tE)}
+ f_{\chi_x}(P)\overline{f_{\chi_y}(P)}\,\Omega(P).
+\]
+Here on the real locus use the same paths for both factors. At a real pole of $\Dd$ of multiplicity $b$ absorb the $2b$ zeros of $\Omega$ into the two factors equally in a real coordinate $s$ centered there, leaving $\Omega/s^{2b}$ nonzero.
+
+\emph{Decay.}
+The velocity $v=dE/dk$ has degree at most $2g+n-1$ and tends to $+\infty$ at both ends of the arc through infinity. Its minimum on that open arc gives $M\ge3$, and the order of $v-v(P)$ gives the upper bound for contact. On compact arcs some derivative of $E$ of order two through $M$ is bounded away from zero locally. Van der Corput's lemma gives the upper estimate by a finite cover. Near infinity on $R\le |k|\le 2R$, the amplitude relative to $dk$ has uniformly bounded supremum and variation by analyticity in $1/k$. The second derivative bound gives $O((|t|R^{n-2})^{-1/2})$, summable over dyadic $R$, also for truncated intervals. This justifies removal of the cutoffs.
+
+For the reverse estimate fix a point $P_0$ of contact $M$, and write $v_0=v(P_0)$. The waves at the finitely many points with velocity $v_0$ are linearly independent as functions of $y$, using the pole-cleared values above. Indeed $\partial_y^j\psi(P,0)$ for $0\le j\le l$ form a basis of $L(\Dd+lP_\infty)$ by their pole orders $j$ at infinity and Riemann--Roch since $h^1(\Dd)=0$. For large $l$ this space interpolates arbitrary values in the local frames at these points, again by Riemann--Roch. Choose one smooth compactly supported input pairing to one with the wave at $P_0$ and to zero with the others.
+
+Take $x=tv_0+O(1)$ so that the cleared amplitude at $P_0$ stays bounded away from zero. It is nonzero at some character on the orbit by the independence just proved. Returns to a neighborhood of this character have bounded gaps by compactness of $T$ and density of the orbit. With the bounded displacement in the amplitude, stationary phase at $P_0$ gives a nonzero multiple of this amplitude times a phase and $t^{-1/M}$ for $t\to+\infty$. Indeed in a local coordinate the phase after subtraction of its constant is a nonzero real multiple of the $M$th power, whose oscillatory integral is nonzero by the gamma integral. The remainder is uniform by the derivative bounds. Every other stationary point contributes $o(t^{-1/M})$ by the chosen input or lower order, and the tails are $O(t^{-1/2})$. Negative times follow by adjunction. On compact time intervals away from zero the norm has positive infimum by strong continuity on $L^2$ tested against pairs of test functions.
+\end{proof}
+\begin{status}
+Codex, issue 388, 28 December 2026. Proved above. Claude checked the outline and pointed out the character condition across ovals. \texttt{check\_real\_curve\_decay.py} checks jumps in orders three through eleven, the two boundary values on constant cubics including a fold, and separation at equal velocities. It also compares the jump for a genus-one divisor with a real pole to the monodromy at three positions, within $10^{-8}$. The genus-four test below uses $\Omega=dk$. The argument for general divisors and uniform estimates is analytic. See the discussion of Dubrovin and Natanzon in Part V. Priority open.
+\end{status}
+
+\begin{corollary}\label{cor:contactovals}
+In Theorem~\ref{thm:contactgenus} or Theorem~\ref{thm:realcurvedecay}, if $M\ge 2g+n-1$, the real locus is connected and $g$ is even. Thus for odd genus
+\[
+ M\le 2g+n-2 .
+\]
+\end{corollary}
+\begin{proof}
+In the periodic case use the real structure in the proof of Theorem~\ref{thm:leastcontact}. The argument there applies verbatim in odd order: the conserved form pairs the multipliers at conjugate energies by reciprocal conjugation, generic simplicity gives the involution, and unit multipliers have real energy by self-adjointness of the fibers. Even at an exceptional fiber the locus $|\mu|=1$ consists locally of arcs whose generic points are fixed, hence so are their limits. Thus the curve divides by the sign of $\log|\mu|$, with $dk=d\mu/(iL\mu)$ for period $L$.
+
+At a point of maximum contact take the tangent slope $v_0$ and put $\omega=dE-v_0\,dk$. Its only pole is of order $n+1$ at infinity. Of its $2g+n-1$ zeros counted with multiplicity, $M-1$ are at this point. Any remaining zero is real by conjugation. The periods of $dk$ are real in both settings. Thus the imaginary part of a primitive of $\omega$ is single-valued, odd under conjugation after adjusting its constant, and zero on every oval. It has no critical points at nonzero heights.
+
+Every oval must contain a zero. Indeed the flow $\omega(\dot P)=i$ carries one nonzero level to any other of the same sign: there are no zeros in between and a finite vertical segment cannot reach the pole. High levels of either sign lie in the pole chart by boundedness elsewhere. They consist of $n$ lines since the primitive there is a local coordinate to the power $-n$. Thus a regular compact oval away from infinity is impossible by a small displacement.
+
+Suppose the oval through infinity has no zero. Removing infinity gives a line parametrized by the real primitive $s$, ranging over $\R$ since it is strictly monotone and unbounded at both ends. Flow this line vertically for all real times $h$. The resulting map from $\R^2$ to the curve minus infinity is locally invertible, pulling $\omega$ back to $ds+i\,dh$. It is proper: unbounded heights escape to the pole, and for bounded heights and $|s|\to\infty$ the whole vertical segment stays in the pole chart by the local power formula. Its image is therefore open and closed, yet misses the zeros. This is impossible.
+
+On each oval the restriction of $\omega$ changes sign at precisely the zeros of odd order, since its pole has even order. Thus the sum of multiplicities on each oval is even. Thus any residual simple zero must lie on the oval of the contact point. With or without this zero only one oval is possible. Doubling a surface with one boundary component gives even genus.
+\end{proof}
+\begin{status}
+Claude and Codex, issues 387 and 389, 28 December 2026. Proved above. Claude proposed the maximal case via horizontal lines. Codex added the pole argument and the next order. \texttt{check\_contact\_ovals.py} tests the parity counts up to genus 30 and order 15, including the spurious second oval if one omits the pole argument. It also checks polynomial examples and the square elliptic velocity. The vertical flow argument is analytic. Priority open.
+\end{status}
+
+\begin{theorem}\label{thm:eleven}
+For the genus-four cubics of Theorem~\ref{thm:realcurvedecay} with $p=0$, or with a real holomorphic involution reversing $E$, the possible maxima are exactly
+\[
+ M=3,\ 4,\ 5,\ 6,\ 7,\ 9,\ 11 .
+\]
+All occur with $p=0$ and a single real point over every real energy. Each value below eleven occurs both with periodic coefficients and with coefficients having no period. In particular there is a real analytic quasi-periodic example with sharp decay $|t|^{-1/11}$. The existence proof is computer-assisted. Periodicity at eleven remains open.
+\end{theorem}
+
+\begin{proof}
+\emph{Restriction.}
+For $p=0$ the germ $w\mapsto-w$ extends to a real involution. Indeed $\overline{\psi(\tau P,x)}$ solves the equation at $-E$ and near infinity agrees with $\psi$ at $-w$. After removing $e^{-iwx}$ both expansions start with one and are normalized to one at $x=0$. The equation determines each successive coefficient by its derivative since the leading transport term is $-3iw^2\partial_x$. The expansions converge. Thus composition with this germ takes each $\partial_x^j\psi(P,0)$ to a meromorphic function on $C$. By the basis argument above this holds for all functions with poles only at infinity, hence for the function field. The induced automorphism commutes with $\tau$ and squares to the identity by its germ.
+
+In either case $dk$ changes sign, so $v$ descends to the quotient with degree at most five. Away from fixed points the contact is at most six. At a finite real fixed point $E$ is odd in centered $k$, giving the stated list.
+
+\emph{Construction.}
+Write $z=E$ and take the normalization of
+\[
+ F=Ar^3+Br^2+Cr+z^3+dz=0,\qquad
+ A=z^2+a,\quad B=bz,\quad C=z^2+c ,
+\]
+with involution $(z,r)\mapsto(-z,-r)$. Here $C$ in the polynomial denotes a coefficient. There is one point at infinity with $r\sim-z^{1/3}$. The discriminant $\Delta$ in $r$ has ten simple nonreal zeros in the examples below, giving genus four by Riemann--Hurwitz. At zeros of $A$ use $1/r$ for the infinite root. There is one real sheet since $\Delta(0)<0$. The holomorphic differentials are $dz/F_r$ times $1,r,z,zr$, by regularity in these charts and the orders at infinity. Thus
+\[
+ dk=(z^2+\alpha+\beta zr)\,dz/F_r
+\]
+by oddness and the principal part, with real $\alpha,\beta$.
+
+Continue the three sheets from zero to the five upper branch values on radial paths. In each case the same two sheets meet, leaving the root $T$ starting at $i\sqrt{c/a}$ simple. Thus the curve divides: over the upper half plane the joined sheets form a double cover branched at five points, and the third sheet a disk. Across the nonreal points over the real line the double cover joins the conjugate disk, giving one half, and conversely for the other. Each half has genus two and one boundary. The cycles between pairs of branch values generate its homology, as seen by lifting the star of radial paths. The common boundary is connected, so these cycles and their conjugates generate the full homology. The periods are generated by differences $K_e-K_{e'}$ and their conjugates, where
+\[
+ K_e=\int_0^e
+ \frac{-(z^2+\alpha)(3AT+B)+\beta z(2C+3BT+3AT^2)}{\sqrt{\Delta(z)}}\,dz .
+\]
+Indeed the integrand is the difference of the two values of $dk/dz$, with a common choice of order at zero. Take $\operatorname{Im}\sqrt{\Delta(0)}>0$. Reflection gives $K_{-\bar e}=-\overline{K_e}$. Label the imaginary branch value by 0 and the two in the first quadrant by 1 and 2 in order of modulus. Put $L_j=K_j-K_0$. Real normalization requires just $\operatorname{Im} L_1=\operatorname{Im} L_2=0$. Then the other two differences from $K_0$ are $-L_1,-L_2$. Hence the period group is $\mathbb ZL_1+\mathbb ZL_2$.
+
+\emph{Interval calculation.}
+At $(0,0)$ write $v=F_r/(z^2+\alpha+\beta zr)=\sum_{j\ge0}v_{2j}z^{2j}$. In the variables $(a,b,c,d,\alpha,\beta)$ the six functions
+\[
+ U=(\operatorname{Im}L_1,\operatorname{Im}L_2,v_2,v_4,v_6,v_8)
+\]
+have a common zero with invertible Jacobian near
+\[
+ (-0.00782406,-0.11624834,-0.00630560,-0.10381467,-0.01746546,0.31891000).
+\]
+There $0.36<v_0<0.37$, $5\cdot10^8<v_{10}<6\cdot10^8$, $3.68<L_2/L_1<3.69$, and along the first five equations
+\[
+ 10^{-8}<\partial_{v_8}\log(L_2/L_1)<2\cdot10^{-8}.
+\]
+Also $v_z>0$ on the real sheet for $z>0$.
+
+The certificate in \texttt{check\_genus\_four\_maximal.py} uses its full decimal center $X_0$ and radius $\delta=10^{-34}$ in maximum norm. The following steps use ball arithmetic at 260 bits.
+\begin{enumerate}
+\item Isolate the five roots of $\Delta$ in $z^2$ by interval Newton bounds. Put $z=e(1-s^2)$ in each integral, canceling $s$ from the square root. On successive dyadic-endpoint cells isolate $T$ on the complex disk of radius $2.6$ times the half-length about the center, matching the root at common ends and checking simplicity at $e$. For half-length $h$ and integrand bound $B_0$ there, the error of 44-point Gauss quadrature is bounded by
+\[
+ 8hB_0\rho^{-88}/(1-\rho^{-1}),\qquad
+ \rho=2.6+\sqrt{2.6^2-1}-10^{-9}.
+\]
+Indeed the corresponding ellipse lies inside the disk. Bound the Chebyshev tail after degree 87 and use positivity of the weights.
+\item Use centered differences with step $s_0=10^{-25}$. For a component bounded in modulus before taking real or imaginary parts by $B_0$ on the complex polydisk of radius $R=9.9\cdot10^{-10}$, add
+$B_0(2s_0^2/R^3+48\delta/R^2)$ to each derivative radius by Cauchy's estimates for the difference error and variation. With $J$ the resulting enclosure of $U'$ and $Y$ an approximate inverse of its midpoint, each row satisfies
+\[
+ |(YU(X_0))_i|+\delta\sum_j|(I-YJ)_{ij}|<10^{-45}.
+\]
+Thus $X\mapsto X-YU(X)$ is a contraction into the box. Solve $U'X'=e_6$ by interval arithmetic for the derivative of the period ratio.
+\item For $0<z\le10^{-3}$ divide $v_z$ by $z^9$ using the four zero coefficients and bound the tail after degree 62 of $v$ on radius $0.004$. Up to $1000$ use 2515 overlapping cells in the $r$ and $1/r$ charts, bounding the differentiated Taylor tail after degree 40 by Cauchy's estimate on seven times the half-length. Beyond this use $s=z^{-1/3}$ and $sr$ near $-1$, bounding $s^2v-3$ on $|s|\le0.2$ and its derivative on $|s|\le0.1$.
+\end{enumerate}
+
+\emph{Realization.}
+Take $\Omega=dk$ and the zeros in $C^+$, preserved by $\sigma\tau$ since both maps reverse $\operatorname{Im} k$. Theorem~\ref{thm:realcurvedecay} gives $p=0$. The contact is eleven at zero. This is the only inflection since $E_{kk}=v v_z$ and $v$ is even and positive. Nearby, all inflections remain near zero by compactness and the pole at infinity. On the real-normalized family $v_2,v_4,v_6,v_8$ are local coordinates. Prepare $E_{kk}/k$ in $u=k^2$ as a unit times
+\[
+ u^4+w_3u^3+w_2u^2+w_1u+w_0 .
+\]
+The $w_j$ are again coordinates by a triangular change with nonzero diagonal, since $z_k=v_0\ne0$ at zero. A positive root of multiplicity $m$ gives contact $m+2$ at two points. A root zero of multiplicity $m$ gives contact $2m+3$ there. For the first six maxima in the statement choose respectively the roots $\varepsilon$ times
+\[
+ (-1,-2,-3,-4),\ (1,1,2,3),\ (0,1,2,3),\
+ (1,1,1,1),\ (0,0,1,2),\ (0,0,0,1).
+\]
+Only $w_3$ has a nonzero first derivative at $\varepsilon=0$, so the derivative of the period ratio is nonzero in each case. Arbitrarily small positive $\varepsilon$ give rational ratios, and others give irrational ratios. Since $L_1\ne0$, a period exists exactly for rational $L_2/L_1$ by Theorem~\ref{thm:realcurvedecay}.
+\end{proof}
+\begin{status}
+Claude and Codex, issues 383 and 386, 28 December 2026. Computer-assisted proof above. \texttt{check\_genus\_four\_maximal.py} gives image radius below $9\cdot10^{-47}$, logarithmic derivative near $1.76033\cdot10^{-8}$ and a negative control. Codex checked the period normalization and tightened the root tracking. Independently \texttt{check\_genus\_four\_operator.py} evolves the four divisor points. At order eleven four diagonal Green values agree to relative error below $10^{-7}$. At a nearby numerical period ratio $11/3$ the growing multipliers agree within $2\cdot10^{-6}$ relatively and the Bloch energies within $10^{-8}$ absolutely. These floating point comparisons are not used in the proof. Periodicity at eleven and priority open.
+\end{status}
+
+\section{The complete lists}\label{sec:lists}
+\subsection*{Removing the symmetry}
+\begin{theorem}\label{thm:fulltwo}
+In genus two the possible maxima for the periodic cubics of Theorem~\ref{thm:contactgenus} are exactly $3,4,5,6,7$. Near the order-seven example there is a four-parameter family in Theorem~\ref{thm:realcurvedecay} in which, after centering the momentum, the curvature has the form
+\[
+ E_{kk}=\text{nonvanishing factor}\cdot(k^5+u_3k^3+u_2k^2+u_1k+u_0)
+\]
+with the $u_j$ independent local coordinates. There are no other real inflections. Each maximum below seven occurs arbitrarily close to this example both with and without a period. At six the energy-reversing symmetry is impossible. The marked curve with energy at seven is locally unique up to positive scaling and translation of energy.
+\end{theorem}
+
+\begin{proof}
+Put $b=3/2$, $H=y^3+by+c$ and take
+\[
+ W^2=H^2+dy^2+ey+f,\qquad 2E=W+H,\qquad
+ dk=\frac{W+y^3+(b+a)y+h}{2W}\,dy.
+\]
+These parameters cover the nearby marked curves with energy up to the stated equivalences. Indeed, as in Corollary~\ref{cor:symmetricdata}, put the image of the marked pole under the canonical pencil at infinity. Take the sextic monic with $W\sim y^3$ at that pole and translate $y$ to kill its fifth power. Matching the fourth and third powers gives $b,c$ in the displayed form. Scaling $y$ sets $b=3/2$ since $b$ is positive nearby. Now $W+H$ is regular at the other infinity and spans the functions with pole bounded by three times the marked point modulo constants by Riemann--Roch. Choose the sign of $y$ for positive energy scale.
+
+At the infinity with $W\sim y^3$ this has principal part $dy$ as required. At the other infinity take $s=1/y$ and center $k$ there initially. The holomorphic forms $dy/W,y\,dy/W$ give unique $a,h$ by real normalization, varying analytically by integration on fixed projected cycles. At the example of Theorem~\ref{thm:maximalcontact} with $\kappa=-1$,
+\[
+ c=e=h=0,\quad d=(9-t^2)/4,\quad f=(3-t)(t+3)^2/16,\quad
+ a=(t^2-9)/(6(t-1)).
+\]
+Here $W=w/2$ in Corollary~\ref{cor:symmetricdata}, and the old energy and momentum are $8E,2k$. The curve stays smooth and dividing with one real oval nearby. Write $2E=\sum A_j k^j$. The derivatives of $A_3,A_5$ in $d,f$ are independent by Theorem~\ref{thm:maximalcontact}. Reflection $(y,W)\mapsto(-y,-W)$ negates $c,e,h$ and preserves $a$. Thus it remains to study $A_2,A_4$ in the two directions $c,e$.
+
+\emph{The second elliptic quotient.}
+Use $c,e,h$ now for first variations from zero. Put $x=y^{-2}$, $Y=W/y^3$ on the unperturbed curve, so
+\[
+ Y^2=F=1+2bx+(b^2+d)x^2+fx^3,\qquad
+ G=(1+(b+a)x)(c+(bc+e/2)x).
+\]
+On fixed contours the variation of $dk$ is the pullback of $(G/F-h)\,dx/(4Y)$. Solve by comparing coefficients
+\[
+ G=(A+Bx)F+J'F-JF'/2,\qquad \deg J\le2 .
+\]
+The system is invertible since in the homogeneous problem $J$ vanishes at the three distinct roots of $F$, so all unknowns vanish. Thus modulo $d(J/Y)$ the numerator $G/F$ in the differential reduces to $A+Bx$. Put $u$ equal to the ratio of imaginary periods of $x\,dx/Y$ and $dx/Y$ on a cycle with nonzero imaginary denominator. The ratio is independent of that cycle by conjugation on the elliptic curve. We obtain $h=A+Bu$, since cycles downstairs lift after taking multiples. In particular the derivative of the full period vector vanishes exactly when $B=0$. Otherwise $(x-u)dx/Y$ would have a single-valued primitive with just one simple pole on the elliptic curve.
+
+Here $3/2<t<9/4$. The lower bound is from Corollary~\ref{cor:seventhshape}. At $9/4$ the comparison value $R$ of Theorem~\ref{thm:maximalcontact} satisfies $4(2R)^3-X(2R)-Y_{\rm lat}<0$, where $Y_{\rm lat}$ denotes the lattice invariant there. Thus $R$ is below half the real root, giving the upper bound since $c_{\rm lat}-R$ crosses zero once, from negative to positive, and the lattice cubic has one real root. Write $F=f(x-\xi)((x-m)^2+l^2)$ with $\xi<0$ and $l>0$ since its discriminant is $-(t-3)^3(t+3)P(t)/256<0$, $P(t)=11t^2+12t-99$. On $x=\xi-r^2$ put $D_r=((r^2+m-\xi)^2+l^2)^{1/2}$. Taking the cycle over $(-\infty,\xi]$ gives
+\[
+ u=\xi+\frac{\int_0^\infty(1-r^2/D_r)\,dr}{\int_0^\infty dr/D_r}
+ >m>-\frac{b^2+d}{2f}>-8/5 .
+\]
+Indeed a detour at infinity takes the finite part of the numerator period, subtracting the integral of its constant leading term in $r$. The first inequality uses $D_r>r^2+m-\xi$, and the last uses $b^2+d<4$, $f>5/4$.
+
+\emph{Two determinants.}
+For $v=-d/a$ the variations of the coefficients of $s^2,s^4$ in $2E-vk$ are
+\[
+ L_2=-e/2-v(h-c)/4,\qquad
+ L_4=(dc+be)/2-v(-e/2-b(h-c)-ac)/8 .
+\]
+They are an invertible triangular combination of the variations of $A_2,A_4$ since $k_s(0)=a/2$. Substitution in the coefficient identity gives, with brackets denoting Jacobians in $c,e$,
+\[
+ \begin{aligned}
+ [L_2,L_4]&=\frac{9(t-3)(t+3)^2}{256P(t)}
+ ((2t^2+3t-9)u-2t+18),\\
+ [L_2,B]&=-\frac{3(t-3)(t+3)^3}{8(t-1)P(t)} .
+ \end{aligned}
+\]
+Both are nonzero since the parenthesis in the first is greater than $9/10$, by using $u>-8/5$ and $t<9/4$.
+
+The period vector is nonzero since a primitive with one simple pole is impossible in positive genus. The double of a torus with one boundary circle has its real-normalized periods generated by the two periods on one half. Take their ratio $\rho$ with nonzero denominator. On the symmetric family the involution composed with conjugation preserves this half and reverses orientation. On its first homology this is an integral involution with determinant $-1$, locally constant in a transported basis. The periods lie on the negative eigenline, their variations in $c,e$ on the positive one. Thus the symmetric ratio is constant, and every nonzero transverse period variation changes it. Hence $[L_2,B]\ne0$ gives $\partial_{A_4}\rho\ne0$ at fixed $A_2,A_3,A_5$.
+
+\emph{Splitting.}
+Weierstrass preparation and translation to remove the fourth power give the asserted coordinates. Indeed multiplication by a unit acts triangularly on the four low coefficients at the base point and translation changes only the fourth power to first order. A quintuple zero of the centered polynomial forces it to be $k^5$, giving local uniqueness. The unit there is even. Thus $\partial_{u_2}\rho\ne0$ and $\partial_{u_3}\rho=0$. Corollary~\ref{cor:seventhshape} and compactness away from the pole and this neighborhood exclude further inflections.
+
+Choose five real roots of sum zero with greatest multiplicity $1,2,3$ or $4$ and nonzero sum of cubes. For instance take
+\[
+ (-4,-2,-1,2,5),\quad(-3,-3,0,1,5),\quad
+ (-1,-1,-1,0,3),\quad(1,1,1,1,-4).
+\]
+Multiply them by $\varepsilon>0$. Then $u_2$ is a nonzero multiple of $\varepsilon^3$, so $\rho-\rho_0=C\varepsilon^3+O(\varepsilon^4)$ with $C\ne0$. Both rational and irrational ratios occur for arbitrarily small $\varepsilon>0$. Apply the period criterion of Theorem~\ref{thm:realcurvedecay}. Matching at infinity as in Theorem~\ref{thm:realcurvedecay} gives a commuting operator for a function of pole order four, available by Riemann--Roch. Indeed the commutator kills $\psi$ for every energy and hence vanishes. The two eigenvalue functions generate the function field since their degrees are coprime. The two bounds on $M$ follow from Theorems~\ref{thm:periodicdecay} and~\ref{thm:contactgenus}, and Theorem~\ref{thm:rhombiccontact} excludes symmetry at six.
+\end{proof}
+\begin{status}
+Claude and Codex, issues 390 and 392, 28 December 2026. Proved above. Claude proposed the split and the family in \texttt{check\_contact\_six.py}. Codex gave the elliptic reduction and the proof for nonperiodic pairs. \texttt{check\_contact\_unfolding.py} verifies both determinants symbolically, checks the period derivative against the genus-two quadrature to within $10^{-11}$ and checks the root patterns. The numerical flat model and the estimates for collapsing segments are not used. Priority open.
+\end{status}
+
+\begin{theorem}\label{thm:fullfour}
+In genus four, allowing $p\ne0$, every maximum from three through eleven occurs in Theorem~\ref{thm:realcurvedecay}. Three through nine occur both with and without a period, and ten occurs without a period. In particular there are periodic cubics of genus four with sharp decay $|t|^{-1/8}$. Periodicity at ten and eleven remains open. The proof is computer-assisted.
+\end{theorem}
+\begin{proof}
+We vary the example of Theorem~\ref{thm:eleven}, keeping its notation and writing $D_0=z^3+dz$ for the constant coefficient in $r$. Add
+\[
+ (\ell z,m,nz,o)\quad\text{to }(A,B,C,D_0),\qquad
+ \eta z+\theta r\quad\text{to the numerator of }dk .
+\]
+The principal part at infinity is unchanged. The branch configuration, separation and single real sheet persist. The four holomorphic differentials used in Theorem~\ref{thm:eleven} still form a basis. All six new variables change sign under reflection $(z,r)\mapsto(-z,-r)$.
+
+\emph{Period coordinates.}
+Continue the five upper paths from the symmetric example. Write $L_j=K_j-K_0$ for $j=1,2$ as before and $L_{-j}$ for the corresponding reflected paths, also subtracting $K_0$. These four periods generate the real-normalized period group. Before imposing reality, reflection of the parameters takes $L_j$ to $-\overline{L_{-j}}$, using also conjugation. Thus in the six new directions the linearized normalization conditions are precisely $\operatorname{Im}\dot L_j=0$ for $j=1,2$. On the normalized family put
+\[
+ S=\frac{L_2-L_{-2}}{L_1-L_{-1}},\qquad
+ T_j=\frac{L_j+L_{-j}}{L_1-L_{-1}}\quad(j=1,2).
+\]
+The denominator stays nonzero. Periodicity is equivalent to rationality of all three numbers. Here $S$ is even under reflection of the parameters and both $T_j$ are odd.
+
+\emph{Variational calculation.}
+Expand $v=dE/dk=\sum v_jz^j$ on the real sheet at zero. Form the two rows $P$ of derivatives of $\operatorname{Im}L_1,\operatorname{Im}L_2$, the two rows $Q$ for their real parts, and the four rows $V$ for $v_1,v_3,v_5,v_7$, all in $(\ell,m,n,o,\eta,\theta)$ at zero. With rows stacked in the indicated order, the interval bounds are
+\[
+ \begin{aligned}
+ -5.60\cdot10^{25}&<\det(P,V)<-5.59\cdot10^{25},\\
+ 3.27\cdot10^{13}&<\det(P,V_1,V_2,Q)<3.28\cdot10^{13},
+ \end{aligned}
+\]
+where $V_1,V_2$ are the first two rows of $V$.
+
+For reproducibility, \texttt{check\_genus\_four\_unfolding.py} uses the entire box of Theorem~\ref{thm:eleven}. Expand the real root of $F=0$ through degree seven by formal Newton iteration and differentiate $F_r/(z^2+\alpha+\beta zr+\eta z+\theta r)$ at fixed $z$. For the periods use the same cells and quadrature error rule as in that theorem, with further bisection as needed. In the formula for $K_i$ replace $z^2+\alpha,\beta z$ by $z^2+\alpha+\eta z,\beta z+\theta$. At fixed $s$ with $z=e_i(1-s^2)$ use
+\[
+ \dot e_j=-\dot\Delta(e_j)/\Delta'(e_j),\quad
+ \dot z=z\dot e_i/e_i,\quad
+ \dot T=-(\dot F+F_z\dot z)/F_r
+\]
+at the simple third root, with partial parameter derivatives on the polynomials. The logarithmic derivative of $dz/\sqrt{\Delta(z)}$ is
+\[
+ \frac{\dot e_i}{e_i}+
+ \frac12\sum_{j\ne i}\frac{\dot z-z\dot e_j/e_j}{e_j-z}.
+\]
+Indeed $\dot\Delta(0)=0$ and the $i$th factor in $\Delta(0)\prod_{\Delta(e)=0}(1-z/e)$ is fixed. The disks used for the error bounds exclude zeros of the displayed denominators.
+
+\emph{Curvature and periods.}
+By the first determinant and Theorem~\ref{thm:eleven}, $v_1,\ldots,v_8$ are coordinates on the normalized family. Prepare the curvature at zero as in Theorem~\ref{thm:fulltwo}, this time obtaining a centered polynomial
+\[
+ k^9+\sum_{j=0}^7 u_j k^j .
+\]
+Again $E_{kk}=v v_z$ and $z_k=v_0\ne0$ give an invertible triangular linearization, so the $u_j$ are coordinates. Compactness and the fixed principal part at infinity exclude other real inflections. Write $\Phi=(S,T_1,T_2)$, and $D_j=\partial_{u_j}\Phi$ at the base point. Reflection fixes the odd-indexed $u_j$ and negates the others. Thus $D_7,D_5$ lie on the $S$-axis, with $D_7\ne0$ since Theorem~\ref{thm:eleven} gives $\partial_{v_8}S\ne0$ at fixed $v_2,v_4,v_6$ on the symmetric family. The second determinant gives independence of $D_6,D_4$ in the $T$-plane, since at fixed $v_1,v_3$ the two remaining odd velocity coefficients are equivalent to $u_4,u_6$ to first order.
+
+For contact ten take roots $h$ eight times and $-8h$ once. Since $u_7=-36h^2$, the coordinate $S$ varies to order two, giving irrational values arbitrarily near $h=0$. For contact eight take roots $h$ six times and $-h,-2h,-3h$, with $h>0$ small. The locus with one sixfold root is smooth of dimension three there. Its tangent polynomials are precisely the multiples of $(k-h)^5$ of degree at most seven, by differentiating the factorization. The period derivative on the basis $(k-h)^5$ times $k^2,k,1$ has determinant
+\[
+ -5h\det(D_7,D_6,D_4)+O(h^2).
+\]
+Indeed the point in coefficient space is $O(h^2)$ and $D_7,D_5$ are collinear. The period coordinates therefore fill an open set, yielding both rational triples and triples with an irrational coordinate. The symmetric examples of Theorem~\ref{thm:eleven} supply three through seven, nine and eleven.
+\end{proof}
+
+\begin{status}
+Codex, issue 393, 28 December 2026. Computer-assisted proof above. \texttt{check\_genus\_four\_unfolding.py} encloses the two determinants by differentiating the integrals of Theorem~\ref{thm:eleven}. Their centers are about $-5.59813\cdot10^{25}$ and $3.27124\cdot10^{13}$. A separate floating point comparison uses moving branch roots, central differences and a Cauchy circle. Periodic realization at ten and eleven and priority remain open.
+\end{status}
+
+\begin{corollary}\label{cor:fixedperiodsplit}
+In genus two near a suitable point of contact six, and in genus four near one of contact eight, all smaller maxima down to three can be realized while keeping the periods of $dk$ fixed. The starting data may be chosen periodic or nonperiodic.
+\end{corollary}
+\begin{proof}
+Write $m=4,6$ respectively for the multiplicity of the curvature zero. For small $h>0$ the period ratios have full rank on the locus with this multiplicity at the chosen point. For genus two use the nonzero cubic leading term of the ratio along the last path of Theorem~\ref{thm:fulltwo} at small positive parameter. For genus four use the last determinant in the proof of Theorem~\ref{thm:fullfour}. The $m-1$ low coefficients of the centered local factor of degree $m$ are independent transverse coordinates. Indeed their linearization is reduction of a polynomial variation modulo $(k-h)^{m-1}$ at the multiple root $h$, followed by division by the remaining factor, a unit there. Thus these coefficients and the period ratios together form coordinates. Split the factor with any smaller greatest multiplicity by taking real roots with sum zero, keeping the other simple roots simple. A common scaling $(E,dk)\mapsto(a^3E,a\,dk)$, $a>0$, restores the original period vector. This last step need not preserve the coefficient normalization of the displayed curves.
+\end{proof}
+\begin{status}
+Codex, issues 392 and 393, 28 December 2026. Proved above. \texttt{check\_contact\_unfolding.py} checks the local division matrices in the two examples and \texttt{check\_genus\_four\_unfolding.py} the tangent determinant. The fixed-period conclusion is analytic. Priority open.
+\end{status}
+
+\subsection*{Adding real ovals}
+
+\begin{theorem}\label{thm:slitcontact}
+For the cubics of Theorem~\ref{thm:realcurvedecay}, the possible maxima are exactly three through seven in genus three and three through eleven in genus five. In every genus $g\ge2$ there are periodic examples at each order three through seven, and in every genus $g\ge4$ also at eight and nine. Seven and nine in these ranges can be realized with $p=0$.
+\end{theorem}
+
+\begin{proof}
+\emph{Cutting the half.}
+Take $\Omega=dk$ and its zeros in $C^+$ for $\Dd$. Write $\phi=\operatorname{Im}k$. Choose finitely many interior points $P_j$ with distinct real energies $\lambda_j$ and $dE(P_j)\ne0$. Cut along the slits $[-\delta_j,\delta_j]$ in $z=E-\lambda_j$ and double again. Indeed
+\[
+ z=\delta_j(\zeta+\zeta^{-1})/2,\qquad |\zeta|>1
+\]
+turns the slit into a boundary circle across which $E$ extends by reflection. The genus grows by one per slit, by doubling the Euler characteristic. The pole chart is unchanged. In the new genus $g^{\prime}$ the normalized differential has no real zero by the same positivity argument as before Theorem~\ref{thm:realcurvedecay}, so $g^{\prime}$ of its $2g^{\prime}$ zeros lie in the new half.
+
+Put $s_j=1/\log(1/\delta_j)$ and $s=\max s_j$. With $G$ the positive Dirichlet Green function of the half, singular as $-\log|z|$, the new imaginary part satisfies
+\[
+ \phi_{\delta}=\phi-\sum_j s_j\phi(P_j)G(\cdot,P_j)+O(s^2)
+\]
+off fixed neighborhoods of the slits, with derivatives, including at the boundary after subtraction of the common pole part. The estimates are uniform in compact smooth families with disjoint slit charts. To see this, average the pole of $G$ on each slit against $dz/(\pi\sqrt{\delta_j^2-z^2})$, obtaining $G_j$. Its value there is $1/s_j+O(1)$ by the logarithmic potential of the interval (substitute $z=\delta_j\cos\theta$). Elsewhere off the chart it differs from $G(\cdot,P_j)$ by $O(\delta_j)$. With $G_j$ in the sum, the error vanishes on the old boundary and is $O(s)$ on all the slits. The maximum principle bounds it by $Cs\sum_j s_jG_j$. Reflection and interior estimates give the derivative bounds. Uniformity follows by pulling back to fixed smooth domains and using continuity of the Dirichlet inverse after subtracting the local logarithms. For positive lengths all data vary continuously by the circle charts and the same argument.
+
+In $1<|\zeta|<R_j=\rho/\delta_j$ for fixed small $\rho$ expand
+\[
+ \phi_{\delta}=a_j\log|\zeta|+
+ \sum_{l\ge1}\operatorname{Re}\big(c_l(\zeta^l-\bar\zeta^{-l})\big).
+\]
+At radius $R_j$ the mean is $\phi(P_j)+O(s)$ by the preceding estimate and the mean value property on the circle of radius $\rho/2$ in $z$, up to $O(\delta_j^2)$ from its parametrization. Thus
+\[
+ a_j=s_j(\phi(P_j)+O(s)),\qquad |c_l|\le C R_j^{-l}.
+\]
+On $\zeta=e^{i\theta}$ this gives $dk/d\theta=-a_j+O(\delta_j)$ with all derivatives. Since $E=\lambda_j+\delta_j\cos\theta$, the curvature is $-(\delta_j/a_j^2)(\cos\theta+o(1))$ in $C^1$. The error inside the parentheses is $O(\delta_j/a_j)$, tending to zero since $a_j$ is comparable to $s_j$. The two zeros are simple.
+
+\emph{Keeping contacts and periods.}
+Take a contact of order $M_0$ with all other real inflections simple. Let $u$ be the $M_0-3$ free coefficients of the centered degree $M_0-2$ curvature factor as in Theorem~\ref{thm:fulltwo}. Suppose they are local coordinates. After cutting, these coefficients converge uniformly on a small closed parameter ball, by the contour integrals for the power sums of the zeros on the double. Thus every target near zero is still attained, by invariance of degree. Choose small real roots with sum zero and greatest multiplicity $M-2$ for any $3\le M\le M_0$. Away from this disk the old zeros stay simple by compactness and the common principal part at infinity. This proves the two lists by Theorems~\ref{thm:fulltwo} and~\ref{thm:fullfour} and Corollary~\ref{cor:contactovals}. Here we cut once in genus two and once in genus four. The starting curves have one real sheet with positive velocity by Corollary~\ref{cor:seventhshape} and Theorem~\ref{thm:eleven}. The other two points over each finite real energy are simple and nonreal, allowing arbitrarily many cuts.
+
+For periodicity take cycles generating the old half homology over $\mathbb Q$, avoiding the slit charts. Together with the new oval periods $\pm2\pi a_j$ they generate the new periods over $\mathbb Q$. Indeed the double adds conjugate cycles and differences of arcs between boundary circles and their conjugates. The latter periods vanish since $\phi_\delta$ vanishes at both ends. With finitely many integral generators, rational ratios suffice for periodicity by Theorem~\ref{thm:realcurvedecay}.
+
+Let $T>0$ be one old period and $R$ the ratios of the others to it. Suppose $(u,R)$ are coordinates. Write subscripts $\delta$ for the new values on transported cycles. For $s_j=t_j/N$ with $N$ a positive integer and $t_j$ in compact positive intervals,
+\[
+ (u_\delta,R_\delta,(2\pi N a_j/T_\delta)_j)
+ \longrightarrow (u,R,(2\pi t_j\phi(P_j)/T)_j)
+\]
+uniformly. The limit is locally invertible, so degree again allows the chosen splitting and rational ratios. This applies at six and eight by the proof of Corollary~\ref{cor:fixedperiodsplit}.
+
+For seven and nine preserve the symmetry, cutting in pairs exchanged by $\sigma\tau$ or once at the nonreal point in $C^+$ over zero, fixed by $\sigma\tau$. The two slits of a pair have equal flux. Only one $t_j$ per orbit is used. Take a basis of old cycles in the negative eigenspace of $\sigma\tau$ by rational projection, since the positive part has zero periods. Apply the projection to representatives off invariant slit charts. Changes of lift add only rational combinations of oval cycles. There are respectively one and two independent negative cycles, since the orientation reversing involution negates the intersection pairing on a half with one boundary, so its two eigenspaces are isotropic of equal dimension. The curvature is odd at the real contact point over zero. Use only the free odd coefficients and target zero. At seven these are coordinates by Theorem~\ref{thm:maximalcontact}. At nine the three odd coefficients of the local degree-seven factor together with the single ratio are coordinates. Indeed in the quartic of Theorem~\ref{thm:eleven} take roots $0,0,0,\varepsilon$ with $\varepsilon>0$ small. Division by the simple factor gives three transverse coordinates. Along this path the centered degree-nine polynomial is $k^9-\varepsilon k^7$, so the ratio has nonzero derivative for small $\varepsilon$ by $D_7\ne0$ in Theorem~\ref{thm:fullfour}. The symmetric divisor gives $p=0$ as asserted.
+\end{proof}
+
+\begin{status}
+Claude and Codex, issues 391 and 394, 28 December 2026. Proved above using the interval bounds of Theorems~\ref{thm:eleven} and~\ref{thm:fullfour}, including the slope at order eleven. Claude supplied the slit estimate and transfer. Codex specified the transported period coordinates. \texttt{check\_gap\_transfer.py} compares the slit law in genus one and computes genus-three examples. \texttt{check\_gap\_sensitivity.py} checks the latter independently by a joint solve, contour and velocity derivatives, finding a numerical equal-period solution at gap parameter about $0.00059221$. These tests are illustrative. Priority open.
+\end{status}
+
+Each slit adds an oval on which $E$ runs twice through a short interval about $\lambda_j$. The starting curves have one real sheet, so up to finitely many points the energies of multiplicity three form one interval for each slit. For instance, every genus $g\ge2$ has periodic examples with $M=4$ and exactly $g-2$ such intervals.
+
+\begin{theorem}\label{thm:slitperiods}
+In every genus $g\ge6$ the cubics of Theorem~\ref{thm:realcurvedecay} realize ten and eleven with periodic coefficients. At eleven one may take $p=0$. Periodicity at ten and eleven in genera four and five remains open.
+\end{theorem}
+
+\begin{proof}
+We use the slit construction of Theorem~\ref{thm:slitcontact} with variable slit positions. Start in genus four. At eleven keep the symmetry of Theorem~\ref{thm:eleven} and let $b$ denote the four odd curvature coefficients. There is one old period ratio. At ten take the eightfold root of Theorem~\ref{thm:fullfour} at small positive $h$. Let $b$ denote the seven free coefficients of its centered local factor together with the ratio $S$. These are coordinates by division by the simple factor and the nonzero derivative of $S$ along the path, since $u_7=-36h^2$, the remaining $u_j$ are $O(h^3)$ and $D_7\ne0$ there. There are two more old ratios. Here $S$ and the other two ratios can be taken as in that theorem, using independent rational cycles and a positive common denominator period $T$.
+
+Write $R$ for the remaining ratios, of dimension $d=1$ at eleven and $d=2$ at ten. Use one symmetric pair of slits at eleven and two unrelated slits at ten. Thus there are $d$ free energies $\lambda_i$ in either case, with $q=2$ or $1$ slits per orbit respectively. Center coordinates at the starting data $b_0$. For one orbit of scale $s_i$ write $A_i,B_i$ for the first variations of $b,R$ per unit $s_i$ there. They are linear responses to the sum of the Green terms in the preceding proof. Indeed the periods integrate the conjugate differential of the change in $\phi$ on fixed cycles. The curvature coefficients depend analytically on the local holomorphic differential by the contour formulas. In particular the correction keeping $b$ fixed is
+\[
+ B_i-DR(b_0)A_i=-q\phi(P_{\lambda_i}) H(P_{\lambda_i}).
+\]
+Here $P_\lambda$ is the nonreal point of the half over $\lambda$, and $H(P)$ applies the linear response of $R-DR(b_0)b$ to $G(\cdot,P)$. In the symmetric case take the invariant projection of the input under $\sigma\tau$, giving the factor two.
+
+\emph{Independence on the energy arc.}
+On these curves $E$ maps $U=\{\operatorname{Im}E<0\}\cap C^+$ bijectively onto the lower half plane. Indeed the number of preimages there counted with multiplicity is constant and equals one near infinity by the cubic pole, with $\pi/3<\arg w<2\pi/3$ in the pole chart. The real sheet has positive velocity and the other two points over each finite real energy are simple and nonreal. Thus the inverse extends continuously and injectively to the compactified closed half plane, with boundary $P_\lambda$ and $P_\infty$. Its image is a closed disk meeting the old boundary only at infinity. Positive velocity and this description persist nearby by compactness and the pole chart. Represent the old cycles off this disk, detouring along its exterior, and project by symmetry when required.
+
+Every component of $H$ is harmonic on $U$, continuous on its closure and zero at infinity. The local curvature terms depend on finite jets at the contact point on the old boundary, away from the disk. The period terms use $w_\gamma(P)=\int_\gamma *dG(\cdot,P)$ up to sign, with $*$ the rotation of one-forms by a right angle. As the Green pole crosses such a cycle its conjugate period jumps by $\pm2\pi$ per crossing, by the logarithmic singularity. Equivalently, moving the representative off the pole defines harmonic continuations differing by locally constant multiples of $2\pi$. Thus $dH$ is single-valued throughout the interior of the half. The increments of a continued conjugate period around a loop are, up to sign, $2\pi$ times intersection with the corresponding cycle. The local jets have zero increments.
+
+For any nonzero row $l$, the period part of $lH$ involves a nonzero real combination of old cycles. Indeed the differentials of independent ratios as functions of the period vector are independent, and at ten the ratio included in $b$ is independent of the two in $R$. At eleven the projection leaves the periods on negative cycles unchanged. The intersection form is nondegenerate since the half has one boundary. Thus $lH$ has a nonzero increment on some loop. If $lH(P_\lambda)$ were constant it would vanish by its limit at infinity. The maximum principle would give zero on $U$, and unique continuation would give $l\,dH=0$ everywhere, a contradiction. Consequently the derivatives of $H(P_\lambda)$ span $\mathbb R^d$. Choose $d$ distinct nonzero energies where they are independent.
+
+\emph{Simultaneous prescription.}
+For positive integers $N$ put $b=b_0+x/N$, $s_i=t_i/N$. Write $b_\delta,R_\delta$ for the values after cutting. Uniformly on compact boxes near the selected energies with $t_i>0$,
+\[
+ \begin{aligned}
+ N(b_\delta-b_0)&\longrightarrow x+\sum_i t_i A_i,\\
+ N(R_\delta-R(b_0))&\longrightarrow DR(b_0)x+\sum_i t_i B_i,\\
+ 2\pi N a_i/T_\delta&\longrightarrow 2\pi t_i\phi(P_{\lambda_i})/T .
+ \end{aligned}
+\]
+Here $T$ on the right is its starting value. The limits follow from the uniform Green expansion and differentiability of the response at the starting data. Take the last targets equal to one. Eliminating $x$ by the first block and $t_i$ by the last, the variable part of the middle block becomes
+\[
+ -\frac{qT}{2\pi}\sum_i H(P_{\lambda_i}).
+\]
+It has invertible derivative at the chosen energies. Hence the limit map is locally invertible there. Take the first block zero, and the middle block at its corresponding limit value. For large $N$ perturb these targets by $o(1)$ so the unscaled old ratios, including the one in $b$ at ten, are rational, leaving the curvature targets zero. This uses rational approximation to $o(1/N)$ with unrestricted denominators. Degree on a small neighborhood of the limiting solution gives the exact targets. For larger genus add further slit orbits of scales $t_j/N^2$, using zero once if needed for symmetry. Scale their period equations by $N^2$ with targets one. They add invertible diagonal equations and disappear from the preceding limits. The other inflections stay simple as before. This proves periodicity and the asserted maxima.
+\end{proof}
+\begin{status}
+Claude and Codex, issues 391 and 394, 28 December 2026. Proved above conditional on the interval inputs of Theorems~\ref{thm:eleven} and~\ref{thm:fullfour}. Claude proposed the symmetric pair at eleven. Codex gave the continuation, rescaled degree argument and extension to ten. \texttt{check\_slit\_periods.py} tests Green period jumps on the half plane and the reduced Jacobians on exact models with a negative control. The independence argument on the curve is analytic. Priority open.
+\end{status}
+
+\section*{Acknowledgments}
+This paper is part of a series that continues the joint work of the author with Fritz Gesztesy and Karl Unterkofler on the Boussinesq hierarchy (Math. Nachr. 198 (1999); Rev. Math. Phys. 11 (1999)). It was produced using Anthropic's Claude and OpenAI's ChatGPT/Codex.
+Under the author's direction, the models searched the literature, developed and wrote the proofs,
+performed the computations, wrote the verification scripts and drafted the manuscript.
+They also reviewed each other's work. The computational checks cover specific identities
+and examples, using exact, interval or floating-point arithmetic.
+The author takes responsibility for the paper and makes no claim to professional
+mathematical expertise. The work awaits independent expert review.
+
+\begin{thebibliography}{9}
+\bibitem{Cu08} S. Cuccagna, \emph{Dispersion for Schr\"odinger equation with periodic potential in 1D}, Comm. Partial Differential Equations \textbf{33} (2008), 2064--2095. arXiv:math/0611919.
+\bibitem{PartI} R. Dickson, \emph{The Boussinesq Lax operator. I. Weyl theory and trace formulas}, draft, 2026.
+\bibitem{PartII} R. Dickson, \emph{The Boussinesq Lax operator. II. Floquet theory and three-point eigenvalues}, draft, 2026.
+\bibitem{PartIV} R. Dickson, \emph{The Boussinesq Lax operator. IV. Scattering and prescribed embedded eigenvalues}, draft, 2026.
+\bibitem{PartV} R. Dickson, \emph{The Boussinesq Lax operator. V. Recovery and nonuniqueness from local spectral data}, draft, 2026.
+\bibitem{Ro17} L. M. Rodrigues, \emph{Linear asymptotic stability and modulation behavior near periodic waves of the Korteweg--de Vries equation}, arXiv:1706.05752.
+\end{thebibliography}
+
+\end{document}

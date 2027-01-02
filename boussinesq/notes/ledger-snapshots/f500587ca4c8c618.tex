@@ -1,0 +1,31 @@
+% dispersion_1_band_contact.tex Theorem 4.2 thm:leastcontact
+Let $n=3$ and $g\le1$ in Theorem~\ref{thm:contactgenus}. Then $M=3$, so $\|e^{-itH_b}\|_{L^1\to L^\infty}\asymp|t|^{-1/3}$ for all $t\ne0$. In particular this holds if $H_b$ commutes with an operator of order two.
+
+If there is a commuting operator of order two, the curve carries functions whose only pole is at infinity and has order two or three there. Hence one is the only gap in the pole orders and $g\le1$ by Weierstrass's gap theorem. By Theorem~\ref{thm:periodicdecay} we have $M\ge3$, and for $g=0$ Theorem~\ref{thm:contactgenus} gives equality. Let $g=1$.
+
+\emph{The real structure.} On the normalized curve the transformation $(E,\mu)\mapsto(\bar E,1/\bar\mu)$ defines an antiholomorphic involution, by the conserved form pairing the two energies. Indeed where the multipliers are simple this specifies the point uniquely. The map extends over the exceptional fibers by removability in local coordinates over the energy plane, and fixes infinity. Its finite fixed points are exactly the points with $|\mu|=1$. To see the converse, $E$ is real there by self-adjointness of the fiber. The preimage of the unit circle under the nonconstant holomorphic multiplier consists locally of arcs. Their generic points are fixed, hence so are their limits. The real locus separates the curve by the sign of $\log|\mu|$.
+
+Uniformize the torus with infinity at $u=0$ and the involution $u\mapsto-\bar u$. The lattice is rectangular. Indeed normalize its least positive real period to one. The other generator has real part zero or $1/2$ modulo one by reflection. In the second case the lines $\operatorname{Re}u\in\frac12\mathbb Z$ project to a single nonseparating circle. Thus the periods are $1,it$. With $y=\wp(u)$ the only pole of $E$ has order three and that of $dK$ order two, so
+\[
+ E=iA\wp'(u)+B y+C,\qquad dK=iD(y+c)\,du,
+ \qquad A,B,C,D\in\R,\quad AD\ne0 .
+\]
+Indeed $1,y,\wp'$ span the functions with poles bounded by $3[0]$. Reality on the imaginary axis fixes the phases of the coefficients, and the real periods of $dK$ force $c=2\zeta(1/2)$ by integration along the horizontal period.
+
+\emph{The velocity.} Write $e_1>e_2>e_3$ for the values of $\wp$ at $1/2$, $(1+it)/2$, $it/2$. The fixed points form the lines $\operatorname{Re}u\in\frac12\mathbb Z$. There $\wp'$ is imaginary and $y$ is real, with $y\le e_3$ or $e_2\le y\le e_1$. For real $x$ the function $W(x)=\wp(x+it/2)$ is real with values between $e_3$ and $e_2$, and $W_{xx}=6W^2-g_2/2$. By the quasi-period of $\zeta$ its period mean is $m_W=-c$. So $e_3<m_W<e_2$, and $dK\ne0$ on the bands. Let $s>0$ be the variance of $W$. Integration of the equation for $W_{xx}$ gives $g_2/12=s+m_W^2$, and the mean of $(e_2-W)(W-e_3)$ is positive, so
+\begin{equation}\label{eq:variance}
+ 0<s<(e_2-m_W)(m_W-e_3).
+\end{equation}
+Put $z=y-m_W$ and $r_0=4(e_1-m_W)(e_2-m_W)(m_W-e_3)>0$. Then $\wp'(u)^2=r$ with
+\[
+ r=4z^3+12m_Wz^2-12sz+r_0 .
+\]
+Since $\wp''=6y^2-g_2/2=6(z^2+2m_Wz-s)$, the velocity satisfies
+\begin{equation}\label{eq:genusonevelocity}
+ D\,\frac{dE}{dK}=6A\Bigl(z+2m_W-\frac sz\Bigr)-iB\,\frac{\wp'(u)}z .
+\end{equation}
+The $u$-derivatives of the bracket and of $\wp'(u)/z$ are $(z^2+s)\wp'(u)/z^2$ and $N/z^2$ with $N=z\wp''(u)-r=2z^3+6sz-r_0$. At a contact of order at least four the first two $u$-derivatives of the velocity vanish. As $A\ne0$, the Wronskian of the two displayed derivatives would vanish there. By direct calculation it is
+\begin{equation}\label{eq:contactwronskian}
+ -z^{-5}\Bigl[(z^2+s)N^2-r\bigl(r_0(3z^2+s)-8sz^3\bigr)\Bigr].
+\end{equation}
+On the bands $\wp'(u)$ is imaginary, so $r\le0$. The factor $r_0(3z^2+s)-8sz^3$ is positive. This is clear for $z<0$. On the second band $0<z\le e_1-m_W$, and \eqref{eq:variance} gives $r_0>4sz$, so the factor exceeds $4sz^3$. If $r=0$ then $u$ is a half period and $N=z\wp''(u)\ne0$. Hence \eqref{eq:contactwronskian} has no zero and $M\le3$.

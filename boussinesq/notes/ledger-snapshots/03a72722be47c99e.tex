@@ -1,0 +1,90 @@
+% bsq_8_one_channel.tex Theorem 4.2 thm:dyadicgas
+Let $\mu$ be as in Theorem~\ref{thm:solitonmeasure}, with $M<\infty$.
+Suppose that on every gap of its support the constant value of its
+distribution function is a dyadic rational. If
+\[
+                  \sqrt3 L>8(\log36+16M),
+\]
+the conclusion of that theorem holds with smooth limit-periodic
+coefficients, uniformly approximable with every fixed number of
+derivatives by periodic coefficients of periods $2^nL$.
+For every phase the operator has absolutely continuous spectrum $\R$
+and exponentially localized eigenfunctions with distinct energies dense
+in $\operatorname{supp}\mu$. The localized masses have uniform exponential
+bounds in cell distance. The conclusions of Theorem~\ref{thm:solitonslopes}
+hold as well.
+
+In particular one can take uniform measure on $[1,2]$ and $L=160$.
+The averaged embedded mass then contributes $1/L$ to the density almost
+everywhere on this entire interval, in addition to the moving channel.
+
+The construction of Theorem~\ref{thm:solitonmeasure} needs the energies in nearby cells to be separated, by an amount that may decrease with the distance between the cells. With the binary integers as phase space
+this holds at every phase. A shift by $j$ changes one of the first digits, up to a number of digits of the order of $\log|j|$, and flipping alternate digits ensures that different integers do not receive the same label.
+
+\emph{The labels.} Use binary integers $\theta=\sum_{n\ge0}\theta_n2^n$ with addition by
+one with carries, and independent fair bits as Haar measure. Write
+$\mathbb Z_2$ for this compact group. Read the bits in the other direction,
+flipping alternate bits:
+\[
+ b_n=\begin{cases}\theta_n& n\ \text{even},\\1-\theta_n&n\ \text{odd},\end{cases}
+ \qquad u(\theta)=\sum_{n\ge0}2^{-n-1}b_n .
+\]
+This continuous function has uniform law on $[0,1]$. On ordinary integers
+it is exactly the sequence on p.~5 of \cite{DF18}, so by density and
+continuity
+\[
+ |u(\theta+j)-u(\theta)|\ge(16|j|)^{-1}\qquad(j\ne0).
+\]
+Without the flips the two integers $-2,1$ would both give $1/2$.
+
+Take $E(\theta)=Q(u(\theta))$ for the quantile of $\mu$, with a
+one-sided convention. At a dyadic value use the left limit for the
+expansion ending in ones and the right limit for the expansion ending
+in zeros, using the interior limits at zero and one. The only jumps of
+the quantile occur at gaps. A sufficiently long common prefix there
+approaches the selected endpoint from the prescribed side, so $E$ is
+continuous. It has law $\mu$ and its range is exactly the support.
+In fact the gap condition is necessary for any continuous map from this
+group with law $\mu$: the preimage below a gap is clopen, hence a finite
+union of cylinders of one depth. This necessity is specific to this
+choice of phase space.
+
+\emph{Separation of the energies.} Put $E_j=E(\theta+j)$. The distribution function takes $E_j$ to
+$u(\theta+j)$ since $\mu$ has no atoms. These values are distinct.
+For $0<|j-i|\le D$ all phases in the block, including its center,
+are separated in the $u$ coordinate by at least $1/(32D)$.
+Thus for $I_s=[E_i-e^{-s},E_i+e^{-s}]$ there are at most
+$32D\mu(I_s)$ other labels in $I_s$. Integrating as in
+Theorem~\ref{thm:solitonmeasure} gives
+\[
+ \sum_{0<|j-i|\le D}\log r_{ij}^{-1}
+       \le 4D(\log15+16M).
+\]
+The relative weights of Theorem~\ref{thm:solitondensity} therefore
+satisfy its summable estimate with
+$\eta=\sqrt3 L-8(\log15+16M)>0$.
+
+\emph{Convergence at every phase.} The uniform bound has two uses here. First it gives exactly
+the local smooth convergence, exponential localization, unit masses
+and diagonal resolvent limit of that proof, at every phase. Each
+$E_j$ is an eigenvalue. Every orbit visits every binary cylinder, so
+the labels are dense in the support. The absolutely continuous assertion
+follows from Theorem~I.\ref{I-thm:acmult}.
+Second, on a closed cell the finite relative sums are continuous in
+$\theta$ and the convergence with all fixed derivatives is uniform
+in $\theta$. The limiting coefficients are therefore continuous in
+phase in every cell norm. Reindexing translates the cell by $L$ when
+the phase increases by one. Agreement modulo $2^n$ is preserved under
+all integer translations, so the continuity estimate holds uniformly
+on the whole line. Averaging the coefficients over one residue class
+modulo $2^n$ gives smooth $2^nL$-periodic approximants converging in
+each stated norm.
+
+\emph{The averages.} Finally the time averages under addition by one converge uniformly to
+Haar integrals for continuous functions, first on cylinders by periodicity,
+then by uniform approximation. Suspend with the uniform grid shift as
+before. This gives ergodicity and replaces the rotation averages in
+Theorems~\ref{thm:solitonmeasure} and~\ref{thm:solitonslopes}, including
+those of the logarithms for nonreal energy. All remaining arguments
+use the same separation sum, the law $\mu$ and the stated lower bound
+on $L$. For the uniform law $M=1+\log2$ by direct integration.

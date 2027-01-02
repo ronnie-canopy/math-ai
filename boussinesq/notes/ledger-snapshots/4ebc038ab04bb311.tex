@@ -1,0 +1,75 @@
+% bsq_1_weyl_trace.tex Theorem 5.1 thm:acmult
+Let $q_1$, $q_{1,x}$ and $p$ be real and bounded, and $E(\cdot)$ the spectral resolution of $H$.
+\begin{enumerate}
+\item[(i)] For almost every real $\lambda$ the limits $[v(\lambda+i0)]$ and $[u(\lambda+i0)]$ exist, lie in the closure of $\mathbb D$, and
+$B(v,u)\ne0$ at the limits. At such $\lambda$, $G_H(x,x',\lambda+i\varepsilon)$ converges locally uniformly in $(x,x')$, and
+\[
+\frac1{2i}\Bigl(G_H(x,x',\lambda+i0)-\overline{G_H(x',x,\lambda+i0)}\Bigr)=e_1^T\,\Phi(x,\lambda)\,\mathcal K(\lambda+i0)\,\Phi(x',\lambda)^*e_1 ,
+\]
+with $e_1=(1,0,0)^T$.
+\item[(ii)] For $f\in L^2(\R)$ with compact support let $\hat f(\lambda)=\int_\R\Phi(x,\lambda)^*e_1f(x)\,dx\in\C^3$. Then
+$\langle f,E_{ac}(\Delta)g\rangle=\frac1\pi\int_\Delta\hat f^*\mathcal K(\lambda+i0)\hat g\,d\lambda$ for such $f$, $g$ and Borel sets $\Delta$, and
+$E_{ac}(\R)f\mapsto\hat f$ extends to a unitary map of the absolutely continuous subspace of $H$ onto $L^2\bigl(\R,\C^3;\frac1\pi\mathcal K(\lambda+i0)\,d\lambda\bigr)$
+that carries $H$ to the multiplication by $\lambda$. So the multiplicity of the absolutely continuous spectrum at almost every
+$\lambda$ is the rank of $\mathcal K(\lambda+i0)$.
+\item[(iii)] For any two lines in the closed ball with $B(v,u)\ne0$ the matrix
+$\mathcal K$ is positive semidefinite of rank
+$1+\mathbf1_{\{B(v,v)>0\}}+\mathbf1_{\{B(u,u)>0\}}$.
+Thus it is positive definite throughout the upper half-plane and its boundary
+rank is at least one almost everywhere. In particular the absolutely continuous spectrum of $H$ is $\R$.
+\end{enumerate}
+
+(i) In the chart of $\mathbb D$, $\lambda\mapsto[v(\lambda)]$ is holomorphic: $v(\lambda)$ can be taken to be the jet at $0$ from the left of
+$G_H(\cdot,0,\lambda)$ (Lemma~\ref{lem:weyl}(iv)). And $\lambda\mapsto[u(\lambda)]$ is antiholomorphic: $u(\lambda)$ can be taken to be the jet at $0$
+from the right of $G_H(\cdot,0,\mu)$ with $\mu=\bar\lambda$, a solution at $\mu$ that is square integrable at $+\infty$, and this jet is analytic in
+$\mu$ in the lower half plane by the proof of Lemma~\ref{lem:weyl}(iv), which uses only the analyticity of the resolvent. Both maps are
+bounded. In the chosen basis take the representatives $(1,a)$ and $(1,b)$,
+with $\|a\|,\|b\|<1$. Fatou's theorem gives nontangential limits almost everywhere.
+The pairing $d=1-b^*a$ is holomorphic and $0<|d|<2$. On mapping the disk
+conformally to the upper half-plane, $\log(2/|d|)$ becomes a nonnegative
+harmonic function with constant finite circular means about zero.
+Fatou's lemma precludes radial limit $+\infty$ on a set of positive measure.
+Hence the limiting pairing is nonzero almost everywhere.
+
+For $x\le x'$ Lemma~\ref{lem:weyl}(iii) gives
+\[
+ G_H(x,x',\lambda)=i\,e_1^T\Phi(x,\lambda)vu^*\Phi(x',\bar\lambda)^*e_1/B(v,u).
+\]
+For
+$x>x'$ the difference between $G_H(\cdot,x',\lambda)$ and this expression solves the equation, with the jet $(0,0,-i)^T$ at $x'$, the jump of the
+jets of $G_H$ (proof of Lemma~\ref{lem:weyl}(ii)); since $\Phi(x',\bar\lambda)^*\mathbf B(x')\Phi(x',\lambda)=\mathbf B$ by Lemma~\ref{lem:lagrange} and
+$\mathbf B(x')e_3=e_1$, it is $-i\,e_1^T\Phi(x,\lambda)\mathbf B^{-1}\Phi(x',\bar\lambda)^*e_1$. These formulas converge locally uniformly. At real
+$\lambda$ exactly one of the two kernels in (i) contributes the jump term
+off the diagonal. Since $\mathbf B^{-1}$ is Hermitian, its contribution to
+the middle matrix is $-\mathbf B^{-1}/2$ in either order. This gives (i)
+off the diagonal and then everywhere by continuity.
+
+(iii) Put $Pw=vB(w,u)/B(v,u)$ and $Q=I-P$. Direct expansion gives
+\[
+ 2\mathbf B\mathcal K\mathbf B
+ =P^*\mathbf B+\mathbf BP-\mathbf B
+ =P^*\mathbf BP-Q^*\mathbf BQ .
+\]
+The map $w\mapsto(Pw,Qw)$ is an isomorphism onto
+$[v]\oplus [u]^{\perp_B}$, with inverse addition. Thus the form is the
+direct sum of $B$ on $[v]$ and $-B$ on $[u]^{\perp_B}$. The latter is
+positive definite if $u$ is positive. If $u$ is null it is nonnegative
+with radical $[u]$, since the positive index of $B$ is one and the
+double orthogonal complement is $[u]$. Adding the ranks proves the
+matrix assertion, including coincident lines.
+
+(ii) The Herglotz function $\langle f,(H-\lambda)^{-1}f\rangle=\iint\overline{f(x)}G_H(x,x',\lambda)f(x')\,dx\,dx'$ has imaginary part
+$\iint\overline{f(x)}\frac1{2i}(G_H(x,x',\lambda)-\overline{G_H(x',x,\lambda)})f(x')\,dx\,dx'$, which tends to $\hat f^*\mathcal K\hat f$ at every
+$\lambda$ of (i). The absolutely continuous part of the measure $\langle f,E(\cdot)f\rangle$ has the density $\frac1\pi$ times this limit almost
+everywhere, and polarization gives the formula for $f$, $g$.
+At $\Delta=\R$ it says that the norm of $\hat f$ in the weighted space
+is precisely $\|E_{ac}(\R)f\|$, so the map is well defined on the projected
+vectors. From here the proof of
+Theorem~\ref{thm:ac}(vi) applies, with $E_{ac}$ in place of $E$: $E_{ac}(\Delta)f\mapsto1_\Delta\hat f$ extends to an isometry onto a closed subspace
+invariant under multiplication by bounded functions, and if $h$ is orthogonal to it, then for almost every $\lambda$ the solution with the jet
+$\mathcal K(\lambda+i0)h(\lambda)$ at $0$ has integral zero over every interval with rational end points, so it vanishes, and $h=0$ in
+$L^2(\frac1\pi\mathcal K\,d\lambda)$. A multiplication operator on $L^2(\R,\C^3;\frac1\pi\mathcal K\,d\lambda)$ has multiplicity $\operatorname{rank}\mathcal K(\lambda)$
+at $\lambda$ (diagonalize $\mathcal K$ measurably).
+
+By (iii) this rank is positive almost everywhere on $\R$, so the absolutely
+continuous spectrum is $\R$.

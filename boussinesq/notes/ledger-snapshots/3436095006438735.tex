@@ -1,0 +1,187 @@
+% bsq_12_cells_zero_energy.tex Theorem 4.2 thm:zerodos
+In the model of Theorem~\ref{thm:zerotail}, the limit
+\[
+ K=\lim_{\varepsilon\downarrow0}\frac{1}{2\varepsilon}
+    \mathbb E\big[N^{-1/2}\mathbf1_{\{|\Delta|<\varepsilon\}}\big]
+\]
+exists, $0\le K<\infty$, with $K>0$ exactly under (E), and
+\[
+ \lim_{h\downarrow0}\sqrt h\,\mathbb E\operatorname{Im}G_{H_\omega}(0,0,ih)=\frac{\pi}{\sqrt2}\,K,
+ \qquad
+ \lim_{h\downarrow0}\frac{\nu((-h,h))}{\sqrt h}=2K .
+\]
+More precisely, the measures $A\mapsto h^{-1/2}\nu(hA)$ converge vaguely to
+$(K/2)|t|^{-1/2}\,dt$.
+
+We average over one full cell to the left of the observation point. At a match of
+the two real decaying directions, the peak of the Green function has height of
+order $h^{-1}$ and width of order $\sqrt h$ in that cell's amplitude. The main
+issue is a bound on its integrated mass independent of the two exterior media.
+
+\emph{The half-line identity.}
+Take $h>0$. The left Weyl solution at $ih$ and the right one at $-ih$ can be
+chosen real since $p=0$ and the Weyl spaces are lines. Their jets at zero are
+positive for $B_0$ and thus have nonzero first component. For either solution
+$g_h$ normalize $g_h(0)=1$ and write $r_h=g_h'(0)/2$, $n_h=\|g_h\|_2^2$ on
+its own half-line. In the coordinates of Theorem~\ref{thm:cell} the jet is
+\[
+ v_h=(1,2r_h,2r_h^2+hn_h)^T ,
+\]
+since $B_0(v_h,v_h)=2hn_h$. With subscripts $-$ and $+$ for the two sides,
+the Green formula gives the exact identity
+\begin{equation}\label{eq:zeroh}
+ \operatorname{Im}G_{H_\omega}(0,0,ih)
+ =\frac{1}{2(r_{-,h}-r_{+,h})^2+h(n_{-,h}+n_{+,h})}.
+\end{equation}
+
+On a side where the real decaying solution $y$ satisfies $y(0)\ne0$, put
+$f=(y/y(0))^2$, $m=y'(0)/y(0)$. Its jet is $(1,2m,2m^2)^T$.
+Pair $g_h$ with $f$ and integrate the mixed Lagrange identity from the
+decaying end. On the right the reversal of integration cancels the change
+of sign of $h$. Thus on either side
+\[
+ 2(r_h-m)^2+hn_h=h\int g_h f,\qquad
+ \|g_h-f\|_2^2+\frac4h(r_h-m)^2=\|f\|_2^2-n_h .
+\]
+In particular $n_h\le\|f\|_2^2$, $r_h\to m$ and the initial jets converge.
+Local convergence of the solutions and Fatou give $\liminf n_h\ge\|f\|_2^2$.
+Consequently
+\begin{equation}\label{eq:zerohalf}
+       r_h=m+o(\sqrt h),\qquad n_h\to\|f\|_2^2 .
+\end{equation}
+This calculation is deterministic and applies even when the two sides match.
+
+\emph{Varying one amplitude.}
+Fix the phase and all amplitudes except $a$ in the last full cell before
+the cell containing zero. Its density $w$ is bounded and supported in the
+interior of a compact interval $I$. For almost every choice of the fixed
+data the decaying second-order lines exist at the outer endpoints, and
+the right slope $m_+$ at zero is finite. Varying $a$ transports the left
+line through the full cell and then a fixed part of the next cell. Write
+$m_-(a)$ for the resulting slope. The angle of this line has derivative
+bounded away from zero in absolute value, uniformly on $I$ and in the
+fixed data, by the angle formula in Theorem~\ref{thm:zerotail} and bounded
+partial transfers with bounded inverses. Its derivative is also bounded above.
+Hence there are finitely many matches $a_j$ in $I$ at which
+$\Delta(a_j)=m_-(a_j)-m_+=0$, and $\Delta'(a_j)\ne0$.
+
+Almost surely all matches are interior Lebesgue points of $w$. Indeed, given
+the phase, the observation cell and the left exterior, the right angle has
+a density by Theorem~\ref{thm:zerotail}. The image under the left angle map
+of the endpoints and non-Lebesgue points has length zero. We use the
+Lebesgue values of $w$ at the matches.
+
+On any closed interval avoiding poles of $m_-(a)$, \eqref{eq:zerohalf} holds
+uniformly in $a$. To see this, normalize first at the entrance of the varied
+cell, where the exterior zero-energy slope is finite almost surely. There
+\eqref{eq:zerohalf} gives convergence of the exterior jets and half-line norms.
+Transport to zero depends smoothly on $a,h$ and the entering jet, and the
+normalizing divisor stays away from zero on the chosen interval. Thus $n_{-,h}$
+converges uniformly to $N_-$ by adding the finite-interval integral to the
+exterior integral before renormalization. The slope error is $o(\sqrt h)$
+because the entering jet has that error and varying $h$ on this finite
+interval costs $O(h)$. In particular $N$ is continuous near each match.
+
+\emph{Uniform bounds for the conditional averages.}
+We use compact coordinates to include poles of the slopes. Represent each real
+nonnegative line by a jet $v$ with $v_1+v_3=1$, and put
+$X(v)=(v_1-v_3,\sqrt2\,v_2)$. Then $|X|\le1$ and
+\[
+ 4B_0(v,u)=|X(v)-X(u)|^2+1-|X(v)|^2+1-|X(u)|^2 .
+\]
+Write $X_h(a),Y_h$ for the resulting left and right points at zero, with
+$h=0$ denoting the squared decaying solutions. For $h>0$ each deficit
+$1-|X|^2=2B_0(v,v)$ is at least $ch$. Indeed the Lagrange identity bounds
+it below by $4h$ times the squared solution norm on the adjoining unit
+interval. That norm has a positive minimum by compactness of the phases,
+amplitudes, $0\le h\le1$ and normalized jets, and uniqueness of the initial
+value problem. The numerator of the Green formula is bounded in this normalization.
+
+For clarity, the map from the entering closed disk to $X_h(a)$ is smooth
+in the entering point, $a$ and $h$ down to zero, with uniform bounds.
+Forward transfer preserves the nonnegative cone by the Lagrange identity,
+so the normalizing divisor never vanishes. At $h=0$ a boundary input gives
+the squared second-order line. The map from the second-order projective
+circle to the boundary is a diffeomorphism, since in slope coordinates it is
+\[
+       m\longmapsto \frac{(1-2m^2,2\sqrt2\,m)}{1+2m^2}.
+\]
+Thus $\partial_a X_0$ is uniformly nonzero for every boundary input.
+Conversely a boundary output at $h=0$ requires a boundary input by
+conservation of the form.
+
+By compactness, for small fixed $\eta>0$ and small $h\ge0$, whenever
+$1-|X_h(a)|^2<\eta$, some component of $\partial_a X_h(a)$ has magnitude
+bounded below by a fixed positive number. A uniform second derivative bound
+allows a partition of $I$ into a bounded number of short intervals so that,
+on each meeting this region, one component has derivative bounded away from
+zero throughout the interval. On the remaining intervals the deficit itself
+bounds the denominator below. Hence for $G_h=G_{H_\omega}(0,0,ih)$,
+\begin{equation}\label{eq:zeroavg}
+ \sqrt h\int_I\operatorname{Im}G_h\,w(a)\,da\le C,\qquad
+ \int_I\mathbf1_{\{|\Delta|<\varepsilon\}} w(a)\,da\le C\varepsilon .
+\end{equation}
+Indeed for the first inequality integrate $C\sqrt h/(h+t^2)$ using the
+chosen component of $X_h-Y_h$ as $t$. For the second, $|\Delta|<\varepsilon$
+implies $|X_0-Y_0|\le C\varepsilon$ by the displayed slope map. The same
+estimate holds with the weight $N^{-1/2}$ since $N\ge c>0$ by the unit
+interval estimate for the normalized squared solutions.
+
+\emph{Resolving the peaks.}
+For the fixed exterior data, $X_h,Y_h$ tend uniformly on $I$ to $X_0,Y_0$ by
+convergence at the entering endpoints and finite transfer. Thus away from
+small disjoint neighborhoods of the matches, the two points are separated
+and the scaled integral tends to zero. In the same region $|\Delta|$ is
+bounded below wherever defined. In each neighborhood put $a=a_j+\sqrt h\,t$.
+By \eqref{eq:zeroh} and \eqref{eq:zerohalf},
+\[
+ h\operatorname{Im}G_h(a_j+\sqrt h\,t)
+ \longrightarrow \frac{1}{2\Delta'(a_j)^2t^2+N(a_j)}
+\]
+uniformly on bounded $t$ intervals. Throughout the rescaled neighborhood the
+left side is bounded by $C/(1+t^2)$, now with a constant allowed to depend
+on the exterior data. Indeed $|\Delta(a)|\ge c|a-a_j|$, the slope error is
+uniformly $o(\sqrt h)$ and $n_{-,h}+n_{+,h}$ is bounded below.
+The factors $w(a_j+\sqrt h\,t)$ converge in local $L^1(dt)$ to $w(a_j)$
+by Lebesgue differentiation. Consequently
+\[
+ \begin{split}
+ \lim_{h\downarrow0}\sqrt h\int_I\operatorname{Im}G_h(a)w(a)\,da
+   &=\frac{\pi}{\sqrt2}\,K_{\rm ext},\\
+ K_{\rm ext}
+   &=\sum_j\frac{w(a_j)}{|\Delta'(a_j)|\sqrt{N(a_j)}}\\
+   &=\lim_{\varepsilon\downarrow0}
+     \frac1{2\varepsilon}\int_{\{a\in I:\,|\Delta(a)|<\varepsilon\}}
+                          \frac{w(a)}{\sqrt{N(a)}}\,da .
+ \end{split}
+\]
+The last equality follows by changing variable to $\Delta$ near each match.
+The uniform bounds \eqref{eq:zeroavg} permit averaging both limits over the
+fixed data. Hence $K=\mathbb E K_{\rm ext}<\infty$ and the Green limit follows.
+Without $N^{-1/2}$ the same change of variable and bound give the expectation
+of $\sum_j w(a_j)/|\Delta'(a_j)|$. This equals $C_*/\sqrt2$ by
+Theorem~\ref{thm:zerotail} and $|G_*|=1/(2\Delta^2)$. Since $N(a_j)$ is finite
+and positive at every match, $K>0$ if and only if $C_*>0$.
+
+\emph{From heights to intervals.}
+The measure $\nu$ is even because complex conjugation takes $H$ to $-H$
+when $p=0$, so the diagonal Green functions at $z$ and $-\bar z$ are
+negative conjugates. Set $\sigma_h(A)=h^{-1/2}\nu(hA)$. For each $s>0$,
+\[
+ \int_\R \frac{s}{t^2+s^2}\,d\sigma_h(t)
+ =\sqrt h\,\mathbb E\operatorname{Im}G_{H_\omega}(0,0,ish)+O(sh^{3/2})
+ \longrightarrow\frac{\pi K}{\sqrt{2s}} .
+\]
+The error allows for the linear Herglotz term. The limit is the same integral
+against $\sigma(dt)=(K/2)|t|^{-1/2}dt$, by $t=sx^2$ on the positive half-line
+and $\int_0^\infty 2\,dx/(1+x^4)=\pi/\sqrt2$.
+
+To see uniqueness directly, push $(1+t^2)^{-1}d\sigma_h$ to $[0,1]$ by
+$u=(1+t^2)^{-1}$. Its mass stays bounded by the case $s=1$. Every weak
+subsequential limit integrates $s/(1+(s^2-1)u)$ as does the corresponding
+pushforward for $\sigma$, for every $s>0$. Dividing by $s$ and expanding
+at $s^2-1=0$ gives all moments, which determine a finite measure on $[0,1]$
+by polynomial approximation. Evenness therefore gives vague convergence on
+$\R$, since a continuous compactly supported even test multiplied by $1+t^2$
+is a continuous function of $u$ vanishing near $u=0$. The limit has no mass
+at $\pm1$, so $\sigma_h((-1,1))\to\sigma((-1,1))=2K$.

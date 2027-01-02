@@ -1,0 +1,88 @@
+% bsq_10_removing_singular_spectrum.tex Corollary 5.1 cor:onecoefficient
+Let $H$ be as in Lemma~VII.\ref{VII-lem:odd}.
+\begin{enumerate}
+\item[(i)] Put $m=\lfloor j/2\rfloor$. In every nonempty open interval $U$ there are arbitrarily small real $g\in C_c^\infty(U)$ for which the singular spectral subspace of $H+\mathcal M_j(g)$ has dimension at most $m$.
+For even $j$ it is exactly the span of the eigenfunctions of $H$ that are polynomials of degree less than $m$ on $U$.
+\item[(ii)] For $j=1$ one can obtain purely absolutely continuous spectrum in every odd order. This holds also for $\mathcal M_1(g)+ag$ with any prescribed real smooth function $a$.
+\item[(iii)] For every admissible $j\ge2$ there are $H,U$ such that zero has multiplicity at least $m$ for every such $g$.
+\item[(iv)] In each odd order $n\ge5$ there are $H,U$ such that zero remains an eigenvalue under every compactly supported smooth real perturbation $\mathcal M_j(g)$ of odd order $3\le j\le n-2$, although no eigenfunction of $H$ is polynomial on $U$.
+\end{enumerate}
+In (i) and (ii) the absolutely continuous multiplicity does not change.
+
+(i) The variations are now given by the integrals of $g\,D_j(u_\alpha,u_\beta)$ for solutions $u_\alpha$, with $D_{2m}(v,u)=\bar v^{(m)}u^{(m)}$ and $D_{2m+1}(v,u)=i(\bar v^{(m)}u^{(m+1)}-\bar v^{(m+1)}u^{(m)})$. We first show that they span the trace-free Lie algebra for the operator $i\partial^n+\mathcal M_j(\varepsilon f)$ at each $E\ne0$, on an interval that is larger than the support of a suitable real $f\in C_c^\infty$, if $\varepsilon>0$ is small.
+On the two free pieces use the basis $e^{\zeta_ax}$, $i\zeta_a^n=E$. The $\zeta_a$ form a regular $n$-gon, invariant under $\zeta\mapsto-\bar\zeta$. So the exponents $\zeta_a+\bar\zeta_b$ of the products are zero for one $b$ for each $a$, and otherwise different from each other and from zero, because $n$ is odd. Their coefficients in $D_j$ are not zero, since
+$\zeta_a=\bar\zeta_b$ contradicts $\zeta_a^n=-\bar\zeta_b^n$. Hence a matrix $C$ that annihilates all variations under the trace pairing is diagonal in the basis of the exponentials at the left end, and $MCM^{-1}$ is diagonal at the right end, where $M$ is the transfer matrix between the free pieces with the free propagation removed. Here $M=1+\varepsilon X+O(\varepsilon^2)$, and for generic $f$ all off-diagonal entries of $X$ are different from zero, since they are nonzero multiples of $\int f(x)e^{sx}dx$ with the exponents $s\ne0$.
+If $C=\operatorname{diag}(c_a)$ has trace zero and norm one, some $c_a-c_b$ is bounded below. The entry $(a,b)$ of $MCM^{-1}$ is $\varepsilon X_{ab}(c_b-c_a)+O(\varepsilon^2)$, a contradiction for small $\varepsilon$.
+
+As in the proof of \cite[Lemma~\ref{L-lead:span}]{Lead}, approximation by polynomials gives $n^2-1$ orders of derivatives whose determinant is a nonzero polynomial in $E$ and the jets of $g$. Indeed one may take the rows of derivatives of $D_j$ on pairs of solutions with unit initial jets, using a nonzero minor of size $n^2-1$.
+For initial derivatives of orders $a,b$ the entry in derivative row $l$ has weight $j+l-a-b$ by the equation.
+With the weight $n-j$ for $g$ the determinant's part without the background is again the part of the highest weight in $E$ and the jets of $g$. So for given background, small generic jets of $g$ at one point make it a nonzero polynomial in $E$. The variations then span the trace-free Lie algebra for all real $E$ outside a finite set $F$. For (ii) the integrand becomes $D_1(v,u)+a\bar vu$. Giving $a$ weight one leaves the highest part unchanged.
+
+\emph{Exceptional energies.} Before randomizing, minimize the sum of the eigenvalue multiplicities $r_E$ over $E\in F$ among sufficiently small changes supported compactly in $U$ that preserve the chosen jet.
+For each energy write $L,R$ for the solution spaces square integrable at the left and right ends, identified by their jets at a common point. They are isotropic of dimensions at most $k=(n-1)/2$, and $r_E=\dim(L\cap R)$.
+Along any further variation $tf$ with real test function $f$ supported away from the point in $U$, each $r_E$ is upper semicontinuous. Indeed, enclosing both supports in $[b,c]\subset U$, the frames at $c$ are obtained from fixed exterior frames by transfer from $b$ on the left and no change on the right.
+Thus near the minimum each $r_E$ stays constant along the variation. Every $u\in L\cap R$ extends to a differentiable family of common solutions by solving with a nonzero maximal minor of the combined frames.
+
+For $v\in W=(L+R)^\perp$ in the flux pairing, Green's identity against the derivative of this family gives
+$\int_U f D_j(v,u)=0$, with the extra term in (ii).
+The boundary terms vanish since the derivative jets at $b,c$ belong to the fixed exterior spaces there and transfer preserves the form.
+Hence the integrand multiplying $f$ vanishes throughout $U$ by continuity. Also
+\[
+ L\cap R\subset W,\qquad \dim W=n-\dim L-\dim R+r_E\ge1+r_E .
+\]
+For even $j$ take $v=u$ to obtain $u^{(m)}=0$ on $U$. Such functions are annihilated by every allowed perturbation, so the corresponding eigenspaces are precisely those stated in (i).
+
+For odd $j$ and $r_E>0$ start with any open subinterval of $U$. If every common solution has $u^{(m)}=0$ there, we have $r_E$ independent polynomial solutions there.
+Otherwise shrink the interval so that one $u^{(m)}$ never vanishes. The identity
+\[
+ i\bigl(\overline{v^{(m)}}u^{(m+1)}-\overline{v^{(m+1)}}u^{(m)}\bigr)=0
+\]
+(with $a\bar vu$ added on the left in (ii)) is a homogeneous first-order equation for $\overline{v^{(m)}}$.
+Thus the map $v\mapsto v^{(m)}$ on $W$ restricted to this interval has rank at most one. Its kernel gives at least $r_E$ independent polynomial solutions by uniqueness. For $m=0$ this forces $r_E=0$, proving the exclusion in (ii).
+
+Shrinking successively for the finitely many energies gives a common interval on which $H$ has at least $r_E$ independent polynomial solutions of degree less than $m$ at each $E$. Indeed the perturbation vanishes on these polynomials.
+Solutions at distinct energies are independent by applying products of $H-E$, so $\sum_{E\in F}r_E\le m$.
+Now enclose the minimizing perturbation in a fixed $[b,c]\subset U$ containing the selected point in its interior. Add a series $\sum_\ell t_\ell\mathcal M_j(f_\ell)$, in (ii) $\sum_\ell t_\ell(\mathcal M_1(f_\ell)+af_\ell)$, with independent uniform $t_\ell\in[-1,1]$ and real $f_\ell\in C_c^\infty((b,c))$ that vanish near the selected point and have a dense span in $L^1(b,c)$. Scale the $f_\ell$ so that $\sum_\ell\|f_\ell\|_{C^r}<\infty$ for every $r$ and the nonzero minors at $F$ are preserved for all values of the $t_\ell$. The jet at the selected point is fixed, so the variations span
+the trace-free Lie algebra for every $E\notin F$ and all values of the $t_\ell$, since they are continuous in $L^1$. By Proposition~\ref{prop:localremoval} the singular measures are almost surely supported on $F$, and the absolutely continuous multiplicity is unchanged. This proves (i) and (ii).
+
+(iii) Choose $\chi>0$ smooth, equal to one on $U=(0,1)$ and to $e^{-|x|}$ near infinity. Set
+\[
+ Q=\chi\partial^m\chi^{-1}=(\partial-\chi_x/\chi)^m,\qquad
+ H=(-1)^m i Q^*\partial^{n-2m}Q .
+\]
+This formally symmetric expression has bounded smooth coefficients with bounded derivatives, leading term $i\partial^n$ and canceling terms of order $n-1$.
+The $m$ functions $\chi x^l$, $0\le l<m$, lie in its domain and are killed by both $Q$ and $\mathcal M_j(g)$.
+
+(iv) First let $n=5$. For a smooth real potential $V$ put
+\[
+ H_V=i\partial^5+\mathcal M_3(2V)+i\partial=i\partial K_V,\qquad
+ K_V=\partial^4-4V\partial^2-2V_x\partial+1 .
+\]
+Take solutions of $-y''+Vy=\lambda y$ at $\lambda=-1/2,1/2$ respectively, denoted by $y_1,y_2$. Direct differentiation gives
+\[
+ w=y_1'y_2-y_1y_2',\qquad w'=y_1y_2,\qquad K_Vw=0 .
+\]
+Choose $V=0$ near $-\infty$ and periodic near $+\infty$, with period matrix traces of absolute value less than two at $-1/2$ and greater than two at $1/2$ on the right.
+Indeed use two successive constant layers $V=1/2-t^2$ of lengths $\pi/(2t)$ for $t=a,b$, with $a=\sqrt2$ and $b$ close to but different from $a$.
+At $1/2$ the trace is $-a/b-b/a$, and at $-1/2$ it tends to $2\cos(\pi/\sqrt2)$ as $b\to a$. Both strict inequalities survive smooth periodic approximation in $L^1$ over a period.
+
+Choose $y_1$ decaying exponentially on the left and $y_2$ decaying exponentially on the right. Each is bounded at the opposite end, also with its derivatives, by the two distinct unit multipliers there. Thus $w$ is a nonzero eigenfunction at zero. This works after any compactly supported smooth real change of $V$.
+Conversely every zero mode satisfies $K_Vw=0$ since $K_Vw$ is constant and square integrable. It cannot be constant on any interval by the zeroth-order term and uniqueness.
+
+In fact zero is always simple for these tails. Write $A,B$ for the two solution spaces of the second-order equations and $A_-,B_+$ for the respective decaying lines. The map $y_1\otimes y_2\mapsto w$ identifies $A\otimes B$ with the solutions of $K_Vw=0$, since $w,w',w'',w'''$ recover all four products of the two first jets by
+$w''=y_1'y_2+y_1y_2'$ and $w'''=2Vw'+2y_1'y_2'$.
+The left and right decaying spaces contain $A_-\otimes B$ and $A\otimes B_+$ respectively. Both planes attain the isotropic dimension bound two, so their intersection is exactly $A_-\otimes B_+$.
+
+Fix such a $V$. For $n=5+2l$ put
+\[
+ P=(\partial+1)^l,\qquad H=(-1)^lP^*H_VP .
+\]
+The leading terms are as in (iii). By Fourier transformation $P$ and $P^*$ are isomorphisms from $W^{s+l,2}$ onto $W^{s,2}$ for integers $s\ge0$, so the zero modes correspond bijectively by $u\mapsto Pu$.
+On an interval $U$ in the left constant region the lowest term of $H$ is $(-1)^li\partial$. Hence a polynomial eigenfunction there would be constant with energy zero, contradicting the conclusion for $Pu$.
+
+Vary $H$ by $t\mathcal M_j(g)$ with $j$ and $g$ as in (iv). At zero the equation is real after division by $i$ and the constant solution persists. Each exterior space of decaying real solutions has dimension $k=l+2$. On the left this follows from the roots with positive real part of
+$z(z^4+1)(1-z^2)^l$. On the right the two independent choices of $y_1$ with the same decaying $y_2$ give two independent decaying $w$ by $w'=y_1y_2$. They have decaying preimages under $P$ by extending smoothly with a cutoff and using the Sobolev isomorphism. Together with the $l$ solutions of $Pu=0$ they attain the isotropic dimension bound.
+
+At a fixed point to the right of the perturbation the flux on real jets is real symmetric. The constant solution has nonzero flux $(-1)^l$ by evaluation on the left. Both decaying spaces are orthogonal to it, so its orthogonal complement has signature $(k,k)$. In fixed diagonal coordinates the two spaces are graphs of real orthogonal matrices $A_t,B_t$ depending continuously on $t$ by transfer.
+Their intersection dimension $r$ satisfies
+$\det(A_t^TB_t)=(-1)^{k-r}$ since nonreal eigenvalues occur in conjugate pairs. Thus $r$ remains odd by simplicity at $t=0$. This proves (iv).

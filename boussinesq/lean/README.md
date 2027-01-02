@@ -4,7 +4,7 @@ A Lean 4 project with Mathlib, set up on 2026-12-18. Lean v4.33.0 and Mathlib ta
 savarin/lean-spectral-theory (Palomar registry entry PALOMAR-2026-09-01-000004, Ezzeri Esa: the spectral theorem for
 unbounded self-adjoint operators and Stone's theorem), so that library can be added as a dependency later.
 
-A second project with the same versions, for other work, is in [research-kit/lean](../../research-kit/lean). Both use the Mathlib stored there, through `packagesDir` in `lake-manifest.json` and `lakefile.toml`. Upgrade both together, and check afterwards that `packagesDir` is unchanged.
+A second project with the same versions, for other work, is in [research-kit/lean](../../research-kit/lean). Both use the Mathlib stored there, through `packagesDir` in `lake-manifest.json` and `lakefile.toml`. Upgrade both together, and check afterward that `packagesDir` is unchanged.
 
 ## Build
 
@@ -341,7 +341,7 @@ Built with the default target. Each module proves only the algebra or the scalar
 
 | Module | Result | What is checked |
 |---|---|---|
-| [ContactCrossing](Boussinesq/ContactCrossing.lean) | [IV.6.19](../notes/maximal-contact.md) | At most one zero in the admissible interval. Continuity and the positive derivative at each zero are assumed |
+| [ContactCrossing](Boussinesq/ContactCrossing.lean) | [Dispersion 5.2](../notes/maximal-contact.md) | At most one zero in the admissible interval. Continuity and the positive derivative at each zero are assumed |
 | [CountPhase](Boussinesq/CountPhase.lean) | [IV.4.1, #317](../notes/count-phase.md) | The characteristic identity. The norm and Jensen arguments are separate |
 | [CubicSamples](Boussinesq/CubicSamples.lean) | [#320](../notes/nonlinear-cubic.md) | Endpoint transfer bounds and the exceptional oblique polarization. Interpolation is separate |
 | [FiniteThreshold](Boussinesq/FiniteThreshold.lean) | [#299](../notes/odd-finite-threshold.md) | Scalar estimates before the shifted Plancherel step |

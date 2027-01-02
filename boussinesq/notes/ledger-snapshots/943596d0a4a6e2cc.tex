@@ -1,0 +1,18 @@
+% bsq_1_weyl_trace.tex Proposition 4.8 rem:rates
+Let $\lambda_*=r^3-r+1=2.250\ldots$, where $r>2/\sqrt3$ is the solution of $(3r^2-4)^3=(r^3-r+1)^2$. Parts (i) and (ii) of Theorem~\ref{thm:ac} hold with
+$C=\lambda_*$, and (i) holds with no smaller constant.
+
+Let $q_1=1$ and $p=-1$, so $M=1$. For $\lambda>1+\frac2{3\sqrt3}$ the solutions are $e^{ikx}$ with $k^3-k+1=\lambda$: one real root $r$ and the pair $-\frac r2\pm i\eta$, $\eta=\frac12(3r^2-4)^{1/2}$. Part (i) requires $\eta\ge\mu$, which fails below $\lambda_*$. So no smaller constant will do.
+
+The ratio $(3r^2-4)^{3/2}/(r^3-r+1)$ increases for $r>2/\sqrt3$ (the derivative has the sign of $6r^2+9r-4$), giving $1.38049<r<1.38050$ at equality. By conjugation and dilation take $\lambda=L=\lambda_*$ and $|q_1|,|p|\le1$. Put $q=q_1$, $s=L^{1/3}/2$ and $v=e^{-sx}(u,u',u''+qu/2)^t$. Then
+\[
+ v'=Av,\qquad A=\begin{pmatrix}-s&1&0\\-q/2&-s&1\\-i(L+p)&-q/2&-s\end{pmatrix}.
+\]
+Write $z=s-ir/2$, $a=(1,z,z^2+1/2)^t$, and let $b$ be $\bar a$ in reverse order. Set $d=b^*a=3z^2+1$. Choose the Hermitian matrix $G$ with lower right block
+$\left(\begin{smallmatrix}0&1+i\\1-i&0\end{smallmatrix}\right)$ and $Ga=db$. This determines the first column and row since $a_1=1$ and $a^*db=|d|^2$ is real.
+
+Put $F=A^*G+GA$. At $(q,p)=(1,-1)$ we have $Aa=-ira/2$, $A^*b=irb/2$ by $z^3+z+i(L-1)=0$, hence $Fa=0$. The two leading principal minors of the lower right block of $F$ here, and the three leading principal minors of $F$ at each other corner, all exceed one (direct interval substitution of the bounds on $r$ above with $s=\sqrt{3r^2-4}/2$, $L=r^3-r+1$). Thus $F\ge0$ by affinity, with only the indicated kernel. At $q=p=0$ integration of $Q'=v^*Fv$, $Q=v^*Gv$, on the free unstable line and stable plane to their decaying ends gives inertia $(1,2)$ for $G$.
+
+Propagate a positive line from $-N$ to zero and a negative plane from $N$ to zero. Subsequence limits give a line $U$ with $Q\ge0$ and a plane $S$ with $Q\le0$ everywhere by monotonicity. Since $a^*Ga>0$, compactness on the unit sphere and coefficient square gives $Q'\ge c|v|^2$ when $Q\le\epsilon|v|^2$ for some $c,\epsilon>0$. Hence $Q'+(c/\epsilon)Q\ge c|v|^2$ on $U$. Integrate this last inequality with its integrating factor on $[x-1,x]$ and the first on $[x,x+1]$ on $S$. Uniform bounds on transfer and its inverse over unit intervals give $Q\ge c_1|v|^2$ on $U$ and $-Q\ge c_1|v|^2$ on $S$ for some $c_1>0$. Thus $U$ is bounded backward and $S$ decays exponentially forward since $(-Q)'\le-(c/\|G\|)(-Q)$ there. In the uniform interior of the square $F$ is uniformly positive, giving exponential decay backward on $U$ too.
+
+Undo the shift. Reflection and conjugation give the opposite line and plane. Each outer line lies in the opposite plane, since a nonzero $U$ component stays bounded away from zero forward in shifted variables. Thus the planes are distinct and intersect in a line growing strictly slower than $e^{s|x|}$ at both ends. Conservation of $B$ gives orthogonality to both null outer lines by taking limits at the respective ends. Signature $(1,2)$ gives the remaining assertions of (ii).

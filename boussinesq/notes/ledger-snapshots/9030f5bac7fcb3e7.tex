@@ -1,0 +1,93 @@
+% bsq_4_scattering_embedded.tex Theorem 2.4 thm:control
+Let $\lambda_1,\dots,\lambda_N$ be different real numbers, and let $a>0$.
+\begin{enumerate}
+\item[(i)] For all $g_1,\dots,g_N\in G$ there are smooth real $q_1$, $p$ with support in $(-a,a)$ for which the transfer matrix
+of \eqref{eq:canonical} from $-a$ to $a$ at $\lambda=\lambda_j$ is $g_j$, for every $j$.
+\item[(ii)] Let all $\lambda_j$ be different from $0$, and let $(D_j,\alpha_j,\beta_j)$ be nonzero vectors in $\C^3$ with
+$k^2|\alpha_j|^2=2\operatorname{Re}(\zeta^2D_j\bar\beta_j)$, where $k$ and $\zeta$ belong to $\lambda_j$. Then there are smooth real $q_1$, $p$ with support in $(-a,a)$
+and $D(\lambda_j)=D_j$, $\alpha(\lambda_j)=\alpha_j$, $\beta(\lambda_j)=\beta_j$ for every $j$. In particular the values
+$D(\lambda_1),\dots,D(\lambda_N)$ can be prescribed arbitrarily in $\C$.
+\item[(iii)] For every finite set of real numbers different from $0$ there are smooth real $q_1$, $p$ with support in $(-a,a)$ for
+which all numbers of the set are eigenvalues of $H$.
+\end{enumerate}
+
+(ii) and (iii) follow from (i). By Proposition~\ref{prop:cs}(i) and \eqref{eq:Bfree}, the condition on $(D_j,\alpha_j,\beta_j)$ says that the jet at $a$ of
+$D_je^{\zeta x}+\alpha_je^{ikx}+\beta_je^{-\bar\zeta x}$ is a null vector of $B_0$; it is not zero, because for
+$\lambda_j\ne0$ the exponents $\zeta$, $ik$, $-\bar\zeta$ are different, so the three exponentials are linearly
+independent. The jet of $e^{\zeta x}$ at $-a$ is one too. The
+group $G$ acts transitively on the nonzero null vectors. Indeed, complete such a vector $e$ by a vector $h$ with
+$B_0(e,h)=1$. Subtracting $\tfrac12B_0(h,h)e$ from $h$ makes it null. Complete the pair by a negative unit vector on its
+orthogonal complement. Two such bases have the same Gram matrix, and a phase on the last vector makes the change of
+basis have determinant one. So there is $g_j\in G$ that takes the second jet to the first. For any $D_j\in\C$ the vector $(D_j,0,\beta_j)$ with
+$\beta_j=i\zeta^2D_j$, or with $\beta_j=1$ if $D_j=0$, satisfies the condition. For (iii) take $D_j=0$, $\alpha_j=0$, $\beta_j=1$ and use
+Proposition~\ref{prop:cs}(ii).
+
+(i) \emph{Notation.} Let $\mathcal G=G^N$ with the Lie algebra $\mathfrak g^N$. For $Z\in\mathfrak g$ let $\hat Z=(Z,\dots,Z)$ and
+$\Lambda^rZ=(\lambda_1^rZ,\dots,\lambda_N^rZ)$, and let $A=\hat{\mathsf E}-\Lambda\mathsf Y$. For a control $w=(q_1,p)$, integrable on $[0,T]$, let $\Phi_w$ be the
+solution of $\Phi'=(A-\frac12q_1\hat{\mathsf X}-p\,\hat{\mathsf Y})\Phi$, $\Phi(0)=1$. Its value $\Phi_w(T)$, the endpoint of $w$, is a smooth function of $w\in L^1$. With $\mathsf H=\operatorname{diag}(1,0,-1)$,
+\begin{equation}\label{eq:ad}
+\begin{aligned}
+\operatorname{Ad}(e^{s\mathsf X})\mathsf E&=\mathsf E-s\mathsf H-\tfrac12s^2\mathsf X,&\operatorname{Ad}(e^{s\mathsf X})\mathsf Y&=\mathsf Y,\\
+\operatorname{Ad}(e^{s\mathsf H})\mathsf E&=e^s\mathsf E,&\operatorname{Ad}(e^{s\mathsf H})\mathsf Y&=e^{-2s}\mathsf Y .
+\end{aligned}
+\end{equation}
+Two algebraic facts. (1) \emph{$\mathsf E$, $\mathsf X$ and $\mathsf Y$ generate $\mathfrak g$.} Indeed, $\mathsf E,\mathsf X,\mathsf H$ are independent real matrices. The five matrices
+$(\operatorname{ad}\mathsf E)^j\mathsf Y$, $0\le j\le4$, are purely imaginary, on distinct diagonals, and
+nonzero since the last is $6i e_{13}$, with $e_{rs}$ the matrix units.
+(2) \emph{A subalgebra $\mathfrak a$ of $\mathfrak g^N$ that contains $\hat Z$ for all $Z\in\mathfrak g$, and $\Lambda Z_0$ for one $Z_0\ne0$, is
+$\mathfrak g^N$.} The $Z$ with $\Lambda Z\in\mathfrak a$ form an ideal, so they are all of $\mathfrak g$; since $[\mathfrak g,\mathfrak g]=\mathfrak g$,
+$\mathfrak a$ contains $\Lambda^rZ$ for all $r$ and $Z$; and the $\lambda_j$ are different (Vandermonde).
+
+\emph{Step 1: every element of $\mathcal G$ is a limit of endpoints of piecewise constant controls on intervals whose lengths tend to zero.} Let
+$S$ be the set of these limits. It is a closed semigroup. Let $L$ be the set of $Z\in\mathfrak g^N$ with $e^{tZ}\in S$ for all $t\ge0$, and
+$\mathfrak l=L\cap(-L)$. By the formula of Trotter $L$ is a closed convex cone, and $\operatorname{Ad}(g)L\subset L$ if $g$ and $g^{-1}$ are in $S$. So
+$\mathfrak l$ is a subspace, invariant under $\operatorname{Ad}(e^Z)$ for $Z\in\mathfrak l$, hence a Lie algebra. Moreover:
+\begin{equation}\label{eq:limit}
+\text{if }g_n\in e^{\mathfrak l},\ W_n\in\mathfrak l,\ \delta_n\downarrow0\text{ and }\delta_n\operatorname{Ad}(g_n)A+W_n\to Z,\text{ then }Z\in L.
+\end{equation}
+Indeed take the closure of the pairs (length, endpoint) under concatenation, a closed semigroup in
+$[0,\infty)\times\mathcal G$ with fiber $S$ at zero. It contains $(0,g_n^{\pm1})$, $(0,e^{sW_n})$ and
+$(s\delta_n,e^{s\delta_nA})$ for $s\ge0$. Conjugate the last pair by $(0,g_n)$ and use the matrix product
+formula with $s=t/k$, $k\to\infty$. This gives
+$(t\delta_n,e^{t(\delta_n\operatorname{Ad}(g_n)A+W_n)})$ in the closure. Now let $n\to\infty$.
+
+With constant controls of size $1/\delta$ on intervals of length $\delta\to0$ one gets $\pm\hat{\mathsf X},\pm\hat{\mathsf Y}\in L$. By \eqref{eq:ad}, for real $c$,
+\[
+\delta\operatorname{Ad}(e^{-(c/\delta)\hat{\mathsf X}})A+\tfrac{c^2}{2\delta}\hat{\mathsf X}=\delta A+c\,\hat{\mathsf H}\to c\,\hat{\mathsf H}\qquad(\delta\to0),
+\]
+so $\hat{\mathsf H}\in\mathfrak l$ by \eqref{eq:limit}. Next $\operatorname{Ad}(e^{s\hat{\mathsf H}})A=e^s\hat{\mathsf E}-e^{-2s}\Lambda\mathsf Y$. Multiplied by
+$e^{-s}$ this tends to $\hat{\mathsf E}$ for $s\to\infty$, and multiplied by $e^{2s}$ to $-\Lambda\mathsf Y$ for $s\to-\infty$. So $\hat{\mathsf E}$ and $-\Lambda\mathsf Y$
+are in $L$. The matrix $\mathsf E-\mathsf X$ has the eigenvalues $0$, $\pm i\sqrt2$, so $e^{t(\mathsf E-\mathsf X)}$ is periodic in $t$; hence with
+$\hat{\mathsf E}-\hat{\mathsf X}$ also $-(\hat{\mathsf E}-\hat{\mathsf X})$ is in $L$, and $\hat{\mathsf E}\in\mathfrak l$. By fact (1), $\hat Z\in\mathfrak l$ for all
+$Z\in\mathfrak g$, and $S$ contains the diagonal of $\mathcal G$.
+
+To reverse a direction that separates the energies, take $R$ to be the matrix of $B_0$. It is in $G$,
+interchanges the first and last coordinate vectors and negates the second. Put
+\[
+ P=\mathsf Y+\operatorname{Ad}(R)\mathsf Y=i(e_{31}+e_{13}).
+\]
+Then $-\Lambda P\in L$ by conjugation by $\hat R$ and addition. Since $P$ is skew-Hermitian, the powers of
+$g=e^{-t\Lambda P}$, $t\ge0$, lie in a compact unitary group. Taking differences of indices of a convergent
+subsequence gives $g^{n_j}\to1$ with $n_j\to\infty$. Thus $g^{-1}=\lim g^{n_j-1}\in S$, so
+$\Lambda P\in\mathfrak l$. By fact (2), $\mathfrak l=\mathfrak g^N$, and $S=\mathcal G$ by connectedness.
+
+\emph{Step 2: for every $\tau>0$ there is a control $w\in C_c^\infty(0,\tau)$ at which the derivative of the endpoint is onto.} Multiplied by $\Phi_w(\tau)^{-1}$, the derivative in the direction
+$(\dot q,\dot p)$ is $-\int_0^\tau\operatorname{Ad}(\Phi_w(x)^{-1})(\frac12\dot q\,\hat{\mathsf X}+\dot p\,\hat{\mathsf Y})\,dx$. Its range is the span $V_w$ of
+$\operatorname{Ad}(\Phi_w(x)^{-1})\hat{\mathsf X}$ and $\operatorname{Ad}(\Phi_w(x)^{-1})\hat{\mathsf Y}$, $0\le x\le\tau$. Already the vectors
+$\operatorname{Ad}(h^{-1})\hat{\mathsf X}$ for $h\in\mathcal G$ span $\mathfrak g^N$. Their span is an ideal by
+invariance under conjugation. Bracketing $\hat{\mathsf X}$ with $\mathsf E$ in just the $j$th factor gives
+$\mathsf H$ in that factor alone, hence the entire factor by simplicity.
+
+Choose $h_1,\ldots,h_{8N}$ giving a basis and put $h_0=1$. By Step 1 approximate each $h_jh_{j-1}^{-1}$ by
+a transfer in time less than $\tau/(8N)$. Concatenating, the successive endpoints can be made arbitrarily close
+to the $h_j$, so the corresponding vectors still form a basis. Extend by zero to time $\tau$ and approximate
+the control in $L^1$ by one in $C_c^\infty(0,\tau)$. The trajectories converge uniformly by the integral
+equation, so the basis property persists. The range formula holds even for smooth compactly supported
+variations, by approximation of point masses and closedness of a finite-dimensional subspace.
+
+\emph{Step 3.} Let $g=(g_1,\dots,g_N)$, let $\tau<2a$, and $\tau'=2a-\tau$. By Step 2 and the inverse function theorem on the span of preimages of a tangent basis, the endpoints of the controls in
+$C_c^\infty(0,\tau)$ contain a nonempty open set $\mathcal O$. Let $h\in g\,\mathcal O^{-1}$. By Step 1, $he^{-\tau'A}=\lim r_n$ with endpoints $r_n$ of piecewise constant
+controls on intervals of lengths $\delta_n\to0$. The control that is zero on $[0,\tau'-\delta_n]$ and then the one of $r_n$ has the endpoint $r_ne^{(\tau'-\delta_n)A}\to h$.
+So for some $n$ this endpoint is in the open set $g\,\mathcal O^{-1}$, and by the density of $C_c^\infty(0,\tau')$ in $L^1$ there is $w_2\in C_c^\infty(0,\tau')$ with
+$\Phi_{w_2}(\tau')\in g\,\mathcal O^{-1}$. So $\Phi_{w_2}(\tau')\Phi_{w_1}(\tau)=g$ for some $w_1\in C_c^\infty(0,\tau)$. The control $w_1$ followed by $w_2$, moved to
+$(-a,a)$, is smooth with compact support, and its transfer matrices are $g_1,\dots,g_N$.

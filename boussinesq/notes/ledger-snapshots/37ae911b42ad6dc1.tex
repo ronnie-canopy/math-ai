@@ -1,0 +1,75 @@
+% bsq_0_green_jacobi_inversion.tex Theorem 10.4 thm:rowkernel
+Under the hypotheses of Proposition~\ref{prop:rowinversion}, the
+$N$-point formula following Theorem~\ref{thm:sigma} holds for all $N\ge2$.
+For every $s\ge1$ put
+\[
+ C_s(z)=[t^{s-1}]\frac{p\,t^{p-1}\Pi(Q)}{(1-zt^p)^2}.
+\]
+Then $C_s$ is a matrix polynomial in $z$ and, with the same period
+prescription for $d\Omega_s$ as in Proposition~\ref{prop:rowinversion},
+\begin{equation}\label{eq:rowall}
+ \tr\bigl(\adj(y-J)C_s(z)\bigr)\,d\lambda
+     =s\,d\Omega_s+\sum_k\wp_{V_s,k}(u)\,du_k .
+\end{equation}
+Taking $s$ through the gaps determines the full matrix $(\wp_{jk})$
+once the curve and the sigma normalization are fixed.
+
+We give the determinant argument to cover arbitrary coprime orders.
+The leading matrix in \cite[(1.1)]{Du20} has distinct eigenvalues,
+and \cite[(4)--(7)]{Z} uses the cyclic form with second order congruent to $1$ modulo $p$.
+Take a right eigenvector $w(P)$ with first entry one and let $b(P)$
+be the first row of $\Pi(P)$, so $\Pi(P)=w(P)b(P)$. Put
+\[
+ K(P,Q)=\frac{b(P)w(Q)}{z(P)-z(Q)}\,dz(P).
+\]
+Write $\Theta$ for translated theta in the $u$ coordinates before the
+quadratic correction, $E$ for the prime form, and
+$T(P)=\Theta(u-A(P))/E(P,P_\infty)$. The Fay determinant in these
+coordinates is
+\begin{align*}
+ \det(K(P_i,Q_j))_{i,j=1}^N
+ &=\frac{\Theta(u+\sum_i(A(P_i)-A(Q_i)))}{\Theta(u)}
+    \prod_i\frac{T(P_i)}{T(Q_i)}\\
+ &\quad{}\times
+ \frac{\prod_{i<j}E(P_i,P_j)E(Q_j,Q_i)}
+      {\prod_{i,j}E(P_i,Q_j)} .
+\end{align*}
+Indeed, fix all $P_i$ and $Q_1,\ldots,Q_{N-1}$ generically
+and vary $Q_N$. The left side vanishes at infinity since
+$w_j(Q_N)=O(t^{1-j})$. Away from $\Dd(x)$ it has possible poles only
+at $P_i$, since $b(P_i)$ annihilates the other eigenlines in the fiber.
+The right side is single-valued by theta quasi-periodicity and the prime
+form transformation law \cite[Section~4.3]{EO}. It too vanishes at
+infinity, with possible poles bounded by $\Dd(x)+\sum P_i$, since
+$\Theta(u-A(Q))$ has zero divisor $\Dd(x)$.
+At $Q_N=P_N$ both principal parts are the preceding determinant times
+$dz(P_N)/(z(P_N)-z(Q_N))$, by induction from the empty determinant
+and the diagonal expansion of $E$. Alternation handles every $P_i$.
+Their difference therefore lies in $\mathcal L(\Dd(x)-P_\infty)=0$.
+
+Divide by the product of the diagonal entries and let each $P_i$
+approach $Q_i$ in its own local coordinate. Take the mixed derivative
+of the logarithm once in each $P_i$ at coincidence.
+On the left the trace expansion of $\log\det$ leaves only cycles
+visiting each index once, with sign $(-1)^{N+1}$ and the factor $1/N$
+for cyclic repetition. The eigenvector factors multiply to the trace
+of the product of projectors. On the right only the theta derivative
+survives for $N\ge3$. For $N=2$ there is also
+$B(P,Q)=d_Pd_Q\log E(P,Q)$. This proves the formula of
+Section~\ref{sec:tau}, with the normalized coordinates there.
+
+Let $S$ be the Hessian of the quadratic correction. In the $u$
+coordinates the two-point identity reads
+\[
+ \frac{\tr(\Pi(P)\Pi(Q))\,dz(P)\,dz(Q)}{(z(P)-z(Q))^2}
+ =B(P,Q)-du(P)^T S\,du(Q)-\sum_{j,k}\wp_{jk}\,du_j(P)\,du_k(Q).
+\]
+In $B(P,Q)-du(P)^T S\,du(Q)$, the coefficient of $t^{s-1}dt$ is $-s\,d\Omega_s$.
+Indeed the diagonal term $d\kappa(P)\,dt/(\kappa(P)-t)^2$ gives the
+polar part, and integration in $P$ gives the required periods since
+$B$ has zero $a$-periods and $b$-periods $2\pi i$ times the normalized
+holomorphic differentials. On the left $z(Q)=t^{-p}$ gives the negative
+of the left side of \eqref{eq:rowall}. The entries of $t^{p-1}\Pi(Q)$
+are regular by the weights in Theorem~\ref{thm:diff}(i), proving
+polynomiality. Finally $(c_{k,s})$ on gap indices is triangular with
+unit diagonal by Proposition~\ref{prop:higher}(iii).

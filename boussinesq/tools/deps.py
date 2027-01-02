@@ -34,6 +34,7 @@ PAPERS = [
     ("bsq_12_cells_zero_energy.tex", "Paper XII (random cells and zero energy)", "XII"),
     ("lead_1_unequal_channels.tex", "Lead paper 1 (unequal channels, self-contained)", "L1"),
     ("bsq_6_ballistic_transport.tex", "Paper VI (ballistic transport and velocity)", "VEL"),
+    ("dispersion_1_band_contact.tex", "Dispersion (contact of bands, split from Part IV)", "D1"),
     ("scattering_1_threshold_rank.tex", "Scattering I (local decay at a threshold)", "S1"),
     ("scattering_2_fourth_order.tex", "Scattering II (conversion in even order)", "S2"),
     ("christoffel_1_oscillation.tex", "Christoffel I (functions that do not converge)", "C1"),

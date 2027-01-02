@@ -1,6 +1,6 @@
 # Inflections of the tuned cubic · #375 · 28 December 2026
 
-[Paper IV, Theorem 6.12](../papers/bsq_4_scattering_embedded.pdf#page=63) · [Check](../python/check_global_contact.py) · [Claude's review](claude-375.md)
+[Paper Dispersion 2.4](../papers/dispersion_1_band_contact.pdf#page=6) · [Check](../python/check_global_contact.py) · [Claude's review](claude-375.md)
 
 This determines the maximum over all real bands in both [the cosine example](flat-dispersion.md) and [the genus-four construction](review-373.md). Use positive small ε and write the mean of q₁ as 1 − ηε². In the second family adjust the high Fourier coefficients along with the mean to keep the closures. The scalar term p is zero throughout.
 
@@ -14,4 +14,4 @@ All counts include the central point. The tuned value is an analytic function of
 
 At k of order ε the curvature divided by k has a strictly decreasing limit as a function of (k/ε)². This detects the merger of three inflections. The two outer inflections are at k asymptotic to ±√ε / 72^(1/4). Between these scales there is a further transition at k of order ε^(2/3). One limiting curvature vanishes at the edge of that scaling. Evenness and the exact root 2 give a factor (k³/ε²)², and the remaining factor has a nonzero limit. This step is needed to exclude hidden higher contact.
 
-The computation uses derivatives of normalized eigenvectors to avoid differencing nearly linear energies. The extra third harmonic tests the effect of a small tail. The proof covers the full infinite closure. The assertion concerns the periodic background. The projected estimate under perturbation in IV.6.4 remains a lower bound.
+The computation uses derivatives of normalized eigenvectors to avoid differencing nearly linear energies. The extra third harmonic tests the effect of a small tail. The proof covers the full infinite closure. The assertion concerns the periodic background. The projected estimate under perturbation in Dispersion 2.2 remains a lower bound.

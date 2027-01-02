@@ -51,6 +51,7 @@ TITLES = {
     "bsq_11_prescribed_multiplicity.tex": "Paper XI: prescribed multiplicity (from V.2.11–14, V.2.16–17 and VII.7.5–6, 26 December 2026)",
     "bsq_12_cells_zero_energy.tex": "Paper XII: random cells and zero energy (from III §3 and VII.4.13–18, 26 December 2026)",
     "lead_1_unequal_channels.tex": "Lead paper 1: local removal of embedded singular spectrum, unequal channels (self-contained, 26 December 2026)",
+    "dispersion_1_band_contact.tex": "Dispersion: decay for periodic operators of odd order and the contact of bands (from IV.6.4-31, 1 January 2027)",
     "scattering_1_threshold_rank.tex": "Scattering I: local decay, exact ranks and moment conditions at a common threshold",
     "scattering_2_fourth_order.tex": "Scattering II: conversion and wave operators in even order",
     "christoffel_1_oscillation.tex": "Christoffel I: normalized Christoffel functions that diverge, absolutely continuous measure (self-contained, 31 December 2026)",

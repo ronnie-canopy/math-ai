@@ -1,0 +1,122 @@
+% bsq_5_recovery_nonuniqueness.tex Proposition 2.5 prop:slopes
+Fix $x_0$ and the curve of a pair in $\mathcal C_m$ as in
+Proposition~\ref{prop:divisor}, with $m\ge4$ and $g=m-1$.
+\begin{enumerate}
+\item[(i)] For $n\in\mathcal P$ let $s_1,\ldots,s_l$ be the multiplicities
+at one member of each nonreal conjugate pair of zeros of $\theta_n$.
+The number of coefficient pairs with this one-point datum is
+$\prod_{j=1}^l(s_j+1)$, with empty product one.
+\item[(ii)] Outside a proper real algebraic subset of the affine space of real
+numerators, each $n\in\mathcal P$ gives $2^g$ coefficient pairs, and their values
+of $q_{1,x}(x_0)$ are all different. Such $n$ form a relatively open dense subset
+of $\mathcal P$. Thus within the classes of Proposition~\ref{prop:divisor}(v),
+$\xi(\cdot,x_0)$ and the one real number $q_{1,x}(x_0)$ determine the pair
+for these data.
+\item[(iii)] Over the complex rational function field of the numerator coefficients,
+the slope obtained by selecting $g$ of the $2g$ zeros has degree $\binom{2g}{g}$.
+Complementary selections give opposite slopes.
+\end{enumerate}
+
+(i) At each real zero the split is forced. At a conjugate pair of multiplicity
+$s_j$ the two multiplicities in the selected divisor must sum to $s_j$.
+Apply Proposition~\ref{prop:divisor}(iii)--(v).
+
+\emph{Slope formula.} Use the coordinates of \cite[Sections 7 and 8]{Dpaper}.
+Write $z=-i\lambda$, $y=i^{-m}\eta$, $F=y^3+S_m(z)y-T_m(z)$ and
+\[
+ R=i^{-2m}n(iz,i^m y)=\varphi_{2g}+\sum_k b_k\varphi_k .
+\]
+Here $k$ runs through the gaps starting with $1$, the monomials $\varphi_k$
+have pole orders $2g-1-k$, and $\varphi_{2g}$ has order $2g$.
+The factor $i^{-2m}$ removes the scaling of the adjugate.
+For a selection $D=P_1+\cdots+P_g$ of distinct zeros set
+\[
+ \Phi_D=(\varphi_k(P_j))_{k,j},\qquad r=\Phi_D^{-1}e_1,\qquad
+ \Delta=R_z F_y-R_y F_z .
+\]
+Where $\Phi_D$ is invertible, define
+\begin{equation}\label{eq:slope}
+ s_D=3\sum_{j=1}^g\Delta(P_j)r_j^2 .
+\end{equation}
+Indeed $dz/F_y=-dy/F_z$ is a nonvanishing local differential at every finite
+point, with the second expression available at ramification. In the spatial
+flow the Abel coordinates for $-\varphi_k\,dz/F_y$ have velocity $e_1$.
+Consequently $(z_{j,x},y_{j,x})=-r_j(F_y,-F_z)(P_j)$. Differentiating
+$R(P_j)=0$, allowing $b$ to move with the divisor, gives
+$\Phi_D^T b_x=(\Delta(P_j)r_j)_j$. Since $q_1=3(e_2+b_1)$ with $e_2$ depending
+only on the curve \cite[Theorem 8.1(ii) and its proof]{Dpaper}, this gives
+$q_{1,x}(x_0)=s_D$. This calculation also defines the slope algebraically for
+complex data. It uses squares, without complex conjugation.
+
+\emph{The permutations.} Allow the $b_k$ to vary freely over $\C$.
+For generic $b$ the $2g$ zeros are simple, as is seen already by varying the
+constant term and avoiding finitely many critical values.
+They have full symmetric group over $\C(b)$ by the characteristic-zero
+hyperplane section theorem \cite[Proposition 1.1]{Kadets}. Indeed map the curve to
+projective space by the $g+1$ functions $\varphi_k,\varphi_{2g}$, viewed as
+sections with pole allowance $2gP_\infty$. There is no base point, since the
+constant occurs and $\varphi_{2g}$ has full pole order. The finite coordinates
+include $1,z,y$ for $m\ge4$, so the map is an embedding there and is birational
+onto its image. The image is integral and nondegenerate by the distinct pole orders,
+and has degree $2g$. The hyperplanes with coefficient one on $\varphi_{2g}$
+give the generic hyperplane on an affine chart. They miss the image of infinity.
+
+The matrix of all $2g$ columns has rank $g$, since a nonzero combination of
+the $\varphi_k$ has pole order at most $2g-2$. Thus some selection is invertible,
+and by the permutations so is every selection at the generic point.
+For complementary selections $D,D'$ the residue theorem gives
+\[
+ M_D+M_{D'}=0,\qquad
+ M_D=\Phi_D\,\operatorname{diag}\bigl(1/\Delta(P_j)\bigr)\Phi_D^T .
+\]
+In fact the entries sum the residues of
+$\varphi_k\varphi_l\,dz/(R F_y)$, regular at infinity since $dz/F_y$ has a
+zero of order $2g-2$ there. By \eqref{eq:slope},
+$s_D=3(M_D^{-1})_{11}$, proving the assertion on complements.
+
+\emph{The slope is not identically zero.} Start with $g$ variable finite points
+at which the interpolation matrix is invertible. They determine the $b_k$
+by $R(P_j)=0$. This rational map to the $g$ coefficients is dominant, since
+its fibers are finite and its domain has dimension $g$. To see nonvanishing,
+choose $g-1$ distinct finite points giving an invertible evaluation matrix for
+the $\varphi_k$ with $k>1$. Such points exist by linear independence.
+Let the last point approach infinity, where $\kappa=z^{-1/3}$ on the branch
+$y\sim\kappa^{-m}$. The first $g-1$ equations express the $b_k$, $k>1$,
+as affine functions of $b_1$. The last equation then gives
+\[
+ b_1=-\kappa^{-2}+O(\kappa^{-1})
+\]
+by the leading monomials of orders $2g$ and $2g-2$. This Laurent expansion
+is uniform and has holomorphic coefficients as the other points vary nearby.
+The Abel differential matrix at the limiting divisor is invertible, since
+its last column in the coordinate $\kappa$ is $e_1$ and the remaining minor
+is invertible. Thus the vector field of Abel velocity $e_1$ is holomorphic
+there and $\kappa_x=1+O(\kappa)$. It follows that
+$3b_{1,x}=6\kappa^{-3}+O(\kappa^{-2})$. In particular the generic slope is nonzero.
+
+\emph{Separation.} Suppose two different selections give equal slopes over the
+generic field. If complementary, this contradicts nonvanishing. Otherwise write
+them $D,E$ and take a transposition fixing $D$ as a set and interchanging one
+point of $E\cap D$ with one of $D\setminus E$. Applying it to $s_D=s_E$
+shows equality for two selections differing in just one point. All such
+equalities follow by permutation, and successive replacements connect all
+selections. This again contradicts the opposite slopes of complements.
+Thus the orbit has size $\binom{2g}{g}$. This proves (iii).
+
+\emph{Real data.} Exclude the discriminant of the zero set, the zeros of the
+interpolation determinants and the equalities of slopes. These are contained
+in a proper algebraic subset by taking the products of squared determinants and
+squared differences over all selections and clearing denominators. Restrict to
+the real form of numerator space, taking squared absolute values if necessary.
+This real form is Zariski dense.
+
+Finally $\mathcal P$ has interior in that real form. Average $N(x;\cdot)$ over
+a nontrivial compact $x$-interval. At each finite real point the corresponding
+differential is nonnegative and cannot vanish for every $x$ in the interval.
+Indeed its zeros there come from an eigenfunction and its conjugate, including
+at ramification by the regular frames of \cite[Theorem 4.4]{Dpaper}. A nonzero
+solution cannot vanish on an interval. Hence the average is strictly positive.
+Near infinity the fixed double pole dominates small perturbations, and away from
+it strict positivity is open by compactness. By convexity the interior is dense
+in $\mathcal P$. Off the exceptional set all zeros are simple and therefore
+nonreal by Proposition~\ref{prop:divisor}(iii). Parts (i) and (iii) now give (ii).

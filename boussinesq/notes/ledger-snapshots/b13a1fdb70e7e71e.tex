@@ -1,0 +1,49 @@
+% bsq_4_scattering_embedded.tex Theorem 6.6 thm:periodicdecay
+Let $n\ge3$ be odd, $D=-i\partial_x$ and
+\[
+ H_b=D^n+\sum_{j=0}^{n-1}v_j(x)D^j
+\]
+be formally self-adjoint with smooth periodic coefficients of common period. The maximum $M$ of the orders of contact over all bands and momenta is finite and at least three. With constants depending on the operator,
+\[
+ \|e^{-itH_b}\|_{L^1\to L^\infty}\asymp
+ \begin{cases}
+ |t|^{-1/n},&0<|t|\le1,\\
+ |t|^{-1/M},&|t|\ge1 .
+ \end{cases}
+\]
+
+Take period $2\pi$ by rescaling. Conjugation by $e^{ig}$ with $g_x=-v_{n-1}/n$ removes the real coefficient of $D^{n-1}$. It translates the quasimomentum by a constant and preserves the norms. Use the fibers obtained by replacing $D$ by $D+k$ on periodic functions, with cell measure $dx/(2\pi)$.
+
+\emph{Large momenta.} Write $K=k+m$, $m\in\mathbb Z$, $|k|\le1/2$. Factoring out $e^{iKx}$ leaves the free diagonal $(K+j)^n$, $j\in\mathbb Z$. For large $|K|$ the branch issued from $j=0$ has energy $E(K)$ and periodic factor $u(K,x)$ of cell norm one with
+\begin{align*}
+ E^{(a)}(K)&=(K^n)^{(a)}+O(|K|^{n-2-a}),\qquad 0\le a\le2,\\
+ \|u-1\|_\infty&=O(|K|^{-1}),\qquad
+ \|\partial_Ku\|_\infty=O(|K|^{-2}).
+\end{align*}
+Indeed, for $|\zeta-K|<\delta |K|$ with $\delta$ small,
+\[
+ |(\zeta+j)^n-\zeta^n|\ge c_n |j|(|K|+|j|)^{n-1}.
+\]
+For real $K$ this follows by homogeneity and strict increase of the odd power, including the limiting divided difference at $j=0$. A small complex change preserves the estimate by the polynomial difference formula. On the circle about $\zeta^n$ of radius $b|K|^{n-1}$ with $b>0$ sufficiently small, let $R_0$ be the free resolvent. Then
+\[
+ \|R_0\|\le C|K|^{1-n},\qquad
+ \|(H_b(\zeta)-(D+\zeta)^n)R_0\|\le C|K|^{-1}
+\]
+both on Fourier $\ell^2$ and on $\ell^1$, since the coefficient sequences are summable. Take $b$ small enough that the disks in each real fiber are disjoint. Each contour projection has rank one since it differs from the free coordinate projection by $O(|K|^{-1})$ in both norms. Apply it to $1$ and divide by its constant coefficient. The zeroth row of the equation then gives $E(\zeta)-\zeta^n=O(|K|^{n-2})$, since the coefficients decay rapidly. Cauchy's estimates and normalization for real $K$ give the assertions. The prescription depends only on $K$, so successive zones give one integral on each tail. These projections exhaust the high energies. Indeed for large real energy outside all the indicated circles and their interiors take the nearest free level $K^n$, so $|K|\asymp|\text{energy}|^{1/n}$. Its distance to the energy is at least $b|K|^{n-1}$, and the distance of each other level is at least half its gap from $K^n$. This gives the same Neumann estimate.
+
+\emph{Finite energies.} Start the tails at $|K|=B$ for a large half-integer $B$, using one-sided endpoints of the zone. This leaves a fixed finite number of branches, since the outer levels are simple and separated. Locally the remaining eigenvalues and orthonormal eigenvectors can be taken real analytic in $k$, with vectors in the periodic Sobolev space $H^n$. To see this, isolate each cluster by a contour and orthonormalize projected vectors analytically. The projection is analytic into $H^n$ by the resolvent identity with fixed domain. For the resulting Hermitian matrix subtract its normalized trace and divide out the first nonzero power of $k-k_0$. Unless the matrix was scalar this splits it at $k_0$ into smaller spectral clusters, so induction applies.
+
+No branch is affine on an interval. Otherwise the monodromy at energy $ak+b$ would have multiplier $e^{2\pi ik}$ for all real $k$ by analyticity of the characteristic equation. This is impossible for $a=0$ by finite dimension, and for $a\ne0$ by the large momentum derivative estimate and simplicity. Thus every contact order is finite, and a finite cover of the compact remainder gives a common bound. On the tails the order is two.
+
+There must be an inflection. Continue the positive high momentum branch along the real axis. This is possible through each crossing by the local construction, and $|E'|\le C(1+|E|)^{1-1/n}$ prevents escape at finite momentum. This bound follows from the large momentum estimates above and compactness of the remaining patches, repeated by integer translation. If its second derivative never vanished it would be strictly convex. Its derivative cannot be negative anywhere, since then $E$ would tend to $+\infty$ on the left, where all high energy slopes are positive. A finite limit there is impossible since the limiting monodromy would have every unit multiplier. Thus $E$ tends to $-\infty$ on the left, contrary to negative curvature at large negative energies.
+
+\emph{Upper bounds.} The Bloch integral for the kernel is a sum of integrals with phase $K(x-y)-tE(K)$ and amplitude $u(K,x)\overline{u(K,y)}/(2\pi)$, using $k$ on the finite patches. There one may use a smooth partition, with a derivative of order $j$ between two and $M$ bounded away from zero on each piece. The amplitudes have uniformly bounded variation there and on each entire tail. Van der Corput's lemma gives $O(|t|^{-1/M})$ on the finite pieces and $O(|t|^{-1/2})$ on the tails for $|t|\ge1$. For small times use length up to $|K|=R$ with $R=C|t|^{-1/n}$, $C>B$, and the second derivative bound $C'(|t|R^{n-2})^{-1/2}$ beyond. These estimates hold for finite truncations and pass to the group by strong $L^2$ convergence in pairings.
+
+\emph{Lower bounds.} At a point $k_0$ of order $M$ use a smooth cutoff equal to one near $k_0$ on one analytic branch, supported in a small interval. The corresponding Bloch integral gives fixed rapidly decreasing data. At $x=tE'(k_0)+O(1)$ its evolution, apart from a phase of modulus one, has leading term
+\[
+ |t|^{-1/M}u(k_0,x)\int_\R e^{-i\,\mathrm{sgn}(t)a s^M}\,ds,\qquad
+ a=E^{(M)}(k_0)/M!\ne0 ,
+\]
+using measure $dk$ in the packet. Indeed a smooth change of variable reduces the phase after subtraction of its tangent to $a \xi^M$, with $\xi'(k_0)=1$. After scaling, integration by parts outside $|s|\le A$ gives a uniform $O(A^{2-M})$ remainder in the scaled integral. The real part of the integral is $2\Gamma(1+1/M)\cos(\pi/(2M))|a|^{-1/M}$. Choose $x$ in one period about the ray where $|u(k_0,x)|$ is maximal.
+
+For short times put $h=|t|^{1/n}$ and dilate $x=hy$. The rescaled generator $h^n H_b$ is $D_y^n$ plus terms $h^{n-j}v_j(hy)D_y^j$. Duhamel's formula on a fixed Schwartz function gives convergence in $L^2$ at times $\pm1$ to the free group. A nonzero pairing with a Schwartz test function thus gives a lower bound of order $h^{-1}$ by scaling both $L^1$ norms. On compact time intervals away from zero the norm is positive and lower semicontinuous by testing on smooth compactly supported functions.

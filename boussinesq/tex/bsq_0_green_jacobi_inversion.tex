@@ -294,7 +294,7 @@ In particular a simple zero gives exactly one point, with multiplicity one.
 
 (ii) If $y-J$ had corank at least two at a point of the curve, then $\adj(y-J)=0$ and $d\cF=\tr(\adj(y-J)\,d(y-J))=0$ there, so the point would be singular. Hence $\adj(y-J)$ has rank one at every point of the affine curve. Using a nonzero entry as pivot factors the adjugate locally as $w\,v$ in the stated frames, up to a unit. The differential $dz/\cF_y$ is nonvanishing there. Hence the orders of the first and last coordinates add. The inverse Wronskian row on a simple sheet is normalized by pairing to one with the right column. At ramification such a row can have a pole, which is why we use regular frames for the divisors. The degree of $\Omega(x)$ is $2g-2$, so there are $2g$ zeros.
 
-(iii) Fix a fibre $z=z_0$. By (ii) each eigenvalue of $J(z_0,x)$
+(iii) Fix a fiber $z=z_0$. By (ii) each eigenvalue of $J(z_0,x)$
 has one Jordan block. There is a row $\ell$ for which the matrix
 $K_\ell$ with rows $\ell J^k$, $0\le k<p$, is invertible at $z_0$.
 Indeed, in a Jordan basis choose the first coordinate row on each upper Jordan block and
@@ -310,7 +310,7 @@ On each branch $\ell w$ is a unit, since otherwise $K_\ell w$ would
 vanish at the point. Thus $A_z(y)$ has the order of $\epsilon_1w$.
 If $z-z_0=t^e$ in a local parameter and $A_z(y)=t^d$ times a unit,
 multiplication over the $e$ choices of $t$ gives order $d$ in $z-z_0$.
-Summing over the fibre proves the first formula. Apply it to $J^T$
+Summing over the fiber proves the first formula. Apply it to $J^T$
 with row $e_p^T$ for the second. Both determinants have degree $g$ by
 \eqref{eq:krylov} and the calculation following \eqref{eq:products}.
 \end{proof}
@@ -331,7 +331,7 @@ Fix $x$ where the coefficients defining $J$ are regular.
 \operatorname{div}\Omega(x)=\Dd(x)+\Dd^*(x)-2P_\infty+\sum_Q(\operatorname{ord}_Q\phi-c_Q)\,Q,
 \]
 where $\Dd(x)$ and $\Dd^*(x)$ are the divisors of zeros of $\psi(P,x)$ and $\psi^*(P,x)$ on the nonsingular part of the affine curve. Hence $\deg\Dd(x)+\deg\Dd^*(x)=2g-\sum_Q\operatorname{ord}_Q\phi$.
-\item[(iii)] If $\phi$ does not vanish at the points of $\Sigma$, then $\operatorname{div}\Omega(x)=\Dd(x)+\Dd^*(x)-2P_\infty-\mathfrak c$. In this case the two order formulas and the degree conclusion of Theorem~\ref{thm:diff}(iii) still hold, including on fibres containing singular points.
+\item[(iii)] If $\phi$ does not vanish at the points of $\Sigma$, then $\operatorname{div}\Omega(x)=\Dd(x)+\Dd^*(x)-2P_\infty-\mathfrak c$. In this case the two order formulas and the degree conclusion of Theorem~\ref{thm:diff}(iii) still hold, including on fibers containing singular points.
 \item[(iv)] If $\ker(L_p-z_0)$ contains two linearly independent eigenfunctions of $P_m$ with the same eigenvalue $y_0$, then $\adj(y_0-J)=0$ at $z=z_0$, and $\phi$ vanishes at $(z_0,y_0)$.
 \end{enumerate}
 \end{proposition}
@@ -342,7 +342,7 @@ where $\Dd(x)$ and $\Dd^*(x)$ are the divisors of zeros of $\psi(P,x)$ and $\psi
 (ii) The behavior at $P_\infty$ comes from the weights, as in the proof of Theorem~\ref{thm:diff}(i), which does not use that the curve is nonsingular. At a nonsingular point of the affine curve the proof of Theorem~\ref{thm:diff}(ii) applies without change. At a singular preimage, $\operatorname{ord}_Q\Omega(x)=\operatorname{ord}_Q\phi-c_Q$ by (i). The degree of $\operatorname{div}\Omega(x)$ is $2\tilde g-2$, which gives the last statement.
 
 (iii) The divisor follows from (ii). At each singular point the nonzero entry $\phi$ ensures corank one,
-so the same cyclic row exists even for a fibre containing singular points.
+so the same cyclic row exists even for a fiber containing singular points.
 On each normalized branch above such a point the pivot $\phi$ gives
 frames with both observed coordinates units. Thus these branches add
 zero to both orders. The product calculation of
@@ -602,7 +602,7 @@ since $A_1=\kappa+O(\kappa^3)$ and $A_2=\kappa^2/2+O(\kappa^3)$.
 The sum of residues is zero. Varying one $P_i$ at a time and using \eqref{eq:du} gives
 \eqref{eq:R1} and \eqref{eq:R2} on the divisor. Vanishing with multiplicities follows by continuity
 on the symmetric product, by taking the remainder in a local coordinate modulo the monic
-polynomial of the points in each coordinate disc. This argument for the first row needs only
+polynomial of the points in each coordinate disk. This argument for the first row needs only
 $\res A_k\,dr_1=-\delta_{k1}$ and works without the extra normalization of $S_m$.
 
 \begin{theorem}\label{thm:sigma}
@@ -776,7 +776,7 @@ Proposition~\ref{prop:anyp} determines the Green differential on the curve. Here
 The ratio $r$ may have poles at zeros of $\psi$. Section~\ref{sec:rows} replaces it by $p-2$ smooth companions of $f$ and gives polynomial equations for these $p-1$ functions.
 
 \subsection*{When do the inversion polynomials determine the divisor?}
-For a finite point $P$ put $F_P=(z-z(P))_0$, the whole fibre with
+For a finite point $P$ put $F_P=(z-z(P))_0$, the whole fiber with
 ramification multiplicities. Write $\ell(A)=\dim\mathcal L(A)$.
 
 \begin{proposition}\label{prop:invfibre}
@@ -826,7 +826,7 @@ on $\Dd(x)$. Thus the first $p-1$ in this order span $W_{p-2}$.
 For $p=3$ these are, up to normalization, the two inversion polynomials
 \eqref{eq:R1} and \eqref{eq:R2}. Bernatska and Kopeliovich
 \cite[Definition 2, Lemmas 3 and 5, Theorem 4]{BKtri} single out the
-condition excluding two points in the same trigonal fibre. The distinction
+condition excluding two points in the same trigonal fiber. The distinction
 matters in applying \cite[Theorems 1, 3 and 4]{BL} to repeated projections.
 The determinant in the proof of \cite[Theorem 1]{BL} counts projected
 points with multiplicities. At a rank drop it need not specify the points
@@ -1063,7 +1063,7 @@ $\partial_t\psi=\hat P_r\psi$, since the formal root argument in Theorem~\ref{th
 gives $e^{-\Xi}(\partial_t-\hat P_r)\psi=O(\zeta^{-1})$.
 The commutator and both Lax equations follow by applying the operators to $\psi$,
 since a nonzero differential operator cannot annihilate this family by its leading power at infinity.
-On a generic fibre these functions are nonzero and have distinct eigenvalues $y$
+On a generic fiber these functions are nonzero and have distinct eigenvalues $y$
 for $P_m$. Hence the characteristic polynomial is $\cF$.
 
 The three entries of the jet $(\psi,\psi_x,\psi_{xx})$ in a local frame of the bundle have no common finite zero.
@@ -1082,9 +1082,9 @@ Indeed Riemann--Roch always gives a nonzero section. If its expression at infini
 vanishes to order $b$, the extra $b\,d\kappa/\kappa$ in the logarithmic differential
 contributes no residue after multiplication by the Abel integral vanishing there.
 Write $M_x$ for its twist by $-P_\infty$ at fixed $t$. Thus $\sigma(u(x,t))=0$
-exactly when $h^0(M_x)>0$. If this held for all $x$, choose a disc where this dimension
+exactly when $h^0(M_x)>0$. If this held for all $x$, choose a disk where this dimension
 is constant and minimal, and a holomorphic family of nonzero sections by base change.
-Shrink the disc so that the order $a$ at infinity of this family, measured in the frame of $M_x$, is constant.
+Shrink the disk so that the order $a$ at infinity of this family, measured in the frame of $M_x$, is constant.
 Differentiation in the outside frame acts near infinity by $\partial_x+\zeta$.
 Consequently the derivatives of orders $a,\ldots,a+N$ have distinct orders
 $0,-1,\ldots,-N$ there. They give $N+1$ independent sections of $M_x(NP_\infty)$,
@@ -1171,7 +1171,7 @@ with $w$ the jet of $\psi$, $M(b)=wv$. Differentiation gives
 \[
  0=(vw)_x=v_p(L_p-z)\psi .
 \]
-If $v_p$ vanished on an interval, the dual equations read backwards
+If $v_p$ vanished on an interval, the dual equations read backward
 would give $v=0$ there. Thus $w_x=Uw$ by continuity.
 
 It follows that $M(b)^2=M(b)$ and $M(b)_x=[U,M(b)]$ on a dense set,
@@ -1179,7 +1179,7 @@ hence everywhere. At one point factor the trace-one projector as $wv$.
 Evolve the two factors by the linear equations. Uniqueness for the
 commutator equation gives this factorization on the whole interval.
 \end{proof}
-% Status, Codex, 20 December 2026. Proved above. check_row_closure.py:
+% Status, Codex, December 20, 2026. Proved above. check_row_closure.py:
 % p=2 identity and p=2..8 free zeros, ODE jets and coefficient counts.
 % The converse rests on the proof. Classical Wronski map [EG].
 % Priority of the differential system not checked.
@@ -1279,7 +1279,7 @@ $3\eta_3+3\partial_x\eta_2+\partial_x^2\eta_1$.
 Substitution of $(a_{ij})_x=[U,(a_{ij})]$ gives the two displayed
 combinations of entries.
 \end{proof}
-% Status, Codex, 20 December 2026. Proved above. check_row_closure.py:
+% Status, Codex, December 20, 2026. Proved above. check_row_closure.py:
 % (4,5) polar parts, first regular coefficients and both combinations.
 % No independent evaluation of sigma. BL Theorem 2 and (17)--(18) read.
 % Priority of the adjugate formulas not checked.
@@ -1309,7 +1309,7 @@ and $f=1/l'(r)$. To first order in $c$,
 $r=\zeta-c\zeta^{1-s}/p$ and $p\zeta^{p-1}f=1+(s-1)c\zeta^{-s}/p$.
 Apply Proposition~\ref{prop:higher}(iii) successively for $s=2,\ldots,p$.
 \end{proof}
-% Status, Codex, 20 December 2026. Proved above. check_row_closure.py:
+% Status, Codex, December 20, 2026. Proved above. check_row_closure.py:
 % nonconstant formal recursion through s=p for p=2..5. Elementary
 % consequence of Proposition 7.4 and classical resolvent theory [GD,Di].
 % No priority claim.
@@ -1360,7 +1360,7 @@ coordinates is
 Indeed, fix all $P_i$ and $Q_1,\ldots,Q_{N-1}$ generically
 and vary $Q_N$. The left side vanishes at infinity since
 $w_j(Q_N)=O(t^{1-j})$. Away from $\Dd(x)$ it has possible poles only
-at $P_i$, since $b(P_i)$ annihilates the other eigenlines in the fibre.
+at $P_i$, since $b(P_i)$ annihilates the other eigenlines in the fiber.
 The right side is single-valued by theta quasi-periodicity and the prime
 form transformation law \cite[Section~4.3]{EO}. It too vanishes at
 infinity, with possible poles bounded by $\Dd(x)+\sum P_i$, since
@@ -1397,7 +1397,7 @@ are regular by the weights in Theorem~\ref{thm:diff}(i), proving
 polynomiality. Finally $(c_{k,s})$ on gap indices is triangular with
 unit diagonal by Proposition~\ref{prop:higher}(iii).
 \end{proof}
-% Status, Codex, 20 December 2026. Proved above. check_row_kernel.py:
+% Status, Codex, December 20, 2026. Proved above. check_row_kernel.py:
 % exact free cases p=2,3,4,5,7. Elliptic determinant and cycles to N=5
 % and sampled coefficients s=1..9 at 75 digits, errors below 2e-62.
 % check_row_five.py verifies C4 on formal jets and the rational dressing
@@ -1497,8 +1497,8 @@ term with $H^2-H=D$, by solving successively in powers of the
 nilpotent $D$. Taking $M(0)=e_1e_1^T+H$ gives the required spectrum
 and $M^2-M=N$, since $D$ kills the first coordinate on both sides.
 \end{proof}
-% (i) in this generality: Codex, 28 December 2026, issue 339; read by Claude.
-% Status, Codex, 21 December 2026. Proved above. check_row_defect.py
+% (i) in this generality: Codex, December 28, 2026, issue 339; read by Claude.
+% Status, Codex, December 21, 2026. Proved above. check_row_defect.py
 % tests free transport and variable Taylor jets for p=2..8, both sharp
 % examples and binomial minors for p=3..8. General bounds by proof.
 % Johnson (3.13) compared in notes/literature.md. Priority unchecked.
@@ -1565,7 +1565,7 @@ $\sum_jB(P_j)f_j\,dz=(J_B)_{1p}\,dz$ is polynomial in $z$ by (i), but has
 residue at $z_0$ equal to the sum of the residues over $z_0$, which is not
 zero.
 \end{proof}
-% Status, Claude, 24 December 2026. Proved above. check_cubic_ring.py:
+% Status, Claude, December 24, 2026. Proved above. check_cubic_ring.py:
 % Euler form of (iii) for random 3x3 and 4x4 matrices; p=2 gives F/2y; the
 % dual-basis projector is idempotent, of trace one and a joint eigenprojector
 % in the ring of the smooth (3,4,5) frame (one x) and of the cusp operators
@@ -1647,8 +1647,8 @@ independent eigenvectors, that is when $\adj(y_0-J_P)=0$.
 $\C[L_3,P_m]$ by Theorem~\ref{thm:wronsk}. So $P_m(P_m^2+S_m)=T_m$, and the
 coefficients are read off.
 \end{proof}
-% Status, Claude, 24 December 2026. Proved above. check_cubic_ring.py: the
-% table, the wedge identity and disc = f^2 Disc for symbolic a,b,c,d; (iv)
+% Status, Claude, December 24, 2026. Proved above. check_cubic_ring.py: the
+% table, the wedge identity and disk = f^2 Disk for symbolic a,b,c,d; (iv)
 % for symbolic S, T; on the smooth (3,4,5) frame: disc_y F_P = f(X,Y)^2 Disc
 % and gcd of the 3x3 minors of (I, J_P, J_P^2) equal to f(X,Y) for three
 % random P, minors of (I, J, K) with constant gcd; on the cusp operators,
@@ -1750,7 +1750,7 @@ $du_1=-\zeta^{-2}(1+O(\zeta^{-1}))d\zeta$ and $du_k=O(\zeta^{-3})d\zeta$ for $k\
 The coefficient on the left is $u_{p-2}/p$ by the formal computation in the
 proof of Proposition~\ref{prop:higher}(ii), which uses only $L_p$.
 \end{proof}
-% Status, Claude, 24 December 2026. Proved above; answers the second half of
+% Status, Claude, December 24, 2026. Proved above; answers the second half of
 % Question 1. check_weierstrass_green.py: exact on the monomial curves of the
 % semigroups <3,4,5> (the operator of [RZ]), <3,5,7> (non-symmetric), <3,4>
 % (plane, Theorem 7.2) and <4,5,6,7> (order four), at general phases, with
@@ -1792,7 +1792,7 @@ where $\omega_\lambda(k)$ is the eigenvalue of the sum of all $k$-cycles of
 $S_n$ on the irreducible representation $\lambda$. So
 $\omega_\lambda(2)$ is the sum of the contents of $\lambda$, and
 $\omega_\lambda(h)=0$ for $h\in H$, $2\le h\le n$, because $\partial^h$ maps the kernel into itself and is nilpotent there.
-% Status, Claude, 24 December 2026. Frobenius' formula read as quoted in
+% Status, Claude, December 24, 2026. Frobenius' formula read as quoted in
 % Okounkov, (2.3), p. 5, in the Miwa variables t_k = p_k/k, which are our u_k.
 % check_weierstrass_green.py checks the display for eight semigroups (orders
 % 3, 4, 5, |lambda| <= 8), with characters by Murnaghan-Nakayama. The
@@ -1874,7 +1874,7 @@ separately. On each graph solve $cw=0$ for one complex entry of $c$ using
 a nonzero component of $w$. The exceptional rows lie in countably many
 smooth images of real dimension at most $1+2(p-1)<2p$, as claimed.
 \end{proof}
-% Status, Codex, 28 December 2026, issue 330. Proved above.
+% Status, Codex, December 28, 2026, issue 330. Proved above.
 % check_projector_lattice.py tests Smith factors for free rings in orders
 % two to six and two smooth genus-two frames, with a bad second row as a
 % control. It does not test the simultaneous-in-x assertion. The complementary
@@ -1908,7 +1908,7 @@ remaining $z_0$ there are finitely many common eigenspaces. The lines in one of 
 since no other combination of the powers $\partial^k$ maps $x^{p-1}$ into its span. Take $L_p=A_p$. A basis of $\ker L_p$ is $w_j=Wx^j/j!$, $j=0,\ldots,p-2$ and $j=2p-1$. For $1\le i\le p-1$ the operator $A_{p+i}$ maps $w_{2p-1}$ to $w_{p-1-i}$ and the other basis elements to zero. So the matrices $J_{A_{p+i}}(0)$
 have rank one, with the same kernel, and their images span a hyperplane. If $C$ has fewer than $p-1$ rows, a combination $A\ne0$ of these operators satisfies $CJ_A(0)=0$ and $J_A(0)\ne0$. Then $A/z\in M_C^\vee$ and $A/z\notin S$.
 \end{proof}
-% Status, Codex, 28 December 2026, issue 339. Proved above; proof read by Claude (ledger #339).
+% Status, Codex, December 28, 2026, issue 339. Proved above; proof read by Claude (ledger #339).
 % check_paper_zero_extensions.py tests the example of (ii) for p=3..9. Priority not checked.
 
 \subsection*{Fewer equations for one sheet}
@@ -1926,7 +1926,7 @@ Necessity is clear. Conversely, let $\Omega$ be the open set where $f\ne0$. Ther
 There all derivatives of $f$ vanish. By continuity $M(b)$ is a projector of trace one at $y$, and $M(b)_x-[U,M(b)]$ vanishes at $y$ with all its derivatives. Factor $M(b)(y)=wv$ and extend $w$, $v$ by the linear equations. Then all derivatives of $f$ at $y$ agree with
 those of $w_1v_p$. But the first $p$ derivatives, from order zero, of $w_1$ at $y$ determine $w(y)\ne0$, and those of $v_p$ determine $v(y)$. So $w_1$ and $v_p$ have zeros of order at most $p-1$ at $y$, a contradiction. Hence $\Omega$ is dense, \eqref{eq:rowwr} holds everywhere, and Theorem~\ref{thm:rowclosure} applies.
 \end{proof}
-% Status, Codex, 28 December 2026, issue 339. Proof read by Claude.
+% Status, Codex, December 28, 2026, issue 339. Proof read by Claude.
 
 The condition on $f$ is needed for $p\ge3$: $b=(\frac1p,0,\ldots,0)$ satisfies the equations. For $p=3$, $u_2=0$, put $a=\frac13+\frac16f_{xx}+\frac23q_1f-h_x$. The two equations are
 \[
@@ -1958,7 +1958,7 @@ For operators $A$, $C$ the coefficient of $\zeta^{-1}$ in $(Ae^{x\zeta})(Ce^{-x\
 $\operatorname{res}W\partial^k\partial^{-N}B=\operatorname{res}W\partial^kW^{-1}$, which is zero for $k=0$. For $k\ge1$ differentiation of $Wf=0$ in $u_k$ shows that $W_{u_k}+W\partial^k$ annihilates the moved space, so it is divisible by $W$ on the right, and the residue equals $-\operatorname{res}W_{u_k}W^{-1}$.
 The second coefficient of $W$ is $-\partial_x\log\sigma$. This gives $\partial_{u_k}\partial_x\log\sigma$. If $\partial^kV\subset V$, the flow of $u_k$ does not change the space, so $W_{u_k}=0$.
 \end{proof}
-% Status, Codex, 28 December 2026, issue 339. Proof read by Claude. check_paper_zero_extensions.py compares with the
+% Status, Codex, December 28, 2026, issue 339. Proof read by Claude. check_paper_zero_extensions.py compares with the
 % inverse of the jet matrix for three kernels, two of them not monomial. Before, the formula was only verified for four semigroups.
 
 \section{Singular curves and the theta section}\label{sec:q}
@@ -2062,13 +2062,13 @@ $\tr(J_a(z)J_b(w))$. Its $x$-derivative is
 divisible by $(z-w)^2$ since both factors vanish on the diagonal.
 The difference between two positions thus again has polynomial
 coefficients. This proves finite regularity in each variable even
-over singular fibres. At infinity with the other variables generic,
+over singular fibers. At infinity with the other variables generic,
 the two incident denominators give $O(\zeta^{-2p})$, the projector
 $O(\zeta^{p-1})$ and $dz=p\zeta^{p-1}d\zeta$. Thus each variable
 is regular there too. Expanding in the distinct leading powers above
 leaves only basis terms from $W$ in each slot. Symmetry finishes the proof.
 \end{proof}
-% Status, Codex, 28 December 2026, issue 332. Author proof.
+% Status, Codex, December 28, 2026, issue 332. Author proof.
 % check_singular_rows.py tests the free and dressed (3,4,5) examples
 % through three points. See Theorem 11.2 below for theta.
 
@@ -2095,7 +2095,7 @@ near infinity for a basis $du$ of $W$.
 
 For acyclic $E$, $\pi_*E\simeq\mathcal O(-1)^p$ by splitting on the
 line. Use an affine basis from this splitting and form the projectors
-of multiplication on the fibres, as in Proposition~\ref{prop:tracegreen}.
+of multiplication on the fibers, as in Proposition~\ref{prop:tracegreen}.
 Changing this basis gives constant conjugation. Use these projectors
 in $F_N(E)$ of Theorem~\ref{thm:singularrows}. Fix once for the curve
 $B=F_2(E_*)$ for any one acyclic sheaf $E_*$, with the option of adding
@@ -2125,14 +2125,14 @@ No local freeness at the singularities is required.
 \begin{proof}
 \emph{The kernel.} In a local frame at smooth points let $w(Q)$ be
 the column of values of the affine basis and $v(P)$ its dual row on
-the fibre, so $\Pi(P)=w(P)v(P)$. Then
+the fiber, so $\Pi(P)=w(P)v(P)$. Then
 \[
  K_E(P,Q)=\frac{v(P)w(Q)}{z(P)-z(Q)}\,dz(P)
 \]
 as a section in $Q$ is uniquely prescribed by its simple pole at $P$
 with local model $dr(P)/(r(P)-r(Q))$ in a smooth coordinate $r$.
 Indeed for a generic $P$ the numerator cancels the other poles in
-the fibre and division by $z(P)-z(Q)$ gives the required behavior at
+the fiber and division by $z(P)-z(Q)$ gives the required behavior at
 infinity by the splitting. Existence and uniqueness at any smooth $P$
 follow from acyclicity applied to $E(P)$. The construction varies
 holomorphically there by the same principal part isomorphism. Denote
@@ -2154,7 +2154,7 @@ $\pi^*(\lceil n_r/p\rceil\cdot\infty)$. Multiply by $h_r^\vee$
 as in the preceding proof. This gives the same regularity at infinity.
 
 \emph{Variation.} In the direction $D_R$ of $R-R'$ above, identify
-the sheaves away from the twisting disc by the divisor trivialization.
+the sheaves away from the twisting disk by the divisor trivialization.
 For distinct points, suppressing the coordinate differential at $R$,
 \[
  D_R K_E(P,Q)=-K_E(P,R)K_E(R,Q),\qquad
@@ -2182,7 +2182,7 @@ is nonzero at a general point. Openness gives the neighborhood.
 
 Use tangent coordinates given by a basis of evaluations at further
 distinct points $R_l$. They are additive coordinates by gluing on
-punctured discs with factors $\exp(u_l/(r-r(R_l)))$ converting inside
+punctured disks with factors $\exp(u_l/(r-r(R_l)))$ converting inside
 sections to outside ones. To first order this is precisely the twist
 above. Use the resulting fixed outside frames at the two lists.
 A local representative of theta is
@@ -2207,7 +2207,7 @@ Differentiating again gives
 \]
 For repeated directions one may take the limit from a distinct point:
 the diagonal difference is regular, and the common frame change inside
-the twisting disc cancels. Thus multiplying $L$ by the exponential of
+the twisting disk cancels. Thus multiplying $L$ by the exponential of
 a local potential for the holomorphic tensor $F_2(G)-B$ gives exactly
 the desired local representative, including its zero scheme.
 On overlaps the normalized frames differ by exponentials of affine
@@ -2245,11 +2245,11 @@ has diagonal part $d\kappa(P)\,dt/(\kappa(P)-t)^2$ with regular
 remainder near infinity. The left side is regular in $P$. Uniqueness
 in Theorem~\ref{thm:singularrows}(i) proves the shift formula.
 \end{proof}
-% Status, Codex, 28 December 2026, issue 333. Author proof.
+% Status, Codex, December 28, 2026, issue 333. Author proof.
 % check_singular_rows.py tests the Hessian, three-point tensor and full
 % shifted kernel on the (3,4,5) curve and its partial normalization.
 % Est Section 3 for the theta section. Claude reviewed the proof on
-% 28 December 2026, no error, and added the motion in x and the potential
+% December 28, 2026, no error, and added the motion in x and the potential
 % (check_sheaf_theta.py: u_1 on two sheaves). Priority open.
 
 \emph{The motion in $x$ and the potential.} The spectral sheaf moves

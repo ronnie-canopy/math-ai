@@ -1,0 +1,84 @@
+% bsq_7_odd_order.tex Theorem 5.4 thm:fibredecay
+There is a bounded self-adjoint correction $K$ acting fiberwise such that
+\[
+ U_t^*(Q+K)U_t=Q+K+t\mathcal V\quad\text{on }W^{n-1,2}(\R)\cap D(Q),
+\]
+where $\mathcal V$ acts by the band derivatives. For constant coefficients take $K=0$.
+Otherwise set $r=\max\{j:b_j\text{ is nonconstant}\}$. The singular values of the
+correction on each fiber satisfy, uniformly in $k$ for large $j$,
+\[
+ c j^{-(n-r)}\le s_j(K(k))\le C j^{-(n-r)} .
+\]
+The lower bound holds also for the approximation numbers of any other bounded fiberwise
+correction with the same velocity, almost everywhere in $k$.
+
+In the basis of Bloch waves the position differentiates in $k$, and the correction is the part of this derivative that connects different bands. Its entries are those of the commutator
+$-i[A(k),H(k)]$ between distinct energies, divided by the square of their distance. For neighboring high bands near the $j$th the commutator, of order $n+r-2$, is of the size $j^{n+r-2}$ and the squared distance of the size $j^{2(n-1)}$. The quotient is
+$j^{-(n-r)}$.
+
+\emph{The high bands.} We refine the construction in Part~II for third order. Put $p_j=2\pi j+k$ and $e_j(x)=e^{2\pi ijx}$.
+For large $|j|$ there is a single simple eigenvalue
+$E_j=\sigma_n p_j^n+O(|j|^{n-2})$ with normalized eigenvector $u_j=e_j+O(|j|^{-1})$ in $L^2$.
+Indeed on circles about $\sigma_n p_j^n$ of radius $\delta |j|^{n-1}$ for small fixed $\delta>0$,
+the perturbation times the free resolvent has norm bounded by
+\[
+ C\sup_l\frac{(1+|l|)^{n-2}}{|\sigma_n p_l^n-z|}=O(|j|^{-1})
+\]
+by oddness. Integration gives the projection estimate. The same quotient excludes all
+remaining large real energies outside intervals of radius $C'|j|^{n-2}$ for large $C'$.
+In particular, writing $L=1+|j|+|l|$, for distinct high indices
+$|E_j-E_l|\ge c|j-l|L^{n-1}$. The bounded part has uniformly finite rank by the same
+resolvent argument or compactness in $k$.
+
+\emph{The correction and its entries.} Locally choose analytic orthonormal eigenvectors for the remaining bands. Indeed a contour
+projection and Gram--Schmidt give an analytic frame for a finite cluster. In this frame subtract
+the scalar trace average and divide by the first nonvanishing power of $k-k_0$.
+Unless the matrix was scalar throughout, the new Hermitian matrix splits into smaller clusters
+at $k_0$, so induction applies. In such bases put
+\[
+ K_{lj}=-i(u_l,\partial_k u_j)\quad(l\ne j),\qquad K_{jj}=0,
+ \qquad \mathcal V_j=E_j'.
+\]
+Here the inner product is linear in its second slot. Take finitely many local choices on compact
+subintervals, using one choice at each $k$. The low block is uniformly bounded.
+Differentiating the eigenvalue equation gives $i[H(k),K(k)]=\mathcal V(k)-A(k)$ in matrix
+elements, including at crossings. For separated energies,
+\[
+ K_{lj}=-i\frac{(u_l,[A(k),H(k)]u_j)}{(E_j-E_l)^2}.
+\]
+For constant coefficients the Fourier basis suffices. Otherwise the commutator has order
+$d=n+r-2$ with leading coefficient in powers of $D$ equal to
+$\sigma_n n(n-1-r)b_r'/i$, by the product rule. Uniform elliptic estimates for powers
+of $H(k)$ and interpolation give $\|u_j\|_{W^{a,2}}\le C_a(1+|j|)^a$ for each $a\ge0$
+on the high bands. Thus, with $p=n-r$,
+\[
+ |K_{lj}|\le C L^{-p}|j-l|^{-2}
+\]
+for distinct high indices. Pairs with one bounded band and one sufficiently high band
+give square summable rows or columns by the same formula. Any intermediate finite clusters
+can be included in the local diagonalization. On deleting rows and columns with $|j|\le N$
+and the bounded bands, the remaining norm is $O(N^{-p})$ by row and column sums.
+The deletion costs rank $O(N)$, proving boundedness and the upper estimate.
+
+\emph{Linear motion.} The matrix identity therefore holds as a form on the operator domain by spectral truncation.
+Indeed $|E_j'|\le C(1+|E_j|)^{(n-1)/n}$ by the bound on $A(k)u_j$.
+Integration along the evolution and extension to $W^{n-1,2}$ give
+$\int_0^t U_s^*AU_s\,ds=t\mathcal V+K-U_t^*KU_t$.
+The position cutoff argument of Theorem~\ref{thm:velocity} now gives the assertion.
+
+\emph{Sharpness.} Fix $h>0$ with $\widehat b_r(h)\ne0$, possible since formal symmetry
+makes $b_r'$ real. Interpolation of the eigenvector estimate with the bound in $W^{d+1,2}$
+gives $\|u_j-e_j\|_{W^{d,2}}=o(j^d)$ as $j\to+\infty$. Hence the leading commutator
+coefficient and $E_{j+h}-E_j\sim\sigma_n n(2\pi h)p_j^{n-1}$ give
+\[
+ \lim_{j\to+\infty} p_j^p |K_{j+h,j}|
+ =\frac{(n-1-r)|\widehat b_r(h)|}{2\pi n h}>0
+\]
+uniformly in $k$. Select columns $j\in[N,2N]$ spaced by a fixed integer $a>2h$, and
+the corresponding rows $j+h$. The resulting square matrix has diagonal moduli at least
+$cN^{-p}$ and off-diagonal norm at most $C a^{-2}N^{-p}$ by the entry estimate.
+Fixing $a$ sufficiently large bounds its least singular value below by $cN^{-p}/2$.
+Its dimension is comparable to $N$, giving the lower bound by compression.
+Any two corrections differ by an operator commuting with the evolution, hence fiberwise
+with $H(k)$ almost everywhere by taking rational times. The selected rows and columns
+are disjoint and correspond to distinct simple energies, so this compression is unchanged.

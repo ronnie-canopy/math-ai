@@ -1,0 +1,141 @@
+% bsq_0_green_jacobi_inversion.tex Theorem 11.2 thm:singulartheta
+On the additive cover the pulled-back theta section has a holomorphic
+representative $\sigma$, unique up to the exponential of an affine
+function for fixed $B$, such that at every acyclic twist $E=E(u)$
+\[
+ \nabla^2\log\sigma(u)=F_2(E)-B,\qquad
+ \nabla^N\log\sigma(u)=F_N(E)\quad(N\ge3).
+\]
+Here derivatives are written as tensors of regular differentials.
+For the spectral sheaf specified below let $\eta_s$ be the unique lift
+of $\zeta^{s-1}d\zeta$ in Theorem~\ref{thm:singularrows}(i). Then
+for every $s\ge1$, with $t=\kappa(Q)$,
+\[
+ \eta_s(P)=d\Omega_s(P)+
+ [t^s]\sum_k du_k(P)\,\partial_{u_k}\log\sigma(u-A(Q)),
+ \qquad
+ d\Omega_s(P)=-[t^s]\int_{P_\infty}^Q B(P,T).
+\]
+No local freeness at the singularities is required.
+
+\emph{The kernel.} In a local frame at smooth points let $w(Q)$ be
+the column of values of the affine basis and $v(P)$ its dual row on
+the fiber, so $\Pi(P)=w(P)v(P)$. Then
+\[
+ K_E(P,Q)=\frac{v(P)w(Q)}{z(P)-z(Q)}\,dz(P)
+\]
+as a section in $Q$ is uniquely prescribed by its simple pole at $P$
+with local model $dr(P)/(r(P)-r(Q))$ in a smooth coordinate $r$.
+Indeed for a generic $P$ the numerator cancels the other poles in
+the fiber and division by $z(P)-z(Q)$ gives the required behavior at
+infinity by the splitting. Existence and uniqueness at any smooth $P$
+follow from acyclicity applied to $E(P)$. The construction varies
+holomorphically there by the same principal part isomorphism. Denote
+the diagonal constant term after subtraction of the local model by
+$\alpha_E(P)$, using fixed coordinates and frames in comparisons.
+In particular $F_2(E)=-K_E(P,Q)K_E(Q,P)$.
+
+The difference $F_2(E)-B$ belongs to $\operatorname{Sym}^2 W$ even
+for unrelated acyclic sheaves. In the trace-dual expansion of the
+preceding proof, the value and first $w$-derivative of
+$\tr(J_a(z)J_b(w))$ at $w=z$ are $\sum_i a_i b_i$ and
+$\sum_i a_i b_i'$ on simple sheets. Differentiating the diagonalizing
+basis contributes a commutator with zero diagonal. Thus the difference
+is divisible by $(z-w)^2$. At infinity, with the other point generic,
+the projectors have growth $O(\zeta^{p-1})$: multiplication by any
+fixed $h_r$ in the splitting basis has polynomial degree at most
+$\lceil n_r/p\rceil$, since its poles are bounded by
+$\pi^*(\lceil n_r/p\rceil\cdot\infty)$. Multiply by $h_r^\vee$
+as in the preceding proof. This gives the same regularity at infinity.
+
+\emph{Variation.} In the direction $D_R$ of $R-R'$ above, identify
+the sheaves away from the twisting disk by the divisor trivialization.
+For distinct points, suppressing the coordinate differential at $R$,
+\[
+ D_R K_E(P,Q)=-K_E(P,R)K_E(R,Q),\qquad
+ D_R\alpha_E(P)=F_2(E)(P,R).
+\]
+Indeed the new section must vanish at $R'$ and may have a pole at $R$.
+Its first variation has principal part $K_E(P,R)/(r(Q)-r(R))$
+and is regular at $P$, proving the formula by uniqueness. The second
+identity follows on the diagonal. These directions span the tangent
+space since smooth evaluations separate $W$. Differentiating a cycle
+inserts $R$ in each edge with a minus sign. Each cyclic ordering with
+the new point occurs once after division by the cyclic multiplicity.
+Thus $\nabla F_N=F_{N+1}$ for $N\ge2$. Symmetry gives a local potential
+for $F_2-B$ as a Hessian.
+
+\emph{Identification of the section.} We check the normalization across
+theta, where integrating a Hessian on the acyclic set alone would
+not identify the section. Near any parameter choose disjoint lists of
+smooth points $A_i,B_j$ of equal length with
+$G=E(\sum B_j-\sum A_i)$ acyclic throughout the neighborhood. Indeed
+adding enough distinct points kills $H^1$ by duality and successive
+evaluation on the dual sheaf, and then as many generic evaluations
+kill $H^0$. A nonzero section of a torsion-free sheaf of rank one
+is nonzero at a general point. Openness gives the neighborhood.
+
+Use tangent coordinates given by a basis of evaluations at further
+distinct points $R_l$. They are additive coordinates by gluing on
+punctured disks with factors $\exp(u_l/(r-r(R_l)))$ converting inside
+sections to outside ones. To first order this is precisely the twist
+above. Use the resulting fixed outside frames at the two lists.
+A local representative of theta is
+\[
+ L=\det C,\qquad C_{ij}=K_G(A_i,B_j),
+\]
+with coordinate factors suppressed. Indeed the kernels at $A_i$ give
+a principal part basis of sections of $G(\sum A_i)$, whose $H^1$
+vanishes. Evaluation at the $B_j$ computes cohomology of $E$.
+Where $L\ne0$, writing lists as matrix indices, we have
+\[
+ K_E(P,Q)=K_G(P,Q)-K_G(P,B_\bullet)C^{-1}K_G(A_\bullet,Q).
+\]
+The correction imposes the zeros at the $B_j$ and allows the extra
+poles at the $A_i$. Differentiating the determinant now gives
+$D_{R_l}\log L=(\alpha_E-\alpha_G)(R_l)$, using the frames identified
+by the fixed divisor. The difference is independent of simultaneous
+frame changes, since the two diagonal singular parts agree.
+Differentiating again gives
+\[
+ \nabla^2\log L=F_2(E)-F_2(G).
+\]
+For repeated directions one may take the limit from a distinct point:
+the diagonal difference is regular, and the common frame change inside
+the twisting disk cancels. Thus multiplying $L$ by the exponential of
+a local potential for the holomorphic tensor $F_2(G)-B$ gives exactly
+the desired local representative, including its zero scheme.
+On overlaps the normalized frames differ by exponentials of affine
+functions, first off theta and then by continuation. These transitions
+are locally constant as elements of the group of exponential affine
+functions in the global additive coordinates, so they trivialize on
+the simply connected cover. This proves the derivative assertion.
+
+\emph{The spectral sheaf and the shift.} Normalize the joint jet
+column by $w_1=1$. On the affine curve take the module spanned over
+$R$ by $w_1,\ldots,w_p$. It is stable under $\mathcal A$ by
+$J_aw=aw$, and the elements are independent over $\C(z)$ by the
+generic eigenbasis. At infinity take the lattice of functions vanishing
+there. Since $w_i\sim\zeta^{i-1}$, the $z^{-1}w_i$ form a basis of
+this lattice over the completed local ring of the base at infinity
+by their distinct orders $1,\ldots,p$. This defines an acyclic
+torsion-free sheaf with precisely the original projectors.
+
+Apply the one-point correction above to $E(P_\infty-Q)$ starting
+from $E$. In the affine meromorphic frame the ratio
+$K_E(P_\infty,P)/K_E(P_\infty,Q)$ is one, since the section with
+a simple pole allowed at infinity is spanned by $w_1=1$.
+Thus the change of diagonal constant term at $P$ is $-K_E(P,Q)$.
+Along this shift the frames at a generic $P$ stay fixed. Integrating
+the variation formula and the Hessian identity gives
+\[
+ \sum_k du_k(P)\,\partial_{u_k}
+ \log\frac{\sigma(u-A(Q))}{\sigma(u)}
+ =-K_E(P,Q)+\int_{P_\infty}^Q B(P,T).
+\]
+The coefficient of $t^s$ in $-K_E(P,Q)$ belongs to $M_1 dz$
+by geometric expansion of the denominator. The integral on the right
+has coefficient with polar part $-\zeta^{s-1}d\zeta$, since $B$
+has diagonal part $d\kappa(P)\,dt/(\kappa(P)-t)^2$ with regular
+remainder near infinity. The left side is regular in $P$. Uniqueness
+in Theorem~\ref{thm:singularrows}(i) proves the shift formula.

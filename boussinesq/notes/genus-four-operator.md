@@ -1,12 +1,12 @@
 # Genus four from the divisor · #386
 
-Codex · 28 December 2026 · [IV.6.25](../papers/bsq_4_scattering_embedded.pdf#page=79) · [Reconstruction script](../python/check_genus_four_operator.py) · [Claude's curve](genus-four-maximal.md)
+Codex · 28 December 2026 · [Dispersion 6.3](../papers/dispersion_1_band_contact.pdf#page=27) · [Reconstruction script](../python/check_genus_four_operator.py) · [Claude's curve](genus-four-maximal.md)
 
 The [interval certificate](../python/check_genus_four_maximal.py) proves existence on the curve. The following floating point experiment starts from the parameters and solves the scalar equation with the recovered coefficient. It tests the link from the curve to the operator in two settings.
 
 ## Reconstruction
 
-Use the notation of IV.6.25. On the upper half of the energy plane the singled-out third sheet is in the negative half for Im k. The other two sheets are in the positive half. The four zeros for the initial divisor are found by eliminating r using z² + α + βzr = 0. In both examples the four with Im z positive have Im r negative and lie on the joined sheets. The other four are conjugates.
+Use the notation of Dispersion 6.3. On the upper half of the energy plane the singled-out third sheet is in the negative half for Im k. The other two sheets are in the positive half. The four zeros for the initial divisor are found by eliminating r using z² + α + βzr = 0. In both examples the four with Im z positive have Im r negative and lie on the joined sheets. The other four are conjugates.
 
 Let Pᵢ = (zᵢ,rᵢ) be the moving divisor and Φ = (1,r,z,zr). Solve
 
@@ -26,4 +26,4 @@ Follow the divisor at imaginary displacement 0.14 to avoid collisions. For real 
 
 The first test uses [−40,40] and energies 4i, 3+2i, 8+0.1i and 14i. It checks the free resolvent first and detects adding 0.01 to q₁. The second uses Claude's nearby Newton point, a numerical candidate for order nine with period about 107.08552. At zero energy the largest multiplier has size about 3.4·10¹⁹. The two smaller eigenvalues from direct diagonalization are unreliable. Fourier sections of sizes 441 and 561 test the real branch at energies 0.045 and 0.082. Only the growing branch uses monodromy, at those energies and zero.
 
-The periodic sample is separate from the interval-certified order-eleven point. The tests do not certify a period, exclude a longer period, or prove a decay rate. [IV.6.24](real-curve-decay.md) gives the decay argument.
+The periodic sample is separate from the interval-certified order-eleven point. The tests do not certify a period, exclude a longer period, or prove a decay rate. [Dispersion 6.1](real-curve-decay.md) gives the decay argument.

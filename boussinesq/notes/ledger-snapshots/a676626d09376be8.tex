@@ -1,0 +1,80 @@
+% bsq_0_green_jacobi_inversion.tex Theorem 11.1 thm:singularrows
+\begin{enumerate}
+\item[(i)] There is a direct sum of complex vector spaces
+\[
+ \mathcal A^\vee dz=M_1 dz\oplus W,\qquad
+ \dim_\C W=g_a,\qquad
+ \dim_\C M/M_1=g_a-\dim_\C S/\mathcal A .
+\]
+Every residue-free polar part at infinity has a unique representative
+in $M_1 dz$. The representative of $d\zeta$, $\zeta^p=z$, is
+$\Pi_{1p}\,dz$. Its expansion as a function of $x$ recovers all
+coefficients of $L_p$ by Corollary~\ref{cor:rowrecovery}.
+\item[(ii)] Denote the cyclic sum on the left of the $N$-point
+formula following Theorem~\ref{thm:sigma} by $F_N(x)$.
+Then
+\[
+ F_2(x)-F_2(x_0)\in\operatorname{Sym}^2 W,\qquad
+ F_N(x)\in\operatorname{Sym}^N W\quad(N\ge3).
+\]
+In each variable it suffices to retain the coefficients of
+$\kappa^{k-1}d\kappa$ at the gaps $k$, where $\kappa=1/\zeta$.
+\end{enumerate}
+
+A rational differential $b\,dz$ is regular at finite points exactly
+when $b\in\mathcal A^\vee$. Indeed the residue of
+$\operatorname{Tr}(ab)dz$ at $z_0$ is the sum of residues upstairs,
+as follows by summing Laurent series in local roots of $z-z_0$.
+Testing also with $(z-z_0)^j a$, $j\ge0$, detects the entire principal
+part of the trace. Conversely global $a\in\mathcal A$ suffice for
+the local tests by the Chinese remainder theorem applied to high powers
+of the maximal ideals over $z_0$. In particular the residue at infinity
+is zero by the residue theorem on the normalization.
+
+For each residue $r$ modulo $p$ choose a monic element $h_r$ of least
+order $n_r\equiv r$. Subtracting leading terms gives an $R$-basis.
+On the $p$ sheets near infinity the leading terms are
+$(\epsilon\zeta)^{n_r}$, $\epsilon^p=1$, after choosing the root
+consistent with the operator orders. Inverting this scaled Fourier
+matrix gives $h_r^\vee\sim\zeta^{-n_r}/p$. Thus
+$z^j h_r^\vee dz$, $j\ge0$, have distinct leading powers
+$pj+p-1-n_r$ of $\zeta$ times $d\zeta$. Those regular at infinity
+correspond exactly to the positive gaps $k=n_r-p(j+1)$, and start
+with $-\kappa^{k-1}d\kappa$. This proves the dimension and the
+triangular coefficient test.
+
+Likewise $\Pi_{1j}dz\sim\zeta^{p-j}d\zeta$. Indeed scale jet
+coordinate $i$ by $\zeta^{1-i}$. In these coordinates the companion
+matrix divided by $\zeta$ tends to the cyclic shift. The matrix of
+the monic commuting operator of order $m$, divided by $\zeta^m$,
+tends to its $m$th power by successive differentiation of the scalar
+equation, since differentiating coefficients contributes only lower
+orders. The limiting spectrum is simple, with Fourier eigenvectors.
+Undoing the scaling gives the assertion and
+$\Pi_{ij}=O(\zeta^{i-j})$. The first row times powers of $z$ therefore
+has each nonnegative leading power exactly once. Successive subtraction
+proves the splitting, and Theorem~\ref{thm:projectorlattice}(i)
+gives the last dimension. The same scaling gives $r=\psi_x/\psi
+\sim\zeta$, so the formal recursion of Proposition~\ref{prop:higher}(ii)
+and the triangular weight calculation of Corollary~\ref{cor:rowrecovery}
+apply without finite smoothness.
+
+For (ii) expand each projector in the trace-dual basis of
+Proposition~\ref{prop:tracegreen}. Each coefficient now has the same
+cycle formula with $\Pi(P_i)$ replaced by $J_{h_{r_i}}(z_i)$.
+For $N\ge3$ each possible diagonal pole is simple. Pair the cycles
+in which the two indices are adjacent by swapping them. At equality
+their matrices commute, and the two residues cancel. Hence these
+coefficients are polynomials. For $N=2$ the numerator is
+$\tr(J_a(z)J_b(w))$. Its $x$-derivative is
+\[
+ \tr\bigl((U(z)-U(w))[J_a(z),J_b(w)]\bigr),
+\]
+divisible by $(z-w)^2$ since both factors vanish on the diagonal.
+The difference between two positions thus again has polynomial
+coefficients. This proves finite regularity in each variable even
+over singular fibers. At infinity with the other variables generic,
+the two incident denominators give $O(\zeta^{-2p})$, the projector
+$O(\zeta^{p-1})$ and $dz=p\zeta^{p-1}d\zeta$. Thus each variable
+is regular there too. Expanding in the distinct leading powers above
+leaves only basis terms from $W$ in each slot. Symmetry finishes the proof.

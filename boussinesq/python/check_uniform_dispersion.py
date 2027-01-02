@@ -1,4 +1,4 @@
-"""IV.6.8. Test the central Floquet projection and the phase derivative.
+"""Dispersion 3.2. Test the central Floquet projection and the phase derivative.
 
 Use D=-i d/dx and the modified final jet. Compare the derivative of the
 multiplier with the integrated density and remove the phase over 10^4

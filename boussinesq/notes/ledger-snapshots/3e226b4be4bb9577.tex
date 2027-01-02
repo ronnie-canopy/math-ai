@@ -1,0 +1,74 @@
+% bsq_5_recovery_nonuniqueness.tex Theorem 2.7 thm:realloop
+On the curve of the example after Proposition~\ref{prop:slopes}, there is a
+closed loop in the interior of $\mathcal P$ on which all eight zeros remain
+simple and nonreal. Continuation around it exchanges four pairs of the sixteen
+admissible divisors and fixes the other eight. Each exchanged pair consists
+of noncomplementary divisors.
+
+Consequently, for every continuous real-valued function of the numerator and
+the selected divisor, at some point of the loop two distinct coefficient pairs
+unrelated by reflection have the same $\xi(\cdot,x_0)$ and the same value of
+the function. This includes every continuous real-valued function of finitely
+many coefficient derivatives and values at fixed sites.
+
+We look for a numerator at which two zeros in the upper half plane collide while the others stay apart. Around such a point the two zeros behave like the two square roots of a complex number that goes
+around zero, and a small loop exchanges them. The two values of a continuous real observation are then also exchanged, so they agree somewhere on the loop.
+
+\emph{A collision of two zeros.} Put $C=1920996/625$ and vary the real parameters $a,t$ in
+\[
+ n_{a,t}=\lambda\eta+a\lambda^2+t\lambda-C,\qquad
+ P(\lambda,a,t)=\lambda^3\mathcal F_Q(\lambda,C/\lambda-a\lambda-t).
+\]
+The leading coefficient is one and the constant term $C^3$ never vanishes.
+The substitution identifies zeros with their multiplicities since $\lambda\ne0$.
+At $t=0$ put $P(\lambda,a,0)=Q_a(\lambda^2)$. With
+$L=44g_2$, $M=3136g_2g_3$, $N=208g_3$, $T=3136g_2^3+12544g_3^2$ we have
+\[
+ Q_a(s)=(C-as)^3-(Ls+M)s(C-as)+s^4+Ns^3+Ts^2 .
+\]
+The following counts are over the rationals, using the $g_2,g_3$ of the
+example. At $a=4$ the quartic has two negative roots and no positive root.
+At $a=201/50$ it has no real roots. The polynomial
+$d(a)=\operatorname{disc}_s Q_a$ has opposite nonzero signs at the endpoints
+and exactly one root $a_*$ between them, with $\gcd(d,d')$ having none there.
+These small root counts are verified by exact computation.
+
+Thus $Q_{a_*}$ has just one double root and two simple roots. Indeed a higher
+multiplicity or two double roots would give nullity at least two in the
+Sylvester matrix of the quartic and its derivative, forcing $d'(a_*)=0$.
+The two negative roots coalesce, since no root can pass through zero.
+In particular $P$ has a double zero $\lambda_*$ on the positive imaginary
+axis and another at $\bar\lambda_*$, with its four remaining zeros simple
+and nonreal. Along the segment from $(4,0)$ to $(a_*,0)$ there are no real
+zeros. Positivity of the differential therefore persists from the example,
+including at real branch points. Strict positivity and the fixed principal
+part at infinity put a neighborhood of $(a_*,0)$ in $\mathcal P$.
+
+\emph{The square root.} Near $\lambda_*$ factor $P$ as a unit times
+\[
+                  (\lambda-h(a,t))^2-w(a,t)
+\]
+with analytic coefficients, by separating the two local roots from the
+others and completing the square. The two-root factor is analytic even at
+collision, since its power sums are contour integrals of
+$\lambda^j P_\lambda/P$ divided by $2\pi i$. At the center $w=0$ and
+$w_a\ne0$. Indeed, on $t=0$ the discriminant of $P$ is a nonzero constant
+times $d(a)^2$ by pairing the square roots of the four roots of $Q_a$
+and using $Q_a(0)=C^3$. The two conjugate quadratic factors contribute
+a nonvanishing factor times $|w(a,0)|^2$ to this discriminant.
+Now $P_a=\lambda P_t$, so at the double root $w_a=\lambda_* w_t$.
+As $\lambda_*$ is nonreal, $w$ is a local real coordinate with values in
+$\C$. Lift a small circle about zero by this coordinate. The square root of
+$w$ changes sign, exchanging the two upper roots. Conjugation exchanges their
+mates, and the other four return individually.
+
+\emph{The exchange.} A real choice takes one point from each conjugate pair. The first two choices
+are interchanged, so precisely the eight choices with unlike signs there move.
+The last two signs are unchanged, excluding complementation. Follow any two
+exchanged choices around the loop. The difference of the two scalar observations
+ends at the negative of its starting value, so it vanishes somewhere. The
+claims about the coefficients follow from Proposition~\ref{prop:divisor}.
+Indeed at a fixed site the representative is obtained by translation on the
+Jacobian and local Abel inversion at a nonspecial divisor. The coefficient
+formulas and their spatial derivatives are regular there. Thus these observations
+are continuous, even if the divisor at the other site has multiple points.

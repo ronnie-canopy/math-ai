@@ -1,0 +1,15 @@
+% bsq_2_floquet_three_point.tex Theorem 5.7 thm:orbitsmooth
+Let $q_1,q_0\in L^2(\R/\mathbb Z)$ be complex valued. There are an absolute constant $c_0>0$ and an $n_0$ such that for $|n|\ge n_0$ and every $x$ exactly one three-point eigenvalue $\mu_n(x)$ at $x$ satisfies $|\mu_n(x)-\mu^0_n|\le c_0n^2$. Let
+\[
+ \operatorname{osc}_n=\sup_{x,y}|\mu_n(x)-\mu_n(y)| .
+\]
+\begin{enumerate}
+\item[(i)] For every subexponential weight $w$
+\[
+ \sum_{|n|\ge n_0}\frac{w_n^2\operatorname{osc}_n^2}{n^2}<\infty\quad\text{if and only if}\quad\sum_{k\ne0}w_k^2\Bigl(|\hat q_1(k)|^2+\frac{|\hat q_0(k)|^2}{k^2}\Bigr)<\infty .
+\]
+\item[(ii)] $\operatorname{osc}_n=O(e^{-\varepsilon|n|})$ for some $\varepsilon>0$ if and only if $q_1$ and $q_0$ are real analytic, that is, have analytic extensions to a strip about $\R$.
+\item[(iii)] If $q_1$ and $p=-iq_0$ are real, the indices $n\ge n_0$ suffice in (i) and (ii).
+\item[(iv)] If $q_1$ and $q_0$ are real, then for $|n|\ge n_0$ the disk $|\lambda-\mu^0_n|\le c_0n^2$ contains two zeros $\varepsilon_n^\pm$ of $\mathcal E_{\mathbf M}$, counted with multiplicity, both on the imaginary axis, and
+$C^{-1}|\varepsilon_n^+-\varepsilon_n^-|\le\operatorname{osc}_n\le C|\varepsilon_n^+-\varepsilon_n^-|$ with an absolute constant $C$. So $|\varepsilon_n^+-\varepsilon_n^-|$ can replace $\operatorname{osc}_n$ in (i) and (ii).
+\end{enumerate}

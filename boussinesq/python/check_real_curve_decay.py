@@ -74,7 +74,7 @@ def equal_velocities():
 
 
 def real_divisor():
-    # IV.6.10 with gamma=0 and Weierstrass roots 1,0,-1. At E=0 the
+    # Dispersion 4.1 with gamma=0 and Weierstrass roots 1,0,-1. At E=0 the
     # three half-period solutions have squared amplitudes proportional
     # to |y-W(x)|. At x=0 the pole y=-1 is real. Its cleared solution
     # sn(sqrt(2)x,1/2) has initial derivative sqrt(2) and flux -2.

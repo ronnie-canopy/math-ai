@@ -1,0 +1,164 @@
+% bsq_12_cells_zero_energy.tex Theorem 3.1 thm:cell
+Fix $m\ge1$ linearly independent pairs $(Q_j,P_j)\in C_c^\infty((0,1),\R^2)$.
+In each unit cell with local coordinate $s$ take
+\[
+        (q_1,p)(s)=\sum_{j=1}^m\alpha_j(Q_j,P_j)(s).
+\]
+Translate the grid by an independent uniform phase in $[0,1)$. The cell vectors are
+independent with common compactly supported law $\rho$ on $\R^m$. Suppose that for
+some probability measures $\eta$ on $\R^m$ and $\mu_j$ on $\R$,
+\[
+ \rho\ge c\eta,\qquad \eta\le C\bigotimes_{j=1}^m\mu_j,\qquad
+ \mu_j(I)\le C |I|^\theta\quad\text{for every interval }I,
+ \qquad c>0,\quad 1/2<\theta\le1 .
+\]
+Then almost surely the spectrum is purely absolutely continuous of multiplicity one
+on $\R$. The diagonal measure $\nu_\omega$ is almost surely absolutely continuous,
+and thus so is $\nu$. Off a fixed discrete set the sample density $d\nu_\omega/dE$
+belongs almost surely to $L^l_{\rm loc}$ for every $1<l<2\theta$.
+
+\emph{A regular block.} Use jets $(u,u',u''+q_1u/2)$ and
+write $A=e_{12}+e_{23}$, $X=A^T$, $Y=i e_{31}$, with $e_{jk}$ the matrix units.
+The coefficient matrix is $A-zY-q_1X/2-pY$ and the form is
+$B_0(v,u)=u^*(e_{13}+e_{31}-e_{22})v$. At real energy $E$ the cell transfer $F(E,\alpha)$
+preserves $B_0$ and has determinant one. The group is a copy of $SU(1,2)$, of real dimension eight.
+All transfers depend real analytically on energy and parameters by the iterated integral series.
+We first allow arbitrary real parameter values, including values outside the support of the law.
+
+Fix $E$. For a product $W$ of cells with separate variables, at given parameter values,
+let $L(W)$ be the real span of the columns $W^{-1}\partial_j W$. Let $S_n$ be the span of
+all $L(W)$ over products of length at most $n$ \emph{and over all real parameter values},
+and $S_\infty=\bigcup_n S_n$. Since
+\[
+          L(WG)=L(G)+G^{-1}L(W)G ,
+\]
+$S_\infty$ is invariant under conjugation by $G^{-1}$ for every product $G$ at any parameter
+values, and hence by $G$, by finite dimensionality. For a product $G(t)$ whose parameters
+vary along a curve, $S_\infty$ is therefore invariant under conjugation by $G(0)^{-1}G(t)$,
+and differentiating at $t=0$ gives $[G(0)^{-1}G'(0),S_\infty]\subset S_\infty$. These
+elements span $S_\infty$, so $S_\infty$ is a Lie algebra. The span over all parameter values
+is essential. When $m=1$, at zero amplitude the directions are conjugates of
+one matrix by powers of the free transfer. At small nonzero energy their span has
+dimension at most seven, since conjugation fixes both diagonal directions in the
+eigenbasis below and the orbit contributes only one diagonal component.
+
+For all sufficiently small $E>0$ this algebra has dimension eight. To see this,
+put $T=F(E,0)=\exp(A-EY)$ and use the eigenbasis $(1,\lambda_j,\lambda_j^2)^T$
+of $A-EY$, where the three roots of $\lambda^3=-iE$ are in cyclic order.
+In this basis the $j,k$ entry of $T^{-1}\partial_{\alpha_1}F(E,0)$ is
+\[
+ -\frac{(\lambda_j+\lambda_k)\widehat Q_1(d)/2+i\widehat P_1(d)}{3\lambda_j^2},
+ \qquad d=\lambda_k-\lambda_j,\qquad
+ \widehat g(d)=\int_0^1 e^{ds}g(s)\,ds .
+\]
+Indeed the dual rows are $(\lambda_j^2,\lambda_j,1)/(3\lambda_j^2)$ and the variation
+integrates the conjugates of $-Q_1 X/2-P_1 Y$ by $\exp(-s(A-EY))$.
+For $j\ne k$, $(\lambda_j+\lambda_k)/d$ equals $i/\sqrt3$ on one directed
+three-cycle and $-i/\sqrt3$ on its reverse. The entire functions
+$\widehat P_1(d)\pm d\widehat Q_1(d)/(2\sqrt3)$ cannot both vanish identically,
+by uniqueness of the Fourier transform. One therefore has no zeros in a punctured
+disk about zero. All three entries of the corresponding cycle are nonzero for small $E>0$.
+
+The six differences are distinct and nonzero, so for such $E$ their exponentials
+are distinct and different from one. They are the off-diagonal eigenvalues of
+$M\mapsto T^{-1}MT$. Polynomial interpolation in this map isolates the three
+matrix units of the cycle in the complex span of $S_\infty$. Their brackets
+give the reverse units, then all traceless diagonals. This proves the dimension claim.
+
+Fix such an $E_*$ and work at this energy. If $S_{n+1}=S_n$, the product formula
+gives invariance under conjugation by every inverse cell transfer, hence $S_n=S_\infty$.
+Thus $\dim S_n\ge\min(n,8)$. Starting with the empty product $G$, whenever
+$\dim L(G)=r<8$, some $W$ of length at most $r+1$, at suitable parameter values, gives $\dim L(WG)>r$,
+since $\dim G^{-1}S_{r+1}G>r$. We obtain a block of $N\le36$ cells of full rank.
+Write $M(E,a)$ for its transfer, $a\in\R^{mN}$ for the block parameters and
+$D(E,a)$ for a fixed eight-rowed minor of the columns $M^{-1}\partial_j M$
+in a real Lie algebra basis with $D(E_*,a_*)\ne0$ at the chosen values.
+
+\emph{A conditional estimate.} Fix the grid and the coefficients outside one such block.
+Put $\sigma=\eta^{\otimes N}$. On a compact product $I\times K$ of an energy interval
+and a parameter box on which $D\ne0$, we claim, for $1<l<2\theta$ and every bounded
+spatial interval $J$, that
+\[
+ \sup_{x\in J,\ E\in I,\ 0<\delta<\delta_0}
+ \int_K |G_H(x,x,E+i\delta)|^l\,d\sigma(a)<\infty .
+\]
+Use linear coordinates in which $B_0$ has matrix $\operatorname{diag}(1,-1,-1)$.
+The left Weyl jet at the left endpoint for $z=E+i\delta$ and the right Weyl jet
+at the right endpoint for $\bar z$ are independent of $a$. They have positive form
+and can be written $(1,w),(1,u)$ with $|w|,|u|<1$ as in Theorem~III.\ref{III-thm:kotani}.
+Write $M(z,a)(1,w)=c(1,\zeta)$. The form increases along this forward transfer by
+the Lagrange identity, so $|\zeta|\le1$ also for $|w|\le1$ and $\delta\ge0$.
+The transfer and its inverse are uniformly bounded on the compact parameter ranges,
+so $|c|$ is bounded below. The mixed pairing is constant along the line.
+Transporting both jets to $x$ and using Lemma~I.\ref{I-lem:weyl}(iii) therefore gives
+\[
+              |G_H(x,x,z)|\le C_J |1-u^*\zeta|^{-1}.
+\]
+Here the numerator is bounded by finite-interval transfer estimates, also inside the varied block.
+
+We show that the $\sigma$-measure in $K$ where $|1-u^*\zeta|\le t$ is at most $Ct^{2\theta}$ for $0<t<1/2$,
+uniformly for $u,w$ in the closed ball. At a zero for $\delta=0$ we have $u=\zeta$ on the
+unit sphere and $|w|=1$. The differential of $a\mapsto\zeta$ spans the tangent space
+of that sphere, by $D\ne0$ and transitivity. Indeed even the subgroup
+$\operatorname{diag}(1,U)$, $U\in SU(2)$, acts transitively and freely on the unit sphere in $\C^2$.
+In coordinates near such a zero put $\xi=u/|u|$ and choose a smooth unit vector $e$ orthogonal
+to $\xi$. The three functions
+\[
+             \operatorname{Im}(\xi^*\zeta),\quad
+             \operatorname{Re}(e^*\zeta),\quad \operatorname{Im}(e^*\zeta)
+\]
+have an invertible minor in three of the parameters. Order the three so the first
+derivative of the first function in these variables is nonzero. On smaller product
+charts this derivative stays bounded away from zero, and for fixed remaining
+parameters the triple has a uniformly Lipschitz inverse on its image, also for
+small $\delta\ge0$. Indeed on a convex box the derivative can be kept arbitrarily
+close to its invertible value at the center.
+
+On the sublevel set $|u|\ge1-t$, $|\operatorname{Im}(\xi^*\zeta)|\le2t$,
+and $|e^*\zeta|\le\sqrt{2t}$ since $\operatorname{Re}(\xi^*\zeta)\ge1-t$.
+Thus for fixed remaining parameters the three selected coordinates have joint
+diameter at most $C\sqrt t$. Once the second and third are fixed, the first
+ranges over a set of diameter at most $Ct$ by the derivative bound. Integrate
+in this order against the dominating product measure. The bound is
+$C t^\theta(\sqrt t)^{2\theta}=Ct^{2\theta}$. Finitely many charts suffice by compactness
+of the zero set with $E,a,w,u$ all included. Off their union the denominator stays
+bounded away from zero for sufficiently small $\delta$. Summing over dyadic $t$ proves the claim.
+
+\emph{From the estimate to the spectrum.} For a bounded $J$, the integral over $J$ of
+$\operatorname{Im}G_H(x,x,E+i\delta)$ is the Poisson integral, times $\pi$, of the local
+trace measure $\sum_j\mu_{\mathbf1_J e_j}$ for an orthonormal basis $(e_j)$, as in Step 4 of
+Theorem~III.\ref{III-thm:kotani}. By H\"older and the claim its $L^l(I)$ norm to the power $l$ is
+bounded after integration over $K$. Fatou along $\delta=1/n$ gives a subsequence of bounded
+norm for almost every $a\in K$ with respect to $\sigma$. Weak compactness in $L^l(I)$ and Poisson convergence
+against compactly supported continuous tests give an $L^l$ density in the interior of $I$.
+Take $J=[-m,m]$ for all positive integers $m$. The vectors $\mathbf1_J e_j$ together span
+a dense subspace, so the spectral projections there are absolutely continuous.
+The same proof without the spatial integral applies to the diagonal measure at zero.
+Take a countable cover by interiors of regular products and a sequence $l\uparrow 2\theta$.
+For $\sigma$-almost every $a$ both conclusions hold on the open set $\{E:D(E,a)\ne0\}$.
+
+\emph{Removing exceptional energies.} Write $\rho=c\eta+(1-c)\rho_0$ and use
+independent labels for this mixture. Partition the cells to the right of the origin
+into disjoint blocks of length $N$. Each has probability $c^N$ of using $\eta$
+throughout. Almost surely there are at least two such blocks. Conditional on the
+labels select the first two. For each, condition on all other blocks and apply
+the preceding conclusion, then use Fubini.
+
+A nontrivial real analytic function of $a$ has a $\sigma$-null zero set. Indeed the
+dominating factors have no atoms. Fix one coordinate at a value giving a nontrivial
+slice in the others. Outside the null zero set of this slice, by induction, the
+one-variable function has only countably many zeros. Fubini gives the assertion.
+Consequently the first block almost surely has $D(E_*,a)\ne0$ and thus a discrete
+exceptional set. Conditional on its parameters, at each of these countably many
+energies outside the fixed discrete set $S=\{E:D(E,a_*)=0\}$, the second block
+is regular almost surely. Hence singular spectrum can remain only on $S$ and
+the asserted local integrability holds on its complement.
+
+The suspension of the independent shift with constant roof one is ergodic: an invariant event
+is independent of the phase modulo null sets by translation within cells and is shift invariant
+on the sequence. All coefficient derivatives are uniformly bounded. Proposition~III.\ref{III-prop:ip}(ii)
+excludes eigenvalues on $S$ almost surely. The diagonal measure also has no atoms there:
+its average $\nu$ has no atoms by Proposition~III.\ref{III-prop:thouless}. This proves the assertion about $\nu_\omega$.
+Finally the coefficients are nondeterministic, since fixing the phase and all cells meeting
+the past leaves an independent future cell whose parameters are recovered from the profiles by linear independence.
+Theorem~III.\ref{III-thm:kotani}(iv) and Corollary~III.\ref{III-cor:mult3} give multiplicity one.

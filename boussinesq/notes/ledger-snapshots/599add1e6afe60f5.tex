@@ -1,0 +1,85 @@
+% bsq_11_prescribed_multiplicity.tex Theorem 4.1 thm:infiniteintervals
+For any compact $K\subset\R$ there is a real pair $(q_1,p)$, smooth and bounded with all derivatives, for which
+the absolutely continuous multiplicity of $H$ is $1+2\mathbf1_K$ almost everywhere.
+The singular part of every spectral measure is carried by the points $t\in K$ at which
+\[
+ \lim_{h\downarrow0}\frac{|K\cap(t-h,t+h)|}{2h}=0 .
+\]
+In particular the spectrum is purely absolutely continuous if $K$ has positive upper density at every point of $K$.
+
+For any two compact sets $K_1,K_2\subset\R$ there is a pair with the same smoothness and bounds and absolutely continuous multiplicity
+$1+\mathbf1_{K_1}+\mathbf1_{K_2}$ almost everywhere.
+
+For $K=\varnothing$ take the free operator. Otherwise let $J^{(N)}$ be the open $\delta_N$-neighborhood of $K$ with $\delta_N\downarrow0$.
+Each is a finite union of bounded intervals, and we avoid half the lengths of the bounded complementary intervals of $K$ so that their closures are disjoint.
+Use any of the curves $\mathcal K_N$ constructed in Theorem~\ref{thm:intervals} for $J^{(N)}$, with any admissible choice of zigzags.
+
+\emph{A bound independent of the genus.} Let $\theta$ be a real differential nonnegative on the oriented real locus, holomorphic except at infinity, where
+$\theta=-(1+O(\kappa^{-2}))\,d\kappa$. Put $\omega=\theta/d\lambda$ and write $\omega_j$ for its values on the three upper sheets labeled as in Theorem~\ref{thm:intervals}.
+Their sum is zero, since the trace is entire (the simple poles in square root coordinates cancel) and vanishes at infinity. Put
+\[
+ F_2=\omega_1-\omega_2,\qquad F_3=\omega_1-\omega_3 .
+\]
+Both have nonnegative real part. Indeed on the bands $\omega_1\ge0$ and $\omega_2,\omega_3\le0$ by orientation.
+In a gap one of the latter two is conjugate to $\omega_1$ and the other is real and nonpositive. This gives the boundary inequalities.
+They extend to $\C_+$ by the Poisson formula, since the only finite singularities are inverse square roots and the functions decay at infinity.
+
+Set $M=\max(1,|F_2(i)|,|F_3(i)|)$. The half-plane Schwarz lemma gives
+$|F_j(z)|\le M(1+r)/(1-r)$ with $r=|(z-i)/(z+i)|$.
+Since $3\omega_1=F_2+F_3$, all three branches divided by $M$ are locally bounded by $C/|\operatorname{Im}z|$ on bounded energy sets off the axis, using conjugation below.
+On disks free of branch values they are uniformly bounded on smaller disks even across the axis, by the submean inequality for $|\omega/M|^{1/2}$.
+In particular this holds on a fixed large circle enclosing $\overline{J^{(1)}}$. The maximum principle bounds $\kappa^2\omega/M$ throughout the exterior in the common coordinate $\kappa^3=\lambda$.
+
+If $M\to\infty$ along a sequence, pass to locally uniform limits of $F_j/M$ in $\C_+$ and of $\kappa^2\omega/M$ near infinity.
+Since $\omega=-\frac13\kappa^{-2}(1+O(\kappa^{-2}))$, the constant and linear coefficients in $1/\kappa$ of the latter limit vanish.
+Thus both limiting differences are $O(T^{-4/3})$ at $iT$ as $T\to\infty$.
+A nonnegative harmonic function on $\C_+$ is at least its value at $i$ divided by $T$ at $iT$, $T\ge1$.
+So both limits have zero real part and by decay are zero, contradicting the normalization at $i$. This proves the uniform bound.
+
+\emph{The coefficients.} For each $N$ take a pair from Theorem~\ref{thm:intervals} and put $\theta_N(x)=\psi\psi^\tau\theta_*$. This differential satisfies the hypotheses above by \eqref{eq:thetacoef} and positivity. The coefficients of $\theta_N(x)$ at $P_\infty$ are bounded, so by \eqref{eq:thetacoef} $|q_1|,|p|\le C$ for all $N$ and $x$. Let $u$ be a nonzero solution of $L_3u=-i\lambda u$ and $v$ one of the
+equation for $\psi^\tau$, with $\lambda$ in a compact set, and let $\hat u$ be the vector $(u,u_x,u_{xx}+\frac12q_1u)$, similarly $\hat v$. Then
+$\max_{[x,x+1]}|uv|\ge c\,|\hat u(x)|\,|\hat v(x)|$ with $c>0$ independent of $x$ and $N$. Indeed, normalize both initial jets to length one and translate to $x=0$. The first-order systems for these jets have uniformly bounded coefficients involving only $q_1,p$ and $\lambda$.
+Along a subsequence the coefficients converge weak star and the jets uniformly, so the limits solve the limiting systems.
+Neither limiting first component can vanish on an interval, since the other two components would then vanish there as well. Thus the product cannot tend uniformly to zero. So on a circle $|\kappa|=\rho$ all products of components of these vectors for $\psi$ and $\psi^\tau$, times $\theta_*/d\lambda$, are bounded, uniformly in $x$ and $N$. The $x$-derivative of $\psi\psi^\tau$ is a sum of such products. By Cauchy's formula $q_{1,x}$ and $p_x$
+are bounded. Differentiating the systems, we obtain by induction uniform bounds for all derivatives.
+
+\emph{Passage of the Weyl lines to the limit.}
+A subsequence converges locally with all derivatives to a real pair bounded with all derivatives.
+At $x=0$ use ordinary jets $(f,f^{\prime},f^{\prime\prime})^T$, with $v_N,u_N$ spanning the lines for $N_-(z),N_+(\bar z)$, respectively. Set
+\[
+ A_N(z)=\frac{v_Nu_N^*}{B(v_N,u_N)} .
+\]
+On sheet $1$ this is the product of the column of jets of $\psi(P)$ and the row of conjugate jets of $\psi(\tau P)$, times $\theta_*/d\lambda$.
+Indeed the two lines are the indicated ones by Proposition~II.\ref{II-prop:sheets}(i) and orthogonality for the formally symmetric $Q$ at simple joint spectrum.
+Moreover $B(\psi(P),\psi(\tau P))\,\theta_*/d\lambda$ is identically one.
+The zero divisor of $\theta_*$ cancels the possible poles of the jets. At a finite ramification point the pairing vanishes by continuity from the exchanged, isotropic sheets of Proposition~II.\ref{II-prop:res}(i).
+At infinity the pairing is asymptotic to $-3\kappa^2$. This proves the identity by compactness.
+
+The product estimate for the jets therefore bounds $A_N$ locally uniformly in $\C_+$ and across each compact subinterval of $\R\setminus K$ for large $N$.
+Indeed each such interval has a fixed neighborhood free of branch values eventually, and the change from modified to ordinary jets is uniformly bounded.
+The limit in $\C_+$ is the corresponding matrix $A$ for $H$. To see this, normalize the initial jets to length one.
+The half-line $L^2$ norms are uniformly bounded for fixed $z$ by the flux identity, so every limiting line is the corresponding Weyl line by local convergence and Fatou's lemma.
+The limiting denominator is nonzero by positivity of the two lines as in Section~\ref{sec:setting}. Thus $A$ continues across these intervals by normal families.
+
+On $\R\setminus K$ the continued matrix still has rank one since its minors of order two vanish and $\operatorname{tr}(\mathbf B A)=1$.
+Its column space and that of $A^*$ give the two limiting lines. Both are isotropic, as they were for all sufficiently large $N$ by Proposition~II.\ref{II-prop:res}(i).
+
+On $K$ pass to the modified jets and ball coordinates of Section~\ref{sec:setting}, with the same diagonalizing basis for every $N$.
+The coordinates of $[v_N]$ and $[u_N]$ are bounded analytic and antianalytic functions, respectively, on $\C_+$.
+Their boundary values agree almost everywhere on $K\subset J^{(N)}$ by reality of sheet $1$ there.
+The boundary coordinates converge weak star in $L^\infty(\R)$ to those for $H$, since their Poisson integrals converge pointwise and determine any weak star limit.
+Testing against $L^1$ functions supported on $K$ gives $[v]=[u]$ almost everywhere on $K$.
+The multiplicity test of Section~\ref{sec:setting} now gives three on $K$ and one
+on its complement, up to null sets.
+
+\emph{Singular spectrum.} By Lemma~I.\ref{I-lem:weyl}(iii),
+$G_H(x,x,z)=i e_1^T\Phi(x,z)A(z)\Phi(x,\bar z)^*e_1$,
+where $\Phi$ transfers jets from zero. Thus the upper diagonal Green function continues across the open gaps and has purely imaginary boundary values almost everywhere on $K$ by equality of the lines.
+By Poltoratski and Remling \cite[Theorem~1.1(a)]{PR}, the singular part of its representing measure is carried by points of density zero of $K$.
+It gives no mass to the open gaps by continuation. This suffices for the operator, since the spectral measure of $(H-i)^{-1}\delta_x$ is the diagonal measure divided by $1+t^2$, by the resolvent identity.
+These vectors for rational $x$ are total, since a vector orthogonal to them has continuous resolvent image vanishing at all rational points.
+
+\emph{Two sets.} Take the pair for $K_1$ on $x\le-1$ and the pair for $K_2$ on $x\ge1$, interpolating with a smooth cutoff.
+The left and right lines at zero are transported from the unchanged half-lines. At real energy this transport preserves the form between the respective jet spaces.
+Thus almost everywhere the left line is positive exactly on $K_1$ and the right line exactly on $K_2$.
+Theorem~I.\ref{I-thm:acmult}(iii) gives the second formula.

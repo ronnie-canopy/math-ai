@@ -1,6 +1,6 @@
 # Contact versus period and coefficient size · #371 · 28 December 2026
 
-[IV.6.9](../papers/bsq_4_scattering_embedded.pdf#page=58) · [Check](../python/check_contact_size.py) · [Reviews](claude-371.md)
+[Dispersion 3.3](../papers/dispersion_1_band_contact.pdf#page=13) · [Check](../python/check_contact_size.py) · [Reviews](claude-371.md)
 
 For order three, a pair of period $l$ satisfies
 \[
@@ -10,4 +10,4 @@ The coefficient can have either sign. One may subtract a constant from $p_b$. No
 
 At high energy the scaled central line is close to the free line. In the bounded region the jet controls the slope. Substituting a tangent into the monodromy determinant turns contact into the multiplicity of one zero of an entire function. A complex momentum separates the target multiplier from all transfer eigenvalues, giving the count by Schwarz's lemma. Small normalized periods have $M\le n$.
 
-[IV.6.8](uniform-dispersion.md) gives the complementary period-independent result under a sign and size condition. Whether trigonometric degree alone controls $M$ when both amplitude and period vary remains open.
+[Dispersion 3.2](uniform-dispersion.md) gives the complementary period-independent result under a sign and size condition. Whether trigonometric degree alone controls $M$ when both amplitude and period vary remains open.

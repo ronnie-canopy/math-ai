@@ -1,0 +1,84 @@
+% bsq_1_weyl_trace.tex Theorem 5.4 thm:velform
+Under the hypotheses of Theorem~\ref{thm:acmult}, suppose
+\[
+ m_*=\inf\sigma(-3\partial^2-q_1)\ge0 .
+\]
+Then $H$ has purely absolutely continuous spectrum $\R$ of multiplicity one.
+Except for translates of the free operator, the upper Green kernel extends
+continuously to the real axis, locally uniformly in $x,x'$, and $D_x(E)>0$
+for every $x,E$. If $m_*>0$ the extension is holomorphic across $\R$.
+In all cases, for $h>0$,
+\[
+ |G_H(x,x,E+ih)|\le2.21\,h^{-2/3},\qquad
+ \int_{E-h}^{E+h}D_x(t)\,dt\le3.5\,h^{1/3}.
+\]
+
+\emph{Idea.} This is the proof of Theorem~\ref{thm:nonpositive} relative to a positive solution $w$ of $-3w''-q_1w=m_*w$. Subtracting the logarithmic derivative of $w$ turns the convexity identity into a sum
+of squares whatever the sign of $q_1$, and the monotone quantity is $|u|^2/w^3$ in place of $|u|^2$.
+
+\emph{The positive solution.} Take $w>0$ with $-3w''-q_1w=m_*w$. Indeed the first Dirichlet
+eigenvalues on $(-n,n)$ decrease to $m_*$ by the variational principle.
+Normalize the positive eigenfunctions to one at zero. Their initial slopes
+are bounded, since otherwise division by the absolute slope would give
+a nonnegative limiting solution with a simple zero. A subsequential limit
+is strictly positive by uniqueness. The same slope argument at translates
+of zero gives bounded $a=w'/w$ (the translated $q_1$ are locally
+precompact by the derivative bound).
+
+\emph{The identity.} Write $Y=|u|^2$, $Du=u'-au$ and $F=Y'-3aY$. By \eqref{eq:convexjet}
+and $3(a'+a^2)=-q_1-m_*$,
+\begin{equation}\label{eq:velsquare}
+ F'=B(u,u)+3|Du|^2+m_*Y,\qquad
+ Y'=6\operatorname{Re}(\bar u Du)-2F .
+\end{equation}
+On $N_-(z)$ and $N_+(\bar z)$, $\operatorname{Im}z>0$, the form $B$ is
+positive and $F$ vanishes at the respective infinite end. Thus $F_L>0$
+and $F_R<0$. In particular $Y/w^3$ is increasing on the left solution
+and decreasing on the right.
+
+\emph{Limits at real energies.} At a real energy take any subsequential limit of either line as in
+Theorem~\ref{thm:nonpositive}. Measure distance $t$ from zero toward
+the chosen end, reversing the signs of $a,D,F$ on the left so that
+\eqref{eq:velsquare} holds in $t$. Now $F\le0$ and $B$ is a nonnegative
+constant. Integration gives $B=0$ and $Du\in L^2(0,\infty)$.
+Two distinct limiting lines at the same end would span a solution with
+$B>0$ by signature, still with $Du\in L^2$. For this solution $F(t)\ge ct$
+eventually for some $c>0$, whereas
+\[
+ (Y/t)'=9|Du|^2-|3Du-u/t|^2-2F/t .
+\]
+Integration would make $Y/t$ negative. This proves uniqueness, hence
+continuity of the limiting lines.
+
+\emph{The spectrum.} Return to the $x$ coordinate. Monotonicity of $Y/w^3$ prevents either
+solution from vanishing. Normalize both to one at $x$ and denote their
+slopes there by $r_L,r_R$. Then
+$2\operatorname{Re}(r_L-r_R)=F_L-F_R\ge0$.
+Equality forces $F=0$ on each respective half-line, hence $Du=0$
+there by \eqref{eq:velsquare}. But then $F=-aY$, so $a=0$, $m_*=0$,
+$q_1=0$ and $p=-E$. Outside this free case the slopes therefore have
+strictly separated real parts. The pairing $b$ has
+$2\operatorname{Re}b=|r_L-r_R|^2>0$.
+The kernel formula, Stieltjes inversion and rank argument of
+Theorem~\ref{thm:nonpositive} give the spectral conclusions.
+
+\emph{Continuation.} If $m_*>0$, on the left limiting line
+$F(x)\ge m_*\int_{x-1}^xY\ge c|y(x)|^2$ in the modified jet $y$.
+The last bound follows by compactness as in Theorem~\ref{thm:onesided}:
+a limiting unit jet cannot have first component identically zero on a
+unit interval. Since $F\le C|y|^2$, the same integral estimate gives
+$F(x)-F(x-1)\ge c'F(x)$. Thus the jets decay exponentially backward
+relative to their size at $x$. The right line has the reversed estimate.
+Also $|F|\le C|u|\,|y|$, so the normalized jets are uniformly bounded
+and their real slopes uniformly separated. The splitting and shifted
+kernel construction of Theorem~\ref{thm:onesided} now applies.
+
+\emph{The bounds.} Finally take $z=E+ih$ and normalize at $x$ as above. On either outward
+half-line, in its outward coordinate, $F\le0$ and $Y$ tends to zero. Put $A=-F(0)$ and $m=\int_0^\infty Y\,dt$. By
+\eqref{eq:velsquare} $A\ge3\|Du\|^2$ and $Y'\ge6\operatorname{Re}(\bar uDu)$, so $1\le6m^{1/2}\|Du\|$ and $m\ge1/(12A)$.
+Here $B(0)=2hm$. With $s=A_L+A_R=2\operatorname{Re}(r_L-r_R)$ we get
+\[
+ \operatorname{Re}b=\tfrac12(B_{LL}+B_{RR}+|r_L-r_R|^2)
+ \ge \frac h{3s}+\frac{s^2}8\ge\tfrac38\bigl(\tfrac43h\bigr)^{2/3}.
+\]
+The bounds follow as in \eqref{eq:cubicmass}.

@@ -1,0 +1,86 @@
+% bsq_0r_real_curves.tex Theorem 4.3 thm:hole
+Let $f_t(Z)=\sum_{p\in A} c_p t^{\nu_p} Z^p$, with $A\subset\mathbb Z^2$ finite,
+$c_p$ fixed nonzero real numbers and $0<t<1$. Suppose the lower faces of the lifted points
+$(p,\nu_p)$ give a triangulation, with all other lifted points strictly above each face plane.
+Let $v$ be an interior vertex, and assume each triangle incident to $v$ has area $1/2$.
+For all sufficiently small $t$ there is a hole $H_v$ containing the region where the modulus
+of the $v$-term exceeds the sum of all other moduli. This region is nonempty, and different
+such vertices give different holes.
+
+For $\epsilon\in\{1,-1\}^2$, the boundary of $H_v$ is the image of an oval in quadrant
+$\epsilon$ if and only if
+\[
+  (c_w\epsilon^w)(c_v\epsilon^v)<0
+  \qquad\text{for every neighbor }w\text{ of }v .
+\]
+In this case each boundary point has exactly one preimage on the complex curve.
+
+Write $L=-\log t$, $x=\operatorname{Log} Z$, and use the ratios
+\[
+ r_p(x)=|c_p/c_v|\,t^{\nu_p-\nu_v}\exp((p-v)\cdot x).
+\]
+A plane of slope $s$ supporting the lift at $v$ alone gives $r_p(Ls)\to0$ for every
+$p\ne v$. One may average the incident face planes. The dominance region
+$\sum_{p\ne v}r_p<1$ is convex and misses the amoeba. Let $H_v$ be the component of the
+amoeba complement containing this region. On $H_v$ the two winding numbers of $f_t$
+as one phase at a time runs around a circle are constant. They are $v_1,v_2$ by dominance.
+This proves distinctness. To see boundedness, take any nonzero integral vector $d$ and
+vary the phases by $d\theta$. The winding $d\cdot v$ is strictly between the extreme
+values of $d\cdot p$ since $v$ is interior. If an unbounded sequence in $H_v$ has limiting
+unit direction $u$, the terms off the face maximizing $u\cdot p$ are negligible compared
+with the largest term. Choose an integral $d$ exposing this same face. At some choice of
+phases the sum on the face has modulus at least the largest term there, by mean square.
+Along $d\theta$ all the face terms rotate together, hence the winding is the maximum of
+$d\cdot p$, a contradiction.
+
+\emph{Necessity.} For the edge $vw$ take $s$ exposing just that edge, by averaging its
+two face planes. Near $Ls$, within any fixed distance, all ratios except $r_v,r_w$
+tend uniformly to zero. On a bounded segment there we can vary $r_w$ from $1/2$ to $2$.
+The first endpoint belongs to the dominance region of $v$, the other to that of $w$.
+The windings differ, so the segment meets $\partial H_v$. At a real preimage in quadrant
+$\epsilon$ the two leading terms must have opposite signs.
+
+\emph{Sufficiency.} Set $Z_j=\epsilon_j\exp(x_j+i\theta_j)$ and divide $f_t$ by its
+$v$-term. Write $G(x,\theta)$ for the quotient and $F(x)=G(x,0)$. With $a=w-v$
+ranging over the neighbor directions and $R_a=r_{v+a}$, put
+\[
+ B=\sum_a R_a,\qquad Q(\theta)=\sum_a R_a(1-\cos(a\cdot\theta)).
+\]
+The terms of $G$ from $v$ and its neighbors give $1-\sum_a R_a e^{i a\cdot\theta}$.
+We claim that on $B\le2$, for $t$ small,
+\[
+ |F-(1-B)|\le B/4,\qquad
+ -\partial_\xi^2 F\ge \tfrac34\sum_a R_a(a\cdot\xi)^2,\qquad
+ \re G-F\ge \tfrac34 Q(\theta).
+\]
+Here $\partial_\xi$ denotes a directional derivative in $x$.
+
+Indeed for each remaining $p$, choose an incident triangle with directions $a,b$
+whose cone contains $p-v$. Its determinant is $\pm1$, so $p-v=i a+j b$ with
+nonnegative integers $i,j$ and $k=i+j\ge2$. The height excess $\delta_p$ of $p$
+over that face plane is strictly positive. Thus
+\[
+ r_p=C_p t^{\delta_p}R_a^i R_b^j,\qquad
+ C_p=|c_p/c_v|\,|c_v/c_{v+a}|^i |c_v/c_{v+b}|^j .
+\]
+For $D(d)=1$, $(d\cdot\xi)^2$ or $1-\cos(d\cdot\theta)$ we have
+\[
+ D(i a+j b)\le k(iD(a)+jD(b)).
+\]
+For the cosine use $2(1-\cos u)=|1-e^{iu}|^2$, telescope the product of $k$ unit
+factors and apply Cauchy--Schwarz. Since $R_a,R_b\le2$, it follows that
+\[
+ r_p D(p-v)\le C_p t^{\delta_p} k^2 2^{k-1}\sum_d R_d D(d),
+\]
+where $d$ ranges over neighbor directions. The sum of the prefactors is less than $1/4$
+for small $t$, proving all three estimates.
+
+The directions surround the origin, so $B\le2$ is compact and convex. On it $F$ is
+strictly concave, positive at the point of strict dominance chosen above and negative
+on $B=2$. Thus $\{B<2,\ F>0\}$ is a bounded convex domain with a smooth oval as
+boundary in log coordinates. Indeed the gradient cannot vanish on the zero level,
+since an interior maximum is positive. The phase estimate excludes every complex zero
+over this domain, and on its boundary a zero requires $Q=0$. Two adjacent directions
+are an integral basis, so both phases are zero modulo $2\pi$. The entire boundary lifts
+to the specified quadrant, where the logarithm is a diffeomorphism. It follows that
+the domain is $H_v$ and its boundary lifts to a smooth compact component.

@@ -401,14 +401,14 @@ on circles of radius $1/50$. The signs in the last column follow the
 order of the shifts in the first.
 \[
 \begin{array}{ccc}
- h & (x,t)\ \text{at the centre}&\text{winding}\\
+ h & (x,t)\ \text{at the center}&\text{winding}\\
  000,\ 010 &(0.0329,0.4980)&-1,\ +1\\
  001,\ 011 &(1.5581,1.9196)&+1,\ -1\\
  100,\ 110 &(0.7153,-0.2572)&+1,\ -1\\
  101,\ 111 &(2.3046,2.1590)&-1,\ +1
 \end{array}
 \]
-The shifts come in pairs with the same centre and opposite windings. Indeed $2\re\tau$ is
+The shifts come in pairs with the same center and opposite windings. Indeed $2\re\tau$ is
 integral (conjugation fixes the $b$-cycles modulo $a$-cycles and negates the $a$-cycles) with diagonal $(0,1,0)$ modulo $2$, and $v$ is purely imaginary on the real plane, so
 $\overline{\theta(v;\tau)}=\theta(v;\tau-2\re\tau)=\theta(v+e_2/2;\tau)$ there; so four of the
 eight tests are independent.
@@ -537,7 +537,7 @@ with the constant allowed to depend on $\epsilon$.
 The continuation argument of Theorem~\ref{thm:ivp}(i) works with any
 initial phase, including a special one. Start with its degree-$g-1$
 bundle and apply the spatial transition at infinity. If sections
-existed throughout a disc, shrink to constant dimension and take a
+existed throughout a disk, shrink to constant dimension and take a
 holomorphic family of nonzero sections of constant order $a$ at infinity.
 In the outside frame differentiation acts near infinity by
 $\partial_x+\zeta$. Derivatives of orders $a$ through $a+N$ would give
@@ -570,17 +570,17 @@ counting measure is $D\,dA$.
 
 Here and below one has uniform local bounds. On a fixed compact set of
 $s$ the number of zeros is bounded independently of the phase. Around
-each phase choose a slightly larger disc with zero-free boundary.
+each phase choose a slightly larger disk with zero-free boundary.
 For nearby phases the number inside stays fixed and after division by
 the monic polynomial of those zeros the holomorphic factor is bounded
-above and away from zero on a smaller disc, by the boundary bounds.
+above and away from zero on a smaller disk, by the boundary bounds.
 Use local lifts and a finite cover. This proves local integrability
 for the averaging above and gives, on the compact set,
 \[
  Q(u+sU_1)=-3\sum_j(s-s_j)^{-2}+O(1)
 \]
 with a uniform remainder by Cauchy's estimates. The sum runs over the
-zeros inside the chosen disc, with repetitions.
+zeros inside the chosen disk, with repetitions.
 
 \emph{Separation for almost every phase.}
 Almost surely all these zeros are simple. Indeed the theta divisor is
@@ -607,9 +607,9 @@ other periods give $b+\tau n\in\mathbb Z^g$.
 Average also over translations $s$ with a smooth compactly supported
 probability density $\varphi(s)$ in the plane. This leaves the phase
 law unchanged. For fixed generic phase and $H$ large, the exceedance
-set in the relevant compact region is squeezed between unions of discs
+set in the relevant compact region is squeezed between unions of disks
 about the poles with radii $(1\pm o(1))\sqrt{3/H}$ by the local expansion.
-For the maximum translate each disc by the segment $[-T,0]$.
+For the maximum translate each disk by the segment $[-T,0]$.
 If $T<P$ the resulting strips are disjoint for sufficiently large $H$,
 since only finitely many poles are relevant. The weighted areas for the
 point and interval, multiplied respectively by $H$ and $\sqrt H$, tend to
@@ -635,7 +635,7 @@ alternative. An orbit cannot come close to theta without meeting it.
 \begin{theorem}\label{thm:realorbits}
 Let the curve and the phase be real, and consider $q_1$ on the whole real $(x,t)$-plane, $t=t_2$. If $q_1$ has no pole there, it is
 bounded, and the closure of the orbit misses the theta divisor. Otherwise the poles are relatively dense: for some $R$ every
-disc of radius $R$ in the plane contains one.
+disk of radius $R$ in the plane contains one.
 \end{theorem}
 
 The mechanism is visible at a double zero. If $\sigma=\sigma_x=0$, the bilinear form of \eqref{eq:bsq} gives
@@ -679,7 +679,7 @@ are relatively dense, and near each of them there is a zero of $\sigma$, hence a
 In particular the dense orbits of Theorem~\ref{thm:class}(iii) have poles. Reality is needed, as the next example shows. So are both variables: near a
 double zero of the form $x^2+2t$ the spatial lines with $t>0$ come arbitrarily close to theta and miss it.
 
-% Status, 28 December 2026. Codex (issue 336) found the proof of Theorem
+% Status, December 28, 2026. Codex (issue 336) found the proof of Theorem
 % realorbits, the sign argument for the second example and the oval argument
 % for the curve of Matveev and Smirnov. Claude checked and inserted them, and
 % added the bilinear remark. check_real_theta_review.py (Codex): signs in the
@@ -733,7 +733,7 @@ $2/(n^2q_n)$ from that grid by Borel--Cantelli. Thus at the $N$th
 crossing $M_{N-a}=O(n^4q_n^2)$. Since $q_n$ grows at least exponentially,
 a subsequence realizing $\gamma$ gives the other upper bound.
 
-% Status, Codex, 20 December 2026. Proved above. See check_theta_peaks.py
+% Status, Codex, December 20, 2026. Proved above. See check_theta_peaks.py
 % and the computations below. No independent review or priority claim.
 % The paper of He is a qualitative comparison. No literature search
 % establishing novelty of the two constants has been completed.
@@ -751,7 +751,7 @@ As in the paragraph after the proof of Proposition~\ref{prop:mcurves}, the numbe
 \[
  Y^3+u^{2n+2}S(1/u)Y-u^{3n+3}T(1/u)=0.
 \]
-At $(u,Y)=(0,0)$ its $u$-derivative is $-1$, and the fibre $u=0$ meets the curve there with multiplicity three throughout this family. Thus no component can be lost at infinity under a small perturbation. We may assume $\deg S=2n$, with simple roots disjoint from those of $T$. Let $D=-4S^3-27T^2$. Over a zero of $D$ the double root of $y^3+Sy-T$ is $y_0=3T/(2S)$, since $\cF(y_0)=-TD/(8S^3)$ and $\cF_y(y_0)=-D/(4S^2)$.
+At $(u,Y)=(0,0)$ its $u$-derivative is $-1$, and the fiber $u=0$ meets the curve there with multiplicity three throughout this family. Thus no component can be lost at infinity under a small perturbation. We may assume $\deg S=2n$, with simple roots disjoint from those of $T$. Let $D=-4S^3-27T^2$. Over a zero of $D$ the double root of $y^3+Sy-T$ is $y_0=3T/(2S)$, since $\cF(y_0)=-TD/(8S^3)$ and $\cF_y(y_0)=-D/(4S^2)$.
 
 \emph{Ovals and critical points.} All real zeros of $D$ are simple since there $S,T\ne0$ and $D'=54T\cF_z(z,3T/(2S))\ne0$. Where $S\ge0$ we have $D<0$, so the compact ovals lie over $\{S<0\}$. Let $C$ be a component of $\{S<0\}$, and on $C$ let $R=T/|S|^{3/2}$, so that $D>0$ exactly where $|R|<c_0=2/\sqrt{27}$. $R$ tends to $\pm\infty$ at the ends of $C$. By the oval count after Proposition~\ref{prop:mcurves}, a compact oval lies over an interval $J$, a component of $\{|R|<c_0\}$ with closure in $C$, at whose two ends $y_0$ has the same sign; that is, $R=c_0$ at both ends or $R=-c_0$ at both ends. So $R$ has a critical point in $J$. Let $J$, $J'$ belong to two neighboring ovals in $C$, and let $b$ be the right end of $J$ and $a'$ the left end of $J'$. If $R(b)=c_0$, then $R\ge c_0$ just to the right of $b$, and $R(a')=\pm c_0$, so $R$ has an interior maximum on $[b,a']$; the case $R(b)=-c_0$ is the same with a minimum. So if $C$ holds $N$ ovals and $R$ has $k$ critical points on $C$, then $k\ge2N-1$. If $k=2N-1$, each oval contains exactly one critical point, and these critical points and the separating ones alternate; so the critical points in the ovals are all minima or all maxima, $R$ tends to $+\infty$ at both ends of $C$ in the first case and to $-\infty$ in the second, and the ovals lie at the level $+c_0$ in the first case and $-c_0$ in the second.
 
@@ -780,7 +780,7 @@ lattice points, and exactly one of them, the exponent of the missing monomial $z
 
 \emph{The triangulation.} We use the patchworking theorem of Viro \cite[Theorems 1.7.A and 1.3.C]{Vi}. Let $\mathcal T$ be the triangle with vertices $(0,0)$, $C=(m,0)$, $D=(0,3)$, and put $E=(m-1,0)$ and $X=(2n+1,1)$. The triangle $DCE$ has twice the area $|\det(C-D,E-D)|=3$, and its sides $C-E=(1,0)$, $C-D=(m,-3)$, $E-D=(m-1,-3)$ are primitive, since $m\equiv2\pmod 3$. By Pick's formula it contains exactly one more lattice point, its centroid $X$. The rest of $\mathcal T$ is the triangle $\mathcal T'$ with vertices $(0,0)$, $E$, $D$. Lift the lattice points of $\mathcal T'$ by a strictly convex function in general position, for example $i^2+j^2$ plus a small generic perturbation, scaled to integer values. Its lower convex hull is a triangulation of $\mathcal T'$ in which every lattice point of $\mathcal T'$ is a vertex; so by Pick's formula all triangles are unimodular and all edges primitive. After adding a constant we may take the heights nonnegative. Give $C$ a value large enough for the lift to stay convex across $DE$, with $\nu(D)+\nu(C)+\nu(E)$ divisible by $3$. This gives a convex piecewise linear function $\nu$ on $\mathcal T$, integer on $\mathcal T\cap\mathbb Z^2$, whose domains of linearity are the triangles of $\mathcal T'$ and $DCE$. All lattice points of $\mathcal T$ except $X$ are vertices, and the $3n$ interior lattice points other than $X$, namely $(i,1)$ with $1\le i\le2n$ and $(i,2)$ with $1\le i\le n$, are interior vertices whose edges are all primitive.
 
-\emph{The ovals.} Put $\mathrm{sgn}(i,j)=(-1)^{i+j+ij}$ (Harnack's distribution: $+$ exactly when $i$ and $j$ are even) and $b_t(z,y)=\sum\mathrm{sgn}(i,j)\,t^{\nu(i,j)}z^iy^j$, the sum over all vertices. A trinomial with real coefficients and a Newton polygon with nonempty interior is completely nondegenerate in the sense of \cite[1.7]{Vi}, and its chart consists of the midlines that separate vertices of different signs in the four copies of its triangle, where the copy in the quadrant $\{\epsilon z>0,\ \delta y>0\}$ carries the signs $\mathrm{sgn}(i,j)\epsilon^i\delta^j$ \cite[1.3.C]{Vi}. By \cite[Theorem 1.7.A]{Vi} there is $t_0>0$ such that for $0<t\le t_0$ the polynomial $b_t$ is completely nondegenerate and its chart is obtained by putting these midlines together. Let $v$ be one of the $3n$ interior vertices and $w=v+d$ a neighbour. Since $d$ is primitive, $i+j+ij$ is odd at $d$, so $\mathrm{sgn}(w)\mathrm{sgn}(v)=(-1)^{1+v_2d_1+v_1d_2}$, and in the copy with $(\epsilon,\delta)=((-1)^{v_2},(-1)^{v_1})$ the signs of $v$ and $w$ differ. So all neighbours of $v$ have the sign opposite to that of $v$ in this copy, the midlines around $v$ form a closed polygon in its interior, and $b_t=0$ has a compact oval in the open quadrant $\{\epsilon z>0,\ \delta y>0\}$. Two such vertices in the same copy have identical coordinate parities and thus cannot share a primitive edge. Their polygons share no segment or endpoint, and different open quadrants are disjoint. So $b_t=0$ has at least $3n$ compact ovals.
+\emph{The ovals.} Put $\mathrm{sgn}(i,j)=(-1)^{i+j+ij}$ (Harnack's distribution: $+$ exactly when $i$ and $j$ are even) and $b_t(z,y)=\sum\mathrm{sgn}(i,j)\,t^{\nu(i,j)}z^iy^j$, the sum over all vertices. A trinomial with real coefficients and a Newton polygon with nonempty interior is completely nondegenerate in the sense of \cite[1.7]{Vi}, and its chart consists of the midlines that separate vertices of different signs in the four copies of its triangle, where the copy in the quadrant $\{\epsilon z>0,\ \delta y>0\}$ carries the signs $\mathrm{sgn}(i,j)\epsilon^i\delta^j$ \cite[1.3.C]{Vi}. By \cite[Theorem 1.7.A]{Vi} there is $t_0>0$ such that for $0<t\le t_0$ the polynomial $b_t$ is completely nondegenerate and its chart is obtained by putting these midlines together. Let $v$ be one of the $3n$ interior vertices and $w=v+d$ a neighbor. Since $d$ is primitive, $i+j+ij$ is odd at $d$, so $\mathrm{sgn}(w)\mathrm{sgn}(v)=(-1)^{1+v_2d_1+v_1d_2}$, and in the copy with $(\epsilon,\delta)=((-1)^{v_2},(-1)^{v_1})$ the signs of $v$ and $w$ differ. So all neighbors of $v$ have the sign opposite to that of $v$ in this copy, the midlines around $v$ form a closed polygon in its interior, and $b_t=0$ has a compact oval in the open quadrant $\{\epsilon z>0,\ \delta y>0\}$. Two such vertices in the same copy have identical coordinate parities and thus cannot share a primitive edge. Their polygons share no segment or endpoint, and different open quadrants are disjoint. So $b_t=0$ has at least $3n$ compact ovals.
 
 \emph{The normal form.} The coefficients of $y^3$ and $z^m$ in $b_t$ are not zero, and that of $z^{2n+1}y$ is zero, as $X$ is not a vertex. Divide by the coefficient of $y^3$ and replace $y$ by $y-\tfrac13c(z)$, where $c$ is the coefficient of $y^2$. Since $(i,2)\in\mathcal T$ only for $i\le n$, $\deg c\le n$, so this changes the coefficient of $y$ by $-\tfrac13c^2$, of degree at most $2n$, and $T$ by terms of degree less than $m$. The leading coefficient of $T$ has sign $(-1)^m$, since the signs at $D,C$ are $-1,(-1)^m$. Replacing $z$ by $-z$ if necessary, scaling $z$ by a positive factor and translating it, we obtain a curve $y^3+Sy=T$ of the family with $\deg S\le2n$, and these changes of coordinates do not change the number of compact ovals. Finally, a polynomial $G(z,y)$ has only finitely many critical values, so $G+a=0$ is nonsingular for all but finitely many constants $a$; changing the constant term of $T$ by a small amount therefore makes the complex curve nonsingular and keeps the compact ovals, which are smooth closed curves. So there are at least $3n$ compact ovals, and by Proposition~\ref{prop:sstar} exactly $3n$.
 \end{proof}
@@ -808,7 +808,7 @@ first if necessary), the missing interior point $(2n+1,1)$ thus excludes a Harna
 Proposition~\ref{prop:sstar} also excludes M-curves, and its sharp count concerns all compact affine ovals.
 Question~29.1 of \cite{Ni} asks for a bound on ovals in maximal position, for instance those bounding holes after applying
 the logarithm map; Corollary~\ref{cor:ovalholes} below establishes sharpness for that count in the coordinates of $b_t$.
-% Status, Claude, 20 December 2026. The derivation from Proposition 3.2 (Paper 0, 10.2 until 25 December) replaces two numerical examples.
+% Status, Claude, December 20, 2026. The derivation from Proposition 3.2 (Paper 0, 10.2 until 25 December) replaces two numerical examples.
 % check_sstar_explicit.py: m = 5, 8, 11 from the pairs of 3.2 (t_k = k, eps = 1/100), eta = 10^-6, 10^-14,
 % 10^-22, nonsingular by resultants, 3n compact ovals by three counters; the displayed m = 5 curve likewise.
 % eta must be small: eta = 10^-3 leaves two ovals for m = 5. Prompted by the construction of Codex for the
@@ -838,7 +838,7 @@ For $\epsilon\in\{1,-1\}^2$, the boundary of $H_v$ is the image of an oval in qu
 $\epsilon$ if and only if
 \[
   (c_w\epsilon^w)(c_v\epsilon^v)<0
-  \qquad\text{for every neighbour }w\text{ of }v .
+  \qquad\text{for every neighbor }w\text{ of }v .
 \]
 In this case each boundary point has exactly one preimage on the complex curve.
 \end{theorem}
@@ -871,11 +871,11 @@ $\epsilon$ the two leading terms must have opposite signs.
 
 \emph{Sufficiency.} Set $Z_j=\epsilon_j\exp(x_j+i\theta_j)$ and divide $f_t$ by its
 $v$-term. Write $G(x,\theta)$ for the quotient and $F(x)=G(x,0)$. With $a=w-v$
-ranging over the neighbour directions and $R_a=r_{v+a}$, put
+ranging over the neighbor directions and $R_a=r_{v+a}$, put
 \[
  B=\sum_a R_a,\qquad Q(\theta)=\sum_a R_a(1-\cos(a\cdot\theta)).
 \]
-The terms of $G$ from $v$ and its neighbours give $1-\sum_a R_a e^{i a\cdot\theta}$.
+The terms of $G$ from $v$ and its neighbors give $1-\sum_a R_a e^{i a\cdot\theta}$.
 We claim that on $B\le2$, for $t$ small,
 \[
  |F-(1-B)|\le B/4,\qquad
@@ -901,7 +901,7 @@ factors and apply Cauchy--Schwarz. Since $R_a,R_b\le2$, it follows that
 \[
  r_p D(p-v)\le C_p t^{\delta_p} k^2 2^{k-1}\sum_d R_d D(d),
 \]
-where $d$ ranges over neighbour directions. The sum of the prefactors is less than $1/4$
+where $d$ ranges over neighbor directions. The sum of the prefactors is less than $1/4$
 for small $t$, proving all three estimates.
 
 The directions surround the origin, so $B\le2$ is compact and convex. On it $F$ is
@@ -915,7 +915,7 @@ to the specified quadrant, where the logarithm is a diffeomorphism. It follows t
 the domain is $H_v$ and its boundary lifts to a smooth compact component.
 \end{proof}
 
-\emph{Why area $1/2$ matters.} Even primitive neighbour directions do not suffice.
+\emph{Why area $1/2$ matters.} Even primitive neighbor directions do not suffice.
 Consider
 \[
  1-t(z+z^{-1}+zy^2+z^{-1}y^{-2})+t^3z^2y .
@@ -950,9 +950,9 @@ curve and is closed by compactness.
 
 For $\cF=y^3+S y-T$ the critical points in the complex plane are finite in number.
 Their projections satisfy $3(T')^2+S(S')^2=0$, a nonzero polynomial by degrees,
-and $3y^2=-S$. Choose disjoint bounded open neighbourhoods of the compact ovals with
+and $3y^2=-S$. Choose disjoint bounded open neighborhoods of the compact ovals with
 boundaries missing the curve. Each oval contains a regular point, so for every
-sufficiently small real $\eta$ the level $\cF=\eta$ meets each neighbourhood and
+sufficiently small real $\eta$ the level $\cF=\eta$ meets each neighborhood and
 misses all their boundaries. Taking $\eta$ outside the finite set of critical values
 gives a nonsingular curve of the same family with at least as many compact components.
 Proposition~\ref{prop:sstar} gives the upper bound.
@@ -1194,7 +1194,7 @@ mathematical expertise. The work awaits independent expert review.
 
 \bibitem{GHa} B. H. Gross and J. Harris, \emph{Real algebraic curves}, Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{14} (1981), 157--182.
 
-\bibitem{He} Z. He, \emph{An unbounded genus-three Boussinesq wave at the prescribed Riemann phase}, preprint, 2026. Zenodo, doi:10.5281/zenodo.24962521 (record removed 18 December 2026).
+\bibitem{He} Z. He, \emph{An unbounded genus-three Boussinesq wave at the prescribed Riemann phase}, preprint, 2026. Zenodo, doi:10.5281/zenodo.24962521 (record removed December 18, 2026).
 
 \bibitem{Jo} F. Johansson, \emph{Arb: efficient arbitrary-precision midpoint-radius interval arithmetic}, IEEE Trans. Comput. \textbf{66} (2017), 1281--1292.
 

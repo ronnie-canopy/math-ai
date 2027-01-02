@@ -1,0 +1,112 @@
+% bsq_7_odd_order.tex Theorem 6.1 thm:slopebound
+In the setting of Theorem~\ref{thm:strip}, use $d_i=D_+\gamma_i(E)$ for the
+indices $r<i\le n-r$ of the vanishing exponents, and use $b_j$ from Theorem~\ref{thm:meanflux}.
+For either sign $\tau=\pm1$ arrange the numbers $|d_i|$ with $\tau d_i>0$ in
+increasing order $s_1\le\cdots\le s_m$, and the numbers $1/|b_j|$ with
+$\tau b_j>0$ in increasing order $a_1\le\cdots\le a_m$. For almost every
+energy these lists have the same length $m=p_\tau-r$ and almost surely
+\[
+              \sum_{i=1}^q s_i\ \ge\ \sum_{i=1}^q a_i
+              \qquad (1\le q\le m).
+\]
+Let $\rho$ be the average of the singular parts of the sample spectral measures
+on the diagonal at $x=0$. Then almost everywhere
+\begin{equation}\label{eq:slopebound}
+          0\le \sigma_{r(E)}(E)\le 2\pi\,\frac{d\rho_{\rm ac}}{dE}(E).
+\end{equation}
+In particular, on the one-channel set where $d\rho_{\rm ac}/dE=0$, the absolute
+slope equals the reciprocal speed almost everywhere.
+
+Fix a typical $E$ so the preceding results hold almost surely. The two counts
+follow from the sign assertion in Theorem~\ref{thm:strip} and the signature
+on $Z$. The $b_j$ as an unordered list are deterministic almost surely.
+Indeed shifting the origin a fixed distance transports $Z$ and its flux
+form and preserves the limiting mean form, since shifting the endpoints
+by a fixed distance leaves a Ces\`aro limit unchanged. Apply ergodicity
+to the ordered generalized eigenvalues.
+
+\emph{Fixed window and vanishing height.}
+Write $z=E+i\varepsilon$. For $\tau=1$ use $V(z)$ over $[0,L]$ with flux $B$.
+For $\tau=-1$ use the jets of $N_+(z)=U(z)^\perp$ (identifying solutions with
+their jets) over $[-L,0]$ traversed backward, with flux $-B$.
+In either case write $O_\varepsilon$ for the integral of squared solution
+modulus on that interval and $\Gamma_\varepsilon$ for the initial signed
+flux, as forms on the indicated plane. Denote the eigenvalues of
+$O_\varepsilon$ relative to $\Gamma_\varepsilon$ by
+$\lambda_1\le\cdots\le\lambda_{p_\tau}$. Let $c_i(\varepsilon)$ be the
+positive growth rates on the plane in the indicated direction, also
+in increasing order. They are the positive exponents for the forward
+case and the absolute values of the negative exponents for the backward
+case. Indeed the uniformly transverse splitting of Lemma~\ref{lem:split} at fixed height is
+invariant, and the backward transfer is the inverse at the shifted origin.
+The signed flux increases in either direction by $2\varepsilon O_\varepsilon$.
+Thus the exterior-power estimate of Proposition~\ref{prop:window},
+subtracting the largest $p_\tau-q$ terms from the determinant identity, gives
+\[
+ \sum_{i=1}^q c_i(\varepsilon)\ge
+ \frac1{2L}\mathbb E\sum_{i=1}^q\log(1+2\varepsilon\lambda_i).
+\]
+For the backward case this uses the same telescoping with shift $T_{-L}$
+and the positive form $-B$ on $N_+(z)$.
+
+In convergent orthonormal frames at fixed $L$ the observed form tends to
+a positive definite $O_0$ by uniqueness of solutions. The limiting plane is
+$V$ or $U^\perp$ and splits as $C\oplus D$, where
+\[
+ C=\operatorname{span}\{v_j:\tau b_j>0\},\qquad
+ D=V_0\quad(\tau=1),\qquad D=U_0\quad(\tau=-1).
+\]
+Indeed Theorem~\ref{thm:meanflux} gives the positive span in both $V$ and $U$,
+and $V_0\oplus U_0=Z^\perp$ for $B$. The limiting flux $\Gamma_0$
+vanishes on its radical $D$ and is positive definite on $C$.
+The $m$ largest eigenvalues of $\Gamma_\varepsilon$ relative to
+$O_\varepsilon$ therefore have positive limits. Taking reciprocals shows
+that $\lambda_1,\ldots,\lambda_m$ tend to the increasing eigenvalues
+$\ell_i(L)$ of the form
+\[
+       S_L(v)=\min_{u\in D} O_0(v+u),\qquad v\in C,
+\]
+relative to $\Gamma_0|_C$. This is the Schur complement obtained by
+eliminating the $D$ block in the generalized eigenvalue equation.
+Divide the window inequality by $\varepsilon$ and use Fatou along
+$\varepsilon=1/N$. The first $q\le m$ growth rates start at zero, so
+\[
+      \sum_{i=1}^q s_i\ge \mathbb E\sum_{i=1}^q \ell_i(L)/L .
+\]
+
+\emph{The long window at real energy.}
+We show $S_L/L$ tends to the mean form on $C$. Use time $t$ in the
+direction $\tau$, so $x=\tau t$, and take $L$ through integers.
+For fixed $v$ let $u_L$ be a minimizer. By comparison with $u=0$
+its solution has $L^2$ norm $O(\sqrt L)$ by the triangle inequality
+and the mean theorem. Both endpoint jets are $O(\sqrt L)$ by the local estimate.
+
+The space $D$ is contained in $Z^\perp$, the sum of the nonzero
+Oseledets spaces. Choose a fixed basis of these spaces. A basis element
+of growth rate $\beta>0$ in the chosen direction has a flux-dual vector
+of rate $-\beta$. In fact spaces of rates whose sum is nonzero are
+orthogonal by conservation at the end where the product decays, and
+nondegeneracy then gives dual bases. Pairing the terminal jet of $u_L$
+with that dual solution shows that the corresponding coefficient at zero
+is $O(\sqrt L)\exp(-\beta L+o(L))$. The coefficients of negative rates
+are $O(\sqrt L)$ by the initial bound. Consequently for every
+$0<\delta<1/2$ the jet of $u_L$ is uniformly exponentially small on
+$\delta L\le t\le(1-\delta)L$, by the growth rates of the finitely many
+fixed basis elements. On this inner interval the integral for $v+u_L$,
+divided by $L$, tends to $1-2\delta$ times the mean square of the solution
+for $v$. This gives the lower bound on letting $\delta\downarrow0$.
+The upper bound uses $u=0$.
+
+By polarization this is convergence of forms. In the basis $v_j$ of $C$
+the limiting mean is the identity and the signed flux is diagonal with
+entries $|b_j|$. Hence $\ell_i(L)/L\to a_i$. Fatou once more proves the
+partial sum inequalities.
+
+Finally the diagonal identity of Theorem~\ref{thm:meanflux},
+Birkhoff and Tonelli give
+$2\pi\,d\nu_{\rm ac}/dE=\sum_j1/|b_j|+2\pi\,d\rho_{\rm ac}/dE$.
+Integrability follows from the uniform Herglotz bound as in the proof of
+Theorem~\ref{thm:meanflux}. Sum the two inequalities for the full lists
+and use \eqref{eq:normalsum} and positivity of $\Delta T_j$ to obtain
+\eqref{eq:slopebound}. When the right side vanishes the total sums agree,
+which suffices for one channel.

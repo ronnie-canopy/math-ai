@@ -1,4 +1,4 @@
-"""IV.6.5. Compare the positive cubic formula with Bloch eigenvalues.
+"""Dispersion 2.3. Compare the positive cubic formula with Bloch eigenvalues.
 
 Recover the zero solution from the original Fourier matrix, then solve the
 scalar elliptic equation in x. The t-average uses dx/w. At the critical

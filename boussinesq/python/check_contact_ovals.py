@@ -4,7 +4,7 @@ Exhaust the distributions of the remaining zeros subject to conjugation,
 parity on each circle and the Euler characteristic of a double. The exclusion
 of a regular compact leaf in the paper is analytic. Check both patterns on
 genus-zero dispersions and compare the count with the two-oval elliptic
-example of IV.6.10, where the deficit is two and the restriction stops.
+example of Dispersion 4.1, where the deficit is two and the restriction stops.
 """
 import sympy as sp
 

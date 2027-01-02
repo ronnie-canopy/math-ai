@@ -1,0 +1,96 @@
+% bsq_1_weyl_trace.tex Theorem 4.2 thm:boundary
+Let $q_1$ and $p$ be real, in $C^\infty(\R)$, and bounded with all derivatives. There is $R>0$ such that the following
+holds for all $\lambda$ with $\operatorname{Im}\lambda\ge0$ and $|\lambda|\ge R$. Let $\mu=\frac{\sqrt3}4|\lambda|^{1/3}$.
+\begin{enumerate}
+\item[(i)] The space of solutions of $Hu=\lambda u$ is $K^s(\lambda)\oplus K^u(\lambda)$, where $K^s(\lambda)$, of
+dimension two, consists of the $u$ for which $e^{-\mu x}(u,u',u'')$ is bounded on $[0,\infty)$, and $K^u(\lambda)$, of
+dimension one, of those for which it is bounded on $(-\infty,0]$. Let $\Pi^s(x,\lambda)$ be the projector onto
+$K^s(\lambda)$ along $K^u(\lambda)$, as a matrix acting on the jets $(u,u',u'')$ at $x$. It is continuous in $\lambda$.
+\item[(ii)] If $\operatorname{Im}\lambda>0$, then $K^u(\lambda)=N_-(\lambda)$, and $G_H(x,x,\lambda)=-i\,[\Pi^s(x,\lambda)]_{13}$.
+\item[(iii)] For every $x$ the function $G_H(x,x,\cdot)$ extends continuously to the real $\lambda$ with
+$|\lambda|\ge R$, and $G_H(x,x,\lambda+i0)=-i\,[\Pi^s(x,\lambda)]_{13}$.
+\item[(iv)] For every $N\ge2$, as $|\lambda|\to\infty$ with $\operatorname{Im}\lambda\ge0$,
+\[
+G_H(x,x,\lambda)=\frac i3\sum_{k=2}^{N}a_k(x)\,\zeta_+^{-k}+O\bigl(|\lambda|^{-(N+1)/3}\bigr),
+\]
+uniformly in $x\in\R$ and in $\arg\lambda\in[0,\pi]$. For real $\lambda$ the left side is the boundary value of (iii).
+\item[(v)] $a_k$ is real for even $k$ and purely imaginary for odd $k$. So, with the cube root $\kappa=-i\zeta_+$ of
+$\lambda$, which has $-\frac{2\pi}3\le\arg\kappa\le-\frac\pi3$, the expansion (iv) is $G_H\sim\frac i3\sum_{k\ge2}\alpha_k\kappa^{-k}$
+with real $\alpha_k=i^{-k}a_k$, $\alpha_2=-1$.
+\item[(vi)] The upper diagonal Green's function continues holomorphically across both real tails.
+One may differentiate (iv) any fixed number $j$ of times in $\lambda$, with remainder
+$O(|\lambda|^{-(N+1)/3-j})$.
+\end{enumerate}
+
+Let $z=-i\lambda$ and $\zeta=\zeta_+$. Then $\operatorname{Re}z\ge0$, so $\operatorname{Re}\zeta\ge\frac{\sqrt3}2|\zeta|$, and
+the other two cube roots $\omega\zeta$, $\omega^2\zeta$ of $z$, $\omega=e^{2\pi i/3}$, have real part at most zero. On
+the real $\lambda$-axis one of them is purely imaginary, which is why \cite[Theorem 6.3]{Dpaper} does not apply there.
+
+\emph{The splitting.} We use the notation of the proofs of Theorems 6.1 and 6.3 of \cite{Dpaper}:
+$\Omega=\operatorname{diag}(1,\omega,\omega^2)$, $D=\operatorname{diag}(1,\zeta,\zeta^2)$, $V=(\omega^{(i-1)(j-1)})$, and
+the partial sums $T_N$, $\Lambda_N$ of the formal series that diagonalize the equation. For the jets
+$w=(u,u',u'')^T$ and $w=DVT_Nv$, the equation $Hu=\lambda u$ becomes
+\[
+v'=(\zeta\Omega+\Lambda_N+R_N)v,\qquad\Lambda_N=O(\zeta^{-1})\ \text{diagonal},\quad R_N=O(\zeta^{-N}),
+\]
+uniformly in $x$. Put $v=e^{\mu x}\tilde v$. Since $\operatorname{Re}\zeta-\mu\ge\frac{\sqrt3}4|\zeta|$ and
+$\operatorname{Re}\omega^j\zeta-\mu\le-\frac{\sqrt3}4|\zeta|$ for $j=1,2$, the diagonal system
+$\tilde v'=(\zeta\Omega-\mu+\Lambda_N)\tilde v$ has, for large $|\zeta|$, an exponential dichotomy on $\R$ with constant
+one, rate $\frac{\sqrt3}8|\zeta|$ and projector $E_A=E_{22}+E_{33}$. We give the perturbation
+estimate, including its dependence on the spectral parameter.
+
+Write $\Theta$ for the shifted diagonal, $d>0$ for a lower bound on the absolute real parts, and $R$ for
+the remainder, with $\delta=\|R\|_\infty<d$. For $\partial_x-\Theta$ the inverse $K$ on $L^2(\R)^3$ integrates
+each stable component from $-\infty$ to $x$ and each unstable one from $+\infty$ to $x$, with factor
+$\exp\int_t^x\Theta_{jj}$. Thus $\|K\|\le1/d$ by convolution componentwise. Each column map
+$b\mapsto K(\cdot,y)b$ and each evaluation $f\mapsto(Kf)(y)$ has norm at most $(2d)^{-1/2}$. The solution
+with jump $b$ at $y$ is $u=(1-KR)^{-1}K(\cdot,y)b$. The correction $KRu$ is continuous and
+\[
+ |u(y+)-E_A b|\le\frac{\delta}{2(d-\delta)}|b|.
+\]
+For $0<a<d-\delta$ the same series converges in $L^2$ with weight multiplier $e^{a|x-y|}$, replacing $d$
+by $d-a$ in the bounds. Thus $u$ decays at rate $a$ on each side, by the evaluation estimate.
+A bounded homogeneous solution satisfies $u=KRu$ by variation of constants. Using instead the multiplier
+$e^{-a|x-y|}$ makes it square integrable and the same contraction gives $u=0$. Hence the two limits
+$u(y+)$ and $-u(y-)$ split $b$ uniquely into data bounded forward and backward. The right limit is a projector,
+of the same rank as $E_A$ by continuity along $tR$, $0\le t\le1$. It depends holomorphically on parameters
+on which $\Theta,R$ depend holomorphically in the supremum norm while the gap persists, by the exponential
+bounds on the kernels and locally uniform convergence.
+
+Here $d=\frac{\sqrt3}8|\zeta|$ and $\delta=O(|\zeta|^{-N})$. Transforming back gives
+\begin{equation}\label{eq:Pis}
+\Pi^s=DVT_N\bigl(E_A+O(\zeta^{-N-1})\bigr)T_N^{-1}V^{-1}D^{-1},
+\end{equation}
+and, with a constant $C$ that depends on $\lambda$,
+\begin{equation}\label{eq:rates}
+\begin{aligned}
+|w(x)|&\le Ce^{(\mu-a)(x-x')}|w(x')|&&(x\ge x',\ u\in K^s),\\
+|w(x)|&\le Ce^{-(\mu+a)(x'-x)}|w(x')|&&(x\le x',\ u\in K^u).
+\end{aligned}
+\end{equation}
+Small changes of shift leave both spaces unchanged, since the bounds persist when the shift changes by
+less than $a$ and the spaces are complementary. For continuity one may therefore fix the shift locally.
+This proves (i).
+
+\emph{The Green's function.} For $\operatorname{Im}\lambda>0$, \eqref{eq:rates} gives
+$K^u\subset N_-$, hence equality by Lemma~\ref{lem:weyl}. On the right the jet of $G_H(\cdot,x',\lambda)$
+is bounded at $+\infty$ since it belongs to $W^{1,2}$ there by the equation. Thus the right jet at $x'$
+belongs to $K^s$ and the left jet to $K^u$. Projecting their difference $-ie_3$ gives (ii), hence (iii)
+by continuity.
+
+\emph{The expansion.} The $(1,3)$ entry of a matrix $DXD^{-1}$ is $\zeta^{-2}X_{13}$. So by \eqref{eq:Pis},
+$[\Pi^s]_{13}$ agrees, up to $O(\zeta^{-N-3})$, with the sum of the $(1,3)$ entries of the formal projectors
+$\Pi_2$ and $\Pi_3$ of \cite[proof of Theorem 6.1]{Dpaper}, truncated. These entries are the series
+$\frac13\sum_ka_k(\omega^j\zeta)^{-k}$, $j=1,2$. Since $1+\omega^{-k}+\omega^{-2k}=0$ unless $3$ divides $k$, and
+$a_{3j}=0$, their sum is $-\frac13\sum_ka_k\zeta^{-k}$. In fact on $|\nu-\lambda|\le c|\lambda|$, with an absolute $c>0$ sufficiently small, keep the shift
+$\mu$ at the center and continue $\zeta_+$ analytically. The real parts of the leading exponents change
+by $O(c|\zeta|)$, so the same gap bound $d$ still holds for large $|\lambda|$. The projector formula
+therefore gives a holomorphic continuation with the same uniform expansion throughout this disk.
+On its upper part the identification by the jump still applies, since the shift remains positive.
+Cauchy's formula on a smaller circle gives (vi), with a factor $O_j(|\lambda|^{-j})$ on the remainder.
+
+\emph{Reality.} Since $H$ is self-adjoint, $G_H(x,x,\bar\lambda)=\overline{G_H(x,x,\lambda)}$. At $\lambda=iy$, $y>0$,
+(iv) gives $\overline{G_H(x,x,iy)}\sim-\frac i3\sum_k\overline{a_k}\,y^{-k/3}$. At $\bar\lambda=-iy$ we have $z=-y$, the
+only cube root of $z$ with negative real part is $-y^{1/3}$, and \cite[Theorem 6.3]{Dpaper} gives
+$G_H(x,x,-iy)=-i\,G_{L_3}(x,x,-y)\sim-\frac i3\sum_ka_k(-y^{1/3})^{-k}$. So $\overline{a_k}=(-1)^ka_k$. Finally
+$\zeta_+^{-k}=(i\kappa)^{-k}$.

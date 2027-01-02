@@ -1,0 +1,32 @@
+% christoffel_1_oscillation.tex Proposition 5.1 prop:ends
+Let $\mu$ be the measure constructed in Section~\ref{sec:construction}, and let $x=1$ or $x=-1$. Then
+\[
+ \frac12\le\liminf_{n\to\infty}n\lambda_n(x)\le\frac1{2-\eps},\qquad H_j\lambda_{H_j}(x)\to\infty .
+\]
+The finite limit points of $n\lambda_n(x)$ form the half-line that starts at the lower limit.
+
+By symmetry let $x=1$. We have $K_n^{(1)}(1,1)=2n-1$, since $T_i(1)=1$. As $\mu\ge\omega_1$, this gives $n\lambda_n(1)\ge n/(2n-1)\ge\frac12$.
+Lemma~\ref{lem:factor} and its proof remain valid for $x=1$, because they use only that the centers have distance at least $c_i$ from $[-1,1]$ and that $|t-x|\le3$. The proof of Theorem~\ref{thm:main}(ii) then
+gives $N\lambda_N(1)\le N/(2l-1)+o(1)$ for $N=N_j$ with $l\ge(1-\eps/2)N$, and the upper limit of the right side is at most $1/(2-\eps)$.
+
+Now let $H=H_j$ and $e=e_j$, so that $H=e^3$ and $m_j=e^6$. Let $P$ be the real polynomial that attains the minimum in \eqref{eq:def} for $n=H$ and $x=1$. The constant $1$ is a competitor and $\mu$ has mass less than $2$.
+Lemma~\ref{lem:sup} therefore gives $|P|\le M=4e^32^{e/2}$ on $[-2,2]$. In the expansion $P(z)=\sum_{i<H}a_iT_i(z/2)$ we have $|a_i|\le2M$. Put $r=e^{-2}$ and let
+$|z-1|\le r$. The derivative $-(4-z^2)^{-1/2}$ of $\arccos(z/2)$ has modulus at most one there, and $\arccos\frac12$ is real. So $\arccos(z/2)$ has imaginary part at most $r$ in modulus, and
+$|T_i(z/2)|\le\exp(Hr)=\exp(e)$. Hence $|P(z)|\le2MH\exp(e)=8e^62^{e/2}\exp(e)$ in this disk.
+
+Let $T$ be the Taylor polynomial of $P$ at $1$ of degree $8e$, and let $J=[1-h,1]$ with $h=r/2$. By Cauchy's estimates
+\[
+ |P-T|\le8e^62^{e/2}\exp(e)\,2^{-8e}\le\exp(-e)\quad\text{on }J .
+\]
+The polynomial $Q(t)=\frac{t-1+h}h\,T(t)$ has degree at most $8e+1$ and $Q(1)=1$. We compare it with the arcsine law $\sigma$ of $J$, for which
+$\lambda_n(1,\sigma)=1/(2n-1)$ as above. On $J$
+\[
+ \Bigl(\frac{t-1+h}h\Bigr)^2\frac{d\sigma}{d\omega_1}=\frac{(t-1+h)^{3/2}\sqrt{1+t}}{h^2}\le\sqrt{2/h}=2e .
+\]
+Since $\int_JT^2d\omega_1\le2\int P^2d\mu+2\exp(-2e)$, it follows that
+\[
+ \frac1{16e+3}\le\int Q^2\,d\sigma\le2e\int_JT^2\,d\omega_1\le4e\bigl(\lambda_H(1,\mu)+\exp(-2e)\bigr).
+\]
+So $\lambda_H(1,\mu)$ is at least a constant times $e^{-2}$, and $H\lambda_H(1,\mu)$ at least a constant times $e$.
+
+Finally let $v$ be larger than the lower limit of $u_n=n\lambda_n(1)$. Since $u_n$ is unbounded, $u_n\le v<u_{n+1}\le u_n+u_n/n$ for infinitely many $n$, and $v$ is a limit point.

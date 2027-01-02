@@ -1,0 +1,68 @@
+% bsq_12_cells_zero_energy.tex Theorem 6.1 thm:prescribed
+Let $m\ge2$ be even and let $\nu$ be the density of states of $H$.
+\begin{enumerate}
+\item[(i)] There are $c,C>0$, depending on the law of $n$, with
+\[
+ c\,\mathbb E\min(1,he^{2mn})\le\nu((-h,h))\le C\,\mathbb E\min(1,he^{2mn})\qquad(0<h\le1).
+\]
+\item[(ii)] Let $g:(0,1]\to(0,\infty)$ be nondecreasing, let $g(h)/h$ be nonincreasing, and let $\int_0^1g(t)\,dt/t<\infty$. Then for some law of $n$ the ratio $\nu((-h,h))/g(h)$ lies between two positive constants for $0<h\le1$.
+\item[(iii)] The integral condition is necessary. Let $\nu$ be the density of states of any family as in Proposition~VII.\ref{VII-prop:ipodd}, of odd order $n$. For every real $E$, with $w$ from Theorem~VII.\ref{VII-thm:kotaniodd}(i),
+\[
+ \int_0^1\nu((E-t,E+t))\,\frac{dt}t\le\operatorname{Re}w(E+i)<\infty ,
+\]
+so $\nu((E-\delta,E+\delta))\le\operatorname{Re}w(E+i)/\log(1/\delta)$ for $0<\delta<1$, and $\nu$ is log-H\"older continuous, locally uniformly.
+\end{enumerate}
+
+\emph{Zero solutions.} A solution of $Su=0$ is $u=\Psi v$ with $\Psi^2v_x=F$ and $F_x=\Psi^2Vv=Vv$. The integral of $\Psi^{-2}$ over a block lies between two positive constants, and it increases $v/F$ where $V=0$. A full bump maps the nonzero closed positive quadrant into its interior. Start with $v=F=1$ on the left and $v=-F=1$ on the right, and propagate inward. The ratios after each full bump are uniformly controlled by compactness of the normalized quadrant, and the intervening integrals of $\Psi^{-2}$ are uniformly bounded. So on every finite string of blocks there are solutions $y_\pm=\Psi v_\pm>0$ with Wronskian of modulus
+one for which $F_+/v_+$ and $-F_-/v_-$ lie between positive constants. Let $r=m/2$, $W=(y_+y_-)^r$ and $z=y_+/y_-$. The Wronskian is $v_+v_-(F_+/v_+-F_-/v_-)$ up to sign. Hence $W$ is comparable to $\Psi^m$, $z$ is increasing, and $\log z$ increases by at least a positive constant on each block.
+
+\emph{The kernel.} The solution of $L_{m+1}u=f$ that vanishes to the left of the support of $f$ has the kernel
+\[
+ \mathbf1_{x>t}\frac{(y_+(x)y_-(t)-y_-(x)y_+(t))^m}{m!}=W(x)W(t)\,\mathbf1_{x>t}\sum_{j=0}^ma_j\Bigl(\frac{z(x)}{z(t)}\Bigr)^{j-r},\qquad a_j=\frac{(-1)^j}{m!}\binom mj .
+\]
+Indeed the jet of the left side at $x=t+0$ is $(0,\dots,0,1)$. Subtract the terms with $j>r$ without the indicator. As functions of $x$ they are zero solutions of $H$. What remains is
+\begin{equation}\label{eq:prescribedkernel}
+ K(x,t)=W(x)W(t)\bigl(a_r\mathbf1_{x>t}+E(x,t)\bigr),\qquad|E(x,t)|\le C\min\Bigl(\frac{z(x)}{z(t)},\frac{z(t)}{z(x)}\Bigr).
+\end{equation}
+Let $\Pi_h=\mathbf1_{(-h,h)}(H)$. On an interval $I$ project off the $m+1$ zero solutions and use $\|H\Pi_h\|\le h$. This gives
+\begin{equation}\label{eq:prescribedtrace}
+ \operatorname{tr}(\mathbf1_I\Pi_h\mathbf1_I)\le m+1+Ch^2\Bigl(\int_IW^2dx\Bigr)^2 .
+\end{equation}
+The same holds with $W=(y_1y_2)^r$ for any two solutions $y_1,y_2\ge0$ of $Su=0$ on $I$ with Wronskian $\pm1$, since $y_1/y_2$ is monotone.
+
+\emph{Upper bound.} Cut the line at the points $\frac14$ to the right of the seams. Call a block good if $he^{2mn}\le1$. Group consecutive good blocks until the sum of $he^{2mn}$ reaches one. Then the sum in a group is at most two, and there is at most one incomplete group between two bad blocks. By \eqref{eq:prescribedtrace} each group contributes $O(1)$ to the trace. A bad block consists of an interval of length $\frac12$ around
+a seam and two halves with $V=0$. On the left half take $y_1=\Psi$ and $y_2=\Psi\int_x\Psi^{-2}dt$, with the integral up to the middle of the block. Their product is bounded. Cut the half into at most $1+hn$ intervals of length at most $1/h$; each contributes $O(1)$ by \eqref{eq:prescribedtrace}. The right half is the same. Divide by the length and apply the ergodic theorem to the block sequence. The upper bound in (i) follows, since $h\,\mathbb En\le C\,\mathbb E\min(1,he^{2mn})$.
+
+\emph{Sources and observations.} Let $b=m+2$ and $\epsilon=|a_r|/(4b)$. By \eqref{eq:prescribedkernel} there is an integer $D$ such that $|E(x,t)|\le\epsilon$ if $x$ and $t$ lie in the middle parts of two blocks whose numbers differ by at least $D$. The middle part $J_i$ of block $i$ is the interval of length $\frac12$ on which $\Psi=e^{n_i}$. Put
+\[
+ t_i=\min(1/h,e^{2mn_i}),\qquad\phi_i=\sqrt{t_i}\,\frac{\mathbf1_{J_i}W}{\int_{J_i}W^2dx}.
+\]
+Then $\int W\phi_i=\sqrt{t_i}$ and $\|\phi_i\|\le C$. In each finite string select the residue class of indices modulo $D$ with largest sum of $t_i$, hence at least $1/D$ of the total. Group the selected blocks consecutively until the sum $T$ of the $t_i$ reaches $A/h$, with a large constant $A$. So $A/h\le T\le(A+1)/h$. The function $\phi=\sum\sqrt{t_i/T}\,\phi_i$ of the group has $\int W\phi=\sqrt T$ and $\|\phi\|\le C$. Let $2b$ successive groups form a \emph{package}. Name their functions alternately
+$f_1,g_1,\dots,f_b,g_b$, with the sums $T_1,T_1',\dots,T_b,T_b'$. By \eqref{eq:prescribedkernel}
+\[
+ \langle g_i,Kf_j\rangle=\sqrt{T_i'T_j}\,\bigl(a_r\mathbf1_{i\ge j}+E_{ij}\bigr),\qquad|E_{ij}|\le\epsilon .
+\]
+The inverse of the matrix $(\mathbf1_{i\ge j})$ is a first difference and has norm at most two, and $\|(E_{ij})\|\le b\epsilon=|a_r|/4$. So the least singular value of $(\langle g_i,Kf_j\rangle)$ is at least $|a_r|A/(4h)$.
+
+\emph{Lower bound.} There is $\alpha\in\R^b$, $|\alpha|=1$, for which $f=\sum\alpha_jf_j$ is orthogonal to the $m+1$ functions $Wz^{r-j}$, which span the zero solutions of $H$. The solution $u$ of $L_{m+1}u=f$ that vanishes on the left then vanishes also to the right of the support of $f$, so it belongs to the domain of $H$, and $u=Kf$. The $g_i$ have disjoint supports. Hence
+\[
+ C\|u\|\ge\Bigl(\sum_i|\langle g_i,Kf\rangle|^2\Bigr)^{1/2}\ge\frac{|a_r|A}{4h},\qquad\|Hu\|=\|f\|\le C .
+\]
+If $A$ is large, $\|Hu\|\le\frac h2\|u\|$, and the normalized function contributes at least $\frac34$ to the trace. The functions of different packages have disjoint supports. On a long interval there are at least $ch\sum t_i-1$ packages, with the sum over the selected blocks. Apply the ergodic theorem to the full sequence, since $ht_i=\min(1,he^{2mn_i})$. For $h$ bounded below it follows by monotonicity.
+
+(ii) The least concave majorant of $g$ is at most $2g$. For if $h=\sum\lambda_ix_i$ is a convex combination, then the $x_i\le h$ contribute at most $g(h)$ to $\sum\lambda_ig(x_i)$, and so do the others, as $g(x_i)\le x_ig(h)/h$ there. So let $g$ be concave, and $g(0)=0$. Let $s_j=e^{-2mj}$, and replace $g$ by its linear interpolation at the points $s_j$, $j\ge2$, and by a constant
+to the right of $s_2$. The loss is bounded by $e^{4m}$ since $g(h)/h$ is nonincreasing and adjacent knots have ratio $e^{2m}$. If $d_j$ is the slope between $s_{j+1}$ and $s_j$, and $d_1=0$, then the interpolation is
+\[
+ \sum_{j\ge2}s_j(d_j-d_{j-1})\min(1,h/s_j),
+\]
+by telescoping the slopes. The weights are nonnegative and their sum through $j=k$ is $g(s_2)-g(s_{k+1})+s_{k+1}d_k$, tending to $g(s_2)$ since $0\le s_{k+1}d_k\le g(s_{k+1})$. Normalize them to probabilities of $n=j$ and take independent heights in (i). The mean is finite, since $\int_0^1\min(1,h/s_j)\,dh/h=1+2mj$.
+
+(iii) By Theorem~VII.\ref{VII-thm:kotaniodd}(i), $\operatorname{Re}w\ge0$ and
+\[
+ \partial_\varepsilon\operatorname{Re}w(E+i\varepsilon)=\operatorname{Im}\mathbb E\,G_H(0,0,E+i\varepsilon)=\int_\R\frac{\varepsilon\,d\nu(t)}{(t-E)^2+\varepsilon^2}\qquad(\varepsilon>0).
+\]
+Integrate over $0<\varepsilon<1$. By Tonelli's theorem
+\[
+ \operatorname{Re}w(E+i)\ge\int_\R\tfrac12\log\Bigl(1+\frac1{(t-E)^2}\Bigr)d\nu(t)\ge\int_{|t-E|<1}\log\frac1{|t-E|}\,d\nu(t),
+\]
+and the last integral is the one in the statement. The integrand there is at least $\nu((E-\delta,E+\delta))/t$ for $t>\delta$.

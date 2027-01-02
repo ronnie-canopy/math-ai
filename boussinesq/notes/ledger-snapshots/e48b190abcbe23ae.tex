@@ -1,0 +1,25 @@
+% bsq_0_green_jacobi_inversion.tex Proposition 4.5 prop:singular
+Fix $x$ where the coefficients defining $J$ are regular.
+\begin{enumerate}
+\item[(i)] On $\widetilde{\mathcal K}$ the differential $dz/\cF_y$ has divisor $(2g-2)P_\infty-\mathfrak c$, where $\mathfrak c=\sum_Qc_QQ$ is a sum over the singular preimages, with $c_Q\ge1$ and $\deg\mathfrak c=2\delta$.
+\item[(ii)] $\Omega(x)=d\zeta\,(1+O(\zeta^{-1}))$ at $P_\infty$, and
+\[
+\operatorname{div}\Omega(x)=\Dd(x)+\Dd^*(x)-2P_\infty+\sum_Q(\operatorname{ord}_Q\phi-c_Q)\,Q,
+\]
+where $\Dd(x)$ and $\Dd^*(x)$ are the divisors of zeros of $\psi(P,x)$ and $\psi^*(P,x)$ on the nonsingular part of the affine curve. Hence $\deg\Dd(x)+\deg\Dd^*(x)=2g-\sum_Q\operatorname{ord}_Q\phi$.
+\item[(iii)] If $\phi$ does not vanish at the points of $\Sigma$, then $\operatorname{div}\Omega(x)=\Dd(x)+\Dd^*(x)-2P_\infty-\mathfrak c$. In this case the two order formulas and the degree conclusion of Theorem~\ref{thm:diff}(iii) still hold, including on fibers containing singular points.
+\item[(iv)] If $\ker(L_p-z_0)$ contains two linearly independent eigenfunctions of $P_m$ with the same eigenvalue $y_0$, then $\adj(y_0-J)=0$ at $z=z_0$, and $\phi$ vanishes at $(z_0,y_0)$.
+\end{enumerate}
+
+(i) On the nonsingular part of the affine curve, $dz/\cF_y=-dy/\cF_z$ is holomorphic and has no zeros, since $z$ or $y$ is a local coordinate there. At $P_\infty$, $\cF_y=\prod_{k\ne j}(y_j-y_k)$ is $p\,\zeta^{(p-1)m}(1+O(\zeta^{-1}))$ up to a constant factor, and $dz=p\zeta^{p-1}d\zeta$, so $dz/\cF_y$ is a constant multiple of $\zeta^{-2g}(1+O(\zeta^{-1}))\,d\zeta$, which has order $2g-2$ in $\kappa$. Let $Q$ be a singular preimage over $(z_0,y_0)\in\Sigma$, with local parameter $\tau$, and let $a=\operatorname{ord}_Q(z-z_0)$ and $b=\operatorname{ord}_Q(y-y_0)$. If $a\le b$, then $dz$ has order $a-1$, while $\cF_y$, which vanishes at $(z_0,y_0)$, has order at least $\min(a,b)=a$, so $dz/\cF_y$ has a pole at $Q$. If $b<a$, the same argument applies to $-dy/\cF_z$. The degree of a differential on $\widetilde{\mathcal K}$ is $2\tilde g-2$, so $\deg\mathfrak c=2g-2-(2\tilde g-2)=2\delta$.
+
+(ii) The behavior at $P_\infty$ comes from the weights, as in the proof of Theorem~\ref{thm:diff}(i), which does not use that the curve is nonsingular. At a nonsingular point of the affine curve the proof of Theorem~\ref{thm:diff}(ii) applies without change. At a singular preimage, $\operatorname{ord}_Q\Omega(x)=\operatorname{ord}_Q\phi-c_Q$ by (i). The degree of $\operatorname{div}\Omega(x)$ is $2\tilde g-2$, which gives the last statement.
+
+(iii) The divisor follows from (ii). At each singular point the nonzero entry $\phi$ ensures corank one,
+so the same cyclic row exists even for a fiber containing singular points.
+On each normalized branch above such a point the pivot $\phi$ gives
+frames with both observed coordinates units. Thus these branches add
+zero to both orders. The product calculation of
+Theorem~\ref{thm:diff}(iii) on the normalization proves the assertion.
+
+(iv) The jets of the two eigenfunctions are linearly independent eigenvectors of $J$ for the eigenvalue $y_0$, so $y_0-J$ has rank at most $p-2$ and its adjugate is zero.

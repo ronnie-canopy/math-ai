@@ -30,9 +30,10 @@ They are the only solutions with these multipliers, of any size, that stay bound
 Let $\T=\R/\mathbb Z$. Write $\dot H^1$ for the real mean-zero functions with $\|p\|_1=\|p'\|_{L^2(\T)}<\infty$ and
 $L^2_0$ for the real mean-zero functions in $L^2(\T)$. For $(p,q)\in\dot H^1\times L^2_0$ put
 \[
- H=i\partial^3+ip\,\partial+i\partial\,p+q ,
+ H=i\partial^3+ip\,\partial+i\partial\,p+q .
 \]
-and let $\mathbf M(\lambda)$ be its monodromy matrix over one period in the variables $(y,y',y''+py)$. The multipliers are the
+In \cite{V} and its companion papers the operator is written $i(\partial^3+q_1\partial+\tfrac12q_1')-p$. Their $q_1$ and $p$ are
+$2p$ and $-q$ here. Let $\mathbf M(\lambda)$ be the monodromy matrix over one period in the variables $(y,y',y''+py)$. The multipliers are the
 eigenvalues of $\mathbf M(\lambda)$, and the ramifications are the zeros of the discriminant $\rho(\lambda)$ of its characteristic
 polynomial \cite[(1.5)--(1.10)]{BK1}. For $p=q=0$ the multipliers are $e^{ik}$ with $k^3=\lambda$, and the ramifications are $i(2\pi n/\sqrt3)^3$,
 $n\in\mathbb Z$, each a double zero of $\rho$.
@@ -112,7 +113,7 @@ problem is ill-posed, but prescribing $p(0)=p_0$ and decay at $+\infty$ leads to
 \begin{equation}\label{eq:int}
  p(t)=e^{-tA}p_0+\frac2{\sqrt3}\int_0^\infty\bigl(e^{-|t-s|A}-e^{-(t+s)A}\bigr)P\bigl(p(s)^2\bigr)\,ds .
 \end{equation}
-The factor $A$ in the source has cancelled the inverse of $2A$ in the Green function. By Cauchy--Schwarz and
+The factor $A$ in the source has canceled the inverse of $2A$ in the Green function. By Cauchy--Schwarz and
 $\sum_{n\ne0}(2\pi n)^{-2}=\frac1{12}$ one has $\|f\|_\infty\le\|f\|_1/(2\sqrt3)$, so $\|P(fg)\|_1\le\|f\|_1\|g\|_1/\sqrt3$. The least
 eigenvalue of $A$ is $\alpha=4\pi^2/\sqrt3$. The difference of semigroups in \eqref{eq:int} has operator norm at most $e^{-\alpha|t-s|}$, with integral at most $2/\alpha$. Therefore the integral term is bounded in $C_b([0,\infty);\dot H^1)$ by
 \[
@@ -660,9 +661,9 @@ normalized to mean one, is meromorphic in $\zeta$ with poles independent of $x$.
 \[
  D_j(\zeta)=(\zeta+ik_j)^3-\zeta^3=3ik_j(\zeta-r_j^+)(\zeta-r_j^-),\qquad r_j^\pm=\frac{k_j(\pm1-i\sqrt3)}{2\sqrt3} .
 \]
-The points $r_j^\pm$, $j\ne0$, have mutual distances at least $2\pi/\sqrt3$. Draw the disc of radius one about each.
+The points $r_j^\pm$, $j\ne0$, have mutual distances at least $2\pi/\sqrt3$. Draw the disk of radius one about each.
 
-Let $\zeta$ lie outside the discs and $|\zeta|$ be large. Put $g_j=|j|\min(|\zeta-r_j^+|,|\zeta-r_j^-|)$. The larger of the two distances is at least
+Let $\zeta$ lie outside the disks and $|\zeta|$ be large. Put $g_j=|j|\min(|\zeta-r_j^+|,|\zeta-r_j^-|)$. The larger of the two distances is at least
 $c(|\zeta|+|j|)$, so $|D_j|\ge cg_j(|\zeta|+|j|)$. Treating $8|j|\le|\zeta|$ and $8|j|>|\zeta|$ separately one finds
 \[
  \sum_{j\ne0}g_j^{-2}\le C|\zeta|^{-2},\qquad \sum_{j\ne0}g_j^{-1}\le C|\zeta|^{-1/2}.
@@ -673,8 +674,8 @@ So the null vector has a nonzero mode $y_0$. For $y_0=1$ the other modes satisfy
  \sum_{j\ne0}|D_j||y_j|^2\le C\sum_{j\ne0}\frac{|V_{j0}|^2}{|D_j|}\le C|\zeta|,\qquad
  \sum_{j\ne0}|y_j|\le\Bigl(\sum_{j\ne0}\frac1{|D_j|}\Bigr)^{1/2}C|\zeta|^{1/2}\le C|\zeta|^{-1/4}.
 \]
-Now let $\zeta$ be in the disc about $\zeta_0=r_n^\pm$, where $|n|$ is large. On the modes other than $0,n$ the bounds of Lemma~\ref{lem:schur} hold in the whole
-disc. The Schur complement on the modes $0,n$ is $\operatorname{diag}(0,D_n(\zeta))+T(\zeta)$ with $T$ analytic and bounded independently of $n$.
+Now let $\zeta$ be in the disk about $\zeta_0=r_n^\pm$, where $|n|$ is large. On the modes other than $0,n$ the bounds of Lemma~\ref{lem:schur} hold in the whole
+disk. The Schur complement on the modes $0,n$ is $\operatorname{diag}(0,D_n(\zeta))+T(\zeta)$ with $T$ analytic and bounded independently of $n$.
 It vanishes at $\zeta_0$, since $n$ is not active, so $|T(\zeta)|\le C|\zeta-\zeta_0|$, whereas $|D_n(\zeta)|\ge cn^2|\zeta-\zeta_0|$. Thus
 $y_0=1$ is again possible, with $y_n=O(n^{-2})$, and the other modes have $\ell^1$ norm $O(1/|n|)$.
 

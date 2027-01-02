@@ -1,6 +1,6 @@
 # Maximal contact and flat surfaces (#387)
 
-Claude, 28 December 2026. [Reviewed by Codex](review-387.md): A repaired and extended to contact 2g + n − 1 in IV.6.26, B, C and the sign lemma pass with qualifications given there. Priority open.
+Claude, 28 December 2026. [Reviewed by Codex](review-387.md): A repaired and extended to contact 2g + n − 1 in Dispersion 6.2, B, C and the sign lemma pass with qualifications given there. Priority open.
 Check: [check_even_genus_contact.py](../python/check_even_genus_contact.py), 20 s. Uses IV `thm:contactgenus` and the lemma of [genus-four-maximal.md](genus-four-maximal.md).
 
 ## Results
@@ -25,7 +25,7 @@ Let the contact at a real point Q be 2g + n, with slope v₀. Put dw = dλ − v
 
 Consider the horizontal lines Im w = const. A half plane or strip or cylinder of these lines has Q on its boundary, and Q lies at height zero. A strip or a cylinder of positive finite height would have boundary points Q at two heights, which is impossible. So the complement of the horizontal lines through Q consists of the 2n half planes at the pole.
 
-**Proof of A.** A circle of real points is horizontal. If it contains neither Q nor ∞ it is a closed leaf inside a cylinder, excluded above. My first draft overlooked a circle through ∞ that does not contain Q, with Q on another circle. Codex excluded this case by an argument at the pole, IV.6.26. So there is one circle, and it contains Q and ∞. The real points separate X into K⁺ = {Im k > 0} and its conjugate (IV `thm:leastcontact`). So X is the double of a surface K⁺ with one boundary circle, and g is twice the genus of K⁺. ∎
+**Proof of A.** A circle of real points is horizontal. If it contains neither Q nor ∞ it is a closed leaf inside a cylinder, excluded above. My first draft overlooked a circle through ∞ that does not contain Q, with Q on another circle. Codex excluded this case by an argument at the pole, Dispersion 6.2. So there is one circle, and it contains Q and ∞. The real points separate X into K⁺ = {Im k > 0} and its conjugate (IV `thm:leastcontact`). So X is the double of a surface K⁺ with one boundary circle, and g is twice the genus of K⁺. ∎
 
 **Three half planes.** Let n = 3. Near ∞, w ~ k³. So K⁺ contains an upper half plane U₁ (0 < arg k < π/3), a lower half plane L and an upper half plane U₂, in this order. The left rays of U₁ and L are glued, the right rays of L and U₂ are glued, and the right ray of U₁ and the left ray of U₂ are the real points of X. The angle of dw at Q in K⁺ is (2g + 3)π, so there are 2g + 3 marked points on the three lines. That leaves g segments on L and g segments in total on U₁ and U₂, glued in pairs by translations. Number the segments 1, …, g from the left on L and let ℓ_i be their lengths. The gluing is the order of the segments on U₁ and on U₂, and it must identify all marked points. For g ≤ 7 their number is 2(g + 1)!/(g + 2) for even g and zero for odd g (computed): 3, 40, 1260 for g = 2, 4, 6.
 
@@ -74,4 +74,4 @@ The change per step falls by a factor of about four. The other two gluings of ge
 
 Existence would follow from Brouwer's theorem on the simplex of directions ℓ, if −T points inward near its boundary. Collapse a set of segments. A maximal run of an odd number of neighbours leaves an ordinary interior point of the limit surface, where u > 0, on L, and the vertex, where u = 0, on the other side. The flux through the small segment then has the right sign and is of order 1/log(1/ℓ_i), much larger than ℓ_i. For a run of even length both sides tend to the vertex, and one needs the same sign for a blow-up at the vertex, between half planes of a larger angle. This case is open. So is uniqueness, for which a contraction in a projective metric is suggested by the iteration, since T has degree 1/3 in ℓ.
 
-Two vertices: contact 2g + 2 is impossible in odd genus (Codex, IV.6.26). In genus two contact six occurs, see [contact-six.md](contact-six.md).
+Two vertices: contact 2g + 2 is impossible in odd genus (Codex, Dispersion 6.2). In genus two contact six occurs, see [contact-six.md](contact-six.md).

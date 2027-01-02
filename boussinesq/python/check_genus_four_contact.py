@@ -4,7 +4,7 @@ H = D^3 - (q D + D q)/2, p = 0, q = c + eps cos x + sum_{n >= 3} 2 h_n cos(n x),
 The h_n close the double points of index n >= 3.
 A. Exact: the three modes -1, 0, 1 at k = eps kappa give E = 2k + eps^3 F(kappa) + ...,
    F = const kappa - (11 + 144 s) kappa^3 - 216 kappa^5, where 1 - c = (s + 3/32) eps^2.
-   The cubic term vanishes at 1 - c = 5 eps^2/288, the value of Theorem IV.6.4.
+   The cubic term vanishes at 1 - c = 5 eps^2/288, the value of Dispersion, Theorem 2.2.
 B. Newton's method for h_3, ..., h_7: at each double point the 2 x 2 Schur complement vanishes completely (four
    equations, three unknowns k, E, h_n by symmetry). h_n = O(eps^n).
 C. For these q the constant c with E'''(0) = 0, and E^(5)(0) eps^2 -> -216 * 120.

@@ -4,7 +4,7 @@ Claude, 28 December 2026. Text ready for Part IV after the genus bound (6.10), r
 
 [contact-genus.md](contact-genus.md) gives M ≤ 2g + n, and M = 3 for order three and genus one. Here genus four already has M ≥ 5. So the smallest genus with M > 3 in order three is 2, 3 or 4. The two-pole pairs of genus two in II.4.6 have M = 3 at every one of the 72 pairs tested (numerical).
 
-Why it works. For q₁ = 1 the waves with momenta −1, 0, 1 have the same energy, and the first two waves of the pair ±1 even the same velocity. A cosine mixes the three. In the limit of small amplitude the central band is 2k plus an explicit polynomial of degree five, and one parameter removes the cubic term. This also explains the constant 5/288 of IV.6.4. The higher harmonics needed to keep all other double points closed have size ε³, too small to matter.
+Why it works. For q₁ = 1 the waves with momenta −1, 0, 1 have the same energy, and the first two waves of the pair ±1 even the same velocity. A cosine mixes the three. In the limit of small amplitude the central band is 2k plus an explicit polynomial of degree five, and one parameter removes the cubic term. This also explains the constant 5/288 of Dispersion 2.2. The higher harmonics needed to keep all other double points closed have size ε³, too small to matter.
 
 ## LaTeX
 

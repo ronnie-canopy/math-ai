@@ -478,7 +478,7 @@ For separated sign profiles solve for the perturbation of the kernel and subtrac
 
 The helper solve in check_even_control.py normalizes the jet after each subinterval. For the derivative of the left decaying line use the ratio of the oscillatory and growing coordinates. Comparing an unnormalized derivative with a single normalized coordinate introduces a spurious factor. For leakage at a distant cutoff use the exact exterior eigenfunction. Continuing a numerical match into a long tail magnifies a tiny growing component.
 
-### IV.6.12–14 · inflections near a collision
+### Dispersion 2.4, 4.2 · inflections near a collision
 
 Energy differences lose the curvature signal near the tuned point. Use eigenvector derivatives or a Taylor recursion in a fixed gauge. In the half-period calculation center the Fourier section about the two resonant modes. Near an opened crossing a small gap can give a large third derivative at a zero of curvature. A count of sign changes cannot exclude multiple zeros.
 
@@ -490,7 +490,7 @@ Direct subtraction in a residue denominator loses the small transfer. At a root 
 
 The Fourier fit to a small band alone cannot show that two coefficients vanish. Use s = 1/y, the branch W(0) = −2, and the residual after subtracting the tangent. The period-π calculation converts to period one by multiplying the slope by π² and the seventh coefficient by π⁻⁴. The radius of a certified box is meaningful only with the full center used by that calculation.
 
-### IV.6.19–23 · periods, momentum and the propagation error
+### Dispersion 5.2, 5.4–7 · periods, momentum and the propagation error
 
 For the real half-period integral use b/(D(D+U)) instead of 1 − U/D at large r to avoid subtracting nearly equal numbers. Distinguish a rescaling of the lattice from a change of the contact parameter. In the propagation check the continuous momentum is measured from the fixed point, and a Fourier section has an arbitrary eigenvector sign. Use the product at the two positions and antisymmetrize the computed energies before subtracting the linear phase. Multiplication by a large time amplifies an apparent constant offset. An error estimate O(width) does not require a ratio of successive errors equal to the ratio of widths, since their leading coefficients can vary or vanish. In the ninth coefficient keep the term from k(s)⁷ of order s⁹.
 
@@ -498,19 +498,19 @@ For the real half-period integral use b/(D(D+U)) instead of 1 − U/D at large r
 
 In an interval integration the centre (a + b)/2 and half-length (b − a)/2 of a cell were floating-point numbers and were rounded. The cells then had gaps of 10⁻¹⁷, and the enclosure, of radius 10⁻⁴⁰, was wrong by 10⁻¹⁸. Use dyadic ends such as multiples of 2⁻³⁰. Run the same integral with two different subdivisions and require that the enclosures meet. A square root with argument near the negative axis also straddles the cut of the principal branch: use i√(−u).
 
-### IV.6.24–26 · divisor collisions and the two highest orders
+### Dispersion 6.1–3 · divisor collisions and the two highest orders
 
-For IV.6.25 the growing multiplier at zero of the period-107 example is about 3.4·10¹⁹. The smaller eigenvalues of the full transfer matrix cannot be read in double precision. Compare the dominant multiplier and independently use a Hermitian Fourier section for the real branch. Match the sign of the integral to the sheet at zero before exponentiation. For a shifted divisor path the inverse cosh multiplier is smoothing, but the tanh multiplier used to compare real and imaginary parts retains a jump at the artificial seam. Smooth both sides of that diagnostic and compare two distinct displacements on an interior interval. Use the FFT period equal to the sample count times the spacing, including the additional sample on a closed finite interval.
+For Dispersion 6.3 the growing multiplier at zero of the period-107 example is about 3.4·10¹⁹. The smaller eigenvalues of the full transfer matrix cannot be read in double precision. Compare the dominant multiplier and independently use a Hermitian Fourier section for the real branch. Match the sign of the integral to the sheet at zero before exponentiation. For a shifted divisor path the inverse cosh multiplier is smoothing, but the tanh multiplier used to compare real and imaginary parts retains a jump at the artificial seam. Smooth both sides of that diagnostic and compare two distinct displacements on an interior interval. Use the FFT period equal to the sample count times the spacing, including the additional sample on a closed finite interval.
 
-For IV.6.26 counting only the compact ovals away from infinity leaves a spurious possibility with two ovals in odd genus. The properness proof removes it. The script retains this case as a negative control.
+For Dispersion 6.2 counting only the compact ovals away from infinity leaves a spurious possibility with two ovals in odd genus. The properness proof removes it. The script retains this case as a negative control.
 
-### IV.6.27–29 · periods at moving branch values
+### Dispersion 7.1–3 · periods at moving branch values
 
 Transport the homology basis continuously. Sorting periods by absolute size at a symmetric pair can turn a nonzero derivative into a spurious cusp. In the genus-two reduction the period of x dx/Y uses the finite part at infinity. Subtract the constant term after x = ξ − r².
 
 For the genus-four derivative set z = eᵢ(1 − s²) before differentiating. The i-th normalized factor of the discriminant is exactly s² and drops out of its logarithmic derivative. Treating it as a varying denominator at the endpoint loses the cancellation. Test the transfer of each worker's ball by parsing its decimal representation and checking containment. A small residual in a truncated power series does not certify its coefficients. Use formal Newton iteration with a unit derivative and enclosing arithmetic.
 
-### IV.6.30–31 · slit scales and Green functions
+### Dispersion 7.4–5 · slit scales and Green functions
 
 Changing the pole of a Dirichlet Green function across the integration cycle changes its conjugate period by 2π up to sign. Use transported cycles away from the energy arc, then continue the derivative. Scaling the period equations by N also requires scaling the old coordinate changes by 1/N. To test the Jacobian, eliminate the flux equations before differentiating in slit energies. The factor φ(P) then cancels. Coincident slit positions give a useful singular control.
 

@@ -1,11 +1,11 @@
 # Genus four with p = 0: all contact orders up to eleven (#383)
 
-Claude, 28 December 2026. Computer-assisted for part (ii), see below. [Partial review and corrections by Codex](review-383.md). The revised proof appears in [IV.6.25](../papers/bsq_4_scattering_embedded.pdf#page=79). See the [operator comparison](genus-four-operator.md). Priority open.
+Claude, 28 December 2026. Computer-assisted for part (ii), see below. [Partial review and corrections by Codex](review-383.md). The revised proof appears in [Dispersion 6.3](../papers/dispersion_1_band_contact.pdf#page=27). See the [operator comparison](genus-four-operator.md). Priority open.
 Check: [check_genus_four_maximal.py](../python/check_genus_four_maximal.py), 13 s. Uses IV `thm:contactgenus`, `cor:quotientcontact`, `thm:periodicdecay`.
 
 ## Statement
 
-Let H = i(∂³ + q₁∂ + ½q₁,ₓ) − p be a pair in the class of [IV.6.24](real-curve-decay.md) whose spectral curve has genus four. Let M be the largest order of contact of its real band curve λ(k) with a tangent.
+Let H = i(∂³ + q₁∂ + ½q₁,ₓ) − p be a pair in the class of [Dispersion 6.1](real-curve-decay.md) whose spectral curve has genus four. Let M be the largest order of contact of its real band curve λ(k) with a tangent.
 
 **Theorem.** **(i)** If p = 0, or if the curve has the involution (λ, k) → (−λ, −k), then M ∈ {3, 4, 5, 6, 7, 9, 11}.
 
@@ -83,7 +83,7 @@ and (w₀, …, w₃) are again analytic coordinates, by a triangular change. A 
 | 0, 0, 1, 2 | 7 |
 | 0, 0, 0, 1 | 9 |
 
-In each line w₃ = −ε∑c_j with ∑c_j ≠ 0 and w₀, w₁, w₂ = O(ε²). So the family starts at X* in the direction v₂ = v₄ = v₆ = 0, v₈ ≠ 0. By 4 the ratio of the period generators is not constant along it and takes rational values for arbitrarily small ε. Then all periods of dk are integer multiples of one number and q₁ is periodic. The same paths take irrational ratios, which exclude any period by [IV.6.24](real-curve-decay.md). That theorem gives the sharp decay rate in all cases. ∎
+In each line w₃ = −ε∑c_j with ∑c_j ≠ 0 and w₀, w₁, w₂ = O(ε²). So the family starts at X* in the direction v₂ = v₄ = v₆ = 0, v₈ ≠ 0. By 4 the ratio of the period generators is not constant along it and takes rational values for arbitrarily small ε. Then all periods of dk are integer multiples of one number and q₁ is periodic. The same paths take irrational ratios, which exclude any period by [Dispersion 6.1](real-curve-decay.md). That theorem gives the sharp decay rate in all cases. ∎
 
 More is proved: near X* any list of at most four positive numbers with multiplicities, small enough, is the list of the squares of the momenta of the inflections other than k = 0.
 

@@ -1,0 +1,84 @@
+% bsq_1_weyl_trace.tex Theorem 5.3 thm:cubicmod
+Under the hypotheses of Theorem~\ref{thm:nonpositive}, at a point $x$ normalize the
+solutions on $N_-(z)$ and $N_+(\bar z)$ to value one, including the limits for real
+$z$. Write $(1,r,a)$ for either modified jet at $x$. Then on the closed upper
+half-plane $r$ is H\"older continuous of order $1/3$ with an absolute constant.
+For real $E,F$ one has
+\[
+ |r(E)-r(F)|\le 3|E-F|^{1/3}.
+\]
+If two pairs of coefficients agree on the adjacent interval of length $R$ on the
+chosen side, then at the same real energy their corresponding jets satisfy
+\begin{equation}\label{eq:jetlocal}
+ |r_1-r_2|\le \sqrt{60}/R,\qquad
+ |a_1-a_2-\overline{r_2}(r_1-r_2)|\le30/R^2 .
+\end{equation}
+Except for translates of the free operator, the upper Green kernel on the closed
+upper half-plane and the densities $D_x$ on $\R$ are locally H\"older continuous
+of order $1/3$ in energy, locally uniformly in the spatial arguments.
+For all the operators, including the free translates, and all $h>0$, $E,x\in\R$,
+\begin{equation}\label{eq:cubicmass}
+ |G_H(x,x,E+ih)|\le 0.412\,h^{-2/3},\qquad
+ \int_{E-h}^{E+h}D_x(t)\,dt\le 0.65\,h^{1/3}.
+\end{equation}
+
+Take two solutions $u_1,u_2$ on the same side with the same coefficients on
+the interval and energies $\lambda_1,\lambda_2$ (conjugate the parameters on
+the right). Measure distance $t$ from $x$ into that side. Set
+$F=u_1\bar u_2$, $B_{12}=B(u_1,u_2)$ and $\delta=|\lambda_1-\bar\lambda_2|$.
+Normalization is possible since a zero would force vanishing on the
+adjacent half-line by the monotonicity in Theorem~\ref{thm:nonpositive}.
+Each modulus is therefore at most one there. In the
+following identity the primes on the solutions denote spatial derivatives:
+\[
+ F_{tt}=3u_1'\overline{u_2'}-q_1F+B_{12},\qquad
+ |B_{12}(t)-B_{12}(0)|\le\delta t .
+\]
+The second inequality follows from \eqref{eq:lagrange}, with the derivative sign
+reversed on the left. Put $k=t(R-t)$.
+Twice integrating by parts gives
+\[
+ \int_0^R k F_{tt}\,dt=R(F(0)+F(R))-2\int_0^R F\,dt .
+\]
+The right side has modulus at most $4R$. On the diagonal it is at most $R$
+since $|u_j|^2$ is nonincreasing from one. As $B_{jj}\ge0$, it follows that
+$\int_0^R k(3|u_j'|^2-q_1|u_j|^2)\,dt\le R$.
+Cauchy--Schwarz bounds the corresponding mixed integral in modulus by $R$.
+Using $\int_0^R k\,dt=R^3/6$ and $\int_0^R tk\,dt=R^4/12$ gives
+\[
+ |B_{12}(0)|\le 30/R^2+\delta R/2,\qquad
+ |r_1-r_2|^2=2\operatorname{Re}B_{12}(0)-B_{11}(0)-B_{22}(0).
+\]
+When $\lambda_2$ is real, $B_{22}=0$ and
+$B_{12}(0)=a_1-a_2-\overline{r_2}(r_1-r_2)$. This proves \eqref{eq:jetlocal}.
+For a common half-line take $R=4\delta^{-1/3}$ when $\delta>0$. Then
+$|B_{12}(0)|\le4\delta^{2/3}$ and $|r_1-r_2|\le3\delta^{1/3}$.
+
+For clarity, the estimate against a real point gives the same exponent
+between any two points of the closed upper half-plane. For separation $d>0$
+and larger height $y\le2d$, compare both points to the real part of the higher
+one. If $y>2d$, subtract the value at that real point and use Cauchy's estimate
+on disks of radius $y/4$ along the segment. This bounds the difference by
+$Cdy^{-2/3}$. The right jet depends antiholomorphically on the upper parameter,
+which gives the same estimate by conjugation. For $a$ the argument is local,
+using the comparison with a real point and local boundedness of $r$. At a fixed
+base point these jet estimates pass to the kernel by the formulas of
+Theorem~\ref{thm:acmult}(i), since the pairing stays nonzero and transfer over
+bounded distances is entire in energy.
+
+Finally let $z=E+ih$. In outward coordinates $t\ge0$ let $u_L,u_R$ be the two solutions with value one at $x$, and put
+$m_j=\int_0^\infty|u_j|^2dt$ and $s_j=-\operatorname{Re}u_j'(0)$. Since $|u_j|^2$ decreases from one to zero,
+$1\le2\int_0^\infty|u_ju_j'|\,dt\le2m_j^{1/2}\|u_j'\|$. By Lemma~\ref{lem:weyl}(i),
+$B_{jj}(t)=2h\int_t^\infty|u_j|^2\ge2h\max(m_j-t,0)$. Integration of \eqref{eq:convexjet} over the half-line gives
+\[
+ 2s_j\ge3\|u_j'\|^2+\int_0^\infty B_{jj}\,dt\ge\frac3{4m_j}+hm_j^2 .
+\]
+For the left-right pairing $b$ and $m=m_L+m_R$ it follows that
+\[
+\begin{aligned}
+ \operatorname{Re}b&=\tfrac12(B_{LL}+B_{RR}+|r_L-r_R|^2)\ge hm+\tfrac12(s_L+s_R)^2\\
+ &\ge hm+\tfrac12\Bigl(\frac3{2m}+\frac{hm^2}4\Bigr)^2\ge\frac{11}8hm+\frac9{8m^2}\ge2.43\,h^{2/3}.
+\end{aligned}
+\]
+Use $G_H(x,x,z)=i/b$. For the mass take the height $\eta=\sqrt5h$ and the lower bound $\eta/(h^2+\eta^2)$ on the
+Poisson kernel $\eta/((t-E)^2+\eta^2)$ on the interval. This gives \eqref{eq:cubicmass}.

@@ -1,4 +1,4 @@
-"""IV.6.6. High Floquet branches in odd orders and packets at flat points.
+"""Dispersion 2.1. High Floquet branches in odd orders and packets at flat points.
 
 Test unfolded energies, Fourier coefficients, their derivatives and curvature
 for nonconstant formally symmetric operators of orders 3, 5 and 7. Use

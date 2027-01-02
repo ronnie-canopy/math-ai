@@ -1,0 +1,68 @@
+% bsq_9_point_spectra.tex Theorem 3.1 thm:cost
+Under the hypotheses of Theorem~\ref{thm:pointspectrum}, let the coefficients vary with a nonzero eigenvalue $E$ tending to zero. Put $r=\sqrt{|E|}$. The finite limits
+\[
+             (Q,P)=\lim_{E\to0}r^{-1}(\|q_1\|_1,\|p\|_1)
+\]
+are exactly the positive pairs with $QP\ge16$. The same limits are possible with compact support and point spectrum exactly $\{E\}$. In particular for any $\alpha,\beta>0$,
+\[
+ \inf_{E\text{ an eigenvalue}}(\alpha\|q_1\|_1+\beta\|p\|_1)
+     =(8\sqrt{\alpha\beta}+o(1))\sqrt{|E|},
+\]
+where the infimum is over the coefficients for fixed $E$.
+
+If $QP=16$, center an eigenfunction at any maximum of its modulus and normalize it to one there. In the variable $y=r(x-x_{\max})$ its modulus converges locally uniformly to
+\[
+                   (1-2|y|/P)_+^2 .
+\]
+In this variable the measures $r^{-2}q_1(x)\,dy$ and $-p(x)\,dy/E$ converge weakly to $Q\delta_0$ and Lebesgue measure restricted to $[-P/2,P/2]$, respectively.
+
+\emph{A limit equation.} Take a sequence with finite limits, use the stated normalization and write $U(y)$ for the eigenfunction, $V=q_1/r^2$, $W=-p/E$. Primes here denote $y$ derivatives. The norms $\|V\|_1,\|W\|_1$ tend to $Q,P$. The integrated flux identity \eqref{eq:densityflux} gives
+\[
+       3\|U'\|_2^2=\int V|U|^2\le\|V\|_1 .
+\]
+Thus after extraction $U\to U_0$ locally uniformly, $U_0(0)=1$, and $W\,dy\to\mu$ against continuous functions vanishing at infinity, with $\|\mu\|\le P$.
+
+We claim that $U_0(dy-d\mu)=0$. The issue is that $V$ may concentrate. Write $Z=U''+VU/2$ and $M=\|U'\|_\infty$, finite for each member. By IV.\eqref{IV-eq:canonical},
+\[
+       Z'=-i(E/r^3)(1-W)U-VU'/2 .
+\]
+On any unit interval the variation of $Z$ is at most $C(r^{-1}+M)$ for $r\le1$. Its average against a translate of a fixed smooth nonnegative bump of integral one supported in that interval is bounded independently of $r$, by integrating $U''$ twice against the bump. Hence $\|Z\|_\infty\le C(r^{-1}+M)$. Averaging $U'$ on intervals of length $h=\sqrt r$ gives
+\[
+ M\le 2/h+h\|Z\|_\infty+\|V\|_1/2 ,
+\]
+so $M=O(r^{-1/2})$ by absorption. Now $rZ'\to0$ in distributions by the definition of $Z$, and $rVU'\to0$ in $L^1$. This proves the claim since $|E|=r^2$. In particular $\mu$ equals Lebesgue measure on $\{U_0\ne0\}$, whose length is therefore at most $P$. No uniform bound on the heights of the coefficients was used.
+
+\emph{The length forced by the flux.} Put $f=|U|^{1/2}$. On the component of $\{U\ne0\}$ containing zero, write $U=f^2e^{i\theta}$. The pointwise flux identity gives
+\[
+           4f''=(3(\theta')^2-V)f,\qquad f(0)=1,\quad f'(0)=0 .
+\]
+As $0<f\le1$, for $y\ge0$ we obtain
+\[
+ f(y)\ge 1-\tfrac14\int_0^y(y-z)V_+(z)\,dz
+       \ge 1-\tfrac y4\int_0^\infty V_+ .
+\]
+These bounds apply up to the first zero, which cannot occur while the last expression is positive. Use the reflected bound on the left. Extract limits $m_-,m_+$ of the two half-line masses of $V_+$, so $m_-+m_+\le Q$. Thus $f_0=|U_0|^{1/2}$ is positive throughout $(-4/m_-,4/m_+)$, with an infinite endpoint for a zero mass. Consequently both masses are positive and
+\[
+                 P\ge4/m_-+4/m_+\ge16/(m_-+m_+)\ge16/Q .
+\]
+
+If $QP=16$, all inequalities are equalities. Both masses equal $Q/2$, the negative part of $V$ tends to zero in $L^1$, and $\mu$ is already exhausted on $(-P/2,P/2)$. Continuity gives $f_0(\pm P/2)=0$ and $f_0=0$ outside. For $0<y<P/2$ the first bound on $f$ improves the second by
+$\frac14\int_0^\infty\min(y,z)V_+(z)\,dz$.
+Taking the upper limit of this improvement and then letting $y$ increase to $P/2$ shows that the mass on $[\delta,\infty)$ tends to zero for each $\delta>0$. Reflection gives $V\,dy\to Q\delta_0$. On each open half of the interval $f_0$ is convex, by $4f''\ge-V_+$ in distributions on compact subintervals for all sufficiently late members. Its chord is the lower bound already proved, hence $f_0$ is linear there. The limits are unique, and convergence of the total variation norms to those of the limits gives tightness, proving the asserted convergence without extraction.
+
+\emph{Realizing the pairs.} Choose $a,c>0$. We construct a block on $[-a/r,c/r]$ with
+\[
+                    Q=4(1/a+1/c),\qquad P=a+c .
+\]
+These values fill the stated region by varying $a$ between zero and $P$ with $c=P-a$. Use the end profiles of the proof of Theorem~\ref{thm:pointspectrum}, measuring distance inward from each end and reversing the sign of $s$ at the right end. Omit the cutoff $b(rx-1)$ there, retaining the factor $b(\kappa x)$ in $t$ in the inward coordinate. Each end layer of length $1/\kappa$ has $q_1=0$ and $p=O(|E|)$. Beyond the layers $t=0$, so $p=-E$. The two continuations of $s/r$ in the coordinate $y=rx$ are
+\[
+ L(y)=\frac{2}{a+y+d},\qquad R(y)=\frac{-2}{c-y+d},
+ \qquad d=(1+2F(1))r/\kappa .
+\]
+Indeed $F(v)=F(1)+(v-1)/2$ for $v\ge1$. Use $L$ to the left of $-\eta$ and $R$ to the right of $\eta$ in the interior, where $\eta=r/\kappa\to0$. Between them put $s/r=B L+(1-B)R$ with $B=b((y+\eta)/(2\eta))$. Then
+\[
+ V=B(1-B)(L-R)^2-2B'(L-R)\ge0
+\]
+there and $V=0$ elsewhere. The first term has integral $O(\eta)$ and the second has integral tending to $4(1/a+1/c)$. The end layers contribute $O(r/\kappa)$ to $\|p\|_1/r$. Proposition~IV.\ref{IV-prop:embedded} gives the eigenvalue, and the perturbation steps of Theorem~IV.\ref{IV-thm:exact}(ii) remove all others at cost $o(r)$ in $L^1$.
+
+Finally $\alpha Q+\beta P\ge8\sqrt{\alpha\beta}$ with equality for $a=c=2\sqrt{\alpha/\beta}$. Any competing sequence of bounded normalized cost has a subsequence with finite limiting budgets. This proves the infimum formula.

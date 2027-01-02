@@ -1,0 +1,67 @@
+% bsq_5_recovery_nonuniqueness.tex Proposition 4.5 prop:insertionsum
+Suppose the background in Proposition~\ref{prop:insert} has period one and $f$
+is a Floquet solution with multiplier $\nu$, $|\nu|<1$. At each real energy $E$
+with distinct multipliers let $u$ run over one nonzero Floquet solution for each
+unit multiplier $\mu$. Put $b=B(u,u)$, $X_u(a)=\int_a^\infty\bar f u$, and
+$u^\sharp=u-fX_u/(\alpha+S)$. For any fixed $a$ the excess mass at aligned cuts is
+\[
+ \delta_a(u)=\lim_{N\to\infty}\int_{a-N}^{a+N}
+       (|u^\sharp|^2-|u|^2)\,dx=-\frac{|X_u(a)|^2}{S(a)}
+ \qquad(N\text{ integral}).
+\]
+In particular, for every Borel set $J$,
+\[
+ \frac1{2\pi}\int_J\sum_u\frac{\delta_a(u)}{|b|}\,dE
+       =-\frac{\|\mathbf1_J(H)f_a\|^2}{S(a)} .
+\]
+For $J=\R$ this is $-1$. In the one-channel case there is just one summand
+at almost every energy.
+
+Continue each simple Floquet wave locally to $z=E+i\varepsilon$, writing $u_z$
+for the continuation and $u_z^0=u_z-fX_{u_z}/S$ for its periodic left background
+transform. Then
+\[
+ \left.\frac12\frac d{d\varepsilon}
+ \log\frac{\int_a^{a+1}|u_z^0|^2}{\int_a^{a+1}|u_z|^2}\right|_{\varepsilon=0}
+ =-\frac{\delta_a(u)}{b}.
+\]
+
+The integral defining $X_{u_z}$ converges locally uniformly here since
+$|\bar\nu\mu(z)|<1$. For $z\ne\lambda_0$ it agrees with the expression in
+Theorem~\ref{thm:transform} by the Lagrange identity at infinity. The identities
+\eqref{eq:sharp2} extend by continuity through a regular insertion energy.
+At real energy the integrated mass difference from $a$ to $+\infty$ is
+$-|X_u(a)|^2/(\alpha+S(a))$, since the quotient tends to zero at the right.
+A shift by one multiplies $X_u$ by $\bar\nu\mu$ and $S$ by $|\nu|^2$.
+This proves the aligned limit, which may depend on $a$.
+
+For the last identity take $\alpha=0$ in the local formulas. This gives smooth
+periodic coefficients by the scaling of $S$, and $u_z^0$ has multiplier $\mu(z)$.
+For either solution the flux at $a$ times $|\mu(z)|^2-1$ equals $2\varepsilon$
+times its period mass. By \eqref{eq:sharp2} the transformed flux at $a$ is the
+original one plus $2\varepsilon |X_{u_z}(a)|^2/S(a)$. The flux $b$ is nonzero:
+a simple unit multiplier is orthogonal for $B$ to the other two eigenspaces,
+and $B$ is nondegenerate. Thus the period mass ratio equals the flux ratio
+for nonzero small $\varepsilon$, and differentiation gives the formula.
+At a finite cut the same logarithmic derivative of the flux ratio for $\alpha>0$
+is $|X_u(a)|^2/(b(\alpha+S(a)))$.
+
+For completeness, decompose by the Fourier series in the cell number with
+measure $d\theta/(2\pi)$, using $\sum_l e^{-il\theta}g(x+l)$ for $a\le x<a+1$.
+Parseval gives a unitary transform onto the direct integral of the cells.
+Matching jets give the boundary condition $w(a+1)=e^{i\theta}w(a)$, where $w$
+denotes the jet. The cell operators are self-adjoint by integration by parts and
+have compact resolvent by the Sobolev embedding on a bounded interval.
+The monodromy discriminant is entire and nonzero at $\lambda_0$ since $\nu$,
+$1/\bar\nu$ and the remaining unit multiplier are distinct. Its real zeros
+are discrete and meet only countably many fiber angles.
+
+Along a regular unit branch write $\mu(E)=e^{i\theta(E)}$. The flux identity
+at $E+i\varepsilon$ gives
+$-\theta'(E)b=\int_a^{a+1}|u|^2$, since the derivative of $|\mu|^2$
+in height is $-2\theta'(E)$. In the fiber expansion the squared overlap with
+the normalized wave is $|\int_\R\bar u g|^2/\int_a^{a+1}|u|^2$ for compactly
+supported $g$, and also for $g=f_a$ by exponential decay. Changing variables on
+each local branch, counting each pair of energy and angle once, therefore gives
+the spectral measure of $f_a$ as $\sum_u |X_u(a)|^2\,dE/(2\pi|b|)$.
+This proves the assertion, including absolute convergence.

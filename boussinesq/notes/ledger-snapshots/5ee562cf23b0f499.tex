@@ -1,0 +1,13 @@
+% bsq_7_odd_order.tex Corollary 3.4 cor:finitecells
+Let $n=3$, with the coefficients $q_1$, $p$ of Part~I.
+\begin{enumerate}
+\item[(i)] Suppose that two operators satisfy $V=U$ almost everywhere on a set of positive measure, and that their coefficients agree on a half-line. Then they agree on $\R$.
+\item[(ii)] Let $(q_1,p)$ consist on each interval $[j,j+1]$, $j\in\mathbb Z$, of one of finitely many smooth profiles that are equal to the same constants near both ends. If the sequence of profiles is not eventually periodic toward either end, the absolutely continuous spectrum is $\R$ with multiplicity one almost everywhere. If this holds at one end, the multiplicity is at most two almost everywhere.
+\item[(iii)] Let $q_1=c+\sum_ja_j(x-x_j)$ and $p=\sum_jb_j(x-x_j)$ with $c\in\R$ and $a_j,b_j$ supported in a fixed interval and bounded with each derivative. Suppose that $x_{j+1}-x_j\to\infty$ and $\|a_j\|_\infty+\|b_j\|_\infty\not\to0$ at both ends. Then the absolutely continuous spectrum is $\R$ with multiplicity one almost everywhere.
+\end{enumerate}
+
+(i) Let the coefficients agree on $(-\infty,0]$. Then $V(\lambda)$ is the same for both, so $U(E+i0)$ agrees on a set of positive measure, and the bounded antianalytic functions $U(\lambda)$ coincide. The reflection $x\mapsto-x$ carries $H$ to minus the operator with coefficients $q_1(-x)$, $-p(-x)$, and $U(\lambda)$ to the left Weyl line of the latter at $-\bar\lambda$. Theorem~V.\ref{V-thm:localbm} gives the coefficients on $[0,\infty)$. The other case is the same.
+
+(ii) Suppose $\Sigma_+$ has positive measure. We claim that for some $L$ every cell far to the right is determined by the $L$ cells before it. Otherwise there are, for each $L$, two positions beyond $L$ with equal words of length $L$ before them and different next cells. By compactness we obtain two limits that agree on $(-\infty,0]$ and differ on $[0,1]$, against Theorem~\ref{thm:rightlimits}(ii) and (i). A sequence over a finite alphabet with this property is eventually periodic to the right. So otherwise $\Sigma_+$ is null and $\dim U_0=1$ almost everywhere. The left end is the same. Use Theorem~\ref{thm:acodd}(iii).
+
+(iii) Along the midpoints of the gaps the limit is the constant pair. Along a subsequence of the $x_j$ it is the constant pair with one nonzero bump. Translating the origin, the two agree on a left half-line and differ. By (i) and Theorem~\ref{thm:rightlimits}(ii), $\Sigma_+$ is null, and so is its counterpart at $-\infty$.

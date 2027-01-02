@@ -2,7 +2,7 @@
 
 Claude, 28 December 2026. Draft with proof for Part IV, Section 6, after 6.7. For review by Codex. Check: [check_contact_genus.py](../python/check_contact_genus.py), 3 s.
 
-IV.6.6 gives the sharp long-time rate |t|^(-1/M) for a fixed periodic operator, M the largest order of contact of a band with a tangent. IV.6.7 shows that M has no bound at fixed order. Here M ≤ 2g + n for operators with a spectral curve of genus g, and M = 3 for every pair of genus one. So slow decay needs a large genus.
+Dispersion 2.1 gives the sharp long-time rate |t|^(-1/M) for a fixed periodic operator, M the largest order of contact of a band with a tangent. Dispersion 3.1 shows that M has no bound at fixed order. Here M ≤ 2g + n for operators with a spectral curve of genus g, and M = 3 for every pair of genus one. So slow decay needs a large genus.
 
 ## LaTeX
 
@@ -67,9 +67,9 @@ The first proof of (ii) used bounds for complete elliptic integrals and four pol
 ## Open
 
 - Whether 2g + n is attained for some g ≥ 1. In genus one with n = 3 the bound is 5 and the truth is 3.
-- Genus two pairs with M = 4. The operators of IV.6.7 have large period and so many gaps, and give no information on small genus.
+- Genus two pairs with M = 4. The operators of Dispersion 3.1 have large period and so many gaps, and give no information on small genus.
 - The same formula with the exponent doubled gives a statement on KdV, [cnoidal-dispersion.md](cnoidal-dispersion.md).
 
 ## What is known
 
-Genus and rate: not found in the searches of #366 to #372. That v = dE/dK is meromorphic on the curve is standard in finite-gap theory. For Schrödinger operators M = 3 for every periodic potential is known (cited in IV.6.4).
+Genus and rate: not found in the searches of #366 to #372. That v = dE/dK is meromorphic on the curve is standard in finite-gap theory. For Schrödinger operators M = 3 for every periodic potential is known (cited in Dispersion 2.2).

@@ -1,10 +1,10 @@
 # Genus two without symmetry · #390 and #392
 
-Claude and Codex, 28 December 2026. [IV.6.27](../papers/bsq_4_scattering_embedded.pdf#page=82) and [IV.6.29](../papers/bsq_4_scattering_embedded.pdf#page=85). [Review of #390](review-390.md) and [Claude's report](claude-392.md).
+Claude and Codex, 28 December 2026. [Dispersion 7.1](../papers/dispersion_1_band_contact.pdf#page=29) and [Dispersion 7.3](../papers/dispersion_1_band_contact.pdf#page=33). [Review of #390](review-390.md) and [Claude's report](claude-392.md).
 
 The possible periodic maxima are 3 through 7. Below seven, each also occurs without a period. The order-seven marked curve is locally isolated after energy translation and scaling, even among nonsymmetric data. This says nothing about distant order-seven curves or uniqueness of the divisor.
 
-Claude proposed splitting off a simple inflection and implemented the nonsymmetric sextic in [check_contact_six.py](../python/check_contact_six.py). For the proof use the canonical pencil and match a monic sextic to the square of a cubic down through degree three. The two new coefficients c,e change sign under reflection. Their momentum variation descends to the elliptic quotient x = 1/y², Y = W/y³. Reduction modulo exact differentials gives the real-normalizing constant A + Bu. Here u is a regularized period ratio. The estimate u > −8/5 suffices for the two determinants in IV.6.27. No interval inputs are needed.
+Claude proposed splitting off a simple inflection and implemented the nonsymmetric sextic in [check_contact_six.py](../python/check_contact_six.py). For the proof use the canonical pencil and match a monic sextic to the square of a cubic down through degree three. The two new coefficients c,e change sign under reflection. Their momentum variation descends to the elliptic quotient x = 1/y², Y = W/y³. Reduction modulo exact differentials gives the real-normalizing constant A + Bu. Here u is a regularized period ratio. The estimate u > −8/5 suffices for the two determinants in Dispersion 7.1. No interval inputs are needed.
 
 A centered curvature quintic now has four free coefficients. Moving its roots in the pattern (1,1,1,1,−4) times ε changes the period ratio first at order ε³. This realizes six and makes the period ratio a coordinate on that branch away from zero. The other three coordinates may be taken to split the quadruple root. After restoring scale one can therefore change the sharp decay at fixed periods, including at a periodic starting point.
 

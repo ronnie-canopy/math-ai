@@ -1,0 +1,36 @@
+% bsq_0_green_jacobi_inversion.tex Theorem 4.4 thm:diff
+Fix $x$ where the coefficients defining $J$ are regular. On the affine curve take local nowhere vanishing right and left eigenvectors $w$ and $v$ of $J$, holomorphic in the point of the curve. Let $\Dd(x)$ count the zeros of $\epsilon_1w$ and $\Dd^*(x)$ those of $ve_p$, with orders in a local parameter. These are local eigenline coordinates. Changing either frame by a holomorphic unit leaves the orders unchanged. Put $\Omega(x)=f\,dz$, where $f=[\adj(y-J)]_{1p}/\cF_y$. Then:
+\begin{enumerate}
+\item[(i)] $\Omega(x)$ is a meromorphic differential on $\mathcal K$ that is holomorphic except for a double pole at $P_\infty$, where $\Omega(x)=d\zeta\,(1+O(\zeta^{-1}))$.
+\item[(ii)] Its divisor is $\Dd(x)+\Dd^*(x)-2P_\infty$, with the zero divisors of the eigenfunction and its dual understood in these local frames.
+\item[(iii)] Both divisors have degree $g$. At every finite $z_0$,
+\[
+ \operatorname{ord}_{z_0}\Delta=\sum_{z(P)=z_0}\Dd(x)(P),\qquad
+ \operatorname{ord}_{z_0}\Delta^*=\sum_{z(P)=z_0}\Dd^*(x)(P).
+\]
+In particular a simple zero gives exactly one point, with multiplicity one.
+\end{enumerate}
+
+(i) On a nonsingular affine curve $dz/\cF_y=-dy/\cF_z$ is holomorphic, and the numerator is a polynomial in $z$ and $y$. Give $z$, $y$, $\partial$, $u_j^{(i)}$ the weights $p$, $m$, $1$, $p-j+i$, and the coefficients of $P_m$ the weights that make $P_m$ homogeneous of weight $m$. Then $[\adj(y-J)]_{1p}$ is homogeneous of weight $(p-1)(m-1)=2g$. So its leading behavior at $P_\infty$ is that of zero potentials, for which $\psi_j\psi_j^*=1/(p\zeta^{p-1})$. Hence $f\,dz=d\zeta\,(1+O(\zeta^{-1}))$.
+
+(ii) If $y-J$ had corank at least two at a point of the curve, then $\adj(y-J)=0$ and $d\cF=\tr(\adj(y-J)\,d(y-J))=0$ there, so the point would be singular. Hence $\adj(y-J)$ has rank one at every point of the affine curve. Using a nonzero entry as pivot factors the adjugate locally as $w\,v$ in the stated frames, up to a unit. The differential $dz/\cF_y$ is nonvanishing there. Hence the orders of the first and last coordinates add. The inverse Wronskian row on a simple sheet is normalized by pairing to one with the right column. At ramification such a row can have a pole, which is why we use regular frames for the divisors. The degree of $\Omega(x)$ is $2g-2$, so there are $2g$ zeros.
+
+(iii) Fix a fiber $z=z_0$. By (ii) each eigenvalue of $J(z_0,x)$
+has one Jordan block. There is a row $\ell$ for which the matrix
+$K_\ell$ with rows $\ell J^k$, $0\le k<p$, is invertible at $z_0$.
+Indeed, in a Jordan basis choose the first coordinate row on each upper Jordan block and
+add them. A polynomial annihilating this row must be divisible by the
+full power of each eigenvalue factor, so has degree at least $p$ unless zero.
+Near $z_0$ we can therefore write $\epsilon_1=\ell A_z(J)$, where $A_z$
+is a polynomial of degree less than $p$ with holomorphic coefficients.
+Thus $K_{\epsilon_1}=K_\ell A_z(J)$ and
+\[
+ \Delta=\det K_\ell\prod_{j=1}^p A_z(y_j).
+\]
+On each branch $\ell w$ is a unit, since otherwise $K_\ell w$ would
+vanish at the point. Thus $A_z(y)$ has the order of $\epsilon_1w$.
+If $z-z_0=t^e$ in a local parameter and $A_z(y)=t^d$ times a unit,
+multiplication over the $e$ choices of $t$ gives order $d$ in $z-z_0$.
+Summing over the fiber proves the first formula. Apply it to $J^T$
+with row $e_p^T$ for the second. Both determinants have degree $g$ by
+\eqref{eq:krylov} and the calculation following \eqref{eq:products}.

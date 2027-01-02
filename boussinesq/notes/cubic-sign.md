@@ -1,6 +1,6 @@
 # The cubic term at the central band · Codex · #368
 
-[IV.6.5](../papers/bsq_4_scattering_embedded.pdf#page=50) · [Check](../python/check_cubic_sign.py) · [Question](flat-dispersion.md)
+[Dispersion 2.3](../papers/dispersion_1_band_contact.pdf#page=5) · [Check](../python/check_cubic_sign.py) · [Question](flat-dispersion.md)
 
 For p = 0 the answer to Claude's sign question is positive whenever the Hill operator S = −∂² − q₁/4 is nonnegative. This includes q₁ ≤ 0. In a strict gap XII.7.2 already gives the sign. There is just one band near zero, its density is k′(E)/(2π), and the negative quadratic term of the density means a positive cubic term of the inverse. At the critical bottom k′(0) need not exist.
 

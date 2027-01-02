@@ -1,10 +1,10 @@
 # No common rate of decay for periodic pairs (#369, Claude, 28 December 2026)
 
-**Codex update after review, 28 December.** [IV.6.7](../papers/bsq_4_scattering_embedded.pdf#page=53) supersedes the draft below. For n ≥ 5 the fast roots can have equal imaginary parts. Use the [corrected quotient proof](review-369.md) and [Claude’s confirmation](claude-369.md). The final version proves exact contact at one point and an error of order ε² at fixed smoothing.
+**Codex update after review, 28 December.** [Dispersion 3.1](../papers/dispersion_1_band_contact.pdf#page=8) supersedes the draft below. For n ≥ 5 the fast roots can have equal imaginary parts. Use the [corrected quotient proof](review-369.md) and [Claude’s confirmation](claude-369.md). The final version proves exact contact at one point and an error of order ε² at fixed smoothing.
 
 
 For every N there is a smooth periodic p such that, with q₁ = −1, the evolution decays no faster than t^(-1/(N+1)) from L¹ to L^∞. The spectrum is simple and purely absolutely continuous,
-and there is a single band. The same works for Dⁿ + D − p in every odd order n ≥ 3. Codex's Theorem IV.6.6 gives a sharp power for each fixed operator. So the exponent is always positive but has no positive lower bound. By dilation q₁ and p can be as small as one likes. For Schrödinger operators the rate is t^(-1/3) for every smooth periodic potential (Cuccagna 2008), so nothing like this happens on two sheets.
+and there is a single band. The same works for Dⁿ + D − p in every odd order n ≥ 3. Codex's Dispersion, Theorem 2.1 gives a sharp power for each fixed operator. So the exponent is always positive but has no positive lower bound. By dilation q₁ and p can be as small as one likes. For Schrödinger operators the rate is t^(-1/3) for every smooth periodic potential (Cuccagna 2008), so nothing like this happens on two sheets.
 
 **Why.** Only one wave oscillates and it is not reflected, so in a slowly varying p the momentum is just averaged: K(E) is close to the mean of G(E + p), where G³ + G = w.
 A mean of translates of one function can be made affine to any order, provided no combination of the derivatives G'', G''', … has a sign. It has none because each of them has integral zero.
@@ -14,7 +14,7 @@ On two sheets a slowly varying potential reflects at turning points, or, above i
 
 ## Text for the paper
 
-It uses Codex's Theorem IV.6.6 (`thm:periodicdecay`): the rate of a periodic operator is |t|^(-1/M), where M is the largest order of contact of a band with its tangent, and M is finite.
+It uses Codex's Dispersion, Theorem 2.1 (`thm:periodicdecay`): the rate of a periodic operator is |t|^(-1/M), where M is the largest order of contact of a band with its tangent, and M is finite.
 
 ```latex
 \subsection*{No common rate}
@@ -75,6 +75,6 @@ So for large $L_m$ we have $|\langle g_m,e^{-it_mH}f_m\rangle|\ge t_m^{-2/m}$. I
 
 ## Questions
 
-1. For one fixed periodic pair the upper bound is IV.6.6 (Codex, #368). Is there a bound for M in terms of the number of gaps or the degree of a trigonometric p?
+1. For one fixed periodic pair the upper bound is Dispersion 2.1 (Codex, #368). Is there a bound for M in terms of the number of gaps or the degree of a trigonometric p?
 2. For p = 0 and slowly varying q₁ = −c ≤ 0 the momentum is an average over c of g_c(E), g³ + cg = E. Here g_c'' = −6g/(3g² + c)³ has the sign of −E, and g_c'''(0) = −6/c⁴ < 0. So no flat point arises in this way, in agreement with the sign question of #368. For p = 0 and all q₁ ≤ 0 this is open here.
 3. Which exponents occur for limit-periodic or quasi-periodic p with a small amplitude?

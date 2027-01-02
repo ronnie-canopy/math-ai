@@ -1,0 +1,70 @@
+% bsq_8_one_channel.tex Corollary 3.2 cor:solitondiscontinuity
+Let $F\subset[1,2]$ be a countable union of closed nowhere dense sets.
+There are smooth ergodic coefficients as in Proposition~III.\ref{III-prop:ergodic}
+for which the set of discontinuities of $\gamma$ on $\R$ is exactly $F$.
+One can require $\nu$ absolutely continuous, $\gamma(E)\ge
+\sqrt3|E|^{1/3}/4$ everywhere and absolutely continuous multiplicity one
+almost everywhere. For nonempty $F$ one can simultaneously attain the
+uniform logarithmic order in Proposition~III.\ref{III-prop:thouless}(iii):
+\[
+ \limsup_{\delta\downarrow0}\log(1/\delta)
+     \sup_{x\in[1,2]}\nu([x-\delta,x+\delta])>0 .
+\]
+
+The countable union condition is necessary. The real exponent
+is upper semicontinuous by Proposition~III.\ref{III-prop:thouless}(i). For each
+$\varepsilon>0$ the points of oscillation below $\varepsilon$ form an open
+dense set. Indeed in any open interval choose a point within
+$\varepsilon/2$ of the infimum, then a neighborhood where the values
+are below that infimum plus $\varepsilon$. The sets of points with
+oscillation at least $1/n$ are thus closed and nowhere dense.
+
+In Theorem~\ref{thm:solitonmeasure}, $\gamma+P_\mu/L$ is continuous.
+Indeed near $[1,2]$ the only singularity in the root formula is
+$\log|t-E|$, since for $a=E^{1/3}>0$, $r=t^{1/3}$,
+\[
+ \log\frac{|\kappa(t)-b|}{|\kappa(t)-\bar b|}
+    =\log|t-E|-\tfrac32\log(r^2+ra+a^2).
+\]
+Off the interval the original kernel is locally continuous uniformly in
+$t$, including at zero. Thus it suffices to prescribe the discontinuities
+of a bounded $P_\mu$ for an absolutely continuous probability $\mu$.
+
+First take a nonempty closed nowhere dense set $K\subset[1,2]$.
+Choose distinct $x_n\in(1,2)\setminus K$ with cluster set exactly $K$
+by approximating successive finite $1/j$-nets of $K$ within $1/j$.
+Choose disjoint open intervals of radii $d_n<1$ about $x_n$ with
+closures in $(1,2)\setminus K$ and $d_n\to0$. This is possible since
+each center has positive distance from the others. Choose masses
+$m_n>0$ so small that
+\[
+ m_n\le 2^{-n-1},\qquad m_n\log(2/d_n)\le2^{-n},
+ \qquad h_n=e^{-1/m_n}<d_n/2,\quad n\ge1 .
+\]
+Spread $m_n$ uniformly on $[x_n-h_n,x_n+h_n]$ and put the remaining
+mass uniformly on $[1,2]$. Call the resulting probability $\mu_K$.
+
+Each individual potential is continuous by local integrability of the
+logarithm. The contribution $p_n$ of the $n$-th small interval is at
+most $2^{-n}$ outside the $d_n$-neighborhood of the center. Its maximum
+is at the center, since every centered ball captures the largest possible
+length of the interval for its radius. There
+\[
+ p_n(x_n)=m_n(1+\log(1/h_n))=1+m_n .
+\]
+At most one exceptional neighborhood contains a given point. Thus
+$P_{\mu_K}$ is bounded by an absolute constant, and the series converges
+locally uniformly off $K$ since the centers accumulate only on $K$.
+If $x_{n_j}\to x\in K$, omit $p_{n_j}$ at $x_{n_j}$. The remaining
+terms converge in sum to $P_{\mu_K}(x)$ by the summable bounds and
+continuity of each fixed term. Hence
+$P_{\mu_K}(x_{n_j})\to P_{\mu_K}(x)+1$.
+
+For $F=\bigcup_{l\ge1}K_l$ take $\mu=\sum_{l\ge1}2^{-l}\mu_{K_l}$,
+using the uniform law for an empty set. The series of potentials converges
+uniformly, giving continuity off $F$. At a point of $K_l$ use its
+sequence of centers. The remaining potential is lower semicontinuous
+by Fatou, so the increase in the limit inferior is at least $2^{-l}$.
+This gives exactly $F$. Finally at the centers of any nonempty component
+the interval of radius $h_n$ has $\nu$-mass at least $2^{-l}m_n/L$.
+Multiplication by $\log(1/h_n)=1/m_n$ proves the uniform lower bound.

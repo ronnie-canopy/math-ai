@@ -1,0 +1,118 @@
+% bsq_4_scattering_embedded.tex Proposition 2.2 prop:cs
+\begin{enumerate}
+\item[(i)] $n$ is the restriction to the sector $|\arg\zeta|\le\frac\pi6$ of an entire function of $\zeta$, and
+$n(0)=\psi_{0,xx}(a)$, where $\psi_0$ is the solution of $L_3\psi_0=0$ with $\psi_0=1$ for $x\le-a$. For real
+$\lambda\ne0$,
+\[
+k^2|\alpha|^2=2\operatorname{Re}\bigl(\zeta^2D\,\bar\beta\bigr) .
+\]
+\item[(ii)] $0$ is not an eigenvalue of $H$. A real $\lambda\ne0$ is an eigenvalue if and only if $D(\lambda)=0$; then
+$\alpha=0$, $\psi=\beta\chi$ with $\beta\ne0$, and $\psi$ spans the eigenspace. $D$ has finitely many real zeros
+$\lambda_1,\dots,\lambda_N$, and they are simple:
+\[
+D'(\lambda_j)=-\frac{i}{3\zeta^2}\int_\R\psi\,\bar\chi\,dx=-\frac{i\beta}{3\zeta^2}\int_\R|\chi|^2dx\ne0 .
+\]
+\item[(iii)] Let $\lambda\ne0$ be real with $D(\lambda)\ne0$. Up to a factor there is one solution $\varphi$ of
+$H\varphi=\lambda\varphi$ that is bounded on $\R$; it has the two forms of Proposition~\ref{prop:scat}(iii), with
+$T(\lambda)=\overline{D(\lambda)}/D(\lambda)$ and $B(\varphi,\varphi)=-3k^2$. The solutions $\psi$, $\varphi$, $\chi$
+have the pattern of $B$ of Theorem~I.\ref{I-thm:ac}(ii), and parts (iv) and (v) of Theorem~I.\ref{I-thm:ac} and parts (ii),
+(iii), (iv) of Proposition~\ref{prop:scat} hold at $\lambda$. Thus there is no reflection at these energies.
+\item[(iv)] Let $\Sigma'=\R\setminus\{0,\lambda_1,\dots,\lambda_N\}$. For $\lambda\in\Sigma'$ let
+$\varphi(\cdot,\lambda)$ be the bounded solution with $\varphi(x)=(e^{ikx}+c\,e^{\zeta x})/(\sqrt3|k|)$ for $x\le-a$, so
+that $B(\varphi,\varphi)=-1$, and $\hat f(\lambda)=\int_\R\overline{\varphi(x,\lambda)}f(x)\,dx$ for $f\in L^2(\R)$ of
+compact support. Then $\langle f,E(\Delta)g\rangle=\frac1{2\pi}\int_\Delta\overline{\hat f}\,\hat g\,d\lambda$ for
+every Borel set $\Delta\subset\Sigma'$, and $f\mapsto\hat f$ extends to a unitary map of the orthogonal complement of
+the eigenfunctions $\psi(\cdot,\lambda_j)$ onto $L^2(\R,\frac{d\lambda}{2\pi})$ that carries $H$ to the multiplication
+by $\lambda$. So the spectrum of $H$ is $\R$; it is absolutely continuous of multiplicity one, apart from the $N$ simple
+eigenvalues $\lambda_j$, which lie in it; there is no singular continuous spectrum.
+\item[(v)] Let $\log D$ be the continuous branch on $\{\operatorname{Im}\lambda\ge0\}\setminus\{0,\lambda_1,\dots,\lambda_N\}$
+that tends to zero at infinity, and
+\[
+\xi_K(t)=\frac1\pi\operatorname{Im}\log D(t+i0),\qquad t\in\Sigma' .
+\]
+Then $\xi_K$ is bounded, and for $\operatorname{Im}z>0$
+\[
+\log D(z)=\int_\R\frac{\xi_K(t)}{t-z}\,dt,\qquad
+\operatorname{tr}\bigl((H-z)^{-1}-(H_0-z)^{-1}\bigr)=-\int_\R\frac{\xi_K(t)}{(t-z)^2}\,dt .
+\]
+On $\Sigma'$,
+\[
+T(\lambda)=e^{-2\pi i\,\xi_K(\lambda)},\qquad
+\xi_K'(\lambda)=-\frac1{2\pi}\int_\R\Bigl(|\varphi(x,\lambda)|^2-\tfrac13|\lambda|^{-2/3}\Bigr)dx .
+\]
+$\xi_K$ jumps by $-1$ at each eigenvalue $\lambda_j$ and by $\frac{2-m}3$ at $0$, where $m$ is the order of the
+zero of $n$ at $\zeta=0$. It is $0$ if $\psi_{0,xx}(a)\ne0$ and $2$ otherwise (Proposition~\ref{prop:moments}(ii)),
+so the jump at $0$ is $\frac23$ or $0$. Moreover,
+\[
+\xi_K(t)=\mp\frac{\int q_1}{6\pi}\,|t|^{-1/3}-\frac{\int p}{6\pi}\,|t|^{-2/3}+O\bigl(|t|^{-4/3}\bigr),\qquad t\to\pm\infty .
+\]
+Hence, with the inner integral as in Proposition~\ref{prop:scat}(iv) and the outer one over the $N+2$ intervals of
+$\Sigma'$,
+\[
+\int_\R\int_\R\Bigl(|\varphi(x,\lambda)|^2-\tfrac13|\lambda|^{-2/3}\Bigr)dx\,d\lambda=2\pi\Bigl(\frac{2-m}3-N\Bigr) .
+\]
+\item[(vi)] The wave operators $W_\pm=\operatorname{s-lim}_{t\to\pm\infty}e^{itH}e^{-itH_0}$ exist and are complete:
+each is an isometry of $L^2(\R)$ onto the orthogonal complement of the eigenfunctions. The scattering operator
+$S=W_+^*W_-$ is $T(H_0)$: in terms of the Fourier transform $(\mathcal F_0f)(k)=\int_\R e^{-ikx}f(x)\,dx$,
+\[
+(\mathcal F_0Sf)(k)=T(k^3)\,(\mathcal F_0f)(k) .
+\]
+\end{enumerate}
+
+What does not depend on the compact support is proved for all integrable coefficients in Proposition~\ref{prop:decay}, whose proof uses only \eqref{eq:Bfree} from here. Here are
+the rest and the exact forms.
+
+(i) By \eqref{eq:Bright} at $x=a$, $n(\zeta)=(\psi_{xx}+\zeta\psi_x+\zeta^2\psi)(a)\,e^{-\zeta a}$. The jet of $\psi$ at $a$
+is the solution at $a$ of an equation whose coefficients are polynomials in $\zeta$ (through $z=\zeta^3$), with the
+jet $(1,\zeta,\zeta^2)e^{-\zeta a}$ at $-a$; so it is entire in $\zeta$, and at $\zeta=0$ it is the jet of $\psi_0$.
+
+Let $\lambda\ne0$ be real. Where the coefficients vanish,
+$B(e^{\theta x},e^{\sigma x})=(\theta^2-\theta\bar\sigma+\bar\sigma^2)\,e^{(\theta+\bar\sigma)x}$. Let $\theta$ and
+$\sigma$ be cube roots of $z$. Since $\bar z=-z$, $\theta^3+\bar\sigma^3=0$, so
+$\theta^2-\theta\bar\sigma+\bar\sigma^2=0$ unless $\theta=-\bar\sigma$, and then it is $3\theta^2$. The pairs with
+$\theta=-\bar\sigma$ are $(\zeta,-\bar\zeta)$, $(-\bar\zeta,\zeta)$ and $(ik,ik)$. So
+\begin{equation}\label{eq:Bfree}
+B(e^{\zeta x},e^{-\bar\zeta x})=3\zeta^2,\qquad B(e^{-\bar\zeta x},e^{\zeta x})=3\bar\zeta^2,\qquad
+B(e^{ikx},e^{ikx})=-3k^2,
+\end{equation}
+and $B$ vanishes on the other six pairs of the three exponentials. Now $B(\psi,\psi)$ is constant by
+the Lagrange identity (Lemma~I.\ref{I-lem:lagrange}) and zero for $x\le-a$. For $x\ge a$ it is
+$3\zeta^2D\bar\beta+3\bar\zeta^2\beta\bar D-3k^2|\alpha|^2$ by \eqref{eq:Bfree}.
+
+(ii) For $x\le-a$ a solution of $Hu=0$ is a polynomial of degree at most two; if it is square integrable it vanishes
+there, and then everywhere. For real $\lambda\ne0$ the criterion, the eigenspace, the simplicity of the zeros and the formula for $D'(\lambda_j)$ are
+Proposition~\ref{prop:decay}(ii), (iv). By (i) also $\alpha=0$ where $D=0$, so $\psi=\beta e^{-\bar\zeta x}=\beta\chi$ for $x\ge a$.
+
+The entire function $n$ is not identically zero, and $D\to1$ at infinity in the closed upper half plane
+(Proposition~\ref{prop:scat}(v)). So $n$ has finitely many zeros in the closed sector, and $D$ finitely many real
+zeros.
+
+(iii) Except for the last statement this is Proposition~\ref{prop:decay}(ii).
+The proof of Proposition~\ref{prop:scat}(ii) shows that its integral converges uniformly near every point of the
+closed upper half plane where $\lambda\ne0$ and $D\ne0$, so (ii) there extends to these $\lambda$ by continuity; and
+the proof of Proposition~\ref{prop:scat}(iv) used only this, part (iii) and Theorem~I.\ref{I-thm:ac}(v).
+
+(iv) This is Proposition~\ref{prop:decay}(iii), with $\R\setminus\Sigma'$ finite. The singular part of the spectral measure lives on this set, so it is a sum of the
+eigenprojections described in (ii).
+
+(v) $D$ has no zeros in the open upper half plane, so $\log D$ is analytic there, and it is continuous up to
+$\Sigma'$. Near $\lambda_j$, $D$ is analytic with a simple zero. Near $0$, $D=c\,\zeta^{m-2}(1+O(\zeta))$ with
+$c\ne0$. So $\log D$ has at most logarithmic singularities on the real axis, its imaginary part is bounded, and
+$\log D=O(|\lambda|^{-1/3})$ at infinity by Proposition~\ref{prop:scat}(v). By Cauchy's formula on half disks with
+indentations at $0$ and the $\lambda_j$, for $\operatorname{Im}z>0$,
+\[
+\log D(z)=\frac1{2\pi i}\int_\R\frac{\log D(t+i0)}{t-z}\,dt,\qquad0=\frac1{2\pi i}\int_\R\frac{\log D(t+i0)}{t-\bar z}\,dt .
+\]
+Adding the complex conjugate of the second equation to the first gives the first formula of (v). Its derivative is
+$D'/D=\int\xi_K(t)(t-z)^{-2}dt$, and $-D'/D$ is the trace of the difference of the resolvents by
+Proposition~\ref{prop:scat}(ii) and (vi). By (iii), $T=\bar D/D=e^{-2i\arg D}$, and
+$\frac{d}{d\lambda}\arg T=-2\pi\xi_K'$ is the integral of Proposition~\ref{prop:scat}(iv).
+
+On a small half circle around $\lambda_j$ in the upper half plane, from left to right, $\arg(\lambda-\lambda_j)$
+goes from $\pi$ to $0$; so $\xi_K$ jumps by $-1$. Around $0$, $\arg\zeta=\frac13(\arg\lambda-\frac\pi2)$ goes from
+$\frac\pi6$ to $-\frac\pi6$, so $\arg D$ changes by $(2-m)\frac\pi3$. The expansion at infinity is the imaginary part
+of Proposition~\ref{prop:scat}(v): for $t\to\pm\infty$, $\zeta_+^{-1}=|t|^{-1/3}e^{\pm i\pi/6}$. Finally $\xi_K$ tends to
+zero at both ends of the line, so the sum of its changes over the intervals of $\Sigma'$ is minus the sum of its
+jumps, $N-\frac{2-m}3$; multiply by $-2\pi$.
+
+(vi) This is Proposition~\ref{prop:decay}(iv).

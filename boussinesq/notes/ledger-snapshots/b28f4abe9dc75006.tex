@@ -1,0 +1,26 @@
+% bsq_12_cells_zero_energy.tex Proposition 5.2 prop:markovcells
+\emph{Correlated cells.} Place smooth unit cells, zero near the ends, whose transfers permute the same two lines, on the edges of a stationary irreducible finite Markov chain with transition probabilities $P_{ij}$ and stationary law $\pi$. Write $Y_{ij}$ for the logarithmic stretch and $\sigma_{ij}=(-1)^{F_{ij}}$. Suppose the first equation below has a solution and define $v$ by the second:
+\[
+ c_i=\sum_j P_{ij}(Y_{ij}+\sigma_{ij}c_j),\qquad
+ v=\sum_{i,j}\pi_iP_{ij}(Y_{ij}+\sigma_{ij}c_j-c_i)^2.
+\]
+\begin{enumerate}
+\item[(i)] A cycle with an odd number of exchanges suffices for solvability. For $v>0$ the conclusions of Theorem~\ref{thm:odddyson}(i) hold with this $v$.
+\item[(ii)] For $v=0$ the transfers at zero are uniformly bounded and $\nu((-h,h))\asymp h$.
+\item[(iii)] For each fixed $d\ge1$ there are such chains with identical joint laws at any $d$ cell sites, realizing all $v\ge0$.
+\end{enumerate}
+
+(i) A nonzero homogeneous solution would propagate its maximum modulus along every edge, with signs prescribed by $\sigma_{ij}$, contradicting that cycle. For the state $I_k$ after $k$ cells,
+$Z_k=X_k+s_kc_{I_k}-c_{I_0}$ is a bounded-step martingale. By stationarity $\mathbb EZ_k^2=kv$, so $v=\lim_k\mathbb EX_k^2/k$. In \eqref{eq:dysoncount} the predictable signs preserve squared increments and the mixed terms still have mean zero. Thus Theorem~\ref{thm:odddyson}(i) holds for $v>0$.
+
+(ii) For $v=0$ every corrected increment vanishes, so the transfers and their inverses are uniformly bounded at zero. Then $\nu((-h,h))\asymp h$. Indeed on $N=\lceil A/h\rceil$ cells the upper trace bound with one anchor per column is $m+1+Ch^2N^2$. A solution with unit initial jet times a smooth cutoff in $x/N$ supported in $(0,1)$ and equal to one on the middle third has norm at least $c\sqrt N$ by observability and residual norm at most $C/\sqrt N$. For fixed large $A$ its normalization contributes at least $3/4$ to the trace.
+
+(iii) Fix $d\ge1$. Use the stretching and exchanging cells $A,B$ of Theorem~\ref{thm:odddyson}(iii), rescaling the basis so $Y_B=0$. A third smooth cell $C$ consists of two copies of $B$ compressed to half length with $Q$ multiplied by four. Its transfer is conjugate to $T_B^2=-I$.
+
+Concatenate independent words starting with $A$ followed by $r$ letters from $\{B,C\}$, where $r=d+1,d+2$ with equal probability. Choose odd parity of the number of $B$'s with probability $q\in(0,1]$, even otherwise, then choose uniformly within that parity. Use the stationary chain of paths from a common vertex back to itself, one path per word with separate internal vertices. The two consecutive lengths make it aperiodic. Conditional on the word boundaries, each set of at most $d$ tail letters per word consists of independent fair choices, since at least one letter remains to enforce parity. Thus the joint laws at any $d$ cell sites are independent of $q$, even at arbitrary separations.
+
+At the common vertex put $c=\kappa/(2q)$, with $\kappa$ the log stretch of $A$. Solve backward along the tails, so only the first edge of each word contributes a corrected increment, up to sign $\kappa-2c$ for odd parity and $\kappa$ for even. The mean is zero. Since the stationary frequency of the vertex is the reciprocal mean word length,
+\[
+ v=\frac{\kappa^2(1-q)}{q\,\mathbb E(1+r)} .
+\]
+Hence the same observations allow every positive leading constant in the Dyson law and also the linear order at $q=1$.

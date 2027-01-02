@@ -231,10 +231,9 @@ For $v\in W^{n,2}(\R)$ the Cauchy--Schwarz inequality and Plancherel's theorem g
 \]
 Also $\|(iD_\alpha^n-\tau)^{-1}\|\le\frac43$. Hence for complex $\nu$ with $|\nu-\tau|<\frac34(1-\sqrt\delta)$ the operator $H_\alpha-\nu$ is invertible from $W^{n,2}(\R)$ to $L^2(\R)$, with an inverse holomorphic in $\nu$. The same holds with $th_j$ in place of $h_j$, $0\le t\le1$.
 
-\emph{From the inverse to the splitting.} Given a point $x'$ and a vector $b$ there is exactly one $v\in L^2(\R)$ that solves $(H_\alpha-\nu)v=0$ off $x'$, is in $W^{n,2}$ on each side, and whose jet has the jump $b$ at $x'$. Indeed take a function $g$ of support near $x'$, smooth on each side, with this jump and with norm at most $C|b|$, and subtract from it $(H_\alpha-\nu)^{-1}f$, where $f$ is $(H_\alpha-\nu)g$ computed off $x'$. Two such $v$ differ by an element of $W^{n,2}(\R)$ in the kernel, so by zero.
-Let $S_\alpha(\nu)$ be the space of the solutions $u$ of $Hu=\nu u$ for which $e^{-\alpha x}u$ is square integrable at $+\infty$, and $U_\alpha(\nu)$ that for $-\infty$. We have shown that $S_\alpha(\nu)\oplus U_\alpha(\nu)$ is the space of all solutions, and that the projector on the jets of the first at $x'$ along those of the second is holomorphic in $\nu$, continuous in $t$, and bounded uniformly in $x'$ on smaller discs. Its rank is therefore that for $t=0$, $\nu=\tau$. The equation $i\kappa^n=\tau$ has one purely imaginary root and $k$ roots on each side, with $|\operatorname{Re}\kappa|\ge\sin\frac\pi n>\mu$. So $\dim S_{-\mu}=k$ and $\dim S_\mu=k+1$.
+\emph{From the inverse to the splitting.} Let $S_\alpha(\nu)$ be the space of the solutions $u$ of $Hu=\nu u$ for which $e^{-\alpha x}u$ is square integrable at $+\infty$, and $U_\alpha(\nu)$ that for $-\infty$. The step of the same name in the proof of Theorem~I.\ref{I-thm:ac} uses only the inverse just found, and it holds with $W^{n,2}$ and $\C^n$ in place of $W^{3,2}$ and $\C^3$. So $S_\alpha(\nu)\oplus U_\alpha(\nu)$ is the space of all solutions, and the projector on the jets of the first at $x'$ along those of the second is holomorphic in $\nu$, continuous in $t$, and bounded uniformly in $x'$ on smaller disks. Its rank is therefore that for $t=0$, $\nu=\tau$. The equation $i\kappa^n=\tau$ has one purely imaginary root and $k$ roots on each side, with $|\operatorname{Re}\kappa|\ge\sin\frac\pi n>\mu$. So $\dim S_{-\mu}=k$ and $\dim S_\mu=k+1$.
 
-\emph{(i).} The operators $H_\alpha-\nu$ remain invertible for $\alpha$ close to $\pm\mu$. As $\alpha$ increases, $S_\alpha$ increases and $U_\alpha$ decreases, and the dimensions are locally constant. So $S_\alpha$ and $U_\alpha$ are constant near $\alpha=\pm\mu$. A jet at $x$ is bounded by a constant times the $L^2$ norm of the solution on $[x,x+1]$. Hence for some $\epsilon>0$ the jets of the solutions in $S_{\pm\mu}$ are $O(e^{(\pm\mu-\epsilon)x})$ at $+\infty$, those in $U_{\pm\mu}$ are $O(e^{(\pm\mu+\epsilon)x})$ at $-\infty$, and every solution whose jet is $O(e^{\pm\mu x})$ at one end belongs to the corresponding space. For $\nu=\tau$ put $K^{ss}=S_{-\mu}$, $K^u=U_\mu$ and $K^c=S_\mu\cap U_{-\mu}$. Since $S_{-\mu}\subset S_\mu$ and $S_{-\mu}\oplus U_{-\mu}$ is everything, $S_\mu=K^{ss}\oplus K^c$ and $\dim K^c=1$. Now $S_\mu\oplus U_\mu$ is everything, which proves (i).
+\emph{(i).} As in the proof of Theorem~I.\ref{I-thm:ac}(i), $S_\alpha$ and $U_\alpha$ are constant for $\alpha$ near $\pm\mu$. So for some $\epsilon>0$ the jets of the solutions in $S_{\pm\mu}$ are $O(e^{(\pm\mu-\epsilon)x})$ at $+\infty$, those in $U_{\pm\mu}$ are $O(e^{(\pm\mu+\epsilon)x})$ at $-\infty$, and every solution whose jet is $O(e^{\pm\mu x})$ at one end belongs to the corresponding space. For $\nu=\tau$ put $K^{ss}=S_{-\mu}$, $K^u=U_\mu$ and $K^c=S_\mu\cap U_{-\mu}$. Then $S_\mu=K^{ss}\oplus K^c$, $\dim K^c=1$, and $S_\mu\oplus U_\mu$ is everything, which proves (i).
 
 \emph{(ii).} The vanishing follows from the rates in (i), which are strict, since $B$ is constant and $\mathbf B$ is bounded. In
 a basis of $K^u$, $\varphi$, a basis of $K^{ss}$ the matrix of $B$ is
@@ -242,7 +241,7 @@ $\left(\begin{smallmatrix}0&0&X\\0&b&0\\X^*&0&0\end{smallmatrix}\right)$, so $X$
 $K^u\oplus K^{ss}$ the signature is $(k,k)$. So $b>0$ if $p_+=k+1$, and $b<0$ if $p_+=k$.
 
 \emph{(iv), the kernel identity.} We prove this first, without using (iii).
-Let $\operatorname{Im}\nu>0$ and $|\nu-\tau|<\frac34(1-\sqrt\delta)$. If $k$ is even, $S_{-\mu}(\nu)\subset N_+(\nu)$ and $N_-(\nu)\subset U_{-\mu}(\nu)$, and the dimensions agree by Lemma~\ref{lem:odd}(iii). If $k$ is odd, $U_\mu(\nu)\subset N_-(\nu)$ and $N_+(\nu)\subset S_\mu(\nu)$, with the same conclusion. So the projector $P(x',\nu)$ of Lemma~\ref{lem:odd}(iv) continues holomorphically to this disc. With the entire dependence of the transfer
+Let $\operatorname{Im}\nu>0$ and $|\nu-\tau|<\frac34(1-\sqrt\delta)$. If $k$ is even, $S_{-\mu}(\nu)\subset N_+(\nu)$ and $N_-(\nu)\subset U_{-\mu}(\nu)$, and the dimensions agree by Lemma~\ref{lem:odd}(iii). If $k$ is odd, $U_\mu(\nu)\subset N_-(\nu)$ and $N_+(\nu)\subset S_\mu(\nu)$, with the same conclusion. So the projector $P(x',\nu)$ of Lemma~\ref{lem:odd}(iv) continues holomorphically to this disk. With the entire dependence of the transfer
 matrix on $\nu$ this gives the continuation of the kernel, and at the center the spaces are the indicated sums by (i). For the formula, let $U$ and $S$ be the limits of $N_-$ and $N_+$, and let $u$
 be the solution with the jet $e_n$ at $x'$; then $B(u,v)=\overline{v(x')}$, because $\mathbf E$ vanishes in the
 last column and $\mathbf B_0$ has the entry $1$ at the place $(0,n-1)$. With bases $\{u_i\}$ of $U$ and $\{u_i^*\}$ of the $B$-orthogonal complement of $S$, dual
@@ -265,7 +264,7 @@ $(x,x')$, which gives $x>x'$, and continuity gives the diagonal.
 uniformly in the base point. Hence the kernel identity gives boundedness of $\varphi$, and its jet is
 bounded by the local estimate in Lemma~\ref{lem:odd}. For the free operator the central plane wave
 of modulus one has $B(\varphi,\varphi)=n(-1)^k$ by the antidiagonal formula. If $M$ is small after the scaling and $|\nu-\tau|\le\frac14$, the inverses of $H_\alpha-\nu$ and of its free counterpart, and with them the two projectors, differ by $O_n(M^2)$.
-Cauchy's formula on this disc and the free diagonal give the derivative estimates in (iv). Undoing the scaling multiplies the diagonal by $r^{1-n}$ and each energy derivative by $r^{-n}$.
+Cauchy's formula on this disk and the free diagonal give the derivative estimates in (iv). Undoing the scaling multiplies the diagonal by $r^{1-n}$ and each energy derivative by $r^{-n}$.
 
 \emph{The bound in (iii).} After the scaling let $M\le\frac14$. We compare the diagonal with the free one, with a constant that does not depend on $n$. Take $\alpha=-\mu$ for even $k$ and $\alpha=\mu$ for odd $k$, and put $R=(iD_\alpha^n-\tau)^{-1}$ and $\mathcal V=\sum_jh_jD_\alpha^j$. By the proof of (iv) the kernel of $(R^{-1}+\mathcal V)^{-1}$ at $(x,x)$ is $G_H(x,x,\tau+i0)$, and that of $R$ is the free value, with imaginary part $\frac1{2n}$.
 Let $W$ be the Fourier multiplier with the symbol $w=\max(\frac12,\rho)^{n-2}$. Then
@@ -320,7 +319,7 @@ $5\cdot10^{-13}$ of its largest entry. At $\lambda=\pm3\cdot10^4,\dots,\pm3\cdot
 $(>1,>1,>1,1,<1,<1,<1)$, the entries of the matrix of $B$ that should vanish do, to $6\cdot10^{-12}$,
 $B(\varphi,\varphi)<0$, and $7|\lambda|^{6/7}|\varphi|^2-1$ decreases from $-0.04$ to $-0.003$; (iv) holds to
 $4\cdot10^{-8}$; and on a circle of 200 periods (1527 exponentials) the eigenfunction expansion holds to
-$1.4\cdot10^{-8}$ for Gaussian windows at $\pm2\cdot10^6$. Continuation discs and density derivatives
+$1.4\cdot10^{-8}$ for Gaussian windows at $\pm2\cdot10^6$. Continuation disks and density derivatives
 were added on 2026-12-19. The threshold $(\Phi M)^n$, its sharpness and the comparison of the diagonals are by Codex (26 December 2026, issues 294 to 296, notes/odd-sharp-frequency.md, notes/odd-uniform-density.md), read and shortened by Claude. They replace thresholds of the order $(2n/\pi)^{n/2}M^n$ found with cones. The bound with $R_n$ is Codex's as well (issue 299, notes/odd-finite-threshold.md, \texttt{check\_odd\_finite\_threshold.py}). The second note excludes zeros from $(3M)^n$, and notes/odd-density-two.md from $(2M)^n$, with interval arithmetic for the orders up to $59$ (\texttt{check\_odd\_density\_two.py}). The scripts \texttt{check\_odd\_golden.py} and \texttt{check\_odd\_uniform\_density.py} test \eqref{eq:symbolgap} and \eqref{eq:goldenbudget} on a grid, the constants in ball arithmetic, the monodromy of periodic operators at the end point $(\Phi M)^n$ up to order $17$ and the diagonal against its free value. The script \texttt{check\_constant\_cn.py} encloses the earlier constants $C_n$ in ball arithmetic for
 odd $3\le n\le11$. It verifies the scalar bounds at $5,7,9,11$. An earlier quadratic form for $n=5$, also verified there, excludes zeros on all of $|\lambda|>C_5M^5$ (notes/draft-history.md). For periodic examples of orders $5,7$ it samples both signs just above the threshold
 ($M$ estimated on a grid), checks the multipliers and central sign, and finds $\min|\varphi|/\max|\varphi|>0.5$
@@ -602,7 +601,7 @@ by continuity on the diagonal. At a regular real energy the plane waves $e^{ik_j
 $B$-orthogonal, and $B(e^{ik_jx},e^{ik_jx})=-\sigma'(k_j)$ is minus the group velocity: $B$ is the flux. The other solutions come in pairs
 $e^{ikx}$, $e^{i\bar kx}$, each $B$-null and pairing with its partner, so they span planes of signature $(1,1)$. Hence
 $\#\{j:\sigma'(k_j)<0\}-\#\{j:\sigma'(k_j)>0\}=p_+-p_-$: the excess of waves moving one way over those moving the other is fixed by the
-signature of $B$, $\pm1$ for odd order (a polynomial of odd degree crosses each level once more upwards than downwards, or the reverse) and
+signature of $B$, $\pm1$ for odd order (a polynomial of odd degree crosses each level once more upward than downward, or the reverse) and
 $0$ for even order. Theorem~\ref{thm:acodd}(iii) says that this excess survives every bounded perturbation: the radicals $V_0$ and $U_0$ are
 $B$-null subspaces, each of dimension at most $\min(p_+,p_-)$ (the Witt index), so at least $|p_+-p_-|$ directions are left. For Schr\"odinger operators the
 excess is zero, and nothing protects the absolutely continuous spectrum from localization. The analogy with chiral edge channels is only an
@@ -820,7 +819,7 @@ Call an end \emph{good} if there are bounded intervals $I_j$ tending to it, with
 \[
  (g,Ag)\ge-\epsilon_j\|g\|^2\qquad(g\in C_c^\infty(I_j)) .
 \]
-Equivalently, some locally uniform limit of translates of $H$ towards that end, with all derivatives of the coefficients, has a nonnegative velocity
+Equivalently, some locally uniform limit of translates of $H$ toward that end, with all derivatives of the coefficients, has a nonnegative velocity
 operator. If $\inf\sigma_{\rm ess}(A)\ge0$, both ends are good.
 
 \begin{theorem}\label{thm:velessential}
@@ -1027,14 +1026,14 @@ The form gives $X^*X\ge1-Z^*Z$, $Y^*Y\ge1-WW^*$ and $Y^*(W'-Z')X=W-Z$. Therefore
 
 (i) Let $\varepsilon>0$. Outside a subset of $A$ of measure $\varepsilon$, $\|Z_U(0,E)\|$ is bounded away from one, and there are finitely many $Z_j$ and disjoint $A_j$ covering the rest with $\|Z_U(x,E)-M\cdot Z_j\|\le\varepsilon$ for $E\in A_j$ and all $x>0$. The function $M\cdot Z_j-Z_V(x,\lambda)$ is analytic in the upper half-plane, bounded by two and tends to zero locally uniformly. Its boundary values tend to zero weakly-$*$ in $L^\infty$, since translated Poisson kernels span a dense subspace of $L^1$. For the first term they are the values at real energy, as the action is continuous there. Integrate over the $A_j$ and add.
 
-(ii) The estimate at complex energies shows that $Z_V(x_j,\lambda)$ is determined up to an error tending to zero with $m\to\infty$, uniformly in $j$, by the coefficients on $[x_j-m,x_j]$. After passing to a subsequence of frames, $Z_V(x_j,\cdot)$ converges locally uniformly to the graph of $V^+$. The same argument for the negative spaces $U^\perp$, run backwards, gives the convergence of $Z_U(x_j,\cdot)$. The boundary values converge weakly-$*$. By (i) the limits have equal integrals over every bounded $A\subset\Sigma_+$, so $V^+=U^+$ almost everywhere on $\Sigma_+$. Their pairing is nondegenerate almost everywhere by Theorem~\ref{thm:acodd}(i). So $B$ is definite on both, and the multiplicity is $n$ by Theorem~\ref{thm:acodd}(iii). Reversing $x$ and $J$ gives the assertion at $-\infty$.
+(ii) The estimate at complex energies shows that $Z_V(x_j,\lambda)$ is determined up to an error tending to zero with $m\to\infty$, uniformly in $j$, by the coefficients on $[x_j-m,x_j]$. After passing to a subsequence of frames, $Z_V(x_j,\cdot)$ converges locally uniformly to the graph of $V^+$. The same argument for the negative spaces $U^\perp$, run backward, gives the convergence of $Z_U(x_j,\cdot)$. The boundary values converge weakly-$*$. By (i) the limits have equal integrals over every bounded $A\subset\Sigma_+$, so $V^+=U^+$ almost everywhere on $\Sigma_+$. Their pairing is nondegenerate almost everywhere by Theorem~\ref{thm:acodd}(i). So $B$ is definite on both, and the multiplicity is $n$ by Theorem~\ref{thm:acodd}(iii). Reversing $x$ and $J$ gives the assertion at $-\infty$.
 \end{proof}
 
 \begin{corollary}\label{cor:finitecells}
 Let $n=3$, with the coefficients $q_1$, $p$ of Part~I.
 \begin{enumerate}
 \item[(i)] Suppose that two operators satisfy $V=U$ almost everywhere on a set of positive measure, and that their coefficients agree on a half-line. Then they agree on $\R$.
-\item[(ii)] Let $(q_1,p)$ consist on each interval $[j,j+1]$, $j\in\mathbb Z$, of one of finitely many smooth profiles that are equal to the same constants near both ends. If the sequence of profiles is not eventually periodic towards either end, the absolutely continuous spectrum is $\R$ with multiplicity one almost everywhere. If this holds at one end, the multiplicity is at most two almost everywhere.
+\item[(ii)] Let $(q_1,p)$ consist on each interval $[j,j+1]$, $j\in\mathbb Z$, of one of finitely many smooth profiles that are equal to the same constants near both ends. If the sequence of profiles is not eventually periodic toward either end, the absolutely continuous spectrum is $\R$ with multiplicity one almost everywhere. If this holds at one end, the multiplicity is at most two almost everywhere.
 \item[(iii)] Let $q_1=c+\sum_ja_j(x-x_j)$ and $p=\sum_jb_j(x-x_j)$ with $c\in\R$ and $a_j,b_j$ supported in a fixed interval and bounded with each derivative. Suppose that $x_{j+1}-x_j\to\infty$ and $\|a_j\|_\infty+\|b_j\|_\infty\not\to0$ at both ends. Then the absolutely continuous spectrum is $\R$ with multiplicity one almost everywhere.
 \end{enumerate}
 \end{corollary}
@@ -2419,7 +2418,7 @@ If also $f\in D(Q)$, then $U_t f\in D(Q)$ for every $t$ and
 Fix a realization where Theorems~\ref{thm:acodd} and~\ref{thm:meanflux} and the estimates
 in their proofs hold at almost every energy. The representation follows from
 Theorem~\ref{thm:acodd}(ii) and the factorization of $\mathcal K$ in Theorem~\ref{thm:meanflux}.
-Indeed the map from the weighted fibre to $\C^d$ has rows $v_j^*/\sqrt{2\pi|b_j|}$,
+Indeed the map from the weighted fiber to $\C^d$ has rows $v_j^*/\sqrt{2\pi|b_j|}$,
 so it is isometric modulo the null space and onto by independence. On each multiplicity
 set choose measurable eigenvectors by projecting the coordinate vectors onto the ordered
 eigenspaces and applying Gram--Schmidt, skipping zero remainders. Rotations within a
@@ -2516,7 +2515,7 @@ the removable singularity at one. Applying this with $x=\xi/\xi_0$ gives
 \]
 The same bound holds with $\mathcal V$ in place of $A$, by applying it to
 $U_su$ and taking the current limit already proved. In the spectral representation
-this bounds each velocity almost everywhere on the interval. Take integer centres
+this bounds each velocity almost everywhere on the interval. Take integer centers
 $e$ and replace $e$ by $E$ in the leading term at cost $O(\rho^{-1})$.
 On bounded energy intervals the graph norm bound on $A$ likewise bounds
 $\mathcal V$. This proves the estimate. It has optimal remainder order already for
@@ -2679,21 +2678,21 @@ No priority claim is made.
 Return to the odd-order operator of Section~\ref{sec:odd} with coefficients of period one.
 Write $D=-i\partial$ and $H=\sigma_n D^n+\sum_{j=0}^{n-2} b_j(x)D^j$.
 On periodic functions put $H(k)=H(D+k)$, meaning substitution in the displayed expression,
-and $A(k)=H'(k)$. These are the fibres of $H$ and $A=i[H,Q]$ under the transform
+and $A(k)=H'(k)$. These are the fibers of $H$ and $A=i[H,Q]$ under the transform
 $\sum_{\ell\in\mathbb Z}e^{-ik(x+\ell)}f(x+\ell)$, $|k|\le\pi$.
 
 \begin{theorem}\label{thm:fibredecay}
-There is a bounded self-adjoint correction $K$ acting fibrewise such that
+There is a bounded self-adjoint correction $K$ acting fiberwise such that
 \[
  U_t^*(Q+K)U_t=Q+K+t\mathcal V\quad\text{on }W^{n-1,2}(\R)\cap D(Q),
 \]
 where $\mathcal V$ acts by the band derivatives. For constant coefficients take $K=0$.
 Otherwise set $r=\max\{j:b_j\text{ is nonconstant}\}$. The singular values of the
-correction on each fibre satisfy, uniformly in $k$ for large $j$,
+correction on each fiber satisfy, uniformly in $k$ for large $j$,
 \[
  c j^{-(n-r)}\le s_j(K(k))\le C j^{-(n-r)} .
 \]
-The lower bound holds also for the approximation numbers of any other bounded fibrewise
+The lower bound holds also for the approximation numbers of any other bounded fiberwise
 correction with the same velocity, almost everywhere in $k$.
 \end{theorem}
 
@@ -2765,7 +2764,7 @@ the corresponding rows $j+h$. The resulting square matrix has diagonal moduli at
 $cN^{-p}$ and off-diagonal norm at most $C a^{-2}N^{-p}$ by the entry estimate.
 Fixing $a$ sufficiently large bounds its least singular value below by $cN^{-p}/2$.
 Its dimension is comparable to $N$, giving the lower bound by compression.
-Any two corrections differ by an operator commuting with the evolution, hence fibrewise
+Any two corrections differ by an operator commuting with the evolution, hence fiberwise
 with $H(k)$ almost everywhere by taking rational times. The selected rows and columns
 are disjoint and correspond to distinct simple energies, so this compression is unchanged.
 \end{proof}
@@ -3002,10 +3001,10 @@ $\operatorname{Im}z=-sm(s)$. Indeed the estimate gives closed range and the adjo
 estimate gives dense range. Both domains are $W^{n,2}$ by relative boundedness of
 the lower terms with bound zero. For compactly supported tests the resolvent there
 agrees at large positive imaginary $z$ with $e^{-sX}(H-z)^{-1}e^{sX}$.
-To see this, allow complex $s$ in a fixed disc. For $z=iM$ with $M$ large the
+To see this, allow complex $s$ in a fixed disk. For $z=iM$ with $M$ large the
 lower terms times the free resolvent are uniformly $O(M^{-1/n})$, so the inverse
 is analytic in $s$. On the imaginary diameter the equality is unitary conjugation,
-hence it holds throughout the disc in test pairings. By ellipticity, duality and
+hence it holds throughout the disk in test pairings. By ellipticity, duality and
 interpolation the inverse maps $W^{-1,2}$ to $W^{n-1,2}$ locally boundedly.
 Pairing point masses as in Theorem~I.\ref{I-thm:onesidedcone} and undoing the weights
 therefore gives the kernel continuation.
@@ -3044,16 +3043,16 @@ the half-lines of the estimate.
 Even a small negative $m(0)$ can destroy analyticity of the density of states.
 In order three take $q_1=\varepsilon>0$ small and $p=\tau\cos(2\pi x)$ with uniform
 random translate. At $\tau=0$ the band $k^3-\varepsilon k$ has a simple isolated
-fibre eigenvalue at its nondegenerate minimum $k=\sqrt{\varepsilon/3}$.
+fiber eigenvalue at its nondegenerate minimum $k=\sqrt{\varepsilon/3}$.
 The minimum persists for sufficiently small nonzero $\tau$ by the analytic contour
 projection and the implicit function theorem. An interval of length $h$ above the
 minimum thus has density of states mass at least $c\sqrt h$: the mean local trace is
-the integral of the fibre count against $dk/(2\pi)$ by the periodic transform.
+the integral of the fiber count against $dk/(2\pi)$ by the periodic transform.
 Here $m(0)=-\varepsilon$ and the translation flow is ergodic.
 
 \begin{status}
 Codex, 26 December 2026. check\_odd\_cone.py checks the extrema and scaled residues in
-orders three through eleven, and two perturbed cubic minima in finite fibres.
+orders three through eleven, and two perturbed cubic minima in finite fibers.
 It does not check the operator domains or continuation. Independent review and priority open.
 \end{status}
 
@@ -3360,7 +3359,7 @@ Theorem~VI.\ref{VI-thm:continuum}, since multiplication by a function of $x$ com
 \end{proof}
 
 The multiplicity is due to Kotani and Simon \cite[Theorem~7.2]{KS88} for $A=I$ and real symmetric $B$, and to Oliveira and Carvalho \cite[Theorem~1.1]{OC22} for bounded real symmetric $A$. For periodic coefficients the last limit is
-due to Damanik, Lukic and Yessen \cite[Theorem~1.6]{DLY15}. If $d=1$ and $A_n>0$ this is Theorem~VI.\ref{VI-thm:jacobi}, where the velocities are $\pm1/(\pi k')$. For $d>1$ the speeds in one energy fibre can be different.
+due to Damanik, Lukic and Yessen \cite[Theorem~1.6]{DLY15}. If $d=1$ and $A_n>0$ this is Theorem~VI.\ref{VI-thm:jacobi}, where the velocities are $\pm1/(\pi k')$. For $d>1$ the speeds in one energy fiber can be different.
 
 \begin{status}
 Claude, 27 December 2026 (\#311), after the draft notes/strip-velocity.md of 18 December for identity hopping. \texttt{check\_strip\_motion.py}: the four exponentials give the transfer of 40 random blocks with complex hopping within $3\cdot10^{-14}$;
@@ -3413,13 +3412,13 @@ Let $m_\omega(v)$ be the mean over $[0,L]$ as $L\to\infty$ of $\|W^{1/2}\Phi v\|
 uniformly in $\omega$. This gives the means to the left. By conservation of the flux and decay, $\mathcal S_\omega$ and $\mathcal U_\omega$ are isotropic and orthogonal to $Z_\omega$ for $J$. So they pair
 nondegenerately, have the same dimension $r$, and $B=X_0^*JX_0$ is nonsingular of signature $(p-r,q-r)$.
 
-\emph{Selection.} Let $w_k$ be a solution of the member $\omega_k$ at $E+i\sigma\delta_k$, square integrable towards the end $h$, with $\|w_k(0)\|=1$. The flux $w^*Jw$ has the derivative $2\sigma\delta_kw^*Ww$ and no jumps, so
-$\delta_k\int\|W^{1/2}w_k\|^2dx\le\frac12\|J\|$ on that side, and \eqref{eq:hullobserve} bounds $\delta_k\int\|w_k\|^2dx$. Compared with the equation at $E$ there is the forcing $\sigma\delta_kJ^{-1}Ww_k$. Solve for the component of $w_k$ that grows towards $h$ by
+\emph{Selection.} Let $w_k$ be a solution of the member $\omega_k$ at $E+i\sigma\delta_k$, square integrable toward the end $h$, with $\|w_k(0)\|=1$. The flux $w^*Jw$ has the derivative $2\sigma\delta_kw^*Ww$ and no jumps, so
+$\delta_k\int\|W^{1/2}w_k\|^2dx\le\frac12\|J\|$ on that side, and \eqref{eq:hullobserve} bounds $\delta_k\int\|w_k\|^2dx$. Compared with the equation at $E$ there is the forcing $\sigma\delta_kJ^{-1}Ww_k$. Solve for the component of $w_k$ that grows toward $h$ by
 integration from infinity, where the boundary term vanishes along a sequence, and for the decaying one from $0$. By the Cauchy--Schwarz inequality the forced parts satisfy
 \[
  \|n_k(x)\|^2\le C\delta_k^2\int e^{-c|x-s|}\|W^{1/2}w_k(s)\|^2ds .
 \]
-So they are $O(\delta_k^{1/2})$ at $x=0$, and $\delta_k\int\|W^{1/2}n_k\|^2dx=O(\delta_k^2)$. The free part of the decaying component has the observed norm $O(\delta_k^{1/2})$ in the variable $t$. Hence every limit of the $w_k(0)$ has no component growing towards $h$, and
+So they are $O(\delta_k^{1/2})$ at $x=0$, and $\delta_k\int\|W^{1/2}n_k\|^2dx=O(\delta_k^2)$. The free part of the decaying component has the observed norm $O(\delta_k^{1/2})$ in the variable $t$. Hence every limit of the $w_k(0)$ has no component growing toward $h$, and
 off the center $w_k$ is negligible in the norm of the theorem.
 
 For the central solution frame $X_k$ put $B_k=X_k(0)^*JX_k(0)$. Then $B_k\to B$ by continuity. Let $a_k(t)=B_k^{-1}X_k(x)^*Jw_k(x)$, the central coordinates of $w_k$. They are bounded in $L^2(0,\infty)$, and
@@ -3429,10 +3428,10 @@ For the central solution frame $X_k$ put $B_k=X_k(0)^*JX_k(0)$. Then $B_k\to B$ 
 since $\int_0^T\|y_k\|^2dt$ is bounded. By the first equality and the Cauchy--Schwarz inequality $a_k$ has the modulus of continuity $C(s+\delta_k)^{1/2}$ on intervals of length $s$. So a subsequence converges locally uniformly. The primitives of $y_k^*y_k$ in $t$ converge locally uniformly to
 $tM(\omega)$ by (b). The limit satisfies $Ba'=\sigma hMa$ and is square integrable, so only the channels with $\sigma hb_j<0$ occur in it.
 
-The solutions square integrable towards $h$ form a space of dimension $p$ if $\sigma h=-1$ and $q$ if $\sigma h=1$, by Theorem~\ref{thm:weightedwindows}, whose proof uses only observation here. This is $r$ plus the number of channels with $\sigma hb_j<0$. So for orthonormal bases of these spaces every limit
+The solutions square integrable toward $h$ form a space of dimension $p$ if $\sigma h=-1$ and $q$ if $\sigma h=1$, by Theorem~\ref{thm:weightedwindows}, whose proof uses only observation here. This is $r$ plus the number of channels with $\sigma hb_j<0$. So for orthonormal bases of these spaces every limit
 is the sum of the outward decaying space and the span of these $v_j$. The limits for $h=1$ and $h=-1$ are complementary. Hence the spaces, and the projections along each other, converge. For $\omega_k=\omega$ this gives the formula for $\mathcal K$, as in Theorem~\ref{thm:meanflux}.
 
-\emph{The source.} The jet of $G_{\omega_k}(\cdot,0)\xi$ on the side $h$ at $0$ is $-ihP_kJ^{-1}\xi$ with the projection $P_k$ onto the solutions square integrable towards $h$ along those at the other end. In the limit its coordinate for $v_j$ is $-ihv_j^*\xi/b_j=i\sigma v_j^*\xi/|b_j|$ if
+\emph{The source.} The jet of $G_{\omega_k}(\cdot,0)\xi$ on the side $h$ at $0$ is $-ihP_kJ^{-1}\xi$ with the projection $P_k$ onto the solutions square integrable toward $h$ along those at the other end. In the limit its coordinate for $v_j$ is $-ihv_j^*\xi/b_j=i\sigma v_j^*\xi/|b_j|$ if
 $\sigma hb_j<0$, and zero otherwise. By the preceding step the difference in the theorem tends to zero in $L^2$ on bounded intervals of $t$. The square of the norm of $W^{1/2}G\xi$ on the half-line is half the modulus of the initial flux, which tends to $\frac12\sum|v_j^*\xi|^2/|b_j|$ over the selected channels.
 By (b) this is also the limit for the sum. So the tails are uniformly small, and the limit holds on $(0,\infty)$.
 \end{proof}
@@ -3546,7 +3545,7 @@ to the ordered generalized eigenvalues.
 \emph{Fixed window and vanishing height.}
 Write $z=E+i\varepsilon$. For $\tau=1$ use $V(z)$ over $[0,L]$ with flux $B$.
 For $\tau=-1$ use the jets of $N_+(z)=U(z)^\perp$ (identifying solutions with
-their jets) over $[-L,0]$ traversed backwards, with flux $-B$.
+their jets) over $[-L,0]$ traversed backward, with flux $-B$.
 In either case write $O_\varepsilon$ for the integral of squared solution
 modulus on that interval and $\Gamma_\varepsilon$ for the initial signed
 flux, as forms on the indicated plane. Denote the eigenvalues of
@@ -3713,7 +3712,7 @@ Indeed each selected function has mass at most one in the window, and the
 integral over the inner window of the marked diagonal sum weighted by $g$
 counts only selected functions. Apply the flow ergodic theorem, first on a
 countable dense set of tests. This use of the diagonal avoids assigning
-centres to degenerate eigenspaces.
+centers to degenerate eigenspaces.
 
 \emph{Exterior bounds.} Fix a real $E$ in the interior of $J$, put $r=r(E)$
 and $G=T_r(E)=\max_{0\le j\le n}T_j(E)$. For any $\eta>0$ there is a disk
@@ -3736,7 +3735,7 @@ supremum $o(N)$ on $[0,N]$.
 Consequently the determinant of any $n$ rows of the form
 $e_i^t\Phi(x,0;z)$, with arbitrary observation times in $[0,N]$, is at
 most $\exp((G+\eta)N+o(N))$ in modulus. Order the times and transport the
-last covector backwards to the preceding time by right multiplication,
+last covector backward to the preceding time by right multiplication,
 wedge with the next row there, and continue. Each intervening interval
 occurs only once, with exterior degree the number of rows already collected.
 
@@ -3930,7 +3929,7 @@ By iteration of \eqref{eq:tangentmeasure} every distributional derivative of the
 coordinate is locally a measure, since both $M$ and $M^*$ preserve test functions. After smooth
 localization its Fourier transform therefore decays faster than every power, proving smoothness.
 For square-free $F$, monicity in $y$ implies that $F$ and $F_y$ meet at only finitely many points.
-Elsewhere projection onto $z$ is a local diffeomorphism. Regular points in the exceptional fibres
+Elsewhere projection onto $z$ is a local diffeomorphism. Regular points in the exceptional fibers
 carry no atoms. Projecting and using density of the test vectors proves the remaining assertions.
 \end{proof}
 
@@ -4005,7 +4004,7 @@ Choose $P$ recursively by
 \[
  Pg-C_Pg=Hg+ibB(g,f).
 \]
-Matching coefficients downwards determines them uniquely, starting with $i$ at order $n$.
+Matching coefficients downward determines them uniquely, starting with $i$ at order $n$.
 All are smooth bounded with bounded derivatives since the products $b^{(l)}\bar f^{(j)}$ are.
 At order $n-1$ the terms $ib\bar f$ cancel. At order $n-2$ the left side contributes,
 besides the coefficient of $P$, $i(nb'\bar f+(n-1)b\bar f')$, and the right contributes

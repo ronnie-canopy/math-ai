@@ -1,4 +1,4 @@
-"""IV.6.9. Test the modified jet and tangent determinant, not the universal constant.
+"""Dispersion 3.3. Test the modified jet and tangent determinant, not the universal constant.
 
 For free odd orders check the order n zero at the horizontal tangent.
 For nonconstant divergence form compare the jet monodromy against

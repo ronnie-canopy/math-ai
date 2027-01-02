@@ -1,0 +1,111 @@
+% bsq_0r_real_curves.tex Theorem 3.7 thm:thetapeaks
+\begin{enumerate}
+\item[(i)] On any translated real flow plane containing the spatial
+direction, including a spatial line alone, $Q$ is bounded at its regular
+points if and only if the closure of that orbit misses the theta divisor.
+\item[(ii)] Let $u$ have Haar probability on the full complex Jacobian.
+For each fixed $T>0$ put $M_T=\sup_{0\le x\le T}|Q(u+xU_1)|$. Then
+\[
+ \Pr\{|Q(u)|>H\}\sim\frac{3\pi D}{H},\qquad
+ \Pr\{M_T>H\}\sim\frac{2\sqrt3\,D\min(T,P)}{\sqrt H}
+ \qquad(H\to\infty).
+\]
+For almost every $u$, the real spatial line has no poles and, for every
+$\epsilon>0$, $M_T=O_u(T^2(\log T)^{2+\epsilon})$ as $T\to\infty$,
+with the constant allowed to depend on $\epsilon$.
+\end{enumerate}
+
+\emph{No spatial line is contained in theta.}
+The continuation argument of Theorem~\ref{thm:ivp}(i) works with any
+initial phase, including a special one. Start with its degree-$g-1$
+bundle and apply the spatial transition at infinity. If sections
+existed throughout a disk, shrink to constant dimension and take a
+holomorphic family of nonzero sections of constant order $a$ at infinity.
+In the outside frame differentiation acts near infinity by
+$\partial_x+\zeta$. Derivatives of orders $a$ through $a+N$ would give
+$N+1$ sections with distinct orders $0,-1,\ldots,-N$ in a space of
+dimension $N$ by Riemann--Roch for $N$ large.
+
+Thus at any theta point $w$ in the closure the spatial zero has finite
+order $k$, and $Q(w+sU_1)=-3k/s^2+O(1)$. For real $s$ this line
+stays in the closure. Approximate its nearby regular points by points
+of the orbit and use continuity at each of them. The converse follows
+by compactness. This proves (i) without a transversality assumption.
+
+\emph{Mean number of complex poles.}
+Up to a fixed translation, theta in normalized coordinates is defined by
+$\theta(v;\tau)$. Its logarithmic norm
+\[
+ L(v)=\log|\theta(v;\tau)|-\pi(\operatorname{Im}v)^TY^{-1}
+                                  \operatorname{Im}v
+\]
+is periodic by the theta transformation law. If $\mathcal Z_v$ counts
+the zeros of $\theta(v+sV)$ with multiplicities in the complex $s$-plane,
+then, with $dA$ ordinary area,
+\[
+ \Delta_s L(v+sV)=2\pi\mathcal Z_v-2\pi D\,dA .
+\]
+Indeed $\Delta\log|s|=2\pi\delta_0$ and the real and imaginary parts
+of $V$ give the two terms of the quadratic form $D$. Averaging over $v$
+annihilates the left side by translation invariance. Hence the expected
+counting measure is $D\,dA$.
+
+Here and below one has uniform local bounds. On a fixed compact set of
+$s$ the number of zeros is bounded independently of the phase. Around
+each phase choose a slightly larger disk with zero-free boundary.
+For nearby phases the number inside stays fixed and after division by
+the monic polynomial of those zeros the holomorphic factor is bounded
+above and away from zero on a smaller disk, by the boundary bounds.
+Use local lifts and a finite cover. This proves local integrability
+for the averaging above and gives, on the compact set,
+\[
+ Q(u+sU_1)=-3\sum_j(s-s_j)^{-2}+O(1)
+\]
+with a uniform remainder by Cauchy's estimates. The sum runs over the
+zeros inside the chosen disk, with repetitions.
+
+\emph{Separation for almost every phase.}
+Almost surely all these zeros are simple. Indeed the theta divisor is
+irreducible as a translate of the Abel image of the $(g-1)$st symmetric
+power, and reduced by the Riemann singularity theorem. Its singular
+points and the smooth points tangent to $V$ form a set of complex
+dimension at most $g-2$, since tangency everywhere would give a whole
+spatial line. Adding the complex spatial direction still gives measure
+zero. In genus one the exceptional set is empty.
+
+Almost surely no two distinct zeros differ by a real number of absolute
+value less than $P$. In countably many charts of simple zeros their
+differences are holomorphic in $v$, so real values have measure zero
+unless the difference is a real constant $c$. Such a constant implies
+that translation by $cV$ preserves an open piece of theta, hence the
+whole divisor by irreducibility. Indeed $v\mapsto v+s_j(v)V$ has rank
+$g-1$ by transversality. A translation by $b$ preserving theta is a
+period: the nowhere vanishing quotient $\theta(v+b)/\theta(v)$ has
+periodic logarithmic derivatives, hence constant ones. Integer periods
+make the quotient $C\exp(2\pi i n^Tv)$ with $n\in\mathbb Z^g$, and the
+other periods give $b+\tau n\in\mathbb Z^g$.
+
+\emph{Areas near the poles.}
+Average also over translations $s$ with a smooth compactly supported
+probability density $\varphi(s)$ in the plane. This leaves the phase
+law unchanged. For fixed generic phase and $H$ large, the exceedance
+set in the relevant compact region is squeezed between unions of disks
+about the poles with radii $(1\pm o(1))\sqrt{3/H}$ by the local expansion.
+For the maximum translate each disk by the segment $[-T,0]$.
+If $T<P$ the resulting strips are disjoint for sufficiently large $H$,
+since only finitely many poles are relevant. The weighted areas for the
+point and interval, multiplied respectively by $H$ and $\sqrt H$, tend to
+\[
+ 3\pi\sum_j\varphi(s_j),\qquad
+ 2\sqrt3\sum_j\int_0^T\varphi(s_j-x)\,dx .
+\]
+The uniform expansion bounds both scaled areas independently of phase:
+an exceedance requires distance at most $C/\sqrt H$ from some pole.
+Dominated convergence and the mean counting measure give (ii) for $T<P$.
+At $P$ use the upper bound twice the probability for $P/2$ and the lower
+bound for every $T<P$. Longer intervals repeat.
+
+Finally the mean count on the real line is zero. For $T=2^j$ use the
+union bound on unit intervals at height $2^{2j}j^{2+\epsilon}$.
+The probabilities are $O(j^{-1-\epsilon/2})$, so Borel--Cantelli,
+monotonicity and a countable sequence of $\epsilon$ give the growth bound.

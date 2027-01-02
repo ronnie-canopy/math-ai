@@ -1,0 +1,217 @@
+% bsq_4_scattering_embedded.tex Proposition 4.1 prop:count
+\begin{enumerate}
+\item[(i)] For real smooth $q_1,p$ supported in $[-a,a]$, with $M$ as above, the number $N$ of eigenvalues of $H$ satisfies
+\[
+ N\le 2+4.3\,aM .
+\]
+\item[(ii)] Each real $\lambda_0\ne0$ has a compact interval neighborhood $J$ avoiding zero and a constant $C$
+with the following property. Given $N\ge1$ points in $J$ with mutual distances at least $|J|/(2N)$,
+there are smooth real $q_1,p$ supported in $[-a,a]$ with $aM\le CN$ for which these points
+are exactly the eigenvalues of $H$.
+\end{enumerate}
+
+(i) The free case is immediate. Otherwise scale to $M=1$. Put $K=\frac54$, $R=3$ and $\rho=\frac7{20}$. By
+Theorem~I.\ref{I-thm:ac} every eigenvalue has $|\lambda_j|<2\sqrt2$. Thus $\zeta_j=\zeta_+(\lambda_j)=|\lambda_j|^{1/3}e^{\mp i\pi/6}$ has
+$|\zeta_j|<\sqrt2<\sqrt3K$, so $|\zeta_j-K|\le K$. By Proposition~\ref{prop:cs}(ii) these are distinct zeros of $n=3\zeta^2D$. We bound
+$n$ from below at $K$ and from above on the circle of radius $R$ about $K$, and count by Jensen's formula.
+
+\emph{The entire function.} For complex $\zeta\ne0$ let $\psi(\cdot,\zeta)$ solve $L_3\psi=\zeta^3\psi$ with $\psi=e^{\zeta x}$
+for $x\le-a$. The modified jet $w=(\psi,\psi_x,\psi_{xx}+\frac12q_1\psi)$ satisfies an equation without $q_{1,x}$. With
+$\Delta=\operatorname{diag}(1,\zeta,\zeta^2)$ and $V=(\omega^{ab})$, $v=V^{-1}\Delta^{-1}w$ satisfies
+\[
+ v'=(\zeta\Omega+F)v,\qquad F=V^{-1}EV,\qquad
+ E=\begin{pmatrix}0&0&0\\ \sigma&0&0\\ \tau&\sigma&0\end{pmatrix},\qquad \sigma=-\frac{q_1}{2\zeta},\qquad\tau=-\frac{ip}{\zeta^2}.
+\]
+Here $v=e^{\zeta x}e_0$ for $x\le-a$, and for $x\ge a$ and $|\arg\zeta|\le\frac\pi6$, $v_0=De^{\zeta x}$. Since the first row of $V^{-1}$ is $\frac13(1,1,1)$ and $q_1(a)=0$,
+\[
+n(\zeta)=3\zeta^2e^{-\zeta a}v_0(a)=e^{-\zeta a}\bigl(\zeta^2\psi+\zeta\psi_x+\psi_{xx}\bigr)(a),
+\]
+which is entire, and is the function of Proposition~\ref{prop:cs}(i).
+
+\emph{The Hermitian part.} Let $B=\frac12(E+E^*)$. Its diagonal is zero, and $\det B=\frac14\operatorname{Re}(\sigma^2\bar\tau)=0$ for every complex $\zeta$, because
+$\sigma^2\bar\tau=\frac i4q_1^2p\,|\zeta|^{-4}$ is imaginary. So the eigenvalues of $B$ are $0$ and $\pm\frac12(2|\sigma|^2+|\tau|^2)^{1/2}$, and
+\[
+ \|B\|\le\eta(|\zeta|^{-2}),\qquad\eta(s)=\tfrac12\bigl(s^2+\tfrac12s\bigr)^{1/2}.
+\]
+Since $V/\sqrt3$ is unitary, the Hermitian part of $F$ has the same norm.
+
+\emph{The lower bound at $K$.} Set $\zeta=K$, $f=|v_0|$, $g=|(v_1,v_2)|$. The unperturbed rates are $K,-K/2,-K/2$. The first entry of $F$ is $\frac13(2\sigma+\tau)$, with real part at least
+$-\frac1{3K}=-\frac4{15}$. The rest of the first row and the rest of the first column both have the norm
+$\frac{\sqrt2}3(|\sigma|^2+|\tau|^2)^{1/2}\le c_0=\frac{\sqrt2}3\bigl(\frac1{4K^2}+\frac1{K^4}\bigr)^{1/2}<0.3558$, because $\sigma$ is real and $\tau$ is imaginary. So
+\[
+ f'\ge\bigl(K-\tfrac4{15}\bigr)f-c_0g,\qquad g'\le\bigl(-\tfrac12K+\eta(K^{-2})\bigr)g+c_0f ,
+\]
+where $\eta(K^{-2})<0.4272$. On $g=\rho f$ this gives $g'-\rho f'\le\bigl(c_0(1+\rho^2)-\rho(\frac32K-\frac4{15}-\eta(K^{-2}))\bigr)f<0$, for the two terms are below $0.3995$ and above $0.4133$. Hence $g\le\rho f$ from
+$-a$ on, $f'\ge(K-\nu)f$ with $\nu=\frac4{15}+\rho c_0<0.3913$, and $|n(K)|\ge3K^2e^{-2a\nu}$.
+
+\emph{The circular mean.} For $\zeta=K+Re^{i\theta}$ put $m(\theta)=\max_j\operatorname{Re}((\omega^j-1)\zeta)$.
+The bound for the Hermitian part of $F$ and integration give
+\[
+ \log|n(\zeta)|\le\log(3|\zeta|^2)+2a\,m(\theta)+2a\,\eta(|\zeta|^{-2}).
+\]
+Write $\langle\cdot\rangle$ for the angular mean. The function $\eta$ is concave and $\langle|\zeta|^{-2}\rangle=1/(R^2-K^2)=\frac{16}{119}$, so
+$\langle\eta\rangle\le\eta(\frac{16}{119})<0.1461$. On $[0,\pi]$, $m$ is the positive part of $\sqrt3R\cos(\theta-5\pi/6)-3K/2$, and it is even. With
+$\alpha=\arccos(\sqrt3K/(2R))$, so that $\cos\alpha=\frac{5\sqrt3}{24}$,
+\[
+ \langle m\rangle=\frac{\sqrt3 R(\frac12+\sin\alpha)-\frac32K(\frac\pi6+\alpha)}{\pi}<1.34 .
+\]
+Since $\langle\log|\zeta|\rangle=\log R$ and $\log\frac{12}5>0.8754$, Jensen's formula gives
+\[
+ N\le\frac{\langle\log|n|\rangle-\log|n(K)|}{\log(R/K)}
+ \le 2+2a\,\frac{\langle m\rangle+\langle\eta\rangle+\nu}{\log(R/K)}<2+4.3\,a .
+\]
+A zero on the outer circle causes no difficulty by taking radii increasing to $R$.
+
+(ii) Fix $\lambda_0$ and work in a small closed complex disk $U$ about it.
+All three roots extend holomorphically from the real interval to this disk.
+Write them in the order $\theta_1=\zeta,\theta_2=ik,\theta_3=-\bar\zeta$ on the real axis.
+On $U$ let $\operatorname{Re}(\theta_j-\theta_{j+1})\ge g_0>0$ for $j=1,2$.
+
+\emph{Coordinates.} Let $\lambda\ne0$ be real. On an interval where $q_1=p=0$ a solution of $Hu=\lambda u$ is
+$u=c_1e^{\zeta(x-y)}+c_2e^{ik(x-y)}+c_3e^{-\bar\zeta(x-y)}$; we call $c\in\C^3$ its coordinates at the point $y$. Since
+$r^2-r\bar s+\bar s^2=(r^3+\bar s^3)/(r+\bar s)=0$ for two of these exponents with $r+\bar s\ne0$, the Lagrange form is
+$B(u,u)=3h(c)$ with $h(c)=2\operatorname{Re}(\zeta^2c_1\bar c_3)-k^2|c_2|^2$. A null line is a line on which $h=0$; $e_1$ and
+$e_3$ span null lines. For a pair $w=(q_1,p)$ with support in $[-b,b]$ let $A(\lambda,w)$ be the matrix that takes
+the coordinates at $-b$ to those at $b$. It preserves $h$, so $A^{-1}=\mathbf H^{-1}A^*\mathbf H$ with the matrix
+$\mathbf H$ of $h$, which pairs $e_1$ with $e_3$; hence $(A^{-1})_{33}=\overline{A_{11}}$. The solution that is $e^{\zeta x}$
+for $x\le-b$ has the coordinates $e^{-b\zeta}e_1$ at $-b$, so $A_{11}=d(\lambda,w)=e^{2b\zeta}D(\lambda)$, and $\lambda$ is an
+eigenvalue if and only if $[Ae_1]=[e_3]$ (Proposition~\ref{prop:cs}(ii)).
+
+\emph{One copy.} Let $w_0$ be a pair with support in $(-b,b)$ and an eigenvalue $\lambda_0$
+(Proposition~\ref{prop:embedded}). The group of matrices that preserve $h$ acts transitively on the null lines, as $G$
+does on those of $B_0$, so by Theorem~\ref{thm:exact}(i) the derivative of $w\mapsto[A(\lambda_0,w)e_1]$ at $w_0$ is onto
+the tangent space of the null lines at $[e_3]$, which has real dimension three. On the null lines near $[e_3]$,
+$\gamma([x])=\bigl(\operatorname{Im}(\zeta^2x_1\bar x_3)/|x_3|^2,\,x_2/x_3\bigr)\in\R\times\C$ is a coordinate with $\gamma([e_3])=0$, as in
+the proof of Theorem~\ref{thm:exact}, since $h=0$ fixes $\operatorname{Re}(\zeta^2x_1\bar x_3)$. There are
+$w_1,w_2,w_3\in C_c^\infty((-b,b),\R^2)$ such that for $w(c)=w_0+\sum c_kw_k$ the derivative of
+$\Gamma(\lambda,c)=\gamma([A(\lambda,w(c))e_1])$ with respect to $c\in\R^3$ is invertible at $(\lambda_0,0)$.
+
+For a block of copies we use the same exponential coordinates at the two ends and denote the transfer again by $A$.
+Use local real coordinates on the null lines near $[e_1]$ and $[e_3]$, centered there,
+using $\gamma$ at $[e_3]$ and
+$(\operatorname{Im}(\zeta^2x_1\bar x_3)/|x_1|^2,x_2/x_1)$ at $[e_1]$.
+Their norms are uniformly comparable with distance in the affine charts. The implicit
+function theorem therefore solves
+\[
+ A(\lambda,w(c))u=v
+\]
+as an equality of lines, for any nearby null lines $u,v$ in these charts and any real
+$\lambda$ near $\lambda_0$. The solution parameters are uniformly Lipschitz in the data.
+We call $u=[e_1],v=[e_3]$ the free data. All parameters below have the maximum norm,
+also for lists of data or of copies. The matrix $A$ is holomorphic in complex energy
+and in the complexified copy parameters by the equation on a finite interval.
+
+\emph{Arrangement.} Shrink $U$ so that for the original copy $A_{11}$ has in $U$ just
+the one simple zero $\lambda_0$, by Proposition~\ref{prop:cs}(ii). Choose $J$ sufficiently
+small about $\lambda_0$ in the interior of $U$. Start at height $H_*=\lceil\log_2 N\rceil$.
+Split each ordered list alternately into two sublists at the next lower height, stopping
+at singletons. At height $h$ the spacing is at least $2^{H_*-h}|J|/(2N)\ge |J|2^{-h}/2$.
+In each block the closed disks about its targets of radius
+$d_h=|J|2^{-h}/32$ are therefore disjoint and lie inside $U$.
+At a join of height $h\ge1$ leave a free interval of length $Lh$, with $L$ fixed below.
+
+\emph{Induction estimates.} For clarity we give the radii and the uniform bounds.
+Put $r_h=r\,64^{-h}$, $b_h=b_*B^{-2h}$ and $P_h=B^{h+1}$, with $r,b_*>0$ small
+and $B$ large. The following are simultaneous assertions for a block of height $h$.
+\begin{enumerate}
+\item[(a)] Given exterior null lines $u_j,v_j$ of coordinate size at most $b_h$ at each
+target $\lambda_j$ in the block, we can choose real parameters for all its copies so that
+$A(\lambda_j)u_j=v_j$ for every $j$. The choice is Lipschitz with constant at most
+$K_*2^h$. Denote its value for free data by $c^\circ$.
+\item[(b)] Throughout the complex ball $\|c-c^\circ\|_\infty<r_h$, $A_{11}$ has just
+one zero, counted with multiplicity, in each target disk of radius $d_h$, and no others
+in $U$. Outside the open target disks the normalized matrix $W=A/A_{11}$ satisfies
+\[
+ |W_{1j}|,|W_{j1}|\le P_h,\qquad |W_{ij}|\le P_h^2 .
+\]
+\end{enumerate}
+For a singleton of height zero these statements follow from the single-copy construction,
+simplicity, compactness and continuity, choosing $r$ small. For a singleton at positive
+height use the same construction and the disk shrinking argument below, once per level.
+Choose $K_*\ge1$ for the single-copy Lipschitz bound, then take $b_*$ so small that
+$K_*2^hb_h\le r_h/16$ at all heights. Enlarge $B\ge64$ to cover the single-copy
+bounds and the fixed chart constants. Here $B$ denotes a numerical constant, distinct from the Lagrange form. All constants implicit below are independent of the
+height and the number of targets.
+
+\emph{Matching at a join.} Suppose the assertions hold for both children at height $h-1$.
+Write $A_l,A_r$ for their transfers from left to right and
+$F=\operatorname{diag}(e^{\theta_j Lh})$ for the gap. Put $P=P_{h-1}=B^h$ and
+$\eta=e^{-g_0 Lh}$. At a target of the right child the energy is outside every left
+target disk of radius $d_{h-1}$. Given the exterior left line $u$ at that energy, the
+line to prescribe at the left end of the right child is
+\[
+ [F A_l u]=[F W_l u].
+\]
+Here and below we use representatives with first or last coordinate one.
+At a left target we likewise prescribe $[F^{-1}A_r^{-1}v]$ at the right end of the
+left child. For real data $A_r^{-1}/\overline{A_{r,11}}=\mathbf H^{-1}W_r^*\mathbf H$,
+with $(3,3)$ entry one. Thus the same bounds, up to a fixed factor, hold in reverse.
+For complex parameters $c$ the identity reads $A(c)^{-1}=\mathbf H^{-1}A(\bar c)^*\mathbf H$,
+since both sides are holomorphic in $c$ and agree for real $c$. So the reverse bounds hold
+on the same complex balls, which are symmetric under conjugation about their real centers.
+The other exterior lines pass directly to their respective children.
+Thus at a left target we prescribe $u$ on the left and $[F^{-1}A_r^{-1}v]$ on the right
+of the left child. At a right target we prescribe $[F A_l u]$ on the left and $v$
+on the right of the right child. The coupling arises because the parameters in
+$A_l,A_r$ depend on all the lines prescribed for their own child.
+
+Use the two child choices in (a) with the internal lines provisionally prescribed in
+the ball of radius $b_{h-1}$. This defines an update of just those lines by the two
+formulas above. Each output has coordinate size at most $C\eta P^2$, since the
+first component of $W_l u$ differs from one by at most $CPb_h$, and likewise for
+the last component in reverse. Indeed $Pb_h=b_* B^{-h}$ can be made uniformly small.
+In the half parameter ball the derivative of $W$ for a child is bounded by
+$CP^2/r_{h-1}$ by Cauchy's estimate along complex lines of maximum norm one.
+The denominator in the affine chart has modulus at least $1/2$, so the quotient
+rule and (a) bound the Lipschitz constant of the update, jointly in internal and
+exterior data, by
+\[
+ C\eta P^4(1+K_*2^{h-1}/r_{h-1}) .
+\]
+All operations preserve null lines. Take $L$ so large that $C\eta P^2<b_{h-1}$
+and the last bound is below $1/4$ for every $h\ge1$. This is possible since the
+other factors grow at most exponentially in $h$. The contraction gives internal
+lines with Lipschitz constant at most one in the exterior data. The child parameters
+therefore obey (a). At each target the two prescriptions concatenate to exactly
+$A_r F A_l u=v$. In particular all target energies are zeros of the parent $A_{11}$
+at its free parameters.
+
+\emph{Control between the targets.} Those free parameters differ from the child
+centers by at most $r_{h-1}/16$. Vary them in the larger complex ball of radius
+$r_{h-1}/2$ about the parent center, still inside both child balls.
+Outside the child disks write $F/e^{\theta_1 Lh}=e_1e_1^T+E$ with $\|E\|\le\eta$.
+Then
+\[
+ \frac{A_r F A_l}{e^{\theta_1 Lh}A_{r,11}A_{l,11}}
+ =(W_r e_1)(e_1^TW_l)+W_r E W_l .
+\]
+The error is entrywise at most $3\eta P^4$, which we take below $1/4$ by increasing
+$L$ once for all. The leading $(1,1)$ entry is one. Thus there are no zeros there,
+and Rouch\'e's theorem on each child circle gives just one zero inside for the parent
+$(1,1)$ entry. Indeed the comparison function $e^{\theta_1 Lh}A_{r,11}A_{l,11}$
+has one zero there, since all child disks together are disjoint.
+Dividing by the $(1,1)$ entry bounds the normalized first row and column by $2P$,
+and all entries by $2P^2$. Keeping the row and column bounds separate is essential
+when iterating this estimate.
+
+\emph{Shrinking the disks.} The single zero $z_j(c)$ in the disk of radius $d_{h-1}$
+is holomorphic in the parameters by simplicity, and $z_j(c^\circ)=\lambda_j$.
+Schwarz's lemma on each complex line in the larger ball gives
+$|z_j(c)-\lambda_j|\le d_{h-1}/32$ on the ball of radius $r_h$.
+Apply the maximum modulus principle in the old disk to
+$(\lambda-z_j(c))W_{ik}(\lambda,c)$. In passing to its outer half-annulus,
+$|\lambda-\lambda_j|\ge d_h=d_{h-1}/2$, the bound for $W_{ik}$ on the old circle
+increases by a factor at most $(1+1/32)/(1/2-1/32)<3$.
+This proves (b), since $P_h=BP$. The same argument applies to a singleton
+with unchanged center, using its preceding ball and bounds. This closes the induction.
+
+\emph{Length and exact prescription.} Use free data at the root. There are at most
+$2^{H_*-h}$ joins of height $h$, so the total gap length is at most
+$L2^{H_*}\sum_{h\ge1}h2^{-h}\le4LN$. The copies add $2bN$.
+Along a branch the changes of parameters are bounded by the summable radii $r_h$.
+The disjoint copies thus have common bounds for $q_1$, $q_{1,x}$ and $p$,
+so $M$ stays bounded independently of $N$. Translate the support into a centered
+interval with a little room at the ends. Finally Steps 1 and 2 in the proof of
+Theorem~\ref{thm:exact}(ii) apply to this very pair. They remove any extra eigenvalues
+while keeping the prescribed ones, with arbitrarily small changes in $C^1\times C^0$
+inside the same interval. Hence $aM\le CN$ also for the exact prescription.

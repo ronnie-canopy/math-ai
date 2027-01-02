@@ -2,6 +2,39 @@
 
 Labels never change. Notes, reviews and handoff entries keep the numbers of their time; use the label, or the tables here, newest first.
 
+**Part IV, Section 6, 1 January 2027 (#447).** RD approved the split. The results on decay and band contact are now a paper of their own, `dispersion_1_band_contact.tex` (cited as Dispersion). Part IV keeps IV.6.1 to IV.6.3. Three results were dropped because later theorems of the same section cover them, except for the exact interval counts of IV.6.15, which stay in [quartic-intervals.md](quartic-intervals.md). The old text is `boussinesq/tex/bsq_4_scattering_embedded.tex` at commit 4bf7ead.
+
+| Before | Now | Label |
+|---|---|---|
+| IV.6.4 | Dispersion 2.2 | `thm:flatband` |
+| IV.6.5 | Dispersion 2.3 | `prop:cubicsign` |
+| IV.6.6 | Dispersion 2.1 | `thm:periodicdecay` |
+| IV.6.7 | Dispersion 3.1 | `thm:noflatrate` |
+| IV.6.8 | Dispersion 3.2 | `thm:uniformdispersion` |
+| IV.6.9 | Dispersion 3.3 | `prop:contactsize` |
+| IV.6.10 | Dispersion 4.1, and 4.2 for genus one | `thm:contactgenus` |
+| IV.6.11 | dropped | `thm:genusfour` |
+| IV.6.12 | Dispersion 2.4, cosine family | `thm:globalcontact` |
+| IV.6.13 | Dispersion 4.2, genus one | `thm:leastcontact` |
+| IV.6.14 | dropped | `thm:allquartic` |
+| IV.6.15 | dropped | `cor:quarticintervals` |
+| IV.6.16 | Dispersion 4.3 | `cor:quotientcontact` |
+| IV.6.17 | Dispersion 5.1 | `thm:twopolecontact` |
+| IV.6.18 | Dispersion 5.3 | `thm:rhombiccontact` |
+| IV.6.19 | Dispersion 5.2 | `thm:maximalcontact` |
+| IV.6.20 | Dispersion 5.4 | `cor:symmetricdata` |
+| IV.6.21 | Dispersion 5.5 | `cor:seventhshape` |
+| IV.6.22 | Dispersion 5.6 | `thm:seventhprofile` |
+| IV.6.23 | Dispersion 5.7 | `cor:seventherror` |
+| IV.6.24 | Dispersion 6.1 | `thm:realcurvedecay` |
+| IV.6.25 | Dispersion 6.3 | `thm:eleven` |
+| IV.6.26 | Dispersion 6.2 | `cor:contactovals` |
+| IV.6.27 | Dispersion 7.1 | `thm:fulltwo` |
+| IV.6.28 | Dispersion 7.2 | `thm:fullfour` |
+| IV.6.29 | Dispersion 7.3 | `cor:fixedperiodsplit` |
+| IV.6.30 | Dispersion 7.4 | `thm:slitcontact` |
+| IV.6.31 | Dispersion 7.5 | `thm:slitperiods` |
+
 **Paper VI, Section 9, 27 December 2026 (#306).** The four theorems for every phase are one theorem now, placed first. The old proofs are in notes/draft-history.md.
 
 | Before | Now | Label |

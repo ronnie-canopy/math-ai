@@ -1,0 +1,32 @@
+% bsq_4_scattering_embedded.tex Theorem 6.11 thm:genusfour
+For every sufficiently small $\epsilon>0$ there is a real analytic even $q_1$ of period $2\pi$,
+\[
+ q_1=1-\tfrac5{288}\epsilon^2+\epsilon\cos x+O(\epsilon^3),
+\]
+such that $H=i(\partial^3+q_1\partial+\frac12q_{1,x})$ has a commuting operator of order prime to three, its curve has genus four, and a band has order of contact exactly five at zero momentum. So $5\le M\le11$ in Theorem~\ref{thm:periodicdecay}.
+
+\emph{Closing the other double points.} Write $q_1=1+\sum_mv_me^{imx}$ with $v_{-m}=v_m$, $v_{\pm1}=\epsilon/2$, $v_{\pm2}=0$, and use the norm $\sum e^{a|m|}|v_m|$, $a>0$ fixed. For $m\ge3$ put
+\[
+ b_m=\sqrt{(m^2-4)/12},\qquad k_m=-\tfrac m2+ib_m,\qquad E_m=\tfrac23ib_m(m^2-1),\qquad P(k)=k^3-k .
+\]
+Then $P(k_m+j)-E_m=j(j-m)(k_m+j+2ib_m)$. So for $q_1=1$ the waves with momenta $k_m$ and $k_m+m$ have the same energy $E_m$. We look for a two-dimensional kernel of $H-E$ at momentum $k_m+X_m/m$ and energy $E_m+mY_m$, for all $m\ge3$ at once. Eliminate all modes except $0$ and $m$ and divide the resulting $2\times2$ matrix by $m$. It is symmetric, since $q_1$ is even and $p=0$. We require that its two diagonal entries and its off-diagonal entry vanish.
+
+Put $d_j=m+|j|$. For small $X_m,Y_m$ the free diagonal entries of the eliminated modes have modulus at least $c\,d_j^2$, and the perturbation entry between the modes $i$ and $j$ is at most $Cd_id_j|v_{i-j}|/m$. In a product along a path with $r$ steps the factors $d_j$ of the inner modes cancel. So after division by $m$ the paths with $r$ steps contribute at most $C^rm^{1-r}(|v|^{*r})_l$ with $l=0$ for the diagonal and $l=m$ for the off-diagonal entry. This is the Neumann series after multiplying the complementary matrix on both sides by the diagonal $1/d_j$. The free part then has bounded inverse, and a solution recovered in $H^1$ lies in $H^3$ by the equation. The equations are therefore analytic for small $(X_m)$, $(Y_m)$ in $\ell^\infty$ and small $v$, with values in $\ell^\infty\times\ell^\infty$ and the weighted $\ell^1$. At $v=0$ the derivative in $(X_m,Y_m,v_m)$ is
+\[
+ \begin{pmatrix}P'(k_m)/m^2&-1&0\\P'(k_m+m)/m^2&-1&0\\0&0&-ib_m/m\end{pmatrix}
+\]
+with determinant $6b_m^2/m^2$, bounded away from zero. The implicit function theorem gives unique small $v_m$, $m\ge3$, analytic in $v_0$ and $\epsilon$. They are real by uniqueness, since the reflection of the modes $j\mapsto m-j$ with complex conjugation and a change of sign preserves the equations. With the constant $v_0$ included in the free diagonal, one or two steps of length one do not connect $0$ and $m\ge3$, so $\sum_{m\ge3}e^{am}|v_m|=O(\epsilon^3)$. Reflection gives the same conclusion at $-(E_m+mY_m)$.
+
+\emph{Tuning.} Let $1+v_0=1-\eta\epsilon^2$. In the reduction to the modes $1,0,-1$ in the proof of Theorem~\ref{thm:flatband} the coefficients $v_m$, $m\ge3$, only enter together with a further coupling. They change the equation divided by $\epsilon$ by $O(\epsilon^3)$, and \eqref{eq:flatexpansion} still holds. The translation by $\pi$ again changes the sign of $\epsilon$, by uniqueness. So the implicit function theorem gives $\eta(\epsilon)=\frac5{288}+O(\epsilon^2)$ for which $E(k)=vk+\kappa k^5+O(k^7)$, $\kappa=-216\epsilon^{-2}+O(1)$. The order of contact at $k=0$ is five.
+
+\emph{The genus.} For $q_1=1$ the zeros of the discriminant of the multipliers are double zeros at $\pm E_m$, $m\ge3$, simple zeros at the critical values $\pm2/(3\sqrt3)$ of $P$, and a zero of order eight at $E=0$, since there the momenta are $-E$ and $\pm1+\frac E2\mp\frac38E^2$ up to $O(E^3)$. This list is exhaustive by solving $P(k+m)=P(k)$ for integers $m\ge1$ and $P^\prime(k)=0$. The simple zeros persist and the count in a small disk about zero remains eight. Near $E=0$ the determinant of the three modes has two limits. With $E=\epsilon y$, $k=\epsilon s$ and division by $\epsilon^3$ it is
+\[
+ (2s-y)\bigl((y-2s)(y+s)-\tfrac18\bigr) .
+\]
+The two factors have no common zero, and the discriminant of the second in $s$ is $9y^2-1$. With $\epsilon=\theta^3$, $E=2\theta^2y$, $k=\theta^2y+\theta^4s$ and division by $\theta^{10}$ it is $-3y(4s^2-9y^4)-\frac s4$, with discriminant $(20736y^6+1)/16$ in $s$. Indeed the three-mode matrix differs from the restriction to those modes by $O(\epsilon^2)$ on a fixed polydisk in $k,E$. In the second scaling the outer diagonal entries are $\theta^4(2s\pm3y^2)+O(\theta^6)$, the middle one is $-3\theta^2y+O(\theta^4)$ and the adjacent entries are $\pm\theta^3/4+O(\theta^5)$.
+
+For each limit $F$ the two equations $F=F_s=0$ have simple solutions at the indicated discriminant roots, since $F_y F_{ss}\ne0$. The convergence is locally uniform and analytic, so these quadratic critical points persist. Each yields a collision of two multipliers. The two inner and six outer values are distinct for small $\epsilon$ and exhaust the count eight, so all are simple branch points.
+
+To exclude further collisions, use the circles of \cite[Lemma~\ref{II-lem:threepoint}(iii)]{PartII}, of radii $(N+1/2)^3/(3\sqrt3)$ after rescaling. The multipliers there are relatively $1+o(1)$ times the unperturbed ones with uniform relative separation. Thus the quotient of the discriminants tends uniformly to one, so their counts agree for large $N$. The points $\pm(E_m+mY_m)$ are distinct for small parameters by quadratic growth of their spacing before perturbation. Since $|E_m|=m^3/(3\sqrt3)+O(m)$, the circles enclose just those with $3\le m\le N$ among these points. At each the two independent Bloch solutions have the same multiplier of modulus different from one. The third is distinct by the unit determinant. The analytic two-dimensional block is scalar there, so the discriminant has order at least two. This exhausts the count. Each such zero is exactly double and the projections continue analytically since the two eigenvalues have a simple difference.
+
+The proof of \cite[Theorem~\ref{II-thm:finitemotion}]{PartII} from continuation of the projections now gives a periodic commuting operator of order prime to three and one point above infinity. The normalized curve in Theorem~\ref{thm:contactgenus} maps with degree one to the multiplier surface by generic simplicity, with common parameter $E^{-1/3}$ at infinity. The ten simple finite branch points give $2g-2=-6+10+2$ by the Riemann--Hurwitz formula. Thus $g=4$ and $M\le2g+3=11$.

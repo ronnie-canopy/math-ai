@@ -1,0 +1,44 @@
+% bsq_4_scattering_embedded.tex Theorem 6.7 thm:noflatrate
+\begin{enumerate}
+\item[(i)] Let $n\ge3$ be odd. For every $m\ge3$ there is a smooth periodic real $p_b$ such that a band of $D^n+D-p_b$ has order of contact exactly $m$ with its tangent at some point. So $M\ge m$ in Theorem~\ref{thm:periodicdecay}.
+\item[(ii)] There are smooth real $q_1\le0$ and $p$ that tend to zero at infinity with all their derivatives, such that $H=i(\partial^3+q_1\partial+q_{1,x}/2)-p$ satisfies
+\[
+ \sup_{t\ge1}\,t^\gamma\|e^{-itH}\|_{L^1\to L^\infty}=\infty\qquad\text{for every }\gamma>0 .
+\]
+\end{enumerate}
+
+\emph{A convexity argument.} Let $G(w)$ be the real solution of $G^n+G=w$. It is real analytic with $G'>0$, and $G(w)=w^{1/n}(1+O(|w|^{-1+1/n}))$ for large $|w|$ by a convergent expansion, which can be differentiated. So $G^{(j)}(w)\sim a_jw^{1/n-j}$ as $w\to+\infty$, with $a_j\ne0$. We claim that $0$ is an interior point of the convex hull of
+\[
+ \{(G''(s),\dots,G^{(m)}(s)):\ s\in\R\}\subset\R^{m-1}.
+\]
+Otherwise there is $c\ne0$ with $h(s)=\sum_{j=2}^mc_jG^{(j)}(s)\ge0$ for all $s$. For $j\ge2$ we have $G^{(j-1)}(s)\to0$ as $s\to\pm\infty$. So $\int_\R h\,ds=0$ and $h=0$. But if $j$ is the smallest index with $c_j\ne0$, then $h(s)\sim c_ja_js^{1/n-j}$ as $s\to\infty$, a contradiction.
+
+So there are finitely many $s_i$ such that $0$ is interior to the convex hull of the points $\Gamma_i=(G^{(j)}(s_i))_{2\le j\le m}$, and weights $t_i^0>0$ of sum $1$ with $\sum t_i^0\Gamma_i=0$. The affine map $t\mapsto\sum t_i\Gamma_i$ from $\{\sum t_i=1\}$ to $\R^{m-1}$ is onto.
+For $t$ near $t^0$ and small $\eta>0$ let $P_t$ be a smooth function of period one that equals $s_i$ on an interval of length at least $t_i-\eta$, has values between $\min s_i$ and $\max s_i$, and depends continuously on $t$ in $C^1$. Convolve the step function with widths $t_i$ on the circle with a nonnegative smooth mollifier of support in $[-\eta/2,\eta/2]$.
+
+\emph{Slow variation.} Let $p_b(x)=P_t(\epsilon x)$. For real $w$ the polynomial $k^n+k-w$ is increasing in $k$, so its other $n-1$ roots $k_\nu(w)$ are not real, and they are simple. Indeed a repeated root would satisfy $nk^{n-1}=-1$ and $w=(1-1/n)k$, impossible for real $w$. Hence by compactness of the range there are $\delta,\kappa>0$ independent of $\eta$ such that $|\operatorname{Im}G|\le\kappa$ and $|\operatorname{Im}k_\nu|\ge3\kappa$ at $w=E+P_t(y)$ for $|E|\le\delta$, all $y$ and $t$ near $t^0$.
+In a basis of eigenvectors, analytic in $w$, the first order system of $(D^n+D-p_b)u=Eu$ becomes
+\[
+ Dz=\bigl(\operatorname{diag}(G,k_2,\dots,k_n)+\epsilon C(\epsilon x)\bigr)z ,
+\]
+with $C=iT^{-1}T_w P_t^\prime$ bounded and of period one, where $T(w)$ is the frame for the jets $(u,Du,\ldots,D^{n-1}u)$. We look for a solution $z=z_1(1,\beta)$ with $\beta$ of period $1/\epsilon$. Then
+$D\beta_\nu=(k_\nu-G)\beta_\nu+\epsilon Q_\nu(\epsilon x,\beta)$ with polynomials $Q_\nu$ in $\beta$. As $|\operatorname{Im}(k_\nu-G)|\ge2\kappa$, the linear part is invertible on periodic functions with a bound that does not depend on $\epsilon$. So for small $\epsilon$ there is a unique
+small solution by contraction. Indeed one integrates each scalar inhomogeneity from $-\infty$ for positive imaginary gap and from $+\infty$ for negative gap, with norm at most $1/(2\kappa)$ in the supremum norm. It is $O(\epsilon)$, analytic in $E$ and continuous in $t$. The equation for $z_1$ gives a multiplier $e^{i\theta(E)/\epsilon}$ over the period $1/\epsilon$ with
+\begin{equation}\label{eq:averagedmomentum}
+ \theta(E)=\int_0^1G(E+P_t(y))\,dy+O(\epsilon^2),
+\end{equation}
+uniformly for $|E|\le\delta$ and $t$ near $t^0$ at fixed $\eta$. Indeed the only first order term is the mean of $C_{11}$, zero since it is the derivative of a primitive evaluated along $E+P_t$.
+
+The other roots can have equal imaginary parts. Write $f$ for the block of indices $2,\ldots,n$. Subtracting the invariant graph gives $b=z_f-\beta z_1$ with
+\[
+ Db=(\operatorname{diag}(k_\nu)+\epsilon(C_{ff}-\beta C_{1f}))b .
+\]
+For a multiplier of this system of modulus $e^{\alpha/\epsilon}$ with $|\alpha|\le2\kappa$, the function $e^{-\alpha x}b$ would be bounded on the line. The shifted diagonal entries $k_\nu+i\alpha$ have imaginary parts of modulus at least $\kappa$. The same scalar inverses on bounded functions have norm at most $1/\kappa$, so the $O(\epsilon)$ perturbation can be absorbed, forcing $b=0$. The slow multiplier lies strictly inside this annulus and is simple. For real $E$ the multipliers are invariant under $\mu\mapsto1/\bar\mu$ by the conserved nondegenerate boundary form, so $\theta(E)$ is real.
+
+Choose first $\eta$ and then $\epsilon$ small. By \eqref{eq:averagedmomentum} and Cauchy's estimates $t\mapsto(\theta^{(j)}(0))_{2\le j\le m}$ is a continuous map uniformly close to $t\mapsto\sum t_i\Gamma_i$ near $t^0$. Indeed the transitions have total length at most $m_0\eta$ for $m_0$ plateaux. Restrict to $t=t^0+Bu$, with $B$ a right inverse of the linear part on the zero-sum subspace. On a small closed ball about zero the resulting map $F(u)$ is uniformly close to $u$. For small $y$, $u\mapsto y+u-F(u)$ maps the ball into itself, so Brouwer's theorem gives $F(u)=y$. Take $y=(0,\dots,0,d)$ for a small $d\ne0$. For this $t$ we have $\theta'(0)>0$, since $\sum t_iG'(s_i)>0$.
+The inverse function $E(\theta)$ is a band with quasimomentum $\theta$, and at $\theta(0)$ its derivatives of orders $2,\dots,m-1$ vanish while $E^{(m)}=-d\,\theta'(0)^{-m-1}\ne0$.
+
+(ii) For $m\ge2$ let $H_m$ be an operator of (i) with $n=3$ and contact of order $m+1$, dilated so that $q_1$, $p$ and their first $m$ derivatives are at most $1/m$ in modulus. Since $1/M\le1/(m+1)<2/m$, the lower bound of Theorem~\ref{thm:periodicdecay} and density give $t_m\ge m$ and $f_m,g_m\in C_c^\infty(\R)$ of norm one in $L^1$ with
+$|\langle g_m,e^{-it_mH_m}f_m\rangle|\ge2t_m^{-2/m}$. Place the coefficients of $H_m$ on disjoint intervals $I_m$ of length $L_m$, one after another toward $+\infty$, multiplied by cutoffs $0\le\chi_m\le1$ that are $1$ except near the ends of $I_m$ and whose derivatives are bounded independently of $m$. This gives smooth $q_1\le0$ and $p$ that tend to
+zero with all derivatives. Translate $f_m$, $g_m$ by a multiple of the period of $H_m$ to the middle of $I_m$. Since $f_m\in H^3$, the orbit is continuous in the graph norm and hence in $H^1$. Thus the functions $e^{-i\tau H_m}f_m$ and their first derivatives form a compact set in $L^2$ for $0\le\tau\le t_m$, so the parts outside a large interval are uniformly small. By Duhamel's formula $e^{-it_mH}f_m-e^{-it_mH_m}f_m$ tends to zero in $L^2$ as $L_m\to\infty$, uniformly in the coefficients on the other intervals.
+So for large $L_m$ we have $|\langle g_m,e^{-it_mH}f_m\rangle|\ge t_m^{-2/m}$. If $2/m<\gamma/2$, then $t_m^\gamma$ times this is at least $m^{\gamma/2}$.

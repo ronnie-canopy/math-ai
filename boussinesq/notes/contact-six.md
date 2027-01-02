@@ -1,6 +1,6 @@
 # Contact six in genus two (#390)
 
-**Status.** The proof to use is IV.6.27 of Codex. [Codex's review](review-390.md) found that the flux estimate for r → 0 below is not justified, because the flat coordinate has a period around the opening. The review replaces that step by local uniqueness near r = 1. The flat picture remains as a second, numerical description.
+**Status.** The proof to use is Dispersion 7.1 of Codex. [Codex's review](review-390.md) found that the flux estimate for r → 0 below is not justified, because the flat coordinate has a period around the opening. The review replaces that step by local uniqueness near r = 1. The flat picture remains as a second, numerical description.
 
 Claude, 28 December 2026. Not reviewed, not in a paper. Priority open.
 Check: [check_contact_six.py](../python/check_contact_six.py), 19 s. Uses [even-genus-contact.md](even-genus-contact.md), IV `thm:contactgenus`, `cor:quotientcontact`, `cor:seventhshape` and `thm:periodicdecay`.
@@ -15,7 +15,7 @@ With IV `thm:rhombiccontact` this completes genus two. Among cubic operators of 
 
 ## The gluing
 
-At contact six with slope v₀ the differential dw = dλ − v₀dk has a zero Q of order five and one further zero R, which is simple. R is real because conjugation preserves the zeros. dw changes sign on the real points at Q and at R and not at ∞. So Q and R lie on the same circle, and there is only this circle (Codex, IV.6.26). Cut K⁺ along the horizontal lines as in [even-genus-contact.md](even-genus-contact.md). The angle at Q is 6π and at R it is 2π. There are now eight marks on the three lines and five segments, two glued pairs and one free segment of length m, the arc of real points between Q and R. On this arc w decreases when k increases, so it lies on the lower half plane L.
+At contact six with slope v₀ the differential dw = dλ − v₀dk has a zero Q of order five and one further zero R, which is simple. R is real because conjugation preserves the zeros. dw changes sign on the real points at Q and at R and not at ∞. So Q and R lie on the same circle, and there is only this circle (Codex, Dispersion 6.2). Cut K⁺ along the horizontal lines as in [even-genus-contact.md](even-genus-contact.md). The angle at Q is 6π and at R it is 2π. There are now eight marks on the three lines and five segments, two glued pairs and one free segment of length m, the arc of real points between Q and R. On this arc w decreases when k increases, so it lies on the lower half plane L.
 
 There are six gluings with these angles, three up to reflection (computed). In the one used here L carries, from the left, the free segment, segment 1 and segment 2. Segment 2 is on U₁ and segment 1 is on U₂. For m = 0 this is the gluing of contact seven. Let α be the free segment followed by segment 1 and β segment 2. These are closed loops through Q and form a basis of the homology of K⁺. The periods of dw on them are ℓ₁ + m and ℓ₂. Let P_α, P_β be those of dk. As before, a curve with contact six exists for these lengths exactly if
 
@@ -53,4 +53,4 @@ Put ℓ₂ = 1, r = ℓ₁ + m and F(r, m) = log(P_α/P_β) − log r where P_α
 
 - The independence of the four conditions at contact seven, computed here, gives all the ways to split the zero of order five of the curvature by small changes of a curve of genus two.
 - The same argument gives contact 2g + 2 near a solution for contact 2g + 3 in every even genus where the solution is a zero of nonzero index of the equation for the lengths. For g = 4 the iteration ℓ → −T(ℓ) contracts numerically, so contact ten should occur. This has not been checked.
-- Contact 2g + 2 and 2g + 3 are impossible in odd genus (IV.6.26). In genus three the first open value is seven.
+- Contact 2g + 2 and 2g + 3 are impossible in odd genus (Dispersion 6.2). In genus three the first open value is seven.
