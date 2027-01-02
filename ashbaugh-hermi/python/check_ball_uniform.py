@@ -1,4 +1,4 @@
-"""Check scalar bounds in Sections 5 and 10 and formulas in Sections 7 to 9.
+"""Check scalar bounds in Sections 5 and 10 to 13 and formulas in Sections 7 to 9.
 
 The comparison and the reduction to the endpoint d=3, h=.16 are analytic.
 This calculation does not sample paths or assert a probability inequality.
@@ -194,6 +194,157 @@ def check_angular():
     print("PASS angular samples and negative control")
 
 
+def check_fixed_time():
+    """Reproduce the six rational Bernstein bounds of Section 11."""
+    from math import comb
+
+    import sympy as sp
+
+    z, q, v, i = sp.symbols("z q v i")
+    rat = sp.Rational
+    c0 = 1-2*q-(1-4*q)*z/5
+    p = 6*z/((1+z)*c0)
+    s, r = p*q, (1/q-4)/2
+    u = z/(2+z)
+    half_log = u+u**3/3+u**5/(5*(1-u**2))
+    # Infinitesimal gamma moments from the transform at shape epsilon.
+    x = sp.Symbol("x")
+    cumulant = -sp.log(sp.sqrt(x)/sp.sinh(sp.sqrt(x))).series(x, 0, 4).removeO()
+    moments = [(-1)**(j+1)*sp.factorial(j)*cumulant.coeff(x, j) for j in (1, 2, 3)]
+    assert moments == [rat(1, 6), rat(1, 90), rat(2, 945)]
+    # At bounded time the first correction uses only mean and variance.
+    t, y = sp.symbols("t y")
+    f0 = sp.exp(-6*t*y)
+    linear = (3*t*q**2+r*(-12*t*q*y-(12*t*q*y)**2/2)).expand().coeff(q, 1)
+    correction = linear*f0-2*moments[0]*f0.diff(y)+moments[1]*f0.diff(y, 2)/2
+    assert sp.expand((correction/f0).subs(y, rat(1, 6))) == 6*t-4*t**2/5
+    jump = sum(sp.ff(r, j)*(-s*(1+z))**j*mu/sp.factorial(j)
+               for j, mu in enumerate(moments, 1))
+    diff = 2*r*q*z-half_log-s*q/2+jump-i*p*q/3
+    base = sp.Poly(sp.cancel(diff*(1+z)*c0**3*(2+z)**3), z, q, i)
+    assert base.degree(q) == 4
+    # Section 12. Clear denominators in (R0 + pq/2 - p^2/216)/z.
+    numerator = (1+z)*base.as_expr().subs(i, -rat(3, 2))-z**2*c0*(2+z)**3/6
+    averaged = sp.Poly(sp.expand(numerator)/z, z, q)
+    assert averaged.degree_list() == (8, 4)
+    scaled = [(j, k, b/96**k/comb(8, j)/comb(4, k)) for (j, k), b in averaged.terms()]
+    bounds = {(h, l_idx): sum(b*comb(h, j)*comb(l_idx, k) for j, k, b in scaled)
+              for h in range(9) for l_idx in range(5)}
+    assert {pair for pair, val in bounds.items() if val == 0} == {(0, 0), (0, 1)}
+    assert min(val for val in bounds.values() if val) == rat(5, 6912)
+    print("PASS Section 12 all 45 coefficients, least positive 5/6912")
+    rows = [
+        (0, ".73", ".30", "47/3", ".011"),
+        (0, "0", ".75", "28.8", ".19"),
+        (0, "0", "1", "72", "1.26"),
+        (1, ".70", ".45", "611/24", ".028"),
+        (1, "0", ".75", "43.2", ".22"),
+        (1, "0", "1", "72", ".83"),
+    ]
+    previous = 0
+    for target, slope, end, scale, bound in rows:
+        c, upper, den, lower = map(rat, (slope, end, scale, bound))
+        if c:
+            assert 47*(1-c)/rat(48) >= (1+upper)/5
+            assert den == (16+10*target)*rat(47, 48)
+        else:
+            assert den == 96*previous
+        previous = upper
+        expr = sum(a*z**(j+k-2)*v**k*(1+c*z)**(4-k)*target**l
+                   for (j, k, l), a in base.terms())
+        poly = sp.Poly(expr, z, v)
+        assert poly.degree_list() == (10, 4)
+        coeff = [(j, k, b*upper**j/den**k/comb(10, j)/comb(4, k))
+                 for (j, k), b in poly.terms()]
+        minimum = min(sum(b*comb(h, j)*comb(l_idx, k) for j, k, b in coeff)
+                      for h in range(11) for l_idx in range(5))
+        assert minimum > lower
+        if c:
+            # The constant term would fail for time 7 or 12, respectively.
+            assert poly.eval({z: 0, v: rat(1, 2*(7+5*target))}) < 0
+        print("PASS Section 11", target, upper, "minimum", float(minimum))
+    q0 = arb(1)/96
+    assert (arb(25)/16).log() > arb(".4")
+    large = (arb(15)/2).log()/2-1-arb(".2")+arb(15)/4*((1-4*q0)/10-q0)
+    assert large > arb(".08") > 4*q0/5
+
+
+def check_averaged():
+    """Arb bounds in Section 12. No sampled paths enter the certificate."""
+    ctx.prec = 128
+    q = arb(1)/96
+    assert 1-6*q+5*q**2 > arb(".935")
+    assert arb("1.87")-12*q > arb("1.74")
+    assert arb(3).log() > 1
+    # Radial change of variable and the extra squared-excursion term.
+    assert (1-q)*(arb("1.1").sqrt()-1) > arb("1.1").log()/2
+    assert (-q/(1-q)).exp() > arb(".83")
+    assert 4*(1+q)/(1-arb("10.4")*q) < 5
+    assert 1-arb("15.4")*q > arb(".83")
+    assert 1/(1-arb("10.4")/(96-arb("15.4"))) < arb("1.15")
+    low, high = arb(".83"), arb("1.15")
+    assert (low**2+low+1)/(low+2) > arb(".88")
+    assert ((1-q)*arb(".88")/arb("1.1")-arb(".5"))*(low**2+2*low) > arb(".5")
+    assert (high**2+2*high)*(arb("10.4")/(96-arb("15.4")))**2 < arb(".1")
+    # Excursion maximum from Section 5 and Cauchy-Schwarz losses.
+    v = arb("2.6")**2/3
+    tail = (-3*(4*v-1-(4*v).log())/2).exp()
+    assert tail < arb(".00017")
+    assert (tail*5/12).sqrt() < arb(".009") and (tail*19/60).sqrt() < arb(".0075")
+    assert (arb.pi()/8).sqrt() < arb(".627")
+    assert 2*arb("2.19")/(3*arb(2).root(3)) > arb("1.15")
+    assert arb("6.35")*(1-tail) > arb("6.25")
+    start = arb(0)
+    for end, c, floor in [
+        ("2.5", "1.45", "6.35"), ("3", "1.5", "6.48"), ("4", "1.7", "6.57"),
+        ("5", "1.9", "6.54"), ("7", "2.4", "6.46"), ("9", "3.2", "7.26"),
+        ("11", "4.6", "8"), ("13", "7.5", "8.64"), ("14", "10.5", "9.92"),
+        ("16", "35.7", "8.80"),
+    ]:
+        end, c = arb(end), arb(c)
+        u = 1-(4+arb("2.6")*end)*q
+        assert c*u*(u**2-end**2*q/12) > 1
+        depth = 1/c-4/((4*c).exp()-1)
+        if start == 0:
+            value = (6+arb("1.74")*depth-(arb("1.5")*c-arb("1.74"))*end*arb(".627")
+                     -12*arb(".0075")-arb("1.74")*end*arb(".009"))
+        else:
+            H = c*end
+            mean = arb("1.15")/H.root(3)-1/H
+            a = mean-arb(".009")
+            assert a > 0
+            square = 6*mean**2/5-arb(".0075") if end <= 4 else a**2
+            value = 12*square+arb("1.74")*(depth+start*a)+start**2/36
+        assert value > arb(floor)
+        print("PASS Section 12", float(end), "box lower bound", float(value))
+        start = end
+
+
+def check_all_gaps():
+    """Endpoint margins and the radial derivative in Section 13."""
+    import sympy as sp
+
+    ctx.prec = 128
+    pi = arb.pi()
+    loss = 2*(-arb(5)/3).exp()*pi**2/arb(480).sqrt()
+    assert 6*(arb(1)/3-loss)-arb(".052") > arb(".9")
+    assert (arb(".35")/arb(".32")).log() > arb(1)/200
+    assert 3*pi**2-18-60/(arb("1.5").exp()+2) > 2
+    centered = (pi/8).sqrt()/6+((arb(".5")-pi/8)/180).sqrt()
+    assert centered < arb(".13")
+    error = arb(".13")*6*arb(6).sqrt()+arb(".876")*(arb(8)/3)**arb("1.5")
+    assert error/arb(90).sqrt()+arb(".9")/90 < arb(".614") < arb(2)/3-arb(1)/30
+    assert arb(".0214")*arb(".66").exp() < arb(".042")
+    for margin, endpoint in [(".0019", ".042"), (".013", ".15")]:
+        assert arb(margin)-arb(".00023")-arb(".00019") > arb(endpoint)/30
+    assert (arb(".163")/arb(".156")).log() > arb(".15")/30
+    assert arb("17.25")-arb("13.16")-3*arb("16.84")/13 > arb(1)/30
+    x, mu = sp.symbols("x mu", positive=True)
+    integral = sp.integrate(x*(1-mu*x**2/2)**2, (x, 0, sp.sqrt(2/mu)))
+    assert sp.simplify(integral-1/(3*mu)) == 0
+    print("PASS Section 13 low-dimensional margins and radial integral")
+
+
 def check_gap_order():
     """Section 9.1. Check the log conversion, differences and long-time reversal."""
     from math import comb, factorial
@@ -242,4 +393,7 @@ if __name__ == "__main__":
     check_dyck()
     check_excursion()
     check_gap_order()
+    check_fixed_time()
+    check_averaged()
+    check_all_gaps()
     check_angular()

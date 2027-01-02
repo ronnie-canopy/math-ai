@@ -222,8 +222,6 @@ dimensions two and three the criterion gives no index beyond those covered by $2
 Section~\ref{sec:heat} recalls the heat trace estimate, from which Theorem~\ref{eig} and Corollary~\ref{main} are derived in Section~\ref{sec:eig}. Section~\ref{sec:nolog} contains the criterion and the proof of Theorem~\ref{nolog}. Sections~\ref{comp} and \ref{unif} describe the computations for Theorems~\ref{low} and \ref{power}. Theorems~\ref{comm} and \ref{first} are proved in Section~\ref{sec:comm}, and the averaging over cones, which completes the proof of Theorem~\ref{low}, is in Section~\ref{sec:cones}.
 
 \section{The heat trace bound}\label{sec:heat}
-We recall an estimate from \cite{H}, with a short proof.
-
 \begin{proposition}\label{heat}
 Let $V=1$, $s>0$ and $y=\pi\ee s$, and let $u>0$ solve $u\tanh u=y$. Then
 \[
@@ -234,18 +232,7 @@ Moreover $\log H(s)=\max_{a\ge0}\bigl(h(a)-2y(a+\tfrac12)^2\bigr)$, attained at
 $a=(\ee^{2u}-1)^{-1}$.
 \end{proposition}
 \begin{proof}
-Let $D=md$ and let $B_D$ be the ball of unit volume in $\R^D$, of radius $R_D$.
-Separation of variables and Luttinger's inequality \cite{L,BLL}, \cite[Corollary~6, pp.~8--9]{Fra}, give
-$Z_\Omega(s)^m=Z_{\Omega^m}(s)\le Z_{B_D}(s)$. Extending ball modes by zero in
-the form of $-\Delta+\omega^2|x|^2$ on $\R^D$, whose heat trace is
-$(2\sinh s\omega)^{-D}$, gives
-$Z_{B_D}(s)\le\ee^{s\omega^2R_D^2}(2\sinh s\omega)^{-D}$ by min--max. Take $D$th
-roots and let $m\to\infty$, using $R_D^2/D\to1/(2\pi\ee)$. With $v=s\omega$ this
-reads $\log Z_\Omega(s)^{1/d}\le v^2/(2y)-\log(2\sinh v)$, which is smallest at
-$v=u$. For $L=\log(H\sqrt{4\pi s})$ as a function of $y$ one finds $L(0+)=0$
-and $L'(y)=(1-u\coth u)/(2y)<-1/6$, because
-$u(2+\cosh2u)-\frac32\sinh2u$ vanishes at $u=0$ and has derivative
-$4\sinh u(u\cosh u-\sinh u)>0$.
+The two inequalities are \cite[Theorem~1.1]{H}. They follow by comparing powers of $\Omega$ with a ball in high dimension, and the ball with a harmonic oscillator.
 
 Since $h$ is strictly concave, so is the objective $h(a)-2y(a+\tfrac12)^2$. Its
 critical point satisfies $\log(1+1/a)=4y(a+\frac12)$. For
@@ -1316,10 +1303,7 @@ The arguments, the text and the programs were developed with the AI systems Code
 interval arithmetic, IEEE Trans. Comput. \textbf{66} (2017), 1281--1292.
 \bibitem{Bl} L. Blanchi,
 \href{https://hexagonmath.org/pdf/2612.03994}{Lower bounds for Dirichlet eigenvalues by transverse
-Fourier multipliers}, Hexagon 2612.03994v2, 18 December 2026, Theorem~1.
-\bibitem{BLL} H. J. Brascamp, E. H. Lieb and J. M. Luttinger,
-\href{https://doi.org/10.1016/0022-1236(74)90013-5}{A general rearrangement inequality for multiple integrals},
-J. Funct. Anal. \textbf{17} (1974), 227--237.
+Fourier multipliers}, Hexagon 2612.03994v2, December 18, 2026, Theorem~1.
 \bibitem{F} P. Freitas,
 \href{https://doi.org/10.1007/s00013-018-1258-x}{A remark on P\'olya's
 conjecture at low frequencies}, Arch. Math. (Basel) \textbf{112} (2019),
@@ -1329,26 +1313,23 @@ conjecture at low frequencies}, Arch. Math. (Basel) \textbf{112} (2019),
 balls}, Invent. Math. \textbf{234} (2023), 129--169.
 \bibitem{FLPS2} N. Filonov, M. Levitin, I. Polterovich and D. A. Sher,
 \href{https://arxiv.org/abs/2505.21737}{P\'olya's conjecture for Dirichlet eigenvalues of annuli}, J. London Math. Soc. (2026).
-\bibitem{Fra} R. L. Frank,
-\href{https://arxiv.org/pdf/2207.05153#page=8}{Rearrangement methods in the work of Elliott Lieb},
-arXiv:2207.05153 (2022).
 \bibitem{G2} D. Goel,
 \href{https://doi.org/10.5281/zenodo.25628498}{P\'olya's (1954) conjecture holds for sums of
-Dirichlet eigenvalues on every finite-volume open set}, preprint, version~1, 25 December 2026.
+Dirichlet eigenvalues on every finite-volume open set}, preprint, version~1, December 25, 2026.
 \bibitem{G3} D. Goel,
 \href{https://doi.org/10.5281/zenodo.25701028}{A positive fraction of every drum's modes obeys
 P\'olya's (1954) conjecture, and so do all Riesz means from order $19/20$}, preprint, version~3,
 December 2026, Theorem~9.1.
 \bibitem{Gper} D. Goel,
 \href{https://doi.org/10.5281/zenodo.25668187}{Every drum of finite perimeter obeys P\'olya's (1954) conjecture at high enough pitch,
-and planar ones at every pitch once stretched enough}, preprint, version~2, 26 December 2026.
+and planar ones at every pitch once stretched enough}, preprint, version~2, December 26, 2026.
 \bibitem{Per} M. Perreault,
 \href{https://doi.org/10.5281/zenodo.25662507}{Unconditional Dirichlet tensor-power P\'olya inequalities and the asymptotic
-spectrum of spectral measures}, preprint, version~1.0.1, 26 December 2026.
+spectrum of spectral measures}, preprint, version~1.0.1, December 26, 2026.
 \bibitem{Ginitial} D. Goel,
 \href{https://hexagonmath.org/pdf/2612.09361v1#page=2}{High-dimensional drums of any shape obey
 P\'olya's (1954) conjecture at every tone up to a superexponential rank},
-\href{https://doi.org/10.5281/zenodo.25688167}{preprint, version~3}, 27 December 2026.
+\href{https://doi.org/10.5281/zenodo.25688167}{preprint, version~3}, December 27, 2026.
 \bibitem{GJL} Z. Gan, R. Jiang and F. Lin,
 \href{https://arxiv.org/abs/2507.20330}{Improved Berezin--Li--Yau inequality
 and Kr\"oger inequality and consequences}, Sci. China Math. (2026).
@@ -1374,19 +1355,17 @@ Neumann eigenvalues}, arXiv:2612.21744, Theorem~1.1 and Section~3.
 \bibitem{LGT} J. R. Lee, S. Oveis Gharan and L. Trevisan,
 \href{https://arxiv.org/abs/1111.1055}{Multi-way spectral partitioning and higher-order Cheeger inequalities}, J. ACM \textbf{61} (2014), Art.~37.
 \bibitem{HTW} X. He, Q. Tang and Z. Wang,
-\href{https://hexagonmath.org/2612.09612v1}{The Dirichlet P\'olya inequality in sufficiently high dimensions}, preprint, hexagon:2612.09612v1, 27 December 2026.
+\href{https://hexagonmath.org/2612.09612v1}{The Dirichlet P\'olya inequality in sufficiently high dimensions}, preprint, hexagon:2612.09612v1, December 27, 2026.
 \bibitem{Li} Y. Li, \href{https://arxiv.org/abs/2610.27707}{P\'olya's conjecture for Dirichlet eigenvalues of spherical shells
 and Aharonov--Bohm annuli}, arXiv:2610.27707.
 \bibitem{LP} M. Levitin and L. Parnovski, Commutators, spectral trace identities, and
 universal estimates for eigenvalues, J. Funct. Anal. \textbf{192} (2002), 425--445.
 \bibitem{LL} E. H. Lieb and M. Loss, \emph{Analysis}, 2nd ed., Grad. Stud. Math. \textbf{14},
 Amer. Math. Soc., 2001.
-\bibitem{L} J. M. Luttinger, \href{https://doi.org/10.1063/1.1666363}{Generalized isoperimetric inequalities},
-J. Math. Phys. \textbf{14} (1973), 586--593.
 \bibitem{Pet} J. W. Peteranderl,
 \href{https://arxiv.org/abs/2612.37724}{Sharp Lieb--Thirring inequalities via compensated dimensional lifting}, arXiv:2612.37724.
 \bibitem{So} L. Song,
-\href{https://github.com/s-JoL/polya-third-eigenvalue}{P\'olya's inequality for the third planar Dirichlet eigenvalue}, preprint on GitHub, 22 October 2026.
+\href{https://github.com/s-JoL/polya-third-eigenvalue}{P\'olya's inequality for the third planar Dirichlet eigenvalue}, preprint on GitHub, October 22, 2026.
 \bibitem{Sp} R. Speciel,
 \href{https://arxiv.org/abs/2610.05636}{Planar Dirichlet eigenvalue bounds from a trace
 identity}, arXiv:2610.05636.

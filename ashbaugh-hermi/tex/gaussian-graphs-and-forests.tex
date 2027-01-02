@@ -150,7 +150,7 @@ If $f_i=G_{b_i}$ for all $i$, then $\mathcal L_A=Q_A(b)/2$. The form $Q_A$ is th
 In one dimension the inequality behind Theorem~\ref{thm:pot} is the periodic Gaussian decoupling inequality of Klein, Landau and Shucker \cite[Theorem~4]{KLS}. The mixed-state logarithmic Sobolev inequality of Dolbeault, Felmer, Loss and Paturel \cite{DFLP} is compared with \eqref{mixed} in Section~\ref{sec:mixed}, together with the entropic uncertainty principle of Frank and Lieb \cite{FL}. Our stability estimates rest on the stability of the logarithmic Sobolev inequality due to Dolbeault, Esteban, Figalli, Frank and Loss \cite{DEFFL}. In fixed dimension a qualitative form of one of our results follows from Ammari's stability theorem for Brascamp--Lieb inequalities \cite{Ammari}, as we explain in Section~\ref{sec:gap}. Ammari and Figalli \cite[Theorem~1.1]{AF} characterize Gaussian stability also for data without extremizers. For hypercontractivity compare Bez, Nakamura and Tsuji \cite{BNT}. Entropy duality is due to Carlen and Cordero-Erausquin \cite{CCE}. For random forests see \cite{ACGM}.
 
 \subsection*{Organization}
-Theorem~\ref{thm:mixed} is proved in Section~\ref{sec:mixed}, and again in Section~\ref{sec:cycle} on a cycle graph. Theorem~\ref{thm:pot} is proved in Sections~\ref{sec:pot} and \ref{sec:equality}. Section~\ref{sec:quant} derives the estimate for states from Theorem~\ref{thm:stab}. Section~\ref{sec:forest} treats the inequality on general graphs. Theorem~\ref{thm:var} is proved in Section~\ref{sec:full}, and Theorem~\ref{thm:align} in Section~\ref{sec:align}. Section~\ref{sec:gap} deduces stability for a common center and for joint laws, Section~\ref{sec:hessian} identifies the best constants there at second order, and the same section completes the proof of Theorem~\ref{thm:stab}. Sections~\ref{sec:moving} to \ref{sec:limits} study time-dependent traps and limiting cases.
+Theorem~\ref{thm:mixed} is proved in Section~\ref{sec:mixed} and Theorem~\ref{thm:pot} in Sections~\ref{sec:pot} and \ref{sec:equality}. The proof of \eqref{pot} uses a cycle graph, and \eqref{pot} implies \eqref{mixed} again. Section~\ref{sec:quant} derives the estimate for states from Theorem~\ref{thm:stab}. Section~\ref{sec:forest} treats the inequality on general graphs. Theorem~\ref{thm:var} is proved in Section~\ref{sec:full}, and Theorem~\ref{thm:align} in Section~\ref{sec:align}. Section~\ref{sec:gap} deduces stability for a common center and for joint laws, Section~\ref{sec:hessian} identifies the best constants there at second order, and the same section completes the proof of Theorem~\ref{thm:stab}. Sections~\ref{sec:moving} to \ref{sec:limits} study time-dependent traps and limiting cases.
 
 \section{The entropy inequality for mixed states}\label{sec:mixed}
 The entropy $h$ enters through the function $H$ of the introduction by
@@ -259,14 +259,9 @@ by optimizing at $s=\ee^{1-2S/d}/(4\pi)$. This comparison concerns the
 kinetic energy only. We do not bound the sum of the two entropies.
 
 
-\section{A second proof on a cycle graph}\label{sec:cycle}
-We give a second proof of Theorem~\ref{thm:mixed}. Instead of increasing the
-dimension, we divide the time interval into $m$ steps and close
-them into a cycle. The constant eigenvector of the cycle Laplacian
-selects the exponent in a Gaussian inequality.
-
-\subsection{The finite cycle}
-We recall the inequality from \cite[Section~5]{heatmain}, where it is used to prove Theorem~\ref{main} without
+\section{Confining potentials}\label{sec:pot}
+\subsection{The finite cycle}\label{sec:cycle}
+We divide the time interval into $m$ steps and close them into a cycle. The constant eigenvector of the cycle Laplacian selects the exponent in a Gaussian inequality. We recall this inequality from \cite[Section~5]{heatmain}, where it is used to prove Theorem~\ref{main} without
 Luttinger's comparison. Fix $u,t>0$ and an integer $m\ge3$. Put $v=u/m$, $r=t/m$,
 $\gamma=\sinh^2(v)/r$. Write $g_r(x)=(4\pi r)^{-d/2}\ee^{-|x|^2/(4r)}$.
 With $x_{m+1}=x_1$ the Gaussian weight
@@ -291,30 +286,6 @@ As $m\to\infty$ we have $\beta_m\to\beta=u\coth u$ and $\sigma_m^2\to t\coth u/(
 In one dimension this is also the inequality of Klein, Landau and Shucker \cite[Theorem~3]{KLS} for
 stationary Gaussian vectors on a cycle, with the same exponent.
 
-\subsection{Mixed states}
-For the finite compactly supported family in Section~\ref{sec:mixed}, take $q$
-smooth and positive on the cube, extended by zero outside. For each
-mode the quadratic form limit of the free heat semigroup gives
-\[
- m(\langle\psi_j,A_m\psi_j\rangle-1)
- \longrightarrow \beta\int|\psi_j|^2\log q-t\|\nabla\psi_j\|_2^2 .
-\]
-Indeed on the common support the multipliers have the expansion
-$1+(\beta/2m)\log q+o(1/m)$ uniformly. Use strong continuity for the
-cross terms and the form limit for the unweighted term.
-Convexity of $x^m$ on $[0,\infty)$ bounds $\Tr A_m^m$ below by
-$\sum_j\langle\psi_j,A_m\psi_j\rangle^m$. Pass to the limit and use
-the log-sum inequality with weights $p_j$ to get
-\[
- S-tK+\beta\int\rho\log q
- \le-d\log(2\sinh u)-\tfrac{d\beta}{2}\log(\pi t\coth u/u).
-\]
-Approximate $\rho$ by $q$ as before. Choose $t=\ee^{2H_x/d}u\tanh u/(\pi\ee)$.
-The terms involving $H_x$ cancel. Thus $S-tK\le d\log H(t \ee^{-2H_x/d})$.
-The same optimization and truncation complete the second proof of \eqref{mixed}.
-
-
-\section{Confining potentials}\label{sec:pot}
 \subsection{The inequality}
 For $W(x)=(u/t)^2|x-x_0|^2+c$ both sides of \eqref{pot} equal
 $\ee^{-tc}(2\sinh u)^{-d}$.
@@ -645,7 +616,7 @@ vertices take exponent $8/5$ and the central vertex takes exponent $2$.
 Every vector $0<\theta_i<1$ with $\sum_i\theta_i>1$ occurs uniquely
 for fixed edge weights. Indeed put $x_i=\ee^{b_i}$ and minimize
 $\log Z_F-\theta\cdot b$. All nonempty root sets occur, by growing
-a forest outwards simultaneously from the specified roots.
+a forest outward simultaneously from the specified roots.
 Their indicator vectors have convex hull
 $[0,1]^m\cap\{\sum_i y_i\ge1\}$, as seen by checking its vertices.
 The Hessian is their covariance, positive definite since they

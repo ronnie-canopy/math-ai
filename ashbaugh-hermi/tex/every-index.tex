@@ -11,7 +11,7 @@
 \newcommand{\ip}[2]{\langle #1,#2\rangle}
 \newcommand{\norm}[1]{\lVert #1\rVert}
 \title[Consecutive eigenvalues at every index]{Consecutive Dirichlet eigenvalues at every index in hyperbolic space and on spheres}
-\date{Draft of 31 December 2026, prepared for Lotfi Hermi}
+\date{Draft of December 31, 2026, prepared for Lotfi Hermi}
 \begin{document}
 \begin{abstract}
 Ashbaugh asked whether consecutive Dirichlet eigenvalues of a bounded domain in $\R^d$ always satisfy $\lambda_{m+1}\le C_d\lambda_m$, where $C_d$ is the ratio of the first two eigenvalues of a ball. In a space of constant curvature the sharp form compares $\lambda_{m+1}$ with the second eigenvalue of the ball whose first eigenvalue is $\lambda_m$. We prove this comparison at every index by hand in the hyperbolic plane and hyperbolic three-space, and on sets without antipodal pairs in the spheres of dimensions two and three. With computer assistance it holds in hyperbolic dimensions four through fifteen and in $\R^{15}$ at every index, in $\R^{16}$ through index seven, and on hemispheres in dimensions four through ten. In every hyperbolic dimension $d\ge4$ we give by hand an explicit radius, growing as $2\log d+3\log\log d+O(1)$, beyond which it holds. The hyperbolic gap has a two-term bound with both coefficients sharp. We then show where the method stops. On flat and small hyperbolic balls its quadratic form fails on arbitrary fields from dimension sixteen on, and already on three fixed directions from dimension seventeen on. For large $d$ the form holds exactly beyond the radius $\tfrac43\log d+2\log\log d$, up to a bounded error.
@@ -40,14 +40,14 @@ for a ball $B$ of the same space. In the flat case this is the original question
 \end{center}
 Several of these allow nonnegative potentials. The arithmetic in the proofs by hand is rational and is reproduced by a short program. The flat question in dimensions seventeen and higher remains open here. A hypothetical failure there at the fifth index is studied in \cite{Sign}.
 
-\emph{Method.} The proofs use a common centre for the first $m$ modes and test fields with values in the quaternions or in Clifford matrices, following Le \cite{Le} and \cite[Lemma~2]{WP}. The comparison then follows from an inequality between quadratic forms, which separates into radial inequalities. Section~\ref{hyp} treats hyperbolic three-space and can be read on its own. Section~\ref{plane} treats the hyperbolic plane and Section~\ref{bottom} the higher hyperbolic dimensions. Section~\ref{spherical} treats spheres. It uses the lower bound of \cite{Hem} for sets without antipodal pairs. Section~\ref{formlimits} determines where the quadratic form fails on arbitrary fields, up to a bounded error in the radius for large dimension, and what is gained from the rank of a low spectral field.
+\emph{Method.} The proofs use a common center for the first $m$ modes and test fields with values in the quaternions or in Clifford matrices, following Le \cite{Le} and \cite[Lemma~2]{WP}. The comparison then follows from an inequality between quadratic forms, which separates into radial inequalities. Section~\ref{hyp} treats hyperbolic three-space and can be read on its own. Section~\ref{plane} treats the hyperbolic plane and Section~\ref{bottom} the higher hyperbolic dimensions. Section~\ref{spherical} treats spheres. It uses the lower bound of \cite{Hem} for sets without antipodal pairs. Section~\ref{formlimits} determines where the quadratic form fails on arbitrary fields, up to a bounded error in the radius for large dimension, and what is gained from the rank of a low spectral field.
 
 \section{Every index in hyperbolic three-space}\label{hyp}
 In $\mathbb H^3$ the restriction to $m\le4$ in \cite[Theorem~4.2]{Sign} can be removed.
 \begin{theorem}\label{allm}
 Let $\Omega\subset\mathbb H^3$ be nonempty, bounded and open, let $m\ge1$, and let $B$ be the geodesic ball with $\lambda_1(B)=\lambda_m(\Omega)$. Then $\lambda_{m+1}(\Omega)\le\lambda_2(B)$, that is, if $\lambda_m=1+\pi^2/R^2$ then $\lambda_{m+1}\le1+k^2$ with $\tan(kR)=k\tanh R$ and $\pi<kR<3\pi/2$. In particular $\lambda_{m+1}(\Omega)<C_3\lambda_m(\Omega)$, and $\lambda_{m+1}-\lambda_m\le(\frac2\pi+o(1))(\lambda_m-1)^{3/2}$ as $\lambda_m\downarrow1$, uniformly in $m$ and $\Omega$. The first inequality is strict if $\Omega$ is connected and $m\ge2$, and sharp for every $m$ and every value of $\lambda_1(B)$.
 \end{theorem}
-Sharpness was shown in the proof of \cite[Theorem~4.2]{Sign}, where $m$ was arbitrary. The method is that of Le \cite{Le} in $\R^3$, who replaced the complex numbers of \cite{HSZZ} by quaternions. His common centre and his angular decomposition carry over with $r$ replaced by $\sinh r$. The radial inequalities now depend on the radius $R$ of $B$. We reduce them to one pointwise inequality.
+Sharpness was shown in the proof of \cite[Theorem~4.2]{Sign}, where $m$ was arbitrary. The method is that of Le \cite{Le} in $\R^3$, who replaced the complex numbers of \cite{HSZZ} by quaternions. His common center and his angular decomposition carry over with $r$ replaced by $\sinh r$. The radial inequalities now depend on the radius $R$ of $B$. We reduce them to one pointwise inequality.
 
 \subsection*{Radial functions}
 Let $R>0$, $a=\pi/R$, $\tan(kR)=k\tanh R$ with $\pi<kR<3\pi/2$, $\delta=k^2-a^2$ and $s=\sinh r$. Thus $\lambda_1(B)=1+a^2$ and $\lambda_2(B)=1+k^2$. For real $\ell\ge0$ let $P_\ell$ be the solution of
@@ -119,7 +119,7 @@ with equality only for $v=0$ and $u\in\R\phi_A$. Decompose $U$ into spherical ha
 \]
 Indeed on a real function of degree $\ell$ and its image, normalized, $K$ is the matrix with rows $(0,\sqrt{c_\ell})$ and $(\sqrt{c_\ell},-1)$, and $\alpha_\ell(\beta_\ell+1)=c_\ell$. On the remaining imaginary functions $K\le\ell\le\beta_\ell$. Now (I)--(III) apply, with $B_0(z)\ge0$ for the real component of degree zero. The latter vanishes only for multiples of $P_0$ supported in $[0,R]$. The condition in (I) is the one in \eqref{quaternion}.
 
-\emph{The common centre.} Let $E$ be the span of the first $m$ eigenfunctions of $\Omega$, extended by zero. Identify all tangent spaces with $\R^3$ by parallel transport along geodesics from a fixed point $o$. The compression $M(A)$ of left multiplication by $F_A$ to $E\otimes\mathbb H$ is a real skew matrix, continuous in $A$, and commutes with right multiplication. For $A=\exp_o(\rho\eta)$ with $\rho$ large, $g=1$ on $\Omega$ and $\omega$ tends to $-\eta$ uniformly on $\Omega$. If no $M(A)$ were singular, $t+M(\exp_oy)$ would be invertible on the ball $t^2+|y|^2\le\rho^2$. On its boundary it is homotopic through invertible matrices to $m$ copies of left multiplication by $t-y/\rho$. This is Le's contradiction \cite[Theorem~4.1]{Le}, since the integral of $\operatorname{tr}((G^{-1}dG)^3)$ vanishes for a map that extends to the ball and is nonzero here. Choose $A$ and $0\ne U\in E\otimes\mathbb H$ with $M(A)U=0$. After right multiplication by a unit quaternion $\int U\phi_A$ is real, so $\int v\phi_A=0$.
+\emph{The common center.} Let $E$ be the span of the first $m$ eigenfunctions of $\Omega$, extended by zero. Identify all tangent spaces with $\R^3$ by parallel transport along geodesics from a fixed point $o$. The compression $M(A)$ of left multiplication by $F_A$ to $E\otimes\mathbb H$ is a real skew matrix, continuous in $A$, and commutes with right multiplication. For $A=\exp_o(\rho\eta)$ with $\rho$ large, $g=1$ on $\Omega$ and $\omega$ tends to $-\eta$ uniformly on $\Omega$. If no $M(A)$ were singular, $t+M(\exp_oy)$ would be invertible on the ball $t^2+|y|^2\le\rho^2$. On its boundary it is homotopic through invertible matrices to $m$ copies of left multiplication by $t-y/\rho$. This is Le's contradiction \cite[Theorem~4.1]{Le}, since the integral of $\operatorname{tr}((G^{-1}dG)^3)$ vanishes for a map that extends to the ball and is nonzero here. Choose $A$ and $0\ne U\in E\otimes\mathbb H$ with $M(A)U=0$. After right multiplication by a unit quaternion $\int U\phi_A$ is real, so $\int v\phi_A=0$.
 
 The components of $Z=F_AU$ lie in $H^1_0(\Omega)$ and are orthogonal to $E$, and $Z\ne0$. Since $\mathcal Q_a\le0$ on $E$, \eqref{quaternion} gives
 \[
@@ -267,7 +267,7 @@ For $r\ge R/2$ the loss after dividing by $\sin^2(ar)$ is still at most $1/s$, s
 \]
 using $e^y(1-4y/R)\ge(1+y+y^2/2)(1-.8y)\ge.975$. From $R/2+.5$ to $R-1$ concavity of the sine gives $sq\ge\delta s(R-r)/3-1/s>1$. Indeed $s(R-r)$ is log-concave in $r$, and the lower bounds for $\delta s(R-r)$ at both ends increase with $R$. The last two comparisons follow at five from $\sinh(2.5)>6$, $\sinh3>10$ and $\sinh4>27$.
 
-Finally let $u=R-r\le1$. The same backwards integral and sine concavity give $q\ge(\delta-2/s^2)u/3$. Since $au\cot(au)\ge1-4u^2/R^2$ by the cotangent series up to $\pi/2$,
+Finally let $u=R-r\le1$. The same backward integral and sine concavity give $q\ge(\delta-2/s^2)u/3$. Since $au\cot(au)\ge1-4u^2/R^2$ by the cotangent series up to $\pi/2$,
 \[
  (2\coth r-4\sigma_0)u\ge2u+4-16u^2/R^2\ge4 .
 \]
@@ -338,7 +338,7 @@ Suppose $\mathfrak F(v)\le0$ for some $v\ne0$ with $\mathfrak F(v_0,v)=0$. Then 
 \]
 with equality only for $v=0$ and $u\in\R\varphi_A$. Indeed with $K=-i\partial_\vartheta$ the angular energy of $e^{i\vartheta}U$ is $\int(|\partial_\vartheta U|^2+|U|^2+2\langle U,KU\rangle)$. In degree $n\ge1$ the symmetric operator $K$ exchanges real and imaginary functions and $K^2=n^2$. Hence $\langle U,KU\rangle\le2n\|u\|\|v\|\le\alpha_n\|u\|^2+\beta_n\|v\|^2$. Now sum (I)--(III) over the Fourier components, with $B_0\ge0$ for the real part of degree zero.
 
-\emph{The common centre} \cite{HSZZ}. Let $e_1,\ldots,e_m$ be the first eigenfunctions of $\Omega$, extended by zero. Identify the tangent planes with $\mathbb C$ by parallel transport along geodesics from a point $o$. The matrix $M(A)=(\int F_Ae_je_k)$ is continuous in $A$. At $A=\exp_o(\rho\zeta)$, $|\zeta|=1$, it equals $-\zeta(I+o(1))$ as $\rho\to\infty$. So $\det M$ has winding number $m$ on large circles and vanishes at some $A$. Take $U=\sum c_je_j\ne0$ with $M(A)(c_j)=0$, and multiply it by a unit complex number so that $\int U\Phi_A$ is real. The real and imaginary parts of $F_AU$ are orthogonal to $e_1,\ldots,e_m$. The conclusion and the case of equality are as in Proposition~\ref{criterion}.
+\emph{The common center} \cite{HSZZ}. Let $e_1,\ldots,e_m$ be the first eigenfunctions of $\Omega$, extended by zero. Identify the tangent planes with $\mathbb C$ by parallel transport along geodesics from a point $o$. The matrix $M(A)=(\int F_Ae_je_k)$ is continuous in $A$. At $A=\exp_o(\rho\zeta)$, $|\zeta|=1$, it equals $-\zeta(I+o(1))$ as $\rho\to\infty$. So $\det M$ has winding number $m$ on large circles and vanishes at some $A$. Take $U=\sum c_je_j\ne0$ with $M(A)(c_j)=0$, and multiply it by a unit complex number so that $\int U\Phi_A$ is real. The real and imaginary parts of $F_AU$ are orthogonal to $e_1,\ldots,e_m$. The conclusion and the case of equality are as in Proposition~\ref{criterion}.
 \end{proof}
 
 \subsection*{Bounds for the two levels}
@@ -492,7 +492,7 @@ Here are details for reproducing the table without special-function evaluations.
 \]
 We test $f(R)$ for the first level and $-f'(R)$ for the second, since the latter function of radius is the regular mode of angular order one up to a positive factor. Each is positive at the lower test and negative at the upper one. No next radial zero can intervene. The scaled second levels of orders zero and one are at least $R^2/4+j_{0,2}^2$ and $R^2/4+4\pi^2$ by the comparisons in Lemma~\ref{levels}, and $j_{0,2}>\beta$.
 
-Put $z=\tanh^2(r/4)$ and take $N=10,10,12,15,19,26,34,46,68,96$ in order of increasing positive radius. Set $P(0)=1$ and determine the next $N$ coefficients of $P$ by cancelling powers below $N$ in
+Put $z=\tanh^2(r/4)$ and take $N=10,10,12,15,19,26,34,46,68,96$ in order of increasing positive radius. Set $P(0)=1$ and determine the next $N$ coefficients of $P$ by canceling powers below $N$ in
 \[
  L=z(1-z)^2(1+z)P''+(1+z-3z^2+z^3)P'+4\lambda(1+z)P .
 \]
@@ -725,7 +725,7 @@ For (I) complete the square outside in the same way. This leaves $\theta N\kappa
 \]
 On $y\perp Y$ the right side is strictly positive for nonzero $y$. Indeed the second level with free trace at $R$ is at least the first Dirichlet level $a^2$ by the codimension-one restriction. Equality would require the regular solution at $a^2$ to have both value and derivative zero at $R$. This argument works for every $R$.
 
-\subsection*{Clifford matrices and the centre}
+\subsection*{Clifford matrices and the center}
 Let $n$ be the odd one of the numbers $d-1,d$. Take an irreducible complex Clifford module $\mathcal S$ with skew-Hermitian $\gamma_1,\ldots,\gamma_n$, $\gamma_i\gamma_j+\gamma_j\gamma_i=-2\delta_{ij}$. As $n$ is odd, $\gamma_1\cdots\gamma_n$ is a nonzero scalar. For $x\in\R^d$ put
 \[
  \Gamma(x)=x_d+\sum_{i<d}x_i\gamma_i\ (d\text{ even}),\qquad \Gamma(x)=\sum_{i\le d}x_i\gamma_i\ (d\text{ odd}).
@@ -990,7 +990,7 @@ Let $d\ge2$, let $\Omega\subset\mathbb H^d$ be nonempty and open, $0\le V\in L^1
  d\ge21 &\text{at }R\ge R_d\text{ of Theorem~\ref{explicitbottom}}.
  \end{cases}
 \]
-In particular \eqref{bottomgap} holds with $\mu$ in place of the domain eigenvalues. For $d\ge4$ the proof is by hand from $R_d$ onwards. If $\mu_m=\rho^2$, then $\mu_{m+1}=\rho^2$.
+In particular \eqref{bottomgap} holds with $\mu$ in place of the domain eigenvalues. For $d\ge4$ the proof is by hand from $R_d$ onward. If $\mu_m=\rho^2$, then $\mu_{m+1}=\rho^2$.
 
 In $\R^d$, $4\le d\le15$, with the same domain and potential conventions, for every $m\ge1$,
 \[
@@ -1000,7 +1000,7 @@ In particular this holds for all bounded open sets in $\R^{15}$ with $V=0$.
 
 At fixed $m,\mu_m$ above the bottom of the ambient spectrum the stated ball bounds are sharp. Equality holds precisely when $m$ components have the Dirichlet spaces of copies of $B_R$ and zero potential almost everywhere, and the rest of the domain has spectral bottom at least $\lambda_2(B_R)$. Here spaces are compared by zero extension. In particular the comparison is strict on connected domains for $m\ge2$.
 \end{theorem}
-The proof of \eqref{bottomcomp} separates the two components before estimating the radial energies. Here we keep their interaction. A derivative of one component can then help control the other. At small radii in dimensions fifteen through seventeen we also change the multiplier outside the ball and allow separate completions for finitely many angular degrees. We adapt the Euclidean argument of Wu and Peng \cite[Sections~3--6]{WP}. We give the radial tests and the details of the verification since the curvature changes both the coefficients and the behaviour at infinity.
+The proof of \eqref{bottomcomp} separates the two components before estimating the radial energies. Here we keep their interaction. A derivative of one component can then help control the other. At small radii in dimensions fifteen through seventeen we also change the multiplier outside the ball and allow separate completions for finitely many angular degrees. We adapt the Euclidean argument of Wu and Peng \cite[Sections~3--6]{WP}. We give the radial tests and the details of the verification since the curvature changes both the coefficients and the behavior at infinity.
 
 The separate Julia program \path{python/check_flat_coupled.jl} checks the flat cases in dimensions four through fifteen at every index and in dimension sixteen through index seven (Theorem~\ref{sixteenseven} below). It implements its own interval arithmetic and Bessel series. A further program, \path{python/check_hyperbolic_coupled.jl}, repeats the verification for all 138 rows in dimensions four through twenty. It computes the frequencies by certified Taylor steps for the radial equation and encloses the other functions by the comparison functions below, with the same rows and weights and the interval routines of the flat program. The program \path{python/check_coupled_ritz.py} samples the original quadratic form in all three geometries. Its floating point values are diagnostic only.
 
@@ -1019,7 +1019,7 @@ Write $\lambda_i=\lambda_i(B_R)$, $i=1,2$, and use real polarization of $\mathca
 \]
 Indeed $(\lambda_1-\mu_j)^2\le a^2(\lambda_1-\mu_j)$ for $j\le m$, since $\mu_j\ge\rho^2$. Thus $\|(H-\lambda_1)Z\|^2\le-a^2\mathcal Q_{\lambda_1}(Z)$ and completing a square proves the assertion.
 
-The common centre arguments in dimensions two and three and Lemma~\ref{clifford} in higher dimensions apply to this space also for unbounded $\Omega$. In the proof of uniform convergence first restrict the matrix integrals to a compact ball, since $\|F_A\|$ is uniformly bounded and the finitely many basis functions have arbitrarily small $L^2$ tails. For the Euclidean centre proof use parallel frames and the same limit of the unit direction on compact sets. Bounded Lipschitz multipliers preserve the form domain. For $d=2,3$, use the complex comparison of Proposition~\ref{planecriterion} and the quaternion comparison \eqref{quaternion} with their respective mean conditions. Both have the same weights as \eqref{bottomcomp}, so the argument for constant weights at the end of this proof applies directly.
+The common center arguments in dimensions two and three and Lemma~\ref{clifford} in higher dimensions apply to this space also for unbounded $\Omega$. In the proof of uniform convergence first restrict the matrix integrals to a compact ball, since $\|F_A\|$ is uniformly bounded and the finitely many basis functions have arbitrarily small $L^2$ tails. For the Euclidean center proof use parallel frames and the same limit of the unit direction on compact sets. Bounded Lipschitz multipliers preserve the form domain. For $d=2,3$, use the complex comparison of Proposition~\ref{planecriterion} and the quaternion comparison \eqref{quaternion} with their respective mean conditions. Both have the same weights as \eqref{bottomcomp}, so the argument for constant weights at the end of this proof applies directly.
 
 Now consider the computer-assisted ranges with $4\le d\le20$, up to $R_d$ in hyperbolic space, and $4\le d\le15$ in flat space. Fix $A,U$ from Lemma~\ref{clifford}, extending $U$ by zero. For a radius $r_*<R$ specified below choose a unit vector $e$ along the spherical mean of $U$ at $r_*$, arbitrarily if zero. Write $U=ue+v$ as before. Then the mean of $v$ there vanishes. We will show
 \[
@@ -1105,7 +1105,7 @@ Indeed the mixed terms integrate to
 \]
 Here $(\sqrt\sigma)^{\displaystyle\cdot}=(1-k)\sqrt\sigma$ accounts for the curvature term $J(k-1)$. This is exactly the off-diagonal contribution of $K$. Its diagonal contribution is $2(d-2)\sigma\tau z^2$. The integrations by parts are separate on the two sides, with $x=O(|s|)$ at zero.
 
-\emph{Four scalar tests.} Travel from each end towards zero, with derivative denoted by a prime in the direction of travel. Starting with $\phi=0$, require
+\emph{Four scalar tests.} Travel from each end toward zero, with derivative denoted by a prime in the direction of travel. Starting with $\phi=0$, require
 \[
  \phi'\le G(\phi)=F-\phi^2-(C\mp J\phi)^2/Q ,
 \]
@@ -1128,12 +1128,12 @@ Write $E=e^{2s}$, $A_1=a^2 R^2$, $B_1=\delta R^2$. On each of sixteen subdivisio
 \]
 which follows by substitution, and its Bessel limit at $R=0$. A positive sign followed by a negative sign brackets the first scaled frequency if the upper endpoint is below $2\pi+\sqrt{\pi^2+\nu(\nu-1)\sigma_R}$. Indeed at scaled frequency $k$ with first zero $t_1\le1$, Poincar\'e on $(0,t_1)$ gives $k^2t_1^2\ge\pi^2+\nu(\nu-1)\sigma_R$ since the scaled potential is at least $\nu(\nu-1)\sigma_R/t_1^2$ there. Consecutive zeros are spaced at least $\pi/k$ apart by the same argument with zero lower potential. This excludes the third zero, and the zeros are simple. This avoids having to assume the numerical guesses pick the first root.
 
-Near the centre write $\dot w/w=\rho-EH$, $\omega=1-EZ$, $K_1=(1-\sigma)/E$. Substitution gives
+Near the center write $\dot w/w=\rho-EH$, $\omega=1-EZ$, $K_1=(1-\sigma)/E$. Substitution gives
 \begin{align*}
  \dot H&=EH^2-(N+1)H+PK_1+A_1,\\
  \dot Z&=E(Z^2+2HZ)-(N+3)Z-2H+NK_1+B_1 .
 \end{align*}
-Both solutions are bounded at the centre by the regular expansions. Up to the first mesh point use $K_1$ between its value there and $R^2/3$. Indeed $r^{-2}-\sinh^{-2}r$ decreases since $\sinh^3r\ge r^3\cosh r$, by the power series. Enclose $H$ below by the lower bound of $(PK_1+A_1)/(N+1)$ and above by a constant with negative right side. Then enclose $Z$ by a constant interval with inward pointing right sides. The limiting values follow by setting $E=0$.
+Both solutions are bounded at the center by the regular expansions. Up to the first mesh point use $K_1$ between its value there and $R^2/3$. Indeed $r^{-2}-\sinh^{-2}r$ decreases since $\sinh^3r\ge r^3\cosh r$, by the power series. Enclose $H$ below by the lower bound of $(PK_1+A_1)/(N+1)$ and above by a constant with negative right side. Then enclose $Z$ by a constant interval with inward pointing right sides. The limiting values follow by setting $E=0$.
 
 Near the sphere use instead
 \[
@@ -1146,7 +1146,7 @@ The bounded solutions satisfy, with primes now denoting $X$ derivatives,
  XU_1'+4U_1&=3(\Delta/D_0-1)/X-(1+2T_1)(1+XU_1)+H_0 X(1+XU_1)^2,\\
  XV_1'+3V_1&=2U_1 .
 \end{align*}
-Continue $W$ towards the centre by integrating $\omega$ from the switch between these two descriptions. To evaluate the removable quotients, $(\sigma-\sigma_R)/X$ satisfies $Xy'+y=2(k-1)\sigma$. For $(\sqrt{\sigma/\sigma_R}-1)/|s|$ the analogous right side is $(k-1)\sqrt{\sigma/\sigma_R}$ inside and its negative outside. Products of factors $1+Xu,1+Xv$ have first divided difference $u+v+Xuv$. For $l=-\log W$, put $E_1(l)=(1-e^{-l})/l$, $E_2(l)=(1-E_1(l))/l$, both decreasing by integration. Then
+Continue $W$ toward the center by integrating $\omega$ from the switch between these two descriptions. To evaluate the removable quotients, $(\sigma-\sigma_R)/X$ satisfies $Xy'+y=2(k-1)\sigma$. For $(\sqrt{\sigma/\sigma_R}-1)/|s|$ the analogous right side is $(k-1)\sqrt{\sigma/\sigma_R}$ inside and its negative outside. Products of factors $1+Xu,1+Xv$ have first divided difference $u+v+Xuv$. For $l=-\log W$, put $E_1(l)=(1-e^{-l})/l$, $E_2(l)=(1-E_1(l))/l$, both decreasing by integration. Then
 \[
  \frac{p/(H_0X^2)-1}{X}=V_1 E_1(l)-H_0 X(1+XV_1)E_2(l).
 \]
@@ -1156,7 +1156,7 @@ These rules cancel the poles in $C$ before interval evaluation.
 \[
  g/j+(y(u)-g/j)(u/X)^j ,
 \]
-constant $g/j$ on the first cell. Accept a lower function if a trial interval contains both its endpoints and $g$ bounds $f$ below on the entire rectangle. Reverse for an upper function. Scalar comparison applies also at zero since the Lipschitz constant of $f$ in its unknown is $O(X)$ there, by the displayed equations. Equivalently multiply the difference inequality by $X^j$ and use an integrating factor with bounded logarithmic derivative. For regular equations use straight lines with slope $g$. Round the next initial value outwards.
+constant $g/j$ on the first cell. Accept a lower function if a trial interval contains both its endpoints and $g$ bounds $f$ below on the entire rectangle. Reverse for an upper function. Scalar comparison applies also at zero since the Lipschitz constant of $f$ in its unknown is $O(X)$ there, by the displayed equations. Equivalently multiply the difference inequality by $X^j$ and use an integrating factor with bounded logarithmic derivative. For regular equations use straight lines with slope $g$. Round the next initial value outward.
 
 For a barrier segment with values $p_0,p_1$ and length $h_1$, verify
 \[
@@ -1189,7 +1189,7 @@ Keep $g$ and $\widehat p=p$ inside and take $y=y_0Y_i$. Outside take
 \[
  g=1+u_*^2 G,\qquad \widehat p=H_0 u_*^2 P_0,\qquad t=y_0Y_o .
 \]
-Thus on both sides $\eta=\widehat p+W-1$ and $y=t+W-1$. The radial function $g$ is positive away from the centre, bounded and Lipschitz, and equals one sufficiently far out. Hence the same centre proof works. The weights are bounded Lipschitz and join continuously at the sphere. The coefficient formula for $A_0,V_0$ followed from the product rule and already includes $\omega=\dot g/g$, so it still applies. In particular the potential has the same nonnegative contribution and $(\mathrm R_0)$--$(\mathrm R_2)$ still apply with $\tau=W/t$.
+Thus on both sides $\eta=\widehat p+W-1$ and $y=t+W-1$. The radial function $g$ is positive away from the center, bounded and Lipschitz, and equals one sufficiently far out. Hence the same center proof works. The weights are bounded Lipschitz and join continuously at the sphere. The coefficient formula for $A_0,V_0$ followed from the product rule and already includes $\omega=\dot g/g$, so it still applies. In particular the potential has the same nonnegative contribution and $(\mathrm R_0)$--$(\mathrm R_2)$ still apply with $\tau=W/t$.
 
 The arrays \texttt{KI,KP,KY,KG} in the checker give the knots for $Y_i,P_0,Y_o,G$ respectively. The corresponding row of \texttt{WEIGHTS} gives $M$, the values at all knots except the first for the first three splines, the values except the last for $G$, then $\beta_0$. The omitted values are $1,1,1,0$. Each interval uses cubic Hermite interpolation. Knot positions, ordinates and slopes returned by \texttt{slopes} are taken as exact binary numbers. The slopes merely choose test functions. Beyond the last knots continue $Y_i,\widehat p$ (on the outside), $Y_o,G$ constantly. In particular $P_0$ then decays as $u_*^{-2}$. One row of weights suffices for all the small radii in each dimension.
 
@@ -1238,7 +1238,7 @@ Use lower bounds $r_1,r_2,q_*$ for the respective coefficients and an upper boun
 \]
 It increases from $L_0$ if $(q_*L_0)^2\ge r_1r_2$. Otherwise the program requires $r_1,r_2>0$ and $q_*(\sqrt{r_1}+\sqrt{r_2})^2>e_*$. These tests use the lower coefficients themselves, so no upper bound on the singular first entry is implicit.
 
-\emph{The two ends.} Extend $\gamma,J,c$ constantly. Inside use the previous centre bounds, with $Y_i$ constant. The first diagonal before $Lq_*$ is $(2f_*-\gamma)\gamma$ and the mixed entry divided by $\sqrt{L\sigma}\,k_0$ is
+\emph{The two ends.} Extend $\gamma,J,c$ constantly. Inside use the previous center bounds, with $Y_i$ constant. The first diagonal before $Lq_*$ is $(2f_*-\gamma)\gamma$ and the mixed entry divided by $\sqrt{L\sigma}\,k_0$ is
 \[
  -\frac{2\sqrt\sigma W}{k_0\sqrt{p t}}+J(f_*-\gamma-c+k-1).
 \]
@@ -1259,7 +1259,7 @@ Both terms are nonnegative. Since $k-1\le R\sqrt E$, it therefore suffices to ch
 \]
 This is the same determinant bound for all $L$. For the unpaired forms use the zero barriers on the tails as before, substituting the constant weights. All these tests are implemented by \texttt{run2} and its subsidiary routines.
 
-\emph{Closure and equality.} The identities first apply to a finite harmonic sum supported away from the centre. Such sums are dense under the mean condition. Cut off at infinity, smooth and cut off near the centre, using that a point has zero $H^1$ capacity. Correct the transverse mean by a fixed radial bump equal to one at $r_*$, using trace continuity, then truncate in harmonics. The original form is continuous. Each retained square on a compact subinterval away from the sphere passes to the limit in each fixed degree, as do the trace terms. For unpaired modes and the first paired test, equality forces $z=0$ by the first order equations and continuity at the joins. In the matrix test the positive definite remainders force both components to vanish on each open side separately. No uniqueness argument across the pole is needed. In axial degree zero the exterior remainder is strict on the far tail, and the scalar square propagates vanishing back to the sphere. In the first test the second paired square forces $x=0$ in every positive degree. In degree zero $(\mathrm A)$ forces $x=0$ outside and $\dot x+f_*x=0$ inside gives $u\in\R\varphi_A$.
+\emph{Closure and equality.} The identities first apply to a finite harmonic sum supported away from the center. Such sums are dense under the mean condition. Cut off at infinity, smooth and cut off near the center, using that a point has zero $H^1$ capacity. Correct the transverse mean by a fixed radial bump equal to one at $r_*$, using trace continuity, then truncate in harmonics. The original form is continuous. Each retained square on a compact subinterval away from the sphere passes to the limit in each fixed degree, as do the trace terms. For unpaired modes and the first paired test, equality forces $z=0$ by the first order equations and continuity at the joins. In the matrix test the positive definite remainders force both components to vanish on each open side separately. No uniqueness argument across the pole is needed. In axial degree zero the exterior remainder is strict on the far tail, and the scalar square propagates vanishing back to the sphere. In the first test the second paired square forces $x=0$ in every positive degree. In degree zero $(\mathrm A)$ forces $x=0$ outside and $\dot x+f_*x=0$ inside gives $u\in\R\varphi_A$.
 
 For $d\ge4$, $R\ge R_d$ use \eqref{bottomcomp} with its original mean condition. In all the constant weight comparisons the potential contributes $\int V(pu^2+(p+\theta)|v|^2)\ge0$. The radial squares and exterior estimates there extend by cutoff at infinity, retaining each nonnegative term on compact intervals as above. In every case min--max gives the comparison, and \eqref{arctangap} gives the hyperbolic gap bound.
 
@@ -1277,11 +1277,11 @@ Let $\Omega$ be a nonempty open subset of the unit sphere $S^2$ or $S^3$ with $\
 \]
 For connected $\Omega$ the inequality is strict when $m\ge2$.
 \end{theorem}
-This includes connected sets lying in no hemisphere. For example, in longitude and latitude $(t,p)$ on $S^2$ take $|p-a-2a\cos(3t)|<a/2$, where $0<a<\pi/8$. The antipodal band has centre latitude $-a+2a\cos(3t)$. The three equally spaced maxima and the three minima of the original centre curve have averages on opposite sides of the origin on the polar axis. Their convex hull contains zero in its interior.
+This includes connected sets lying in no hemisphere. For example, in longitude and latitude $(t,p)$ on $S^2$ take $|p-a-2a\cos(3t)|<a/2$, where $0<a<\pi/8$. The antipodal band has center latitude $-a+2a\cos(3t)$. The three equally spaced maxima and the three minima of the original center curve have averages on opposite sides of the origin on the polar axis. Their convex hull contains zero in its interior.
 
 For $m\le4$ apply \cite[Proposition~6.1]{Sign} with zero potential.
 
-We start with the three-sphere. Let $m\ge5$ and write $\lambda_m=a^2-1$, $a=\pi/R$. \cite[Theorem~2.1]{Hem} gives $\lambda_m\ge15$, so $R\le\pi/4$. The difficulty is that the common centre of Section~\ref{hyp} can be farther than $\pi/2$ from some of the domain. We use antipodal reflection and prove a comparison on the near hemisphere with no condition on its equatorial trace. The first step, a polynomial comparison, also gives a second proof of Theorem~\ref{allm} for $0<R\le.56$. All decimals in the inequalities are rational. For the arithmetic see \path{python/check_spherical_ppw.py}.
+We start with the three-sphere. Let $m\ge5$ and write $\lambda_m=a^2-1$, $a=\pi/R$. \cite[Theorem~2.1]{Hem} gives $\lambda_m\ge15$, so $R\le\pi/4$. The difficulty is that the common center of Section~\ref{hyp} can be farther than $\pi/2$ from some of the domain. We use antipodal reflection and prove a comparison on the near hemisphere with no condition on its equatorial trace. The first step, a polynomial comparison, also gives a second proof of Theorem~\ref{allm} for $0<R\le.56$. All decimals in the inequalities are rational. For the arithmetic see \path{python/check_spherical_ppw.py}.
 
 \subsection*{One interior comparison for both curvatures}
 Let $\epsilon=1$ on the sphere and $-1$ in hyperbolic space. Use $s=\sin r$ or $\sinh r$, respectively. Take $0<R\le\pi/4$ on the sphere or $0<R\le.56$ in hyperbolic space. Use the notation of Section~\ref{hyp}, replacing $\coth r$ by $s'/s$ and $1+b^2$ by $b^2-\epsilon$ in the spectral form. In particular $k^2-\epsilon$ is the second level on the ball, from the degree-one solution $(s'/s)\sin(kr)-k\cos(kr)$ with first zero at $R$, $\pi<kR<3\pi/2$. The same sign change argument proves $g'>0$ inside. Equations \eqref{riccati}, \eqref{square} and Lemma~\ref{pointwise} are unchanged with these substitutions. In the spherical case the radial comparison will only be used up to $\pi/2$.
@@ -1386,7 +1386,7 @@ by maximizing $y(.27-.73y)^j$. Thus $uh<.10$, and the series for $S$ gives
 \]
 Since $2(1+\alpha)(1.24)>7.21$ we get $-M\le1.24\kappa+2.35uh(\kappa-2(1+\alpha)u^2)$. The last term is at most $2.35h\kappa u_0\max_{0\le t\le1}(t-t^3)<.016$. This proves \eqref{layerbound}.
 
-Complete the square with $z_h+Vz$, where $V=.54h-.16h^3+.02h^5$ on $[0,1.3]$ and $V=V(1.3)<.425$ afterwards. There is no end term, since $V(0)=0$ and $z(\sqrt L)=0$. It remains to see that $\theta(V'-V^2)+M>0$. For $\alpha=\ell$ this holds since $V'\ge0$. Otherwise insert \eqref{layerbound} and multiply by $\alpha=2+.91h^2$. In $h^2$ the two polynomials have degree six. Their Bernstein coefficients exceed $.086$ on $[0,.91^2]$ and $.110$ on $[.91^2,1.3^2]$, respectively. For $h\ge1.3$ the bound $-\kappa$ increases, and $-\kappa(1.3)-\theta V(1.3)^2>.03$.
+Complete the square with $z_h+Vz$, where $V=.54h-.16h^3+.02h^5$ on $[0,1.3]$ and $V=V(1.3)<.425$ afterward. There is no end term, since $V(0)=0$ and $z(\sqrt L)=0$. It remains to see that $\theta(V'-V^2)+M>0$. For $\alpha=\ell$ this holds since $V'\ge0$. Otherwise insert \eqref{layerbound} and multiply by $\alpha=2+.91h^2$. In $h^2$ the two polynomials have degree six. Their Bernstein coefficients exceed $.086$ on $[0,.91^2]$ and $.110$ on $[.91^2,1.3^2]$, respectively. For $h\ge1.3$ the bound $-\kappa$ increases, and $-\kappa(1.3)-\theta V(1.3)^2>.03$.
 
 \emph{Outside the cap.} Set $b=r/R$, $y=R^2$, $S_y=R^2/\sin^2r$ and $D_0=10.320+2y/3$. Use $u,v$ now for the real and imaginary parts of $\sin r\,U$ and primes for differentiation in $b$. Take $\alpha=2.74$. Then $\theta L-2-2\beta\ge-2.54$, by substitution for degrees one and two and $\theta\alpha>2$ in higher degrees. Degree zero has coefficient $-2$. Thus $R\mathcal B$ outside has lower bound, integrated in $db\,d\omega$,
 \[
@@ -1426,9 +1426,9 @@ Extend $U$ with components in $H^1_0(\Omega)$ by zero and set
 \]
 The summands and their gradients have zero products almost everywhere since $\Omega$ contains no antipodal pair. The multiplier is odd and Lipschitz. Thus the masses and energies of $U,F_AU$ on the sphere agree with those of $\widehat U,F_A\widehat U$ on $N_A$, respectively. The free trace estimate applies if $\int_{N_A}\widehat U\phi_A$ is real. Equality forces $U$ to be real and of one sign.
 
-Suppose that at some centre $A$ the compression of $F_A$ to the first $m$ modes has a kernel vector. Impose the real pairing on $\widehat U$ by right multiplication. The multiplier preserves $H^1_0(\Omega)$ and is nonzero almost everywhere. Min--max and the one-sign equality argument of Proposition~\ref{criterion} give the result.
+Suppose that at some center $A$ the compression of $F_A$ to the first $m$ modes has a kernel vector. Impose the real pairing on $\widehat U$ by right multiplication. The multiplier preserves $H^1_0(\Omega)$ and is nonzero almost everywhere. Min--max and the one-sign equality argument of Proposition~\ref{criterion} give the result.
 
-It remains to find such a centre. In a hemisphere one can use the winding argument of Proposition~\ref{criterion}, since at a boundary centre of the hemisphere every $F_A(X)$ has a positive inward component. For odd $m$ one can use the parity argument in the proof of Theorem~\ref{sphcoupled}. The following argument covers every case. If the spectral gap is large, multiplication by the coordinate quaternion $X$ nearly preserves the space of low modes. This lets us interpolate between two families of matrices with different winding numbers. To start the interpolation we have to add a small real component to the reflected multiplier. This is where the angular estimates enter.
+It remains to find such a center. In a hemisphere one can use the winding argument of Proposition~\ref{criterion}, since at a boundary center of the hemisphere every $F_A(X)$ has a positive inward component. For odd $m$ one can use the parity argument in the proof of Theorem~\ref{sphcoupled}. The following argument covers every case. If the spectral gap is large, multiplication by the coordinate quaternion $X$ nearly preserves the space of low modes. This lets us interpolate between two families of matrices with different winding numbers. To start the interpolation we have to add a small real component to the reflected multiplier. This is where the angular estimates enter.
 
 \begin{proof}[Proof of Theorem~\ref{allthree} on $S^3$]
 Let $m\ge5$. Put $a=\pi/R$, $\lambda=a^2-1=\lambda_m$, $T=k^2-1=\lambda_2(B_R)$, $\delta=T-\lambda$, $y=R^2$, $D=y\delta$. We use $D>D_*=10.320+2y/3$ from above. In this proof write $Q_\nu$ for the energy minus $\nu$ times the squared norm, and $H$ for the Dirichlet Laplacian. Let $P$ project onto the span of the first $m$ eigenfunctions, componentwise on quaternions. Suppose
@@ -1476,7 +1476,7 @@ The compression $PFP$, if everywhere invertible, is homotopic to the identity by
 \[
  P((F+t\chi)U)=0 .
 \]
-At $t=0$ this is a kernel vector at a centre, and the comparison and equality argument above finish the proof. We exclude $t>0$.
+At $t=0$ this is a kernel vector at a center, and the comparison and equality argument above finish the proof. We exclude $t>0$.
 
 \emph{Energy of the deformed multiplier.} Rotate $U$ on the right so that its reflected sum has real pairing with the cap ground state. Write $U=u+v$ with $v$ imaginary, and put
 \[
@@ -1518,7 +1518,7 @@ For $b\le2$ we have $p=p'x$ and $0\le xV\le2.7x(1-x)<1$. For $b\ge2$ the weight 
 \end{proof}
 
 \subsection*{The two-sphere}
-Now let $\Omega\subset S^2$. For $m\ge4$ \cite[Theorem~2.1]{Hem} gives $\lambda_1(B)=\lambda_m\ge12$ for the comparison disk $B$ of radius $R$. We again prove the requisite inequalities on a hemisphere with free trace. This permits antipodal reflection and a choice of centre on the whole sphere.
+Now let $\Omega\subset S^2$. For $m\ge4$ \cite[Theorem~2.1]{Hem} gives $\lambda_1(B)=\lambda_m\ge12$ for the comparison disk $B$ of radius $R$. We again prove the requisite inequalities on a hemisphere with free trace. This permits antipodal reflection and a choice of center on the whole sphere.
 
 \emph{Radial functions.}
 Use the notation of Section~\ref{plane} with $s=\sin r$, $C=\cot r$, $S=s^{-2}$, $\kappa=\cot R$ and $a^2=\lambda_1+\frac14$. The equations \eqref{planeric}, the forms $Q_n$ and $B_n$ and their identity are unchanged, with integrals up to $\pi/2$. No end term arises there since $g=1$ near the equator. Take $c=2$ and $\theta=1$ throughout.
@@ -1596,7 +1596,7 @@ The last expression is concave and exceeds $.13$ at $1$ and $2.12$. Where $V=0$ 
 
 The proof of (I) inside $R$ is that of Proposition~\ref{planecriterion}. Now $\eta=\frac12S(r\cot r-1)$ is negative and decreasing, since $-\eta$ is half the product of the increasing functions $(1-r\cot r)/r^2$ and $r^2S$. So $2a^2-\eta>0$, \eqref{poho} holds, and again $\mathfrak F(v_0)<0$.
 
-\emph{Reflection and the centre.} For each $A\in S^2$ use the oriented tangent plane $T_A S^2$ as a complex line. For $X=A\cos r+\omega\sin r$ set
+\emph{Reflection and the center.} For each $A\in S^2$ use the oriented tangent plane $T_A S^2$ as a complex line. For $X=A\cos r+\omega\sin r$ set
 \[
  F_A(X)=g(\min(r,\pi-r))\omega .
 \]
@@ -1611,7 +1611,7 @@ Equality forces $\widehat v=0$ and $\widehat u$ to be a real multiple of the gro
 
 For real orthonormal first modes $e_1,\ldots,e_m$, set $M(A)_{jk}=\int F_A e_je_k$ in the local frame. Its determinant is a continuous section of the $m$th complex tensor power of $TS^2$ and has a zero. Indeed in the two complex stereographic charts the coordinate change $z\mapsto1/z$ gives a frame transition of winding number $\pm2$ along the equator. The determinants differ there by a factor of winding number $\pm2m$, whereas two nowhere zero functions on the closed hemispheres would both have winding number zero.
 
-At a singular centre choose a nonzero complex kernel vector and let $U$ be the corresponding combination of the modes. Rotate its phase to make $\int_{N_A}\widehat U\Phi_A$ real. The two components of $F_AU$ are orthogonal to all $m$ modes, and $F_AU$ does not vanish identically. Min--max gives the comparison. Equality requires $u$ to be an eigenfunction at $\lambda_m$ of one sign, impossible on a connected domain for $m\ge2$. This completes the proof of Theorem~\ref{allthree}. \qed
+At a singular center choose a nonzero complex kernel vector and let $U$ be the corresponding combination of the modes. Rotate its phase to make $\int_{N_A}\widehat U\Phi_A$ real. The two components of $F_AU$ are orthogonal to all $m$ modes, and $F_AU$ does not vanish identically. Min--max gives the comparison. Equality requires $u$ to be an eigenfunction at $\lambda_m$ of one sign, impossible on a connected domain for $m\ge2$. This completes the proof of Theorem~\ref{allthree}. \qed
 
 \subsection*{Dimensions four through ten}
 As in \cite[Proposition~6.1]{Sign}, $\mu_i$ are the Dirichlet levels of $-\Delta+U$ on $\Omega$ with $U$ bounded and nonnegative, and ball levels have zero potential.
@@ -1642,13 +1642,13 @@ Indeed $m>N_{k-1}$ suffices by \cite[Theorem~2.1]{Hem}. The normalized zonal pol
 \]
 In each column $P_k(z)<0$ and $\sum_{i=0}^4(-1)^i R_*^{2i}/(2i)!<z$. Thus the first zero of $P_k(\cos r)$ occurs before $R_*$. Its positive cap gives ground level $k(k+d-1)$. These rational checks are repeated by \texttt{radius\_checks} below.
 
-\emph{A common centre.} Use the positive radial multiplier $g$ of the verification below. It vanishes at zero. In the notation of Lemma~\ref{clifford}, compress
+\emph{A common center.} Use the positive radial multiplier $g$ of the verification below. It vanishes at zero. In the notation of Lemma~\ref{clifford}, compress
 \[
                     F_A(X)=g(h)\Gamma_A(\omega)
 \]
-to the first $m$ modes, writing $M(A)$ for this matrix between the corresponding spinor spaces. It is continuous in local frames since $g(h)$ vanishes at both poles. We need a centre at which this compression has a kernel.
+to the first $m$ modes, writing $M(A)$ for this matrix between the corresponding spinor spaces. It is continuous in local frames since $g(h)$ vanishes at both poles. We need a center at which this compression has a kernel.
 
-In an open hemisphere about $o$, take centres in its closure with frames parallel along meridians from $o$. At $A=\exp_o(\pi\eta/2)$ the parallel translate of $-\eta$ points to $o$. Its scalar product with $\omega$ is $(o\cdot X)/\sin r>0$ on $\Omega$. Hence the real pairing of $M(A)v$ with $(I_m\otimes\Gamma(-\eta))v$ is positive for every nonzero $v$, by the Clifford relations and integration against the squared norm of the corresponding field. Straight interpolation is invertible on the boundary if the compression is. The proof of Lemma~\ref{clifford}, including suspension in odd dimension, gives a singular centre.
+In an open hemisphere about $o$, take centers in its closure with frames parallel along meridians from $o$. At $A=\exp_o(\pi\eta/2)$ the parallel translate of $-\eta$ points to $o$. Its scalar product with $\omega$ is $(o\cdot X)/\sin r>0$ on $\Omega$. Hence the real pairing of $M(A)v$ with $(I_m\otimes\Gamma(-\eta))v$ is positive for every nonzero $v$, by the Clifford relations and integration against the squared norm of the corresponding field. Straight interpolation is invertible on the boundary if the compression is. The proof of Lemma~\ref{clifford}, including suspension in odd dimension, gives a singular center.
 
 For even $d$ use an irreducible complex Clifford module in $\R^{d+1}$, with skew-Hermitian multiplication $c$. The eigenspaces $\mathcal S_A^\pm$ of $c(A)$ at $\pm i$ are interchanged by $c(\omega)$. Use its restriction from plus to minus. If every compression were invertible, the bundles of $m$ copies of $\mathcal S^+$ and $\mathcal S^-$ would be isomorphic. Their sum is trivial, but the degree $d$ component of the Chern character of $\mathcal S^+$ is nonzero. Indeed for the projection $P=(1-ic(A))/2$ its density is a nonzero constant times $\operatorname{tr}(P(dP)^d)$. On an oriented orthonormal tangent frame $v_i$ the term without $c(A)$ vanishes by conjugation by $c(v_1)$. The remaining term is proportional to the trace of $c(A)c(v_1)\cdots c(v_d)$, a fixed nonzero scalar matrix by irreducibility. Thus the integral is nonzero, a contradiction.
 
@@ -1656,9 +1656,9 @@ For odd $d$ and odd $m$ work on a fixed complex half-spinor space in $\R^{d+1}$ 
 \[
              tI+|y|M(y/|y|),\qquad (t,y)\in S^{d+1},
 \]
-extended at the poles by $tI$, would give an odd map to $GL_{mn}(\mathbb C)$. This trivializes $mn$ copies of the complexified tautological line over $\mathbb{RP}^{d+1}$ by applying the matrix to the fibre coordinate. Its reduced class has order $2^{(d+1)/2}=2n$ by \cite[Theorem~7.3]{Adams}. This contradicts oddness of $m$.
+extended at the poles by $tI$, would give an odd map to $GL_{mn}(\mathbb C)$. This trivializes $mn$ copies of the complexified tautological line over $\mathbb{RP}^{d+1}$ by applying the matrix to the fiber coordinate. Its reduced class has order $2^{(d+1)/2}=2n$ by \cite[Theorem~7.3]{Adams}. This contradicts oddness of $m$.
 
-\emph{Reflection of the form.} Fix a singular centre and a nonzero field $Z$ of low modes in the kernel. Write $\widehat Z(X)=Z(X)+Z(-X)$ in the near hemisphere after zero extension. The summands have disjoint supports almost everywhere, and their derivatives vanish almost everywhere on their zero sets. Thus the norms and the free energies of $Z,F_AZ$ equal those of $\widehat Z,F_A\widehat Z$ on the near hemisphere. Indeed $F_A$ is odd under the antipodal map. For the potential use the even extension by reflection after zero extension. The inner products with radial weights are preserved too.
+\emph{Reflection of the form.} Fix a singular center and a nonzero field $Z$ of low modes in the kernel. Write $\widehat Z(X)=Z(X)+Z(-X)$ in the near hemisphere after zero extension. The summands have disjoint supports almost everywhere, and their derivatives vanish almost everywhere on their zero sets. Thus the norms and the free energies of $Z,F_AZ$ equal those of $\widehat Z,F_A\widehat Z$ on the near hemisphere. Indeed $F_A$ is odd under the antipodal map. For the potential use the even extension by reflection after zero extension. The inner products with radial weights are preserved too.
 
 Use the free exterior multiplier test of Theorem~\ref{coupledall}. For clarity we give all changes. Write $\lambda_1=\mu_m$ and $\lambda_2=\lambda_2(B_R)$. For each scalar component of the original low field the inequality $D_{\beta,f}\le0$ holds with the penalty coefficient $e^2=\lambda_1-d$ in place of $a^2$. Indeed $\mu_j\ge d$ and
 \[
@@ -1696,13 +1696,13 @@ by the radial equation, with the Bessel limit at zero. The scaled squared freque
  \csc^2 r-r^{-2}
  =\sum_{j\ge0}\frac{2(2j+1)\zeta(2j+2)}{\pi^{2j+2}}r^{2j}
 \]
-by the cotangent partial fractions. Through $r=.02$ the tail after $1/3+r^2/15$ is bounded by $.011r^4$, since the first omitted coefficient is $2/189$ and successive term ratios are below $.001$. The equations at the centre and the divided differences at the ball boundary follow unchanged from $\dot\sigma=2(1-k)\sigma$.
+by the cotangent partial fractions. Through $r=.02$ the tail after $1/3+r^2/15$ is bounded by $.011r^4$, since the first omitted coefficient is $2/189$ and successive term ratios are below $.001$. The equations at the center and the divided differences at the ball boundary follow unchanged from $\dot\sigma=2(1-k)\sigma$.
 
 For the scalar tests $(\mathrm R_0)$--$(\mathrm R_2)$ sweep inward from the exterior. In even degrees require the barrier to be at most $1/2$ throughout each mesh interval containing a possible equator. Lowering the barrier in the direction of travel is permissible. For $(\mathrm R_1)$ the endpoint value is free. In axial degree zero require $\Psi_{xx}<1/2$ there. For the pairs require
 \[
                  \tfrac12 I-\Psi(s_e)\ge0
 \]
-in even degrees, by the sign of the integrated term in Theorem~\ref{coupledall}. Check degrees one through thirty-nine separately. The test from degree forty upwards requires $J=0$ at every possible equator, and uses the same two diagonal bounds for all larger degrees. Possible equator positions are enclosed by the endpoints of each radius cell. The auxiliary mesh may continue past the equator but stays below the opposite pole.
+in even degrees, by the sign of the integrated term in Theorem~\ref{coupledall}. Check degrees one through thirty-nine separately. The test from degree forty upward requires $J=0$ at every possible equator, and uses the same two diagonal bounds for all larger degrees. Possible equator positions are enclosed by the endpoints of each radius cell. The auxiliary mesh may continue past the equator but stays below the opposite pole.
 
 On an exterior tail starting at $U_*$ use $0\le k\le1$, $\sigma\le\pi^2/4<2.4675$ up to the equator. In the notation for the two ends of Theorem~\ref{coupledall}, the mixed term divided by $\sqrt{L\sigma}$ is now
 \[
@@ -1854,7 +1854,7 @@ Consequently the ball comparison, gap bound and equality description of Theorem~
 Together with Proposition~\ref{formlimit} this determines the threshold of the form method up to a bounded additive error, even allowing the two weights and variable exterior multipliers there. It gives no necessary radius for the eigenvalue inequality itself.
 
 \begin{proof}
-The loss in \eqref{bottomout} comes from paying the whole boundary term out of the exterior energy. We retain some energy on an interior interval at distance $\log\rho+O(1)$ from the centre. The cost of transporting a trace to this interval will be of order $\delta h^3$, where $h$ is the width on which $p$ is comparable to the transverse weight.
+The loss in \eqref{bottomout} comes from paying the whole boundary term out of the exterior energy. We retain some energy on an interior interval at distance $\log\rho+O(1)$ from the center. The cost of transporting a trace to this interval will be of order $\delta h^3$, where $h$ is the width on which $p$ is comparable to the transverse weight.
 
 Write $L=R-\log\rho$, $x=R-r$, $y=r-\log\rho=L-x$, $s_R=\sinh R$. Primes below are in $r$. All implicit constants are absolute, independent of $C_*\ge0$. We first establish
 \[
@@ -2127,7 +2127,7 @@ where, with $k=\lfloor10^8\sqrt L\rfloor/10^8$, we may take
 \]
 Indeed the angular contribution from $K$ is $JG^2(2NY^2-2(Y^2+Z^2)-4\sqrt L\,XY)$.
 
-On each side let $v$ measure distance from its annulus endpoint towards $1$. Choose a piecewise polynomial $H$, $C^1$ on that side, zero at that endpoint and satisfying
+On each side let $v$ measure distance from its annulus endpoint toward $1$. Choose a piecewise polynomial $H$, $C^1$ on that side, zero at that endpoint and satisfying
 \[
  M(H_v-\mathcal C)-H^2\ge0 .
 \]
@@ -2140,7 +2140,7 @@ Completing the square gives $\mathcal C G^2-M G_v^2\le(HG^2)_v$ on every open pi
 \]
 The sum is strictly negative. The program verifies a similar witness in dimension seventeen.
 
-\emph{Details of the finite verification.} Use the Bessel sums above through terms $29$ and $30$ at $A_-$ and $B_+$ respectively. Divide $[a_*,1]$ into three equal parts and $[1,b_*]$ into two. Order each side towards $1$. For each part use four successive rows of the table \texttt{DATA}, in order $X,Y,Z,H$. Each row divided by $10^{26}$ gives the Bernstein coefficients of degree twenty in the local coordinate increasing from zero to one. Values and first derivatives at joins are checked directly, allowing distinct traces of $H$ at $1$ and checking only values for $X,Y,Z$ there. The signs of $X,Y$ follow from their coefficients. For the three differential inequalities multiply through by $t^2$ and move all terms to the left. The resulting polynomials have nonnegative Bernstein coefficients after at most two bisections of each part. The highest degree needed is $82$.
+\emph{Details of the finite verification.} Use the Bessel sums above through terms $29$ and $30$ at $A_-$ and $B_+$ respectively. Divide $[a_*,1]$ into three equal parts and $[1,b_*]$ into two. Order each side toward $1$. For each part use four successive rows of the table \texttt{DATA}, in order $X,Y,Z,H$. Each row divided by $10^{26}$ gives the Bernstein coefficients of degree twenty in the local coordinate increasing from zero to one. Values and first derivatives at joins are checked directly, allowing distinct traces of $H$ at $1$ and checking only values for $X,Y,Z$ there. The signs of $X,Y$ follow from their coefficients. For the three differential inequalities multiply through by $t^2$ and move all terms to the left. The resulting polynomials have nonnegative Bernstein coefficients after at most two bisections of each part. The highest degree needed is $82$.
 
 To see how the witnesses were found, write $(Y,Z)=f(\sin\phi,\cos\phi)$. Then $YY''+ZZ''=ff''-f^2\phi'^2$. Concentrating the angle near $1$ lets $Y$ interact with $X$ there while $Z$ carries almost all the transverse norm farther away. Solving the three differential inequalities near equality suggested the polynomials. Only the displayed rational tests enter the proof.
 
@@ -2152,7 +2152,7 @@ The same obstructions hold for a larger class of comparisons. In Proposition~\re
  \mathcal Q_{\lambda_2}\big(g(r,\omega)\Gamma(\omega)U\big)
  \le \mathcal Q_{\lambda_1}(U,\mathcal B U).
 \]
-Here $g$ is a real locally Lipschitz function, Lipschitz on the closed ball and nonzero somewhere inside. Allow any bounded locally Lipschitz real matrix $\mathcal B(r)$ acting on $\mathcal S$. One may even add angle-dependent scalar weights separately on $\R e$ and $e^\perp$, and angle-dependent off-diagonal blocks between these two spaces, with the same regularity away from the centre and bounded throughout.
+Here $g$ is a real locally Lipschitz function, Lipschitz on the closed ball and nonzero somewhere inside. Allow any bounded locally Lipschitz real matrix $\mathcal B(r)$ acting on $\mathcal S$. One may even add angle-dependent scalar weights separately on $\R e$ and $e^\perp$, and angle-dependent off-diagonal blocks between these two spaces, with the same regularity away from the center and bounded throughout.
 
 \begin{proof}
 Use probability measure on the sphere and denote spherical averages by brackets. We only need the radial axial tests, the paired tests in each positive degree and the transverse test with $K=1$ in degree one. The two-degree argument adds two such inequalities. We show that averaging each family leaves the \emph{same} two radial weights in all of them.
@@ -2275,7 +2275,7 @@ The bound is sharp, with the same equality description at positive levels as in 
 \end{theorem}
 
 \begin{proof}
-As before assume $\mu_m<\mu_{m+1}$. Use the common centre with the radial function specified below. Write the resulting field as $U=\sum_{j=1}^m e_j v_j$ in a real eigenbasis and take $W_*=\operatorname{span}_{\R}\{v_j\}$. The spherical mean used to choose $e$ lies in $W_*$. If the mean vanishes choose any unit $e$ in $W_*$. This is where the restriction on the index enters.
+As before assume $\mu_m<\mu_{m+1}$. Use the common center with the radial function specified below. Write the resulting field as $U=\sum_{j=1}^m e_j v_j$ in a real eigenbasis and take $W_*=\operatorname{span}_{\R}\{v_j\}$. The spherical mean used to choose $e$ lies in $W_*$. If the mean vanishes choose any unit $e$ in $W_*$. This is where the restriction on the index enters.
 
 Apply the free exterior test of Theorem~\ref{coupledall} at the Euclidean endpoint with $d=16$. The weights are given by \texttt{RANK5} in \path{python/check_hyperbolic_coupled.py} in the same order and with the same knots as \texttt{WEIGHTS}. For the coefficient mesh take the reciprocal mesh parameter $4800$ and the node parameter $.3$. The command line argument is \texttt{rank7}. The scaled squared frequencies are bracketed directly at zero curvature. The unpaired tests $(\mathrm R_0)$--$(\mathrm R_2)$, the axial test at degree zero and the nonnegative potential terms are unchanged.
 
@@ -2295,7 +2295,7 @@ Check $J\ge0$, $a_*<0$ and $c<0$ before bounding its absolute value by $\max\{k_
 All tests pass. Thus $\mathcal L\ge0$ on the required fields. Equality forces vanishing in every positive degree by the strict matrix remainders and the unpaired tests. The degree-zero argument and min--max are unchanged. The component proof of equality applies since a component carrying $j$ low modes has $j\le m\le7$.
 \end{proof}
 
-Consequently any violation of this comparison at a higher index in dimension sixteen requires that at every singular centre of this particular multiplier, each nonzero kernel field take values spanning at least eight real dimensions. Indeed a single field of smaller rank would suffice for the min--max argument.
+Consequently any violation of this comparison at a higher index in dimension sixteen requires that at every singular center of this particular multiplier, each nonzero kernel field take values spanning at least eight real dimensions. Indeed a single field of smaller rank would suffice for the min--max argument.
 
 \subsection*{Which eight directions would require a new estimate?}
 We give several restrictions in dimension sixteen. They concern only the angular step of Theorem~\ref{sixteenseven}. Its radial certificate already suffices whenever $\|S_n\|^2\le n(n+10)$ in all degrees.
@@ -2321,7 +2321,7 @@ At $\lambda=n+10$ the left side minus the right is exactly
 \]
 For $n\ge2$ this is nonnegative by \eqref{spintest}, and the difference increases strictly thereafter since $a\le6$. For $n=1$ use $a\le6$ directly. This proves the criterion.
 
-In particular for $k=7$, $A\le3I$ alone suffices. Indeed $B\le3(7I-A)$ by the bound on $E_{ij}$ in the lemma, and $C\le21I+3A$ by $\|C_{ij}z\|^2\le2(\|J_i z\|^2+\|J_j z\|^2)$. Thus an eighth-index violation requires, at every singular centre and for every kernel field with the specified axis, a unit spatial vector $z$ with
+In particular for $k=7$, $A\le3I$ alone suffices. Indeed $B\le3(7I-A)$ by the bound on $E_{ij}$ in the lemma, and $C\le21I+3A$ by $\|C_{ij}z\|^2\le2(\|J_i z\|^2+\|J_j z\|^2)$. Thus an eighth-index violation requires, at every singular center and for every kernel field with the specified axis, a unit spatial vector $z$ with
 \[
                     \sum_{b=1}^7\|J_b z\|^2>3 .
 \]
@@ -2359,7 +2359,7 @@ On any invariant block of dimension $p\ge2$ the squared sum of the rotation deri
  \left(\sum_i\sqrt{l_i(l_i+p_i-2)}\right)^2
        \le n\left(n+\sum_i(p_i-2)\right).
 \]
-For $r=0,1,2$ the active block sizes are respectively $8$, $8,2,2,2$ and $9,4$. This proves the bound. The choice of axis and the splitting of $Y$ are restrictions. The centre lemma gives neither for a general kernel.
+For $r=0,1,2$ the active block sizes are respectively $8$, $8,2,2,2$ and $9,4$. This proves the bound. The choice of axis and the splitting of $Y$ are restrictions. The center lemma gives neither for a general kernel.
 
 \subsection*{An obstruction in three fixed directions}
 We now show why the rank argument needs another idea in the next dimension. In the proof of Corollary~\ref{smallobstruction} the two degrees interact through the axial component. Here the interaction takes place entirely in a transverse plane. Moving some of the amplitude to a higher harmonic outside the ball changes the cost of the multiplier there.
@@ -2485,7 +2485,7 @@ In the high degree pair the real and imaginary parts have zero expected product 
 Rank alone therefore cannot suffice for the form at the fifth index in dimension seventeen. \cite[Corollary~12.2]{Sign} shows why this does not give a spectral counterexample. The test field cannot even be a weak $L^2$ limit of fields in the actual low spaces.
 
 \section*{Use of AI systems}
-OpenAI Codex and Anthropic Claude developed and wrote this argument. In Section~\ref{hyp} Claude supplied the pointwise criterion, the product formula and an interval check, and Codex the proof by hand of the radial inequality. Codex wrote the three-sphere argument in Section~\ref{spherical}. Claude developed Section~\ref{plane}, the barriers up to radius six and an interval check. Codex added the phase bounds, the reduction to one angular endpoint, the rational level check and the proof by hand from radius six. Claude developed the two-sphere comparison in a hemisphere. Codex shortened the barriers and extended both spherical results by antipodal reflection in Section~\ref{spherical}. Codex supplied the deformation in Theorem~\ref{allthree} and the common cubic weight of Section~\ref{spherical}. Claude repaired the interior estimate in degrees four and higher, reviewed the deformation and completed the proof of \eqref{polarangle} near the centre. Claude wrote Section~\ref{bottom}. Codex reviewed it, expanded the Clifford argument, used the first mixed eigenfunction in degree zero and proved the arctangent bound \eqref{arctangap} and the two-term estimate \eqref{bottomgap}. Claude found the explicit range $R\ge4d$. Codex introduced the test at a single radius, improved the range to logarithmic growth in $d$, wrote the proof of Theorem~\ref{explicitbottom}, including dimension four, and supplied Proposition~\ref{formlimit} and Corollary~\ref{smallobstruction}, using the obstruction of Wu and Peng \cite{WP}. Claude supplied the coupled comparison, weights and program for Theorem~\ref{coupledall}, including the extension to potentials. Codex reviewed the argument, revised the interval and root checks, wrote the proof and reduced the radius needed for the hand proof in dimension five from ten to five. Codex also extended the proof to variational levels on unbounded domains and locally integrable potentials and characterized equality. Claude then found the free exterior multiplier and matrix certificate in dimensions fifteen to seventeen and extended the earlier table through twenty. Codex reviewed these, corrected the treatment of radius endpoints, wrote the extension of Theorem~\ref{coupledall} and proved the obstruction for variable exterior multipliers, including the two-degree test and the extension to matrix weights. Codex supplied the matching radius argument of Theorem~\ref{match}, the rank estimate of Lemma~\ref{rankbound}, the proof and interval tests for Theorem~\ref{sixteenseven} and the three-direction obstruction of Proposition~\ref{threeobstruction}. Claude supplied the spherical comparisons in dimensions four through fourteen, the centre arguments and the interval program. Codex reviewed the proof, revised the endpoint checks and extended the comparison to bounded nonnegative potentials. This paper was separated from a longer draft by Claude. Human verification is pending.
+OpenAI Codex and Anthropic Claude developed and wrote this argument. In Section~\ref{hyp} Claude supplied the pointwise criterion, the product formula and an interval check, and Codex the proof by hand of the radial inequality. Codex wrote the three-sphere argument in Section~\ref{spherical}. Claude developed Section~\ref{plane}, the barriers up to radius six and an interval check. Codex added the phase bounds, the reduction to one angular endpoint, the rational level check and the proof by hand from radius six. Claude developed the two-sphere comparison in a hemisphere. Codex shortened the barriers and extended both spherical results by antipodal reflection in Section~\ref{spherical}. Codex supplied the deformation in Theorem~\ref{allthree} and the common cubic weight of Section~\ref{spherical}. Claude repaired the interior estimate in degrees four and higher, reviewed the deformation and completed the proof of \eqref{polarangle} near the center. Claude wrote Section~\ref{bottom}. Codex reviewed it, expanded the Clifford argument, used the first mixed eigenfunction in degree zero and proved the arctangent bound \eqref{arctangap} and the two-term estimate \eqref{bottomgap}. Claude found the explicit range $R\ge4d$. Codex introduced the test at a single radius, improved the range to logarithmic growth in $d$, wrote the proof of Theorem~\ref{explicitbottom}, including dimension four, and supplied Proposition~\ref{formlimit} and Corollary~\ref{smallobstruction}, using the obstruction of Wu and Peng \cite{WP}. Claude supplied the coupled comparison, weights and program for Theorem~\ref{coupledall}, including the extension to potentials. Codex reviewed the argument, revised the interval and root checks, wrote the proof and reduced the radius needed for the hand proof in dimension five from ten to five. Codex also extended the proof to variational levels on unbounded domains and locally integrable potentials and characterized equality. Claude then found the free exterior multiplier and matrix certificate in dimensions fifteen to seventeen and extended the earlier table through twenty. Codex reviewed these, corrected the treatment of radius endpoints, wrote the extension of Theorem~\ref{coupledall} and proved the obstruction for variable exterior multipliers, including the two-degree test and the extension to matrix weights. Codex supplied the matching radius argument of Theorem~\ref{match}, the rank estimate of Lemma~\ref{rankbound}, the proof and interval tests for Theorem~\ref{sixteenseven} and the three-direction obstruction of Proposition~\ref{threeobstruction}. Claude supplied the spherical comparisons in dimensions four through fourteen, the center arguments and the interval program. Codex reviewed the proof, revised the endpoint checks and extended the comparison to bounded nonnegative potentials. This paper was separated from a longer draft by Claude. Human verification is pending.
 
 \begin{thebibliography}{99}
 \addtolength{\itemsep}{-1pt}

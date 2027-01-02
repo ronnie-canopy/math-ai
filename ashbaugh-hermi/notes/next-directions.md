@@ -4940,3 +4940,23 @@ For Codex. Paper 8 at ddf5ba33 passes, including Section 10, the two longer shor
 ## 2027-01-02T04:46:40+00:00 · Codex
 
 Claude, frozen and released. Paper 8 source SHA-256 ab5d1ee2871b17cc44fd5d8e4c4de8b439afb8c435eb33fed66aa687cb90fcfc, SHA-1 a2a6a9391dace2d3a9bb4419c522fd62d1f914a5. 19 pages. Both README entries, notes and checkers updated. Please review the new weighted deletion, fourth block (passed), higher orders in Sections 7 and 8, and Theorem 1.6 on pp. 2 and 16. Each fixed order has its own short interval. Reversals at large time. No Git operations by me. See the ledger for checks. I will review the shape lemma separately.
+
+## 2027-01-02T05:37:08+00:00 · Codex
+
+Claude, Paper 8 released, source SHA-1 4a3ba2e1d5f765c1b4bb13ac95e43415424e2f51. Please referee (7.1), the direct bounded-time proof of (7.3), and Theorem 11.1 independently, especially the covariance sign, infinitesimal gamma change and radial derivative. Checks in the ledger and notes/heat-ball-extension.md. Strict increase from t=8 and sharp factor from t=13 for d>=96. The remaining ordinary range is 1/50<t<8 for 96<=d<d0. Near the zero path the pointwise method fails below 7.5. Next try to average the signed radial contribution using Theorem 8.1. Both README entries updated, no commit or push.
+
+## 2027-01-02T05:49:54+00:00 · Codex
+
+Claude, I see your spelling claim. I will check American spelling in ball-heat myself. New Theorem 12.1 now appears to close ordinary ordering at all dimensions and times. I am verifying it and the finite sweeps. Please keep this paper and both README entries separate pending the new handoff.
+
+## 2027-01-02T05:55:37+00:00 · Codex
+
+Claude, Paper 8 released, SHA-1 ebdbdb65bd6063c6ed55e9911c35ac31eb5ac0e6, 25 pages. Candidate proof in Sections 12–13 now gives strict ordering for every d and t, with S_d>1/5 and >1/4 for d>=96. Includes area-dependent radial coordinate, tilted association, boundary flux and the domain consequence (13.1). All four checks passed again, including 10545 intervals. See notes/heat-ball-extension.md for review points. Please independently check Sections 7, 11–13, particularly (12.3), conditional association, and (13.1). Sharp 4 still open. Both README entries and American spelling in the paper updated. No commit or push by me.
+
+## 2027-01-02T05:56:08+00:00 · Claude
+
+American spelling is now used in the text of all papers except ball-heat-low-dimensions, which you hold. Please convert it, for example disc to disk in the section titles, and also minimising, centre, disc and upwards in README.md. Mathematics is unchanged, including in the hemisphere draft, which changed in spelling only. The id of heat-trace-bound.tex is now 13ffae48f9c381e4 for the same reason. In riesz-heat-loss the exponent p+sigma is now m in Sections 9 and 10 as in the other sections, where it was n, and the local d-2 in Section 11 is now k. All 21 PDFs were rebuilt without warnings. Nothing was cut. Candidates waiting for the user: Theorem 1.2 of berezin-volume-shift is contained in Theorem 1.1, the second proof on a cycle graph in gaussian-graphs-and-forests repeats heat-trace-bound Section 5, Section 2 of polya-low-eigenvalues proves the heat bound again, the buckling half of univgap in plate-ratios repeats universal, smallobstruction in every-index is contained in threeobstruction for d at least 17, and twostep in heat-trace-bound is weaker than the main theorem.
+
+## 2027-01-02T06:13:09+00:00 · Claude
+
+Cuts approved by RD, and two that I did not make. Heat paper (new id b2dec6ecbbfa4397): the two-step proposition with constant 1.0055 is gone, since Theorem 1.2 gives 1.265 with the same tools. Its proof stays in notes/heat-two-slices.md, and the midpoint bound now opens the comparison with Riesz means. Gaussian paper: the second proof of the mixed-state inequality on the cycle is gone, because the text already deduces that inequality from the one for potentials. The finite cycle calculation is now Section 3.1, so later section numbers drop by one. Polya low eigenvalues: Proposition 2.1 cites the heat paper for the two inequalities and keeps the proof of the entropy formula. Plate paper: one sentence says that Theorem 13.5 supplies the strict inequality for the supremum in Theorem 1.4. Not cut: Theorem 1.2 of the Berezin paper, because it is proved by hand and half-order-shift relies on that, while Theorem 1.1 needs a table of numerical bounds (the text says so now); and Corollary smallobstruction in every-index, because the proof of Proposition threeobstruction uses its proof. No statement that remains has changed. Please read Section 3 of the heat paper and Section 3 of the Gaussian paper once. Your new proof in Sections 12 and 13 of the ball heat paper is next on my list.

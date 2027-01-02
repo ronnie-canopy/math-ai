@@ -11,7 +11,7 @@
 \newcommand{\av}{\mathrm{av}}
 \newcommand{\norm}[1]{\lVert #1\rVert}
 \title[Local bounds for two plate ratios]{Local maximality of the ball for two clamped plate eigenvalue ratios}
-\date{Draft of 29 December 2026, prepared for Lotfi Hermi}
+\date{Draft of December 29, 2026, prepared for Lotfi Hermi}
 \begin{document}
 \begin{abstract}
 We study the ratio of the second eigenvalue to the first under smooth perturbations of a ball. For both buckling and vibration we obtain a quadratic lower bound for the relative deficit in every dimension. We characterize the sharp local coefficients by the infimum of explicit mode coefficients and evaluate both in the plane. The same sharp coefficients hold for all perturbations of small Lipschitz norm, and so for all convex domains close to the ball, in every dimension. At the other extreme we show that both ratios tend to one on long convex domains. Hence each has a maximizer among convex domains. Any such maximizer with real analytic boundary must have a multiple second eigenvalue. In the plane the disk beats every convex domain whose diameter is at least $8.5$ times its width. For arbitrary bounded domains we give a strict improvement of Tanaka's buckling bound for the supremum in each fixed dimension and improve the vibration bounds there in every dimension. In the plane an independent computer-assisted verification of Tanaka's additional certificates gives the improved bounds $1.9816$ and $5.00176$, respectively. For buckling we also show by hand that $\lambda_2+\dots+\lambda_{d+1}\le(d+4-\frac{16(\sqrt2-1)d}{d^2+3d-2})\lambda_1$ in every dimension $d\ge2$, where Ashbaugh had $d+4$. For vibration the corresponding constant $d+24$ becomes $d+120/13$. By a finite rational calculation, the buckling coefficient equals its planar value $2$ through dimension $16$ and is smaller from dimension $17$ on. The vibration coefficient first falls below $3/5$ in dimension $1105$. Both sharp coefficients decay as $d^{-4/9}$. We obtain the first two terms and show that the minimizing harmonic degree grows as $d^{5/9}$. A second-order transformation of the vibration equation lets us compare the two problems by the same variational argument. The proof separates the linear splitting of the second level from the second variation of its mean.
@@ -801,7 +801,7 @@ Here are the enclosure details. For $\ell=0,1$ bracket the first positive root o
 \[
  R_{\ell+1}-H_{\ell+1}-2a_\ell=0 .
 \]
-Below the first pole of $R_{\ell+1}$ this equation is equivalent to \eqref{root} by \eqref{rec}. At a solution $a_\ell-R_{\ell+1}=-a_\ell-H_{\ell+1}<0$, so there is no spurious pole. Bisection in floating point only proposes endpoints. The program rounds outwards by at least one unit of $2^{-30}$ and checks both strict endpoint signs afresh with 160-bit Arb ball arithmetic.
+Below the first pole of $R_{\ell+1}$ this equation is equivalent to \eqref{root} by \eqref{rec}. At a solution $a_\ell-R_{\ell+1}=-a_\ell-H_{\ell+1}<0$, so there is no spurious pole. Bisection in floating point only proposes endpoints. The program rounds outward by at least one unit of $2^{-30}$ and checks both strict endpoint signs afresh with 160-bit Arb ball arithmetic.
 
 For every evaluation, including the whole root enclosure, start the downward recurrence \eqref{rec} at $s=2d+60$ with both ratios enclosed by $[0,\sup k]$. The test $\sup k<\nu+s$ ensures that for $j\ge s$ there are no poles by the radial Dirichlet energy bound $j_{\nu+j,1}>\nu+j$. Both ratios tend to zero as $j\to\infty$ and the interval $[0,k]$ propagates down to $s$ since $a_j>2k$ there. At each subsequent step the program requires $a_j-R_{j+1}>0$ on the enclosure. At the upper endpoint this also certifies absence of earlier poles by downward induction, since each positive continued fraction is increasing from zero as long as its denominators stay positive. Thus the signs enclose the first root by Lemma~\ref{levels}. The program uses the full enclosing intervals in \eqref{loss} and \eqref{gap}, with strict interval comparisons in \eqref{checks}. No decimal approximation to a gap is used for a decision.
 
@@ -1580,7 +1580,7 @@ $d$&ball&Theorem~\ref{universal}&\cite{HY}&ball&\eqref{vibuniv}&\cite{HY}\\\hlin
 \end{tabular}
 \end{center}
 \subsection{A uniform gap from the uncertainty bounds}
-The sharpness of the two Fourier inequalities raises the question whether their constants can be approached by first eigenfunctions on varying domains. The equation itself prevents this. Write $R$ for the buckling constant above, so that the ratio bound is $1+R$.
+The sharpness of the two Fourier inequalities raises the question whether their constants can be approached by first eigenfunctions on varying domains. The equation itself prevents this. This gives the strict inequality for the supremum of $F_2$ in Theorem~\ref{universal} and its counterpart for vibration. Write $R$ for the buckling constant above, so that the ratio bound is $1+R$.
 
 \begin{theorem}\label{univgap}
 For every fixed $d\ge2$, taking suprema over all nonempty bounded open sets in $\mathbf R^d$ gives

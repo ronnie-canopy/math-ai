@@ -12,7 +12,7 @@
 \newcommand{\arccot}{\operatorname{arccot}}
 \newcommand{\fl}[1]{\lfloor #1\rfloor}
 \title[The cost of cycles]{The cost of cycles in the length bound for eigenvalues of metric graphs}
-\date{Draft of 1 January 2027, prepared for Lotfi Hermi}
+\date{Draft of January 1, 2027, prepared for Lotfi Hermi}
 \begin{document}
 \begin{abstract}
 A metric graph with $D\ge1$ Dirichlet leaves, $N$ Neumann leaves and $\beta$ independent cycles has total length at most $\pi(k-2+D+N/2+3\beta/2)/\sqrt{\lambda_k}$, by a theorem of Berkolaiko, Kennedy, Kurasov and Mugnolo. Loops, which meet the rest of the graph at a single point, can attain this bound. We show that other cycles cannot, and measure what they lose at $\lambda_k=1$. If there are $r$ independent cycles beyond the loops, the sharp total loss is $\pi/2$ for each pair plus $\arcsin(7/9)$ if $r$ is odd. On graphs without loops the optimal coefficient of $\beta$ is therefore $5/4$. Reflecting the edge lengths gives the same gains in the lower bound for $\lambda_k$. For large $r$ we cut the cycles at random phases and keep a few short ones. This part uses interval arithmetic.
@@ -43,7 +43,7 @@ In \cite[Remark~4.10(b)]{BKKM} the authors discuss whether the factor $3/2$ of $
 
 There is a lower bound for $\lambda_k$ of the same kind, \cite[Theorem~4.7]{BKKM}. Replace each edge length $x$ by $2\pi j-x$ with an integer $j$. This exchanges the two bounds, and every saving in one of them is a saving in the other, see Corollary~\ref{reflect}.
 
-\emph{Method.} On a tree the eigenvalues are counted by a phase that runs from the leaves to a root, and length is lost only where two branches join. One or two cycles are treated by following the phase around a circle, once their attached trees are replaced by point interactions. Savings add when a graph is cut at a bridge or at two edges. This leaves cubic graphs that are still connected after the removal of any two edges. There is one of rank three and there are two of rank four. For these we delete an edge and estimate traces of two by two matrices. For larger ranks we cut cycles at random phases. Each cut makes two new ends and costs a quarter wave, so each end has to recover three eighths of a half wave. A single end meeting an independent phase always does, since its mean loss is at least $h-\arcsin(1/3)$. The difficulty is two ends at one vertex, and the phases that the two ends of a cut carry to a common join. We treat it by a correction of mean zero, by following the centre of each random phase along the tree, and by keeping the cycles in clusters with at most seven ends. To obtain the extra saving for odd ranks we track the few clusters whose losses barely cover the linear estimate.
+\emph{Method.} On a tree the eigenvalues are counted by a phase that runs from the leaves to a root, and length is lost only where two branches join. One or two cycles are treated by following the phase around a circle, once their attached trees are replaced by point interactions. Savings add when a graph is cut at a bridge or at two edges. This leaves cubic graphs that are still connected after the removal of any two edges. There is one of rank three and there are two of rank four. For these we delete an edge and estimate traces of two by two matrices. For larger ranks we cut cycles at random phases. Each cut makes two new ends and costs a quarter wave, so each end has to recover three eighths of a half wave. A single end meeting an independent phase always does, since its mean loss is at least $h-\arcsin(1/3)$. The difficulty is two ends at one vertex, and the phases that the two ends of a cut carry to a common join. We treat it by a correction of mean zero, by following the center of each random phase along the tree, and by keeping the cycles in clusters with at most seven ends. To obtain the extra saving for odd ranks we track the few clusters whose losses barely cover the linear estimate.
 
 The companion paper~\cite{Ratios} uses the linear part of \eqref{quarter} to find the graph with the largest ratio $\lambda_k/\lambda_1$ for given $N$ and $\beta$ if $k$ is large. Serio~\cite[Theorem~3.7]{Serio} shows that in the presence of a leaf an eigenvalue for which the upper and lower bounds are both attained requires a lasso tree, that is, a tree with loops at some of its tips.
 
@@ -178,7 +178,7 @@ Use phase lengths at generic $w<1$. First suppose there is just one cycle with $
 \]
 With the root pinned the count is $\fl{\Psi_i/\pi}$, and the tree contributes coefficient $\cot\Psi_i$ there. Thus for $\psi_i=\Psi_i-\pi\fl{\Psi_i/\pi}$ the circle count satisfies $n+\sum_i\fl{\Psi_i/\pi}\le k-1$. Adding the lengths and applying Lemma~\ref{ring} gives both bounds as $w\uparrow1$.
 
-For the general first bound take a trivalent resolution. Choose a simple cycle with at least two contacts and a path from a contact $A$ to a leaf disjoint from the rest of the cycle. Extend their union to a spanning graph without further cycles. The omitted edges form paths and cycles. At a second contact $B$ at most one omitted edge is incident. If present, orient its path towards $B$. Detach each omitted edge at its tail, keeping $A,B$ as contacts. Each detachment adds one free leaf, removes one cycle and increases the strict count by at most one by codimension. These changes cancel in the length bound. Apply the one-cycle result and pass to the limit.
+For the general first bound take a trivalent resolution. Choose a simple cycle with at least two contacts and a path from a contact $A$ to a leaf disjoint from the rest of the cycle. Extend their union to a spanning graph without further cycles. The omitted edges form paths and cycles. At a second contact $B$ at most one omitted edge is incident. If present, orient its path toward $B$. Detach each omitted edge at its tail, keeping $A,B$ as contacts. Each detachment adds one free leaf, removes one cycle and increases the strict count by at most one by codimension. These changes cancel in the length bound. Apply the one-cycle result and pass to the limit.
 
 For two contacts take a Dirichlet arm of length $\pi j+h+\vartheta$ and a free arm of length $\vartheta$ joined by edges of lengths $\vartheta$ and $\pi+\vartheta$. Lemma~\ref{ring} and the zero residual matrix give $\lambda_{j+2}=\lambda_{j+3}=1$ and equality. For $m\ge3$ take all arcs of length $\pi$, one Dirichlet arm of length $\pi$ and $m-1$ free arms of length $h$, one arm per contact. Just below one the pinned count is zero. The arm coefficients tend to $-\infty$, while each arc matrix has largest eigenvalue $\cot(w\pi)+\csc(w\pi)\to0$. Thus the strict count is $m$. A mode at one is supported on one arc and its two end arms by matching derivatives. At $k=m+1$ the saving is exactly $h$.
 \end{proof}
@@ -379,7 +379,7 @@ For a unit vector $v$ and $t\ge0$ let $Y=X+tvv^T$ and $d=\Theta(X)-\Theta(Y)$. T
 \[
  0\le d\le2\arctan(t/2),\qquad |\gamma(X)-\gamma(Y)|\le\sin d .
 \]
-In fact the determinant quotient $1+t\,v^T(X+iI)^{-1}v$ belongs to the disk of centre $1-it/2$ and radius $t/2$, by diagonalizing $X$. The extreme arguments are zero and $-2\arctan(t/2)$, with lift fixed by continuity.
+In fact the determinant quotient $1+t\,v^T(X+iI)^{-1}v$ belongs to the disk of center $1-it/2$ and radius $t/2$, by diagonalizing $X$. The extreme arguments are zero and $-2\arctan(t/2)$, with lift fixed by continuity.
 
 For the second bound let $s$ range over all of $\mathbb R$. The signed numerator $2(X+svv^T)_{12}$ and $z(s)=\det(X+svv^T+iI)$ are affine in $s$. The complex line misses zero since the imaginary part of $v^T(X+iI)^{-1}v$ is negative. Hence the signed numerator is a real linear functional of $z(s)$. Dividing by $|z(s)|$ gives a sinusoid of the argument, of amplitude at most one by \eqref{transmission} since the directions sweep an open semicircle. For two arguments use
 \[
@@ -491,13 +491,13 @@ We prove the proposition in this section. Put $d=h/2$ and $\epsilon_0=\delta-d$,
 \emph{Choosing the tree.}
 Ranks up to three are covered by Propositions~\ref{onecycle} and~\ref{twocycle} and Theorem~\ref{rankthree}, since $\delta>d$. By Corollary~\ref{cubic} there remains a cubic core of rank $\beta\ge4$ that stays connected on deletion of any two edges, subdivided at one contact $c$ by an attached tree with a Dirichlet leaf. The core is simple, since a parallel pair would give a two-edge cut.
 
-Take a breadth-first spanning tree of the core from $c$. Both neighbours of $c$ are its children. The ends of an edge outside the tree differ in depth by at most one. Neither is a descendant of the other, since then the edge would be parallel to a tree edge. Call the ends of the $\beta$ edges outside the tree \emph{tips}. Each core vertex has two children, counting tips. A tip at a vertex is a \emph{single} if the other child is a vertex. Its edge does not end below that vertex.
+Take a breadth-first spanning tree of the core from $c$. Both neighbors of $c$ are its children. The ends of an edge outside the tree differ in depth by at most one. Neither is a descendant of the other, since then the edge would be parallel to a tree edge. Call the ends of the $\beta$ edges outside the tree \emph{tips}. Each core vertex has two children, counting tips. A tip at a vertex is a \emph{single} if the other child is a vertex. Its edge does not end below that vertex.
 
 \smallskip\noindent
 \emph{Accounting for lengths.}
 We shall keep some of the edges outside the tree. They lie in disjoint \emph{blocks}. A block consists of a vertex other than $c$, all its descendants and the kept edges among them. Its rank $\rho$ is the number of kept edges, its $t$ inputs are the remaining tips, and its output is at the top vertex.
 
-Cut the other $q$ edges outside the tree, each near one end. Add Dirichlet arms of lengths $a$ and $\pi-a$ at the cut, then separate the sides, leaving one arm on each. The additions have cancelling coefficients and no pinned modes below one. Separation costs at most one in the strict count. Choose the $a$ independently and uniformly on $(0,\pi)$. Thus every remaining tip has uniform phase modulo $\pi$, and tips from different cuts are independent.
+Cut the other $q$ edges outside the tree, each near one end. Add Dirichlet arms of lengths $a$ and $\pi-a$ at the cut, then separate the sides, leaving one arm on each. The additions have canceling coefficients and no pinned modes below one. Separation costs at most one in the strict count. Choose the $a$ independently and uniformly on $(0,\pi)$. Thus every remaining tip has uniform phase modulo $\pi$, and tips from different cuts are independent.
 
 For a block with internal length $L$ and input phases $\psi_i$, write $\Phi=n\pi+\arccot C$ where $n$ is its pinned count at the output and $C$ its residual coefficient. Thus the block acts as a branch of phase $\Phi$, by eliminating its interior variables at frequency one. In particular, a whole turn $\pi$ in any input adds $\pi$ to $\Phi$. Put
 \[
@@ -518,13 +518,13 @@ Represent phases $a,b$ by $z=e^{2ia},w=e^{2ib}$. With $P(z,w)=3-z-w-zw$ the cota
  e^{2iB}=\frac{1+z+w-3zw}{P(z,w)},\qquad
  \sigma=h-\arg P(z,w).
 \]
-The argument is principal, as one sees by continuity from $a=b=h$ on $(0,\pi)^2$. Say that a random point $z$ on the circle has centre $u$ if its moments are $\mathbb E z^j=u^j$ for $j\ge1$. For $|u|<1$ this is harmonic measure, with density $(1-|u|^2)/|z-u|^2$ relative to uniform measure, by Fourier expansion. Passing along an edge rotates the centre.
+The argument is principal, as one sees by continuity from $a=b=h$ on $(0,\pi)^2$. Say that a random point $z$ on the circle has center $u$ if its moments are $\mathbb E z^j=u^j$ for $j\ge1$. For $|u|<1$ this is harmonic measure, with density $(1-|u|^2)/|z-u|^2$ relative to uniform measure, by Fourier expansion. Passing along an edge rotates the center.
 
-For independent inputs with centres $u,v$ the two formulas give the output centre and the mean loss on substituting $u,v$ for $z,w$. Indeed the quotient is bounded by one on the bidisk and $\Re P>0$ there. Apply the mean value formula successively to powers of the quotient and to the bounded argument, taking radial limits. This works also with one fixed input, apart from the null event $z=w=1$. Thus with one uniform input the output centre and mean loss are
+For independent inputs with centers $u,v$ the two formulas give the output center and the mean loss on substituting $u,v$ for $z,w$. Indeed the quotient is bounded by one on the bidisk and $\Re P>0$ there. Apply the mean value formula successively to powers of the quotient and to the bounded argument, taking radial limits. This works also with one fixed input, apart from the null event $z=w=1$. Thus with one uniform input the output center and mean loss are
 \begin{equation}\label{single}
  A(v)=\frac{1+v}{3-v},\qquad h-\arg(3-v)\ge h-K .
 \end{equation}
-Two uniform inputs give the centre $1/3$ and the mean loss $h$. For centres of modulus at most $r,s$ the mean loss is at least
+Two uniform inputs give the center $1/3$ and the mean loss $h$. For centers of modulus at most $r,s$ the mean loss is at least
 \begin{equation}\label{pairloss}
  h-\arcsin\frac{r+s+rs}3 .
 \end{equation}
@@ -567,7 +567,7 @@ Both have nonnegative real part. Compare with the value zero at $z_j=Z=1$ and us
 
 \smallskip\noindent
 \emph{The other eight cases.}
-Adding $\pi$ to an edge raises its floor by one and flips its off-diagonal sign. Vertex sign changes leave one relative sign on a circle and two on a theta graph. Thus each length need only run over a shifted period with all relative signs allowed. We can translate lengths upwards by multiples of $2\pi$ first.
+Adding $\pi$ to an edge raises its floor by one and flips its off-diagonal sign. Vertex sign changes leave one relative sign on a circle and two on a theta graph. Thus each length need only run over a shifted period with all relative signs allowed. We can translate lengths upward by multiples of $2\pi$ first.
 
 Use boxes open on the lower faces and closed on the upper faces. In coordinates on $[0,1]$ the edge part of the form at one is
 $x_j^{-1}\int|u'|^2-x_j\int|u|^2$. All point terms are unchanged. Moving from the lower corner to any point of the box strictly increases every length, so the whole nonpositive subspace becomes negative. Thus even half weight at a corner zero is safe. Subtract the sum of the side lengths from the corner bound on $\pi\mathbb E N_*-L_0$.
@@ -577,7 +577,7 @@ At the corners eliminate the interior contacts of the paths, and the pendant end
 
 \smallskip\noindent
 \emph{A triangle with two inputs.}
-With two uniform inputs, let the phase at the third vertex have centre $u$. This exists since the output is a bounded analytic function of the two input points in the bidisk, as proved below in Lemma~\ref{oneinput}. Denote by $s=\pi\mathbb E N_*-L_0+h\ge0$ the excess with a third uniform load. Instead attach the pendant edge of length $y$ from Lemma~\ref{small}. The sum of the three independent cotangents has the phase of two successive joins. The phase $x$ arriving along the edge has mean $h+y$ by symmetry and centre $e^{2iy}/2$ by \eqref{single}. If $\Phi$ is the output phase of the triangle, the count times $\pi$ is $\pi\fl{(\Phi+x)/\pi}$. The mean remainder modulo $\pi$ is
+With two uniform inputs, let the phase at the third vertex have center $u$. This exists since the output is a bounded analytic function of the two input points in the bidisk, as proved below in Lemma~\ref{oneinput}. Denote by $s=\pi\mathbb E N_*-L_0+h\ge0$ the excess with a third uniform load. Instead attach the pendant edge of length $y$ from Lemma~\ref{small}. The sum of the three independent cotangents has the phase of two successive joins. The phase $x$ arriving along the edge has mean $h+y$ by symmetry and center $e^{2iy}/2$ by \eqref{single}. If $\Phi$ is the output phase of the triangle, the count times $\pi$ is $\pi\fl{(\Phi+x)/\pi}$. The mean remainder modulo $\pi$ is
 \[
  h-\sum_{j\ge1}\frac{\Im\bigl((u e^{2iy}/2)^j\bigr)}{j}
  = h+\arg(1-u e^{2iy}/2),
@@ -598,7 +598,7 @@ Remove the hanging trees of the block. What remains is the union of the cycles f
 
 Put an independent uniform phase $a$ at the output. The count increases from the pinned count by one just when $C+\cot a<0$, an event of probability $\arccot C/\pi$. Thus its mean over $a$ is $\Phi/\pi$. If no tree hangs from the block, then $\mathbb E\Phi$ is bounded by Lemma~\ref{small}, taking all input phases modulo $\pi$ since whole turns cancel in $S$.
 
-Now let a tree with $j\ge2$ tips hang at a contact. Its phase $x$ there replaces a uniform one. The mean of $x$ is the length of the tree plus $h$ less the mean arguments of $P$ at its joins. For fixed other inputs the count times $\pi$ depends on $x$ through $\pi\fl{(x+\gamma)/\pi}$ for a fixed $\gamma$, by pinning there. If $x$ has a centre of modulus $r$, the mean remainder differs from $h$ by at most $\arcsin r$, by the sine series of the sawtooth, since $|\sum_{i\ge1}\Im(u^i)/i|\le\arcsin|u|$ for $|u|<1$. Since $m\ge3$ and $t\le5$, we have $j\le4$. By \eqref{single} and \eqref{pairloss} the tree costs for $j=2,3,4$ at most
+Now let a tree with $j\ge2$ tips hang at a contact. Its phase $x$ there replaces a uniform one. The mean of $x$ is the length of the tree plus $h$ less the mean arguments of $P$ at its joins. For fixed other inputs the count times $\pi$ depends on $x$ through $\pi\fl{(x+\gamma)/\pi}$ for a fixed $\gamma$, by pinning there. If $x$ has a center of modulus $r$, the mean remainder differs from $h$ by at most $\arcsin r$, by the sine series of the sawtooth, since $|\sum_{i\ge1}\Im(u^i)/i|\le\arcsin|u|$ for $|u|<1$. Since $m\ge3$ and $t\le5$, we have $j\le4$. By \eqref{single} and \eqref{pairloss} the tree costs for $j=2,3,4$ at most
 \[
  K,\qquad \arcsin\tfrac19+\arcsin\tfrac12,\qquad
  \max\bigl\{\arcsin\tfrac19+\arcsin\tfrac16,\ \arcsin\tfrac7{27}\bigr\}+\arcsin\tfrac35 .
@@ -613,14 +613,14 @@ On a triangle each double extension ($j=2$) saves $h/4-K=\epsilon_0/2$ over its 
 \end{proof}
 
 \begin{lemma}\label{oneinput}
-Let the first input phase $a$ of a join have a centre of modulus $r<1$. Then, whatever the other input,
+Let the first input phase $a$ of a join have a center of modulus $r<1$. Then, whatever the other input,
 \[
  \mathbb E\sigma\ge F(r)=1-0.677r-0.144r^2-\frac4\pi\Bigl(\frac{r^3}9+\frac{r^4}{16}+\frac{r^5}{25(1-r)}\Bigr),
  \qquad
  \mathbb E\sigma\ge\frac{\pi}4\cdot\frac{1-r}{1+r}.
 \]
 If the first input comes from a vertex with two tips, then $\mathbb E\sigma>0.79>d$.
-If neither subtree has any outside edge within it and both centres have modulus at most $3/5$, then $\mathbb E\sigma>0.597$.
+If neither subtree has any outside edge within it and both centers have modulus at most $3/5$, then $\mathbb E\sigma>0.597$.
 \end{lemma}
 \begin{proof}
 By Lemma~\ref{joins} the loss dominates $\|a\|_\pi$. The density is at least $(1-r)/(1+r)$, which gives the second bound. For $0<a<h$ add $2\kappa(a)$ to $\|a\|_\pi$. Indeed $\partial_b\sigma$ has the sign of $-\cot a(\cot a+2\cot b)$, so the minimum is $2\arctan(2\tan a)-a$. The resulting periodic minorant $f$ has mean greater than one and first two harmonic amplitudes below $0.677$ and $0.144$. To see this use $\kappa(a)=\sum_{j\ge1}3^{-j}\sin(2ja)/j$ on $(0,h)$. The mean is $\pi/4+(2/\pi)\sum_{j\ {\rm odd}}3^{-j}/j^2$. At frequency $2n$ the sine and cosine coefficients are
@@ -643,11 +643,11 @@ without changing the mean. Take
 \[
  (c_{jl})=\frac1{1000}\begin{pmatrix}20-195i&10-45i\\-50-180i&-30-15i\end{pmatrix}.
 \]
-Minimize the corrected loss over $w$ for each $z$ and integrate over the harmonic measure of $u$. This is a lower bound for $\mathbb E\sigma$ that depends only on $\arg u$. A lower sum gives more than $0.79$ for every $u$. Divide both phases into $2048$ equal parts and cover $\arg u$ by adaptive arcs. Use the lower left corner for $B$, the upper right for $a+b$, and bound the change of each monomial from the centre by the sum of its angular half-widths times the corresponding exponents and modulus. Add one to the row minima to make them nonnegative before applying lower Poisson weights, then subtract one. The logarithmic derivative of the density in the relative angle is bounded by $2|u|/(1-|u|^2)=3/4$.
+Minimize the corrected loss over $w$ for each $z$ and integrate over the harmonic measure of $u$. This is a lower bound for $\mathbb E\sigma$ that depends only on $\arg u$. A lower sum gives more than $0.79$ for every $u$. Divide both phases into $2048$ equal parts and cover $\arg u$ by adaptive arcs. Use the lower left corner for $B$, the upper right for $a+b$, and bound the change of each monomial from the center by the sum of its angular half-widths times the corresponding exponents and modulus. Add one to the row minima to make them nonnegative before applying lower Poisson weights, then subtract one. The logarithmic derivative of the density in the relative angle is bounded by $2|u|/(1-|u|^2)=3/4$.
 
 \smallskip\noindent
 \emph{Two subtrees without internal chords.}
-Write $u,v$ for the two centres. The same mean value argument gives $\mathbb E Z\overline W=u\bar v$, since each cut variable appears at most once on each side and the two orientations are opposite. Put
+Write $u,v$ for the two centers. The same mean value argument gives $\mathbb E Z\overline W=u\bar v$, since each cut variable appears at most once on each side and the two orientations are opposite. Put
 \[
  g(z)=\frac{334+\Re\sum_{j=1}^5\overline{a_j}z^j}{1000},
 \quad (a_j)=(-214+269i,-34-164i,-45-18i,-34-i,-12-9i).
@@ -666,11 +666,11 @@ The coefficients of these corrections were chosen by numerical optimization. The
 \emph{Passing requests to the parent.}
 We go up the tree and compare the mean losses collected so far with the $3h/4$ per tip and $d$ per kept edge that are needed. We mark a subtree \emph{finished} once our rule certifies a nonnegative surplus, recording whether it reaches $\epsilon_0$. For an unfinished subtree the request is the charge less the expected loss. This is signed. We keep the five shapes below unfinished even if the request happens to be nonpositive. All decisions can be made before sampling the phases.
 
-Two tips at a vertex collect $h$ and request $d$. A single tip above a centre $v$ leaves $h/4-\arg(3-v)$ after its own charge, which is at least $h/4-K>0.05$. We shall leave only the five shapes in Table~\ref{shapes} unfinished, each with no outside edge within it. Thus all their inputs are independent and the output has a centre. At a single above such a shape, independence from the new tip holds because its opposite end cannot be a descendant.
+Two tips at a vertex collect $h$ and request $d$. A single tip above a center $v$ leaves $h/4-\arg(3-v)$ after its own charge, which is at least $h/4-K>0.05$. We shall leave only the five shapes in Table~\ref{shapes} unfinished, each with no outside edge within it. Thus all their inputs are independent and the output has a center. At a single above such a shape, independence from the new tip holds because its opposite end cannot be a descendant.
 
 \begin{table}[ht]
 \begin{tabular}{llccc}
-&Shape&Tips&$|\text{centre}|\le$&Request $\le$\\\hline
+&Shape&Tips&$|\text{center}|\le$&Request $\le$\\\hline
 $T_0$&two tips at a vertex&$2$&$1/3$&$d$\\
 $T_1$&a single tip above $T_0$&$3$&$1/2$&$0.505$\\
 $T_2$&a single tip above $T_1$&$4$&$3/5$&$0.244$\\
@@ -709,7 +709,7 @@ h/4&.382&.924&80-18c+2c^2&18-2c&10+6c&9
 \]
 Replace $bYs$ by its upper bound $t(1-c^2)+(bY)^2/(4t)$ and, in the middle row, $W$ by $(W^2+81/4)/9$. In each row the resulting difference is a quadratic with positive leading coefficient and negative discriminant.
 
-The request of $T_1$ is $h/4+\arg(3-x)\le h/4+\arcsin(1/9)<0.505$. For two and three single tips above $T_0$ with centre $x$, and rotations $\xi,\eta$ along the edges, put $y=\eta/3$. Then
+The request of $T_1$ is $h/4+\arg(3-x)\le h/4+\arcsin(1/9)<0.505$. For two and three single tips above $T_0$ with center $x$, and rotations $\xi,\eta$ along the edges, put $y=\eta/3$. Then
 \begin{align*}
  (3-x)(3-\xi A(x))&=3P(x,\xi/3),\\
  (3-x)(3-\xi A(x))(3-\eta A(\xi A(x)))&=3(3-x)(3-y)(1-\xi A(x)A(y)).
@@ -734,7 +734,7 @@ We prove by induction that every finished subtree has surplus at least $\epsilon
 \item A triangle with two remaining tips, hence four original tips.
 \item Three successive singles above $T_0$, or a join of independent $T_0,T_1$. These have five original tips and no internal chord.
 \end{enumerate}
-In every exception with surplus less than $\epsilon_0$ the output has a centre of modulus at most $2/3$. For the triangle this follows from \eqref{triangleradius}. For the other two use $A$ and the addition of disks as in Table~\ref{shapes}, with diameters $[1/2,2]$ and $[1/3,3]$ for $T_0,T_1$.
+In every exception with surplus less than $\epsilon_0$ the output has a center of modulus at most $2/3$. For the triangle this follows from \eqref{triangleradius}. For the other two use $A$ and the addition of disks as in Table~\ref{shapes}, with diameters $[1/2,2]$ and $[1/3,3]$ for $T_0,T_1$.
 
 A single above $P_1$ or above an exception with small surplus leaves at least $h/4-\arcsin(2/9)-0.037>\epsilon_0$. A single above any other finished subtree adds nonnegative surplus, by independence of its own tip. The remaining single steps were dealt with above. We consider a vertex with two subtrees as children.
 
@@ -750,7 +750,7 @@ For two four-tip children the last bound of Lemma~\ref{oneinput} gives more than
 (c) \emph{Both are unfinished with at most seven tips together.}
 If some outside edge joins the children, retain all such edges and use Lemma~\ref{blocklemma} in place of the contributions inside. Only the triangle can have small surplus.
 
-Otherwise the inputs are independent. Two shapes $T_0$ form $P_0$. For $T_0$ with centre $x$ and $T_1$ above a centre $y$, the join has $P(x,\xi A(y))=(3-x)(1-\xi A(x)A(y))$. The single tip and the join leave at least
+Otherwise the inputs are independent. Two shapes $T_0$ form $P_0$. For $T_0$ with center $x$ and $T_1$ above a center $y$, the join has $P(x,\xi A(y))=(3-x)(1-\xi A(x)A(y))$. The single tip and the join leave at least
 \[
  \frac h4+h-|\arg(3-x)|-|\arg(3-y)|-\arcsin|A(x)A(y)|>h=2d
 \]

@@ -702,23 +702,23 @@ Here $v\ge Hd^{7/5}$ and $\kappa d^2/(2v)\sim\tau\to\infty$. The last ratio is t
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{round} on balls for $0\le\sigma\le1$]
-Write $C=dc_d$, $n=p+\sigma$. A shift $D$ in energy is admissible if and only if
+Write $C=dc_d$, $m=p+\sigma$. A shift $D$ in energy is admissible if and only if
 \begin{equation}\label{expcount}
- \frac{\ee^n\Gamma(n+1)}{n^n}\ee^{Dt}T_B(t)\E g_\sigma(tz-tE)\le1
+ \frac{\ee^m\Gamma(m+1)}{m^m}\ee^{Dt}T_B(t)\E g_\sigma(tz-tE)\le1
  \qquad(z\in\R,\ t>0),
 \end{equation}
-where the law is the heat-weighted law of Section~6. Indeed the left side is $R_\sigma(z)$ divided by $L_\sigma(n/(\ee t))^n\ee^{t(z-D)}$. The infimum of the denominator is $L_\sigma(z-D)_+^n$, attained at $t=n/(z-D)$ for $z>D$.
+where the law is the heat-weighted law of Section~6. Indeed the left side is $R_\sigma(z)$ divided by $L_\sigma(m/(\ee t))^m\ee^{t(z-D)}$. The infimum of the denominator is $L_\sigma(z-D)_+^m$, attained at $t=m/(z-D)$ for $z>D$.
 
 Set $B_\sigma=\kappa\,2^{1+\sigma}x_*^{(\sigma-1)/2}A_\sigma$. Whenever $\kappa d^{2/5}t\to x_*$, Stirling and \eqref{localgap} give
 \begin{equation}\label{countcost}
- \frac1t\log\left(\frac{\ee^n\Gamma(n+1)}{n^n}\sup_y\E g_\sigma(y-tE)\right)
+ \frac1t\log\left(\frac{\ee^m\Gamma(m+1)}{m^m}\sup_y\E g_\sigma(y-tE)\right)
  =d^{(1-\sigma)/5}(B_\sigma+o(1)).
 \end{equation}
 Indeed the prefactor is $\sqrt{\pi d}(1+O(1/d))$ and $\Delta\sim2\sqrt{x_*}d^{-1/5}$. By \cite[Theorem~8.1]{H} this applies at a minimizing time of the heat bound, where $T_B(t)=\ee^{-Ct}$. Taking the supremum over $z$ in \eqref{expcount} gives $C-D\ge d^{(1-\sigma)/5}(B_\sigma+o(1))$ for any admissible $D$.
 
 Conversely test $D=C-d^{(1-\sigma)/5}(B_\sigma+\epsilon)$ for fixed $\epsilon>0$. Suppose along a sequence of dimensions and orders this fails at $z$. We must have $z=O(d^{7/5})$. In fact for order zero this is Lemma~\ref{cuthigh}. For positive orders and $z/Y\to\infty$ integrate the count against $(z-v)^{\sigma-1}$ for $0<v<z$, which gives the same comparison for the means by the beta integral. Below $Y$ the possible excess costs at most $O(L_0 Y^{p+1}z^{\sigma-1})$ since $N(v)\le N(Y)\le W(Y)$ there by Lemma~\ref{cuthigh}. On $[2Y,3Y]$ the deficit relative to shift $C$ is at least a constant times $L_0 Y(2Y-C)^p z^{\sigma-1}$, exponentially larger. These estimates are uniform down to $\sigma=0$ from above because the common factor $\sigma$ cancels and $v/z=o(1)$ on $[0,3Y]$.
 
-Now $z\ge\lambda_1>C$ by \cite[Theorem~8.1 and its proof]{H}. Take $t=n/(z-D)$ so the left side of \eqref{expcount} exceeds one. The scaled time $\kappa d^{2/5}t$ is bounded away from zero. A finite limit $x\ne x_*$ is impossible by \eqref{local}, since $\log T_B(t)+Ct$ then has a negative term of order $d^{1/5}$, whereas $g_\sigma$ is uniformly bounded and the prefactor costs $O(\log d)$ in the logarithm. For a limit of infinity the oscillator bound in \cite[Sections~2 and 8]{H} gives
+Now $z\ge\lambda_1>C$ by \cite[Theorem~8.1 and its proof]{H}. Take $t=m/(z-D)$ so the left side of \eqref{expcount} exceeds one. The scaled time $\kappa d^{2/5}t$ is bounded away from zero. A finite limit $x\ne x_*$ is impossible by \eqref{local}, since $\log T_B(t)+Ct$ then has a negative term of order $d^{1/5}$, whereas $g_\sigma$ is uniformly bounded and the prefactor costs $O(\log d)$ in the logarithm. For a limit of infinity the oscillator bound in \cite[Sections~2 and 8]{H} gives
 \[
  -\log T_B(t)\ge \kappa dt(1/6+c\min\{\kappa t,1\})
 \]
@@ -739,7 +739,7 @@ In particular $s_d<b^B_{d,0}$. The set can be taken arbitrarily close in measure
 
 The strict inequality gives no uniform size for the improvement. In particular the possibility that $d^{4/5}(c_d-s_d)$ tends to $\kappa/\sqrt{x_*}$ remains open. We need only the ball case of Theorem~\ref{round} here.
 
-We first give a criterion in any dimension. In the plane Berger \cite{Ber} excluded the disk and unions of disks as minimizers of every Dirichlet eigenvalue from the fifth onwards. For angular degrees at least two we remove a small central ball. For the remaining high frequencies we deform the boundary by a spherical harmonic of degree three. For related work on multiple eigenvalues in perforated domains see Abatangelo, L\'ena and Musolino \cite{ALM}. The frequency restriction matters for degree one. At its first radial zero, Dai and Zhao \cite[Theorem~1.2]{DZlocal} obtain local minimality of $\lambda_{d+1}$ under smooth perturbations.
+We first give a criterion in any dimension. In the plane Berger \cite{Ber} excluded the disk and unions of disks as minimizers of every Dirichlet eigenvalue from the fifth onward. For angular degrees at least two we remove a small central ball. For the remaining high frequencies we deform the boundary by a spherical harmonic of degree three. For related work on multiple eigenvalues in perforated domains see Abatangelo, L\'ena and Musolino \cite{ALM}. The frequency restriction matters for degree one. At its first radial zero, Dai and Zhao \cite[Theorem~1.2]{DZlocal} obtain local minimality of $\lambda_{d+1}$ under smooth perturbations.
 
 \begin{lemma}\label{lowercluster}
 Let $U$ be the ball of radius one in dimension $d\ge2$. Let $k^2$ be a Dirichlet eigenvalue of angular degree $\ell$ on $U$ and $j=N_U(k^2)$ the last index of its multiplicity. If
@@ -918,7 +918,7 @@ $[0,v_j]$ with $v_j=(L^2+1/4-\pi^2j^2/h^2)_+^{1/2}$. As in \eqref{sumcount} we g
  N_S(z)\le\frac2{(d-2)!}\sum_{j\ge1}
  \left(\frac{v_j^{d-1}}{d-1}+v_j^{d-2}\right).
 \]
-For $m=d-1,d-2$, $(v_j/L)^m\le\exp(-(1-o(1))\pi^2j^2/(2(qQ)^2))$, uniformly in $j$. Thus for $u>0$,
+For $k=d-1,d-2$, $(v_j/L)^k\le\exp(-(1-o(1))\pi^2j^2/(2(qQ)^2))$, uniformly in $j$. Thus for $u>0$,
 \[
  \limsup\frac{N_S(z)}{W(z)}
  \le\frac{\sqrt{2\pi}}{u}\sum_{j\ge1}\exp(-\pi^2j^2/(2u^2))<1
@@ -963,7 +963,7 @@ Since $1/(\delta Q)\ge(2+o(1))\sqrt\tau$, this suffices.
 \begin{proof}[Proof of Theorem~\ref{radtheorem}]
 Put $C=dc_d$, $D_B=db^B_{d,\sigma}$. Integration of the count against the Riesz weight, then of the Riesz mean against an exponential, gives $db^B_{d,0}\le D_B\le C$. In particular $D_B>0$ for large $d$. Test $D=D_B-2\epsilon$ with $\epsilon=\exp(-c_0 d^{3/5})$, where $c_0$ will be fixed below.
 
-Suppose the bound fails on a shell at energy $z$ along a sequence of dimensions and orders. Let $n=p+\sigma$ and $t=n/(z-D)$, which is positive since $\lambda_1(S)\ge C$ by the heat bound. We claim
+Suppose the bound fails on a shell at energy $z$ along a sequence of dimensions and orders. Let $m=p+\sigma$ and $t=m/(z-D)$, which is positive since $\lambda_1(S)\ge C$ by the heat bound. We claim
 \[
  \kappa d^{2/5}t\longrightarrow x_* .
 \]
@@ -971,14 +971,14 @@ Indeed \eqref{expcount} holds with the shell heat trace $T_S$ and its own probab
 
 If the limit is zero, take $Y$ from Lemma~\ref{radhigh}. Then $z/(nd^{2/5})\to\infty$, $Y/z=o(1)$ and $\sigma Y/z=o(d)$. The lemma settles $\sigma=0$. For $\sigma>0$ integrate the count against $(z-v)^{\sigma-1}$ on $(0,z)$ as in Section~\ref{ballsec}. On $[0,3Y]$ the weight is $z^{\sigma-1}\exp(o(d))$ uniformly. The possible excess over $W(v-C)$ below $Y$ is at most $W(Y)$ pointwise, whereas on $[2Y,3Y]$ the deficit is at least $W(2Y-C)/2$. Their ratio is exponentially small in $d$, excluding failure even for shift $C$. This proves the claim.
 
-Choose a fixed $H$ large enough that $tHd^{7/5}/2\ge d$ eventually, and take $0<c_0<c_H$ from Lemma~\ref{radlow}. Divide the mean by $L_\sigma(z-D)^n$. For shell energies $E>Hd^{7/5}$ the contribution to this ratio is at most
+Choose a fixed $H$ large enough that $tHd^{7/5}/2\ge d$ eventually, and take $0<c_0<c_H$ from Lemma~\ref{radlow}. Divide the mean by $L_\sigma(z-D)^m$. For shell energies $E>Hd^{7/5}$ the contribution to this ratio is at most
 \[
  O(\sqrt d)\,\ee^{Dt-tHd^{7/5}/2}\,2^p T_S(t/2)
  \le \exp(-d/2)
 \]
 for large $d$, by splitting $\ee^{-tE}$ in \eqref{expcount} into two equal factors. For the remaining energies Lemma~\ref{radlow} bounds the mean by the ball mean at $z+\epsilon$. Thus their contribution is at most
 \[
- \left(\frac{(z+\epsilon-D_B)_+}{z-D}\right)^n
+ \left(\frac{(z+\epsilon-D_B)_+}{z-D}\right)^m
  \le \ee^{-t\epsilon}.
 \]
 The two bounds sum to less than one, a contradiction. This proves the result for one shell after decreasing the exponent constant. For a union of volume one, a component of volume $v$ has energy shift at least $v^{-2/d}D\ge D$ by scaling. Sum the bounds with weights $v$.
@@ -996,9 +996,9 @@ For any ball of radius $R$, any $d\ge2$ and $L=R\sqrt z\ge8$,
 In particular this improves the explicit upper bounds of \cite[Theorems~1.7 and 1.8]{GMWZ} for $L\ge(40(d-1))^3$.
 \end{proposition}
 \begin{proof}
-Write $m=d-2$. Use $G,F$ from Lemma~\ref{veryhigh}. Sum on the nonnegative integers when $m$ is even and the positive half-integers when $m$ is odd, up to $L$, with half weight at zero. Denote this sum by $\sum'$. The multiplicity bound there gives
+Write $k=d-2$. Use $G,F$ from Lemma~\ref{veryhigh}. Sum on the nonnegative integers when $k$ is even and the positive half-integers when $k$ is odd, up to $L$, with half weight at zero. Denote this sum by $\sum'$. The multiplicity bound there gives
 \[
- N(z)\le \frac2{m!}\sum' s^m F(s).
+ N(z)\le \frac2{k!}\sum' s^k F(s).
 \]
 Here $0^0=1$ accounts for the simple radial modes of the disk, and adding any missing low orders only increases the bound.
 
@@ -1012,21 +1012,21 @@ Let $\psi(v)=1/2-\{v\}$. Its average over $[v,v+\epsilon]$ plus $\epsilon/2$ maj
 \[
  \frac1{2\pi|n|}\min\left(1,\frac1{\pi|n|\epsilon}\right).
 \]
-By partial summation the exponential sum with weights $s^m$ costs at most $7L^m\sqrt{nL}$. The sum over $n\ge1$ of $n^{-1/2}\min(1,1/(\pi n\epsilon))$ is at most $4/\sqrt{\pi\epsilon}$ by integration. Taking $\epsilon=2L^{-1/3}$ therefore gives
+By partial summation the exponential sum with weights $s^k$ costs at most $7L^k\sqrt{nL}$. The sum over $n\ge1$ of $n^{-1/2}\min(1,1/(\pi n\epsilon))$ is at most $4/\sqrt{\pi\epsilon}$ by integration. Taking $\epsilon=2L^{-1/3}$ therefore gives
 \[
- \sum' s^m\psi(G(s)+1/4)
- \le L^{m+2/3}\left(1+L^{-1}+\frac{28}{\pi\sqrt{2\pi}}\right).
+ \sum' s^k\psi(G(s)+1/4)
+ \le L^{k+2/3}\left(1+L^{-1}+\frac{28}{\pi\sqrt{2\pi}}\right).
 \]
 
-Finally $\sum' s^m$ differs from $L^{m+1}/(m+1)$ by at most $L^m$. For $f(s)=s^mG(s)$ extended by zero above $L$, Euler--Maclaurin on the integer or midpoint grid gives
+Finally $\sum' s^k$ differs from $L^{k+1}/(k+1)$ by at most $L^k$. For $f(s)=s^kG(s)$ extended by zero above $L$, Euler--Maclaurin on the integer or midpoint grid gives
 \[
  \left|\sum' f-\int_0^L f(s)\,ds\right|
- \le\frac{|f'(0)|+\int_0^L|f''|}{12}\le L^m/4 .
+ \le\frac{|f'(0)|+\int_0^L|f''|}{12}\le L^k/4 .
 \]
-Indeed $f(L)=f'(L)=0$, $|f'(0)|\le L^m$, and the three terms of $f''$ have integrals in absolute value at most $L^m/2,L^m,L^m/2$ respectively, by $G\le(L-s)/2$, $|G'|\le1/2$ and $\int G''=1/2$. The integral gives $W(z)$ after multiplication by $2/m!$. Use $F=G-1/4+\psi(G+1/4)$ and $1+1/8+28/(\pi\sqrt{2\pi})+1/8<5$.
+Indeed $f(L)=f'(L)=0$, $|f'(0)|\le L^k$, and the three terms of $f''$ have integrals in absolute value at most $L^k/2,L^k,L^k/2$ respectively, by $G\le(L-s)/2$, $|G'|\le1/2$ and $\int G''=1/2$. The integral gives $W(z)$ after multiplication by $2/k!$. Use $F=G-1/4+\psi(G+1/4)$ and $1+1/8+28/(\pi\sqrt{2\pi})+1/8<5$.
 
-In the stated comparison range our deficit is at least $L^{m+1}/(4(m+1)!)$. The binomial estimate at the start of Section~\ref{ballsec} bounds the deficit in \cite{GMWZ} by
-$\frac12\omega_1 L((L+1)/2)^m/m!$, also for $m=0$, where $\omega_1<0.151$ is their constant in (1.7). This is strictly smaller since $(m+1)2^{-m}\le1$ and $(1+1/L)^m\le\ee^{1/2}$.
+In the stated comparison range our deficit is at least $L^{k+1}/(4(k+1)!)$. The binomial estimate at the start of Section~\ref{ballsec} bounds the deficit in \cite{GMWZ} by
+$\frac12\omega_1 L((L+1)/2)^k/k!$, also for $k=0$, where $\omega_1<0.151$ is their constant in (1.7). This is strictly smaller since $(k+1)2^{-k}\le1$ and $(1+1/L)^k\le\ee^{1/2}$.
 \end{proof}
 
 \section{The recurrence of \texorpdfstring{$\pi\ee/6$}{pi e/6}}\label{recurrence}
@@ -1080,7 +1080,7 @@ Codex (OpenAI) developed the arguments and text. Claude (Anthropic) checked the 
 \href{https://arxiv.org/abs/2511.17050}{Improvement of P\'olya's conjecture for balls and cylinders}, arXiv:2511.17050.
 \bibitem{H} \emph{A dimension-uniform heat trace bound and the conjectures of Harrell and Hermi}, companion paper.
 \bibitem{HTWh} X. He, Q. Tang and Z. Wang,
-\href{https://hexagonmath.org/2612.09598v1}{Strict semiclassical bounds for Riesz means of order $1/2$}, preprint, hexagon:2612.09598v1, 27 December 2026.
+\href{https://hexagonmath.org/2612.09598v1}{Strict semiclassical bounds for Riesz means of order $1/2$}, preprint, hexagon:2612.09598v1, December 27, 2026.
 \bibitem{La} A. Laptev, \href{https://doi.org/10.1006/jfan.1997.3155}{Dirichlet and Neumann eigenvalue problems on domains in Euclidean spaces}, J. Funct. Anal. \textbf{151} (1997), 531--545.
 \bibitem{Li} Y. Li,
 \href{https://arxiv.org/pdf/2610.27707#page=4}{P\'olya's conjecture for Dirichlet eigenvalues of spherical shells and Aharonov--Bohm annuli}, arXiv:2610.27707.

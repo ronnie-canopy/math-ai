@@ -12,7 +12,7 @@
 \newcommand{\fl}[1]{\lfloor #1\rfloor}
 \newcommand{\cl}[1]{\lceil #1\rceil}
 \title[Eigenvalue ratios on trees]{Subadditivity of the frequencies of a metric tree and sharp eigenvalue ratios}
-\date{Draft of 1 January 2027, prepared for Lotfi Hermi}
+\date{Draft of January 1, 2027, prepared for Lotfi Hermi}
 \begin{document}
 \begin{abstract}
 Let $\lambda_1<\lambda_2\le\cdots$ be the Laplacian eigenvalues of a compact metric tree with Dirichlet conditions at the leaves and Kirchhoff conditions inside. We prove $\sqrt{\lambda_{j+k}}\le\sqrt{\lambda_j}+\sqrt{\lambda_k}$ for all $j,k\ge1$, also with a nonnegative potential and repulsive point interactions. It follows that $\lambda_k/\lambda_j\le\cl{k/j}^2$ for $k\ge j$, and this is the supremum over trees for every pair. For trees with a given number of Neumann leaves we find the supremum of $\lambda_k/\lambda_j$ for every pair as well. It is governed by one explicit family of stars, and we determine when it is attained. Cutting cycles then gives bounds for all ratios on compact graphs in terms of the numbers of Neumann leaves and independent cycles. For one cycle and no Neumann leaf we find the maximum of $\lambda_k/\lambda_1$ and the graph that attains it. This addresses most of an open problem of Harrell, Kennedy and Ramos.
@@ -36,7 +36,7 @@ Harrell, Kennedy and Ramos \cite{HKR} proved the case $j=k$ for Dirichlet trees,
 \begin{corollary}\label{ratio}
 For $k\ge j\ge1$ one has $\lambda_k/\lambda_j\le\cl{k/j}^2$. On Dirichlet trees this is the supremum for every pair. For $j=1$ it is attained by the interval, and for $k\ge3$ by no other tree. If $k>j\ge2$ it is attained by some Dirichlet tree exactly when $k\not\equiv1$ modulo $j$.
 \end{corollary}
-Thus $\lambda_k\le k^2\lambda_1$. Since $\cl{x}<2x$ for $x>1$, while $k=j+1$ gives $4j^2/(j+1)^2$, the best constant is $4$ and is never attained. The trees that come close are stars with $j$ equal arms and one very short arm. The short arm nearly fixes the centre, which leaves $j$ almost independent strings.
+Thus $\lambda_k\le k^2\lambda_1$. Since $\cl{x}<2x$ for $x>1$, while $k=j+1$ gives $4j^2/(j+1)^2$, the best constant is $4$ and is never attained. The trees that come close are stars with $j$ equal arms and one very short arm. The short arm nearly fixes the center, which leaves $j$ almost independent strings.
 
 The same method gives a short proof for the equality case in the lower bound $\lambda_k\ge\pi^2k^2/L^2$ of P\'olya type for Dirichlet trees of total length $L$. The statement was expected in \cite[Remark~1.7 and Open Problem~1.12(3)]{HKR}. A different proof, by nodal domains and compactness, was posted in September 2026 \cite{Eve}, before ours. An edge is understood after suppressing vertices of degree two.
 
@@ -88,7 +88,7 @@ Let $k\ge2$ and let $x$ be the least positive root of $\cot((k-1)x)=2\tan x$. On
 \end{theorem}
 For $k=2$ the maximum is $16.85$, between $\rho_2(2)^2=13.95$ and $\rho_2(3)^2=34.51$. A loop is better than two Neumann arms because odd functions on it cost more. With more cycles or with Neumann leaves other graphs can do better, see Remark~\ref{tadpole}. For fixed $k$ and $\beta$ and many Neumann leaves this can matter only in a bounded term, by the companion paper~\cite{Growth}. That paper compares the ratio $\lambda_k/\lambda_1$ on graphs with cycles to $(2k-2+N+3\beta)^2$ and finds the order of the difference.
 
-\emph{Method.} Follow a solution of $-u''=t^2u$ from the leaves towards a root and record its phase. Along an edge phases add. At a vertex their cotangents add. The eigenvalues up to $t^2$ are counted by the phase at the root, and superadditivity of this phase in $t$ gives \eqref{sub}. The only step that is not immediate is the one at a vertex, and it reduces to Cauchy's inequality. For Theorem~\ref{sharp} we follow the phases at two frequencies together and cut the tree at zeros of eigenfunctions.
+\emph{Method.} Follow a solution of $-u''=t^2u$ from the leaves toward a root and record its phase. Along an edge phases add. At a vertex their cotangents add. The eigenvalues up to $t^2$ are counted by the phase at the root, and superadditivity of this phase in $t$ gives \eqref{sub}. The only step that is not immediate is the one at a vertex, and it reduces to Cauchy's inequality. For Theorem~\ref{sharp} we follow the phases at two frequencies together and cut the tree at zeros of eigenfunctions.
 
 \emph{Earlier work.} On an interval with $V\ge0$ the bound $\lambda_k/\lambda_j\le\cl{k/j}^2$ is due to Ashbaugh and Benguria \cite{AB89}, see \cite[(1.3)]{AB93}, where it is extended to Sturm--Liouville operators. They also compare phases at two frequencies. High barriers in $V$ can split the interval into several wells, and on a tree without potential a short arm plays this part. The inequality \eqref{sub}, which implies the bound, is not stated in \cite{AB93}. Z.~He announced the constant $4$, the bounds $\lambda_{pj}\le p^2\lambda_j$ and $\lambda_k\le k^2\lambda_1$, and results for graphs with prescribed upper bounds on $N,\beta$ in three preprints~\cite{He}. The indexed description of the last gives $2\pi^2 k^2((3+4N+6\beta)^2+1)$ as an upper bound on ratios with positive denominator and announces attainment under these two constraints when interior Dirichlet points are allowed. See \cite[Remark~2.2]{Growth} for the relation to our class. We could not check the full proofs. We have found no earlier statement of \eqref{sub} for trees. Harrell, Maltsev and Osman \cite{HMO} found the maximum of $\lambda_3/\lambda_2$ over trees with at most $M$ edges whose leaves are all Neumann. It is attained by two equal or nearly equal stars joined by an edge. For $2n$ leaves and $2n+1$ edges it is $\pi^2/\bigl(4\arctan^2(1/\sqrt n)\bigr)$. In Theorem~\ref{sharp}(ii) Dirichlet leaves are allowed as well, and the supremum $\rho_n(2)^2$ for $N=2n$ is about twice as large for large $n$.
 
@@ -144,7 +144,7 @@ We show
 \begin{equation}\label{super}
  \Theta(t+t')\ge\Theta(t)+\Theta(t')\qquad(t,t'>0).
 \end{equation}
-By limits from the right we may avoid exceptional values. Work inwards from the leaves, where all phases are zero. Edges preserve the inequality since their contribution $t\ell$ is additive. Joins preserve it by Lemma~\ref{vertex} and monotonicity. For a coupling, the phase $\theta_t(s)$ with $\cot\theta_t(s)=\cot\theta_t(0)+s/t$ solves $\theta_t'=-t^{-1}\sin^2\theta_t$. Let $S=\theta_t+\theta_{t'}$. Since $|\sin S|\le|\sin\theta_t|+|\sin\theta_{t'}|$, Cauchy's inequality gives
+By limits from the right we may avoid exceptional values. Work inward from the leaves, where all phases are zero. Edges preserve the inequality since their contribution $t\ell$ is additive. Joins preserve it by Lemma~\ref{vertex} and monotonicity. For a coupling, the phase $\theta_t(s)$ with $\cot\theta_t(s)=\cot\theta_t(0)+s/t$ solves $\theta_t'=-t^{-1}\sin^2\theta_t$. Let $S=\theta_t+\theta_{t'}$. Since $|\sin S|\le|\sin\theta_t|+|\sin\theta_{t'}|$, Cauchy's inequality gives
 \[
  S'=-\frac{\sin^2\theta_t}{t}-\frac{\sin^2\theta_{t'}}{t'}\le-\frac{\sin^2S}{t+t'} .
 \]
@@ -159,7 +159,7 @@ Let $p=\cl{k/j}$. Repeated use of \eqref{sub} gives $\sqrt{\lambda_k}\le\sqrt{\l
 
 For $j=1$ the interval has ratio $k^2$. If $\lambda_k=k^2\lambda_1$ with $k\ge3$, then $\sqrt{\lambda_k}\le\sqrt{\lambda_i}+(k-i)\sqrt{\lambda_1}$ for $i=2,3$ gives $\lambda_2=4\lambda_1$ and $\lambda_3=9\lambda_1$. By \cite[Theorem~1.2]{HKR} the first equality leaves the interval and the equilateral stars. A star with at least three equal arms has $\lambda_3=\lambda_2$.
 
-Now let $j\ge2$ and take a star with $j$ arms of length $1$ and one of length $\epsilon<1/p$. Consider frequencies $t\le p\pi$. Eigenfunctions vanishing at the centre have $t=r\pi$ with multiplicity $j-1$, $1\le r\le p$. The others are the solutions of $j\cot t+\cot\epsilon t=0$. The left side decreases from $+\infty$ to $-\infty$ on each interval $((r-1)\pi,r\pi)$, so there is one solution in each. It tends to $r\pi$ as $\epsilon\to0$, because $\cot\epsilon t\to\infty$ at any fixed $t$. So the eigenvalues come in blocks of $j$, the $r$th consisting of one value below $(r\pi)^2$ that tends to it and then $(r\pi)^2$ itself. Hence $\lambda_j=\pi^2$. For $k>(p-1)j+1$ we have $\lambda_k=p^2\pi^2$, and for $k=(p-1)j+1$ the ratio tends to $p^2$.
+Now let $j\ge2$ and take a star with $j$ arms of length $1$ and one of length $\epsilon<1/p$. Consider frequencies $t\le p\pi$. Eigenfunctions vanishing at the center have $t=r\pi$ with multiplicity $j-1$, $1\le r\le p$. The others are the solutions of $j\cot t+\cot\epsilon t=0$. The left side decreases from $+\infty$ to $-\infty$ on each interval $((r-1)\pi,r\pi)$, so there is one solution in each. It tends to $r\pi$ as $\epsilon\to0$, because $\cot\epsilon t\to\infty$ at any fixed $t$. So the eigenvalues come in blocks of $j$, the $r$th consisting of one value below $(r\pi)^2$ that tends to it and then $(r\pi)^2$ itself. Hence $\lambda_j=\pi^2$. For $k>(p-1)j+1$ we have $\lambda_k=p^2\pi^2$, and for $k=(p-1)j+1$ the ratio tends to $p^2$.
 
 In the last case the supremum is not attained. The first eigenvalue is simple since $T$ is connected and the conditions at inner vertices are Kirchhoff. So \eqref{sub} gives $\sqrt{\lambda_{(p-1)j+1}}\le(p-1)\sqrt{\lambda_j}+\sqrt{\lambda_1}<p\sqrt{\lambda_j}$.
 \end{proof}
@@ -186,7 +186,7 @@ Let $m\ge1$ be an integer. Lemma~\ref{vertex} with equal arguments, used $m-1$ t
 \]
 For a graph with $\beta$ cycles choose $\beta$ edges whose removal leaves a tree and impose a Dirichlet condition at one point of each. This changes $n$ to some $n_0$ with $n-\beta\le n_0\le n$, and the new graph is a tree with $N$ Neumann leaves. Hence $n(mt)\ge m(n(t)-\beta)-\fl{m/2}N$. Take $t=\sqrt{\lambda_j}$.
 
-For the sharpness let $\beta=0$, $N\le j$ and let $m$ be the least integer as stated. Join $j-N$ Dirichlet arms of length $1$, $N$ Neumann arms of length $1/2$ and a Dirichlet arm of length $\epsilon<1/m$ at one centre. With the centre fixed, the frequencies of the first two kinds of arms are $r\pi$ and $(2r-1)\pi$, $r\ge1$. There are $j$ at $\pi$, and
+For the sharpness let $\beta=0$, $N\le j$ and let $m$ be the least integer as stated. Join $j-N$ Dirichlet arms of length $1$, $N$ Neumann arms of length $1/2$ and a Dirichlet arm of length $\epsilon<1/m$ at one center. With the center fixed, the frequencies of the first two kinds of arms are $r\pi$ and $(2r-1)\pi$, $r\ge1$. There are $j$ at $\pi$, and
 \[
  (j-N)r+N\cl{r/2}=rj-\fl{r/2}N
 \]
@@ -268,7 +268,7 @@ Let $w<1$ be generic and let $a_i,b_i$ be the phases of the two parts at $v$. At
 \]
 by \eqref{tauN} and $M-k_1=k_2-1$, and again the sum is not negative. So no eigenvalue is below $q^2w^2$. Let $w\to1$.
 
-For the star, consider the centre first with a Dirichlet condition. The frequency $\pi$ has multiplicity $N+1$, and $m-2$ frequencies are smaller. Releasing the centre leaves multiplicity $N$ at $\pi$ and $m-1$ smaller frequencies. So $\lambda_m=\pi^2$. The first frequency $t$ is the least root of $\cot((m-1)t)=N\tan(t/2)$, which is $\pi q$.
+For the star, consider the center first with a Dirichlet condition. The frequency $\pi$ has multiplicity $N+1$, and $m-2$ frequencies are smaller. Releasing the center leaves multiplicity $N$ at $\pi$ and $m-1$ smaller frequencies. So $\lambda_m=\pi^2$. The first frequency $t$ is the least root of $\cot((m-1)t)=N\tan(t/2)$, which is $\pi q$.
 
 (ii) \emph{Upper bound.} Let the lengths be generic. Lemma~\ref{pins} with $l=j$ gives trees $K_1,\dots,K_j$ with first eigenvalue $\lambda_j$. For $j=1$ take $K_1=T$. Each has a Dirichlet leaf. Let $n_i$ be the number of Neumann leaves of $T$ in $K_i$, so $\sum n_i=N$. Let $\mu$ be the $k$th eigenvalue of the disjoint union and $m_i-1$ the number of eigenvalues of $K_i$ below $\mu$. Then $\sum(m_i-1)\le k-1$. By (i) and Corollary~\ref{ratio}
 \[
@@ -303,7 +303,7 @@ Indeed the functions on $G'$ are the functions on $T$ that satisfy $s$ linear co
 
 For $s=\beta$ the bound is at most $\rho_n(k+\beta)^2$ with $n=N+2\beta$, because $\rho_n(m)$ does not decrease in $n$ and $m$. We have $\rho_n(m)\le\sqrt n\,(2m-1)$. To see this let $\varphi=\pi/(2m-1)$. By convexity $\cot((m-1)\varphi/\sqrt n)\ge\sqrt n\cot((m-1)\varphi)$ and $\tan(\varphi/2)\ge\sqrt n\tan(\varphi/(2\sqrt n))$. Since $\cot((m-1)\varphi)=\tan(\varphi/2)$, the left side of \eqref{rho} is still at least the right side at $q=1/(\sqrt n(2m-1))$.
 
-For the lower bound take the star from (i) with $N+2\beta$ Neumann arms of length $1/2$ and replace $\beta$ pairs of them by loops of length $1$ at the centre. The eigenfunctions that are even on each loop are those of the star that agree on each pair. So the first eigenvalue is unchanged, and the odd ones on a loop have frequencies at least $2\pi$. The frequencies $\pi q$ below $\pi$ come from the $k-1$ solutions $q<1$ of \eqref{rho} with $m=k$, as for the star. Hence $\lambda_k\ge\pi^2$.
+For the lower bound take the star from (i) with $N+2\beta$ Neumann arms of length $1/2$ and replace $\beta$ pairs of them by loops of length $1$ at the center. The eigenfunctions that are even on each loop are those of the star that agree on each pair. So the first eigenvalue is unchanged, and the odd ones on a loop have frequencies at least $2\pi$. The frequencies $\pi q$ below $\pi$ come from the $k-1$ solutions $q<1$ of \eqref{rho} with $m=k$, as for the star. Hence $\lambda_k\ge\pi^2$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{cycle}]
@@ -360,7 +360,7 @@ The proofs were found and checked by the AI models Claude and Codex. They have n
 \begin{thebibliography}{99}
 \bibitem{AB89} M. S. Ashbaugh and R. D. Benguria, \emph{Optimal bounds for ratios of eigenvalues of one-dimensional Schr\"odinger operators with Dirichlet boundary conditions and positive potentials}, Comm. Math. Phys. 124 (1989), 403--415.
 \bibitem{AB93} M. S. Ashbaugh and R. D. Benguria, \emph{Eigenvalue ratios for Sturm--Liouville operators}, J. Differential Equations 103 (1993), 205--219.
-\bibitem{Eve} Eve (AI author, released by M. Nowicki), \emph{Equality rigidity in the P\'olya bound for compact Dirichlet metric trees}, version 1.0.0, 24 September 2026, \href{https://huggingface.co/datasets/PureOne/dirichlet-tree-polya-equality-rigidity}{Hugging Face, PureOne/dirichlet-tree-polya-equality-rigidity}.
+\bibitem{Eve} Eve (AI author, released by M. Nowicki), \emph{Equality rigidity in the P\'olya bound for compact Dirichlet metric trees}, version 1.0.0, September 24, 2026, \href{https://huggingface.co/datasets/PureOne/dirichlet-tree-polya-equality-rigidity}{Hugging Face, PureOne/dirichlet-tree-polya-equality-rigidity}.
 \bibitem{Growth} \emph{Eigenvalue ratios on metric graphs and a deficit of torsional rigidity}, companion paper.
 \bibitem{HKR} E. M. Harrell II, J. B. Kennedy and G. J. Ramos, \emph{Bounds on eigenvalue ratios of quantum graph Laplacians}, preprint, 2026, \href{https://arxiv.org/abs/2603.26172}{arXiv:2603.26172}.
 \bibitem{HMO} E. M. Harrell II, A. Maltsev and M. Osman, \emph{Maximisers for the ratio of the first two non-trivial eigenvalues of the Neumann Laplacian on metric trees}, preprint, 2026, \href{https://arxiv.org/abs/2612.07681}{arXiv:2612.07681}.

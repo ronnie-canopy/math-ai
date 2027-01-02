@@ -12,7 +12,7 @@
 \newcommand{\arccot}{\operatorname{arccot}}
 \newcommand{\fl}[1]{\lfloor #1\rfloor}
 \title[Eigenvalue ratios on metric graphs]{Eigenvalue ratios on metric graphs and a deficit of torsional rigidity}
-\date{Draft of 1 January 2027, prepared for Lotfi Hermi}
+\date{Draft of January 1, 2027, prepared for Lotfi Hermi}
 \begin{document}
 \begin{abstract}
 Let $S$ be the supremum of the ratio $\lambda_k/\lambda_1$ of Laplacian eigenvalues over compact metric graphs with $N$ Neumann leaves, $\beta$ independent cycles and at least one Dirichlet leaf. Put $s=N+3\beta$ and $T=2k-2+s$. We show that $S=T^2$ for $s=1$, and that for $s\ge2$ the difference $T^2-S$ lies between $s^3/(4T)$ and $16s^3/T$. We compare the graph with an interval carrying an end mass. If $5T\ge27(N+5\beta)>0$ we find $S$ exactly. Up to scaling it is attained by a single graph, in which one Dirichlet arm meets $N$ free arms and $\beta$ equal lassos at a common vertex. For one fixed end and only loops, we optimize the number of junction loops exactly for large graphs when $T/(N+5\beta)$ tends to a constant above one. With six loops and no free ends, the last index where a junction loop helps is $25$. If $s$ tends to infinity more slowly than $k$, then $T^2-S$ is asymptotic to $\zeta(2)(N+5\beta)^3/T$. For fixed $N,\beta$ with $s>0$ the difference $T^2-S$ has an expansion in powers of $1/T$ with leading coefficient $\zeta(2)\bigl((N+5\beta)^3-N-77\beta\bigr)$. This number measures how much less the free end of the best graph yields under a uniform load than an interval of the same length.
@@ -246,12 +246,12 @@ This proves the desired comparison by the defining equation for $A$, hence the l
 \emph{An upper bound on the deficit.}
 When $M\le\beta$ we have $T\le5s/3$, so $T^2\le16s^3/T$. Otherwise put $L=R+W=hT$ and $H=h(N+5\beta)$. We use the lasso construction of Serio~\cite[Lemmas~3.1 and~3.3]{Serio}. From one vertex run a Dirichlet arm of length $\pi(M-\beta)=L-H$ and $N+\beta$ arms of length $\pi/2$. Leave $N$ of their tips free and attach a loop of length $2\pi$ at each of the other $\beta$ tips.
 
-Here $\lambda_k=1$. To check the count, impose a Dirichlet condition at the centre. The long arm then has $M-\beta-1$ eigenvalues strictly below one, the free arms have none and each arm with a loop has one. Indeed the odd modes on the loop start at frequency one. For an even mode at frequency $0<q<1$ the arm is proportional to $\sin(qx)$ from the centre, and the loop is proportional to the cosine measured from its midpoint. Continuity and Kirchhoff give the determinant
+Here $\lambda_k=1$. To check the count, impose a Dirichlet condition at the center. The long arm then has $M-\beta-1$ eigenvalues strictly below one, the free arms have none and each arm with a loop has one. Indeed the odd modes on the loop start at frequency one. For an even mode at frequency $0<q<1$ the arm is proportional to $\sin(qx)$ from the center, and the loop is proportional to the cosine measured from its midpoint. Continuity and Kirchhoff give the determinant
 \[
  \cos(\pi q/2)\cos(\pi q)-2\sin(\pi q/2)\sin(\pi q)
  =\cos(\pi q/2)\bigl(1-6\sin^2(\pi q/2)\bigr),
 \]
-with a single simple zero there. Releasing the centre adds at most one eigenvalue below one, giving at most $M$ altogether. The length bound of~\cite[Theorem~4.9]{BKKM} at length $L$ gives $\lambda_k\le1$.
+with a single simple zero there. Releasing the center adds at most one eigenvalue below one, giving at most $M$ altogether. The length bound of~\cite[Theorem~4.9]{BKKM} at length $L$ gives $\lambda_k\le1$.
 
 Continuing any interval trial on the long arm constantly over the remaining length $H$ gives $S\ge A(L-H,H)$. In particular take $\sin(\pi x/(2L))$ from the Dirichlet tip. Its energy is at most $\pi^2/(8L)$. The loss in squared norm relative to the full interval is
 \[
@@ -302,13 +302,13 @@ To recover the prescribed counts for the supremum, attach the missing Neumann ar
 \end{remark}
 
 \section{The best graph for large \texorpdfstring{$T$}{T}}\label{sec:fixed}
-Put $h=\pi/2$, $a=N+5\beta$ and $L=hT$, so that $T-a=2(M-\beta)$. The condition of Theorem~\ref{eventual} gives $M-\beta\ge11a/5$. We first study the graphs of Theorem~\ref{eventual} with arbitrary loop lengths. From a common centre run a Dirichlet arm of length $\pi(M-\beta)$, $N$ free arms of length $h$ and $\beta$ lassos with handles of length $h+\phi(d_i)$ and loops of length $2(\pi-d_i)$, where $0\le d_i<h$. This is the variation in \cite[Remark~7.1]{Trees} applied to all loops.
+Put $h=\pi/2$, $a=N+5\beta$ and $L=hT$, so that $T-a=2(M-\beta)$. The condition of Theorem~\ref{eventual} gives $M-\beta\ge11a/5$. We first study the graphs of Theorem~\ref{eventual} with arbitrary loop lengths. From a common center run a Dirichlet arm of length $\pi(M-\beta)$, $N$ free arms of length $h$ and $\beta$ lassos with handles of length $h+\phi(d_i)$ and loops of length $2(\pi-d_i)$, where $0\le d_i<h$. This is the variation in \cite[Remark~7.1]{Trees} applied to all loops.
 
 \begin{lemma}\label{higherlasso}
 Let $M-\beta\ge11a/5>0$. These graphs have $\lambda_k=1$. The least value of $\sqrt{\lambda_1}$ is the number $q$ of Theorem~\ref{eventual}, and it is attained only if every $d_i$ is the number $d$ given there.
 \end{lemma}
 \begin{proof}
-Pin the centre. Each lasso has one eigenvalue below one and a mode at one. Indeed the odd modes start at frequency $\pi/(\pi-d_i)\ge1$ and the even phase at one is $h+\phi(d_i)+\phi(\pi-d_i)=3h$. Thus the pinned count below one is $M-1$ and there are at least two modes at one, counting the long arm. Releasing the centre gives $\lambda_k=1$ by interlacing.
+Pin the center. Each lasso has one eigenvalue below one and a mode at one. Indeed the odd modes start at frequency $\pi/(\pi-d_i)\ge1$ and the even phase at one is $h+\phi(d_i)+\phi(\pi-d_i)=3h$. Thus the pinned count below one is $M-1$ and there are at least two modes at one, counting the long arm. Releasing the center gives $\lambda_k=1$ by interlacing.
 
 At the ground frequency $q$ the input coefficient of a lasso, divided by $q$, is the tangent of
 \[

@@ -121,7 +121,7 @@ at every zero. This proves existence and uniqueness.
 
 Use the tangent at $q$ up to $b$ and $f$ thereafter to define $g$.
 It dominates $f$ by concavity up to $a$ and by the chord inequality
-for the difference on $[a,b]$. The derivative jumps upwards at $b$,
+for the difference on $[a,b]$. The derivative jumps upward at $b$,
 so $g$ is decreasing and convex. Since $q$ is the mean of $\nu$ on
 $[\delta,b]$, integration of the tangent gives exactly \eqref{max}.
 The strict gap on a subinterval gives $E>0$. Conversely replace
@@ -340,7 +340,7 @@ holds throughout the following ranges.
 \end{array}
 \]
 The first row uses no companion theorem. The second is
-Theorem~\ref{plane} below and uses \cite{B} and a bound for the disc in \cite{M}. The third uses
+Theorem~\ref{plane} below and uses \cite{B} and a bound for the disk in \cite{M}. The third uses
 \cite{M}, the ground state comparison of \cite{H} and the resolvent
 bound in Proposition~\ref{two}. The last three use \cite{B} and Proposition~\ref{two}.
 For each fixed $0<\eta<5/4$ the full coefficient $\beta$ works for
@@ -625,7 +625,7 @@ exceeds $7.08$ at $s=400$. This settles all $s\ge29$.
 
 \smallskip\noindent\textit{The range $s\le4.4$.}
 Now use $f(x)=\ee^{-x^2/(2s^2)}$ directly. By Luttinger's inequality and the bound for the
-heat trace of the disc in \cite[Lemma~3.3 and its planar case]{M},
+heat trace of the disk in \cite[Lemma~3.3 and its planar case]{M},
 \[
  \Tr\ee^{-\tau H}\le G(\tau):=\frac1{4\tau}-\frac{\sqrt\pi}{4\sqrt\tau}
  +\frac16+\frac{3\sqrt{\pi\tau}}{64}+\frac\tau{40}\qquad(\tau>0).
@@ -888,7 +888,7 @@ The program \texttt{check\_powers\_by\_hand.py} repeats the evaluations of
 Sections~4 and~5 in rational interval arithmetic. The program \texttt{certify\_power\_transition.py} checks
 the bracket independently by a trapezoidal sum with 22000 steps. With $n=18$ and
 high-precision ball arithmetic, \texttt{overnight\_audit.py} narrows it to
-$33.38592911638<m_*<33.38592911639$. For $\tau\ge0.001$ the divided spectral tail is below $10^{-400}$, which is small enough for these digits. The same program checks the statement about the disc in Section~6.
+$33.38592911638<m_*<33.38592911639$. For $\tau\ge0.001$ the divided spectral tail is below $10^{-400}$, which is small enough for these digits. The same program checks the statement about the disk in Section~6.
 \end{proof}
 
 Frank, Helffer and Nicoleau \cite[Theorem~2]{FHN} find a transition of the same kind for the Coulomb Hamiltonian in the plane. There the semiclassical bound
@@ -1112,7 +1112,7 @@ We claim that
 \begin{equation}\label{tangents}
  I(y)\ge jS+C\log\frac{y_0}y,\qquad I(y_0)\le jS+0.84\,rC+jHy_0H^m/S .
 \end{equation}
-For the first bound let $a=H/A^2<0.04$. The function $s\mapsto\sqrt{(\ee^{2s}-a)_+}$ lies above its tangent at $s=0$. Indeed the function is zero up to $\frac12\log a$, concave from there to $\frac12\log(2a)$ and convex afterwards. The tangent is
+For the first bound let $a=H/A^2<0.04$. The function $s\mapsto\sqrt{(\ee^{2s}-a)_+}$ lies above its tangent at $s=0$. Indeed the function is zero up to $\frac12\log a$, concave from there to $\frac12\log(2a)$ and convex afterward. The tangent is
 negative for $s<a-1$, hence up to $\frac12\log a$, and on the concave part it suffices to compare at the two ends. Take $s=\log(U/A)$, whose mean is $r\log(y_0/y)$. For the second bound use the tangent at $A$ of the
 concave function $\sqrt{u^2-H}$, $u\ge\sqrt H$. This gives $\sqrt{(u^2-H)_+}\le(Au-H)/S+(H/S)\mathbf 1_{\{u<\sqrt H\}}$ for $u\ge0$. Here $\mathbb P(U<\sqrt H)\le y_0H^m$, and
 $\mathbb E\,U/A=\ee^{\gamma r}\Gamma(1+r)\le\exp(\pi^2r^2/12)<1+0.84r^2$.
@@ -1159,7 +1159,7 @@ on every open set of area $V$ at all times (Theorem~\ref{elevenfifths})? By Theo
 validity for unbounded powers would require a shifted form of
 P\'olya's inequality. What is the largest shift for the square itself?
 By Theorem~\ref{plane} it is at least $10\pi/(3V)$. It is less than $4.15\pi/V$, because at $t=(V/\pi)^2/20.5$ the first eigenvalue of
-the disc alone gives more than $I_2(t,4.15\pi/V)$. Is the disc extremal?
+the disk alone gives more than $I_2(t,4.15\pi/V)$. Is the disk extremal?
 
 On smooth domains the spectral square corresponds to the classical
 Navier plate \cite[pp.~5--6, (2.7)]{BPS}. The clamped
@@ -1206,12 +1206,12 @@ and the trace, which counts every mode equally?
 The supplementary program
 \texttt{check\_spectral\_powers.py} checks the cutoff and the two
 integral formulas in sample cases, and \texttt{check\_planar\_domains.py}
-tests Theorems~\ref{plane} and~\ref{elevenfifths} on discs, rectangles and their unions.
+tests Theorems~\ref{plane} and~\ref{elevenfifths} on disks, rectangles and their unions.
 
 \subsection*{Use of AI systems}
 Codex (OpenAI) developed this draft and its checks. Claude (Anthropic)
 reviewed successive versions, suggested the interval obstruction
-and the bound for the disc used in Section~4, found the hand proofs of Proposition~\ref{planetwo} and Theorems~\ref{plane}, \ref{interval} and~\ref{real}, and edited the text.
+and the bound for the disk used in Section~4, found the hand proofs of Proposition~\ref{planetwo} and Theorems~\ref{plane}, \ref{interval} and~\ref{real}, and edited the text.
 The companion drafts used Codex and Claude (Anthropic).
 \begin{thebibliography}{99}
 \bibitem{B} \emph{A volume shift in the Berezin inequality uniform in dimension}, companion paper.

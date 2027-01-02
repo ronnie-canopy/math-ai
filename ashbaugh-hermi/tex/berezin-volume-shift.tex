@@ -49,7 +49,7 @@ The equivalence is Legendre duality, by $\sum_{i\le k}\lambda_i=\sup_z(kz-R_1(z)
 \end{equation}
 is one of our main tools at low energy.
 
-A shorter proof gives a smaller constant.
+The proof of Theorem~\ref{all} uses a table of numerical bounds in dimensions up to 44. A shorter proof by hand gives a smaller constant.
 
 \begin{theorem}\label{shift}
 For every $d\ge1$ and $z>0$,
@@ -139,7 +139,7 @@ optimizers among convex sets converge to a ball for a range of orders, and they 
 the question for general open sets as open. For all open sets Goel proves such convergence for the orders $\sigma\ge1$ in \cite{G} and for $19/20\le\sigma<1$ in \cite[Theorem~7.1]{Gell}. Theorem~\ref{limit} concerns a different
 regime, in which the dimension tends to infinity. In a fixed dimension the ball is not an exact maximizer at low orders. Baur \cite{Ba} shows that the ball is not a critical shape for
 $\lambda_1+\dots+\lambda_n$ when $\lambda_n=\lambda_{n+1}$ on the ball, in every dimension, and
-that the disc is a saddle point for infinitely many other $n$. These results contradict the comparison
+that the disk is a saddle point for infinitely many other $n$. These results contradict the comparison
 for convex sets stated in \cite[Theorem~1.1]{Al}. By duality and the Aizenman--Lieb formula they
 give the failure of $R_\sigma$ for $\sigma\le1$. Goel \cite[Proposition~5.2]{Gell} proves in every dimension $d\ge2$ that some ellipsoids
 beat the ball for $1<\sigma\le2+\eta_d$, with an unspecified $\eta_d>0$, and for $d\ge3$ that this happens at almost every eigenvalue sum \cite[Theorem~1.1]{Gell}.
@@ -225,12 +225,12 @@ For $d\ge1$, $V=1$ and $z>0$,
 \end{equation}
 \end{corollary}
 \begin{proof}
-Among sets of volume one the ball centred at the origin has the least moment of inertia. Comparison with the unit cube gives $\frac{dR^2}{d+2}=\int_B|x|^2dx\le\frac d{12}$.
+Among sets of volume one the ball centered at the origin has the least moment of inertia. Comparison with the unit cube gives $\frac{dR^2}{d+2}=\int_B|x|^2dx\le\frac d{12}$.
 So $48R^2/(d+2)\le4$ in \eqref{dirres}.
 \end{proof}
 
 \subsection*{A larger boundary term}
-The comparison in part (b) is sharp at zero frequency. We use the surplus at other frequencies to control the transition of the Dirichlet function from zero at the boundary towards one in the interior.
+The comparison in part (b) is sharp at zero frequency. We use the surplus at other frequencies to control the transition of the Dirichlet function from zero at the boundary toward one in the interior.
 
 \begin{proposition}\label{boundarygain}
 Let $V=1$, $s=(d+2)/(12z)$ and let $h$ be the Cheeger constant
@@ -970,7 +970,7 @@ Set $b=a\nabla\log W$. Then $a\operatorname{div}b=1-|b|^2\ge0$. Completing a squ
 \end{align*}
 Testing the equation for $W$ with $W^{-1}-1$ gives $\int_G|b|^2=\int_G(1-W)$. Testing with $1-W$ gives $\int_G W=|G|L_G(a^2)$. This proves the comparison.
 
-By scaling, the proof of Proposition~\ref{boundarygain} bounds $VD(z)$ below by the integral on $\Omega$ for some such $v$. A convex open set of finite volume is bounded. For general $\Omega$ rearrange $v$ on $B$. The potential integral is unchanged and the gradient integral cannot increase, by Schwarz symmetrization applied to $\int_0^v\sqrt{A(t)}\,dt$. For the line estimate keep just the directional derivative. Almost every restriction lies in $H^1_0$ of the section by smooth approximation and Fubini. Apply the comparison on each interval and sum. On an interval of length $l$ centred at zero, $W(x)=\cosh(x/a)/\cosh(l/(2a))$. Its average decreases with $l$, proving the result.
+By scaling, the proof of Proposition~\ref{boundarygain} bounds $VD(z)$ below by the integral on $\Omega$ for some such $v$. A convex open set of finite volume is bounded. For general $\Omega$ rearrange $v$ on $B$. The potential integral is unchanged and the gradient integral cannot increase, by Schwarz symmetrization applied to $\int_0^v\sqrt{A(t)}\,dt$. For the line estimate keep just the directional derivative. Almost every restriction lies in $H^1_0$ of the section by smooth approximation and Fubini. Apply the comparison on each interval and sum. On an interval of length $l$ centered at zero, $W(x)=\cosh(x/a)/\cosh(l/(2a))$. Its average decreases with $l$, proving the result.
 \end{proof}
 
 \begin{corollary}\label{strip}
@@ -1209,10 +1209,10 @@ J. Spectr. Theory \textbf{1} (2011), 87--109.
 \bibitem{G} D. Goel,
 \href{https://hexagonmath.org/pdf/2612.07153v1}{Fixed-volume shapes
 minimizing the sum of the first $N$ Dirichlet eigenvalues converge to
-a ball as $N$ grows}, Hexagon 2612.07153, 24 December 2026, pp.~2--4.
+a ball as $N$ grows}, Hexagon 2612.07153, December 24, 2026, pp.~2--4.
 \bibitem{G2} D. Goel,
 \href{https://doi.org/10.5281/zenodo.25628498}{P\'olya's (1954) conjecture holds for sums of
-Dirichlet eigenvalues on every finite-volume open set}, Zenodo, version~1, 25 December 2026,
+Dirichlet eigenvalues on every finite-volume open set}, Zenodo, version~1, December 25, 2026,
 Theorems~1.1 and 1.4, Lemma~3.1.
 \bibitem{G3} D. Goel,
 \href{https://doi.org/10.5281/zenodo.25701028}{A positive fraction of every drum's modes obeys
@@ -1220,12 +1220,12 @@ P\'olya's (1954) conjecture, and so do all Riesz means from order $19/20$}, prep
 December 2026, Theorems~1.1 and 3.2, Lemma~3.1, (7.2).
 \bibitem{Gell} D. Goel,
 \href{https://doi.org/10.5281/zenodo.25708388}{Drums with the best tone averages become round, yet in 3D and higher
-ellipsoids beat the ball at almost every eigenvalue sum}, preprint, version~3, 28 December 2026. Theorem~1.1 and Proposition~5.2 are in
-\href{https://doi.org/10.5281/zenodo.25651652}{version~1}, 26 December 2026.
+ellipsoids beat the ball at almost every eigenvalue sum}, preprint, version~3, December 28, 2026. Theorem~1.1 and Proposition~5.2 are in
+\href{https://doi.org/10.5281/zenodo.25651652}{version~1}, December 26, 2026.
 \bibitem{Gi} D. Goel,
 \href{https://hexagonmath.org/pdf/2612.09361v1}{High-dimensional drums of any shape obey
 P\'olya's (1954) conjecture at every tone up to a superexponential rank},
-\href{https://doi.org/10.5281/zenodo.25688167}{preprint, version~3}, 27 December 2026.
+\href{https://doi.org/10.5281/zenodo.25688167}{preprint, version~3}, December 27, 2026.
 \bibitem{HH} E. M. Harrell II and L. Hermi,
 \href{https://arxiv.org/pdf/0712.4088}{On Riesz means of eigenvalues},
 arXiv:0712.4088, Theorem~2.3.

@@ -13,7 +13,7 @@
 \newcommand{\Arg}{\operatorname{Arg}}
 \newcommand{\tr}{\operatorname{tr}}
 \title[The frequency window of graphs without bridges]{The frequency window of metric graphs without bridges}
-\date{Draft of 1 January 2027, prepared for Lotfi Hermi}
+\date{Draft of January 1, 2027, prepared for Lotfi Hermi}
 \begin{document}
 \begin{abstract}
 On an interval of length $L$ the $k$th frequency is $(k-1)\pi/L$. Let $G$ be a compact metric graph with $\beta$ independent cycles and without leaves and bridges. We ask whether $\sqrt{\lambda_k}\,|G|/\pi$ always lies between $k-1$ and $k-1+\beta$. This is true for all $k$ if $G$ can be drawn in one stroke, and if $\beta\le4$. It is false for every $\beta\ge6$. For closed chains of $r$ double edges we find the sharp window, which is wider by $r\arccos(7/9)/\pi-1$ on each side if $r\ge5$. A window wider by $(\beta-1)/4$ holds for all these graphs. Changes of sign along the edges are allowed, and in part arbitrary phases, so the same windows contain the energy bands of periodic graphs. The last case with four cycles uses interval arithmetic.
@@ -48,7 +48,7 @@ Let $G$ have no leaves and no bridges. Then \eqref{window} holds if $\beta\le3$ 
 \end{theorem}
 
 \begin{theorem}\label{chains}
-Let $G$ be a closed chain of $r\ge2$ double edges, neighbours joined by single edges of any length, with any phases. So $\beta=r+1$. Put $\gamma=\arccos\frac79=0.2163\ldots\pi$. Then for all $k\ge1$
+Let $G$ be a closed chain of $r\ge2$ double edges, neighbors joined by single edges of any length, with any phases. So $\beta=r+1$. Put $\gamma=\arccos\frac79=0.2163\ldots\pi$. Then for all $k\ge1$
 \[
  k-1-\varepsilon_r\ \le\ \frac{\sqrt{\lambda_k}\,|G|}\pi\ \le\ k-1+\beta+\varepsilon_r,\qquad \varepsilon_r=\max\Bigl(0,\frac{r\gamma}\pi-1\Bigr).
 \]
@@ -138,7 +138,7 @@ If $a+b\le\pi$ then $\sigma(a,b)\le\frac{a+b}2$, since $\cot a+\cot b=\sin(a+b)/
 
 (3) Let $a,b,c$ form a star. Add the left sides of \eqref{pins} for the three pairs of outer vertices. By the bound for $\sigma$ the sum is at most $a+b+c+2t<2\pi+t<3\pi$. So one of them is less than $\pi$.
 
-(4) Let $a,b,c$ form a triangle. Put $a'=\pi-a$ and so on, with $c'\le b'\le a'$. Take \eqref{pins} for the centre of the star of the short edges and the common vertex of $a$ and $b$. The short edges contribute less than $t$, and $\sigma(a,b)=\pi-\sigma(a',b')$. So $\sigma(a',b')\ge t$ suffices. We have $a'+b'<\pi$ and $t<a'+b'+c'-\pi\le t_1$ with $t_1=b'-(\pi-a'-b')<b'<\pi/2$. Now
+(4) Let $a,b,c$ form a triangle. Put $a'=\pi-a$ and so on, with $c'\le b'\le a'$. Take \eqref{pins} for the center of the star of the short edges and the common vertex of $a$ and $b$. The short edges contribute less than $t$, and $\sigma(a,b)=\pi-\sigma(a',b')$. So $\sigma(a',b')\ge t$ suffices. We have $a'+b'<\pi$ and $t<a'+b'+c'-\pi\le t_1$ with $t_1=b'-(\pi-a'-b')<b'<\pi/2$. Now
 \[
  \cot t_1-\cot b'=\frac{\sin(a'+b')}{\sin t_1\sin b'}\ge\cot a' .
 \]
@@ -318,7 +318,7 @@ At the two vertices the off-diagonal terms of the two edges cancel, and the diag
 Let $Q'$ arise from $Q$ by an edge of length $c$ between its contacts, with any phase. If $\varphi_Q\le|Q|$, then $\varphi_{Q'}\le|Q'|$.
 \end{lemma}
 \begin{proof}
-Let $c<\pi$. By \eqref{edgeform} the edge adds $-\tau P+\tau^{-1}(1-P)$ to $M$ and no pinned mode. Here $\tau=\tan\frac c2$, and $P$ is the projection on a unit vector $w$. The second part is positive and lowers $\Theta$. Let $M'$ be the matrix after this step. The first part multiplies $\det(M'+i)$ by $1-\tau z$ with $z=\langle w,(M'+i)^{-1}w\rangle$. This $z$ is an average of points $1/(\lambda+i)$ with real $\lambda$, so $|z+\frac i2|\le\frac12$. So $1-\tau z$ lies in the disc of radius $\frac\tau2$ about $1+\frac{i\tau}2$. The disc touches the real axis at $1$, and its arguments are at most $2\arctan\frac\tau2\le c$. Hence $\Theta$ rises by at most $c$.
+Let $c<\pi$. By \eqref{edgeform} the edge adds $-\tau P+\tau^{-1}(1-P)$ to $M$ and no pinned mode. Here $\tau=\tan\frac c2$, and $P$ is the projection on a unit vector $w$. The second part is positive and lowers $\Theta$. Let $M'$ be the matrix after this step. The first part multiplies $\det(M'+i)$ by $1-\tau z$ with $z=\langle w,(M'+i)^{-1}w\rangle$. This $z$ is an average of points $1/(\lambda+i)$ with real $\lambda$, so $|z+\frac i2|\le\frac12$. So $1-\tau z$ lies in the disk of radius $\frac\tau2$ about $1+\frac{i\tau}2$. The disk touches the real axis at $1$, and its arguments are at most $2\arctan\frac\tau2\le c$. Hence $\Theta$ rises by at most $c$.
 \end{proof}
 
 \emph{Consequences for four cycles.} Case (a) is Theorem~\ref{chains} with $r=3$. In case (b) let $Q_1$ be one double edge, and let $Q_2$ be the other, with the single edges at its ends, beside the third parallel edge. By Lemmas~\ref{ringgain} and~\ref{parallel} both satisfy $\varphi\le|Q|$. For two pieces the right side in Lemma~\ref{close} is at most $\varphi_1+\varphi_2$. So $\pi(N-1)\le|G|$. In case (c) the piece beside the double edge is $K_4$ without an edge, and the same argument applies if $\varphi\le|Q|$ for this piece. This is the subject of the next section.

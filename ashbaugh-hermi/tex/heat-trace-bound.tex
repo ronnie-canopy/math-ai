@@ -32,7 +32,7 @@ the rate $4\pi\ee d/27$. We determine the exponential growth of the counting
 function of balls as the dimension grows, and the best rate in a fixed dimension
 up to $o(d^{-3/5})$ relative to $d$. The corrections involve the first zero of the
 Airy function and the area under a Brownian excursion, and they have an
-interpretation in terms of labelled trees.
+interpretation in terms of labeled trees.
 \end{abstract}
 \maketitle
 
@@ -83,8 +83,7 @@ For every $d\ge1$, every open $\Omega\subset\R^d$ of volume $0<V<\infty$ and eve
 
 The constant $4\pi\ee/27=1.2651\ldots$ is smaller than $\pi\ee/6=1.4232\ldots$. The proof uses only
 the semigroup law, the comparison with the free heat kernel and the sharp form of
-Young's inequality. Even the two-step estimate in Proposition~\ref{twostep}
-has rate greater than one in dimension one.
+Young's inequality.
 
 The last statement in Theorem~\ref{main} concerns a single constant for all dimensions. In a fixed dimension the
 best rate is larger. Theorem~\ref{rate} and Corollary~\ref{next} show that it is
@@ -118,7 +117,7 @@ Theorem~\ref{short}. Section~\ref{sec:sharp} proves sharpness and explains the e
 Section~\ref{sec:cycle} contains the second proof, on a cycle graph. Section~\ref{sec:transform} draws the
 consequences for transforms and relates the traces to quantum gases and to a Gaussian field.
 Section~\ref{sec:count} counts eigenvalues. Sections~\ref{sec:rate} and~\ref{sec:exc} treat the best rate in a fixed dimension.
-Section~\ref{sec:trees} connects the limit with labelled trees.
+Section~\ref{sec:trees} connects the limit with labeled trees.
 The companion papers \cite{forests,moving,memorypaper,lowdim} treat Gaussian inequalities on graphs, moving domains,
 the dependence on a weak field, and heat traces of balls in different dimensions. No proof here depends on them.
 
@@ -218,49 +217,14 @@ coefficient work at every time.
 
 \section{A short proof of the conjecture}\label{sec:short}
 In this section $V=1$, $A(t)=(4\pi t)^{d/2}Z_\Omega(t)$, $f=1_\Omega$ and
-$g_r(z)=(4\pi r)^{-d/2}\exp(-|z|^2/(4r))$ is the free heat kernel. We first give a two-step argument, which is the
-shortest and already yields \eqref{HHconj}. Three steps then give Theorem~\ref{short}.
+$g_r(z)=(4\pi r)^{-d/2}\exp(-|z|^2/(4r))$ is the free heat kernel. We write
+$C_p^2=p^{1/p}/(p')^{1/p'}$ with $p'=p/(p-1)$. The constant of the sharp form of Young's inequality \cite{BL} from
+$L^p*L^q$ to $L^r$ is $(C_pC_q/C_r)^d$, and $\|g_s\|_q=(4\pi s)^{-d/(2q')}q^{-d/(2q)}$.
 
-\begin{proposition}\label{twostep}
-For every $t>0$ one has $A(t)\le\ee^{-c_1dt}$ with
-\begin{equation}\label{shortrate}
- c_1=\frac{2\pi}{5\ee}\Bigl(2+\log\frac{7^7}{2^{10}3^35^2}\Bigr)
- =1.0055\ldots
-\end{equation}
-\end{proposition}
-\begin{proof}
-The trace is the squared Hilbert--Schmidt norm of the semigroup at
-time $t/2$, the Dirichlet kernel lies below the free one, and
-$g_{t/2}^2=(4\pi t)^{-d/2}g_{t/4}$. This gives
-\begin{equation}\label{mid}
- A(t)\le\int f\,(g_{t/4}*f)\,dx
- =1-\int_\Omega\int_{\R^d\setminus\Omega}g_{t/4}(x-y)\,dy\,dx .
-\end{equation}
-A Brownian bridge of duration $t$ that stays in $\Omega$ is in
-$\Omega$ at its midpoint, and the right side keeps only this event.
-For clarity, with $C_p^2=p^{1/p}/(p')^{1/p'}$ and $p'=p/(p-1)$,
-the convolution constant from $L^p*L^q$ to $L^r$ is
-$(C_p C_q/C_r)^d$ and
-$\|g_s\|_q=(4\pi s)^{-d/(2q')}q^{-d/(2q)}$.
-For $0<a<1$ let $1/p=(1+a)/2$ and $1/q=1-a$. H\"older's inequality and
-the sharp form of Young's inequality \cite{BL} give
-\[
- \frac2d\log A(t)\le
- a\log\frac{4a}{\pi t}-(1+a)\log(1+a)+(1-a)\log(1-a).
-\]
-Let $T=\ee/(4\pi)$ and choose $a=2t/(5T)$ for $0<t\le T$. The first
-logarithm is then constant, and the right side is a convex function of
-$a$ which vanishes at $a=0$. Indeed the second derivative is $2a/(1-a^2)$. It therefore lies below its chord on
-$[0,2/5]$, which gives $A(t)\le\ee^{-c_1dt}$ for $t\le T$.
-For the strict comparison with one, $2^{10}3^35^2/7^7<21/25$
-and $-\log(1-x)\ge x+x^2/2$ at $x=4/25$ suffice
-with $\pi>3.14$ and $\ee<2.72$. For $t=rT$ with $r\ge1$ use
-$Z_\Omega(t)\le Z_\Omega(T)^r$, which holds for any positive summable
-weights. Since $4\pi T=\ee$ this gives
-$A(t)\le\ee^{-c_1dt}\,(r\ee^{1-r})^{d/2}\le\ee^{-c_1dt}$.
-\end{proof}
-
-The last step shows that a bound $A(t)\le\ee^{-cdt}$ for all $t\le T=\ee/(4\pi)$ implies the same bound for all $t>0$.
+It suffices to consider times up to $T=\ee/(4\pi)$. Indeed if $A(t)\le\ee^{-cdt}$ for all $t\le T$, the same
+bound holds for all $t>0$. For $t=rT$ with $r\ge1$ use $Z_\Omega(t)\le Z_\Omega(T)^r$, which holds for any positive
+summable weights. Since $4\pi T=\ee$ this gives
+$A(t)\le\ee^{-cdt}\,(r\ee^{1-r})^{d/2}\le\ee^{-cdt}$.
 
 \begin{proof}[Proof of Theorem~\ref{short}]
 Split the trace into three equal
@@ -281,13 +245,23 @@ $1/q=1-a/3$. Sharp Young from $L^p*L^q$ to $L^3$ now yields
 Choose $a=8\pi\ee t/27$ for $t\le T$, so $a\le2\ee^2/27<1$.
 The right side plus $a$ vanishes at zero and has derivative
 $-\log((1+a)(1-a/2))\le0$. Thus $A(t)\le\exp(-4\pi\ee dt/27)$,
-and the preceding remark extends this to all times.
+and this extends to all times as shown above.
 \end{proof}
 
 Section~\ref{sec:cycle} divides the time into many steps and reaches $\pi\ee/6$.
 
 \subsection*{Comparison with Riesz means}
-We compare \eqref{mid} with two bounds of Goel. Let $V=1$ and let $R_d$ be the radius of the ball of unit volume. For $d\ge2$, averaging the explicit bound in
+With two steps in place of three there is a direct geometric reading. The trace is the squared Hilbert--Schmidt norm of the semigroup at
+time $t/2$, the Dirichlet kernel lies below the free one, and
+$g_{t/2}^2=(4\pi t)^{-d/2}g_{t/4}$. This gives
+\begin{equation}\label{mid}
+ A(t)\le\int f\,(g_{t/4}*f)\,dx
+ =1-\int_\Omega\int_{\R^d\setminus\Omega}g_{t/4}(x-y)\,dy\,dx .
+\end{equation}
+A Brownian bridge of duration $t$ that stays in $\Omega$ is in
+$\Omega$ at its midpoint, and the right side keeps only this event.
+
+We compare \eqref{mid} with two bounds of Goel. Let $R_d$ be the radius of the ball of unit volume. For $d\ge2$, averaging the explicit bound in
 \cite[(1.3)]{Goel} against $z^{1+d/2}\ee^{-tz}\,dz$ and using Jensen's inequality gives
 \[
  A(t)\le1-d\left((d+1)^2+\frac{24(d+4)R_d^2}{(d+2)t}\right)^{-1/2}.
@@ -939,7 +913,7 @@ Put $l=(2A)^{1/3}$ and $x=l(1-r)$. After subtracting $A$ and
 dividing by $l^2$, the new potential lies between $x$ and
 $x+C x^2/l$ on $0\le x\le l/2$, by Taylor's theorem. Multiply the
 first $j$ normalized Airy eigenfunctions by a smooth cutoff equal
-to one up to $l/4$, vanishing from $l/2$ onwards, with derivative
+to one up to $l/4$, vanishing from $l/2$ onward, with derivative
 $O(1/l)$. These functions and their first derivatives before cutoff
 decay exponentially by the Airy asymptotics \cite[\S 9.7(ii)]{DLMF}.
 Thus on their span the cutoff changes the norm and Airy form matrices
@@ -1226,12 +1200,12 @@ $z=\lambda_k(\Omega)$. Since $n\ge d/2$ and $mn/d\le m$,
 this proves both assertions.
 \end{proof}
 
-\section{Labelled trees and the boundary correction}\label{sec:trees}
+\section{Labeled trees and the boundary correction}\label{sec:trees}
 The excursion area in Theorem~\ref{exc} also governs the enumeration of connected graphs. This gives a
 combinatorial formula for the limiting heat trace.
 
 \subsection*{Connected graphs of given excess}
-Let $C(n,n-1+k)$ count connected simple labelled graphs on
+Let $C(n,n-1+k)$ count connected simple labeled graphs on
 $n$ vertices with $k$ edges in excess of a tree. For fixed $k\ge0$,
 Wright's asymptotics and Spencer's moment identity, as recorded by
 Janson \cite[eqs.~(35)--(36)]{J}, give
@@ -1255,7 +1229,7 @@ Thus the graph constants determine successive terms of the normalized
 heat trace in this regime through the common excursion law.
 
 \subsection*{Trees and the Tutte polynomial}
-Choose a uniform labelled tree on $n$ vertices with root 1 and visit it
+Choose a uniform labeled tree on $n$ vertices with root 1 and visit it
 in breadth-first order, appending new children in increasing label
 order. Let $Q_i$ count the vertices waiting just before visit $i$,
 including the one about to be processed, and put
@@ -1361,14 +1335,14 @@ residue. Lidskii's trace theorem now gives the sum for $n\ge2$.
 
 The series $E_q$ has order zero by its coefficients. Its Hadamard
 product gives $[z^n]\log E_q=(-1)^{n-1}\sum_k r_k^{-n}/n$.
-On the other hand $q^{\binom j2}$ sums all labelled graphs on $j$
+On the other hand $q^{\binom j2}$ sums all labeled graphs on $j$
 vertices with weight $q-1$ per edge. Decomposition into connected
 components gives $[z^n]\log E_q=(q-1)^{n-1}T_{K_n}(1,q)/n!$,
 as required.
 \end{proof}
 
 There is also a relation with directed graphs. Put $v=q^{-1}-1$ and let $D_n(v)$ sum $v^{\#\text{arcs}}$ over all
-labelled directed acyclic graphs on $n$ vertices, with $D_0=1$.
+labeled directed acyclic graphs on $n$ vertices, with $D_0=1$.
 Their generating function is the reciprocal of the same determinant
 \cite[Lemma~3.5 and Section~4]{Dovgal}.
 \[
@@ -1417,8 +1391,8 @@ arXiv:2207.05153 (2022).
 \bibitem{GW} L. Geisinger and T. Weidl, \href{https://doi.org/10.1112/jlms/jdq033}{Universal bounds for traces of the Dirichlet Laplace operator}, J. Lond. Math. Soc. (2) \textbf{82} (2010), 395--419.
 \bibitem{Goel} D. Goel, \href{https://zenodo.org/records/25628498}{P\'olya's (1954) conjecture
 holds for sums of Dirichlet eigenvalues on every finite-volume open set}, preprint, version~1,
-25 December 2026, Theorem~1.1, (1.3). \href{https://zenodo.org/records/25678838}{Version~3} of
-27 December 2026 states and proves this theorem in the same words.
+December 25, 2026, Theorem~1.1, (1.3). \href{https://zenodo.org/records/25678838}{Version~3} of
+December 27, 2026 states and proves this theorem in the same words.
 \bibitem{Goel2} D. Goel,
 \href{https://doi.org/10.5281/zenodo.25701028}{A positive fraction of every drum's modes obeys
 P\'olya's (1954) conjecture, and so do all Riesz means from order $19/20$}, preprint, version~3,
@@ -1426,7 +1400,7 @@ December 2026, Corollary~3.3.
 \bibitem{Goelhigh} D. Goel,
 \href{https://hexagonmath.org/pdf/2612.09361v1}{High-dimensional drums of any shape obey
 P\'olya's (1954) conjecture at every tone up to a superexponential rank},
-\href{https://doi.org/10.5281/zenodo.25688167}{preprint, version~3}, 27 December 2026.
+\href{https://doi.org/10.5281/zenodo.25688167}{preprint, version~3}, December 27, 2026.
 \bibitem{GN} A. Goodall and J. Ne\v{s}et\v{r}il,
 \href{https://iuuk.mff.cuni.cz/~andrew/Tutte.pdf}{Graph invariants,
 homomorphisms, and the Tutte polynomial}, lecture notes.

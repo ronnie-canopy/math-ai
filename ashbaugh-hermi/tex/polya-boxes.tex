@@ -93,7 +93,7 @@ $1+3/(r\beta)$. For $250\le k\le d+1$ this shape always wins.
  \beta=\frac{B_d(k^2/C_n)^{1/d}-3/d}{1-D_n/d}.
 \]
 Its shape has the indicated weights and all others one. It wins exactly
-from the dimension in the last column onwards.
+from the dimension in the last column onward.
 \[
 \begin{array}{c|cc|c|r}
  n&C_n&D_n&\text{exceptional weights}&\text{first dimension}\\\hline
@@ -134,7 +134,7 @@ $\lambda_3<15.063400607$ by the same argument with interval bounds
 connected planar sets must be smaller than $0.303762273$.
 \end{remark}
 
-\subsection*{Related work} Antunes and Freitas \cite{AF} and Gittins and Larson \cite{GL} study boxes of given volume that minimise $\lambda_k$ and show that they converge to the cube. Lemma 2.1 of \cite{GL} is an upper bound for
+\subsection*{Related work} Antunes and Freitas \cite{AF} and Gittins and Larson \cite{GL} study boxes of given volume that minimize $\lambda_k$ and show that they converge to the cube. Lemma 2.1 of \cite{GL} is an upper bound for
 the counting function with three terms and unspecified constants. We use the same slicing, which goes back to Laptev \cite{La}. For long side $a$, the bound $V\lambda_k-4\pi k\ge C a\sqrt{\lambda_k}$ follows with $C=2-\sqrt3$ from \cite[Prop.~10]{LL} and with $C=2/3$ from \cite[Thm.~1.10]{JL}.
 Fathi \cite[Cor.~2.2]{Fa} gives $C=4c_*\simeq1.524031$ by counting along $a$ and bounding each floor by its argument. This is sharp for each $k$. Indeed in \eqref{count} below take $t=k/\sqrt{y_*-1}$ where $1<y_*<2$ solves $y_*^2(y_*-1)=16/\pi^2$. Then $y=\sqrt{y_*}<2$, the single row contains exactly $k$ points and $\delta(y)=c_*$. Blanchi \cite{Bl} obtains the same constant asymptotically for stretched domains. Converting via $a\ge D/\sqrt2$ or $a\ge L/4$ loses sharpness. For planar convex domains
 Wu and Peng \cite[Theorem~1]{PW} announce $V\lambda_k-4\pi k\ge4\pi c\,L\sqrt{\lambda_k}$ with an absolute constant $c>0$, and Liu \cite{Li} states the corresponding inequality with the diameter. Theorem~\ref{diam} gives the best constants for rectangles. For the product of a domain that satisfies P\'olya's conjecture with a bounded open subset of the line, \cite[Thm.~2.3]{JL} gives an explicit lower order term in the bound for the counting function, and \cite[Thm.~1.9]{GMWZ} gives another for cylinders. These terms involve the length of the factor on the line and not $\lambda_1$.
@@ -142,7 +142,7 @@ Wu and Peng \cite[Theorem~1]{PW} announce $V\lambda_k-4\pi k\ge4\pi c\,L\sqrt{\l
 \subsection*{Organization} Section~\ref{row} bounds the sums over rows, Section~\ref{sec:rect} proves Theorems~\ref{rect} and~\ref{diam},
 and Section~\ref{sec:all} proves Proposition~\ref{all}. Theorem~\ref{box} is proved in Sections~\ref{sec:box} and~\ref{sec:cube}.
 Section~\ref{sec:next} proves Theorem~\ref{next}. Section~\ref{sec:uniform}
-optimises over the index and the box together as the dimension grows.
+optimizes over the index and the box together as the dimension grows.
 In \cite[Theorem~1.1]{GL} the dimension is fixed and the objective
 is $\lambda_k$ at fixed volume as $k\to\infty$.
 Section~\ref{sec:ver} describes the programs.
@@ -196,16 +196,16 @@ $i^2+t^2j^2\le r^2$ is at least $k$, and the row $j$ contains at most $\sqrt{r^2
 \end{equation}
 
 \begin{proof}[Proof of Theorem~\ref{rect}]
-We have to minimise $q=(r^2-4kt/\pi)/(1+t^2)$.
+We have to minimize $q=(r^2-4kt/\pi)/(1+t^2)$.
 
 \emph{One row.} Suppose that only the row $j=1$ is occupied up to $r$. Then $r^2=k^2+t^2$, and
 \[
  k^2+t^2-\frac{4kt}\pi-c_k(1+t^2)=(1-c_k)\Bigl(t-\frac{2k}{\pi(1-c_k)}\Bigr)^2,
 \]
-because $c_k$ is the smaller root of $(k^2-c)(1-c)=4k^2/\pi^2$. This proves $q\ge c_k$ and the statement about equality. At the minimising $t$ we have $t\ge k$, since $1-c_k\le\frac2\pi$. So
+because $c_k$ is the smaller root of $(k^2-c)(1-c)=4k^2/\pi^2$. This proves $q\ge c_k$ and the statement about equality. At the minimizing $t$ we have $t\ge k$, since $1-c_k\le\frac2\pi$. So
 $k^2+t^2<1+4t^2$, the second row is empty and the value is attained. Writing the equation as $(1-c_k)(1-c_k/k^2)=4/\pi^2$ shows that $c_k$ increases strictly to $c_\infty$.
 
-\emph{Several rows.} Let the second row be occupied, so that $y\ge2$. We show that $q>c_k$. For $k=2$ a tie between rows is possible only at $t=1$, away from the minimising ratio.
+\emph{Several rows.} Let the second row be occupied, so that $y\ge2$. We show that $q>c_k$. For $k=2$ a tie between rows is possible only at $t=1$, away from the minimizing ratio.
 
 If $y\ge3$, then \eqref{count} and Lemma~\ref{delta} give $q\ge\frac2\pi y\,\delta(y)\ge\frac5{2\pi}>c_\infty$, since $t^2/(1+t^2)\ge\frac12$.
 
@@ -445,7 +445,7 @@ Put $c=2/(\pi\ee)$. Stirling gives
  (d-1)\log(G_d/c)=\log(2d/\ee)+\epsilon_d,\qquad
  0<\epsilon_d<1/(3d).
 \]
-Hence $G_d>c$ and $G_d$ decreases from $d=212$ onwards. Indeed the
+Hence $G_d>c$ and $G_d$ decreases from $d=212$ onward. Indeed the
 right side increases by less than $4/(3d)$ in passing to $d+1$, while
 $\log(G_d/c)>4/(3d)$. Also $B_d<1/4$ there by the same bounds.
 
@@ -655,7 +655,7 @@ The relevant one-dimensional quantities are
  g(x)=-\log\big(2\sqrt{x/\pi}\,Z(x)\big),\qquad
  c=\min_{x>0}g(x)/x .
 \]
-Let $u$ be the unique minimiser, and define
+Let $u$ be the unique minimizer, and define
 \[
  \mu=-(\log Z)'(u)=c+1/(2u),\qquad v=u^2(\log Z)''(u),\qquad
  K=\frac{u}{(1-\ee^{-u})\sqrt{2v}},\qquad L=\frac{\log K}{u}.
@@ -668,8 +668,8 @@ For every $d$ we have $\mathcal C_d<c$. As $d\to\infty$,
  \qquad c\simeq0.76494446,\quad L\simeq0.869040 .
 \]
 For all sufficiently large $d$ the infimum is attained and every
-minimising box is a cube. With the weights of the cube set equal to one,
-every minimising index is the last index of an eigenvalue $M$ satisfying
+minimizing box is a cube. With the weights of the cube set equal to one,
+every minimizing index is the last index of an eigenvalue $M$ satisfying
 \[
  M=d\mu+O(1),\qquad
  d^{-1}\log k\longrightarrow u\mu+\log Z(u)\simeq0.0142823 .
@@ -679,7 +679,7 @@ every minimising index is the last index of an eigenvalue $M$ satisfying
 The first term comes from the heat trace. The correction depends on
 the mass of a single eigenvalue. We first recover that mass for the
 cube, then bound the corresponding concentration for arbitrary boxes.
-A separate comparison of neighbouring levels rules out even arbitrarily
+A separate comparison of neighboring levels rules out even arbitrarily
 small deformations of the cube. This proof uses no finite dimension sweep.
 
 The constant $L$ becomes visible only in very high dimension. Under
@@ -691,9 +691,9 @@ of one in the calculation below replaces $L$ by
 \[
  \frac1u\log\frac{3u}{(1-\ee^{-3u})\sqrt{2v}}\simeq1.334817 .
 \]
-Proposition~\ref{finitecube} below determines the minimising cube
+Proposition~\ref{finitecube} below determines the minimizing cube
 level in eight dimensions up to $10^8$. At $d=10^7$ it still lies
-more than four units below the asymptotic centre in \eqref{rounding}.
+more than four units below the asymptotic center in \eqref{rounding}.
 The finite calculation concerns the cube alone.
 
 There is a distinction between a single heat trace and all spectral
@@ -735,7 +735,7 @@ terms is below $0.001$. Hence $x^2g''(x)=1/2-\operatorname{Var}Y_x>0$
 on this range. The same series gives $1.52<g(2)<1.54$ and
 $2g'(2)<1.52$ by retaining $n=1,2$ and bounding the tails geometrically.
 Thus $xg'(x)-g(x)$ increases on $[1,\infty)$ from a negative value
-to infinity, and its zero $u>2$ is the unique minimiser of $g(x)/x$.
+to infinity, and its zero $u>2$ is the unique minimizer of $g(x)/x$.
 In particular $K>2$ and
 \[
  D(x)=g(x)-cx
@@ -777,7 +777,7 @@ $M=d\mu+o(\sqrt d)$,
 \end{equation}
 Indeed, in Fourier inversion on $[-\pi,\pi]$ the characteristic
 function of $n^2$ has modulus less than one off zero since the
-differences $3,8$ are coprime. At zero the centred function is
+differences $3,8$ are coprime. At zero the centered function is
 $1-vt^2/(2u^2)+O(|t|^3)$. Rescaling by $\sqrt d$ and using a Gaussian
 majorant gives the first equivalent and a uniform $O(d^{-1/2})$
 bound at every integer. The latter bound persists for independent
@@ -795,7 +795,7 @@ occupied for large $d$. With $a=u(M-d\mu)$,
 \]
 Hence $Q(\mathbf1,k)=c-L/d+o(d^{-1})$.
 
-\subsection*{Localisation}
+\subsection*{Localization}
 Consider any sequence with $d\to\infty$ and
 $Q(e,k)\le c-L/d+o(d^{-1})$. By \eqref{shiftQ},
 \begin{equation}\label{Rlower}
@@ -805,8 +805,8 @@ Here the logarithm is expanded using $X=O(d)$, even if $X/d\to0$.
 Thus $\sum D(x_i)\le\log A_d=O(\log d)$ by \eqref{tilt}. Passing to
 subsequences, a fraction $\theta$ of the coordinates tends to $u$ and
 a fraction $1-\theta$ tends to zero. More precisely, one can choose
-shrinking neighbourhoods of these two points containing all but $o(d)$
-coordinates, by first using fixed neighbourhoods and then a diagonal
+shrinking neighborhoods of these two points containing all but $o(d)$
+coordinates, by first using fixed neighborhoods and then a diagonal
 choice. Since $D$ grows linearly at infinity, $X/d\to\theta u$.
 
 \smallskip
@@ -821,7 +821,7 @@ In $N_x(T)$ replace summation in each of the first $m$ coordinates
 by integration on $[0,\infty)$, an upper bound by monotonicity.
 In \eqref{tilt} each replacement changes $Y_{x_i}$ to a gamma variable
 $G$ of shape $1/2$ and rate one, and $\ee^{-D(x_i)}$ to $\ee^{cx_i}$,
-since the normalising integral is $\sqrt\pi/(2\sqrt{x_i})$.
+since the normalizing integral is $\sqrt\pi/(2\sqrt{x_i})$.
 Pairing with the next $m$ coordinates gives $c\sum_{i\le m}x_i\le B/2$.
 Averaging $f$ over these gamma variables gives the kernel
 \[
@@ -868,14 +868,14 @@ If $\theta<1$ it is translation invariant.
 Here are the Fourier details, with $\widehat F(t)=\int\ee^{-its}F(s)\,ds$.
 Write $\phi_x(t)=\mathbb E\ee^{itY_x}$. On each fixed compact frequency
 interval the product of the moduli is exponentially small outside
-fixed small neighbourhoods of $t_j=2\pi j/u$, $j\in\mathbb Z$.
+fixed small neighborhoods of $t_j=2\pi j/u$, $j\in\mathbb Z$.
 Indeed $|\phi_u|=1$ only at these points, and $\theta d+o(d)$
 parameters tend uniformly to $u$. Near $t_j$ each such factor satisfies
 \[
  |\phi_{x_i}(t)|\le\exp\{-b_0(t-2\pi j/x_i)^2\}
 \]
 for some $b_0>0$, by periodicity and the positive limiting variance.
-Summing the squares gives a Gaussian bound centred at the average
+Summing the squares gives a Gaussian bound centered at the average
 of $2\pi j/x_i$ over this group, of width $O(d^{-1/2})$.
 Thus $\sqrt d\prod_i|\phi_{x_i}(t)|\,dt$ has bounded mass on
 compacts, concentrated in the limit on the $t_j$. When $\theta<1$
@@ -886,12 +886,12 @@ than one off zero. At zero, for every small $\eta>0$,
  \prod_i|\phi_{x_i}(t)|\le
  \exp\{-(\sigma^2-\eta)dt^2/2\}
 \]
-in a sufficiently small fixed neighbourhood for all large $d$.
+in a sufficiently small fixed neighborhood for all large $d$.
 This follows by Taylor expansion with bounded third moments in the
 two groups, discarding the other factors.
 
 These estimates give a uniform bound on $\nu_d([s,s+1])$ for all $s$.
-Indeed majorise the interval indicator by a translate of a nonnegative
+Indeed majorize the interval indicator by a translate of a nonnegative
 Schwartz function with compact Fourier support (square a real such
 function nonzero at zero and rescale), and apply Fourier inversion.
 Hence vague subsequential limits exist and convergence extends to
@@ -903,7 +903,7 @@ Cutting off the Fourier transform of an arbitrary Schwartz test
 extends these identities and proves the asserted invariance.
 
 Choose a nonnegative Schwartz test of integral one with Fourier support
-in a sufficiently small neighbourhood of zero. Its $u$-periodisation
+in a sufficiently small neighborhood of zero. Its $u$-periodization
 is the constant $1/u$ by Fourier series, so its integral against $\nu$
 is $\nu([0,u))/u$. Inversion, the bound one on its transform and the
 Gaussian estimate at zero bound this integral by
@@ -958,7 +958,7 @@ the resulting weights as $1+\delta_i$. Then
 \]
 Suppose a sequence of noncubes has $Q$ at most that of every cube
 index in the same dimension. The cube trial ensures the preceding
-localisation applies. Write $y=M+h$ for an integer $M$ and
+localization applies. Write $y=M+h$ for an integer $M$ and
 $|h|\le1/2$. For the cube law at $u$ set $W=\sum\delta_i n_i^2$,
 so the perturbed energy is $m+W$.
 
@@ -968,7 +968,7 @@ For some fixed $a>0$ and all integers $l$ and $z\ge0$,
 \end{equation}
 Indeed multiplication by $\ee^{\pm a W/\tau}$ changes the parameters
 to $u\mp a\delta_i/\tau$ in a fixed compact interval about $u$.
-The normalising factor is bounded by Taylor expansion of $\log Z$,
+The normalizing factor is bounded by Taylor expansion of $\log Z$,
 since the linear terms cancel and $\sum\delta_i^2/\tau^2=1$.
 Now use the uniform bound from \eqref{shell} and exponential Markov.
 
@@ -1052,7 +1052,7 @@ With $B(z)=F(z)-1/6-(uz+\log K)^2$, Fourier inversion gives
  \sqrt{2\pi d}\,s\,\mathbb P(m+J=M)
  =1+B(z)/d+O\big((1+z^4)/d^2\big).
 \]
-For detail, set $t=w/\sqrt d$ in the inversion integral. The centred
+For detail, set $t=w/\sqrt d$ in the inversion integral. The centered
 characteristic function of $m$ is the exponential of
 \[
  -s^2w^2/2+\frac{\kappa_3(iw)^3}{6\sqrt d}
@@ -1068,7 +1068,7 @@ fixed polynomial in $|w|$ times $d^{-2}$ and by
 $|w|^4\mathbb E(J-z)^4/(24d^2)$. The Gaussian and the gap away from
 zero used in \eqref{shell} control the omitted region. Odd terms
 integrate to zero. The even Gaussian moments of orders two, four and
-six are $s^{-2},3s^{-4},15s^{-6}$ after normalisation, giving $B(z)$.
+six are $s^{-2},3s^{-4},15s^{-6}$ after normalization, giving $B(z)$.
 
 Consequently, using $\log A_d=\tfrac12\log(\pi d)+1/(6d)+O(d^{-3})$,
 \[
@@ -1116,7 +1116,7 @@ For $0.01\le x\le1$ put $t=\sqrt x$. Poisson summation gives
 $D(x)\ge-\log(1-0.56t)-0.765t^2>0.04$ by differentiation.
 
 For $0<x<0.01$ replace the first $m=d/2$ sums by integrals as in
-the localisation argument. With $G$ of shape $1/2$ and rate one,
+the localization argument. With $G$ of shape $1/2$ and rate one,
 \[
  |\mathbb E F(Y_x)-\mathbb E F(G)|\le 2\sqrt{x}\operatorname{Lip}(F).
 \]
@@ -1160,7 +1160,7 @@ with the running positive maximum are strict.
 
 \section{The programs}\label{sec:ver}
 The rectangle bounds have an independent tangent check in \texttt{check\_rectangle\_shift.py}. The higher-dimensional induction uses \texttt{certify\_box\_index.py}. They use the Python standard library and exact integers and fractions, with outward rounding of square roots. All comparisons are exact. The second program also confirms \eqref{cube} for $213\le d<700$, which the proof above does not use.
-The optional program \texttt{audit\_box\_switches.py} checks the numerical bounds on the allocations and endpoints in Section~\ref{sec:next} using fractions. The classification of configurations is proved in the text. As a separate check, a floating-point search over aspect ratios reproduces $c_k$ and its extremal rectangle for all $k\le400$, and minimisation over random boxes in dimensions $2$ to $8$ with $k\le200$ found no violation of \eqref{boxineq}.
+The optional program \texttt{audit\_box\_switches.py} checks the numerical bounds on the allocations and endpoints in Section~\ref{sec:next} using fractions. The classification of configurations is proved in the text. As a separate check, a floating-point search over aspect ratios reproduces $c_k$ and its extremal rectangle for all $k\le400$, and minimization over random boxes in dimensions $2$ to $8$ with $k\le200$ found no violation of \eqref{boxineq}.
 
 For Proposition~\ref{finitecube} run \texttt{audit\_box\_switches.py}
 with \texttt{--certify-cube}. It uses 192-bit Arb intervals,
@@ -1186,7 +1186,7 @@ The arguments, the text and the programs were developed with the AI systems Code
 \bibitem{GL} K. Gittins and S. Larson, \href{https://arxiv.org/abs/1703.10249}{Asymptotic behaviour of cuboids optimising Laplacian eigenvalues}, Integral Equations Operator Theory \textbf{89} (2017), 607--629.
 \bibitem{La} A. Laptev, Dirichlet and Neumann eigenvalue problems on domains in Euclidean spaces, J. Funct. Anal. \textbf{151} (1997), 531--545.
 \bibitem{Li} M. Liu, \href{https://hexagonmath.org/pdf/2612.06638v1}{A diameter remainder in P\'olya's inequality for convex planar domains}, Hexagon 2612.06638v1, December 2026.
-\bibitem{PW} P. Wu and Q. Peng, \href{https://doi.org/10.5281/zenodo.25321093}{A uniform perimeter deficit for the Dirichlet counting function on planar convex domains}, Zenodo, version~1.1.0, 17 December 2026.
+\bibitem{PW} P. Wu and Q. Peng, \href{https://doi.org/10.5281/zenodo.25321093}{A uniform perimeter deficit for the Dirichlet counting function on planar convex domains}, Zenodo, version~1.1.0, December 17, 2026.
 \bibitem{P} G. P\'olya, On the eigenvalues of vibrating membranes, Proc. London Math. Soc. \textbf{11} (1961), 419--433.
 \end{thebibliography}
 \end{document}

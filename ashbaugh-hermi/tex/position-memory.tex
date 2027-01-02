@@ -19,7 +19,7 @@
 \keywords{Ashbaugh--Benguria inequality, Neumann eigenvalues, isoperimetric inequality, position autocovariance, restricted diffusion, heat kernel, polarizability}
 \begin{document}
 \begin{abstract}
-We compare the response of a confined particle to a weak uniform field, and the time for which it remembers its starting position, among domains in $\R^d$. For Dirichlet conditions at fixed first eigenvalue the ball minimizes the second-order response and all its resolvent shifts, also when a nonnegative potential is present. The inequality contains the sharp Ashbaugh--Benguria bound for the ratio of the first two eigenvalues. For Neumann conditions at fixed volume the analogous inequality contains the Szeg\H o--Weinberger bound. We then compare the autocovariance of the position at each time. For both boundary conditions it is larger for every rectangular box than for the ball, and the ratio increases strictly in time. For noncircular reflecting domains of the same area sufficiently close to the disc in $H^{12}$ the ratio also increases strictly at all times. The proof treats all Fourier modes by heat kernel comparison and variational bounds.
+We compare the response of a confined particle to a weak uniform field, and the time for which it remembers its starting position, among domains in $\R^d$. For Dirichlet conditions at fixed first eigenvalue the ball minimizes the second-order response and all its resolvent shifts, also when a nonnegative potential is present. The inequality contains the sharp Ashbaugh--Benguria bound for the ratio of the first two eigenvalues. For Neumann conditions at fixed volume the analogous inequality contains the Szeg\H o--Weinberger bound. We then compare the autocovariance of the position at each time. For both boundary conditions it is larger for every rectangular box than for the ball, and the ratio increases strictly in time. For noncircular reflecting domains of the same area sufficiently close to the disk in $H^{12}$ the ratio also increases strictly at all times. The proof treats all Fourier modes by heat kernel comparison and variational bounds.
 For a small sinusoidal translation the comparison with the ball reverses at some frequency. For smooth convex nonballs and boxes the reversal persists at all sufficiently high frequencies.
 \end{abstract}
 \maketitle
@@ -47,7 +47,7 @@ If equality holds for one $s$, then $U$ is a ball up to a set of zero capacity.
 Corollary~\ref{potential} extends this to nonnegative potentials in $U$, with the same ball.
 Subsection~\ref{frequency} applies the comparison to the cost of moving
 the domain, averaged over directions. At fixed first eigenvalue the
-ball maximises this cost at low frequencies for each comparison pair.
+ball maximizes this cost at low frequencies for each comparison pair.
 The area under the response curve is independent of shape, which
 forces the opposite order on some interval.
 
@@ -77,7 +77,7 @@ Let $U$ be a rectangular box in $\R^d$, $d\ge2$, and let $B$ be the ball of the 
 and $c_U/c_B$ is strictly increasing in $t$.
 \end{theorem}
 
-For the reflecting disc we study small deformations. Let $c=c_B$ on the unit disc and deform it by $z\mapsto z+\eta z^k$ with an integer $k\ge3$,
+For the reflecting disk we study small deformations. Let $c=c_B$ on the unit disk and deform it by $z\mapsto z+\eta z^k$ with an integer $k\ge3$,
 rescaled to area $\pi$. Write $c_\eta(t)/c(t)=1+\eta^2 h_k(t)+O(\eta^3)$.
 
 \begin{theorem}\label{thmripple}
@@ -91,7 +91,7 @@ and the limit is strictly increasing in $t$.
 
 \begin{theorem}\label{thmsign}
 For every integer $k\ge3$ and every $t>0$ we have $h_k'(t)>0$.
-More generally, let $U_\eta$ be a smooth family of planar domains of area $\pi$ with $U_0$ the unit disc, whose
+More generally, let $U_\eta$ be a smooth family of planar domains of area $\pi$ with $U_0$ the unit disk, whose
 first normal velocity does not come from a translation. Then at every $t>0$ the coefficient of $\eta^2$ in
 $\partial_t(c_{U_\eta}(t)/c(t))$ is strictly positive.
 \end{theorem}
@@ -100,7 +100,7 @@ The sign persists for actual deformations, with one neighborhood for all times.
 \begin{theorem}\label{localdisc}
 Suppose a reflecting domain of area $\pi$ has boundary
 $r=1+u(\theta)$ about some center, with $\|u\|_{H^{12}(\mathbb S^1)}$
-sufficiently small. Unless it is a disc,
+sufficiently small. Unless it is a disk,
 $c_U(t)>c(t)$ and $(c_U/c)'(t)>0$ for every $t\ge0$,
 using the right derivative at zero.
 \end{theorem}
@@ -400,7 +400,7 @@ is constant. Uniform approximation of the support function gives the
 same formula in general. One can average over small rotations and
 add a small ball. An error $\epsilon$ in support changes the interpolated
 bodies at distance $t$ from the ball by inclusions up to dilations
-$1+O(t\epsilon)$ since they contain a fixed centred ball for small $t$.
+$1+O(t\epsilon)$ since they contain a fixed centered ball for small $t$.
 By Brunn--Minkowski applied to rotational averages,
 $|B_{\bar h_U}|\ge |U|$, and by strict Faber--Krahn $|U|>|B|$.
 Thus the derivative at the ball is positive, a contradiction.
@@ -421,18 +421,18 @@ in its circumscribed cube, the average leading coefficient exceeds
 the ball's $4\sqrt2\lambda/(dR)$.
 \end{proof}
 
-For the unit disc and the square of the same first eigenvalue the
+For the unit disk and the square of the same first eigenvalue the
 reversal is already visible between frequencies 10 and 100.
 \[
 \begin{array}{c|cc}
- \nu &\text{disc}&\text{square}\\\hline
+ \nu &\text{disk}&\text{square}\\\hline
  10 & (0.4604,0.4607)&(0.4501,0.4503)\\
  100&(0.0169,0.0172)&(0.0173,0.0175)
 \end{array}
 \]
 The intervals enclose $\mathcal R$. Take ten positive terms each
 in \eqref{action} and in its complement, using the sum of weights
-one. For the disc the weights at gaps $b=j_{1,l}^2-\lambda$ are
+one. For the disk the weights at gaps $b=j_{1,l}^2-\lambda$ are
 $8\lambda j_{1,l}^2/b^3$ by rescaling the calculation in
 Section~\ref{boxes}. For the square take $e_i=\lambda/2$ in the
 preceding series. The program \texttt{check\_ripple\_sign.py} checks
@@ -440,7 +440,7 @@ the brackets for the Bessel zeros and these bounds in ball arithmetic.
 
 \section{The Neumann problem}\label{neumann}
 \subsection{Proof of Theorem~\ref{thmneumann}}
-The proof is parallel to that of Theorem~\ref{thmfield}, without the singular behaviour at the wall.
+The proof is parallel to that of Theorem~\ref{thmfield}, without the singular behavior at the wall.
 
 On the ball of radius $R$ solve $(-\Delta+s)f_i=x_i$ in angular
 degree one with $f_i=x_i k(r)$, $g=rk$ and $p=g'$. Then
@@ -499,7 +499,7 @@ by differentiating twice. Its real part controls the long-time
 decay of the uniform magnetic resonance signal for small $\eta$,
 by the isolated spectral gap and nonzero constant-mode overlap.
 Averaging this coefficient over directions gives $F_U(0)/(dD)$.
-Thus the sphere gives the smallest averaged coefficient. The disc
+Thus the sphere gives the smallest averaged coefficient. The disk
 and sphere factors $7/96$ and $8/175$ are in the same table of Grebenkov
 \cite[p.~30]{Grebenkovmemory}. The direction average is taken on the decay rate, not on the signal.
 
@@ -610,7 +610,7 @@ The two directional covariances decrease with $x_i$ by scaling,
 so their weighted mean of the $x_i$ is at most $1/2$.
 Consequently $l_U(t)\le1.5+0.052\ee^{-4.8t}$.
 
-For the disc let $b$ be the second angular-degree-one gap.
+For the disk let $b$ be the second angular-degree-one gap.
 Keeping its contribution in $l_B-G$ gives
 \[
  l_B(t)\ge G+(b-G)W(b)\ee^{-(b-G)t}/M
@@ -724,7 +724,7 @@ Integration against the decreasing function $\ee^{-xt}$ of the
 rate $x$ gives $l_B(t)>l_U(t)$, including at zero by the totals.
 This proves strict increase of $c_U/c_B$ in the remaining cases and completes the proof of Theorem~\ref{thmbox}.\qed
 
-\section{Deformations of the reflecting disc}\label{ripples}
+\section{Deformations of the reflecting disk}\label{ripples}
 \subsection{A boundary formula}
 For smooth domains the memory has a boundary description.
 With outward normal $n$ and Neumann heat kernel $p_t$,
@@ -751,7 +751,7 @@ maximum over vector fields $v$ of
  \pi^{-1}\int_U(2\operatorname{div}v-|\nabla v|^2-s|v|^2).
 \]
 This follows from the boundary identity or the weak equation
-$\partial_n v=n$. On the disc the maximizer is $v=f(r)e_r$,
+$\partial_n v=n$. On the disk the maximizer is $v=f(r)e_r$,
 $f(1)=a,\ f'(1)=1$, giving $Q=2a$.
 
 The first normal displacement is $H=\cos((k-1)\theta)$.
@@ -779,7 +779,7 @@ of $\eta^2$ in the transform of $c_\eta''$:
  \tfrac12\sum_{m=k,2-k}[m(1-a)-sa]^2a_{|m|}.
 \]
 The initial spread is $1/2+\eta^2+O(\eta^3)$ by integrating
-$|z+\eta z^k|^2|1+k\eta z^{k-1}|^2$ and dividing its disc
+$|z+\eta z^k|^2|1+k\eta z^{k-1}|^2$ and dividing its disk
 average by $(1+k\eta^2)^2$. The centroid vanishes by symmetry.
 Since $c_\eta'(0)=-2$, the transform of the coefficient in
 $c_\eta$ is $(s+Q_2)/s^2$.
@@ -798,7 +798,7 @@ the rays allows dominated convergence locally uniformly for $t>0$.
 
 The same contour represents the Neumann heat
 semigroup by the spectral theorem and scalar Laplace inversion.
-For each fixed $k$ the deformation pulled back to the disc has
+For each fixed $k$ the deformation pulled back to the disk has
 analytic mass and energy forms for small $\eta$. The rotated
 coercivity estimate controls the inverse in the norm
 $\|\nabla u\|_2^2+|s|\|u\|_2^2$ (squared), uniformly on the contour.
@@ -862,7 +862,7 @@ $A=GB+w$ and $P=B-B*w$. In particular
  P\ge 2\theta-1>.6736,\qquad
  L:=(A*B)'=A-A*w=GP+w-w*w .
 \]
-Here and below decimal bounds are outward. The first disc root
+Here and below decimal bounds are outward. The first disk root
 satisfies $3.389<G<3.39$ by the alternating series check above
 (using $3.39$ for the upper endpoint).
 
@@ -1050,7 +1050,7 @@ $\pi$, the coefficient of $\eta^2$ in the covariance ratio is
 $\sum_{k=3}^N |b_k|^2 h_k(t)$. Indeed the quadratic form in the
 real and imaginary parts is invariant under
 $b_k\mapsto \ee^{i(k-1)\alpha}b_k$ by rotation of the image and
-reparametrization of the disc. Averaging over $\alpha$ eliminates
+reparametrization of the disk. Averaging over $\alpha$ eliminates
 mixed terms and gives equal weights to the two phases of each mode.
 Thus every nonzero such finite perturbation has a strictly
 increasing second-order coefficient.
@@ -1062,7 +1062,7 @@ function by its mean before subtracting one. At fixed positive time
 the ratio and its time derivative are twice continuously differentiable
 in $f$ in the $C^2$ norm. Indeed, extend the radial displacement with
 a smooth cutoff away from the origin and pull the Neumann form back
-to the disc, multiplying functions by the square root of the Jacobian
+to the disk, multiplying functions by the square root of the Jacobian
 to preserve the $L^2$ norm. Its coefficients depend analytically on
 $f$ as a form on $H^1$, as do the pulled-back centered coordinates
 in $L^2$. Shift the operator by one. On rays
@@ -1090,7 +1090,7 @@ strictly away from zero at that time by \eqref{sign}. \qed
 We prove Theorem~\ref{localdisc}. Use the area-normalized chart
 above and shift the center so that $f$ has no first harmonic.
 This is possible by the implicit function theorem, since moving
-the center by $h$ changes the radial function of the disc to
+the center by $h$ changes the radial function of the disk to
 first order by $-h\cdot e_r$. The resulting $H^{12}$ norm stays
 small. Indeed the new polar angle is a diffeomorphism close to
 the identity, and inversion and composition are continuous in
@@ -1141,7 +1141,7 @@ The integral of $|\ee^{st}|\,|ds|/|s|$ is uniformly bounded by
 scaling. This bounds the continuation also at short times.
 Cauchy's estimate along the line through $f$ proves \eqref{timerem}.
 
-For the disc $D_0'\le0$ and $|D_0'(t)|\le C\ee^{-\gamma t}$
+For the disk $D_0'\le0$ and $|D_0'(t)|\le C\ee^{-\gamma t}$
 for some $\gamma>0$, by the separation of the next distinct
 level and the sum rule. Choose $\epsilon<\min(G,\gamma/24)$
 and $T_a=3\log(1/a)/\gamma$. Sobolev embedding and interpolation give
@@ -1259,7 +1259,7 @@ Thus one may prescribe the excess $L=(|\partial U|-|\partial B|)/V$ for a smooth
 reflecting nonball of equal volume. Whether a domain can exhibit the time deficit remains open.
 
 \subsection*{Supplementary material}
-The program \texttt{check\_ripple\_sign.py} independently checks $\overline{N_j}-w>1.9$ for $3\le k\le14$ from $t=.0036$ onwards in interval arithmetic.
+The program \texttt{check\_ripple\_sign.py} independently checks $\overline{N_j}-w>1.9$ for $3\le k\le14$ from $t=.0036$ onward in interval arithmetic.
 
 \subsection*{Use of AI systems}
 The arguments, the text and the programs were developed with the AI systems Codex (OpenAI) and Claude (Anthropic).

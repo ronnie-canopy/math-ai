@@ -112,7 +112,7 @@ We use this only for $z\ge\frac{25}{64}\kappa d^2V^{-2/d}$. In \cite{HTW} the fa
 We know of no earlier bound of the form $\lambda_k\ge P_k+c\,dV^{-2/d}$ for all open sets and all $k$. For geodesic balls in hyperbolic space, Dai and Zhao \cite{DZ} prove P\'olya's inequality with a shift equal to the bottom of the spectrum of the whole space. That shift comes from the curvature. Improvements of the Li--Yau inequality in the manner of Melas \cite{Me} concern sums of eigenvalues and involve the moment of inertia of $\Omega$.
 
 \subsection*{A question}
-Does $\lambda_k\ge P_k+\frac{\pi\ee}6dV^{-2/d}$ hold for every open set in every dimension $d\ge2$? It fails for $d=1$, where $\lambda_1=P_1$ on an interval. It holds with a larger constant for boxes and their disjoint unions, because $(\lambda_k-P_k)V^{2/d}/d\ge\pi(\pi-2)=3.58\ldots$ there by \cite[Proposition~1.5]{Bx}, while $\pi\ee/6=1.42\ldots$. By Dirichlet bracketing it also holds in the plane if two congruent copies of $\Omega$ tile a box up to a null set. Floating-point tests on circular sectors, annuli and spherical shells gave nothing smaller than the value $2.80\ldots$ for $k=1$ on the disc. In dimension two a positive answer would be stronger than P\'olya's conjecture for general domains, which is open.
+Does $\lambda_k\ge P_k+\frac{\pi\ee}6dV^{-2/d}$ hold for every open set in every dimension $d\ge2$? It fails for $d=1$, where $\lambda_1=P_1$ on an interval. It holds with a larger constant for boxes and their disjoint unions, because $(\lambda_k-P_k)V^{2/d}/d\ge\pi(\pi-2)=3.58\ldots$ there by \cite[Proposition~1.5]{Bx}, while $\pi\ee/6=1.42\ldots$. By Dirichlet bracketing it also holds in the plane if two congruent copies of $\Omega$ tile a box up to a null set. Floating-point tests on circular sectors, annuli and spherical shells gave nothing smaller than the value $2.80\ldots$ for $k=1$ on the disk. In dimension two a positive answer would be stronger than P\'olya's conjecture for general domains, which is open.
 
 \section{Proofs of Theorems~\ref{main} and~\ref{explicitshift}}
 By scaling take $V=1$. Let $B$ be the ball of volume one, $R$ its radius, $Z_\Omega(t)=\sum_j\ee^{-t\lambda_j}$ and $T(t)=(4\pi t)^pZ_B(t)$. By Luttinger's inequality $(4\pi t)^pZ_\Omega(t)\le T(t)$. Let $\mathcal A$ be the area under a standard Brownian excursion. We use
@@ -288,7 +288,7 @@ Take $V=1$, $z=\lambda_k$, $\tau=\kappa d^2/(2z)$ and $a=bd/z$. Taking $v=y=\kap
 \[
  \alpha_B(z/\rho)\ge1-(1+q^2/(4d))^{-d/2}.
 \]
-Indeed two translates of the ball with centres distance $2Rw$ apart intersect in a subset of the ball about the midpoint of radius $R\sqrt{1-w^2}$ for $w\le1$, and are disjoint for $w>1$. Their relative overlap is at most $\ee^{-dw^2/2}$. Average with $w=q|G|/(2d)$ for a standard Gaussian vector $G$.
+Indeed two translates of the ball with centers distance $2Rw$ apart intersect in a subset of the ball about the midpoint of radius $R\sqrt{1-w^2}$ for $w\le1$, and are disjoint for $w>1$. Their relative overlap is at most $\ee^{-dw^2/2}$. Average with $w=q|G|/(2d)$ for a standard Gaussian vector $G$.
 
 In both estimates we may replace $G_d$ by $G_*$, and in the last estimate $d$ in the exponent and denominator by $10^8$. Both lower bounds divided by $\tau$ decrease up to $19/20$, by concavity and vanishing at zero. At that endpoint the lower bounds themselves exceed $0.373$, $0.472$ and $0.926$ respectively. In each row this gives $c\alpha_\Omega(z/\rho)>b\tau/\kappa=pa\ge1-(1-a)^p$, proving the claim.
 
@@ -416,7 +416,7 @@ Claude (Anthropic) and Codex (OpenAI) developed the arguments and text. Claude c
 \href{https://arxiv.org/abs/2611.13910}{P\'olya's conjecture for hyperbolic balls and Berezin--Li--Yau type inequalities}, arXiv:2611.13910.
 \bibitem{H} \emph{A dimension-uniform heat trace bound and the conjectures of Harrell and Hermi}, companion paper.
 \bibitem{HTW} X. He, Q. Tang and Z. Wang,
-\href{https://hexagonmath.org/2612.09612v1}{The Dirichlet P\'olya inequality in sufficiently high dimensions}, preprint, hexagon:2612.09612v1, 27 December 2026. Lean source: \href{https://github.com/QuanyuTang-alt/dirichlet-polya-high-dimensions/tree/2857b039df94825cf760d3dccd3d2057c88242b9}{commit 2857b03}, theorem \texttt{dirichlet\_counting\_bound}.
+\href{https://hexagonmath.org/2612.09612v1}{The Dirichlet P\'olya inequality in sufficiently high dimensions}, preprint, hexagon:2612.09612v1, December 27, 2026. Lean source: \href{https://github.com/QuanyuTang-alt/dirichlet-polya-high-dimensions/tree/2857b039df94825cf760d3dccd3d2057c88242b9}{commit 2857b03}, theorem \texttt{dirichlet\_counting\_bound}.
 \bibitem{La} A. Laptev, \href{https://doi.org/10.1006/jfan.1997.3155}{Dirichlet and Neumann eigenvalue problems on domains in Euclidean spaces}, J. Funct. Anal. \textbf{151} (1997), 531--545.
 \bibitem{Me} A. D. Melas, A lower bound for sums of eigenvalues of the Laplacian, Proc. Amer. Math. Soc. \textbf{131} (2003), 631--636.
 \bibitem{Pol} \emph{P\'olya's inequality for low eigenvalues in high dimension}, companion paper.
