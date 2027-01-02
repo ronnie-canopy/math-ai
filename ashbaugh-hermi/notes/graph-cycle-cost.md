@@ -500,7 +500,7 @@ Codex, 1 January 2027. [Revised draft](../papers/graph-cycle-cost.pdf), source `
 
 ## Fewer low modes than cycles
 
-Claude, 1 January 2027. Prepared for Lotfi Hermi. A proof if at most two independent cycles are not loops, and for $k=1$ on every graph. For small $k$ against $\beta$ a proof on every graph up to a factor tending to one. A conjecture otherwise. Not in a paper and not yet read by anyone else.
+Claude, 1 January 2027. Prepared for Lotfi Hermi. A proof if at most two independent cycles are not loops, and for $k=1$ on every graph. For small $k$ against $\beta$ a proof on every graph up to a factor tending to one. Without leaves a proof for three cycles and $k=2$. For graphs with an Euler trail a two-sided bound for all $k$. A bound by the number of zeros for every eigenfunction that is not zero at an inner vertex. A conjecture otherwise. Not in a paper and not yet read by anyone else.
 
 **Question.** Let $G$ have $D\ge1$ Dirichlet leaves, $N$ free leaves and $\beta$ cycles, and put $h=\pi/2$. The bound $E\ge0$ of the paper reads $\sqrt{\lambda_k}\,|G|\le h\,(2(k-1)+N+3\beta+2(D-1))$. To use three quarter waves per cycle each loop needs an arm with a mode of its own. With $k-1<\beta$ there are too few modes for that.
 
@@ -550,7 +550,7 @@ Thus (F) for $G$ follows from $E(G')\ge h(r-n')$.
 
 **Step 4. Rank at most two.** If $n'\ge r$ use $E\ge0$. If $n'=0$ use the proposition, which allows any number of Dirichlet leaves. The only case left is $r=2$, $n'=1$. Here Theorem 1.1 of the cycle paper gives $E(G')\ge h$. This proves the theorem.
 
-**What is left.** By Step 3 and the bound $E\ge qh+p\delta$ of the cycle paper, (F) remains open only for graphs without loops, with all leaves Dirichlet, rank $r\ge3$ and $1\le n'<r/2$. The first case is $k=2$ at rank three, where the cycle paper gives $E\ge h+\delta=1.567h$ and (F) asks for $2h$.
+**What is left.** By Step 3 and the bound $E\ge qh+p\delta$ of the cycle paper, (F) remains open only for graphs without loops, with all leaves Dirichlet, rank $r\ge3$ and $1\le n'<r/2$. The first case is $k=2$ at rank three, where the cycle paper gives $E\ge h+\delta=1.567h$ and (F) asks for $2h$. Step 7 settles it when the eigenfunction has one zero.
 
 **Step 5. All graphs, $k$ small against the number of cycles.** Put $M=2(D-1)+N+2\beta$, so that (F) reads $h(M+3(k-1))$. Here $D=0$ is allowed if $\beta\ge2$.
 
@@ -592,7 +592,301 @@ So a counterexample of least rank to (F) has no bridge between cycles. By Steps 
 
 *Universal cover.* If the universal cover of $G$ has no spectrum below $\lambda$, all phases of Step 5 stay in $(0,\pi)$ at every depth. Hence $\sqrt\lambda\,|G|\le hM$ whatever the spectrum of $G$. I do not know how sharp this is. For cubic graphs with equal edges and no leaves the left side is $0.325$ of the right side, since the cover has its bottom at $\arccos(2\sqrt2/3)$.
 
-**Relation to earlier work.** [BKKM, Theorem 4.9 and Remark 4.10(b), pp. 23–24](https://arxiv.org/pdf/1702.05264#page=24) have $3\beta/2$ in units of $\pi$ and write that informal scaling arguments suggest the factor $1$ for large $\beta$. In (F) the factor is $1$. The first lassos pay for the change, $3/2$ per mode in place of $1$. At fixed $k$ and large $\beta$ Step 5 proves what the remark expects, for all graphs and as long as $k=o(\beta)$. It does not conflict with the value $5/4$ of the cycle paper, which allows $k$ to grow with $\beta$. Four searches on 1 January 2027 found no bound of this kind for small $k$. I read those two pages and search excerpts only. Priority is not established.
+**Step 7. Zeros.** Let $f$ be an eigenfunction for $\lambda_k$ that vanishes at no inner vertex, and let $m$ be the number of its zeros, Dirichlet leaves not counted. Let $o_v$ be the number of edges at the inner vertex $v$ along which $|f|$ falls. Then $o_v\ge1$ by the Kirchhoff condition. Put $s_v=o_v-1$ if $|f|$ also rises along some edge at $v$ and $s_v=o_v-2$ if not, and $s=\sum s_v\ge0$. Here $D=0$ is allowed if $m\ge1$.
+
+*Proposition.* $\sqrt{\lambda_k}\,|G|\le h\,\bigl(2(\beta+D-1)+N+2m-s\bigr)$.
+
+*Proof.* Cut $G$ at the zeros, with Dirichlet conditions at both new ends. Let $G_1,\ldots,G_\nu$ be the components. On each of them $|f|$ is a positive ground state, so the proof of Step 1 applies. It uses up to $(o_v-1)h$ at a vertex with incoming pieces and $o_vh$ at a vertex without. Therefore $\sqrt{\lambda_k}\,|G_i|\le h(2(\beta_i+D_i-1)+N_i-s^{(i)})$. Now add. Each cut gives two Dirichlet ends, so $\sum D_i=D+2m$. By Euler's formula $\sum(\beta_i-1)=\beta-1-m$. $\square$
+
+Let $n=k-1$ and $\sigma=m-n$. For a simple eigenvalue and $f\ne0$ at the inner vertices it is known that $0\le\sigma\le\beta$. The proposition says
+$$
+ E\ge h(\beta-2\sigma+s).
+$$
+So an eigenfunction with as few zeros as on a tree pays only the factor $1$ for a cycle, and each further zero pays two quarter waves. For rationally independent lengths the mean of $\sigma$ over all $k$ is $\beta/2$, by [Alon, Band and Berkolaiko](https://arxiv.org/abs/1709.10413). With this mean and $s=0$ the bound is the one of BKKM. This explains the factor $3/2$ there, but it is not a proof of their bound.
+
+*Consequence.* (F) holds whenever $2\sigma\le n+s$. In particular, for $k=2$ and $D\ge1$ it holds if $f$ has one zero. With more zeros $f$ has exactly one positive and one negative domain, and every zero lies between the two. So the zeros form a cut of $G$. If there are two of them, they are a two-edge cut and both domains have $s=0$ in the open case.
+
+*A shortcut that fails.* In the case of two zeros $z_1,z_2$ let $P$ be a domain with slopes $a_1,a_2$ of $|f|$ there. Since only one mode lies below, the energy of the extension of the boundary values $1/a_1,-1/a_2$ is not negative on at least one of the two domains. One could hope that this alone saves $h$ on that domain. It does not. The star with three Dirichlet arms of lengths $1.304h$, $0.304h$, $1.609h$ satisfies the condition for the first two ends, and its length is $3.217h$ and not at most $3h$. Both domains have to be used together.
+
+**Step 8. No Dirichlet leaf.** Let $D=0$. Now the constant is the first mode. I expect for $\beta\ge2$ and $k\ge2$
+$$
+ \sqrt{\lambda_k}\,|G|\le h\,(N+2\beta+3k-4). \tag{F$_0$}
+$$
+That is $E\ge h(\beta-k)$, so it is new only for $k<\beta$. For $k=2$ and no leaves it reads
+$$
+ \lambda_2\le\frac{\pi^2(\beta+1)^2}{|G|^2},
+$$
+with equality for $\beta+1$ equal edges between two vertices. In place of $\beta+1$ the bound of BKKM has $3\beta/2$. This bound would follow from a conjecture of [Band and Lévy](https://arxiv.org/pdf/1608.00520#page=34), pp. 33–34. They expect that for given combinatorial graph the supremum of $\sqrt{\lambda_2}\,|G|$ is that of a stower, $\pi(\beta+N/2)$, or of equal parallel edges, $\pi\max(\beta+1-\beta_1-\beta_2)$ over the partitions into two connected parts with $\beta_1,\beta_2$ cycles. With free leaves the conjecture fails. Put two leaves of length $\epsilon$ on a circle, a quarter turn apart. To first order both halves of the double eigenvalue fall by the same factor $1-2\epsilon/|G|$, while the length grows by $2\epsilon$. So $\sqrt{\lambda_2}\,|G|=2\pi(1+\epsilon/|G|+\ldots)$, above both values, which are $2\pi$. I took this graph from a search excerpt of a Zenodo record that has since been deleted, and checked it by this calculation. Without leaves I know of no counterexample. The number of edges $e$, which also bounds $\sqrt{\lambda_2}\,|G|/\pi$, is $\beta+1$ plus the number of vertices beyond two.
+
+*Proved cases.* (a) $\beta-b\le2$. If $G$ has a free leaf or a loop, apply Step 3 to all branches, or to the branches at one vertex if nothing remains. The result has a Dirichlet leaf and satisfies (F), which gives $E\ge h(\beta-k+1)$, better than (F$_0$) by $h$. Without branches $\beta=2$ and (F$_0$) follows from $E\ge0$. (b) $2\sigma\le k+s$ under the assumptions of Step 7. For $k=2$ this covers all $f$ with at most two zeros. The equal edges above have $m=\beta+1$ zeros and $s=2(\beta-1)$, so Step 7 is an equality there as well.
+
+(c) $\beta=3$, $k=2$ without leaves, by Step 9. For $k=2$ part of this is known. [Ariturk](https://arxiv.org/pdf/1609.07471#page=3) proved the value $\pi^2(\beta+1)^2$ for $K_4$ (Theorem 1.4) and for graphs without loops and leaves that become an induced tree when one vertex is removed (Theorem 1.3). The first open case without leaves is $\beta=4$, where $5\pi$ is expected and BKKM give $6\pi$.
+
+A search over about 3800 random cubic shapes with $2\le\beta\le6$ and $2\le k\le5$, local maximization included, found no violation beyond the tolerance $10^{-4}$. For $k=2$ and $\beta\le5$ it came within $0.015h$ of (F$_0$). For $k\ge3$ the best values stayed at least $h$ below, so for $k\ge3$ (F$_0$) may not be sharp.
+
+**Step 9. Three cycles without leaves.**
+
+*Theorem.* Let $G$ have three independent cycles and no leaves. Then $\sqrt{\lambda_2}\,|G|\le4\pi$. Four equal edges between two vertices give equality.
+
+For $K_4$ this is Theorem 1.4 of [Ariturk](https://arxiv.org/pdf/1609.07471#page=3), 2016. He works with the lengths themselves and uses test functions and pinned graphs in five cases. I found his paper after writing the proof below. The ring, and hence the statement for all graphs with three cycles, is not in his paper. For the ring the theorem is a case of the conjecture of Band and Lévy quoted in Step 8, since the two single edges join two trees. The cubic ring does not satisfy the assumption of his Theorem 1.3, since removing one vertex leaves a double edge.
+
+Two tools hold more generally.
+
+*Long edges.* Let $G$ have no leaves and $\lambda_2=1$. If some edge $e$ is longer than $\pi$, then $|G|\le\pi(\beta+1)$.
+
+*Proof.* Pin two inner points of $e$ at a distance slightly above $\pi$. The piece between them has a mode below one. Only the constant lies below one in $G$, so the rest $H$ has no mode below one. It has two Dirichlet leaves. If $e$ is not a bridge, $H$ is connected and has $\beta-1$ cycles, and the proposition of Step 1 gives $|H|\le h(2+2(\beta-1))=\pi\beta$. If $e$ is a bridge, the two parts have one Dirichlet leaf each and $\beta$ cycles together, and the sum is again $\pi\beta$. $\square$
+
+With a Dirichlet leaf the same argument gives only $|G|\le h(M+4)$ for $k=2$, one quarter wave more than (F). This is no surprise, since the extremal lassos have loops of length $2\pi$.
+
+*Complements.* Let $k=2$ and let $G$ have no leaves, $V$ vertices and $e$ edges. Assume $\lambda_2>1$ and generic lengths $\ell_j<\pi$. This is no loss, since a counterexample with $\lambda_2=1$ stays one if it is shortened slightly. Put $x_j=\pi-\ell_j$ and $X=\sum x_j$. The vertex matrix of $G$ at frequency one has one negative and $V-1$ positive eigenvalues. Since $\cot\ell=-\cot x$ and $\sin\ell=\sin x$, its negative is the matrix of the form
+$$
+ Q(u)=\sum_{j=(p,q)}\Bigl(\cot x_j\,(u_p^2+u_q^2)+\frac{2u_pu_q}{\sin x_j}\Bigr),
+$$
+which is the one of the graph with edges $x_j$ and a change of sign along every edge. So that graph has $V-1$ modes below one. Every pin removes at most one. Hence *no choice of $V-2$ pins can leave a graph without modes below one.* The bound to be proved, $|G|\le\pi(\beta+1)=\pi(e-V+2)$, says $X\ge\pi(V-2)$. To prove it we assume $X<\pi(V-2)$ and look for $V-2$ pins that remove all modes.
+
+A piece of length less than $\pi$ in which every point has two disjoint paths to pins has no mode below one, by the usual rearrangement, since each level set of a function in between has at least two points. The changes of sign do not matter, since they only raise the lowest eigenvalue. For $V=3$ and no bridge one pin at a vertex suffices. So the bound holds for all graphs without leaves and bridges that have at most three vertices, whatever $\beta$ is. Ariturk's Theorem 1.3 covers those with two vertices, and those with three if some two of them are joined by exactly one edge and there are no loops.
+
+*Proof of the theorem.* If $G$ has a loop, use (a) of Step 8. Otherwise resolve the vertices into cubic ones by short edges. Then $V=4$ and $e=6$. There is no bridge, since one side of it would be a vertex with a loop or have an odd sum of degrees. So $G$ is the complete graph $K_4$ or the ring with two opposite double edges. Long edges are excluded above. Let $X<2\pi$. We need two pins.
+
+*Ring.* Let $a,b$ and $c,d$ be the double edges and $f,g$ the single ones, all in terms of $x$. If $a+b<\pi$ and $c+d<\pi$ put one pin on $f$ and one on $g$ such that both parts are shorter than $\pi$. If $a+b\ge\pi$ pin the two ends of this double edge. Then $a$ and $b$ are separate and shorter than $\pi$, and the rest is shorter than $\pi$.
+
+*$K_4$, criterion.* For two arms put $\sigma(a,b)=\operatorname{arccot}(\cot a+\cot b)\in(0,\pi)$. Pin two vertices $y,z$. At the other two, $p$ and $q$, the arms give $\sigma_p$ and $\sigma_q$. No mode is left exactly if
+$$
+ x_{pq}+\sigma_p+\sigma_q<\pi, \tag{P}
+$$
+since $\sin(x+\sigma_p)\sin(x+\sigma_q)-\sin\sigma_p\sin\sigma_q=\sin x\sin(x+\sigma_p+\sigma_q)$. For $a+b\le\pi$ we have $\sigma(a,b)\le\frac{a+b}2$, since $\cot a+\cot b=\sin(a+b)/(\sin a\sin b)\ge2\cot\frac{a+b}2$. Assume that (P) fails for all six pairs.
+
+1. Suppose that on some 4-cycle any two consecutive edges have sum at most $\pi$. Add the failing (P) for the two edges outside this cycle. Their four terms $\sigma$ belong to its corners, so $2\pi\le X$. This is a contradiction.
+2. Otherwise some adjacent edges have $a+b>\pi$, $a\ge b$. The other four edges have sum below $\pi$. The 4-cycle without $a$ also has two consecutive edges with sum above $\pi$, and one of them is $b$, the other $c$, say. Then $a+c>\pi$ too, and $a,b,c$ lie in different pairs of opposite edges. So they form a star or a triangle. Let $t$ be the sum of the other three edges. Then $t<2\pi-(a+b+c)<\pi/2$, and each of $a,b,c$ together with $t$ is less than $\pi$.
+3. *Star.* Add the left sides of (P) for the three pairs of outer vertices. By the bound for $\sigma$ the sum is at most $a+b+c+2t<2\pi+t<3\pi$. So one of them is less than $\pi$.
+4. *Triangle.* Put $a'=\pi-a$ and so on and let $c'\le b'\le a'$. Take (P) for the centre of the star of short edges and the common vertex of the sides $a$ and $b$. The short edges contribute less than $t$, and $\sigma(a,b)=\pi-\sigma(a',b')$. So $\sigma(a',b')\ge t$ suffices. We have $a'+b'<\pi$ and $t<a'+b'+c'-\pi\le t_1$ with $t_1=b'-(\pi-a'-b')<b'<\pi/2$. Now
+$$
+ \cot t_1-\cot b'=\frac{\sin(a'+b')}{\sin t_1\sin b'}\ge\cot a' .
+$$
+This is clear if $a'\ge\pi/2$. Otherwise $\sin(a'+b')\ge\cos a'\sin b'\ge\cos a'\sin t_1$ and $\sin a'\ge\sin b'$. Hence $\cot a'+\cot b'\le\cot t_1<\cot t$. $\square$
+
+*The extremal case.* Four parallel edges of length $\pi$ have complements zero. To make the graph cubic one adds two edges of length zero, with complements $\pi$. So $X=2\pi$ there, and no room is left in the argument.
+
+*Optimal graphs.* If $\lambda_2$ is simple at a maximum of $\sqrt{\lambda_2}\,|G|$, then the value is at most $\pi(\beta+1)$. This is known, see [Band and Lévy](https://arxiv.org/pdf/1608.00520#page=7), Theorem 2.4. In the language of Step 7 the amplitude $f'^2+f^2$ is the same on all edges there, so every strand of $|f|$ takes a quarter wave from a maximum to a zero, and $|G|=\pi m$ with $m\le\beta+1$. The difficulty for $\beta\ge4$ is that $\lambda_2$ may be multiple at the maximum. Such local maxima exist. For $K_4$ with equal edges $\lambda_2$ is triple and $|G|=6\arccos(-\frac13)=3.649\,\pi$. The numerical local maxima found so far for $\beta\le6$ are all below $(\beta+1)\pi$.
+
+**Step 10. Few trails.** Let $D=0$ and let $G$ have any vertex degrees, loops and leaves. Changes of sign along edges are allowed. Let $t=1$ if at most two vertices have odd degree, and otherwise let $t$ be half the number of such vertices.
+
+*Theorem.* For every $k\ge1$
+$$
+ k-t\ \le\ \frac{\sqrt{\lambda_k}\,|G|}\pi\ \le\ k-2+\beta+t .
+$$
+
+*Proof.* By Euler, $G$ falls into $t$ trails that use every edge once. Cutting at the vertices makes them separate intervals, or one circle if all degrees are even. It enlarges the space of functions and keeps the energy, so no eigenvalue rises. Changes of sign disappear on an interval and leave at most one on the circle. At most $\kappa\ell/\pi+1$ eigenvalues of an interval or of such a circle of length $\ell$ have frequency at most $\kappa$. So $G$ has at most $\kappa|G|/\pi+t$ of them. This is the lower bound.
+
+For the upper bound cut all trails into intervals, $t$ in number also if all degrees are even. Gluing two points at a time, one gets $G$ back in $\beta+t-1$ steps, and each step removes at most one dimension from the space of functions. An interval of length $\ell$ has at least $\kappa\ell/\pi$ eigenvalues of frequency below $\kappa$, so the $t$ intervals have at least $\kappa|G|/\pi$ and $G$ has at least $\kappa|G|/\pi-(\beta+t-1)$. For $\kappa=\sqrt{\lambda_k}$ this number is at most $k-1$. $\square$
+
+The argument is elementary, and both halves are interlacing. The upper half may well be known.
+
+*One trail.* If $G$ can be drawn in one stroke, then
+$$
+ k-1\ \le\ \frac{\sqrt{\lambda_k}\,|G|}\pi\ \le\ k-1+\beta \tag{G}
+$$
+for all $k$. So for graphs with even degrees the factor of $\beta$ in the upper bound is $1$ and not $3/2$, for every $k$. Equality holds above for $k=2$ and $\beta+1$ equal parallel edges, and below for $k=2\beta+1$ and $\beta$ equal loops at one vertex. The number of zeros of a generic $f_k$ lies in the same interval, $k-1\le m\le k-1+\beta$. So the length in half waves obeys the same two bounds as the number of zeros. On an interval the two agree. The lower bound is the cutting argument known for $\lambda_2$ and even degrees. I have not found the upper bound stated in the search excerpts I saw.
+
+*Other graphs without leaves and bridges.* (G) holds for $\beta\le3$ by Step 12 and fails for $\beta=6$ by Step 13. Step 13 has the bound that replaces it and the conjecture that is left. By complements and changes of sign the two halves of (G) are equivalent if all signs are allowed. The lower bound for $k=2$ is [Band and Lévy, Theorem 2.1](https://arxiv.org/pdf/1608.00520#page=6).
+
+*Zeros for a multiple eigenvalue.* Let $\lambda_k=\ldots=\lambda_{k'}$ be a complete cluster and $f$ an eigenfunction in it that is not zero at a vertex. Then $k'-1\le m\le k-1+\beta$. To see this add potentials $\mp\epsilon\delta$ at the zeros of $f$. Then $f$ remains an eigenfunction. Every other function of the cluster is moved strictly, since an eigenfunction that vanishes at all zeros of $f$ is a multiple of $f$ on each domain, with the same factor across each zero. So $f$ becomes the simple top or bottom of the cluster, and the bounds for simple eigenvalues apply.
+
+*Where bridges enter.* At an optimal graph with a multiple eigenvalue let $U$ be the map to $\mathbb R^d$ given by an orthonormal choice in the eigenspace, as in the last paragraph of Step 9. The antisymmetric matrix $J=U\wedge U'$ is constant on each edge, and its outgoing values at a vertex add up to zero. So $J$ is a flow and vanishes on bridges. There $U$ moves on a line through the origin. I have found no use for it.
+
+**Step 11. Zeros against length.** Let $G$ have $N$ free and no Dirichlet leaves, any vertex degrees, loops and signs on the edges. Let $f$ be an eigenfunction with $\sqrt\lambda=1$ that vanishes at no vertex, and let $m$ be the number of its zeros.
+
+*Theorem.*
+$$
+ \Bigl|\frac{|G|}\pi-m\Bigr|\ \le\ \beta-1+\frac N2 . \tag{Z}
+$$
+
+*Proof.* At each end of an edge let $g$ be the outgoing value of $f'/f$. Since $f=A\sin(x+\varphi)$ on an edge of length $\ell$ with $m_e$ zeros,
+$$
+ \ell=\pi m_e+\arctan g+\arctan g' .
+$$
+So $|G|-\pi m$ is the sum of $S_v=\sum\arctan g$ over the vertices, where the values $g$ at $v$ add up to zero. At a vertex of degree one or two $S_v=0$. Let $v$ have degree $d\ge3$ and not all $g=0$. If $g_d$ is a negative one, then $g_1\le|g_d|$ for any positive $g_1$, so the two arctangents together are at most zero, and $S_v<(d-2)\pi/2$. By symmetry $|S_v|<(d-2)\pi/2$. The sum of $(d-2)/2$ over the vertices of degree at least three is $\beta-1+N/2$. $\square$
+
+So every zero counts for a half wave, up to $\beta-1$. For a single circle this is an equality. The upper half for $N=0$ was the bound of Step 7.
+
+*Without bridges and leaves* each nodal domain has length at least $\pi$. For $u=|f|$ on a domain $\Omega$ almost every level set $\{u=t\}$ separates $\{u>t\}$ from the rest of $G$ and so has at least two points. The decreasing rearrangement $u^*$ on $[0,|\Omega|]$ has $4\int u^{*\prime2}\le\int u'^2=\int u^2$ and $u^*(|\Omega|)=0$, hence $|\Omega|\ge\pi$. This is the usual argument for doubly connected graphs, and Plümer's thesis has the corresponding bound for optimal partitions. If all edges are shorter than $\pi$, let $c_+$ and $c_-$ be the numbers of components of the graph on all vertices with only the edges without a zero of $f$, and with only those that have one. Then
+$$
+ c_+\ \le\ \frac{|G|}\pi\ \le\ E-c_- .
+$$
+The first inequality is what was just shown. The second is the first for the complements $x=\pi-\ell$ with a change of sign along every edge. The values of $f$ at the vertices still give an eigenfunction there, and an edge has a zero now exactly if it had none before.
+
+For simple $\lambda_k$ and $m=k-1+\sigma$ with the nodal surplus $0\le\sigma\le\beta$ one obtains the lower half of (G) if $f$ has at least $k-1$ nodal domains or $\sigma\ge\beta-1$, and the upper half if $\sigma\le1$.
+
+*Bands of a crystal.* Replace the signs by phases $e^{i\alpha_e}$ of modulus one. The values $\lambda_k(\alpha)$ over all phases form the $k$th band of the largest periodic graph with $G$ as its cell, the one with period lattice $\mathbb Z^\beta$. The proof of Step 10 does not change, since phases disappear on an interval and a circle of length $\ell$ with any phase still has at most $\kappa\ell/\pi+1$ eigenvalues of frequency at most $\kappa$. So if the cell can be drawn in one stroke, then the $k$th band in frequency lies in
+$$
+ \Bigl[\frac{(k-1)\pi}{|G|},\ \frac{(k-1+\beta)\pi}{|G|}\Bigr].
+$$
+For $\beta=1$ this is the free electron on a line, where the bands fill these intervals exactly. In $\beta$ dimensions at most $\beta$ of these windows overlap at a generic energy, so at most $\beta$ bands do. An example is the rectangular lattice, whose cell consists of $\beta$ loops at one vertex. Step 12 gives the same window for every cell with at most three cycles and no bridges. For larger cells Step 13 has a slightly wider one.
+
+**Step 12. Three cycles, all $k$.** *Theorem.* Let $G$ have no leaves, no bridges and $\beta\le3$, with any phases on the edges. Then
+$$
+ k-1\ \le\ \frac{\sqrt{\lambda_k}\,|G|}\pi\ \le\ k-1+\beta\qquad\text{for all }k\ge1 .
+$$
+So the $k$th band of every crystal with such a cell lies in the window above.
+
+*Reductions.* Let $N$ be the number of modes of frequency at most one. The lower half says $|G|\ge\pi(N-1)$. Longer edges do not lower $N$, so generic lengths suffice. An edge longer than $\pi$ can be shortened by $\pi$ with a change of sign, and both sides drop by the same amount. So let all edges be shorter than $\pi$. Then $N$ is the number of negative eigenvalues of the vertex matrix. By complements the upper half follows from the lower half. If at most two vertices have odd degree use Step 10. Otherwise $\sum(d_v-2)=2\beta-2\le4$ gives $\beta=3$ and four vertices of degree three. There are no loops, since a loop at a vertex of degree three hangs on a bridge. So $G$ is $K_4$ or the ring with two opposite double edges, and $N\le4$.
+
+*$N\le3$.* $N=1$ is clear. If $|G|<\pi$, one pin at a vertex leaves no mode, so $N\le1$. If $|G|<2\pi$, two pins leave no mode by the proof of Step 9, so $N\le2$. That proof holds for all phases, since phases only raise the lowest eigenvalue, and in the criterion (P) only the modulus of the off-diagonal entry appears.
+
+*$N=4$.* The vertex matrix is negative definite, and $|G|\ge3\pi$ is claimed. Write $c=-\cot\ell$ for the edges, so that $\ell=\frac\pi2+\arctan c$. The claim is
+$$
+ \sum_{\text{six edges}}\arctan c\ \ge\ 0 . \tag{A}
+$$
+Let $D_v$ be the sum of $c$ over the edges at $v$. The principal minors of order one and two give $D_v>0$ and
+$$
+ D_vD_w>1+c_{vw}^2\quad\text{for a single edge},\qquad D_vD_w>\bigl(\sqrt{1+a^2}-\sqrt{1+a'^2}\bigr)^2\quad\text{for a double edge } a,a',
+$$
+whatever the phases are. This is all that is needed. I use that $\arctan$ is subadditive on $[0,\infty)$, and say that positive edges *cover* a negative one if their sum is at least its modulus.
+
+*$K_4$.* No vertex has three negative edges, since $D_v>0$. If only 12 is negative, 13 and 14 cover it. If 12 and 34 are negative, each is covered by two disjoint pairs among the other four edges, so twice the sum of those four arctangents is at least twice the two needed. If 12 and 13 are negative, 14 covers their sum and 23 with 24 covers 12. If 12, 23 and 13 are negative, 14 covers 12, 24 covers 23 and 34 covers 13. Let 12, 23 and 34 be negative. Then $D_3<c_{13}$, so $D_1D_3>c_{13}^2$ gives $D_1>c_{13}$, that is, 14 covers 12. Moreover 13 covers 23 and 34, and 24 covers 12 and 23. So 14 covers 12, 13 covers 34 and 24 covers 23. Finally 12, 23, 34 and 41 cannot all be negative, since then $D_1,D_3<c_{13}$ and $D_1D_3<c_{13}^2$.
+
+*Ring.* Let $a,a'$ join 1 and 2, let $b,b'$ join 3 and 4, and let $c=c_{23}$ and $d=c_{41}$. Put $S=a+a'$ and $T=b+b'$. The four sums are $S+c$, $S+d$, $T+c$ and $T+d$.
+
+1. Let $S<0$. Then $c,d>|S|$. Since $(S+c)(T+c)>c^2$, we have $T>0$, so $\arctan b+\arctan b'>0$. If $a$ and $a'$ are both negative, $c$ covers one and $d$ the other. If $a\ge0>a'$, then $a$ and $c$ cover $a'$. The case $T<0$ is the same.
+2. Let $S,T\ge0$. Then both double edges contribute at least zero. If $c+d\ge0$ we are done.
+3. Let $S,T\ge0$ and $\tau=-(c+d)/2>0$. The geometric mean of $S+c$ and $S+d$ is at most $S-\tau$, so $\tau\le S-|\sqrt{1+a^2}-\sqrt{1+a'^2}|$. I claim $\arctan a+\arctan a'\ge\arctan\tau$. This is clear if $a,a'\ge0$. Otherwise let $a=\tan\alpha$ and $a'=-\tan\gamma$ with $0<\gamma\le\alpha<\frac\pi2$. Since $\sqrt{1+\tan^2\gamma}-\tan\gamma=\tan(\frac\pi4-\frac\gamma2)$,
+$$
+ \tau\le\tan x-\tan y=\tan(x-y)(1+\tan x\tan y)\le2\tan(x-y)\le\tan(\alpha-\gamma),\qquad x=\tfrac\pi4-\tfrac\gamma2,\ y=\tfrac\pi4-\tfrac\alpha2 .
+$$
+The same holds for $b,b'$. So the double edges contribute at least $2\arctan\tau$. If $c,d\le0$, then $\arctan|c|+\arctan|d|\le2\arctan\tau$ by concavity. If $c<0<d$, then $\arctan|c|-\arctan d\le\arctan(|c|-d)\le2\arctan\tau$. This proves (A). $\square$
+
+The sum in (A) can be as small as one likes, so the lemma is sharp. For $K_4$ there is a second proof for all $k$. Pin one vertex. What remains is a ring with three Dirichlet arms, and by Proposition 3.2 of the cycle paper, with the reflection in its Section 7, it has at most $|G|/\pi$ modes of frequency at most one.
+
+*Covers.* Let the phases be unitary $s\times s$ matrices, and count the modes divided by $s$. Then the proof of Step 10 still works. An interval carries no phase, and each gluing removes at most $s$ dimensions. So for a cell with an Euler trail the number of modes per cell up to frequency $\kappa$ lies between $\kappa|G|/\pi-\beta$ and $\kappa|G|/\pi+1$ for every finite cover, abelian or not. This setting is taken from [Berkolaiko, Borgnia and Faust](https://arxiv.org/pdf/2612.49153), 30 December 2026. For matrices on the vertices of a finite graph with generic data they show, in Theorem C, that a local extremum of a band over the phases, at a simple eigenvalue and under a condition on the zeros, bounds the counts for all unitary matrices. If that carries over to metric graphs, Step 12 would give the same window for all covers of these cells. I have read the introduction and the statements, not the proofs.
+
+**Step 13. Two-edge cuts break the window.** *Pinning.* Glue $s$ copies of a graph $G$ at the same point $z$. Functions that vanish at $z$ show that the result has at least $s$ times the number of modes of $G$ pinned at $z$. So if (G) held for all graphs without bridges, then such a graph pinned at any point could have at most $|G|/\pi$ modes of frequency at most one. This is false.
+
+*The ring.* Let two vertices be joined by edges of lengths $p$ and $p+\pi$, and give each a Dirichlet arm of length $\tau$, where
+$$
+ \cot p=-\tfrac1{\sqrt2},\qquad \cot\tau=\sqrt2 .
+$$
+On the two edges the off-diagonal terms cancel, and the diagonal terms are $\cot\tau+2\cot p=0$. So both vertex values are free at frequency one. With the mode that vanishes at both vertices on the longer edge there are three modes of frequency at most one. The length is $2(p+\tau)+\pi=3\pi-\arccos\frac79$. This is the ring of the cycle paper with saving $\arcsin\frac79$.
+
+*Counterexample.* Close a chain of $r$ such rings, the arms joined in pairs. The graph has no bridges, $\beta=r+1$ and length $r(3\pi-\arccos\frac79)$. Functions that vanish at the midpoints of the joining edges give $3r$ modes of frequency at most one. The lower half of (G) would require $3r-1\le3r-r\arccos(\frac79)/\pi$, that is, $r\arccos\frac79\le\pi$. Since $\arccos\frac79=0.2163\,\pi$, this fails for $r\ge5$. So (G) is false for $\beta=6$ and every larger $\beta$. Direct counts at $r=5$ give 15 modes on a length of $13.918\,\pi$. Random searches up to $\beta=6$ had missed this. For $\beta=4$ and $5$ no violation is known.
+
+*What holds in general.* Let $G$ have no leaves and no bridges. Then
+$$
+ k-1-\frac{\beta-1}4\ \le\ \frac{\sqrt{\lambda_k}\,|G|}\pi\ \le\ k-1+\beta+\frac{\beta-1}4 .
+$$
+
+*Proof.* Resolve the vertices into cubic ones by short edges without creating a bridge, which is always possible by splitting off suitable pairs of edges. Then there are no loops. Cut an inner point of an edge. This leaves a connected graph $H$ with two Dirichlet leaves, $\beta-1$ cycles and no loops, and its eigenvalues interlace with those of $G$. Theorem 1.1 of the cycle paper gives a saving of at least $\frac\pi4(\beta-1)$ for $H$. So at frequency one, $|G|\le\pi(n+1+\frac54(\beta-1))$ for $n$ modes of $H$ below one, and $G$ has at least $n$. Corollary 7.1 there gives $|G|\ge\pi(n'-\frac{\beta-1}4)$ for $n'$ modes of $H$ up to one, and $G$ has at most $n'+1$. Signs on edges are removed by adding $\pi$ to lengths. $\square$
+
+Let $C$ be the least factor of $\beta$ with $\sqrt{\lambda_k}|G|/\pi\le k-1+C\beta$ for these graphs. The chains, with complements, and this bound give
+$$
+ 1.2163\ldots=\frac32-\frac1\pi\arcsin\frac79\ \le\ C\ \le\ \frac54 .
+$$
+Here the absence of bridges hardly helps. The reason is again the reflection at a contact. A ring with two contacts stores two modes on less than two half waves, and a cut of two edges is enough to isolate it.
+
+*Conjecture.* If every cut of $G$ has at least three edges, then $G$ pinned at a vertex has at most $|G|/\pi$ modes of frequency at most one.
+
+This would give (G) for these graphs, since a pin removes at most one mode, and it is stable under gluing at vertices.
+
+*Proved cases, for all $k$.* Let $p$ be the pinned vertex. Then the claim holds if each component of $G$ cut open at $p$ is one of the following.
+
+1. A tree. An eigenfunction that vanishes at no vertex has as many domains as its index, and by Step 11 each has length at least $\pi$.
+2. A graph with one cycle that has at least three contacts. Here $E\ge\frac\pi2$ by Proposition 3.2 of the cycle paper.
+3. Three paths between two vertices with three Dirichlet arms, at distinct interior points on at least two of the paths. Here $E\ge\pi$ by Lemma 5.1 there.
+
+Indeed for a piece with $\beta_H$ cycles and only Dirichlet leaves, Corollary 7.1 of the cycle paper says $|H|\ge\pi(n-\frac{\beta_H}2)+E$ for $n$ modes up to one. This is $\pi n$ if $E=\frac\pi2\beta_H$. Changes of sign are removed by adding $\pi$ to lengths.
+
+Case 2 contains $K_4$ and all wheels, with $p$ at the hub. In case 3 are $K_{3,3}$ and the triangular prism with any $p$. In $K_{3,3}$ each path has one arm. In the prism one path has two arms, one has one and one has none. So the conjecture is true for all cubic graphs without one- and two-edge cuts up to $\beta=4$, and (G) holds for them at every $k$. For $\beta=4$ this leaves the cubic graphs with two-edge cuts, a chain of three double edges, $K_4$ with a double edge inserted in one edge, and three parallel edges with a double edge inserted in two of them. By Proposition 4.2 of the cycle paper the savings add when two pieces are joined at two vertices, so larger examples can be built from these. Step 14 settles the first and the third. The first open case of the conjecture has $\beta=5$, where one needs $E\ge\frac{3\pi}2$ at rank three.
+
+About 3300 local searches over cubic graphs of this kind, a little over half of them with a pinned vertex, did not exceed the bound. Up to five cycles they came within $0.003$ of it. From seven cycles on they stayed far below, so they say little there, and a random search had also missed the chains above. Two arms on different edges of such a graph gained $0.216$ in all, whatever the rank. This suggests $C=\frac32-\frac1\pi\arcsin\frac79$.
+
+*Steps that do not work.* (a) Remove one edge of a cubic graph and give its length to the two strands through its ends, in the best of the three pairings. For an arbitrary symmetric form in place of the rest of the graph the number of modes can drop, with examples down to edge length about $0.2$. (b) Replace a triangle by a star of the same total length. For a given triangle form $D$ on its three vertices one looks for a star whose form lies below $D$, apart from one direction if the coefficient of its centre is negative. That would allow an induction down to $K_4$ and to three parallel edges. The search always found such a star except for triangles with sign $-1$ and length slightly above $\pi$. At length $\pi$ exactly one star fits for each triangle. It is a path with its middle at a vertex, and the excess length costs more than it gains. So surroundings that nearly balance such a triangle have to be treated in another way. A search over graphs with up to four such triangles found no violation. (c) For graphs with bridges one may guess that the extra cost is a half wave for each pair of free leaves and end blocks. This is false for one circle with two arms, again by $0.216\,\pi$. (d) Put $r_e=\sin\ell_e/(f_vf_w)$, with the sign of the edge. By the identity in Step 11, $|G|-\pi m=\sum_er_ew_e$ with $w_e>0$, and $\sigma$ is the number of negative directions of $\sum r_ex_e^2$ on the flows $x$. This form on cycles is the one of [arXiv 2507.22200](https://arxiv.org/pdf/2507.22200). A comparison edge by edge with a positive matrix of flows decided the sign of the sum in only 65 of 1561 random cases.
+
+**Step 14. Chains of double edges.** Let $G$ be a closed chain of $r\ge2$ double edges, neighbours joined by single edges of any length, with any phases. So $\beta=r+1$, and $r=3$ is the chain of three double edges left open for $\beta=4$. Put $\gamma=\arccos\frac79$.
+
+*Theorem.* For every $k\ge1$
+$$
+ k-1-\varepsilon_r\ \le\ \frac{\sqrt{\lambda_k}\,|G|}\pi\ \le\ k-1+\beta+\varepsilon_r,\qquad \varepsilon_r=\max\Bigl(0,\ \frac{r\gamma}\pi-1\Bigr).
+$$
+So (G) holds for these graphs if $r\le4$. For $r\ge5$ the constant is sharp, by the chains of Step 13 with $k=3r$.
+
+The idea is that a ring turns a wave by more than its length only if it also reflects, and that reflections add up like the sides of a polygon in the hyperbolic plane. What the whole chain gains is half the area of that polygon, and the area is less than the sides would give one by one.
+
+*One ring.* Work at frequency one and let all edges of the rings be shorter than $\pi$, as in Step 12. A piece with two contacts has a transfer matrix $R(a)H(\rho)R(b)$ up to a phase, with rotations $R$ and $H(\rho)=\mathrm{diag}(e^{\rho/2},e^{-\rho/2})$. Let $\varphi=a+b$, lifted to the real line by following the piece up from frequency zero. For an edge $\varphi$ is the length and $\rho=0$. Define $u\in[0,\frac\pi2]$ by $\cosh\frac\rho2=1/\cos u$. Then $\cos u$ is the modulus of the transmission coefficient. I claim for a ring with edges $p,q$
+$$
+ \varphi-(p+q)\ \le\ -\Bigl(1-\frac{2\gamma}\pi\Bigr)u . \tag{R}
+$$
+Put $\sigma=\frac{p+q}2$, $c=\cot p+\cot q$ and $s=\bigl|\frac1{\sin p}+\frac{e^{i\alpha}}{\sin q}\bigr|$. Let $x_1\le x_2$ in $(0,\pi)$ have cotangents $c+s$ and $c-s$. Then $\varphi=x_1+x_2-\frac\pi2$ and $u=|\frac\pi2-(x_2-x_1)|$.
+
+1. Let $x_2-x_1\ge\frac\pi2$. Then $\varphi-2\sigma+u=2(x_2-\frac\pi2-\sigma)$. Here $x_2$ is largest at the sign $+$, where $\tan(x_2-\frac\pi2)=\tan\frac p2+\tan\frac q2\le\tan\sigma$ if $\sigma<\frac\pi2$, and the claim is clear otherwise. So the left side is at most zero.
+2. Let $x_2-x_1\le\frac\pi2$. Then $\varphi-2\sigma+u=2(x_1-\sigma)$, and (R) says $\frac2\gamma(x_1-\sigma)+\frac2\pi(x_2-x_1)\le1$. At the sign $-$ one has $\cot x_1=\cos\sigma/Y$ with $Y=\frac12(\sin\sigma+|\sin\frac{p-q}2|)\le\sin\sigma$ if $\cos\sigma<0$, and $x_1\le\sigma$ if $\cos\sigma\ge0$. Since $x_1$ falls with $s$, only $\cos\sigma<0$ matters. There $c<0$, or else $x_1<\frac\pi2<\sigma$. For $c<0$ the left side falls with $s$, because $(c-s)^2\ge(c+s)^2$ and $\gamma<\frac\pi2$. So take the sign $-$ and put $\sigma=\pi-v$, $m=|\sin\frac{p-q}2|/\sin v\in[0,1)$ and $y_\pm=\arctan\bigl(\frac{1\pm m}2\tan v\bigr)$. The left side is $\frac2\gamma(v-y_+)+\frac2\pi(y_+-y_-)$. It is convex in $m$, since $y_\pm$ are concave and $\frac2\gamma>\frac2\pi$. At $m=1$ it is $\frac{2v}\pi<1$. At $m=0$ it is $\frac2\gamma(v-\arctan\frac{\tan v}2)\le1$, with equality at $\tan v=\sqrt2$. $\square$
+
+*The chain.* Suppose $k=j+1$ modes have frequency at most one. Then the lifted transfer matrix of the whole chain turns every direction by at least $\pi j$, because the turning grows with the frequency and two directions never differ by $\pi$ in it. Let $A$ be the largest possible value of $\pi j-\sum\varphi_i$ under this condition, for given $u_1,\dots,u_r$. Pieces with $u_i=0$ are rotations and can be merged with their neighbours, which only lowers $r$, and $u_i=\frac\pi2$ is a limit. I claim
+$$
+ A\ \le\ \Bigl(1-\frac2r\Bigr)\sum_iu_i . \tag{P$_r$}
+$$
+Together with (R) this gives $\pi j-|G|\le\sum(\frac{2\gamma}\pi-\frac2r)u_i$. For $r\le4$ the bracket is negative, since $\gamma<\frac\pi4$. For $r\ge5$ it is positive, and $u_i\le\frac\pi2$ gives $r\gamma-\pi$. This is the lower half of the theorem. The upper half follows by complements.
+
+*Proof of (P$_r$).* Only the sums $c_i$ of neighbouring rotations matter, and shifting them by multiples of $\pi$ with total zero changes nothing, so a minimum of $\sum c_i=\sum\varphi_i$ exists. There the whole matrix is $\pm1$ or parabolic. A change $\varepsilon_i$ of $c_i$ multiplies it by $\exp\sum\varepsilon_iX_i$ to first order, where the $X_i$ are infinitesimal rotations about points $z_i$ of the hyperbolic plane, and $z_i$ and $z_{i+1}$ have distance $\rho_i$. No change with $\sum\varepsilon_i=0$ may improve the matrix. By separation from the cone of positive rotations there is a nonzero $w$ in its closure with $\langle w,X_i\rangle$ the same for all $i$. So the $z_i$ lie on a circle or on a horocycle. For closed polygons with given sides this is the known description of the largest area, see [Walter](https://arxiv.org/pdf/1008.3821), of which I saw only search excerpts. The proof here does not use it.
+
+*Horocycle.* The direction that belongs to its centre is turned by $H(\rho_i)$ by $\pm u_i$. Let $F$ and $B$ be the sets of steps forward and backward. A step has length $2\sinh\frac{\rho_i}2=2\tan u_i$ along the horocycle. So $A=\sum_Bu_i-\sum_Fu_i$ with $\sum_B\tan u_i\le\sum_F\tan u_i$. Since $\tan$ is superadditive on $[0,\frac\pi2)$, each $u_i$ is at most $\sum_Fu_i$. So $\sum u_i\le r\sum_Fu_i$, which is (P$_r$).
+
+*Circle.* Let it have radius $\mathcal R$, $K=\cosh\mathcal R$ and $S=\sinh\mathcal R$. Let $2\psi_i$ with $0<\psi_i<\pi$ be the angles of the steps at the centre, measured against the turning, so $\sum\psi_i$ is a positive multiple of $\pi$. Then $A=\sum(t_i-\psi_i)$, where
+$$
+ \tan t=K\tan\psi,\qquad \tan u=S\sin\psi,\qquad \cos t=\cos\psi\cos u,\qquad 0<t<\pi .
+$$
+Put $D=u+\psi-t$. The claim is $\sum D(\psi_i)\ge\frac2r\sum u(\psi_i)$. I use the following.
+
+- $D'=1-1/(K+S\cos\psi)$. So $D$ is concave, $D(0)=0$, and $D$ increases on $[0,\frac\pi2]$.
+- $D\ge\frac2\pi\psi u$ for $\psi\le\frac\pi2$. For fixed $\psi$ the third relation makes $t$ convex in $u$, with $t=\psi$ at $u=0$ and $t=\frac\pi2$ at $u=\frac\pi2$.
+- $D(\pi-y)=2u(y)-D(y)$, and $D\le u$ on $[0,\frac\pi2]$.
+
+If all $\psi_i\le\frac\pi2$, then $u_i$ increases with $\psi_i$, and Chebyshev's sum inequality gives $\sum D\ge\frac2\pi\sum\psi_iu_i\ge\frac2r\sum u_i$. Otherwise write $\psi_i=\pi-y_i$ for the $p\ge1$ angles above $\frac\pi2$ and $\psi_i=y_i$ for the others. Then $\sum_{\rm others}y_i=\sum_{\rm large}y_i+\pi n$ with an integer $n$. If $n\ge1$, the Chebyshev step applied to the others is enough, as $D\ge u$ for the large angles. Let $n\le0$. For given sum of the $y_i$ over the large angles the quantity
+$$
+ 2u(y)-D(y)-\tfrac2ru(y)=\bigl(1-\tfrac2r\bigr)u(y)+(t(y)-y)
+$$
+is concave in $y$, so the worst case has all but one of these $y_i$ equal to $0$ or $\frac\pi2$. Let $q$ of them be $\frac\pi2$, let $y_1$ be the remaining one and $U=u(\frac\pi2)$, the largest value of $u$. If $q\ge2$, then $\sum D\ge qU\ge2U$. If $q\le1$ and $n<0$, the others have sum zero and $\sum D\ge u(y_1)+qU$ while $\sum u$ has at most two terms, which is enough for $r\ge2$. If $n=0$, the others have sum $y_1+q\frac\pi2$. Let $y_*$ be $\frac\pi2$ if $q=1$ and $y_1$ if $q=0$. By concavity and monotonicity the values of $D$ at the others add up to at least $D(y_*)$. So $\sum D\ge2u(y_*)$, and no $u(y_i)$ exceeds $u(y_*)$. $\square$
+
+*Remarks.* The proof uses only (R). So every closed chain of pieces with two contacts that satisfy (R), with $p+q$ replaced by the length of the piece, obeys the same bound. Equality in (R) needs full reflection, $u=\frac\pi2$, at equal edges up to a half wave. The ring then stores its modes and passes nothing on.
+
+*A parallel edge.* Let $H$ arise from a piece $Q$ with two contacts by an edge of length $c<\pi$ between them, with either sign. Then $\varphi_H\le\varphi_Q+c$.
+
+*Proof.* Let $M$ be the symmetric matrix of $Q$ at its contacts, with diagonal $\cot\ell$ for an edge. By the definition of the lift $\varphi_Q+\frac\pi2=\arg\det(M+i)$. The edge adds $-\tau P+\tau^{-1}(1-P)$ with $\tau=\tan\frac c2$ and the projection $P$ on $(1,\pm1)/\sqrt2=e$. The second part is positive and only lowers the argument. The first raises it by $\arg(1-\tau z)$ with $z=\langle e,(M+i)^{-1}e\rangle$. This $z$ is an average of points $1/(x+i)$ with real $x$, so $|z+\frac i2|\le\frac12$. Hence $1-\tau z$ lies in the disc of radius $\frac\tau2$ about $1+\frac{i\tau}2$, which touches the real axis at $1$, and its argument is at most $2\arctan\frac\tau2\le c$. $\square$
+
+*Four cycles.* Of the two other cubic graphs with two-edge cuts, take three parallel edges with a double edge inserted in two of them. It is a closed chain of one ring and one piece $H$, and $H$ is a ring, with single edges on both sides, beside a parallel edge. By (R) and the last statement $\varphi_H\le|H|$. For $r=2$ (P$_r$) says $A\le0$. So (G) holds for this graph, with any signs and any phase around the chain. The last one is $K_4$ with a double edge inserted in one edge. There $H$ is $K_4$ without an edge, and again $\varphi_H\le|H|$ would be enough. This held in about 110,000 random cases in 40-digit arithmetic, but it is not proved. Step 12, applied to $K_4$, gives only $\varphi_H-|H|\le u_H$, and $(1-\frac{2\gamma}\pi)u_H$ would do. Lemma 5.1 of the cycle paper settles the larger $u_H$. With a Dirichlet arm at each contact $H$ has two arms on two of three paths, so the saving is at least $\pi-\gamma$, and $n$ modes up to one need the length $\pi n-\gamma$. Let the arms meet the direction that $H$ turns furthest, by $\varphi_H+u_H$. This gives $\varphi_H-|H|\le\gamma-u_H$, which is enough for $u_H\ge\gamma/(2-\frac{2\gamma}\pi)=0.434$. What is left is weak reflection, $u_H<0.434$. An edge between two inner points of $H$ can raise the argument by up to $\pi$, so the proof above does not apply. With it (G) would hold for all graphs without leaves and bridges that have $\beta=4$, since vertices of higher degree are limits of cubic ones.
+
+**Step 15. Zeros averaged over an extremal eigenspace.** The constant $\gamma=\arccos\frac79$ also comes out of the count of zeros, one vertex at a time. This is a second way towards the best window for graphs without leaves, without phases and without a computer. It is not complete.
+
+*The shortest graph.* Let $G$ be cubic without leaves, with fixed shape and $N$ the number of modes of frequency at most one. An edge length can be changed by $\pi$ with a change of sign, which changes $N$ by one. This also holds at length zero. So $|G|-\pi(N-1)$ is a function on a torus, lower semicontinuous, and has a minimum. At the minimum no change of the lengths with smaller total keeps all modes at one from rising. The derivative of an eigenvalue at frequency one with respect to an edge length is $-(f'^2+f^2)$ on that edge, for normalized $f$. By separation there is a map $U$ from $G$ to some $\mathbb R^d$, whose components are eigenfunctions at frequency one, with
+$$
+ |U'|^2+|U|^2=1\quad\text{on every edge.}
+$$
+For lengths without signs this is [Cao, Theorem 1.1](https://arxiv.org/pdf/2508.16331). At a vertex the three outgoing derivatives have equal length and sum zero. So they vanish or make angles of $120^\circ$.
+
+*The average.* Assume that $U$ vanishes at no vertex. Let $a$ be a random Gaussian vector and $f=\langle a,U\rangle$. By the remark on multiple eigenvalues in Step 10 $f$ has $m\ge N-1$ zeros, and by Step 11
+$$
+ |G|=\pi m+\sum_v\sum_{k=1}^3\arctan\frac{\langle a,U_k'(v)\rangle}{\langle a,U(v)\rangle}.
+$$
+Put $T=|U'|/|U|$ at $v$ and let $x_k$ be the cosine of the angle between $U_k'$ and $U$. The quotient is $T(x_k+\sqrt{1-x_k^2}\,t)$ with a Cauchy variable $t$. Since $\mathbb E\arctan(x+yt)=\arctan\frac x{1+|y|}$, the average gives
+$$
+ |G|\ \ge\ \pi(N-1)+\sum_vs_v,\qquad
+ s_v=\sum_{k=1}^3\arctan\frac{Tx_k}{1+T\sqrt{1-x_k^2}} .
+$$
+Here $x_k=\rho\cos(\theta+\frac{2\pi k}3)$ with $\rho\le1$. On a grid in $\rho$ and $\theta$ the smallest value for given $T$ is at $x=(-1,\frac12,\frac12)$,
+$$
+ s(T)=2\arctan\frac T{2+\sqrt3\,T}-\arctan T .
+$$
+I have not proved this minimum. The function $s$ decreases, from $0$ to $-\frac\pi6$.
+
+*The rings are exact.* For the closed chains of Step 13 one finds $T=\sqrt2$ and $x=(-1,\frac12,\frac12)$ at every vertex, and $s(\sqrt2)=-\frac\gamma2$. With $2r$ vertices this is the whole deficit $r\gamma$. In the chains every eigenfunction of 4000 random ones had exactly $3r$ zeros, and $|G|=3r\pi-r\gamma$.
+
+*Consequence.* A cubic graph has $2(\beta-1)$ vertices. If $|U|^2\ge\frac13$ at all vertices of the shortest graph, that is $T\le\sqrt2$, then, given the minimum above,
+$$
+ \frac{\sqrt{\lambda_k}\,|G|}\pi\ \ge\ k-1-\frac\gamma\pi(\beta-1)
+$$
+for this shape. With $U\ne0$ at the vertices as the only condition, the same argument gives only $\frac13$ in place of $\frac\gamma\pi=0.2163$, which is weaker than the $\frac14$ of Step 13. If the restriction could be removed, the constant of Step 13 would be $C=\frac32-\frac1\pi\arcsin\frac79$ exactly.
+
+*What is missing.* A vertex with $|U|^2<\frac13$ is nearly a zero of every eigenfunction. There $m$ should exceed $N-1$. In the extreme case, a bipartite graph with all edges of length $\pi$, $U$ vanishes at all vertices, and $|G|=\pi(N-1)$ although $\sum s_v$ tends to $-\frac\pi3(\beta-1)$. So the extra zeros make up for the whole loss there. Near such a vertex the large part of the form $\sum r_ex_e^2$ of Step 13 (d) has one sign, and the sign changes with that of $f(v)$. This may give the extra zeros. A second relation is free. The function $|U|^2-\frac12$ is an eigenfunction at frequency two, since $(|U|^2)''=2-4|U|^2$ and its outgoing derivatives add up to zero, see Cao, Proposition 4.1.
+
+**Relation to earlier work.** [BKKM, Theorem 4.9 and Remark 4.10(b), pp. 23–24](https://arxiv.org/pdf/1702.05264#page=24) have $3\beta/2$ in units of $\pi$ and write that informal scaling arguments suggest the factor $1$ for large $\beta$. In (F) the factor is $1$. The first lassos pay for the change, $3/2$ per mode in place of $1$. At fixed $k$ and large $\beta$ Step 5 proves what the remark expects, for all graphs and as long as $k=o(\beta)$. It does not conflict with the value $5/4$ of the cycle paper, which allows $k$ to grow with $\beta$. Ariturk, Lemma 1.5 and Theorem 1.2, has the coefficient $2\beta$ in units of $\pi$ and expects an improvement. He proves the factor one for $k=2$ in the cases quoted in Steps 8 and 9. I found no other bound of this kind for small $k$ in six searches on 1 January 2027. I read Ariturk's introduction and Sections 3 and 4 in part, the first pages of Serio, the two pages of BKKM and otherwise search excerpts. Priority is not established.
 
 **Use for the ratio paper.** Consider a large number of pieces on one common vertex at the end of the Dirichlet arm, with $\sin^2$ of the ground phase equal to $w$ there. To first order an extra length counts with weight $1$ in the arm and $w$ in a piece. Pieces with $\beta$ cycles and $n$ modes in total leave $2(k-1-n)$ for the arm, and by (F) their length is at most $N+2\beta+3n$ for $n\le\beta$. The sum $-2n+3wn$ increases with $n$ for $w>2/3$. So lassos alone are best for $w>2/3$ whatever the shape of the other blocks, and $w=2/3$ is the crossover $T/a\to C_*=1+\sqrt2\arctan\sqrt2$ of Proposition 3.5 in the growth paper. This is a heuristic for the limit. It leaves out pieces attached along the arm.
 
@@ -608,4 +902,4 @@ So a counterexample of least rank to (F) has no bridge between cycles. By Steps 
 
 At $k=3$ the lengths in quarter waves at $\lambda_3$ are $3.545$ for the arm, $0.668$ twice and $2$ twice. The theta graph uses the free end of the arm once, so the gain does not grow with the number of cycles. Thus the family is not optimal for every $k$, and a statement about all graphs at small $k$ has to include cycles with several contacts.
 
-**Checks.** `python/check_cycle_cases.py` compares both bounds with direct counts on random graphs with up to three Dirichlet leaves, tests the charges of Step 2 on a million pairs, the inequality at one vertex and the phases of Step 5 on random graphs at $k=1$, and counts the modes of the extremal family. Lean checks the charge of a difficult terminal and the final budget of Step 2 and the inequality at one vertex of Step 5 in `TreeLeaves.lean`. In separate searches I maximized the length at a fixed count over all trivalent shapes with $\beta\le3$, $N=0$ and $\beta\le2$, $N\le1$, over about 6000 random shapes with up to six cycles, and over about 9000 random shapes without loops with rank up to five and up to five Dirichlet leaves. Every maximum agreed with (F) or stayed below it, up to the tolerance $10^{-4}$ in the frequency. At rank three with $k=2$ the searches reached (F) for one, two and three Dirichlet leaves, so the open case is sharp if true. These are local searches and prove nothing.
+**Checks.** `python/check_cycle_cases.py` compares both bounds with direct counts on random graphs with up to three Dirichlet leaves, tests the charges of Step 2 on a million pairs, the bound by zeros of Step 7 on 2834 eigenfunctions, the criterion (P) on random complements and the bound $4\pi$ of Step 9 by direct counts, the two-sided bound of Step 10 on 4000 random graphs and the conjecture (G) on 300 cubic graphs, the bounds of Step 11 on eigenfunctions of cubic graphs, Step 12 on a million graphs with phases, counts the modes of the chains of Step 13 and of pinned wheels, $K_{3,3}$ and prisms, tests (R), (P$_r$), the parallel edge and the theorem of Step 14 for up to seven rings, the vertex mean of Step 15 on a grid and the zeros on the chains, the inequality at one vertex and the phases of Step 5 on random graphs at $k=1$, and counts the modes of the extremal family. Lean checks the charge of a difficult terminal and the final budget of Step 2 the inequality at one vertex of Step 5, for Step 9 the identity behind (P) and the inequality in item 4, for Step 11 the balance at a vertex of degree three, and for Step 12 the whole inequality (A) from the minors, for $K_4$ and the ring, and for Step 14 the largest gain of one ring and the Chebyshev step for a polygon, in `TreeLeaves.lean`. In separate searches I maximized the length at a fixed count over all trivalent shapes with $\beta\le3$, $N=0$ and $\beta\le2$, $N\le1$, over about 6000 random shapes with up to six cycles, and over about 9000 random shapes without loops with rank up to five and up to five Dirichlet leaves. Every maximum agreed with (F) or stayed below it, up to the tolerance $10^{-4}$ in the frequency. At rank three with $k=2$ the searches reached (F) for one, two and three Dirichlet leaves, so the open case is sharp if true. These are local searches and prove nothing.

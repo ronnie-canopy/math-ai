@@ -253,6 +253,465 @@ def few_modes():
     print(f"PASS length bound on {tested} random graphs with fewer modes than cycles, {tight} within a tenth of it")
 
 
+def zeros():
+    """Compare |G| <= h (N+2(beta+D-1)+2m-s) with eigenfunctions that have m zeros and savings s.
+
+    An inner vertex with o edges along which |f| falls saves o-1, or o-2 if |f| falls along all of them.
+    """
+    import numpy as np
+
+    rng = np.random.default_rng(5)
+
+    def matrix(edges, x, size):
+        mat = np.zeros((size, size))
+        for (a, b), y in zip(edges, x, strict=True):
+            mat[a, a] += 1/np.tan(y)
+            mat[b, b] += 1/np.tan(y)
+            mat[a, b] -= 1/np.sin(y)
+            mat[b, a] -= 1/np.sin(y)
+        return mat
+
+    tested = extra = 0
+    for _ in range(3000):
+        rank, free, fixed = int(rng.integers(1, 6)), int(rng.integers(0, 3)), int(rng.integers(0, 4))
+        if fixed:
+            edges, size = random_core(rng, rank, free, fixed)
+        elif rank == 1:
+            continue
+        else:
+            # No Dirichlet end: free one end of a graph with one Dirichlet leaf.
+            edges, size = random_core(rng, rank, free, 1)
+            free += 1
+        pin = int(fixed > 0)
+        x = rng.choice([.01, 1, 2, 4], len(edges))*rng.uniform(.8, 1.2, len(edges))
+        n = int(rng.choice([1, 1, 2, 3, 5]))
+
+        def count(t):
+            low = np.linalg.eigvalsh(matrix(edges, t*x, size)[pin:, pin:]) < 0
+            return int(np.floor(t*x/np.pi).sum()+low.sum())
+
+        low, high = 1e-4, 1
+        while count(high) <= n:
+            high *= 1.5
+        for _ in range(60):
+            mid = (low+high)/2
+            low, high = (mid, high) if count(mid) <= n else (low, mid)
+        y = low*x
+        w, vectors = np.linalg.eigh(matrix(edges, y, size)[pin:, pin:])
+        i = abs(w).argmin()
+        f = np.r_[np.zeros(pin), vectors[:, i]]
+        slopes = [[] for _ in range(size)]
+        m = 0
+        for (a, b), t in zip(edges, y, strict=True):
+            slopes[a].append((f[b]-f[a]*np.cos(t))/np.sin(t))
+            slopes[b].append((f[a]-f[b]*np.cos(t))/np.sin(t))
+            j = int(t/np.pi)
+            m += j+int(f[a]*f[b] != 0 and (f[a]*f[b] > 0) != (j % 2 == 0))
+        error = max(abs(sum(v)) for v in slopes[pin:])
+        # Skip eigenfunctions that are not simple or nearly vanish at a vertex.
+        if count(low*(1-1e-7)) != n or count(high*(1+1e-7)) != n+1 or error > 1e-7 or abs(f[pin:]).min() < 1e-5:
+            continue
+        save = 0
+        for v in range(pin, size):
+            if len(slopes[v]) > 1:
+                out = sum(d*f[v] < 0 for d in slopes[v])
+                assert out > 0
+                save += out-1-(out == len(slopes[v]))
+        assert 0 <= m-n <= rank
+        assert 2*y.sum()/np.pi <= free+2*(rank+fixed-1)+2*m-save+1e-6
+        tested += 1
+        extra += m > n
+    assert tested > 1500 and extra > 300
+    print(f"PASS length bound by zeros on {tested} eigenfunctions, {extra} with more zeros than lower modes")
+
+
+def three_cycles():
+    """Cubic graphs with four vertices, no leaves and no loops. At most one mode below one gives length 4 pi at the most."""
+    import numpy as np
+
+    rng = np.random.default_rng(23)
+    complete = [(0, 1), (2, 3), (0, 2), (1, 3), (0, 3), (1, 2)]
+    ring = [(0, 1), (0, 1), (2, 3), (2, 3), (1, 2), (0, 3)]
+
+    def parallel(a, b):
+        return np.arctan2(np.sin(a)*np.sin(b), np.sin(a+b)) % np.pi
+
+    # Complements of the lengths to pi, total below 2 pi: some pair of vertices is positive.
+    low = np.inf
+    for weight in (.15, .3, 1, 3):
+        x = 2*np.pi*(1-1e-9)*rng.dirichlet([weight]*6, 400000)
+        x = x[(x.max(1) < np.pi-1e-9) & (x.min(1) > 1e-9)]
+        best = np.full(len(x), np.inf)
+        for i, (p, q) in enumerate(complete):
+            arms = [[x[:, j] for j, e in enumerate(complete) if v in e and j != i] for v in (p, q)]
+            best = np.minimum(best, x[:, i]+parallel(*arms[0])+parallel(*arms[1]))
+        assert best.max() < np.pi
+        low = min(low, len(x))
+    tested = tight = 0
+    for edges in (complete, ring):
+        for _ in range(40):
+            y = rng.choice([1e-3, 1, 2, 2, 3], (20000, 6))*rng.uniform(.7, 1.1, (20000, 1))
+            y = y*(1+rng.choice([1e-4, .1])*rng.uniform(-1, 1, y.shape))*np.pi/2
+            mat = np.zeros((len(y), 4, 4))
+            for (a, b), t in zip(edges, y.T, strict=True):
+                mat[:, a, a] += 1/np.tan(t)
+                mat[:, b, b] += 1/np.tan(t)
+                mat[:, a, b] -= 1/np.sin(t)
+                mat[:, b, a] -= 1/np.sin(t)
+            n = np.floor(y/np.pi).astype(int).sum(1)+(np.linalg.eigvalsh(mat) < 0).sum(1)
+            size = y[n <= 1].sum(1)
+            assert size.max() <= 4*np.pi+1e-9
+            tested += len(size)
+            tight += (size > 3.9*np.pi).sum()
+    assert low > 30000 and tested > 100000 and tight > 50, (low, tested, tight)
+    print(f"PASS three cycles without leaves on {tested} graphs, {tight} within 0.1 pi of the bound")
+
+
+def trails():
+    """Graphs covered by t trails: |G|/pi-beta-t+1 <= n <= |G|/pi+t for n modes below one. Signs and loops allowed.
+
+    The second part has cubic graphs without a bridge and up to five cycles, where t = 1 was never violated.
+    """
+    import numpy as np
+
+    rng = np.random.default_rng(4)
+
+    def slack(edges, size, rows, t):
+        m = len(edges)
+        signs = rng.choice([-1, 1], m)
+        special = rng.choice([.001, .5, .999, 1.001, 1.5, 2], (rows, m))
+        y = np.pi*np.where(rng.random((rows, m)) < .5, special, rng.uniform(0, 2.5, (rows, m)))
+        y *= 1+1e-5*rng.normal(size=y.shape)
+        mat = np.zeros((rows, size, size))
+        for (a, b), sign, x in zip(edges, signs, y.T, strict=True):
+            mat[:, a, a] += 1/np.tan(x)
+            mat[:, b, b] += 1/np.tan(x)
+            mat[:, a, b] -= sign/np.sin(x)
+            mat[:, b, a] -= sign/np.sin(x)
+        n = np.floor(y/np.pi).astype(int).sum(1)+(np.linalg.eigvalsh(mat) < 0).sum(1)
+        length = y.sum(1)/np.pi
+        return min((length+t-n).min(), (n+m-size+t-length).min())
+
+    def connected(edges, size):
+        seen = {0}
+        for _ in range(size):
+            seen |= {v for e in edges if seen & set(e) for v in e}
+        return len(seen) == size
+
+    least = {}
+    for _ in range(4000):
+        size = int(rng.integers(1, 8))
+        edges = [(i, int(rng.integers(0, i))) for i in range(1, size)]
+        edges += [tuple(e) for e in rng.integers(0, size, (int(rng.integers(0, 8)), 2)).tolist()]
+        if edges:
+            degree = np.bincount(np.array(edges).ravel(), minlength=size)
+            t = max(1, int((degree % 2).sum())//2)
+            least[t] = min(least.get(t, 9), slack(edges, size, 200, t))
+    assert min(least.values()) > -1e-9 and least[1] < 1e-3
+    cubic = 0
+    while cubic < 300:
+        size = 2*int(rng.integers(2, 6))
+        edges = rng.permutation(np.repeat(np.arange(size), 3)).reshape(-1, 2).tolist()
+        if all(connected(edges[:i]+edges[i+1:], size) for i in range(len(edges))):
+            assert slack(edges, size, 500, 1) > -1e-9
+            cubic += 1
+    print(f"PASS two-sided length bound by trails, least slack {least[1]:.1e} for one trail, and {cubic} cubic graphs")
+
+
+def zeros_and_length():
+    """| |G|/pi-zeros | <= beta-1 for an eigenfunction of frequency one, and c_+ <= |G|/pi <= E-c_- without bridges.
+
+    The components c_+ and c_- use the edges without a zero and the edges with one. All edges are shorter than pi.
+    """
+    import numpy as np
+
+    rng = np.random.default_rng(5)
+
+    def components(edges, size):
+        label = list(range(size))
+        for a, b in edges:
+            old, new = label[a], label[b]
+            label = [new if v == old else v for v in label]
+        return len(set(label))
+
+    tested, bridged, least = 0, 0, 9.
+    while tested < 1500:
+        size = 2*int(rng.integers(1, 6))
+        edges = rng.permutation(np.repeat(np.arange(size), 3)).reshape(-1, 2).tolist()
+        m = len(edges)
+        if components(edges, size) > 1:
+            continue
+        bridge = any(components(edges[:i]+edges[i+1:], size) > 1 for i in range(m))
+        signs = rng.choice([-1, 1], m)
+        lengths = rng.choice([1, 3, .1], m)*rng.random(m)+1e-3
+
+        def form(kappa):
+            mat = np.zeros((size, size))
+            for (a, b), sign, x in zip(edges, signs, kappa*lengths, strict=True):
+                mat[a, a] += 1/np.tan(x)
+                mat[b, b] += 1/np.tan(x)
+                mat[a, b] -= sign/np.sin(x)
+                mat[b, a] -= sign/np.sin(x)
+            return mat
+
+        def count(kappa):
+            return int((np.linalg.eigvalsh(form(kappa)) < 0).sum())
+
+        high = np.pi/lengths.max()*(1-1e-9)
+        low = high/50
+        first, last = count(low), count(high)
+        if first >= last:
+            continue
+        level = int(rng.integers(first, last))
+        for _ in range(55):
+            middle = (low+high)/2
+            low, high = (low, middle) if count(middle) > level else (middle, high)
+        values, vectors = np.linalg.eigh(form(high))
+        i = np.argmin(abs(values))
+        f = vectors[:, i]
+        if abs(values[i]) > 1e-6 or min(abs(f)) < 1e-6:
+            continue
+        zero = [sign*f[a]*f[b] < 0 for (a, b), sign in zip(edges, signs, strict=True)]
+        length = high*lengths.sum()/np.pi
+        assert abs(length-sum(zero)) < m-size+1e-6
+        if bridge:
+            bridged += 1
+            continue
+        lower = components([e for e, z in zip(edges, zero, strict=True) if not z], size)
+        upper = m-components([e for e, z in zip(edges, zero, strict=True) if z], size)
+        assert lower-1e-6 < length < upper+1e-6
+        least = min(least, length-lower, upper-length)
+        tested += 1
+    print(f"PASS length against zeros for {bridged} eigenfunctions with and {tested} without bridges, slack {least:.1e}")
+
+
+def three_cycles_with_phases():
+    """K4 and the ring with two double edges: n-1 <= |G|/pi <= n+3 with any phases, and sum arctan c >= 0 for n = 4."""
+    import numpy as np
+
+    rng = np.random.default_rng(6)
+    rows, definite = 20000, 0
+    for edges in ([(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)], [(0, 1), (0, 1), (2, 3), (2, 3), (1, 2), (3, 0)]):
+        for _ in range(25):
+            special = rng.choice([.01, .1, .25, 1/3, .5, 2/3, .75, .9, .99], (rows, 6))
+            y = np.pi*np.clip(special+.02*rng.normal(size=(rows, 6)), 1e-3, 1-1e-3)
+            phase = np.exp(1j*rng.choice([0, 1], (rows, 1))*rng.uniform(0, 2*np.pi, (rows, 6)))
+            phase *= rng.choice([-1, 1], (rows, 6))
+            mat = np.zeros((rows, 4, 4), complex)
+            for (a, b), p, x in zip(edges, phase.T, y.T, strict=True):
+                mat[:, a, a] += 1/np.tan(x)
+                mat[:, b, b] += 1/np.tan(x)
+                mat[:, a, b] -= p/np.sin(x)
+                mat[:, b, a] -= p.conj()/np.sin(x)
+            n, length = (np.linalg.eigvalsh(mat) < 0).sum(1), y.sum(1)/np.pi
+            assert (length > n-1-1e-9).all() and (length < n+3+1e-9).all()
+            full = n == 4
+            assert (np.arctan(-1/np.tan(y[full])).sum(1) > -1e-9).all()
+            definite += int(full.sum())
+    print(f"PASS both bounds for three cycles on {100*rows//2} graphs with phases, {definite} with four modes")
+
+
+def chains_of_rings():
+    """Closed chains of r rings, rank r+1, no bridges: 3r modes up to one on length r(3 pi-arccos(7/9))."""
+    import numpy as np
+
+    p, tau = np.pi-np.arctan(np.sqrt(2)), np.arctan(1/np.sqrt(2))
+    assert abs(2*(p+tau)+np.pi-(3*np.pi-np.arccos(7/9))) < 1e-12
+    for r in (4, 5, 6, 20):
+        mat, scale = np.zeros((2*r, 2*r)), 1+1e-9
+        pinned = length = 0
+        for i in range(r):
+            v, w, u = 2*i, 2*i+1, (2*i+2) % (2*r)
+            for a, b, x in ((v, w, scale*p), (v, w, scale*(p+np.pi)), (w, u, 2*scale*tau)):
+                mat[a, a] += 1/np.tan(x)
+                mat[b, b] += 1/np.tan(x)
+                mat[a, b] -= 1/np.sin(x)
+                mat[b, a] -= 1/np.sin(x)
+                pinned += int(x/np.pi)
+                length += x/scale/np.pi
+        n = pinned+int((np.linalg.eigvalsh(mat) < 0).sum())
+        assert n >= 3*r and (n-1 > length) == (r >= 5) and n-1-r/4 <= length
+    print("PASS closed chains of rings violate the window k-1 <= length for five or more rings")
+
+
+def rings_in_a_chain():
+    """Closed chains of r double edges with any phases: |G|/pi >= k-1-max(0, r arccos(7/9)/pi-1)."""
+    import numpy as np
+
+    rng, gamma = np.random.default_rng(14), np.arccos(7/9)
+    # One ring: phase excess L and reflection angle u satisfy L <= -(1-2 gamma/pi) u.
+    p, q, phase = rng.uniform(1e-3, np.pi-1e-3, (3, 10**6))
+    c, s = 1/np.tan(p)+1/np.tan(q), abs(1/np.sin(p)+np.exp(2j*phase)/np.sin(q))
+    x, y = np.arctan2(1, c+s), np.arctan2(1, c-s)
+    u = np.arccos(np.minimum(1, np.sin(y-x)))
+    assert (x+y-np.pi/2-p-q+(1-2*gamma/np.pi)*u < 1e-9).all()
+    # A parallel edge of length c raises the total phase of a piece by at most 2 arctan(tan(c/2)/2) <= c.
+    form = 10**rng.uniform(-2, 2, (10**5, 1, 1))*rng.normal(size=(10**5, 2, 2))
+    form += form.transpose(0, 2, 1).copy()
+    edge, sign = rng.uniform(1e-3, np.pi-1e-3, 10**5), rng.choice([-1, 1], 10**5)
+    more = form.copy()
+    more[:, [0, 1], [0, 1]] += 1/np.tan(edge)[:, None]
+    more[:, [0, 1], [1, 0]] -= (sign/np.sin(edge))[:, None]
+    rise = np.arctan2(1, np.linalg.eigvalsh(more)).sum(1)-np.arctan2(1, np.linalg.eigvalsh(form)).sum(1)
+    assert (rise <= 2*np.arctan(np.tan(edge/2)/2)+1e-7).all()
+    # Inscribed polygons: half the area is at most (1-2/r) times the sum of the u.
+    for r in range(2, 9):
+        psi = np.pi*rng.dirichlet(np.full(r, .7), 10**5)
+        size = 10**rng.uniform(-2, 3, (10**5, 1))
+        u = np.arctan(size*np.sin(psi))
+        t = np.arctan2(np.sqrt(1+size**2)*np.sin(psi), np.cos(psi))
+        assert ((t-psi).sum(1) <= (1-2/r)*u.sum(1)+1e-9).all()
+        # Polygons that wind several times or turn back: psi in (0, pi) with sum a multiple of pi.
+        psi = np.pi*rng.beta(.5, .5, (10**5, r))
+        psi[:, -1] = -psi[:, :-1].sum(1) % np.pi
+        u = np.arctan(size*np.sin(psi))
+        t = np.arctan2(np.sqrt(1+size**2)*np.sin(psi), np.cos(psi))
+        assert ((t-psi).sum(1) <= (1-2/r)*u.sum(1)+1e-9).all()
+    # The same bound from the lifted matrix products, without the description of the critical points.
+    start = np.linspace(0, np.pi, 721)[None, :]
+    for r in range(2, 7):
+        u, turn = rng.uniform(.01, 1.5, (600, r)), np.pi*rng.random((600, r))
+        for step in .4*.7**np.arange(14):
+            angle, total = np.repeat(start, 600, axis=0), np.zeros((600, 721))
+            for i in range(r):
+                stretch = np.exp(np.arccosh(1/np.cos(u[:, i])))[:, None]
+                x, y = np.cos(angle)*stretch, np.sin(angle)/stretch
+                move = turn[:, i:i+1]+np.arctan2(y*np.cos(angle)-x*np.sin(angle), x*np.cos(angle)+y*np.sin(angle))
+                angle, total = angle+move, total+move
+            # Lowering the last rotation by the excess over a multiple of pi lowers every turning by as much.
+            gain = total.min(1)-turn.sum(1)-(1-2/r)*u.sum(1)
+            assert gain.max() < 2e-3
+            near = np.repeat(np.argsort(-gain)[:20], 30)
+            u = np.clip(u[near]+step*rng.normal(size=(600, r)), .01, 1.5)
+            turn = turn[near]+step*rng.normal(size=(600, r))
+    # Direct counts with a local search from random points and, for r >= 5, near the extremal chain.
+    rows, least = 4000, []
+    p, tau = np.pi-np.arctan(np.sqrt(2)), np.arctan(1/np.sqrt(2))
+    for r in range(2, 8):
+        edges = [e for i in range(r) for e in ((2*i, 2*i+1), (2*i, 2*i+1), (2*i+1, (2*i+2) % (2*r)))]
+        bound, best = min(0, 1-r*gamma/np.pi), 9.
+        for start in range(12):
+            turn = np.exp(1j*(rng.uniform(0, 2*np.pi, 3*r) if start % 3 == 0 else np.pi*rng.integers(0, 2, 3*r)))
+            if start >= 8:
+                turn = np.tile([1, -1, 1+0j], r)
+                turn[-1] = (-1)**r if start % 2 else 1
+
+            def slack(y, edges=edges, turn=turn, r=r):
+                mat = np.zeros((len(y), 2*r, 2*r), complex)
+                for (a, b), z, x in zip(edges, turn, y.T, strict=True):
+                    mat[:, a, a] += 1/np.tan(x)
+                    mat[:, b, b] += 1/np.tan(x)
+                    mat[:, a, b] -= z/np.sin(x)
+                    mat[:, b, a] -= z.conjugate()/np.sin(x)
+                return y.sum(1)/np.pi-(np.linalg.eigvalsh(mat) < 0).sum(1)+1
+
+            if start >= 8:
+                y = np.tile([p, p, 2*tau], r)+10**rng.uniform(-5, -1, (rows, 1))*rng.normal(size=(rows, 3*r))
+            else:
+                y = np.pi*rng.random((rows, 3*r))
+            y = np.clip(y, 1e-3, np.pi-1e-3)
+            value = slack(y)
+            for step in .3*.7**np.arange(14):
+                near = np.repeat(y[np.argsort(value)[:40]], 40, axis=0)
+                y = np.clip(near+step*rng.normal(size=near.shape)*(rng.random(near.shape) < .5), 1e-3, np.pi-1e-3)
+                y[::40] = near[::40]
+                value = slack(y)
+            best = min(best, value.min())
+        assert best > bound-1e-9 and (r < 5 or best < bound+.01)
+        least.append(best-bound)
+    edges = [(0, 1), (0, 2), (2, 3), (2, 3), (3, 1), (0, 4), (4, 5), (4, 5), (5, 1)]
+    low = 9.
+    for _ in range(12):
+        turn = rng.choice([-1, 1], 9)
+        y = np.pi*np.clip(rng.random((rows, 9)), 1e-3, 1-1e-3)
+        for step in .3*.7**np.arange(14):
+            mat = np.zeros((len(y), 6, 6))
+            for (a, b), z, x in zip(edges, turn, y.T, strict=True):
+                mat[:, a, a] += 1/np.tan(x)
+                mat[:, b, b] += 1/np.tan(x)
+                mat[:, a, b] -= z/np.sin(x)
+                mat[:, b, a] -= z/np.sin(x)
+            value = y.sum(1)/np.pi-(np.linalg.eigvalsh(mat) < 0).sum(1)+1
+            low = min(low, value.min())
+            near = np.repeat(y[np.argsort(value)[:40]], 40, axis=0)
+            y = np.clip(near+step*rng.normal(size=near.shape)*(rng.random(near.shape) < .5), 1e-3, np.pi-1e-3)
+    assert -1e-9 < low < .1
+    print("PASS closed chains of two to seven double edges, distance to the bound", " ".join(f"{x:.1e}" for x in least))
+
+
+def averaged_zeros():
+    """Step 15: mean loss at a vertex with slopes at 120 degrees, and zeros of random eigenfunctions on the chains."""
+    import numpy as np
+
+    rng, gamma = np.random.default_rng(15), np.arccos(7/9)
+    t = np.tan(np.pi*((np.arange(200001)+.5)/200001-.5))
+    for x, y in rng.normal(size=(50, 2)):
+        assert abs(np.arctan(x+y*t).mean()-np.arctan(x/(1+abs(y)))) < 1e-4
+    rho, theta = np.linspace(0, 1, 201)[:, None, None], np.linspace(0, 2*np.pi, 361)[None, :, None]
+    x = rho*np.cos(theta+2*np.pi/3*np.arange(3))
+    last = 0
+    for size in (.1, .3, .7, 1, 2**.5, 2, 5, 50, 1e4):
+        mean = np.arctan(size*x/(1+size*np.sqrt(np.maximum(0, 1-x*x)))).sum(2)
+        least = 2*np.arctan(size/(2+3**.5*size))-np.arctan(size)
+        assert abs(mean.min()-least) < 1e-9 and -np.pi/6 < least < last
+        last = least
+    assert abs(2*np.arctan(2**.5/(2+6**.5))-np.arctan(2**.5)+gamma/2) < 1e-12
+    p, tau = np.pi-np.arctan(np.sqrt(2)), np.arctan(1/np.sqrt(2))
+    for r in (3, 5, 6):
+        edges = [e for i in range(r) for e in ((2*i, 2*i+1, p), (2*i, 2*i+1, p+np.pi), (2*i+1, (2*i+2) % (2*r), 2*tau))]
+        mat = np.zeros((2*r, 2*r))
+        for a, b, size in edges:
+            mat[a, a] += 1/np.tan(size)
+            mat[b, b] += 1/np.tan(size)
+            mat[a, b] -= 1/np.sin(size)
+            mat[b, a] -= 1/np.sin(size)
+        value, vector = np.linalg.eigh(mat)
+        kernel = vector[:, abs(value) < 1e-9]
+        f = kernel @ rng.normal(size=(kernel.shape[1], 1000))
+        count = 0
+        for a, b, size in edges:
+            zero = np.mod(np.arctan2(-f[a], (f[b]-f[a]*np.cos(size))/np.sin(size)), np.pi)
+            count = count+np.ceil((size-zero)/np.pi)
+        assert (count == 3*r).all()
+    print("PASS mean loss at a vertex, and 3r zeros for random eigenfunctions of the chains")
+
+
+def pinned_graphs():
+    """Wheels with a pinned hub, K33 and the prism with a pinned vertex: at most |G|/pi modes up to one."""
+    import numpy as np
+
+    rng = np.random.default_rng(7)
+    shapes = [[(0, i) for i in range(1, n+1)]+[(i, i % n+1) for i in range(1, n+1)] for n in range(3, 8)]
+    shapes += [[(i, j) for i in range(3) for j in (3, 4, 5)],
+               [(0, 1), (1, 2), (0, 2), (3, 4), (4, 5), (3, 5), (0, 3), (1, 4), (2, 5)]]
+    rows, least = 4000, 9.
+    for edges in shapes:
+        size, m = 1+max(max(e) for e in edges), len(edges)
+        for _ in range(12):
+            signs = rng.choice([-1, 1], m)
+
+            def slack(y, edges=edges, signs=signs, size=size):
+                mat = np.zeros((len(y), size, size))
+                for (a, b), sign, x in zip(edges, signs, y.T, strict=True):
+                    mat[:, a, a] += 1/np.tan(x)
+                    mat[:, b, b] += 1/np.tan(x)
+                    mat[:, a, b] -= sign/np.sin(x)
+                    mat[:, b, a] -= sign/np.sin(x)
+                return y.sum(1)/np.pi-(np.linalg.eigvalsh(mat[:, 1:, 1:]) < 0).sum(1)
+
+            y = np.pi*np.clip(rng.choice([.01, .25, 1/3, .5, .7, .8, .99], (rows, m))+.02*rng.normal(size=(rows, m)),
+                              1e-3, 1-1e-3)
+            value = slack(y)
+            for step in .3*.8**np.arange(20):
+                near = np.repeat(y[np.argsort(value)[:40]], 40, axis=0)
+                y = np.clip(near+step*rng.normal(size=near.shape)*(rng.random(near.shape) < .5), 1e-3, np.pi-1e-3)
+                y[::40] = near[::40]
+                value = slack(y)
+            least = min(least, value.min())
+    assert -1e-9 < least < .05
+    print(f"PASS pinned wheels, K33 and prism, {12*len(shapes)} local searches, least slack {least:.1e}")
+
+
 def hang(parent, tips, top, singles):
     """Add a path of single-tip vertices below top, ending at a vertex with two tips."""
     for i in range(singles+1):
@@ -336,6 +795,15 @@ if __name__ == "__main__":
     local_bounds()
     sharp_assemblies()
     few_modes()
+    zeros()
+    three_cycles()
+    trails()
+    zeros_and_length()
+    three_cycles_with_phases()
+    chains_of_rings()
+    rings_in_a_chain()
+    averaged_zeros()
+    pinned_graphs()
     totals = [0, 0]
     more = [("paths", 0, 3), ("fork", 0, 0), ("triangle", 0, 0)]
     for case in CASES+more:

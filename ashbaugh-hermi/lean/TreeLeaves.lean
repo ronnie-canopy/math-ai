@@ -1,3 +1,4 @@
+import Mathlib.Algebra.Order.Chebyshev
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
@@ -13,7 +14,10 @@ The last part has the estimate (7.1) for a cycle, the loop estimate (L6) and the
 from the notes. For tex/graph-ratio-growth.tex it has the envelope, interval extension and conclusion
 of Theorem 1.1 from their stated inputs, and the type Branch shows that the far end
 in Remark 3.2 has the least torsional deficit, given the least lengths. For Theorem 1.2 it has the last
-estimate. For tex/graph-cycle-cost.tex it has the loss at one join and scalar steps for the savings. Estimates marked as belonging to an earlier proof are not used in the paper now.
+estimate. For tex/graph-cycle-cost.tex it has the loss at one join and scalar steps for the savings.
+For Steps 11 to 13 of notes/graph-cycle-cost.md it has the balance at a vertex, inequality (A) and the
+arithmetic of the counterexample, and for Step 14 the largest gain of one ring and the sum over the sides
+of a polygon. Estimates marked as belonging to an earlier proof are not used in the paper now.
 -/
 
 noncomputable section
@@ -171,6 +175,37 @@ theorem join_quarter (hq : 0 < q) (hq1 : q ≤ 1) {x y z : ℝ} (hx : x < π) (h
   linarith
 
 end quarter
+/-- Two phases and one edge. The product criterion for a pair of vertices. -/
+theorem pair_phase (x a b : ℝ) :
+    Real.sin (x + a) * Real.sin (x + b) - Real.sin a * Real.sin b
+      = Real.sin x * Real.sin (x + a + b) := by
+  have h := Real.sin_sq_add_cos_sq x
+  simp only [Real.sin_add, Real.cos_add]
+  linear_combination (Real.sin a * Real.sin b) * h
+
+/-- Three long edges in a triangle. Here `t` is the room left for the short edges. -/
+theorem triangle_budget {a b t : ℝ} (hb : 0 < b) (hab : b ≤ a) (hs : a + b < Real.pi)
+    (ht : 0 < t) (hd : t = a + 2 * b - Real.pi) :
+    Real.cos a * Real.sin t * Real.sin b ≤ Real.sin (a + b) * Real.sin a := by
+  have sa : 0 < Real.sin a := Real.sin_pos_of_pos_of_lt_pi (by linarith) (by linarith)
+  have sb : 0 < Real.sin b := Real.sin_pos_of_pos_of_lt_pi hb (by linarith)
+  have ss : 0 < Real.sin (a + b) := Real.sin_pos_of_pos_of_lt_pi (by linarith) hs
+  have st : 0 < Real.sin t := Real.sin_pos_of_pos_of_lt_pi ht (by linarith)
+  rcases le_or_gt (Real.pi / 2) a with h | h
+  · have ca : Real.cos a ≤ 0 :=
+      Real.cos_nonpos_of_pi_div_two_le_of_le h (by linarith [Real.pi_pos])
+    nlinarith [mul_pos st sb, mul_pos ss sa]
+  · have ca : 0 ≤ Real.cos a := Real.cos_nonneg_of_mem_Icc ⟨by linarith, h.le⟩
+    have cb : 0 ≤ Real.cos b := Real.cos_nonneg_of_mem_Icc ⟨by linarith, by linarith⟩
+    have h1 : Real.sin t ≤ Real.sin b :=
+      Real.sin_le_sin_of_le_of_le_pi_div_two (by linarith) (by linarith) (by linarith)
+    have h2 : Real.sin b ≤ Real.sin a :=
+      Real.sin_le_sin_of_le_of_le_pi_div_two (by linarith) (by linarith) hab
+    have h3 : Real.cos a * Real.sin t ≤ Real.sin (a + b) := by
+      rw [Real.sin_add]
+      nlinarith [mul_le_mul_of_nonneg_left h1 ca, mul_nonneg sa.le cb]
+    exact mul_le_mul h3 h2 sb.le ss.le
+
 end TreeLeaves
 
 #print axioms TreeLeaves.tan_increment
@@ -1448,8 +1483,316 @@ theorem split_limit {C t r p B X h : ℝ} (hx : X = (1-3*t)*r)
   rw [hx]
   ring
 
+/-- Three slopes with sum zero: the phases at a vertex of degree three add up to less than a quarter wave. -/
+theorem vertex_balance {a b c : ℝ} (h : a+b+c = 0) :
+    |arctan a+arctan b+arctan c| < π/2 := by
+  have npos : ∀ {x : ℝ}, x ≤ 0 → arctan x ≤ 0 := fun {x} hx => by simpa using arctan_mono hx
+  have key : ∀ {x y z : ℝ}, x+y+z = 0 → arctan x+arctan y+arctan z < π/2 := by
+    intro x y z h
+    rcases le_or_gt x 0 with hx | hx
+    · rcases le_or_gt y 0 with hy | hy
+      · linarith [arctan_lt_pi_div_two z, npos hx, npos hy]
+      · have : arctan z ≤ arctan (-x) := arctan_mono (by linarith)
+        rw [arctan_neg] at this; linarith [arctan_lt_pi_div_two y]
+    · have : arctan z ≤ arctan (-y) := arctan_mono (by linarith)
+      rw [arctan_neg] at this; linarith [arctan_lt_pi_div_two x]
+  have n := key (x := -a) (y := -b) (z := -c) (by linarith)
+  rw [arctan_neg, arctan_neg, arctan_neg] at n
+  exact abs_lt.mpr ⟨by linarith, key h⟩
+
+/-- A nonnegative pair covers a third number: its arctangents pay for it. -/
+theorem arctan_cover {p q n : ℝ} (hp : 0 ≤ p) (hq : 0 ≤ q) (h : 0 ≤ p+q+n) :
+    0 ≤ arctan p+arctan q+arctan n := by
+  have m : arctan (-(p+q)) ≤ arctan n := arctan_mono (by linarith)
+  rw [arctan_neg] at m
+  rcases hp.eq_or_lt with rfl | hp'
+  · simp at m ⊢; linarith
+  rcases hq.eq_or_lt with rfl | hq'
+  · simp at m ⊢; linarith
+  linarith [arctan_subadditive hp' hq']
+
+/-- Three negative edges 12, 23, 34 on a path in K₄. -/
+theorem k4_path {a b c d e f : ℝ} (ha : a < 0) (hd : d < 0) (hf : f < 0)
+    (h2 : 0 < a+d+e) (h3 : 0 < b+d+f) (h13 : b^2 < (a+b+c)*(b+d+f)) :
+    0 ≤ arctan a+arctan b+arctan c+arctan d+arctan e+arctan f := by
+  have h1 : b < a+b+c := by
+    by_contra h
+    have hb : 0 < b := by linarith
+    nlinarith [mul_le_mul_of_nonneg_right (not_lt.mp h) h3.le]
+  have x := arctan_cover (p := c) (q := 0) (n := a) (by linarith) le_rfl (by linarith)
+  have y := arctan_cover (p := b) (q := 0) (n := f) (by linarith) le_rfl (by linarith)
+  have z := arctan_cover (p := e) (q := 0) (n := d) (by linarith) le_rfl (by linarith)
+  simp only [arctan_zero] at x y z
+  linarith
+
+/-- K₄ with a negative edge 12. The edges are a = 12, b = 13, c = 14, d = 23, e = 24, f = 34. -/
+theorem k4_edge {a b c d e f : ℝ} (ha : a < 0)
+    (h1 : 0 < a+b+c) (h2 : 0 < a+d+e) (h3 : 0 < b+d+f) (h4 : 0 < c+e+f)
+    (h12 : a^2 < (a+b+c)*(a+d+e)) (h13 : b^2 < (a+b+c)*(b+d+f)) (h14 : c^2 < (a+b+c)*(c+e+f))
+    (h23 : d^2 < (a+d+e)*(b+d+f)) (h24 : e^2 < (a+d+e)*(c+e+f)) :
+    0 ≤ arctan a+arctan b+arctan c+arctan d+arctan e+arctan f := by
+  have one : ∀ {p n : ℝ}, 0 ≤ p → 0 ≤ p+n → 0 ≤ arctan p+arctan n := by
+    intro p n hp h
+    have := arctan_cover (p := p) (q := 0) (n := n) hp le_rfl (by linarith)
+    simpa using this
+  have pos : ∀ {p : ℝ}, 0 ≤ p → 0 ≤ arctan p := fun h => arctan_nonneg.mpr h
+  rcases lt_or_ge b 0 with hb | hb
+  · have hc : 0 < c := by linarith
+    rcases lt_or_ge f 0 with hf | hf
+    · linarith [k4_path (a := a) (b := d) (c := e) (d := b) (e := c) (f := f) ha hb hf
+        (by linarith) (by linarith) (by nlinarith)]
+    rcases lt_or_ge e 0 with he | he
+    · linarith [k4_path (a := b) (b := d) (c := f) (d := a) (e := c) (f := e) hb ha he
+        (by linarith) (by linarith) (by nlinarith)]
+    rcases lt_or_ge d 0 with hd | hd
+    · linarith [one hc.le (by linarith : 0 ≤ c+a), one he (by linarith : 0 ≤ e+d),
+        one hf (by linarith : 0 ≤ f+b)]
+    · linarith [one hc.le (by linarith : 0 ≤ c+b), arctan_cover hd he (by linarith : 0 ≤ d+e+a),
+        pos hf]
+  rcases lt_or_ge c 0 with hc | hc
+  · rcases lt_or_ge f 0 with hf | hf
+    · linarith [k4_path (a := a) (b := e) (c := d) (d := c) (e := b) (f := f) ha hc hf
+        (by linarith) (by linarith) (by nlinarith)]
+    rcases lt_or_ge d 0 with hd | hd
+    · linarith [k4_path (a := c) (b := e) (c := f) (d := a) (e := b) (f := d) hc ha hd
+        (by linarith) (by linarith) (by nlinarith)]
+    rcases lt_or_ge e 0 with he | he
+    · linarith [one hb (by linarith : 0 ≤ b+a), one hd (by linarith : 0 ≤ d+e),
+        one hf (by linarith : 0 ≤ f+c)]
+    · linarith [one hb (by linarith : 0 ≤ b+c), arctan_cover hd he (by linarith : 0 ≤ d+e+a),
+        pos hf]
+  rcases lt_or_ge d 0 with hd | hd
+  · rcases lt_or_ge f 0 with hf | hf
+    · linarith [k4_path (a := a) (b := b) (c := c) (d := d) (e := e) (f := f) ha hd hf
+        (by linarith) (by linarith) (by nlinarith)]
+    · linarith [one (p := e) (by linarith) (by linarith : 0 ≤ e+d),
+        arctan_cover hb hc (by linarith : 0 ≤ b+c+a), pos hf]
+  rcases lt_or_ge e 0 with he | he
+  · rcases lt_or_ge f 0 with hf | hf
+    · linarith [k4_path (a := a) (b := c) (c := b) (d := e) (e := d) (f := f) ha he hf
+        (by linarith) (by linarith) (by nlinarith)]
+    · linarith [one hd (by linarith : 0 ≤ d+e), arctan_cover hb hc (by linarith : 0 ≤ b+c+a),
+        pos hf]
+  rcases lt_or_ge f 0 with hf | hf
+  · linarith [arctan_cover hb hc (by linarith : 0 ≤ b+c+a),
+      arctan_cover hd he (by linarith : 0 ≤ d+e+a), arctan_cover hb hd (by linarith : 0 ≤ b+d+f),
+      arctan_cover hc he (by linarith : 0 ≤ c+e+f)]
+  · linarith [arctan_cover hb hc (by linarith : 0 ≤ b+c+a), pos hd, pos he, pos hf]
+
+/-- Inequality (A) of Step 12 for K₄: principal minors of order one and two suffice. -/
+theorem k4_phase_sum {a b c d e f : ℝ}
+    (h1 : 0 < a+b+c) (h2 : 0 < a+d+e) (h3 : 0 < b+d+f) (h4 : 0 < c+e+f)
+    (h12 : a^2 < (a+b+c)*(a+d+e)) (h13 : b^2 < (a+b+c)*(b+d+f)) (h14 : c^2 < (a+b+c)*(c+e+f))
+    (h23 : d^2 < (a+d+e)*(b+d+f)) (h24 : e^2 < (a+d+e)*(c+e+f)) (h34 : f^2 < (b+d+f)*(c+e+f)) :
+    0 ≤ arctan a+arctan b+arctan c+arctan d+arctan e+arctan f := by
+  have pos : ∀ {p : ℝ}, 0 ≤ p → 0 ≤ arctan p := fun h => arctan_nonneg.mpr h
+  rcases lt_or_ge a 0 with ha | ha
+  · exact k4_edge ha h1 h2 h3 h4 h12 h13 h14 h23 h24
+  rcases lt_or_ge f 0 with hf | hf
+  · linarith [k4_edge (a := f) (b := b) (c := d) (d := c) (e := e) (f := a) hf (by linarith)
+      (by linarith) (by linarith) (by linarith) (by nlinarith) (by nlinarith) (by nlinarith)
+      (by nlinarith) (by nlinarith)]
+  rcases lt_or_ge b 0 with hb | hb
+  · linarith [k4_edge (a := b) (b := a) (c := c) (d := d) (e := f) (f := e) hb (by linarith)
+      (by linarith) (by linarith) (by linarith) (by nlinarith) (by nlinarith) (by nlinarith)
+      (by nlinarith) (by nlinarith)]
+  rcases lt_or_ge c 0 with hc | hc
+  · linarith [k4_edge (a := c) (b := a) (c := b) (d := e) (e := f) (f := d) hc (by linarith)
+      (by linarith) (by linarith) (by linarith) (by nlinarith) (by nlinarith) (by nlinarith)
+      (by nlinarith) (by nlinarith)]
+  rcases lt_or_ge d 0 with hd | hd
+  · linarith [k4_edge (a := d) (b := a) (c := e) (d := b) (e := f) (f := c) hd (by linarith)
+      (by linarith) (by linarith) (by linarith) (by nlinarith) (by nlinarith) (by nlinarith)
+      (by nlinarith) (by nlinarith)]
+  rcases lt_or_ge e 0 with he | he
+  · linarith [k4_edge (a := e) (b := a) (c := d) (d := c) (e := f) (f := b) he (by linarith)
+      (by linarith) (by linarith) (by linarith) (by nlinarith) (by nlinarith) (by nlinarith)
+      (by nlinarith) (by nlinarith)]
+  linarith [pos ha, pos hb, pos hc, pos hd, pos he, pos hf]
+
+/-- A double edge in Step 12: the minor bounds its two phases from below. -/
+theorem double_edge {a a' τ : ℝ} (hS : 0 ≤ a+a') (hτ : 0 ≤ τ)
+    (h : τ+|√(1+a^2)-√(1+a'^2)| ≤ a+a') : arctan τ ≤ arctan a+arctan a' := by
+  wlog haa : a' ≤ a generalizing a a'
+  · linarith [this (a := a') (a' := a) (by linarith) (by rw [abs_sub_comm]; linarith) (by linarith)]
+  have ha : 0 ≤ a := by linarith
+  rcases le_or_gt 0 a' with h' | h'
+  · have k := arctan_cover (p := a) (q := a') (n := -τ) ha h'
+      (by linarith [abs_nonneg (√(1+a^2)-√(1+a'^2))])
+    rw [arctan_neg] at k; linarith
+  -- Let r = √(1+a²)-a and s = √(1+p²)-p with p = -a'. Then a = (1-r²)/(2r) and τ ≤ s-r.
+  obtain ⟨p, rfl⟩ : ∃ p, a' = -p := ⟨-a', by ring⟩
+  have hp : 0 < p := by linarith
+  have root : ∀ {x : ℝ}, 0 ≤ x → ∃ r, √(1+x^2) = x+r ∧ 0 < r ∧ r ≤ 1 ∧ 2*r*x = 1-r^2 := by
+    intro x hx
+    have e : √(1+x^2)^2 = 1+x^2 := sq_sqrt (by positivity)
+    have n : 0 ≤ √(1+x^2) := sqrt_nonneg _
+    refine ⟨√(1+x^2)-x, by ring, ?_, ?_, by nlinarith⟩ <;> nlinarith
+  obtain ⟨r, er, hr, hr1, ra⟩ := root ha
+  obtain ⟨s, es, hs, hs1, sp⟩ := root hp.le
+  rw [neg_sq, er, es] at h
+  have ht : τ ≤ s-r := by linarith [le_abs_self (a+r-(p+s))]
+  have key : τ*(1+a*p) ≤ a-p := by
+    have rs : 0 < r*s := mul_pos hr hs
+    have l : 4*(r*s)*(1+a*p) = 4*(r*s)+(1-r^2)*(1-s^2) := by rw [← ra, ← sp]; ring
+    have m : 4*(r*s)*(a-p) = 2*(s-r)*(1+r*s) := by
+      have : 4*(r*s)*(a-p) = 2*s*(2*r*a)-2*r*(2*s*p) := by ring
+      rw [this, ra, sp]; ring
+    have b : 4*(r*s)+(1-r^2)*(1-s^2) ≤ 2*(1+r*s) := by
+      nlinarith [sq_nonneg (s-r), mul_le_one₀ hr1 hs.le hs1]
+    have g : τ*(4*(r*s)*(1+a*p)) ≤ 4*(r*s)*(a-p) := by
+      rw [l, m]
+      calc τ*(4*(r*s)+(1-r^2)*(1-s^2)) ≤ τ*(2*(1+r*s)) := mul_le_mul_of_nonneg_left b hτ
+        _ ≤ (s-r)*(2*(1+r*s)) := mul_le_mul_of_nonneg_right ht (by positivity)
+        _ = 2*(s-r)*(1+r*s) := by ring
+    nlinarith
+  have q : arctan a - arctan p = arctan ((a-p)/(1+a*p)) := by
+    rw [sub_eq_add_neg, ← arctan_neg, arctan_add (by nlinarith)]
+    congr 1; ring
+  rw [arctan_neg, ← sub_eq_add_neg, q]
+  exact arctan_mono ((le_div_iff₀ (by positivity)).mpr key)
+
+/-- Concavity of the arctangent at the midpoint. -/
+theorem mean_arctan {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) :
+    arctan x+arctan y ≤ 2*arctan ((x+y)/2) := by
+  set t := (x+y)/2
+  have ht : 0 ≤ t := by positivity
+  have step : ∀ {u w : ℝ}, 0 ≤ u → 0 ≤ w → arctan u-arctan w = arctan ((u-w)/(1+u*w)) := by
+    intro u w hu hw
+    rw [sub_eq_add_neg, ← arctan_neg, arctan_add (by nlinarith [mul_nonneg hu hw])]
+    congr 1; ring
+  wlog h : x ≤ y generalizing x y
+  · have := this hy hx (by positivity) (by linarith)
+    rw [add_comm y x] at this; linarith
+  have g : arctan y-arctan t ≤ arctan t-arctan x := by
+    rw [step hy ht, step ht hx]
+    apply arctan_mono
+    have e : y-t = t-x := by simp only [t]; ring
+    rw [e]
+    have hxy : x ≤ t := by simp only [t]; linarith
+    exact div_le_div_of_nonneg_left (by linarith) (by positivity)
+      (by nlinarith [mul_le_mul_of_nonneg_left h ht])
+  linarith
+
+/-- Inequality (A) of Step 12 for the ring with double edges a, a' and b, b' and single edges c, d. -/
+theorem ring_phase_sum {a a' b b' c d : ℝ}
+    (h1 : 0 < a+a'+d) (h2 : 0 < a+a'+c) (h3 : 0 < b+b'+c) (h4 : 0 < b+b'+d)
+    (h12 : (√(1+a^2)-√(1+a'^2))^2 ≤ (a+a'+c)*(a+a'+d))
+    (h34 : (√(1+b^2)-√(1+b'^2))^2 ≤ (b+b'+c)*(b+b'+d))
+    (h23 : c^2 < (a+a'+c)*(b+b'+c)) :
+    0 ≤ arctan a+arctan a'+arctan b+arctan b'+arctan c+arctan d := by
+  have mono : ∀ {x y : ℝ}, 0 ≤ x+y → 0 ≤ arctan x+arctan y := by
+    intro x y h
+    have := arctan_mono (show -y ≤ x by linarith)
+    rw [arctan_neg] at this; linarith
+  -- One double edge with negative sum is paid for by the two single edges.
+  have low : ∀ {x y : ℝ}, x+y < 0 → 0 < x+y+c → 0 < x+y+d →
+      0 ≤ arctan x+arctan y+arctan c+arctan d := by
+    intro x y hn hc hd
+    rcases le_or_gt 0 x with hx | hx
+    · linarith [arctan_cover hx (by linarith : 0 ≤ c) (by linarith : 0 ≤ x+c+y),
+        arctan_nonneg.mpr (by linarith : 0 ≤ d)]
+    rcases le_or_gt 0 y with hy | hy
+    · linarith [arctan_cover hy (by linarith : 0 ≤ c) (by linarith : 0 ≤ y+c+x),
+        arctan_nonneg.mpr (by linarith : 0 ≤ d)]
+    · linarith [mono (by linarith : 0 ≤ c+x), mono (by linarith : 0 ≤ d+y)]
+  rcases lt_or_ge (a+a') 0 with hS | hS
+  · have hT : 0 ≤ b+b' := by
+      by_contra hT
+      have hc : 0 < c := by linarith
+      nlinarith [mul_lt_mul'' (by linarith : a+a'+c < c) (by linarith : b+b'+c < c) h2.le h3.le]
+    linarith [low hS h2 h1, mono hT]
+  rcases lt_or_ge (b+b') 0 with hT | hT
+  · linarith [low hT h3 h4, mono hS]
+  rcases le_or_gt 0 (c+d) with hcd | hcd
+  · linarith [mono hS, mono hT, mono hcd]
+  -- Both single edges together are negative. Each double edge pays for their mean.
+  have pay : ∀ {x y : ℝ}, 0 ≤ x+y → 0 < x+y+c → 0 < x+y+d →
+      (√(1+x^2)-√(1+y^2))^2 ≤ (x+y+c)*(x+y+d) → arctan (-(c+d)/2) ≤ arctan x+arctan y := by
+    intro x y h hc hd m
+    refine double_edge h (by linarith) ?_
+    have : |√(1+x^2)-√(1+y^2)| ≤ x+y+(c+d)/2 :=
+      abs_le_of_sq_le_sq (by nlinarith [sq_nonneg (c-d)]) (by linarith)
+    linarith
+  have two : 0 ≤ 2*arctan (-(c+d)/2)+arctan c+arctan d := by
+    have half : ∀ {x y : ℝ}, x ≤ y → x+y < 0 → 0 ≤ 2*arctan (-(x+y)/2)+arctan x+arctan y := by
+      intro x y hxy hs
+      have ht : 0 < -(x+y)/2 := by linarith
+      rcases le_or_gt 0 y with hy | hy
+      · have i := arctan_subadditive ht ht
+        have k := arctan_cover (p := -(x+y)) (q := y) (n := x) (by linarith) hy (by linarith)
+        rw [show -(x+y)/2+-(x+y)/2 = -(x+y) by ring] at i
+        linarith
+      · have v := mean_arctan (x := -x) (y := -y) (by linarith) (by linarith)
+        rw [arctan_neg, arctan_neg, show (-x+-y)/2 = -(x+y)/2 by ring] at v
+        linarith
+    rcases le_total c d with h | h
+    · exact half h hcd
+    · have := half h (by linarith : d+c < 0)
+      rw [add_comm d c] at this; linarith
+  linarith [pay hS h2 h1 h12, pay hT h3 h4 h34]
+
+/-- Step 13: the two vertex values of the ring are free at frequency one, and five rings in a closed chain
+have at least fifteen modes up to one on a length below fourteen half waves. -/
+theorem chain_of_rings {p τ : ℝ} (hp : cos p = -(1/√2)*sin p) (hτ : cos τ = √2*sin τ)
+    (sp : sin p ≠ 0) (sτ : sin τ ≠ 0) :
+    cos τ/sin τ+2*(cos p/sin p) = 0 ∧ 5*(3*π-arccos (7/9)) < 14*π := by
+  constructor
+  · rw [hp, hτ]
+    have h : √2*√2 = 2 := mul_self_sqrt (by norm_num)
+    have n : √2 ≠ 0 := by positivity
+    field_simp
+    nlinarith
+  · have a : π/5 < arccos (7/9) := by
+      have c : (7/9 : ℝ) < cos (π/5) := by
+        rw [cos_pi_div_five]
+        have : (19/9 : ℝ) < √5 := by
+          rw [show (19/9 : ℝ) = √((19/9)^2) from (sqrt_sq (by norm_num)).symm]
+          exact sqrt_lt_sqrt (by norm_num) (by norm_num)
+        linarith
+      have d := arccos_lt_arccos (by norm_num : (-1 : ℝ) ≤ 7/9) c (cos_le_one _)
+      rwa [arccos_cos (by positivity) (by linarith [pi_pos])] at d
+    linarith
+
+/-- Step 14, one ring: the largest gain of a symmetric ring, attained at `tan v = √2`. -/
+theorem ring_gain {T : ℝ} (hT : 0 ≤ T) :
+    arctan T - arctan (T / 2) ≤ arctan (√2 / 4) := by
+  have hs : √2 * √2 = 2 := Real.mul_self_sqrt (by norm_num)
+  have h0 : 0 < √2 := Real.sqrt_pos.mpr (by norm_num)
+  have h1 : arctan T - arctan (T / 2) = arctan (T / (2 + T ^ 2)) := by
+    have h : arctan T + arctan (-(T / 2)) = arctan ((T + -(T / 2)) / (1 - T * -(T / 2))) :=
+      Real.arctan_add (by nlinarith [sq_nonneg T])
+    rw [Real.arctan_neg] at h
+    rw [sub_eq_add_neg, h]
+    congr 1
+    have : (2 + T ^ 2) ≠ 0 := by positivity
+    have : (1 - T * -(T / 2)) ≠ 0 := by nlinarith [sq_nonneg T]
+    rw [div_eq_div_iff (by assumption) (by assumption)]
+    ring
+  rw [h1]
+  apply Real.arctan_strictMono.monotone
+  rw [div_le_div_iff₀ (by positivity) (by norm_num)]
+  nlinarith [mul_nonneg h0.le (sq_nonneg (T - √2))]
+
+/-- Step 14, a closed polygon of `r` sides with its centre inside: if the defect of each side is at
+least `2 ψ u / π` and longer sides have larger angles, the defects add up to `2/r` of the sum of `u`. -/
+theorem polygon_budget {ι : Type*} [Fintype ι] [Nonempty ι] (u ψ D : ι → ℝ)
+    (hmono : Monovary u ψ) (hψ : ∑ i, ψ i = π) (hD : ∀ i, 2 / π * (ψ i * u i) ≤ D i) :
+    2 / (Fintype.card ι : ℝ) * ∑ i, u i ≤ ∑ i, D i := by
+  have hr : (0 : ℝ) < Fintype.card ι := by exact_mod_cast Fintype.card_pos
+  have h : (∑ i, u i) * ∑ i, ψ i ≤ Fintype.card ι * ∑ i, u i * ψ i :=
+    hmono.sum_mul_sum_le_card_mul_sum
+  rw [hψ] at h
+  have e : ∑ i, 2 / π * (ψ i * u i) = 2 / π * ∑ i, u i * ψ i := by
+    rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl fun i _ => by ring
+  have l : 2 / (Fintype.card ι : ℝ) * ∑ i, u i ≤ 2 / π * ∑ i, u i * ψ i := by
+    rw [div_mul_eq_mul_div, div_mul_eq_mul_div, div_le_div_iff₀ hr pi_pos]
+    nlinarith
+  exact (l.trans_eq e.symm).trans (Finset.sum_le_sum fun i _ => hD i)
 
 end TreeLeaves
+
 end
 
 #print axioms TreeLeaves.tan_phi
@@ -1512,3 +1855,16 @@ end
 #print axioms TreeLeaves.group_slope
 #print axioms TreeLeaves.split_support
 #print axioms TreeLeaves.split_limit
+#print axioms TreeLeaves.pair_phase
+#print axioms TreeLeaves.triangle_budget
+#print axioms TreeLeaves.arctan_cover
+#print axioms TreeLeaves.k4_path
+#print axioms TreeLeaves.k4_edge
+#print axioms TreeLeaves.k4_phase_sum
+#print axioms TreeLeaves.double_edge
+#print axioms TreeLeaves.mean_arctan
+#print axioms TreeLeaves.ring_phase_sum
+#print axioms TreeLeaves.vertex_balance
+#print axioms TreeLeaves.chain_of_rings
+#print axioms TreeLeaves.ring_gain
+#print axioms TreeLeaves.polygon_budget

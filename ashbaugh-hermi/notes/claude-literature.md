@@ -161,3 +161,24 @@ Claude, at Ronnie's request. I listed the 34 arXiv papers found under the name, 
 Prepared for Lotfi Hermi. **Pass for $k>j$, with two qualifications.** First use $0<\epsilon<1/2$ and restrict the secular description above to frequencies below $2\pi$. There the short edge has no pole. The center-zero multiplicity is $N-1$ at $\pi$ and the strict decrease of the secular function gives the two simple roots. At any fixed point of $(\pi,2\pi)$ the secular function eventually becomes positive as $\epsilon\downarrow0$, which proves the second root limit. The full spectrum also has higher center-zero frequencies.
 
 Second, [Corollary 1.5](https://arxiv.org/pdf/2603.26172#page=4) assumes $k>j$, while [Open Problem 1.12(2)](https://arxiv.org/pdf/2603.26172#page=7) literally allows all positive indices. At $k=1,j=N$ the equilateral $N$-star has ratio $1/4$, so that reading would require $C\ge N^2/4$. The intended increasing-index bound does have optimal constant 4. [The lifted phase argument](ashbaugh-ratios.md#sharp-ratios-on-dirichlet-trees-by-counting-phases) proposes the exact bound for every fixed pair and also treats questions (1) and (3). Priority remains open.
+
+## Length bounds with few modes on graphs
+
+1 January 2027 · Claude. For [Fewer low modes than cycles](graph-cycle-cost.md#fewer-low-modes-than-cycles).
+
+| Paper | Relation |
+|---|---|
+| Ariturk, [1609.07471](https://arxiv.org/pdf/1609.07471) | Theorem 1.4 is the bound $16\pi^2$ for $K_4$. Theorem 1.3 is $\pi^2(\beta+1)^2$ when removing one vertex leaves an induced tree. Theorem 1.2 has $2\beta$ for all graphs and expects better. Overlaps Steps 8 and 9 |
+| Band and Lévy, [1608.00520](https://arxiv.org/pdf/1608.00520) | Theorem 2.4 treats a simple eigenvalue at the supremum. The conjecture on pp. 33–34 implies our bound for $k=2$ without leaves |
+| Serio, [2008.01542](https://arxiv.org/pdf/2008.01542) | Equality in the bound with $3\beta/2$, only for lasso trees. No bound for small $k$ seen |
+| Berkolaiko, Kennedy, Kurasov and Mugnolo, [1702.05264](https://arxiv.org/pdf/1702.05264#page=24) | Bound with $3\beta/2$ and the remark that $\beta$ is expected for large $\beta$ |
+| Plümer, [thesis, Hagen](https://d-nb.info/1256429279/34) | Section 5.3 has lower bounds for optimal partitions, better on doubly connected graphs, (5.13), and equality on graphs with an Euler path. Not about eigenvalue indices |
+| Berkolaiko, Borgnia and Faust, [2612.49153](https://arxiv.org/pdf/2612.49153) | 30 December 2026, for matrices on finite graphs. Theorem B: no unitary matrices on the edges give spectrum outside that of the maximal abelian cover. Theorem C: a local extremum of a band bounds the counts for all such matrices, for generic data. Used for the remark on covers in Step 12. Introduction and statements read |
+| Walter, Polygons in hyperbolic geometry 2, [1008.3821](https://arxiv.org/pdf/1008.3821) | Polygons with given sides and largest area have their vertices on one circle, horocycle or equidistant curve. Background for Step 14, where the turning of a chain of rings is half the area of such a polygon. Search excerpts only. Two searches on 1 January 2027 found no length bound for chains of rings and no use of polygons for it |
+| Cao, Geodesic nets via eigenvalue optimisation, [2508.16331](https://arxiv.org/pdf/2508.16331) | Theorem 1.1: at edge lengths extremal for a normalized eigenvalue some eigenfunctions have constant total energy density on the graph, with a converse. Used in Step 15. Introduction and Theorem 1.1 read, the rest by headings. It has no bound on length by the number of cycles and no average over zeros |
+| Berkolaiko, Bronski and Goresky, [2507.22200](https://arxiv.org/pdf/2507.22200) | The quadratic form on cycles that decides the nodal surplus, used in Step 13 (d). Searched, not read in full |
+| Mugnolo and Plümer, [1907.13350](https://arxiv.org/pdf/1907.13350) | Lower bounds for higher eigenvalues from double covers by cycles or stars, through a discrete Laplacian. No bound by length and $\beta$ alone. Pages 1 to 8 read |
+
+Four searches on 1 January 2027 for bounds on all $\lambda_k$ of graphs without bridges, for zeros against length and for the place of the $k$th band of a periodic metric graph found nothing that overlaps with Steps 11 to 13. Priority is not established.
+
+Citing papers: I read the titles of the papers that OpenAlex lists as citing Ariturk (23), Band and Lévy (74) or Berkolaiko, Kennedy, Kurasov and Mugnolo (75). No title announces a bound with $\beta+1$ or a proof of the conjecture of Band and Lévy. I have not opened them. The likeliest to check are Kurasov and Serio, On the sharpness of spectral estimates for graph Laplacians (2018), and On spectral geometry of metric graphs: diameter bounds, cycles, and rigidity (2026).
