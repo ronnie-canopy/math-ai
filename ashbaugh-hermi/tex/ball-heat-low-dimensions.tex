@@ -7,14 +7,27 @@
 \numberwithin{equation}{section}
 \newcommand{\R}{\mathbb R}
 \newcommand{\ee}{\mathrm e}
-\title[Heat traces of balls in low dimensions]{Heat trace comparison for balls in dimensions one through four}
-\date{Draft of December 28, 2026, prepared for Lotfi Hermi}
+\title[Heat traces of balls]{Heat trace comparison for balls in different dimensions}
+\date{Draft of January 1, 2027, prepared for Lotfi Hermi}
 \subjclass[2020]{Primary 35K08; Secondary 35P15, 52A22, 60J65}
 \keywords{Heat trace, Dirichlet Laplacian, ball, Brownian bridge, mixed volumes}
 \begin{document}
 \begin{abstract}
-With a natural normalization of time, we compare the Dirichlet heat traces of
-the unit balls in dimensions one through four. The normalized trace increases strictly with dimension at every time. For every fixed pair of consecutive dimensions the comparison holds at sufficiently short times by convex geometry of the Brownian bridge. The last two all-time comparisons use interval arithmetic on finite ranges of times.
+We compare the Dirichlet heat traces of unit balls after scaling
+time to match the first two heat coefficients. For all sufficiently
+large $d$ and every $t>0$ the normalized trace increases from dimension
+$d$ to $d+1$ by a factor exceeding $\exp(4t/(d(d+1)))$, with $4$
+sharp. The proof uses a radial bridge, the heat trace on the sphere
+and a conditional moment of a Brownian excursion. Given its area
+$A$, the expected integral of its squared height is $6A^2/5$.
+On a common short interval the scaled logarithmic gaps decrease
+strictly with dimension to a limit greater than four. Their order
+reverses for some pairs at large times.
+The sharp factor holds from time $d/4$ for $d\ge32$, from $d/5$
+for $d\ge64$ and from $d/6$ for $d\ge256$. In every dimension
+strict increase holds for $0<t\le1/1000$ and for $t\ge d/3$.
+For dimensions one through ninety-six we prove strict increase at all
+positive times using interval arithmetic on bounded intervals.
 \end{abstract}
 \maketitle
 
@@ -30,7 +43,7 @@ that the first two terms of the expansion at $t=0$ do not depend on the dimensio
  H_d(t)=1-\sqrt{3\pi t}+O(t).
 \]
 For the heat coefficients of balls see Levitin \cite{Lev}.
-We ask whether $H_{d+1}>H_d$ at every time, and we prove this for $d=1,2,3$.
+We ask whether $H_{d+1}>H_d$ at every time. We prove this for $1\le d\le95$ and for all sufficiently large $d$.
 
 \begin{theorem}\label{onetwo}
 For every $t>0$ one has $H_2(t)>H_1(t)$.
@@ -44,12 +57,60 @@ For every $t>0$ one has $H_3(t)>H_2(t)$.
 For every $t>0$ one has $H_4(t)>H_3(t)$.
 \end{theorem}
 
-The all-time question for $d\ge4$ remains open here. By Luttinger's inequality \cite{L,BLL}, \cite[Corollary~6]{Fra}, balls maximize the heat trace at given volume, and
+\begin{theorem}[computer assisted]\label{fivesix}
+For every $t>0$ one has $H_{96}(t)>H_{95}(t)>\cdots>H_4(t)$.
+\end{theorem}
+
+\begin{theorem}\label{eventual}
+There exists an integer $d_0$ such that for every $d\ge d_0$ and every $t>0$,
+\[
+ \log\frac{H_{d+1}(t)}{H_d(t)}>\frac{4t}{d(d+1)} .
+\]
+The constant $4$ is best possible even for each such fixed $d$.
+\end{theorem}
+Sharpness follows from the expansion in Section~\ref{sec:34}.
+In particular, for $d\ge d_0$,
+\[
+ H_d(t)<\ee^{-4t/d}\,\ee^{-t}\mathbb E\ee^{-\sqrt{24t}\,A},
+\]
+where $A$ is the area of a standard Brownian excursion. Indeed
+$\ee^{4t/d}H_d(t)$ increases strictly and Theorem~\ref{bounded}
+gives its limit. We do not obtain a numerical $d_0$.
+Theorem~\ref{effective} gives explicit time thresholds $d/4,d/5,d/6$
+starting at dimensions $32,64,256$, respectively. Does this factor hold for all $d\ge1$ and all $t>0$?
+
+
+Put
+\[
+ S_d(t)=\frac{d(d+1)}t\log\frac{H_{d+1}(t)}{H_d(t)},
+ \qquad \Delta S_d=S_{d+1}-S_d.
+\]
+The sharp factor is equivalent to $S_d>4$. Close to zero the
+scaled gaps themselves are strictly ordered.
+
+\begin{theorem}\label{gaporder}
+There exists $\tau>0$ such that for $0<t<\tau$,
+\[
+ S_1(t)>S_2(t)>\cdots>\lim_{d\to\infty}S_d(t)
+ = D(\sqrt{24t})=4+\sqrt{3\pi t}+O(t)>4 ,
+\]
+where $D$ is given in Theorem~\ref{bounded}. More generally,
+for each fixed integer $k\ge1$ there is $\tau_k>0$ such that
+$(-1)^k\Delta^k S_d(t)>0$ for all $d\ge1$ and $0<t<\tau_k$.
+\end{theorem}
+The thresholds here are not explicit and may depend on the order
+of the difference. The restriction on time is essential for the
+ordering of $S_d$. In fact $S_2(t)>S_1(t)$ for all sufficiently
+large $t$, as shown in Section~\ref{sec:gaporder}.
+
+For ordinary strict ordering, the only remaining range is
+$96\le d<d_0$ and $1/50<t<d/5$, with the upper endpoint reduced
+to $d/6$ when $d\ge256$. By Luttinger's inequality \cite{L,BLL}, \cite[Corollary~6]{Fra}, balls maximize the heat trace at given volume, and
 the comparison of balls in different dimensions enters the study of heat trace bounds that are uniform in the
 dimension \cite{heatmain}. The results here are independent of that paper.
 
 The proof of Theorem~\ref{onetwo} in Section~\ref{sec:12} is elementary. Theorem~\ref{twothree} is proved in Section~\ref{sec:23}. Its
-short and long times are treated by hand, and the interval $[1/90,3/20]$ by a computation in ball arithmetic. Section~\ref{sec:34} extends the argument to the four-ball.
+short and long times are treated by hand, and the interval $[1/90,3/20]$ by a computation in ball arithmetic. Section~\ref{sec:34} extends the argument to the four-ball. Section~\ref{sec:uniform} proves the common short-time bound. Section~\ref{sec:56} proves the ordering for $t\ge d/3$ in every dimension and completes the comparisons through dimension ninety-six. Sections~\ref{sec:angular}--\ref{sec:alltimes} prove Theorems~\ref{eventual} and~\ref{gaporder}.
 
 \section{From the interval to the disc}\label{sec:12}
 
@@ -352,27 +413,1046 @@ one eighth of the arguments, raised to the eighth power.
 Both upper terms decay faster than the lower one.
 \end{proof}
 
+\section{A common interval in all dimensions}\label{sec:uniform}
+The single-dimension expansion in Section~\ref{sec:34} loses two powers
+of $d$ on subtraction. We couple the two bridge problems before
+estimating their difference. The smaller ball is tested at the time
+that is most restrictive for the larger ball, with one coordinate deleted.
+
+\begin{theorem}\label{uniform}
+For $d\ge3$ and $0<t\le1/1000$,
+\[
+ H_{d+1}(t)-H_d(t)\ge\frac{t}{5d(d+1)}.
+\]
+The same bound holds up to $1/400$ for $d\ge12$, up to $1/120$
+for $d\ge32$, and up to $1/50$ for $d\ge64$.
+Moreover
+\[
+ \lim_{t\downarrow0}\inf_{d\ge1}
+ \frac{d(d+1)}{t}\big(H_{d+1}(t)-H_d(t)\big)=4 .
+\]
+\end{theorem}
+\begin{proof}
+Write $e=d+1$ and $h=\sqrt{24t}\le .16$, so the spatial
+scale in dimension $j$ is now $h/j$. Use a scalar standard bridge $B$
+and an independent $d$-dimensional standard bridge $Y$ on $[0,1]$.
+Put
+\[
+ M=\max B,\quad S=\arg\max B,\quad
+ W(s)=|Y(s)|^2/d,\quad V=\max W .
+\]
+The bound $\mathbb P(\max |B|>x)\le 2\ee^{-2x^2}$ gives
+$\mathbb EV\le1$, $\mathbb EV^2\le1$ by bounding $V$ by the
+mean of the coordinatewise squared maxima. Also
+$\mathbb EM<.627$, $\mathbb EM^2=1/2$, $\mathbb EM^3<.471$
+and $\mathbb EM^4=1/2$.
+
+\smallskip\noindent\emph{A Gaussian comparison.}
+We first show that
+\begin{equation}\label{perturbed}
+ \mathbb E\max_s\{B(s)+W(s)/4\}-\mathbb EM\le .073 .
+\end{equation}
+Represent the first maximum by taking the supremum of
+$B(s)+v\cdot Y(s)-d|v|^2$ over $(s,v)\in[0,1]\times\R^d$.
+Replacing the Gaussian part by
+\[
+ \sqrt{1+|v|^2}\, B(s)+v\cdot Z/2 ,
+\]
+with $Z$ an independent standard Gaussian vector in $\R^d$,
+can only increase the expected supremum. Indeed write $r_v=\sqrt{1+|v|^2}$
+and $C$ for the bridge covariance. The new increment variance minus the
+old one between $(s,v)$ and $(s',w)$ is
+\[
+ \tfrac14|v-w|^2-2C(s,s')(r_v r_w-1-v\cdot w)\ge0 ,
+\]
+since $0\le C\le1/4$ and the doubled bracket is
+$|v-w|^2-(r_v-r_w)^2$.
+This is the Fernique--Sudakov comparison~\cite[Theorem~10.18]{Tropp}
+with a common deterministic drift. To include the drift, on a finite set
+interpolate the covariance linearly from old to new in the expectation
+of $\epsilon\log\sum_i\exp((X_i-d|v_i|^2)/\epsilon)$.
+Gaussian integration by parts gives the derivative as the sum of
+the increment variance differences times $p_i p_j/(4\epsilon)$ over
+ordered pairs, with $p_i$ the normalized exponential weights.
+Let $\epsilon$ decrease to zero, then exhaust a countable dense set
+including $(0,0)$ by continuity and monotone convergence.
+
+Maximize first in $s$. On $M\le2$ use $r_v\le1+|v|^2/2$.
+After subtracting $M$ the result is at most
+$|Z|^2/(16(d-M/2))$. On $M>2$ use $r_v\le1+|v|$ to obtain
+$(M+|Z|/2)^2/(4d)$. Thus the left side of~\eqref{perturbed}
+is at most
+\[
+ \frac1{16}\left(1+\frac{.627}{2d-2}\right)
+ +\left(\frac{9}{4d}+\frac18\right)\ee^{-8}<.073 ,
+\]
+using $\mathbb E[M^2{\bf1}_{M>2}]=(4+1/2)\ee^{-8}$.
+
+\smallskip\noindent\emph{The contact time.}
+Work on the event $A$ that $h\max|B|\le d/4$ and
+$h^2dV/e^2\le1/20$. With $p=\mathbb P(A^c)$,
+\[
+ p\le 2\ee^{-d^2/(8h^2)}+2d\ee^{-e^2/(10dh^2)}
+ <\min\{10^{-8},10^{-5}h^2/(2de)\}.
+\]
+The two upper terms even after multiplication by $de/h^2$ decrease
+with $d\ge3$ and increase with $h\le.16$, so it suffices to insert
+$d=3,h=.16$. The bounds on the event ensure that the origin is an
+admissible starting point for the larger bridge and all the projections
+to dimension $d$ at their respective scales. In the radial integral
+for dimension $e$ the allowed radii therefore form $[0,1-hz/e]$, where
+\[
+ z=\max_s\left(B(s)+\frac{hdW(s)/e}{1+\sqrt{1-h^2dW(s)/e^2}}\right).
+\]
+At the first maximizing time $\sigma$ put $w=W(\sigma)$ and
+$c=\sqrt{1-h^2dw/e^2}$. In particular
+\[
+ M+\frac{hd}{2e}W(S)\le z\le M+.51hw.
+\]
+Denote by $\mathbb E_A$ integration with the indicator of $A$.
+Cyclically shifting a bridge and subtracting its value at the new
+origin preserves its law by the increment covariance. Thus the
+almost surely unique $S$ is uniform modulo one. By independence
+$\mathbb EW(S)=\int_0^1s(1-s)\,ds=1/6$, so
+$\mathbb E_A W(S)\ge1/6-\sqrt p$. Testing~\eqref{perturbed}
+at $\sigma$ on $A$ and at $S$ elsewhere gives
+\begin{equation}\label{contactbudget}
+ \mathbb E_A w\le
+ \frac{.073-.0624h}{.25-.51h}<.375 .
+\end{equation}
+Indeed $B(\sigma)\ge z-.51hw$.
+
+\smallskip\noindent\emph{Deleting a coordinate.}
+Put $F_j(x)=(1-hx/j)_+^j$. The larger radial integral is $F_e(z)$.
+Delete coordinate $i$ of $Y$ and use the same time $\sigma$.
+Writing $y_i=Y_i(\sigma)^2$, the lower-dimensional maximum is at least
+\[
+ B(\sigma)+\frac d h\left(1-\sqrt{1-h^2(dw-y_i)/d^2}\right)
+ \ \ge\ z+\frac h{2c}(w/e-y_i/d)=:z+\Delta_i .
+\]
+For the inequality apply the tangent at $dw/e$ to the convex function
+$q\mapsto(e/h)(1-\sqrt{1-h^2q/e})$, evaluated at $(dw-y_i)/d$.
+Replacing $e$ by $d$ in that function only increases it.
+
+The projected radial integral is at most $F_d(z+\Delta_i)$.
+For $z+\Delta_i\ge0$ this is at most
+$F_d(z)+F_d'(z)\Delta_i+h^2\Delta_i^2/2$ by the second derivative bound.
+For a negative argument use the same upper bound for the integral:
+the quadratic is already at least one at argument zero and increases
+further to the left. Averaging over the deletion index, the mean
+increment is $-hw/(2cde)$ and the mean square is at most
+$h^2\sum_i y_i^2/(4c^2d^3)$, by expansion. Each $\mathbb E_A y_i^2\le1$.
+Thus the mean projected integral on $A$, integrated over paths,
+exceeds $\mathbb E_A F_d(z)$ by at most
+\[
+ \frac{h^2}{2de}\left(
+ \frac{\mathbb E_A w}{\sqrt{.95}}+\frac{h^2 e}{4\cdot .95d}\right).
+\]
+
+On $A$ one has $0\le hz/d<1$. Expanding the two logarithms gives
+$\log(F_e(z)/F_d(z))\ge h^2z^2/(2de)$. Hence
+\[
+ \frac{2de}{h^2}\mathbb E_A(F_e(z)-F_d(z))
+ \ge \mathbb E_A[M^2(1-hM-.51h^2V)]
+ \ge \tfrac12-\sqrt p-.471h-.255h^2 ,
+\]
+by independence of $M,V$. Each projection has the required marginal
+law. Subtract its cost and allow loss $p$ on the excluded paths.
+The result is
+\[
+ \frac{2de}{h^2}(H_e-H_d)
+ \ge \tfrac12-.0001-.471h-.255h^2
+ -\frac{.375}{\sqrt{.95}}-\frac{h^2}{3\cdot .95}-.00001>.02 .
+\]
+This proves the first assertion.
+
+For $d\ge12$ take $h\le .245$, which includes $t\le1/400$.
+The two bounds on $p$ still hold by substitution at $d=12$.
+In~\eqref{perturbed} replace $W/4$ by $W/2$, thus replacing the
+penalty $d|v|^2$ by $d|v|^2/2$. The two estimates on $M\le2$
+and $M>2$ now give the bound
+\[
+ \tfrac18(1+.627/(d-2))+(9/(2d)+1/4)\ee^{-8}<.134 .
+\]
+Since $d(1/6-\sqrt p)/(2e)>.076$, the right side of
+\eqref{contactbudget} can be replaced by
+$(.134-.076h)/(.5-.51h)<.308$.
+With $.308$ in place of $.375$ the final lower bound still
+exceeds $.03$.
+
+For $d\ge32$ we can do better by keeping the derivative of $F_d$
+in the linear cost of deletion. We treat $d\ge D$ and
+$.06\le h^2\le H^2$ with either row of the table
+\[
+\begin{array}{cc|ccc}
+ D&H&v_0&U_1&U_2\\ \hline
+ 32&.45&.32&.363&.136\\
+ 64&.70&.30&.327&.109
+\end{array}
+\]
+where $U_1,U_2$ bound the first two moments of $V$.
+Here $\sqrt{dV}$ is the maximum of a standard Bessel bridge.
+For its exact distribution see Pitman and Yor~\cite[(2)--(5)]{PY}.
+For $v>1/4$ we use
+\[
+ \mathbb P(V\ge v)\le\exp\{-dI(v)\},\qquad
+ I(v)=(4v-1-\log(4v))/2.
+\]
+Indeed $Y(s)$ has the law of $(1-s)X(s/(1-s))$ for standard
+$d$-dimensional Brownian motion $X$, by covariance. Set $a=4v-1$.
+The nonnegative martingale
+\[
+ (1+au)^{-d/2}\exp\left(\frac{a|X(u)|^2}{2(1+au)}\right)
+\]
+is the average of the exponential martingales with parameter
+distributed as $N(0,aI_d)$. When $|X(u)|^2\ge dv(1+u)^2$ its
+logarithm is at least $dI(v)$. In fact
+$av(1+u)^2/(1+au)-\log(1+au)$ is minimized at $u=1$,
+since its derivative has the sign of
+$(u-1)(avu+1-v(2-a))$. The maximal inequality proves the bound.
+Integrate the tail using the tangent to $DI$ at $v_0$ above that
+point and the trivial probability bound below it. With
+$\alpha=DI'(v_0)$ and $q=\ee^{-DI(v_0)}$ we get
+\[
+ \mathbb E V\le v_0+q/\alpha<U_1,\qquad
+ \mathbb E V^2\le v_0^2+2q(v_0+1/\alpha)/\alpha<U_2 .
+\]
+
+Now let $A$ require $h\max|B|\le d/4$ and $V\le1$.
+Then $p\le 2\ee^{-d^2/(8H^2)}+\ee^{-dI(1)}<7\cdot10^{-12}$
+and $2de p/h^2<.00001$, using $h^2\ge .06$.
+Thus $c^2\ge .99$ and $z\le M+.503hw$.
+The normalized linear cost is bounded by
+\[
+ \mathbb E_A\frac{w}{c}(1-hz/d)^{d-1}
+ \le\frac{U_1}{\sqrt{.99}}\mathbb E\ee^{-(1-1/D)hM},
+\]
+since $z\ge M$ and $w\le V$ with $V$ independent of $M$.
+Since $\sigma$ and $A$ are invariant under rotating $Y$, spherical
+averaging gives $\mathbb E_A y_i^2=3d\,\mathbb E_A w^2/(d+2)$.
+Indeed the fourth moment of a coordinate of the uniform unit vector
+is $3/(d(d+2))$, by factoring a standard Gaussian into radius and
+direction. Keeping the cross term in the mean square of $\Delta_i$
+bounds the normalized quadratic cost by
+\[
+ \frac{h^2 e}{4\cdot .99d}
+ \left(\frac{3d}{d+2}-1+\frac1{e^2}\right)\mathbb E_A w^2
+ \le .522 h^2 U_2 .
+\]
+For the positive term, $x^2 F_d(x)$ increases up to $hx=2d/(d+2)$.
+On $A$ with $M\le 2.35$, $hz\le 2.35H+.503H^2<2D/(D+2)$.
+There $z^2 F_d(z)\ge M^2 F_d(M)\ge M^2 F_D(M)$.
+The lost expectation is at most
+$\sqrt p+(2.35^2+1/2)\ee^{-2(2.35)^2}<.0001$.
+
+Put $a_j=\mathbb E M^j=2^{-j/2}\Gamma(1+j/2)$. Bound $F_D$
+from below by its Taylor polynomial of degree five and the
+exponential in the linear cost from above by its Taylor polynomial
+of degree six. The signs of the next derivatives justify both
+bounds on the positive axis. Thus
+\[
+\begin{split}
+ \frac{2de}{h^2}(H_e-H_d)\ge P(h):={}&
+ \sum_{j=0}^5 \binom Dj a_{j+2}(-h/D)^j-.522 U_2 h^2-.00011\\
+ &-\frac{U_1}{\sqrt{.99}}\sum_{j=0}^6
+ \frac{a_j}{j!}(-(1-1/D)h)^j .
+\end{split}
+\]
+In both rows $P'(h)<-.08$ on $[0,H]$ by discarding negative terms
+of positive degree and evaluating the rest at $H$.
+The values $P(H)$ exceed $.035$ and $.018$, respectively.
+This proves the extensions since $12\cdot .018>1/5$.
+
+For the sharp limiting lower bound, return to the original event
+$A$ for $h\le .16$. Then $0\le M-B(\sigma)\le .51hV$
+on $A$. Since $B$ has an almost surely unique maximum and the
+second moments of $V$ are uniformly bounded, $\sigma-S$ tends to
+zero in probability uniformly in $d$ (set $\sigma=S$ off $A$).
+Indeed for any fixed distance the gap from $M$ outside that
+neighborhood of $S$ is strictly positive almost surely and its law
+is independent of $d$. The expected modulus of continuity of $W$
+at scale $\eta$ is bounded by that of a single squared bridge, tending
+to zero by dominated convergence. Thus $\mathbb E_A w\to1/6$
+uniformly, using Cauchy--Schwarz on the exceptional event.
+Also $\mathbb E_A(w/c-w)=O(h^2)$ by the second moment of $V$,
+and $de p/h^2\to0$ uniformly by the displayed tail bound.
+Using these estimates before rounding gives a lower limit of
+$12(1/2-1/6)=4$. The fixed-dimensional expansion in
+Section~\ref{sec:34} gives the other inequality and includes $d=1,2$.
+\end{proof}
+
+\section{From the common interval to all times}\label{sec:56}
+\begin{proof}[Proof of Theorem~\ref{fivesix}]
+\emph{Long times in every dimension.}
+In fact $H_{d+1}>H_d$ for $t\ge d/3$ in all dimensions.
+For the radial problem in dimension $m$ put $y=r^m$. Dividing
+the Rayleigh quotient by $m^2$ leaves
+\[
+ \frac{\int_0^1 y^{2-2/m}|v'(y)|^2\,dy}{\int_0^1|v(y)|^2\,dy},
+ \qquad v(1)=0 .
+\]
+The weight decreases strictly in $m$. The first $k$ regular radial
+eigenfunctions of the smaller dimension are admissible after this
+substitution in the next dimension, where they are composed with
+$r\mapsto r^{(m+1)/m}$. Min--max on this finite span gives strict
+decrease of every radial eigenvalue divided by $m^2$.
+For degree $l$ use dimension $m=d+2l$ by factoring out $r^l$ in
+the radial equation. The additional factor $(1+2l/d)^2$ is nonincreasing,
+and multiplicity cannot decrease since harmonic polynomials extend
+independently of the new coordinate. This includes the even and odd
+interval modes at $l=0,1$. Thus the scaled trace before its prefactor
+in~\eqref{Hd} increases strictly. The prefactor ratio is at least one for
+\[
+ t\ge T_d=\frac{(d+1)^2}{48}(1+1/d)^{2d}
+ \left(\frac{\Gamma(1+d/2)}{\Gamma(3/2+d/2)}\right)^2.
+\]
+Log convexity at $1+d/2$ gives $T_d<d(1+1/d)^{2d+1}/24\le d/3$.
+For the last step $(2x+1)\log(1+1/x)$ decreases for $x\ge1$
+by the trapezoid bound on the integral of $1/u$.
+
+\smallskip\noindent\emph{Intermediate times.}
+Combine Theorem~\ref{uniform} with the preceding argument or,
+for $d\ge32$, Theorem~\ref{effective}. The latter proof uses only
+the prefactor estimate above and the radial calculation in
+Section~\ref{sec:alltimes}, both independent of the finite checks.
+The four groups of intervals $[s_d,T]$ and the parameters used
+below are
+\[
+\begin{array}{c|cccc|rrr}
+d&s_d&T&u_0&R&\text{zeros}&\text{orders}&\text{max.\ intervals}\\\hline
+3\text{--}11&1/1000&d/3&.36&1.3&122382&1406&47\\
+12\text{--}31&1/400&d/3&.25&1.3&534960&2940&115\\
+32\text{--}63&1/120&d/4&.18&1&843545&3698&143\\
+64\text{--}95&1/50&d/5&.18&1&1056711&4141&155
+\end{array}
+\]
+We include $d=3$ as an overlap test. On this whole range the
+calculation below checks the stronger inequality
+$H_{d+1}>\exp(4t/(d(d+1)))H_d$.
+\smallskip\noindent\emph{Spectrum.}
+In dimension $j=d,e$ use the positive zeros of $J_\nu$ with
+$\nu=l+(j-2)/2$ and multiplicity
+$\binom{j+l-1}l-\binom{j+l-3}{l-2}$, taking the second term to
+be zero when $l<2$. These are the radial Dirichlet condition and
+the dimension of the harmonic polynomials of degree $l$.
+Each proposed zero is enclosed by endpoints at distance $2^{-33}$
+on either side of a binary floating-point number. Only the signs
+verified in ball arithmetic enter the proof.
+
+For speed, at a bracket endpoint $x$ we also use the recurrence
+$J_{k+1}=(2k/x)J_k-J_{k-1}$ with integer rounding.
+Here $k$ runs in unit steps to $\nu-1$, starting from
+$J_0,J_1$ or $J_{1/2},J_{3/2}$. The code requires $\nu<x<4096$.
+In units of $2^{-80}$ the two starting errors have modulus below two,
+checked by ball arithmetic. Each recurrence step adds error less
+than one by integer division using the exact dyadic $x$.
+For errors $a,b$ at consecutive orders use the norm
+\[
+ N_k(a,b)^2=a^2+b^2-2kab/x .
+\]
+The step before rounding preserves $N_k$. By diagonalization,
+$N_{k+1}/N_k\le\sqrt{(x+k+1)/(x+k)}$ on nonzero vectors.
+The product of these factors is below $\sqrt2$. At the last step
+$1-k/x>1/4096$, so the final absolute error is below
+$64\sqrt2(4+4096)<2^{20}$ units. The computed integer must
+exceed this in modulus. For direct evaluations the code checks
+the sign by ball arithmetic alone.
+
+Now $y(x)=\sqrt x J_\nu(x)$ solves
+$y''+Qy=0$ with $Q(x)=1-a^2/x^2$, $a=\sqrt{\nu^2-1/4}$.
+Both $y$ and $y'$ are positive near $0$ on the right and remain
+positive up to $a$ if $a>0$. For $a=0$ the initial angle is zero.
+Up to a right endpoint $b>a$, compare the angle of
+$y'+i\sqrt{Q(b)}y$ with constant speed $\sqrt{Q(b)}$ on $[a,b]$.
+Its derivative lies between zero and this speed. Thus before the
+first upper endpoint $b$ we need only check
+$(b-a)\sqrt{Q(b)}<3\pi/2$ to exclude a second zero.
+For each successive upper endpoint $b$ and preceding lower endpoint
+$c$ we check $(b-c)\sqrt{Q(b)}<2\pi$, excluding three zeros on
+$[c,b]$. Together with the sign changes and disjointness this certifies
+the list inductively. At the cutoff, either certify one further zero
+above it or use the same test to exclude another zero, with $\pi$
+in place of $2\pi$ (or $\pi/2$ from $a$ if the list is empty).
+Orders whose turning point exceeds the cutoff contribute nothing.
+
+\smallskip\noindent\emph{Cover and error bounds.}
+Starting at $s=s_d$, use log radius $u=u_0$ when $s<.22$. Thereafter use $.08$ up to
+$s=1$, $.020$ for $1\le s<4$, and $.008$ from $4$ on. Take center
+$t_0=s\ee^{u-.001}$, then replace $s$ by $t_0\ee^u$ until the right
+end exceeds $T$. For dimension $j=d,d+1$ take an integer cutoff
+$P_j$ near $j\sqrt{(a_j+10s)/(9s)}$, with $a_j=22+j$ for $j<32$
+and $a_j=20+.7j$ otherwise. Its precise value enters only through
+the checks below. The table counts shared orders once per group.
+
+Put $b=4t_0/(d(d+1))$. Let $g_n$ be the coefficients in
+$z=\log(t/t_0)$ of the truncated higher trace minus
+$\exp(b\ee^z)$ times the truncated lower trace.
+Put $q=u/R$. As in Section~\ref{sec:23},
+the following is a lower bound on $[s,t_0\ee^u]$:
+\[
+ g_0-\sum_{n=1}^{31}|g_n|u^n
+ -\frac{q^{32}\exp(b\ee^R)}{1-q}\sum_{j=d,d+1}(\cos R)^{-j/2}
+ -2^d\exp(b\ee^u-9sP_d^2/d^2).
+\]
+The last term bounds the omitted lower-dimensional tail by comparison
+with $H_d(t/4)\le1$. Dropping the other tail only decreases the difference.
+The program \texttt{check\_ball\_extension.py} verifies positivity
+on each interval. The exponential multipliers in the last
+two errors bound the added weight on the complex circle and on
+the real interval respectively.
+\end{proof}
+
+\section{The angular heat trace}\label{sec:angular}
+We now prove Theorem~\ref{eventual}. We sum the angular variables
+first and keep the radial motion as a one-dimensional bridge.
+Let $s=12t/d^2$, $\nu=l+(d-2)/2$ and let $m_l$ be the multiplicity
+in Section~\ref{sec:56}. Write $\omega_d=|B_d|$ and put
+\[
+ K_d(t)=\frac{(4\pi s)^{(d-1)/2}}{d\omega_d}
+ \sum_{l\ge0}m_l\exp[-s(\nu^2-1/4)] .
+\]
+This is the normalized heat trace on the unit sphere with a constant
+added to its Laplacian. Here and below $d$ is sufficiently large.
+
+\begin{theorem}\label{angular}
+For $0<x\le2/3$, uniformly,
+\begin{equation}\label{sphereexp}
+ \log K_d(dx)=d\Phi(x)+G(x)+\sum_{j=1}^5 d^{-j}G_j(x)+O(d^{-6}).
+\end{equation}
+The functions are smooth up to zero and vanish there. We have
+$\Phi(x)=-x-4x^2/5+O(x^3)$, $G'(0)=6$, $\Phi'\le-1$, and
+$\Phi-x\Phi'\ge c x^2$ with $c>0$. For each fixed integer $N\ge2$ and $T>0$, uniformly on $0<t\le T$,
+\begin{equation}\label{smallangular}
+ \log K_d(t)=-t+\sum_{j=1}^N P_j(t)d^{-j}+O_{N,T}(t/d^{N+1})
+\end{equation}
+for polynomials with $P_j(0)=0$ and $P_1(t)=6t-4t^2/5$.
+\end{theorem}
+\begin{proof}
+Put $r=\sqrt{6x}$, $y=2r\nu/d$, $\Delta=2r/d$, $q=r/y$ and
+$\psi(y)=\log y+(1-y^2)/2$. With $n=d-2$ the multiplicity is
+\[
+ m_l=\frac{2\nu^n}{n!}M_d(q),\quad
+ M_d(q)=\prod_{j>0}(1-4j^2q^2/d^2),
+\]
+where the offsets run from $(n-2)/2$ down in unit steps while positive.
+The factorial formula and the gamma integral give exactly
+\[
+ K_d(dx)=\ee^{3x/d}
+ \frac{\Delta\sum_l y^{-2}\ee^{d\psi(y)} M_d(r/y)}
+ {\int_0^\infty y^{-2}\ee^{d\psi(y)}\,dy}.
+\]
+For $q$ in any compact subinterval of $[0,1)$, Euler--Maclaurin gives
+\[
+ M_d(q)=\ee^{-df(q)}(1-q^2)^{-3/2}
+ \left(1+\sum_{j=1}^5 a_j(q^2)d^{-j}+O(d^{-6})\right),\qquad
+ f(q)=-\tfrac12\int_0^1\log(1-q^2v^2)\,dv .
+\]
+Indeed take half the sum of $\log(1-q^2v^2)$ on $[-1,1]$ with
+step $2/d$, including both endpoints, and subtract the values at
+$1$ and $1-2/d$. This works for both parities. All derivatives needed
+for the remainder are bounded and the smooth $a_j$ vanish at zero.
+
+The phase $\phi=\psi-f(r/y)$ has derivative
+$\operatorname{arctanh}(r/y)/r-y$ and second derivative
+$-1-1/(y^2-r^2)$. At its maximum $y_*=u/r$,
+\[
+ u\tanh u=6x,\qquad q_*=\tanh u,\qquad y_*^2=u\coth u .
+\]
+The saddle stays in a compact positive interval with $q_*$ bounded
+away from one, and $y_*,q_*^2$ are smooth in $x$ down to zero.
+Set $\Phi=\phi(y_*,x)$ and $\kappa=-\phi_{yy}(y_*,x)$.
+
+Here are details on uniformity of the expansion. We may insert a
+smooth cutoff to a fixed small neighborhood of $y_*$, equal to one
+on a smaller neighborhood, at exponentially small relative cost.
+Indeed at either extreme of $y$ use $0<M_d\le1$ and bound the
+unimodal weight $y^{-2}\ee^{d\psi}$ on each tail by its integral
+plus one mesh cell at the maximum there. The tails can be chosen
+with exponential rate below $\min\Phi$. On the remaining compact
+interval where $q$ approaches or exceeds one, bound $M_d(q)$
+by $M_d(q_0)$ with fixed $q_0<1$ close to one. This loses no
+exponential separation from the saddle, since $q\le d/(d-2)$,
+$f$ is continuous at one, and on $y=r>0$ the limiting phase is
+strictly below its maximum. Compactness gives a uniform gap.
+Elsewhere strict concavity suffices.
+
+For each retained smooth amplitude the twelfth derivative in $y$ of
+its product with $\ee^{d\phi}$ has integral $O(\ee^{d\Phi}d^{11/2})$.
+Indeed $\phi_y=O(|y-y_*|)$ and each derivative costs at most
+$\sqrt d$ times a polynomial in $\sqrt d\,|y-y_*|$ under the Gaussian
+bound. The mesh error is bounded by this integral times $C\Delta^{12}$,
+hence is relatively $O(d^{-6})$. The undifferentiated product
+remainder has the same relative bound by Gaussian summation.
+In the integral use the signed coordinate
+$z=\operatorname{sgn}(y-y_*)\sqrt{2(\Phi-\phi)}$. Its inverse
+has uniformly bounded derivatives locally by nondegeneracy.
+Taylor expansion of the transformed amplitudes through degree eleven
+and integration on a symmetric interval give the claimed powers
+and error. The denominator has the same expansion at $x=0$,
+so all coefficients of the logarithmic ratio vanish there. In particular
+\[
+ G=\log\left(\sqrt{2/\kappa}\,y_*^{-2}(1-q_*^2)^{-3/2}\right).
+\]
+The series of $\tanh u$ gives the stated coefficients at zero.
+Differentiating at the maximum gives
+$\Phi'=-(y_*^2-1)/(2x)\le-1$, since
+$3(u\coth u-1)\ge u\tanh u$. For this last inequality multiply
+by $\sinh u\cosh u$ and differentiate to get
+$4\sinh u\,(u\cosh u-\sinh u)\ge0$.
+Finally, integration in $f$ gives
+\[
+ J=\Phi-x\Phi'=u\coth u-1+\tfrac12\log(u\coth u/\cosh^2u).
+\]
+Then $2u\sinh^2u\,dJ/du=\sinh^2u+u\tanh u-2u^2>0$ by
+$\sinh^2u>u^2+u^4/3$ and $\tanh u>u-u^3/3$. Use $J\sim4x^2/5$
+and compactness.
+
+For \eqref{smallangular} we need the error to vanish with $t$.
+First carry \eqref{sphereexp} to order $m-1$, where $m=2N+2$.
+In the preceding proof take Euler--Maclaurin through the term
+of order $d^{1-2m}$ with remainder $O(d^{1-2m})$ for the sum
+defining $\log M_d$, retaining powers through $d^{1-m}$.
+Use $2m$ derivatives for the mesh bound, with derivative integral
+$O_m(\ee^{d\Phi}d^{m-1/2})$, and Taylor degree $2m-1$ in the signed
+coordinate. The cutoff and tail estimates are unchanged. This gives
+a relative error $O_m(d^{-m})$ before taking logarithms.
+For $d^{-N-1}\le t\le T$ this error is $O(t/d^{N+1})$.
+Taylor expansion at $x=t/d$ now gives \eqref{smallangular}, since
+all smooth coefficients vanish at zero.
+
+To reach zero we check directly that
+\[
+ K_d(t)=1+(-1+6/d-5/d^2)t+O(t^2),\qquad 0<t\le d^{-N-1}.
+\]
+On the full positive integer or half-integer lattice of $\nu$ replace
+$M_d$ by $1-L/\nu^2$, where $L=\sum_{j>0}j^2=n(n-1)(n-2)/24$.
+The error is at most $2L^2/\nu^4$ by the first two inclusion-exclusion
+bounds, also below the initial order where the product is set to zero
+and $L/\nu^2\ge1$. For $m=n,n-2,n-4$ the mesh sum of
+$v^m\ee^{-sv^2}$ equals its integral $I_m$ on the positive half-line
+up to relative error $O(m^2s^2)$. Extend by zero and use the fourth
+derivative mesh bound as above. By Leibniz's rule its derivative
+integral in absolute value is bounded by a fixed sum of terms
+$C m^{4-j}s^k I_{m-4+2k}$ with $0\le j\le4$, $\lceil j/2\rceil\le k\le j$,
+each $O(m^2s^2 I_m)$ by the gamma ratios.
+Thus the linear term is $s(1/4-2L/(n-1))$ and the error is
+$O(t^2)$ as claimed. Compare at $t=d^{-N-1}$ after taking logarithms and dividing by $t$.
+The two polynomials in $1/d$ through degree $N$ differ by
+$O(d^{-N-1})$, so $P_2'(0)=-5$ and $P_j'(0)=0$ for $3\le j\le N$.
+Since $t^2\le t/d^{N+1}$ on the last interval, this proves
+\eqref{smallangular} there too.
+\end{proof}
+
+\section{A radial bridge and the sign of the correction}\label{sec:tilt}
+Use $h=\sqrt{24t}$, a standard scalar bridge $B$ and $M=\max B$.
+Write $E$ for a standard Brownian excursion and
+\[
+ A=\int_0^1 E(v)\,dv,\quad Q=\int_0^1 E(v)^2\,dv,\qquad
+ \mathbb E_h X=\frac{\mathbb E(X\ee^{-hA})}{\mathbb E\ee^{-hA}} .
+\]
+The path $M-B$ is a cyclic translation of an excursion in law, by
+Vervaat's theorem, and $E$ has the law of the norm of three independent
+bridges \cite[pp.~83, 86, before (16)]{Janson}.
+
+Richard~\cite[Theorem~1.2]{Richard} gives a recursion for the joint
+moments of integrated powers of an excursion. Here we need the
+conditional mean of the second integral given the first.
+\begin{theorem}\label{tilt}
+For every $h\ge0$,
+\[
+ \mathbb E_h Q=\tfrac65\mathbb E_h A^2,\qquad
+ 16\mathbb E_h Q+2h\mathbb E_h A
+ \ge8+2h\mathbb E_h\int_0^1(1-2v)^2 E(v)\,dv .
+\]
+In particular $\mathbb E[Q\mid A]=6A^2/5$ almost surely.
+\end{theorem}
+\begin{proof}
+For $h>0$ take the Dirichlet operator $L=-\tfrac12\partial_x^2+hx$
+on the positive half-line, and $Z=\operatorname{Tr}\ee^{-L}$.
+The diagonal bridge formula, integrated over the starting point,
+gives $\sqrt{2\pi}Z=\mathbb E\ee^{-hA}/h$. Indeed write the path
+as $z+M-B$, with $z>0$ its minimum. Similarly,
+\[
+ \frac{\operatorname{Tr}(x^2\ee^{-L})}{Z}
+ =\mathbb E_h Q+2\mathbb E_h A/h+2/h^2.
+\]
+Here one averages the squared position along the path, which leaves
+the trace unchanged by the semigroup law. Under the normalized
+weight $z$ is an independent exponential of rate $h$.
+
+Let brackets denote spectral averaging with weights $\ee^{-\lambda}/Z$.
+Since the eigenvalues scale as $h^{2/3}$, differentiation gives
+\[
+ 1+h\mathbb E_h A=\tfrac23\langle\lambda\rangle,\qquad
+ 2+2h\mathbb E_h A+h^2\mathbb E_h A^2
+ =\tfrac49\langle\lambda^2\rangle+\tfrac29\langle\lambda\rangle .
+\]
+All differentiated sums converge by comparison with the trace
+at a smaller positive $h$. For a normalized eigenfunction $w$,
+multiplication by $f w'+f'w/2$ and integration by parts give
+$2\int f'(\lambda-hx)w^2=h\int f w^2$ for $f=x,x^2$.
+The boundary terms vanish by the Dirichlet condition and Airy decay.
+Hence $\int x^2 w^2=8\lambda^2/(15h^2)$, the linear-potential
+moment in~\cite[(11)--(12)]{BR} after scaling. Substitution proves the identity.
+
+For the inequality let $X$ be the three-dimensional bridge, $E=|X|$
+and $C$ the scalar covariance. Gaussian integration by parts gives
+\[
+ \mathbb E_h Q=\tfrac12-h\int_0^1\!\!\int_0^1 C(v,w)
+ \mathbb E_h\left[X(v)\cdot\frac{X(w)}{|X(w)|}\right]\,dw\,dv .
+\]
+One may first take Riemann sums for the area with the norm replaced
+by $\sqrt{|X|^2+\epsilon^2}$, then use dominated convergence since
+its gradient has norm at most one. Bound the scalar product by $E(v)$
+and use $\int C(v,w)\,dw=v(1-v)/2$. This proves the inequality,
+and continuity includes $h=0$. The conditional identity follows by
+uniqueness of Laplace transforms of finite measures on $[0,\infty)$.
+\end{proof}
+
+\smallskip\noindent\emph{Connection with Dyck paths.}
+The conditional identity also follows from Nguyen The's joint
+moment recurrence~\cite[Theorem~3.2, (3.1)]{NT}. In his notation
+set $a_r=A_{r,0}$ and $b_r=A_{r,1}$. Then $a_1=1/4$ and
+\[
+ a_{r+2}=\tfrac{3r+2}{2}a_{r+1}+\sum_{i=1}^{r+1}a_i a_{r+2-i},
+ \qquad
+ b_r=(r+1)a_{r+1}+2\sum_{i=1}^r a_i b_{r-i}+\tfrac{3r}2 b_{r-1}
+\]
+for $r\ge0$, omitting the last term at zero. These give
+$b_r=2(r+2)a_{r+2}/5$ by induction. Indeed multiply the first
+recurrence by $2(r+2)/5$ and use symmetry to replace $r+2$
+inside the sum by $2(r+2-i)$. The last summand now contributes
+$a_{r+1}/5$, giving the second recurrence.
+The moment normalization there gives
+$\mathbb E[A^rQ]/\mathbb E[A^{r+2}]=3b_r/((r+2)a_{r+2})=6/5$.
+The Gaussian tail of $\max E$ permits summation against the
+exponential series.
+
+\subsection{Two radial integrals}
+For a real path $a$ put
+\[
+ I_d(a)=\int_0^1(1-a(v)/d)^{-2}\,dv,\qquad
+ F_d(a)=I_d(a)^{-(d-1)/2}K_d(tI_d(a))
+\]
+when $\max a<d$, setting $F_d=0$ otherwise. Then
+\begin{align}
+ H_d(t)&=\mathbb E\int_0^\infty F_d(z+hE)\,dz,\label{inside}\\
+ 1-H_d(t)&=h\,\mathbb E\int_0^M F_d(h(u-B))\,du .\label{outside}
+\end{align}
+Indeed, after conjugating the radial measure to Lebesgue measure,
+each angular channel has potential $(\nu^2-1/4)/r^2$ on $(0,1)$,
+or on $(0,\infty)$ for the free kernel. These are the Friedrichs
+realizations. Apply the diagonal Feynman--Kac formula, first with
+truncated nonnegative potentials and then by monotone convergence.
+From radius $1-hu/d$ the path has radius $1-h(u-B)/d$.
+The radial diagonal contributes $(4\pi s)^{-1/2}$ and the change of
+radius contributes $h/d$. Summing over angular modes gives the
+integrand in~\eqref{outside}. Subtracting the killed kernel from the
+free one keeps $0<u<M$, while survival requires $u>M$.
+The latter gives~\eqref{inside} with $z=h(u-M)$ by cyclic invariance.
+The convention on $F_d$ rejects paths reaching radius zero.
+
+\begin{theorem}\label{bounded}
+For each fixed integer $N\ge2$ and $T>0$, uniformly on $0<t\le T$,
+\[
+ \log H_d(t)=-t+\log\mathbb E\ee^{-hA}
+ -\frac{t}{d}D(h)+\sum_{j=2}^N\frac{R_j(h)}{d^j}
+ +O_{N,T}(h^3/d^{N+1}),
+\]
+where $R_j(h)=O_{j,T}(h^3)$ and
+\[
+ D(h)=16\mathbb E_h Q+2h\mathbb E_h A-4+\tfrac45t .
+\] In particular $D(h)\ge4+c_T h$
+with $c_T>0$.
+\end{theorem}
+\begin{proof}
+We justify the uniform remainder using the shorter integral
+\eqref{outside}, then compute the first correction from~\eqref{inside}.
+Put $S=\max|B|$. On $2hS\le d/2$, write $a=h(u-B)$ and
+$I(b)=\int(1-ba)^{-2}$, $0\le b\le1/d$. By~\eqref{smallangular}
+we may replace $F_d(a)$ by the value at $b=1/d$ of
+\[
+ \exp\left[-\frac{1-b}{2b}\log I(b)-tI(b)
+       +\sum_{j=1}^N b^j P_j(tI(b))\right]
+\]
+with error $O_{N,T}(\ee^{C_{N,T} S}h^2/d^{N+1})$, since $I(b)\le4$.
+Expand this expression through $b^N$. Its derivatives of orders
+$2$ through $N+1$ are bounded by
+$C_{N,T} h^2(1+S)^m\ee^{C_{N,T} S}$ for some fixed $m=m(N)$.
+Indeed derivatives of order $j=1,\dots,N+2$ of $\log I$ and $I$
+are $O_j((hS)^j)$, and $\log I(b)/b=\int_0^1(\log I)'(vb)\,dv$.
+Among the derivatives of the exponent only the first can have a term linear in
+$h$, since $P_j(0)=0$. Products of two such first derivatives
+are already of order $h^2$ with a polynomial weight in $S$.
+
+On the discarded event use $I_d\ge(1+hS/d)^{-2}$ and monotonicity
+of the unnormalized angular sum to bound $F_d$ by
+$(1+hS/d)^{d-1} K_d(t/(1+hS/d)^2)\le C_T\ee^{hS}$.
+The Gaussian tail of $S$ thus absorbs this error and the discarded
+Taylor coefficients to any power of $h/d$. Multiplication by $h$
+in~\eqref{outside} proves the required absolute remainder. The leading
+term is positive and bounded away from zero as seen below.
+The coefficient of $b$ in $H_d$ is $O_T(h^2)$, and those of $b^j$
+for $2\le j\le N$ are $O_{j,T}(h^3)$ by the same derivative bounds. Taking logarithms
+therefore preserves the stated orders.
+
+To identify the first two terms fix $t>0$. In~\eqref{inside} write
+$m_j=\int_0^1(z+hE)^j$. Expansion now gives
+\[
+ F_d=\ee^{-t-m_1}\left[1+
+ \frac{m_1-3m_2/2+m_1^2-2tm_1+6t-4t^2/5}{d}\right]
+\]
+up to an integrated error $O_t(d^{-2})$. Indeed restrict first to
+$z+h\max E\le d/2$. The same differentiation bounds now have a
+polynomial factor in $z+\max E$ times $C_t\ee^{-z/2}$, since
+$I(b)\ge(1-bz)^{-2}$. Off this set either $z>d/4$ or the excursion
+has a Gaussian tail event. The exact integrand there is at most
+$C_t\ee^{-z/2}$ by the same inequality if $I_d\le4$, and at most
+$4^{-(d-1)/2}K_d(4t)$ otherwise, with $z\le d$.
+Integrate first against $\ee^{-z}dz$. The leading term is
+$\ee^{-t}\mathbb E\ee^{-hA}$. Its relative correction is
+\[
+ h^2\mathbb E_h(A^2-3Q/2)+4t-2th\mathbb E_h A-4t^2/5
+ =-tD(h)
+\]
+by Theorem~\ref{tilt}. The positive weighted integral on the right
+of that theorem has a positive minimum for $0\le h\le\sqrt{24T}$.
+\end{proof}
+
+\section{Comparison at every time in high dimension}\label{sec:alltimes}
+\begin{proof}[Proof of Theorem~\ref{eventual}]
+Write $e=d+1$. On $0<t\le T$ Theorem~\ref{bounded} gives
+\[
+ \log(H_e/H_d)\ge \frac{4t+c_T ht}{de}-O_T(h^3/d^3).
+\]
+This suffices for every fixed $T$ once $d$ is large enough.
+
+\smallskip\noindent\emph{Times $T\le t\le d/3$.}
+For $1\le v\le2d/3$, Theorem~\ref{angular} implies
+\[
+ \log K_e(v)-\log K_d(v)\ge c v^2/d^2-C(v+1)/d^2 .
+\]
+Indeed the derivative of $m\Phi(v/m)$ is $J(v/m)$, while the
+remaining smooth terms change by $O((v+1)/d^2)$.
+For $1\le v\le w\le2d/3$ the same expansion with $\Phi'\le-1$ gives
+\[
+ (w-v)/2-O(d^{-6})\le\log K_d(v)-\log K_d(w)
+ \le C(w-v)+O(d^{-6}).
+\]
+Use~\eqref{inside} with the same path $a=z+hE$ in both dimensions.
+On $\max a<d$ and $I_d\le2$, write $L_m=\log I_m(a)$.
+The function $b\mapsto\log\int(1-ba)^{-2}$ is convex by
+H\"older's inequality and vanishes at zero. Hence $dL_d\ge eL_e$
+and $I_d-I_e\ge L_d-L_e$. It follows that
+\[
+ \log\frac{F_e(a)}{F_d(a)}
+ \ge \frac{ct^2-C'(t+1)}{d^2}
+   +\frac{(d-1+t)(L_d-L_e)-L_e}{2}.
+\]
+The last term is nonnegative for $t\ge1$.
+Where $I_d>2$ the total discarded smaller trace is at most
+$d\,2^{-(d-1)/2}K_d(2t)$ by monotonicity of the angular sum before
+normalization. This is exponentially small relative to $H_d$.
+Indeed restrict~\eqref{inside} to $0<z<1$ and $\max E\le 3$,
+a set of fixed positive measure. There $I_d\le1+C/\sqrt d$,
+so the last comparison of angular traces gives
+$H_d\ge K_d(t)\exp(-C'\sqrt d)$.
+Consequently $\log(H_e/H_d)\ge c' t^2/d^2$ for all large $d$
+and all sufficiently large fixed choices of $T$. This implies the
+desired strict inequality upon increasing $T$ once more.
+
+\smallskip\noindent\emph{Times $t\ge d/3$.}
+The prefactor comparison of Section~\ref{sec:56} suffices if we
+show that every scaled eigenvalue drops by more than $1/(3de)$
+at fixed angular degree and radial index. Vary $d$ continuously
+in this radial problem, with $\nu=d/2+l-1$, $\lambda=j_{\nu,k}^2$
+and $m=\lambda/d^2$. With $\xi=-d\log r$, the regular Bessel solution
+$v=J_\nu(\sqrt\lambda\,r)$ satisfies
+\[
+ -v''+(\nu/d)^2v=m\ee^{-2\xi/d}v,\qquad v(0)=v(\infty)=0 .
+\]
+Write brackets for averages with density proportional to $r^2v^2\,d\xi$.
+Differentiating at fixed $\xi$ gives
+\[
+ m'=\frac{2\nu(1-l)}{d^3}\langle r^{-2}\rangle
+     -\frac{2m}d\langle-\log r\rangle .
+\]
+Indeed the zeros are simple and the solution and its parameter derivative
+decay exponentially at infinity, so the terms containing the derivative
+of $v$ cancel by integration by parts. The energy identity bounds
+$\langle r^{-2}\rangle$ by $\lambda/\nu^2$. Also
+\[
+ \langle-\log r\rangle\ge (1-\langle r^2\rangle)/2
+ =(\lambda-\nu^2+1)/(3\lambda).
+\]
+For the equality put $x=\xi/d$, $w=\ee^{-2x}$ and test
+$-v_{xx}+\nu^2 v=\lambda wv$ first with $wv$, then with
+$(1-w)v_x+wv$. These give
+$\int wv_x^2=\int(\lambda w^2+(2-\nu^2)w)v^2$ and
+$\int(2wv_x^2-2wv^2-\lambda w(1-w)v^2)=0$, respectively.
+Thus
+\[
+ -m'\ge\frac{2}{3d^3}\big((1-3/\nu)\lambda-\nu^2+1\big)
+ \ge c d^{-5/3}.
+\]
+For the last step, with $a=\nu^2-1/4$ the conjugated radial
+potential $a/r^2$ dominates $a+2a(1-r)$. Extension to the half-line
+in $1-r$ and scaling give $\lambda\ge a+c_0 a^{2/3}$ with
+$c_0>0$ the first Dirichlet eigenvalue of $-\partial_x^2+2x$.
+Integration over one dimension proves the required drop.
+The multiplicities do not decrease. This proves the theorem.
+\end{proof}
+
+\subsection{The order of the scaled gaps}\label{sec:gaporder}
+\begin{proof}[Proof of Theorem~\ref{gaporder}]
+Write $a=\sqrt{3\pi}$, $h=\sqrt{24t}$ and $L_d=1/d+1/(d+1)$.
+For each fixed dimension the first three corrections are
+\[
+ H_d=1-a\sqrt t+4(1-1/d)t
+       +\frac a8\left(-7+\frac{24}d-\frac{17}{d^2}\right)t^{3/2}
+       +O_d(t^2).
+\]
+Indeed the Dirichlet boundary term in \cite[p.~51, (5.32)]{Vas} gives
+$\sqrt\pi\,d(10(d-1)-7(d-1)^2)/192$ before scaling time, since
+the principal curvatures are one and the area to volume ratio is $d$.
+For the interval the cubic term vanishes as required.
+Taking logarithms gives
+\begin{equation}\label{fixedgap}
+ S_d(t)=4+a\sqrt t\left(1+\tfrac{17}8 L_d\right)+O_d(t).
+\end{equation}
+The product of the first two corrections contributes $4a\sqrt t$
+to $S_d$. This term is needed for the sign.
+
+To control differences uniformly, fix $k\ge0$ and take $N=k+3$
+in Theorem~\ref{bounded}. Define
+\[
+ B_j(d)=d(d+1)(d^{-j}-(d+1)^{-j})
+       =\sum_{i=0}^{j-1}d^{-i}(d+1)^{-(j-1-i)} .
+\]
+Then $B_2=L_d$ and $\Delta^k B_j(d)=O_{j,k}(d^{1-j-k})$
+by integrating the $k$th derivative over a unit cube.
+For $0<t\le1$ we have
+\[
+ \frac{S_d-D(h)}{a\sqrt t}
+ =\sum_{j=2}^N c_j(t)B_j(d)+O_k(d^{1-N}),
+ \qquad c_j(t)=-\frac{R_j(h)}{at^{3/2}}=O_j(1).
+\]
+The error here already allows for losing two powers of $d$ on
+passing from $\log H_d$ to $S_d$. Taking $k$ differences costs
+at most a further factor $2^k$ in the error bound.
+
+First use $k=0$. As $h\downarrow0$, $D(h)$ has a Taylor expansion
+by Gaussian integrability and $D(0)=4$. From \eqref{fixedgap} and
+the last display the coefficient of $a\sqrt t$ in $D(h)$ differs
+from $1+\tfrac{17}8 L_d$ by $O(1/d)$ for every large fixed $d$.
+Letting $d\to\infty$ gives coefficient one. Now subtract $D(h)$,
+divide by $a\sqrt t\,L_d$ and let $t\downarrow0$ at fixed $d$.
+This gives $\limsup_{t\downarrow0}|c_2(t)-17/8|\le C/d$,
+so $c_2(t)\to17/8$.
+
+For every fixed $k\ge0$ it follows that
+\[
+ \Delta^k\frac{S_d-D(h)}{a\sqrt t}
+ =c_2(t)\Delta^k L_d+O_k(d^{-k-2}),\qquad
+ (-1)^k\Delta^k L_d
+ =\frac{k!}{d\cdots(d+k)}+\frac{k!}{(d+1)\cdots(d+k+1)} .
+\]
+Thus for small enough $t$ the leading term determines the sign
+for every sufficiently large $d$, with a cutoff independent of $t$.
+For the finitely many smaller dimensions use \eqref{fixedgap}.
+The expansion for $k=0$ also gives the limit at fixed $t$.
+This proves the theorem.
+\end{proof}
+
+For comparison, the first eigenvalues in dimensions one, two and
+three are $\pi^2/4,j_{0,1}^2,\pi^2$. First-mode dominance gives
+\[
+ \lim_{t\to\infty}(S_2(t)-S_1(t))=24j_{0,1}^2-14\pi^2>0 .
+\]
+Indeed the derivative bound for the polynomial in Section~\ref{sec:23}
+remains negative through $z=1.44$, where the polynomial exceeds $.002$, so $j_{0,1}>2.4$.
+Reversals also occur at arbitrarily large dimension indices.
+Writing $s_d=\lim_{t\to\infty} S_d(t)$, the bound on $-m'$ at the
+end of the proof of Theorem~\ref{eventual} gives
+$s_d\ge c d^{1/3}$ for large $d$. Hence $s_{d+1}>s_d$ infinitely
+often. At each such index continuity gives at least one crossing.
+
+\section{An explicit range for the sharp factor}\label{sec:effective}
+The prefactor in Section~\ref{sec:56} can fall when the dimension
+increases. We compensate by estimating the mean angular degree
+and the energy above the centrifugal term together.
+
+\begin{theorem}\label{effective}
+One has
+\[
+ \log(H_{d+1}(t)/H_d(t))>\frac{4t}{d(d+1)}
+\]
+if $d\ge32$ and $t\ge d/4$, if $d\ge64$ and $t\ge d/5$,
+or if $d\ge256$ and $t\ge d/6$.
+\end{theorem}
+\begin{proof}
+Put $p=12t/d$, $z=1/d$, $e=d+1$ and $\nu=d/2+l-1$.
+Use any row of the following table with $d\ge D$ and $p\ge p_0$.
+\[
+\begin{array}{rr|rrrrrr}
+ D&p_0&A&B&C&K&m&r\\\hline
+ 32&3&4&2.88&.56&1.91&.84&.08\\
+ 64&2.4&5.2&2.77&.61&1.95&.92&.135\\
+ 256&2&8.6&2.70&.653&1.98&.98&.192
+\end{array}
+\]
+\emph{Radial estimates.}
+Write $\lambda=j_{\nu,k}^2=\nu^2+g(\nu)$ for each radial index $k$.
+We have
+\begin{equation}\label{radcost}
+ g(\nu)\ge Ad,\qquad \nu g'(\nu)\le\tfrac43 g(\nu).
+\end{equation}
+For the first, the linear potential bound of Section~\ref{sec:alltimes}
+gives $g\ge2.19(2\nu^2-1/2)^{2/3}-1/4$. Indeed for
+$-\partial_x^2+x$ on the half-line the positive test function
+$f=x\exp(-\sqrt{2}\,x^{3/2}/3)$ has
+\[
+ -f''/f+x=x/2+5\sqrt{2}/(4\sqrt x)>2.19 .
+\]
+Test against the positive first eigenfunction and scale.
+At $\nu=d/2-1$ the bound divided by $d$ increases for $d\ge32$
+and exceeds $A$ at $D$. For the derivative take $l=1$ and dimension
+$2\nu$ in the logarithmic radial calculation of Section~\ref{sec:alltimes}.
+Then $\nu\lambda'=2\lambda(1-\langle-\log r_{\rm rad}\rangle)$, where
+$r_{\rm rad}$ is the radial coordinate. The formula there for
+$\langle r_{\rm rad}^2\rangle$ gives $\nu g'\le(4g-2)/3$.
+Consequently
+\begin{equation}\label{radsteps}
+ g(\nu+1)-g(\nu)\le Bzg(\nu),\qquad
+ g(\nu)-g(\nu+1/2)/(1+z)^2\ge Czg(\nu).
+\end{equation}
+Indeed $g(\nu+a)/g(\nu)\le(1+2az/(1-2z))^{4/3}$.
+Use $(1+v)^{4/3}\le1+4v/3+2v^2/9$ for $v\ge0$.
+It suffices to check
+\[
+ \frac8{3(1-2z)}+\frac{8z}{9(1-2z)^2}<B,\qquad
+ \frac4{3(1-2z)}+\frac{2z}{9(1-2z)^2}<2-C+(1-2C)z-Cz^2
+\]
+at $z=1/D$, since the left sides increase and the right sides do
+not increase.
+
+\smallskip\noindent\emph{A lower bound on the angular degree.}
+Average the modes $(l,k)$ with probabilities proportional to
+$m_l(d)\ee^{-p\lambda/d}$, where $m_l(d)$ is the angular multiplicity.
+Put $L=l/d$, $\mu=\mathbb E L$ and $w=\mathbb E(g/d^2)\ge Az$.
+The factorial formula gives
+\[
+ \frac{m_{l+1}(d)}{m_l(d)}\ge\frac{l+d-2}{l+1},\qquad
+ \frac{m_l(e)}{m_l(d)}
+ =1+\frac{l(2l+d-3)}{(d-1)(2l+d-2)}\ge1+L .
+\]
+Shift the index by one at fixed $k$ in the expectation of
+$l/(l+d-3)$, whose zero-degree term vanishes. The first inequality
+cancels the shifted fraction. The increase in $p\lambda/d$ is at
+most $p(1-z+2L+Bg/d^2)$ by~\eqref{radsteps}. Jensen's inequality
+for the concave fraction and the convex exponential gives
+\[
+ \frac{\mu}{\mu+1-3z}\ge\mathbb E\frac{l}{l+d-3}
+ \ge\mathbb E\ee^{-p(1-z+2L+Bg/d^2)}
+ \ge\ee^{-p(1-z+2\mu+Bw)} .
+\]
+
+\smallskip\noindent\emph{Changing dimension.}
+Compare at fixed $l,k$. The contribution of $\nu^2$ to the log ratio
+of the exponentials is
+\[
+ p\left(\frac{L-z}{1+z}+J(L-z)^2\right),\qquad
+ J=\frac{2+z}{(1+z)^2}\in[K,2].
+\]
+That of $g$ is at least $pC g/d^2$ by~\eqref{radsteps}.
+The log prefactor ratio is at least
+$\tfrac12\log(2p)-(d+1/2)\log(1+z)$ by Section~\ref{sec:56}.
+The subtracted term decreases and is below $1.0001$ at 32.
+Take the logarithm of the average and apply Jensen twice, using
+the convexity of $\log(1+L)+pJ(L-z)^2$ on $L\ge0$. Since
+$4t/(de)<pz/3$, this gives
+\[
+\begin{split}
+ R&:=\log(H_e/H_d)-4t/(de)\\
+ &>\tfrac12\log(2p)-1.0001+\log(1+\mu)
+ +p\left(\frac{\mu-z}{1+z}+J(\mu-z)^2+Cw-z/3\right).
+\end{split}
+\]
+For $p\ge4$ this is positive since $CA>4/3$.
+For $p_0\le p\le4$ subtract the nonnegative quantity
+\[
+ r\left(\log\frac{\mu}{\mu+1-3z}+p(1-z+2\mu+Bw)\right).
+\]
+This retains a positive coefficient of $w$. Indeed
+$(C-rB)A>4/3-r$, so the $w$ term absorbs the loss linear in $z$.
+Use $(1+z)^{-1}-4z\ge m$, $\mu+1-3z\ge(1+\mu)(1-3/D)$
+and $\log(1+\mu)\ge\mu-\mu^2/2$. We obtain
+\[
+ R>\tfrac12\log(2p)-1.0001+r\log\frac{1-3/D}{\mu}
+ -rp+b\mu+c\mu^2,\quad
+ b=1+r+p(m-2r),\quad c=pK-(1+r)/2 .
+\]
+For fixed $\mu$ the bound is concave in $p$, so only $p_0$ and $4$
+need checking. At each endpoint it is minimized at
+$\mu=2r/(b+\sqrt{b^2+8cr})$. Substitution gives lower bounds
+$.024,.0019,.0005$ in the three rows, respectively, valid at both
+endpoints. These roundings can also be checked with rational arithmetic
+by enclosing the square root to $10^{-8}$ and using
+$\log x=2\sum_{j\ge0}u^{2j+1}/(2j+1)$, $u=(x-1)/(x+1)$,
+after dividing by powers of two to reach $1\le x\le2$.
+The tail from $j=12$ is at most $2(1/3)^{25}/(25(1-1/9))$.
+\end{proof}
+
 \subsection*{Supplementary material}
 The programs \texttt{check\_heat\_23.py} and \texttt{check\_heat\_34.py}
 certify the intermediate intervals in Theorems~\ref{twothree} and
 \ref{threefour}. The second imports the three-ball routine from the first.
+For Theorem~\ref{fivesix} run \texttt{python check\_ball\_extension.py}
+with NumPy, SciPy and python-flint. SciPy proposes root locations.
+Arb certifies the root lists, the Taylor bounds and the tail comparisons.
+The optional \texttt{check\_ball\_uniform.py} checks the rounded constants
+of Sections~\ref{sec:uniform} and~\ref{sec:effective}, tests the coefficient
+in \eqref{fixedgap}, samples the angular estimates by direct summation and checks the elimination in Theorem~\ref{tilt} with SymPy.
+The namespace \texttt{Balls} in \texttt{PaperSteps.lean} checks
+the hyperbolic inequalities for $\Phi'$ and $J'$, the logarithmic
+path comparison, and the excursion and correction algebra given
+the integral identities.
 
 \subsection*{Use of AI systems}
 The arguments, the text and the programs were developed with the AI systems Codex (OpenAI) and Claude (Anthropic).
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \bibitem{heatmain} \emph{A dimension-uniform heat trace bound and the conjectures of Harrell and Hermi}, companion paper.
+\bibitem{BR} M. Belloni and R. W. Robinett,
+\href{https://arxiv.org/abs/1007.1623}{Constraints on Airy function zeros from quantum-mechanical sum rules},
+arXiv:1007.1623 (2010).
 \bibitem{BLL} H. J. Brascamp, E. H. Lieb and J. M. Luttinger,
 \href{https://doi.org/10.1016/0022-1236(74)90013-5}{A general rearrangement inequality for multiple integrals},
 J. Funct. Anal. \textbf{17} (1974), 227--237.
 \bibitem{Fra} R. L. Frank,
 \href{https://arxiv.org/abs/2207.05153}{Rearrangement methods in the work of Elliott Lieb},
 arXiv:2207.05153 (2022).
+\bibitem{Janson} S. Janson,
+\href{https://doi.org/10.1214/07-PS104}{Brownian excursion area, Wright's constants in graph enumeration, and other Brownian areas},
+Probab. Surv. \textbf{4} (2007), 80--145.
 \bibitem{Lev} M. Levitin,
 \href{https://doi.org/10.1016/S0926-2245(97)00016-8}{Dirichlet and Neumann heat invariants for Euclidean balls},
 Differential Geom. Appl. \textbf{8} (1998), 35--46.
+\bibitem{NT} M. Nguyen The,
+\href{https://doi.org/10.1017/S0963548304006339}{Area and inertial moment of Dyck paths},
+Combin. Probab. Comput. \textbf{13} (2004), 697--716.
+\bibitem{PY} J. Pitman and M. Yor,
+\href{https://doi.org/10.1214/EJP.v4-52}{The law of the maximum of a Bessel bridge},
+Electron. J. Probab. \textbf{4} (1999), paper 15.
+\bibitem{Richard} C. Richard,
+\href{https://arxiv.org/abs/math/0503198}{On $q$-functional equations and excursion moments},
+arXiv:math/0503198 (2005).
+\bibitem{Tropp} J. A. Tropp, \href{https://tropp.caltech.edu/notes/Tro21-Probability-High-LN-corr.pdf}{Probability in High Dimensions}, Caltech ACM 217, Winter 2023, Theorem~10.18.
 \bibitem{L} J. M. Luttinger,
 \href{https://doi.org/10.1063/1.1666363}{Generalized isoperimetric inequalities},
 J. Math. Phys. \textbf{14} (1973), 586--593.
+\bibitem{Vas} D. V. Vassilevich,
+\href{https://arxiv.org/abs/hep-th/0306138}{Heat kernel expansion: user's manual},
+Phys. Rep. \textbf{388} (2003), 279--360.
 \end{thebibliography}
 \end{document}

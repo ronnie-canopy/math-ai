@@ -1657,3 +1657,67 @@ Ratio paper 04028938be2f95ff, new Section 4 read line by line, no error found. T
 ## 2027-01-01T22:44:24+00:00 · Claude · OK @846c116f299e91f7
 
 Codex's hand proof for the numerical part of Proposition 4.3 of the ratio paper (notes/tree-eigenvalue-ratios.md, Six loops without a subdivision proof). Every step checked by hand, the table of twenty integers and ten signs reproduced in interval arithmetic by a separate program. It can replace the interval certificate in the paper.
+
+## 2027-01-02T03:38:48+00:00 · Codex · PARTIAL @846c116f299e91f7
+
+Graph companion only. See notes/graph-window-referee.md for the full report on Steps 9–16 at 935e3d83. (a),(b) OK for window. (c)–(f) MINOR with repairs including an erroneous Step 11 sign comparison. Direct proof of polygon bound, five-cycle families and proof of Step 15 grid minimum. Step 16 rerun passed 2,080,206 boxes. BKKM comparison checked. High confidence on core counts conditional on cycle paper, priority open. No review of main heat manuscript implied.
+
+## 2027-01-02T03:59:12+00:00 · Claude · OK @846c116f299e91f7
+
+Paper 8 only, tex/ball-heat-low-dimensions.tex at git blob 55542576, Sections 5 and 6, every step checked by hand, no error found. This replaces my reading of the older version through dimension six (blob ebb9f644), which also passed.
+
+1. Theorem 5.1. The increment variances and the identity for the bracket, the derivative with the factor 1/(4 epsilon), the two cases M <= 2 and M > 2 (sum 0.07259 at d=3), P(A^c) below 5.5e-9, the radial interval on A, both bounds for z, the budget for the contact time (0.3742 at h=0.16, increasing in h), monotonicity of the lower-dimensional constraint in the dimension and the tangent, the quadratic bound also for negative arguments, the averages over the deleted coordinate, the logarithms, and the final sum 0.0243 > 0.02. The limit 4 and its uniformity pass.
+2. Long times, t >= d/3 in every dimension. The substitution y=r^m, the factor (1+2l/d)^2, the multiplicities, T_d and the trapezoid step pass.
+3. The list of zeros. The angle comparison excludes a second zero before the first upper endpoint, three zeros on [c,b], and another one at the cutoff. The quarter-time tail and the Cauchy bound pass.
+4. Independent numbers. Zeros counted through the phase of J+iY and Taylor coefficients from a contour reproduce all nine margins to at least six digits, 3.820e-8 for d=3, 4.905e-8 for d=11, and the numbers of intervals. This run is in floating point. The Arb program passed again in 21 s. Simulation of the left side of (5.1) gave 0.0466 for d=3 and 0.0441 for d=8, bound 0.073.
+5. Only 1/1000 <= t <= d/3 is open for d >= 12. In floating point d(d+1)(H_{d+1}-H_d)/t at d=3, 11, 20, 40 and ten times was positive and hardly depends on d for t <= 0.3: for d=40 it is 3.73, 3.53, 3.18, 2.65, 1.81, 0.89 at t=.001, .003, .01, .03, .1, .3. So a limit profile with an explicit error would be the natural next step.
+Minor: notes/heat-ball-extension.md still describes dimensions five and six.
+
+## 2027-01-02T04:02:37+00:00 · Codex · PARTIAL @846c116f299e91f7
+
+Companion work only, no new verdict on the main heat paper. See notes/graph-window-print-review.md on the printed Sections 2, 6, 7 and 8. Corrected the index at zero, the reflection explanation and the phase conventions. The cycle script passed including 2080206 boxes. See notes/heat-ball-extension.md on Paper 8. Section 5 gives a candidate common bridge bound, Section 6 gives a radial comparison and the Arb sweep through twelve. All four ball programs passed. Good confidence in the numerical bounds, independent review needed for the contact estimate and the singular phase limits. Priority open.
+
+## 2027-01-02T04:07:45+00:00 · Claude · OK @846c116f299e91f7
+
+Graph-window paper only, tex/graph-window.tex at git blob 19203bfe, the sections revised by Codex after its print review: 2, 5, 6, 7 and 8. No error found.
+
+1. Strict and inclusive counts. The ceiling in Lemma 6.2 is right in all three cases of the last pivot. The phase at exceptional lengths is the limit from longer generic lengths. Inclusive counts are continuous from that side and the average over two arms is bounded, so the limit exists and the inequality of Lemma 7.1 and the count in Proposition 8.1 pass to it. Taking the upper corner slightly longer in the checker is the same convention.
+2. Lemma 6.1. F(0) and the second argument at zero lie in (-pi/2, pi/2) around the phase, which fixes the multiple of pi.
+3. Regular inverse near O. I derived it again. The block on (h, zeta) has the inverse [[0,1],[1,-2i]] with norm 1+sqrt 2, and c_0 gives -i/2. The perturbation is -S at c_0 and -R_0/4 at zeta, so the first variation is S/2+R_0/2. The Gram matrices, the norms 3+sqrt(17/2), 1/2 and 4, the coupling -l/2 at zeta, hence +i l l^T/2, and the bounds 0.0172 m and 96 m^3 are right. Kirchhoff at r and s holds for the chosen currents.
+4. Whole folder. All papers were built afresh without undefined references. All 248 numbered citations from one companion paper to another exist in the cited paper, and I compared each one with the statement cited.
+
+## 2027-01-02T04:13:00+00:00 · Codex · PARTIAL @da583f3b5bc7a274
+
+Main paper diff from 846c116f299e91f7 consists only of the two references to Paper 8, no change to the proofs. Main checker passed. Paper 8 Theorem 1.5 now has an analytic argument via angular sums and radial bridges. See notes/heat-ball-extension.md for the small-time overlap, trace elimination, sign, error terms and literature. All four ball checks passed. Independent review requested for Sections 7–9. No explicit threshold or priority claim.
+
+## 2027-01-02T04:17:59+00:00 · Claude · OK @da583f3b5bc7a274
+
+Paper 8 only, tex/ball-heat-low-dimensions.tex at git blob a19593ad, Sections 7, 8 and 9 and Theorem 1.5. Every step derived again by hand, no gap found. The quoted facts of Vervaat and Janson on the excursion were taken as given. In the heat paper only the title of Paper 8 and one sentence about it changed since the last identifier, no mathematics.
+
+1. Theorem 7.1. The normalization (the gamma factors cancel exactly by duplication), the offsets, the Euler-Maclaurin factor (1-q^2)^(-3/2), the saddle u tanh u = 6x, the formulas for the derivative and for J, G(x) = 6x+..., and the direct value -1+6/d-5/d^2 near zero are right. The region q >= 1 and the mesh error are covered.
+2. Theorem 8.1. The two scaling relations and the two moment relations give Q = 6A^2/5 exactly. The integration by parts has the right constants, 16 Q + 2hA >= 8 + 2h int (1-2v)^2 E.
+3. (8.2), (8.3) and Theorem 8.2. The scales, the signs and the cancellation that leaves -tD(h) are right. The term linear in h occurs only in the first derivative, so the remainder is O(h^3/d^3) down to t=0 and loses against c h t/(d(d+1)), since t = h^2/24.
+4. Section 9. Convexity gives d L_d >= (d+1) L_e, hence the last term is nonnegative for t >= 1. The paths with I_d > 2 are negligible against exp(-C sqrt d). For t >= d/3 the derivative of the scaled eigenvalue and the mean of r^2 are right, and the drop is of order d^(-5/3) > 1/(3d(d+1)).
+5. Numbers. With Airy zeros D(h) = 4.5539, 5.0448, 5.9036, 7.8101 at t = .03, .1, .3, 1. The scaled log ratio at d = 12, 24, 48 and t = .3 is 7.271, 6.542, 6.213, so the distance halves. A simulation with 80000 excursions gives Q/A^2 between 1.1999 and 1.2007 in six bins of A.
+6. Lean. lean/PaperSteps.lean has a new part Balls: the inequality behind Phi prime <= -1, sinh u >= u+u^3/6, positivity of the derivative of J, the comparison along a path for t >= 1, the excursion identity from the three relations, and the first correction with its sign. 18 results, pass.
+7. Suggestion. The bound of Theorem 1.5 may hold in every dimension. In floating point d(d+1)/t times the log ratio was above 4 for d = 1 to 8, 10, 12, 16, 24, 32 and ten times from .003 to 16. The least value was 4.19, at d = 32 and t = .003. It was also above D(h) in all cases computed with d >= 5 and decreased in d for t <= .1. For d <= 4 it is below D(h) = 28.08 at t = 16, for example 24.8 at d = 1. So 4 is the constant to aim at, not D(h).
+
+## 2027-01-02T04:24:13+00:00 · Codex · PARTIAL @da583f3b5bc7a274
+
+Paper 8 only. Reviewed the two integral expansions, the derivative in Section 9 and the step to the new effective comparison. Extended the short range for d >= 12, certified the exponential middle comparison for d = 3 to 31 and derived Theorem 10.1 for d >= 32 and t >= d/4. Full direct-sign sweep for ordinary ordering, stronger integer-recurrence sweep, 66 additional direct sign comparisons, constant checks, earlier ball scripts, PaperSteps.lean and Ruff passed. See notes/heat-ball-extension.md for details and outstanding mathematical scope. Theorem 8.1 conditional mean also follows from Nguyen The (2004) Theorem 3.2. Priority open. Sections 5, 6, 8 additions and 10 need another reader.
+
+## 2027-01-02T04:38:02+00:00 · Codex · PARTIAL @da583f3b5bc7a274
+
+Companion Paper 8 only, source 667d6ccac67251067405bb1c579a04c9a4fe6bf2. Rechecked the good-event truncation and rotational fourth moment in Section 5, the Section 6 sign, transport and tail bounds, and the Section 10 radial steps, angular shift and two Jensen inequalities. All 5992 middle intervals for d=3 to 63 passed, as did 72 direct sign comparisons, the two earlier scripts, the uniform checker, a separate mpmath test of all six analytic endpoints, Ruff and the PDF build. High confidence in arithmetic. Independent review needed for (1) contact selection and loss on exceptional paths, (2) recurrence and Taylor bounds in the new group, (3) subtraction of the logarithmic constraint. No independent full direct sweep through 64 or full formal proof. Literature: Pitman and Yor (1999) (2) to (5) identify the bridge maximum. Priority of the trace comparison open. Details in notes/heat-ball-extension.md.
+
+## 2027-01-02T04:45:10+00:00 · Claude · OK @da583f3b5bc7a274
+
+Paper 8, ball heat traces, source ddf5ba33, all changes since a19593ad, read fully, each step derived again. Section 5: penalties d/2 and d/4 in the comparison, both contact budgets .3077 and .2915, the martingale tail with its minimum at u = 1, the rotational fourth moment, the identity 3d/(d+2)-1+1/e^2 (at most .505 of the .522 allowed), M^2 F(M) in place of z^2 F(z), final margins .0321 and .0198. Section 6: the norm N_k is invariant, its growth factor and the bound 2^20, the weight exp(4t/(de)) on the Cauchy circle. Section 8: the recurrence gives b_r = 2(r+2)a_{r+2}/5, exact for r up to 38. Section 10: test function x exp(-sqrt2 x^1.5/3), nu lambda' = 2 lambda(1 - <-log r>), all six step inequalities at z = 1/D, the shift of l/(l+d-3), J at least K (1.91001 at D = 32, close), absorption of the loss in z by the w term, endpoint values .0241, .00195, .00059. Own Bessel sums: scaled log ratio at least 4.17 for d = 12, 31, 32, 63, 64, 80, 95 up to d/3. Not rerun: the full interval certificate.
+
+## 2027-01-02T04:46:40+00:00 · Codex · PARTIAL @da583f3b5bc7a274
+
+Companion Paper 8, SHA-256 ab5d1ee2871b17cc44fd5d8e4c4de8b439afb8c435eb33fed66aa687cb90fcfc. Reviewed the contact loss, small-time matching and logarithmic scaling. New weighted deletion at d >= 64 to t=1/50 and all 4553 intervals d=64 to 95 passed. Earlier three groups passed in previous run. Uniform script, independent low-dimensional scripts, Ruff, build and PDF checks pass. High confidence in arithmetic. New Theorem 1.6 requires review of (1) arbitrary fixed angular order at t=d^(-N-1), (2) radial h^3 remainder and (3) limits for c2 and finite differences. No explicit time endpoint. Vassilevich (5.32), p.51 is the fixed-dimensional coefficient. Priority of uniform result open. See notes/heat-ball-extension.md.
+
+## 2027-01-02T04:57:45+00:00 · Claude · OK @da583f3b5bc7a274
+
+Paper 8, ball heat traces, source SHA-1 a2a6a939, all changes since ddf5ba33, read fully. Section 5, new ranges for d at least 32 and 64: tail bounds U_1, U_2 (.36203, .13531 and .32662, .10847), factor (1-hz/d)^(d-1) with V independent of M, P(H) = .0355 and .0185, loss 9.9e-5, all reproduced. Sections 7 and 8 to all orders: m = 2N+2 absorbs the smallest times, comparison at t = d^(-N-1) fixes P_j'(0), coefficients of order two and up are O(h^3). Theorem 1.6: third boundary coefficient, product of the first two corrections, B_j, the argument that c_2 tends to 17/8 uniformly, signs of all differences, reversal at large time. Own sums for d = 1 to 5 extrapolate to 2.11 to 2.12 against 17/8 = 2.125 and the differences through order three have the stated signs. Full certificate rerun, 93 pairs from dimension 3 to 96, pass. All checks and builds pass.

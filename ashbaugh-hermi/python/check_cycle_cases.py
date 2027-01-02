@@ -6,9 +6,11 @@ No breadth-first depth restriction is needed for this enumeration. The constants
 come from check_cycle_blocks.py and its independent check_cycle_blocks.jl.
 Run with assertions enabled from ashbaugh-hermi.
 """
-from itertools import combinations, combinations_with_replacement
+from functools import lru_cache
+from itertools import combinations, combinations_with_replacement, product
+from multiprocessing import Pool, cpu_count
 
-from flint import arb, ctx
+from flint import acb, arb, ctx
 
 
 # Types of unpaid subtree, with (number of tips, radius, request, one-input lower bound).
@@ -554,36 +556,6 @@ def rings_in_a_chain():
     more[:, [0, 1], [1, 0]] -= (sign/np.sin(edge))[:, None]
     rise = np.arctan2(1, np.linalg.eigvalsh(more)).sum(1)-np.arctan2(1, np.linalg.eigvalsh(form)).sum(1)
     assert (rise <= 2*np.arctan(np.tan(edge/2)/2)+1e-7).all()
-    # Inscribed polygons: half the area is at most (1-2/r) times the sum of the u.
-    for r in range(2, 9):
-        psi = np.pi*rng.dirichlet(np.full(r, .7), 10**5)
-        size = 10**rng.uniform(-2, 3, (10**5, 1))
-        u = np.arctan(size*np.sin(psi))
-        t = np.arctan2(np.sqrt(1+size**2)*np.sin(psi), np.cos(psi))
-        assert ((t-psi).sum(1) <= (1-2/r)*u.sum(1)+1e-9).all()
-        # Polygons that wind several times or turn back: psi in (0, pi) with sum a multiple of pi.
-        psi = np.pi*rng.beta(.5, .5, (10**5, r))
-        psi[:, -1] = -psi[:, :-1].sum(1) % np.pi
-        u = np.arctan(size*np.sin(psi))
-        t = np.arctan2(np.sqrt(1+size**2)*np.sin(psi), np.cos(psi))
-        assert ((t-psi).sum(1) <= (1-2/r)*u.sum(1)+1e-9).all()
-    # The same bound from the lifted matrix products, without the description of the critical points.
-    start = np.linspace(0, np.pi, 721)[None, :]
-    for r in range(2, 7):
-        u, turn = rng.uniform(.01, 1.5, (600, r)), np.pi*rng.random((600, r))
-        for step in .4*.7**np.arange(14):
-            angle, total = np.repeat(start, 600, axis=0), np.zeros((600, 721))
-            for i in range(r):
-                stretch = np.exp(np.arccosh(1/np.cos(u[:, i])))[:, None]
-                x, y = np.cos(angle)*stretch, np.sin(angle)/stretch
-                move = turn[:, i:i+1]+np.arctan2(y*np.cos(angle)-x*np.sin(angle), x*np.cos(angle)+y*np.sin(angle))
-                angle, total = angle+move, total+move
-            # Lowering the last rotation by the excess over a multiple of pi lowers every turning by as much.
-            gain = total.min(1)-turn.sum(1)-(1-2/r)*u.sum(1)
-            assert gain.max() < 2e-3
-            near = np.repeat(np.argsort(-gain)[:20], 30)
-            u = np.clip(u[near]+step*rng.normal(size=(600, r)), .01, 1.5)
-            turn = turn[near]+step*rng.normal(size=(600, r))
     # Direct counts with a local search from random points and, for r >= 5, near the extremal chain.
     rows, least = 4000, []
     p, tau = np.pi-np.arctan(np.sqrt(2)), np.arctan(1/np.sqrt(2))
@@ -639,6 +611,102 @@ def rings_in_a_chain():
     print("PASS closed chains of two to seven double edges, distance to the bound", " ".join(f"{x:.1e}" for x in least))
 
 
+def two_contact_matrix(edges, lengths, phases):
+    """Pinned count and residual matrix at the contacts 0 and 1 for one piece, edges of any length."""
+    import numpy as np
+
+    size = 1+max(max(e) for e in edges)
+    mat, count = np.zeros((size, size), complex), 0
+    for (a, b), x, z in zip(edges, lengths, phases, strict=True):
+        count += int(x//np.pi)
+        mat[a, a] += 1/np.tan(x)
+        mat[b, b] += 1/np.tan(x)
+        mat[a, b] -= z/np.sin(x)
+        mat[b, a] -= z.conjugate()/np.sin(x)
+    inner = mat[2:, 2:]
+    if size > 2:
+        count += int((np.linalg.eigvalsh(inner) < 0).sum())
+        mat = mat[:2, :2]-mat[:2, 2:]@np.linalg.solve(inner, mat[2:, :2])
+    return count, mat
+
+
+def chains_of_pieces():
+    """Window paper. Shapes with four cycles, and pi (N-1) <= sum (phi+u) - 2 max u for closed chains of mixed pieces."""
+    from itertools import combinations, permutations, product
+
+    import numpy as np
+
+    # Connected cubic graphs on six vertices without loops and bridges, up to isomorphism.
+    pairs, shapes = list(combinations(range(6), 2)), set()
+
+    def parts(edges):
+        label = list(range(6))
+        for a, b in edges:
+            label = [label[a] if x == label[b] else x for x in label]
+        return len(set(label))
+
+    def extend(i, degree, mult):
+        if i == len(pairs):
+            if degree == [3]*6:
+                yield mult
+            return
+        a, b = pairs[i]
+        for m in range(4-max(degree[a], degree[b])):
+            new = degree.copy()
+            new[a] += m
+            new[b] += m
+            yield from extend(i+1, new, [*mult, m])
+
+    for mult in extend(0, [0]*6, []):
+        edges = [e for e, m in zip(pairs, mult, strict=True) for _ in range(m)]
+        if parts(edges) == 1 and all(parts(edges[:i]+edges[i+1:]) == 1 for i in range(9)):
+            table = dict(zip(pairs, mult, strict=True))
+            shapes.add(min(tuple(table[min(s[a], s[b]), max(s[a], s[b])] for a, b in pairs) for s in permutations(range(6))))
+    assert sorted(sum(m > 1 for m in s) for s in shapes) == [0, 0, 1, 2, 3]
+
+    rng, gamma = np.random.default_rng(5), np.arccos(7/9)
+    ring, piece = [(0, 1), (0, 1)], [(0, 2), (0, 3), (2, 1), (3, 1), (2, 3)]
+    special = np.array([.05, np.pi-.05, np.pi+.05, np.pi-np.arctan(np.sqrt(2)), 2*np.pi-np.arctan(np.sqrt(2)), .9553])
+    worst, low = -9., 9.
+    for _, kinds in product(range(2500), ("rrh", "hh", "rh", "rrr", "rrrrr")):
+        total = turn = top = size = pinned = 0.
+        edges, lengths, phases = [], [], []
+        for kind in kinds:
+            shape = ring if kind == "r" else piece
+            x = np.where(rng.random(len(shape)) < .7, rng.uniform(.01, 2*np.pi-.01, len(shape)),
+                         rng.choice(special, len(shape))+.01*rng.normal(size=len(shape)))
+            z = np.exp(2j*np.pi*rng.random(2)) if kind == "r" else rng.choice([-1, 1], 5).astype(complex)
+            count, mat = two_contact_matrix(shape, x, z)
+            phi = np.pi*count+np.arctan2(1, np.linalg.eigvalsh(mat)).sum()-np.pi/2
+            u = np.arccos(min(1, 2*abs(mat[0, 1])/abs(np.linalg.det(mat+1j*np.eye(2)))))
+            assert phi <= x.sum()-(1-2*gamma/np.pi)*u*(kind == "r")+1e-7
+            total, turn, top = total+phi, turn+u, max(top, u)
+            start = 1+max((max(e) for e in edges), default=-1)
+            edges += [(a+start, b+start) for a, b in shape]
+            lengths += list(x)
+            phases += list(z)
+        starts = np.cumsum([0]+[2 if k == "r" else 4 for k in kinds])
+        for i in range(len(kinds)):
+            edges.append((starts[i]+1, starts[(i+1) % len(kinds)]))
+            lengths.append(rng.uniform(.01, 2*np.pi))
+            phases.append(np.exp(2j*np.pi*rng.random()))
+            total += lengths[-1]
+        mat = np.zeros((starts[-1], starts[-1]), complex)
+        for (a, b), x, z in zip(edges, lengths, phases, strict=True):
+            pinned += int(x//np.pi)
+            mat[a, a] += 1/np.tan(x)
+            mat[b, b] += 1/np.tan(x)
+            mat[a, b] -= z/np.sin(x)
+            mat[b, a] -= z.conjugate()/np.sin(x)
+        n, size = pinned+(np.linalg.eigvalsh(mat) < 0).sum(), sum(lengths)
+        worst = max(worst, np.pi*(n-1)-total-turn+2*top)
+        rank = len(edges)-len(mat)+1
+        if kinds != "rrrrr":
+            low = min(low, size/np.pi-n+1, n+rank-size/np.pi)
+    assert worst < 1e-7 and low > -1e-7
+    print(f"PASS five shapes with four cycles, closing bound on 12500 chains with margin {-worst:.2e}, window margin {low:.2f}")
+
+
 def averaged_zeros():
     """Step 15: mean loss at a vertex with slopes at 120 degrees, and zeros of random eigenfunctions on the chains."""
     import numpy as np
@@ -674,6 +742,122 @@ def averaged_zeros():
             count = count+np.ceil((size-zero)/np.pi)
         assert (count == 3*r).all()
     print("PASS mean loss at a vertex, and 3r zeros for random eigenfunctions of the chains")
+
+
+UNIT = 2**40  # lengths in last_piece are pi*n/UNIT with integers n
+
+
+@lru_cache(None)
+def edge_entries(n):
+    """Cotangent and cosecant of pi*n/UNIT for 0 < n < UNIT."""
+    x = arb(n)/UNIT
+    s, c = arb.sin_pi(x), arb.cos_pi(x)
+    return c/s, 1/s
+
+
+def upper_argument(z):
+    """Argument in [0, pi] of a number with nonnegative imaginary part, or pi if the ball contains zero."""
+    if z.real.contains(0) and z.imag.contains(0):
+        return arb.pi()
+    return arb.pi()/2+(acb(0, -1)*z).arg()
+
+
+def piece_phase(n, first, second):
+    """Phase of K4 without an edge, edges pr, ps, rq, sq, rs. The triangles at p and q have the given signs.
+
+    A length pi is moved up by pi/2^26. The phase does not decrease, so the result is an upper bound.
+    """
+    sign, shift, entries = [first, 1, second, 1, 1], 0, []
+    for i, v in enumerate(n):
+        if v == UNIT:
+            v, shift = UNIT >> 26, shift+1
+            sign[i] = -sign[i]
+        cot, csc = edge_entries(v)
+        entries.append((cot, sign[i]*csc))
+    (ca, a), (cb, b), (cc, c), (cd, d), (ce, e) = entries
+    p, q = acb(ca+cb, 1), acb(cc+cd, 1)
+    # Eliminate the two contacts, then r, then s.
+    rr = ca+cc+ce-a*a/p-c*c/q
+    ss = cb+cd+ce-b*b/p-d*d/q
+    rs = -e-a*b/p-c*d/q
+    if rr.contains(0):
+        inner = 2*arb.pi()
+    else:
+        inner = upper_argument(rr)+upper_argument(ss-rs*rs/rr)
+    return upper_argument(p)+upper_argument(q)+inner+(shift-arb(1)/2)*arb.pi()
+
+
+def piece_boxes(job):
+    """Bisect one cube. Return the numbers of boxes and of boxes near the zero point."""
+    low, high, first, second = job
+    near = UNIT >> 12
+    stack, boxes, skipped = [(low, high)], 0, 0
+    with ctx.workprec(80):
+        while stack:
+            low, high = stack.pop()
+            g = [1 if y <= near else -1 if x >= UNIT-near else 0 for x, y in zip(low, high, strict=True)]
+            if 0 not in g and first*g[0]*g[1]*g[4] == 1 == second*g[2]*g[3]*g[4]:
+                skipped += 1
+                continue
+            boxes += 1
+            if piece_phase(high, first, second) < arb.pi()*sum(low)/UNIT:
+                continue
+            width = [y-x for x, y in zip(low, high, strict=True)]
+            i = width.index(max(width))
+            assert width[i] > UNIT >> 24, (low, high, first, second)
+            middle = (low[i]+high[i])//2
+            stack.append((low, high[:i]+(middle,)+high[i+1:]))
+            stack.append((low[:i]+(middle,)+low[i+1:], high))
+    return boxes, skipped
+
+
+def last_piece():
+    """Step 16: K4 without an edge turns no wave by more than its length, and the estimate near the zero point."""
+    import numpy as np
+
+    corners = product(range(0, UNIT, UNIT//4), repeat=5)
+    jobs = [(x, tuple(v+UNIT//4 for v in x), s, t) for x in corners for s in (1, -1) for t in (1, -1)]
+    with Pool(min(8, cpu_count())) as pool:
+        result = pool.map(piece_boxes, jobs, chunksize=4)
+    print("PASS Step 16:", sum(r[0] for r in result), "boxes,", sum(r[1] for r in result), "near the zero point")
+
+    # Compare the phase with the mean number of modes for random Dirichlet arms, and test the estimate near zero.
+    rng = np.random.default_rng(16)
+    ends = [(0, 2), (0, 3), (2, 1), (3, 1), (2, 3)]
+    arms = (np.arange(200)+.5)*np.pi/200
+    for _ in range(4):
+        n = tuple(int(v) for v in rng.integers(UNIT//50, UNIT, 5))
+        s, t = (int(v) for v in rng.choice([1, -1], 2))
+        form = np.zeros((4, 4))
+        for (i, j), v, g in zip(ends, n, (s, 1, t, 1, 1), strict=True):
+            x = np.pi*v/UNIT
+            form[[i, j], [i, j]] += 1/np.tan(x)
+            form[[i, j], [j, i]] -= g/np.sin(x)
+        x, y = np.meshgrid(1/np.tan(arms), 1/np.tan(arms))
+        forms = np.repeat(form[None], x.size, 0)
+        forms[:, 0, 0] += x.ravel()
+        forms[:, 1, 1] += y.ravel()
+        mean = (np.linalg.eigvalsh(forms) < 0).sum(1).mean()
+        assert abs(mean-float(piece_phase(n, s, t).mid())/np.pi-.5) < .03
+    least = 9
+    for trial in range(20000):
+        rho = rng.uniform(-1, 1, 5)
+        if trial % 2:
+            x, y = rng.uniform(-1, 1, 2)
+            rho = np.array([x, -x, y, -y, 0])+rng.normal(size=5)*10**rng.uniform(-3, -.5)
+        rho *= 1e-3/abs(rho).max()
+        form = np.zeros((9, 9), complex)
+        form[0, 0] = form[1, 1] = 1j
+        for k, (i, j) in enumerate(ends):
+            form[np.ix_([i, j], [i, j])] -= rho[k]/4
+            form[[i, 4+k], [4+k, i]] += 1
+            form[[j, 4+k], [4+k, j]] -= 1
+            form[4+k, 4+k] -= rho[k]
+        w = np.linalg.eigvals(form)
+        phase = np.arctan2(np.maximum(w.imag, 0), w.real).sum()-5.5*np.pi
+        least = min(least, (2*np.arctan(rho/2).sum()-phase)/1e-3)
+    assert least > .04
+    print(f"PASS Step 16 near zero: least ratio of the gap to the largest length {least:.3f}")
 
 
 def pinned_graphs():
@@ -802,7 +986,9 @@ if __name__ == "__main__":
     three_cycles_with_phases()
     chains_of_rings()
     rings_in_a_chain()
+    chains_of_pieces()
     averaged_zeros()
+    last_piece()
     pinned_graphs()
     totals = [0, 0]
     more = [("paths", 0, 3), ("fork", 0, 0), ("triangle", 0, 0)]

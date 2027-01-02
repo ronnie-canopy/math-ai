@@ -1774,22 +1774,57 @@ theorem ring_gain {T : ℝ} (hT : 0 ≤ T) :
   rw [div_le_div_iff₀ (by positivity) (by norm_num)]
   nlinarith [mul_nonneg h0.le (sq_nonneg (T - √2))]
 
-/-- Step 14, a closed polygon of `r` sides with its centre inside: if the defect of each side is at
-least `2 ψ u / π` and longer sides have larger angles, the defects add up to `2/r` of the sum of `u`. -/
-theorem polygon_budget {ι : Type*} [Fintype ι] [Nonempty ι] (u ψ D : ι → ℝ)
-    (hmono : Monovary u ψ) (hψ : ∑ i, ψ i = π) (hD : ∀ i, 2 / π * (ψ i * u i) ≤ D i) :
-    2 / (Fintype.card ι : ℝ) * ∑ i, u i ≤ ∑ i, D i := by
-  have hr : (0 : ℝ) < Fintype.card ι := by exact_mod_cast Fintype.card_pos
-  have h : (∑ i, u i) * ∑ i, ψ i ≤ Fintype.card ι * ∑ i, u i * ψ i :=
-    hmono.sum_mul_sum_le_card_mul_sum
-  rw [hψ] at h
-  have e : ∑ i, 2 / π * (ψ i * u i) = 2 / π * ∑ i, u i * ψ i := by
-    rw [Finset.mul_sum]
-    exact Finset.sum_congr rfl fun i _ => by ring
-  have l : 2 / (Fintype.card ι : ℝ) * ∑ i, u i ≤ 2 / π * ∑ i, u i * ψ i := by
-    rw [div_mul_eq_mul_div, div_mul_eq_mul_div, div_le_div_iff₀ hr pi_pos]
-    nlinarith
-  exact (l.trans_eq e.symm).trans (Finset.sum_le_sum fun i _ => hD i)
+/-- Window paper, Theorem 1.3. A closed chain holds more than `∑ φ + ∑ u - 2 max u` only if the gains
+`g u i` of the pieces over their lengths outweigh twice the largest reflection angle `u j`. -/
+theorem chain_budget {ι : Type*} [Fintype ι] (φ ℓ u : ι → ℝ) (g A : ℝ) (j : ι) (hg : 0 ≤ g)
+    (hmax : ∀ i, u i ≤ u j) (hring : ∀ i, φ i ≤ ℓ i - (1 - g) * u i)
+    (hclose : A ≤ ∑ i, (φ i + u i) - 2 * u j) :
+    A - ∑ i, ℓ i ≤ (Fintype.card ι * g - 2) * u j := by
+  have h1 : ∑ i, (φ i + u i) ≤ ∑ i, (ℓ i + g * u j) :=
+    Finset.sum_le_sum fun i _ => by nlinarith [hring i, mul_le_mul_of_nonneg_left (hmax i) hg]
+  have h2 : ∑ i, (ℓ i + g * u j) = ∑ i, ℓ i + Fintype.card ι * (g * u j) := by
+    simp [Finset.sum_add_distrib]
+  rw [h2] at h1
+  linarith [show (Fintype.card ι * g - 2) * u j = Fintype.card ι * (g * u j) - 2 * u j by ring]
+
+/-- Window paper, Proposition 8.1. Two double edges and one piece that never gains by itself. -/
+theorem five_cycle_budget {x y z m g : ℝ} (hg : 0 ≤ g) (hg' : 2 * g ≤ 1) (hm : 0 ≤ m)
+    (hx : x ≤ m) (hy : y ≤ m) (hz : z ≤ m) : g * (x + y) + z - 2 * m ≤ 0 := by
+  nlinarith [mul_le_mul_of_nonneg_left hx hg, mul_le_mul_of_nonneg_left hy hg,
+    mul_le_mul_of_nonneg_right hg' hm]
+
+/-- The gain `2 γ / π` of a double edge with `γ = arccos (7/9)` is below one half. -/
+theorem ring_gain_lt_half : 4 * arccos (7 / 9) < π := by
+  have h : arccos (7 / 9) < arccos (√2 / 2) := by
+    refine arccos_lt_arccos (by linarith [sqrt_nonneg 2]) ?_ (by norm_num)
+    nlinarith [sq_sqrt (show (0 : ℝ) ≤ 2 by norm_num), sqrt_nonneg 2]
+  rw [← cos_pi_div_four, arccos_cos (by positivity) (by linarith [pi_pos])] at h
+  linarith
+
+/-- Step 16. Energy of the unit current with circulations `ξ` and `η` through `K₄` without the edge `pq`.
+The resistances `a b c d e` on `pr ps rq sq rs` may have either sign. -/
+def currentEnergy (a b c d e ξ η : ℝ) : ℝ :=
+  a * (1 / 2 + ξ) ^ 2 + b * (1 / 2 - ξ) ^ 2 + c * (1 / 2 + η) ^ 2 + d * (1 / 2 - η) ^ 2 + e * (ξ - η) ^ 2
+
+/-- A random unit current with mean square one on every edge. If no unit current has energy below `R`,
+then `R` is at most the sum of the resistances, whatever their signs. -/
+theorem resistance_le_length {a b c d e R : ℝ} (h : ∀ ξ η, R ≤ currentEnergy a b c d e ξ η) :
+    R ≤ a + b + c + d + e := by
+  have h1 := h 1 1
+  have h2 := h (-1) (-1)
+  have h3 := h 1 (-1)
+  have h4 := h (-1) 1
+  have h5 := h 0 0
+  simp only [currentEnergy] at *
+  linarith
+
+/-- The excess of the length over the energy of the symmetric current is at least half the trace
+of the circulation form, if that form is at least `-κ`. -/
+theorem circulation_trace {a b c d e κ : ℝ}
+    (h : ∀ x y : ℝ, -κ * (x ^ 2 + y ^ 2) ≤ (a + b + e) * x ^ 2 - 2 * e * x * y + (c + d + e) * y ^ 2) :
+    ((a + b + e) + (c + d + e)) / 2 - κ / 2 ≤ a + b + c + d + e - (a + b + c + d) / 4 := by
+  have h1 := h 1 1
+  linarith
 
 end TreeLeaves
 
@@ -1867,4 +1902,8 @@ end
 #print axioms TreeLeaves.vertex_balance
 #print axioms TreeLeaves.chain_of_rings
 #print axioms TreeLeaves.ring_gain
-#print axioms TreeLeaves.polygon_budget
+#print axioms TreeLeaves.chain_budget
+#print axioms TreeLeaves.five_cycle_budget
+#print axioms TreeLeaves.ring_gain_lt_half
+#print axioms TreeLeaves.resistance_le_length
+#print axioms TreeLeaves.circulation_trace

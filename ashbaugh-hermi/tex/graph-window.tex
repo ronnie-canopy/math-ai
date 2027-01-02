@@ -1,0 +1,420 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,microtype,tikz}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\arccot}{\operatorname{arccot}}
+\newcommand{\Arg}{\operatorname{Arg}}
+\newcommand{\tr}{\operatorname{tr}}
+\title[The frequency window of graphs without bridges]{The frequency window of metric graphs without bridges}
+\date{Draft of 1 January 2027, prepared for Lotfi Hermi}
+\begin{document}
+\begin{abstract}
+On an interval of length $L$ the $k$th frequency is $(k-1)\pi/L$. Let $G$ be a compact metric graph with $\beta$ independent cycles and without leaves and bridges. We ask whether $\sqrt{\lambda_k}\,|G|/\pi$ always lies between $k-1$ and $k-1+\beta$. This is true for all $k$ if $G$ can be drawn in one stroke, and if $\beta\le4$. It is false for every $\beta\ge6$. For closed chains of $r$ double edges we find the sharp window, which is wider by $r\arccos(7/9)/\pi-1$ on each side if $r\ge5$. A window wider by $(\beta-1)/4$ holds for all these graphs. Changes of sign along the edges are allowed, and in part arbitrary phases, so the same windows contain the energy bands of periodic graphs. The last case with four cycles uses interval arithmetic.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+A wave of frequency one fits once more into an interval for every additional length $\pi$. On a compact metric graph $G$ with the Laplacian and Kirchhoff conditions this stays true on average. The number of eigenvalues $\lambda_i\le\kappa^2$ is $\kappa|G|/\pi$ up to a bounded error, where $|G|$ is the total length. We ask how large the error can be. It measures how much the vertices can disturb the waves.
+
+For the ordinary Laplacian count eigenvalues with multiplicity from $\lambda_1=0$, and let $\beta$ be the number of independent cycles. Here $G$ is connected and has no leaves. Berkolaiko, Kennedy, Kurasov and Mugnolo \cite[Theorems~4.7 and~4.9]{BKKM} prove
+\begin{equation}\label{bkkm}
+ k-\frac\beta2\ \le\ \frac{\sqrt{\lambda_k}\,|G|}\pi\ \le\ k-2+\frac{3\beta}2 ,
+\end{equation}
+the lower bound for $k\ge\beta$, if $G$ is not a circle. Here each cycle costs $3/2$, as it can for a loop that hangs on a bridge. If there are no bridges, every point of $G$ lies on a cycle and a wave has two ways to leave it. One might hope for the window
+\begin{equation}\label{window}
+ k-1\ \le\ \frac{\sqrt{\lambda_k}\,|G|}\pi\ \le\ k-1+\beta\qquad\text{for all }k\ge1 .
+\end{equation}
+For $\beta=2$ this is \eqref{bkkm}. For $\beta\ge3$ it is narrower by $\beta/2-1$ on each side. Both ends are attained, the upper one by $\beta+1$ equal parallel edges at $k=2$, and the lower one by $\beta$ equal loops at one vertex at $k=2\beta+1$. For $k=2$ the lower bound is due to Band and L\'evy \cite[Theorem~2.1]{BL}, and the upper one is due to Ariturk \cite[Theorems~1.3 and~1.4]{Ariturk} for the complete graph on four vertices and for graphs in which the removal of some vertex leaves an induced tree.
+
+We allow a phase factor $e^{i\alpha_e}$ along each edge. In this case the first eigenvalue may be positive. A \emph{sign} is the case $\alpha_e\in\{0,\pi\}$.
+
+\begin{theorem}\label{trails}
+Let $G$ be connected, with any vertex degrees, loops, leaves and phases. Let $t=1$ if at most two vertices have odd degree, and otherwise let $2t$ be the number of these vertices. Then for all $k\ge1$
+\[
+ k-t\ \le\ \frac{\sqrt{\lambda_k}\,|G|}\pi\ \le\ k-2+\beta+t .
+\]
+\end{theorem}
+So \eqref{window} holds for every graph that can be drawn in one stroke. The proof cuts the graph into $t$ intervals.
+
+\begin{theorem}\label{four}
+Let $G$ have no leaves and no bridges. Then \eqref{window} holds if $\beta\le3$ for any phases, and if $\beta=4$ for any signs.
+\end{theorem}
+
+\begin{theorem}\label{chains}
+Let $G$ be a closed chain of $r\ge2$ double edges, neighbours joined by single edges of any length, with any phases. So $\beta=r+1$. Put $\gamma=\arccos\frac79=0.2163\ldots\pi$. Then for all $k\ge1$
+\[
+ k-1-\varepsilon_r\ \le\ \frac{\sqrt{\lambda_k}\,|G|}\pi\ \le\ k-1+\beta+\varepsilon_r,\qquad \varepsilon_r=\max\Bigl(0,\frac{r\gamma}\pi-1\Bigr).
+\]
+For $r\ge5$ the constant is sharp. In particular \eqref{window} fails for each $\beta\ge6$.
+\end{theorem}
+
+\begin{theorem}\label{general}
+Let $G$ have no leaves and no bridges, with any signs. Then for all $k\ge1$
+\[
+ k-1-\frac{\beta-1}4\ \le\ \frac{\sqrt{\lambda_k}\,|G|}\pi\ \le\ k-1+\beta+\frac{\beta-1}4 .
+\]
+\end{theorem}
+At $\beta=3$ this is the same as \eqref{bkkm}, and for $\beta>3$ it is better by $(\beta-3)/4$ on each side. Let $C$ be the least number such that $\sqrt{\lambda_k}\,|G|/\pi\le k-1+C\beta$ for all graphs without leaves and bridges. The two theorems give
+\begin{equation}\label{constant}
+ 1.2163\ldots=1+\frac1\pi\arccos\frac79\ \le\ C\ \le\ \frac54 .
+\end{equation}
+So the absence of bridges hardly helps in the long run. For $\beta=5$ we do not know whether \eqref{window} is true. It holds for several families by Proposition~\ref{five}.
+
+\emph{Why the window breaks.} Cut a graph without bridges at two edges. A piece between the cuts has two contacts, and a wave that enters at one of them is partly reflected and partly transmitted. A double edge with reflection angle $u$ has mean phase at most its length minus $(1-2\gamma/\pi)u$. At full reflection it holds two modes on a length $\gamma$ short of what two modes should need, and it passes nothing on. In a closed chain the reflections compete. Our bound for a chain is the sum of the reflection angles minus twice the largest of them, and the gain of a single double edge is at most $2\gamma/\pi$ times its angle. So at least $\pi/\gamma>4$ double edges are needed before anything is gained.
+
+\emph{Energy bands.} Let a periodic graph have the cell $G$ and the period lattice $\mathbb Z^\beta$, one direction for each independent cycle. By Floquet theory its $k$th band is the set of values $\lambda_k$ over all phases on $G$. If $G$ can be drawn in one stroke, or if it has no leaves, no bridges and $\beta\le3$, then the $k$th band in frequency lies in
+\[
+ \Bigl[\frac{(k-1)\pi}{|G|},\frac{(k-1+\beta)\pi}{|G|}\Bigr].
+\]
+For a circle cell this is the free electron on a line, where the bands fill the intervals. In $\beta$ dimensions at most $\beta$ of these windows overlap at a generic energy, so at most $\beta$ bands do. An example is the rectangular lattice, whose cell consists of $\beta$ loops at one vertex.
+
+The companion paper \cite{Cycles} finds the exact cost of cycles for graphs with a Dirichlet leaf. We use its bounds for the pieces that remain after a cut.
+
+\section{Counting at frequency one}\label{sec:count}
+By scaling we work at frequency one. Write $n(G)$ for the number of eigenvalues below one and $N(G)$ for the number of those at most one. These are the maximal dimensions of subspaces on which the form $\int(|f'|^2-|f|^2)$ is negative definite and nonpositive, respectively. Use edge gauges with the phase in the endpoint values. For generic lengths no edge length is a multiple of $\pi$ and one is not an eigenvalue, so that $n=N$.
+
+Suppose first that all edges are shorter than $\pi$. They have no modes up to frequency one that vanish at both ends. Thus $n(G)$ counts the negative eigenvalues of the \emph{vertex matrix} and $N(G)$ also counts its zero eigenvalues. An edge of length $\ell$ and phase $\alpha$ from $v$ to $w$ contributes
+\begin{equation}\label{edgeform}
+ \cot\ell\,(|f_v|^2+|f_w|^2)-\frac{2\operatorname{Re}(e^{i\alpha}\bar f_vf_w)}{\sin\ell}
+\end{equation}
+to its form. For longer edges with $\ell\notin\pi\mathbb Z$ add $\lfloor\ell/\pi\rfloor$ to both counts for the modes with pinned ends. Indeed the solution of $-u''=u$ with prescribed endpoint values is form-orthogonal to the pinned space. Three remarks will be used throughout.
+
+\emph{Half waves.} Adding $\pi$ to the length of an edge and multiplying its phase factor by $-1$ leaves \eqref{edgeform} as it is and raises $N$ by one. Both sides of every bound below change by the same amount. So we may assume that all edges are shorter than $\pi$.
+
+\emph{Complements.} Replace each length $\ell\in(0,\pi)$ by $\pi-\ell$ and change all signs. Then the vertex matrix changes its sign. If $G$ has $V$ vertices and $E$ edges, the new graph $G^*$ satisfies
+\begin{equation}\label{complement}
+ N(G^*)=V-N(G),\qquad |G^*|=\pi E-|G| ,
+\end{equation}
+for generic lengths. Since $\beta=E-V+1$, the inequality $|G^*|\ge\pi(N(G^*)-1-\varepsilon)$ is the same as $|G|\le\pi(N(G)+\beta+\varepsilon)$. Hence \emph{for a class of graphs that is closed under changes of sign the two halves of a window are equivalent}. The reflection of lengths is a known symmetry, see \cite[Lemma~3.13]{ABB}.
+
+\emph{Generic lengths.} Eigenvalues do not rise if an edge gets longer. Scale $G$ with $\lambda_k=1$ by a factor slightly above one and perturb the lengths slightly to get generic lengths with $N\ge k$, or by a factor slightly below one to get $N\le k-1$. We may also avoid any finite list of resonances of pinned subgraphs, since each has discrete spectrum under scaling. So the lower half of \eqref{window} follows from $|G|\ge\pi(N-1)$ for generic lengths, and the upper half from $|G|\le\pi(N+\beta)$.
+
+If $G$ has no bridges and no leaves, we can also resolve its vertices into vertices of degree three by short edges without creating a bridge. Let $v$ have degree at least four. Group its half-edges by the components of $G\setminus\{v\}$, where each loop is a group of its own. Every group has at least two members. Split off two half-edges from different groups, or any two if there is only one group. Then some group has members on both sides of the new edge, so that no edge becomes a bridge. The eigenvalues converge as the new edges shrink, see \cite[Section~2]{Cycles}. A cubic graph without bridges has no loops.
+
+\section{Drawing the graph in few strokes}\label{sec:trails}
+\begin{proof}[Proof of Theorem~\ref{trails}]
+By Euler's theorem $G$ falls into $t$ trails that together use each edge once. Cut $G$ at the vertices into these trails. They become $t$ intervals, or one circle if all degrees are even. The cuts enlarge the space of functions and keep the energy, so no eigenvalue rises. Phases disappear on an interval and add up to one phase on the circle. An interval of length $\ell$ has the frequencies $j\pi/\ell$, and a circle with phase $\alpha$ has the frequencies $|2\pi j+\alpha|/\ell$. In both cases at most $\kappa\ell/\pi+1$ of them are at most $\kappa$. So $G$ has at most $\kappa|G|/\pi+t$ of them, which is the lower bound.
+
+For the upper bound cut all trails into intervals, $t$ of them in all cases. Now identify points, two at a time, to obtain $G$ again. Each step lowers the Euler characteristic by one. It is $t$ at the start and $1-\beta$ at the end, so there are $\beta+t-1$ steps. Each removes at most one dimension from the space of functions. The intervals have at least $\kappa|G|/\pi$ frequencies below $\kappa$ in total. Hence $G$ has at least $\kappa|G|/\pi-(\beta+t-1)$. At $\kappa=\sqrt{\lambda_k}$ this number is at most $k-1$.
+\end{proof}
+
+The phases may even be unitary matrices of size $s$, if the modes are counted with weight $1/s$. An interval still carries no phase, and an identification removes at most $s$ dimensions. So for a cell that can be drawn in one stroke the window holds for the average count on all finite covers, abelian or not.
+
+\section{Three cycles}\label{sec:three}
+We prove Theorem~\ref{four} for $\beta\le3$. If at most two vertices have odd degree, Theorem~\ref{trails} applies. Otherwise $\sum_v(\deg v-2)=2\beta-2\le4$ leaves $\beta=3$ and four vertices of degree three. There are no loops, since a loop at such a vertex hangs on a bridge. So $G$ is the complete graph $K_4$ or the \emph{ring}, a closed chain of two double edges. By Section~\ref{sec:count} it suffices to show $|G|\ge\pi(N-1)$ for all phases and generic lengths in $(0,\pi)$. Here $N\le4$.
+
+\subsection*{At most three modes}
+\begin{lemma}\label{short}
+Let Dirichlet conditions (pins) be imposed at some points of a graph such that no bridge is left when the pins are identified. If the graph is shorter than $\pi$, then all its frequencies exceed one, for any phases.
+\end{lemma}
+\begin{proof}
+Let $f$ be a ground state and $u=|f|$. Then $\int u'^2\le\int|f'|^2$. Almost every level set $\{u=s\}$ separates $\{u>s\}$ from the pins, so it has at least two points. The decreasing rearrangement $u^*$ on $[0,L]$, where $L$ is the total length, satisfies $4\int u^{*\prime2}\le\int u'^2$ and $u^*(L)=0$. So the frequency is at least $2\cdot\frac\pi{2L}>1$.
+\end{proof}
+
+Each pin lowers $N$ by at most one. If $|G|<\pi$, one pin at a vertex leaves no mode by the lemma, so $N\le1$. It remains to show that $N\le2$ if $|G|<2\pi$. We place two pins that leave no mode.
+
+\emph{The ring.} Let $a,b$ and $c,d$ be the double edges and $f,g$ the single ones. If $a+b<\pi$ and $c+d<\pi$, put one pin on $f$ and one on $g$ such that both parts of the graph are shorter than $\pi$. This is possible since the length of the first part can be anything from $a+b$ to $|G|-c-d$. If $a+b\ge\pi$, pin the two ends of this double edge. Then $a$, $b$ and the rest are separate and each is shorter than $\pi$. Lemma~\ref{short} applies.
+
+\emph{The complete graph.} Put $\sigma(a,b)=\arccot(\cot a+\cot b)\in(0,\pi)$. Pin two vertices and let $p,q$ be the others. The two arms from $p$ to the pins act at $p$ like one arm of length $\sigma_p$. By
+\[
+ \sin(x+\sigma_p)\sin(x+\sigma_q)-\sin\sigma_p\sin\sigma_q=\sin x\,\sin(x+\sigma_p+\sigma_q)
+\]
+no mode is left exactly if
+\begin{equation}\label{pins}
+ x_{pq}+\sigma_p+\sigma_q<\pi .
+\end{equation}
+If $a+b\le\pi$ then $\sigma(a,b)\le\frac{a+b}2$, since $\cot a+\cot b=\sin(a+b)/(\sin a\sin b)\ge2\cot\frac{a+b}2$. Suppose that \eqref{pins} fails for all six pairs although $|G|<2\pi$.
+
+(1) Suppose that on some $4$-cycle any two consecutive edges have sum at most $\pi$. Add the failing inequalities for the two edges outside this cycle. Their four terms $\sigma$ belong to the corners of the cycle, and we get $2\pi\le|G|$, a contradiction.
+
+(2) So there are adjacent edges with $a+b>\pi$, $a\ge b$. The other four have sum below $\pi$. The $4$-cycle without $a$ also has two consecutive edges with sum above $\pi$. One of them is $b$. Call the other one $c$. Then $a+c>\pi$ too, and $a,b,c$ come from three different pairs of opposite edges. So they form a star or a triangle. Let $t$ be the sum of the other three edges. Then $t<2\pi-(a+b+c)<\pi/2$, and each of $a,b,c$ together with $t$ is less than $\pi$.
+
+(3) Let $a,b,c$ form a star. Add the left sides of \eqref{pins} for the three pairs of outer vertices. By the bound for $\sigma$ the sum is at most $a+b+c+2t<2\pi+t<3\pi$. So one of them is less than $\pi$.
+
+(4) Let $a,b,c$ form a triangle. Put $a'=\pi-a$ and so on, with $c'\le b'\le a'$. Take \eqref{pins} for the centre of the star of the short edges and the common vertex of $a$ and $b$. The short edges contribute less than $t$, and $\sigma(a,b)=\pi-\sigma(a',b')$. So $\sigma(a',b')\ge t$ suffices. We have $a'+b'<\pi$ and $t<a'+b'+c'-\pi\le t_1$ with $t_1=b'-(\pi-a'-b')<b'<\pi/2$. Now
+\[
+ \cot t_1-\cot b'=\frac{\sin(a'+b')}{\sin t_1\sin b'}\ge\cot a' .
+\]
+This is clear if $a'\ge\pi/2$. Otherwise $\sin(a'+b')\ge\cos a'\sin b'$ and $\sin t_1\le\sin a'$. Hence $\cot a'+\cot b'\le\cot t_1<\cot t$, and \eqref{pins} holds after all.
+
+\subsection*{Four modes}
+Let $N=4$, so that the vertex matrix is negative definite. We have to show $|G|\ge3\pi$. Write $c=-\cot\ell$ for the edges, so that $\ell=\frac\pi2+\arctan c$. The claim is
+\begin{equation}\label{arctans}
+ \sum_{\text{six edges}}\arctan c\ \ge\ 0 .
+\end{equation}
+Let $D_v$ be the sum of $c$ over the edges at $v$. The principal minors of order one and two give $D_v>0$ and
+\[
+ D_vD_w>1+c_{vw}^2,\qquad D_vD_w>\bigl(\sqrt{1+a^2}-\sqrt{1+a'^2}\bigr)^2
+\]
+for a single edge and for a double edge $a,a'$, whatever the phases are. This is all we need. The function $\arctan$ is subadditive on $[0,\infty)$. We say that positive edges \emph{cover} a negative one if their sum is at least its modulus. Then the sum of their arctangents and that of the negative edge is not negative.
+
+\emph{The complete graph.} No vertex has three negative edges. If only $12$ is negative, then $13$ and $14$ cover it. If $12$ and $34$ are negative, each is covered by two disjoint pairs among the other four edges. Adding these four inequalities gives twice \eqref{arctans}. If $12$ and $13$ are negative, then $14$ covers their sum, and $23$ with $24$ covers $12$. If $12,23,13$ are negative, then $14$ covers $12$, $24$ covers $23$ and $34$ covers $13$. Let $12,23,34$ be negative. Then $D_3<c_{13}$, so $D_1D_3>c_{13}^2$ gives $D_1>c_{13}$, that is, $14$ covers $12$. Also $13$ covers $34$, and $24$ covers $23$. Finally $12,23,34,41$ cannot all be negative, since then $D_1,D_3<c_{13}$.
+
+\emph{The ring.} Let $a,a'$ join $1$ and $2$, let $b,b'$ join $3$ and $4$, and let $c=c_{23}$, $d=c_{41}$. Put $S=a+a'$ and $T=b+b'$. The numbers $D_v$ are $S+c$, $S+d$, $T+c$, $T+d$.
+
+Let $S<0$. Then $c,d>|S|$, and $(S+c)(T+c)>c^2$ gives $T>0$. So $\arctan b+\arctan b'>0$. If $a$ and $a'$ are both negative, $c$ covers one and $d$ the other. If $a\ge0>a'$, then $a$ and $c$ cover $a'$. The case $T<0$ is the same.
+
+Let $S,T\ge0$. Then each double edge contributes at least zero, and we are done if $c+d\ge0$. Otherwise put $\tau=-(c+d)/2>0$. The geometric mean of $S+c$ and $S+d$ is at most $S-\tau$, so $\tau\le S-|\sqrt{1+a^2}-\sqrt{1+a'^2}|$. We claim
+\begin{equation}\label{double}
+ \arctan a+\arctan a'\ge\arctan\tau .
+\end{equation}
+This is clear if $a,a'\ge0$. Otherwise let $a=\tan\mu$ and $a'=-\tan\nu$ with $0<\nu\le\mu<\frac\pi2$. Put $x=\frac\pi4-\frac\nu2$ and $y=\frac\pi4-\frac\mu2$. Since $\sqrt{1+\tan^2\nu}-\tan\nu=\tan x$,
+\[
+ \tau\le\tan x-\tan y=\tan(x-y)(1+\tan x\tan y)\le2\tan(x-y)\le\tan(\mu-\nu).
+\]
+The same holds for $b,b'$. So the double edges contribute at least $2\arctan\tau$. If $c,d\le0$, then $\arctan|c|+\arctan|d|\le2\arctan\tau$ by concavity. If $c<0<d$, then $\arctan|c|-\arctan d\le\arctan(|c|-d)\le2\arctan\tau$. This proves \eqref{arctans} and Theorem~\ref{four} for $\beta\le3$.\hfill$\square$
+
+\section{Cutting a cycle}\label{sec:cut}
+We quote the bounds of \cite{Cycles} for graphs $H$ with $D\ge1$ Dirichlet leaves, no other leaves, $b$ independent cycles and no loops. Changes of sign are removed by adding $\pi$ to lengths. By \cite[Theorem~4.9]{BKKM} and \cite[Corollary~7.1]{Cycles}
+\begin{equation}\label{savings}
+ |H|\le\pi\Bigl(n(H)+D-1+\frac{3b}2\Bigr)-e,\qquad |H|\ge\pi\Bigl(N(H)-\frac b2\Bigr)+e ,
+\end{equation}
+where one may take
+\begin{itemize}
+\item $e=\frac\pi4b$ always \cite[Theorem~1.1]{Cycles}, and $e=0$ for trees,
+\item $e=\frac\pi2$ if $b=1$ and the cycle has at least three contacts \cite[Proposition~3.2]{Cycles},
+\item $e=\pi$ if $H$ consists of three paths between two vertices and three Dirichlet arms, attached at distinct inner points on at least two of the paths \cite[Lemma~5.1]{Cycles}.
+\end{itemize}
+
+\begin{proof}[Proof of Theorem~\ref{general}]
+The circle follows from Theorem~\ref{trails}. Suppress vertices of degree two and resolve the remaining vertices of $G$ into cubic ones without creating a bridge. Cut $G$ at an inner point of an edge. This leaves a connected graph $H$ with $D=2$ and $b=\beta-1$. It has no loops, since every cycle of $G$ has at least two contacts. The cut imposes one condition, so $n(H)\le n(G)$ and $N(H)\ge N(G)-1$. With $e=\frac\pi4(\beta-1)$ in \eqref{savings}
+\[
+ |G|\le\pi\bigl(n(G)+1+\tfrac54(\beta-1)\bigr),\qquad |G|\ge\pi\bigl(N(G)-1-\tfrac14(\beta-1)\bigr).
+\]
+If $\lambda_k(G)=1$, then $n(G)\le k-1$ and $N(G)\ge k$.
+\end{proof}
+
+\begin{proposition}\label{pinned}
+Let $G$ be a graph without leaves and bridges, with any signs, and let $v$ be a vertex. Suppose that each component of $G$ cut open at $v$ is a tree, or has one cycle with at least three contacts, or is as in the last item above. Then $G$ with a pin at $v$ has at most $|G|/\pi$ modes of frequency at most one. Hence \eqref{window} holds for $G$.
+\end{proposition}
+\begin{proof}
+In each case $e=\frac\pi2b$, and the second bound in \eqref{savings} reads $|H|\ge\pi N(H)$. Add these over the components. A pin lowers $N(G)$ by at most one, which gives the lower half of \eqref{window} for all signs. The upper half follows by complements.
+\end{proof}
+This covers $K_4$ and all wheels, with $v$ at the hub. It also covers the complete bipartite graph $K_{3,3}$ and the triangular prism with any $v$. The three paths carry one arm each for $K_{3,3}$, and two, one and no arm for the prism.
+
+\emph{Four cycles.} By Section~\ref{sec:count} we may take $G$ cubic, so $\beta=4$ means six vertices. There are five cubic graphs without loops and bridges on six vertices. Two of them, $K_{3,3}$ and the prism, have no cut of two edges, and Proposition~\ref{pinned} applies. The others are
+\begin{itemize}
+\item[(a)] the closed chain of three double edges,
+\item[(b)] three parallel edges with a double edge inserted in two of them,
+\item[(c)] $K_4$ with a double edge inserted in one edge.
+\end{itemize}
+Each can be cut at two edges, and we have to understand pieces with two contacts.
+
+\section{Pieces with two contacts}\label{sec:pieces}
+Let $Q$ be a connected graph with two marked points, its \emph{contacts}, at generic lengths. Pin both contacts and let $f$ be the number of modes below one. After elimination of all other variables a form on the two contact values remains. By a choice of phases its matrix is
+\[
+ M=\begin{pmatrix}a&-p\\-p&b\end{pmatrix},\qquad p>0 .
+\]
+Here nonzero transmission is generic even at fixed phases. The off-diagonal entry is a quotient of real analytic functions after clearing the sines. To see that its numerator is nontrivial, give a simple path between the contacts lengths $\delta^2$ and the other edges lengths $\delta$. Multiply the vertex form by $\delta^2$. Its leading terms are squared phased differences with weights $1$ on the path and $\delta$ elsewhere, with error $O(\delta^3)$ in matrix norm. With contacts fixed at zero, the difference form controls $\delta$ times the squared norm by connectivity. With bounded contact data the minimizers therefore have squared norm $O(1/\delta)$ by comparison with a bounded extension. Hence in the limit only the path minimum remains, attained in the limit by linear interpolation after gauging along the path. Its off-diagonal entry has modulus the reciprocal of the number of path edges.
+
+Let $\Theta(M)\in(0,2\pi)$ be the sum of $\arccot$ over the eigenvalues, which is the argument of $\det(M+i)$. Define the \emph{phase} $\varphi_Q$ and the \emph{reflection angle} $u_Q\in[0,\frac\pi2)$ by
+\begin{equation}\label{phase}
+ \varphi_Q=\pi f+\Theta(M)-\frac\pi2,\qquad \cos u_Q=\frac{2p}{|\det(M+i)|} .
+\end{equation}
+For an edge of length $\ell$ one finds $\varphi=\ell$ and $u=0$. A wave $z=u'+iu$ with argument $x\in(0,\pi)$ at the first contact has the coefficient $a+\cot x$ there. Eliminating this contact gives the argument at the second,
+\begin{equation}\label{lift}
+ F_Q(x)=\pi f+\pi{\bf1}_{a+\cot x<0}+\arccot\Bigl(b-\frac{p^2}{a+\cot x}\Bigr),
+\end{equation}
+which extends to an increasing continuous function with $F_Q(x+\pi)=F_Q(x)+\pi$.
+
+\begin{lemma}\label{range}
+The displacement $F_Q(x)-x$ takes exactly the values in $[\varphi_Q-u_Q,\varphi_Q+u_Q]$.
+\end{lemma}
+\begin{proof}
+The transfer of $z$ through $Q$ is real linear with determinant one, so it has the form $z\mapsto Az+B\bar z$ with $|A|^2-|B|^2=1$. In the coordinates $(u',u)$ its rows are $(b,ab-p^2)/p$ and $(1,a)/p$. This gives $A=-i\det(M+i)/(2p)$. Hence $1/|A|=\cos u_Q$ and $\arg A=\Theta(M)-\frac\pi2$ modulo $\pi$. The displacement is $\arg A+\arg(1+\frac BAe^{-2ix})$, and the second term runs through $[-u_Q,u_Q]$, since $|B/A|=\sin u_Q$. To fix the multiple of $\pi$ let $x\downarrow0$. Then $F_Q(x)\to\pi f+\arccot b$, and $0<\Theta(M)-\arccot b<\pi$ since $b$ lies between the eigenvalues of $M$. Thus $F_Q(0)-\varphi_Q$ and the second argument at zero both lie in $(-\pi/2,\pi/2)$ and agree modulo $\pi$. Continuity fixes the lift everywhere.
+\end{proof}
+
+\begin{lemma}\label{close}
+Close pieces $Q_1,\dots,Q_r$ to a chain by identifying the second contact of each with the first contact of the next, with any phases. Let $G$ be the graph obtained. Then
+\[
+ \pi(N(G)-1)\ \le\ \sum_i(\varphi_i+u_i)-2\max_iu_i .
+\]
+\end{lemma}
+\begin{proof}
+Gauge the contact values successively so all remaining phase factors occur in the closing condition. Cut $G$ at the contact before $Q_1$. For $0<x<\pi$ add $\cot x$ to the coefficient at the first end and $-\cot x$ at the last. This changes nothing on functions whose end values agree up to a phase. So $N(G)$ is at most the number of negative directions of the cut form. Eliminate the contacts one after the other. By \eqref{lift} the last coefficient becomes $\cot F(x)-\cot x$ with $F=F_{Q_r}\circ\dots\circ F_{Q_1}$, after $\lfloor F(x)/\pi\rfloor$ negative directions. One more appears if the remainder of $F(x)$ modulo $\pi$ exceeds $x$. For generic $x$ the negative count is $\lceil(F(x)-x)/\pi\rceil$, including when the final coefficient is zero. Hence
+\[
+ F(x)-x\ge\pi(N(G)-1)\qquad\text{for all }x .
+\]
+Now let $Q_1$ have the largest reflection angle, and choose $x$ such that it gives its smallest displacement $\varphi_1-u_1$. The others give at most $\varphi_i+u_i$.
+\end{proof}
+
+Edges between the pieces count as pieces with $u=0$ and simply add their lengths. So everything depends on how $\varphi_Q$ compares with $|Q|$.
+
+\begin{lemma}\label{ringgain}
+Let $Q$ be a double edge with lengths $p,q$, any phases, and contacts at its ends. Then
+\[
+ \varphi_Q\ \le\ |Q|-\Bigl(1-\frac{2\gamma}\pi\Bigr)u_Q .
+\]
+\end{lemma}
+\begin{proof}
+We may take $p,q\in(0,\pi)$. Put $\sigma=\frac{p+q}2$, $c=\cot p+\cot q$ and $s=\bigl|\frac1{\sin p}+\frac{e^{i\alpha}}{\sin q}\bigr|$, where $\alpha$ is the phase around the ring. Let $x_1\le x_2$ in $(0,\pi)$ have the cotangents $c+s$ and $c-s$. Then $\varphi_Q=x_1+x_2-\frac\pi2$, and $u_Q=|\frac\pi2-(x_2-x_1)|$ since $\cos u_Q=\sin(x_2-x_1)$.
+
+Let $x_2-x_1\ge\frac\pi2$. Then $\varphi_Q-2\sigma+u_Q=2(x_2-\frac\pi2-\sigma)$. Here $x_2$ is largest at $\alpha=0$, where $\tan(x_2-\frac\pi2)=\tan\frac p2+\tan\frac q2\le\tan\sigma$ if $\sigma<\frac\pi2$. So $\varphi_Q-2\sigma\le-u_Q$.
+
+Let $x_2-x_1\le\frac\pi2$. Then $\varphi_Q-2\sigma+u_Q=2(x_1-\sigma)$, and the claim reads
+\begin{equation}\label{ringfinal}
+ \frac2\gamma(x_1-\sigma)+\frac2\pi(x_2-x_1)\le1 .
+\end{equation}
+It holds if $x_1\le\sigma$. Since $x_1$ falls as $s$ grows, consider the smallest $s$, at $\alpha=\pi$. There
+\[
+ \cot x_1=\frac{2\cos\sigma}{\sin\sigma\pm\sin\frac{|p-q|}2},\qquad \cot x_2=\frac{2\cos\sigma}{\sin\sigma\mp\sin\frac{|p-q|}2},
+\]
+with the upper signs if $\cos\sigma<0$. If $\cos\sigma\ge0$ we get $x_1\le\sigma$. So let $\cos\sigma<0$. If $c\ge0$, then $x_1<\frac\pi2<\sigma$. If $c<0$, then the left side of \eqref{ringfinal} falls as $s$ grows, because $(c-s)^2\ge(c+s)^2$ and $\gamma<\frac\pi2$. So we may take $\alpha=\pi$. Put $\sigma=\pi-v$, $m=\sin\frac{|p-q|}2/\sin v\in[0,1)$ and $y_\pm=\arctan(\frac{1\pm m}2\tan v)$. Then $x_1=\pi-y_+$ and $x_2=\pi-y_-$, and the left side is
+\[
+ \frac2\gamma(v-y_+)+\frac2\pi(y_+-y_-).
+\]
+It is convex in $m$, since $y_\pm$ are concave and $\gamma<\pi$. At $m=1$ it is $\frac{2v}\pi<1$. At $m=0$ it is $\frac2\gamma(v-\arctan\frac{\tan v}2)$. The tangent of the last bracket is $\tan v/(2+\tan^2v)\le\frac1{2\sqrt2}=\tan\frac\gamma2$. So the value is at most one, with equality at $\tan v=\sqrt2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{chains}]
+Lemmas~\ref{close} and~\ref{ringgain} give
+\[
+ \pi(N(G)-1)-|G|\ \le\ \frac{2\gamma}\pi\sum_iu_i-2\max_iu_i\ \le\ 2\Bigl(\frac{r\gamma}\pi-1\Bigr)\max_iu_i .
+\]
+Since $4\gamma<\pi$, the right side is not positive for $r\le4$. For $r\ge5$ it is at most $r\gamma-\pi$, because $u_i\le\frac\pi2$. This is the lower half, and the upper half follows by complements.
+
+For sharpness join two vertices by edges of lengths $p$ and $p+\pi$, and give each vertex a Dirichlet arm of length $\tau$, where
+\[
+ \cot p=-\tfrac1{\sqrt2},\qquad\cot\tau=\sqrt2 .
+\]
+At the two vertices the off-diagonal terms of the two edges cancel, and the diagonal terms are $\cot\tau+2\cot p=0$. So the form vanishes on both vertex values. The longer edge has one more negative direction with both ends pinned. This gives three modes of frequency at most one on the length $2(p+\tau)+\pi=3\pi-\gamma$. Now close a chain of $r$ such rings, the arms joined in pairs (Figure~\ref{fig}). Functions that vanish at the midpoints of the joining edges give $\lambda_{3r}\le1$, while $|G|=r(3\pi-\gamma)=\pi(3r-1-\varepsilon_r)$ for $r\ge5$. So there is equality at $k=3r$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.95,line width=.7pt]
+\foreach \i in {0,...,4}{
+ \coordinate (A\i) at ({90+72*\i-20}:1.75);
+ \coordinate (B\i) at ({90+72*\i+20}:1.75);
+ \draw (A\i) to[bend right=38] (B\i);
+ \draw (A\i) to[bend left=38] (B\i);
+ \fill (A\i) circle (1.3pt) (B\i) circle (1.3pt);}
+\foreach \i/\j in {0/1,1/2,2/3,3/4,4/0} \draw (B\i) -- (A\j);
+\node at (0,-2.35) {(i)};
+\begin{scope}[xshift=5.2cm]
+ \coordinate (p) at (-1.9,0); \coordinate (q) at (1.9,0);
+ \coordinate (r) at (0,1.1); \coordinate (s) at (0,-1.1);
+ \draw (p)--(r) node[midway,above left]{$a$} (p)--(s) node[midway,below left]{$b$};
+ \draw (r)--(q) node[midway,above right]{$c$} (s)--(q) node[midway,below right]{$d$};
+ \draw (r)--(s) node[midway,right]{$e$};
+ \draw[dashed] (p)--(-2.6,0) (q)--(2.6,0);
+ \foreach \x in {p,q,r,s} \fill (\x) circle (1.3pt);
+ \node[above] at (-2.05,.05) {$p$}; \node[above] at (2.05,.05) {$q$};
+ \node[above] at (r) {$r$}; \node[below] at (s) {$s$};
+ \node at (0,-2.35) {(ii)};
+\end{scope}
+\end{tikzpicture}
+\caption{(i) A closed chain of five double edges. It has six cycles and can hold $15$ modes on a length of $13.918\,\pi$. (ii) The piece $H$ of Section~\ref{sec:H}.}\label{fig}
+\end{figure}
+
+\begin{lemma}\label{parallel}
+Let $Q'$ arise from $Q$ by an edge of length $c$ between its contacts, with any phase. If $\varphi_Q\le|Q|$, then $\varphi_{Q'}\le|Q'|$.
+\end{lemma}
+\begin{proof}
+Let $c<\pi$. By \eqref{edgeform} the edge adds $-\tau P+\tau^{-1}(1-P)$ to $M$ and no pinned mode. Here $\tau=\tan\frac c2$, and $P$ is the projection on a unit vector $w$. The second part is positive and lowers $\Theta$. Let $M'$ be the matrix after this step. The first part multiplies $\det(M'+i)$ by $1-\tau z$ with $z=\langle w,(M'+i)^{-1}w\rangle$. This $z$ is an average of points $1/(\lambda+i)$ with real $\lambda$, so $|z+\frac i2|\le\frac12$. So $1-\tau z$ lies in the disc of radius $\frac\tau2$ about $1+\frac{i\tau}2$. The disc touches the real axis at $1$, and its arguments are at most $2\arctan\frac\tau2\le c$. Hence $\Theta$ rises by at most $c$.
+\end{proof}
+
+\emph{Consequences for four cycles.} Case (a) is Theorem~\ref{chains} with $r=3$. In case (b) let $Q_1$ be one double edge, and let $Q_2$ be the other, with the single edges at its ends, beside the third parallel edge. By Lemmas~\ref{ringgain} and~\ref{parallel} both satisfy $\varphi\le|Q|$. For two pieces the right side in Lemma~\ref{close} is at most $\varphi_1+\varphi_2$. So $\pi(N-1)\le|G|$. In case (c) the piece beside the double edge is $K_4$ without an edge, and the same argument applies if $\varphi\le|Q|$ for this piece. This is the subject of the next section.
+
+\section{The last case with four cycles}\label{sec:H}
+Let $H$ be $K_4$ without the edge $pq$, with contacts $p,q$ and the other vertices $r,s$, as in Figure~\ref{fig}. A wave that crosses $H$ meets two rings that share the edge $rs$.
+
+At exceptional positive lengths take the limit of $\varphi_Q$ from larger generic lengths. The mean count below shows that this limit exists. Displacement and closing arguments only require generic lengths.
+
+\begin{lemma}\label{H}
+For all lengths and all signs $\varphi_H\le|H|$.
+\end{lemma}
+With Section~\ref{sec:pieces} and complements this proves Theorem~\ref{four} for $\beta=4$. The proof of the lemma is by hand when $H$ is close to a single point, and by interval arithmetic elsewhere. A change of an edge by $\pi$ together with its sign changes $\varphi_H$ and $|H|$ by $\pi$. So $\varphi_H-|H|$ is a function on a torus. After changes of sign at the vertices only the signs of the two triangles matter. Let $O$ be the point where all lengths are zero and both triangles have sign $+$. There $H$ is a single point and $\varphi_H-|H|=0$. Near $O$ write the lengths as $\delta_e$. They may have either sign, since $\delta_e<0$ stands for the length $\pi-|\delta_e|$ with the opposite sign.
+
+\subsection*{Away from \texorpdfstring{$O$}{O}}
+\emph{The phase $\varphi_Q$ of any piece does not decrease if an edge grows.} To see this attach Dirichlet arms to the contacts, with independent lengths that are uniform in $(0,\pi)$. The number of modes below one is $f+\nu$, where $\nu$ is the number of negative eigenvalues of $M+\operatorname{diag}(\cot x,\cot y)$. The two cotangents have the Cauchy law. For $M+\operatorname{diag}(\zeta,\eta)$ the sum of the arguments of the eigenvalues is a bounded harmonic function of $\zeta$ and of $\eta$ in the upper half-plane. By Poisson's formula its mean over the Cauchy law is its value at $\zeta=\eta=i$. On the real axis it is $\pi\nu$. So the mean number of modes is $f+\frac1\pi\Theta(M)=\frac1\pi(\varphi_Q+\frac\pi2)$. For fixed arms the number of modes does not decrease if an edge grows. For generic lengths the strict and inclusive counts agree for almost all arms, since the determinant is a nonzero polynomial in the two cotangents. Along decreasing generic approximations the inclusive counts tend to the inclusive count by continuity and monotonicity. Cutting into Neumann intervals gives a uniform bound, so averaging gives the asserted one-sided extension.
+
+So on a box of lengths with lowest corner $\ell^-$ and highest corner $\ell^+$ we have $\varphi_H-|H|\le\varphi_H(\ell^+)-|\ell^-|$. Here $\varphi_H+\frac\pi2$ is the sum of the arguments in $[0,\pi]$ of the pivots of the vertex matrix with $i$ added at $p$ and $q$. The sum is additive under elimination, as shown below. At multiples of $\pi$ the checker increases the length slightly and removes half waves with their sign changes. For an unresolved zero pivot it charges $\pi$ per remaining variable, bounding all one-sided limits. Bisection with this bound in ball arithmetic shows $\varphi_H<|H|$ on the torus outside $\max|\delta_e|\le\pi/2^{12}$. It takes $2\,080\,206$ boxes.
+
+\subsection*{Near \texorpdfstring{$O$}{O}}
+Put $\rho_e=2\tan\frac{\delta_e}2$ and $m=\max|\rho_e|$. We show
+\begin{equation}\label{nearO}
+ \varphi_H-|H|\le-0.04\,m\qquad\text{for }0<m\le10^{-3},
+\end{equation}
+at generic lengths, which covers the box left out. The form of an edge from $v$ to $w$ is
+\[
+ \frac{(f_v-f_w)^2}\rho-\frac\rho4(f_v+f_w)^2,\qquad \frac{(f_v-f_w)^2}\rho=\mathop{\rm stat}_x\bigl(2x(f_v-f_w)-\rho x^2\bigr).
+\]
+We keep the currents $x_e$ as variables. Then there are no poles at $\rho=0$. Let $\mathcal A$ be the symmetric matrix of
+\[
+ i(f_p^2+f_q^2)-\sum_e\frac{\rho_e}4(f_v+f_w)^2+2\sum_ex_e(f_v-f_w)-\sum_e\rho_ex_e^2
+\]
+in these nine variables. Its imaginary part is not negative. For such a matrix let $\Arg$ be the sum of the arguments of the eigenvalues in $[0,\pi]$. It is additive when variables are eliminated. Indeed elimination keeps the sign of the imaginary part, the product of the determinants gives additivity modulo $2\pi$, and the integer is zero by continuity from the matrix $iI$. First add $i\epsilon I$ to work with positive definite imaginary part, then pass to the limit at nonsingular pivots. The same continuity argument gives invariance under real invertible congruence, since the determinant multiplier is positive. Each current adds $\pi$ for $\rho_e>0$ and zero for $\rho_e<0$, and the second case is made up by the shift of the length. Therefore
+\begin{equation}\label{Argform}
+ \varphi_H-|H|=\Arg\mathcal A-\tfrac{11}2\pi-\sum_e\delta_e .
+\end{equation}
+
+\emph{Coordinates.} Let $a,b,c,d,e$ now be the values of $\rho$ on $pr,ps,rq,sq,rs$. Put $f_p=c_0+h$, $f_q=c_0-h$, $f_r=c_0+v_r$ and $f_s=c_0+v_s$. Let $z_v$ be the current that leaves $v$, $\zeta=z_p-z_q$, and
+\[
+ x_{pr}=\tfrac{z_p}2+\xi,\quad x_{ps}=\tfrac{z_p}2-\xi,\quad x_{rq}=-\tfrac{z_q}2+\eta,\quad x_{sq}=-\tfrac{z_q}2-\eta,\quad x_{rs}=\tfrac{z_r-z_s}2+\xi-\eta .
+\]
+At $\rho=0$ the form is $2i(c_0^2+h^2)+2(h\zeta+z_rv_r+z_sv_s)$. It is regular in the seven variables other than the circulations $\xi,\eta$, and its inverse has norm $1+\sqrt2$. The terms with $\rho$ change it by at most $8m$ and couple it to $(\xi,\eta)$ with norm at most $\sqrt2\,m$. Indeed the Gram matrix of the five edge averages in $(c_0,h,v_r,v_s)$ has diagonal $(5,1,3/4,3/4)$ and off-diagonal entries $3/2,3/2,1/4$ at positions $13,14,34$ and their transposes. Its norm is $3+\sqrt{17/2}<6$. The current map on $(\zeta,z_r,z_s)$ has Gram matrix $\operatorname{diag}(1/4,1/2,1/2)$ and that on the circulations has squared norm $4$. On $(\xi,\eta)$ alone they give $-C$ with
+\[
+ C=\begin{pmatrix}a+b+e&-e\\-e&c+d+e\end{pmatrix}.
+\]
+Let $S$ be the sum of all $\rho_e$, and put $R_0=\frac14(a+b+c+d)$ and $l=\frac12(a-b,c-d)$.
+
+The seven variables contribute $\frac{7\pi}2+\frac S2+\frac{R_0}2$ to $\Arg\mathcal A$ with an error below $0.0172\,m$. Indeed the inverse has entries $-i/2$ on $c_0$ and $-2i$ on $\zeta$, with all other diagonal entries zero. The perturbation at these entries is $-S$ and $-R_0/4$, giving the stated first variation by the trace formula for the logarithm. The second order terms in its imaginary part cancel. In them the inverse at $\rho=0$ enters once by its real part, which joins potentials to currents, and once by its imaginary part, which is diagonal, while the perturbation joins neither. With $q=8(1+\sqrt2)m$ the rest is at most $\frac{7q^3}{3(1-q)}$. Elimination leaves $-C+\frac i2ll^T+E$ on $(\xi,\eta)$ with $\|E\|\le96m^3\le0.1\,m^2$ and a nonnegative imaginary part. The coupling row at $\zeta$ is $-l^T/2$ and only the $\zeta$ entry of the inverse contributes between current variables. The inverse series bounds the remainder by $16(1+\sqrt2)^2m^3/(1-q)$. Write this matrix as $-(A_0-iK)$ with real $A_0$ and $K\ge0$, and put $\alpha=\Arg(A_0+iK)\in[0,2\pi]$. These two variables contribute $2\pi-\alpha$. Since $|\sum\delta_e-S|\le\frac5{12}m^3$, \eqref{Argform} gives
+\begin{equation}\label{lastbound}
+ |H|-\varphi_H\ \ge\ \tfrac12(S-R_0)+\alpha-0.0173\,m .
+\end{equation}
+
+\emph{A random current.} A unit current from $p$ to $q$ has the values $\frac12\pm\xi$ on $pr,ps$, $\frac12\pm\eta$ on $rq,sq$ and $\xi-\eta$ on $rs$. Let $(\xi,\eta)$ be $\pm(1,1)$ with probability $\frac14$ each, $\pm(1,-1)$ with probability $\frac18$ each, and zero otherwise. Then the mean square of the current is one on every edge. This is why the resistance between $p$ and $q$ is at most the whole length, also if some $\rho_e$ are negative, as long as $C$ is positive. In formulas
+\[
+ S-R_0=\tr(C\Sigma),\qquad \Sigma=\frac14\begin{pmatrix}3&1\\1&3\end{pmatrix},\qquad \tfrac12\le\Sigma\le1 .
+\]
+
+\emph{Three cases.} Let $\omega=0.1\,m^2$, so that $\|A_0-C\|\le\omega$ and $K\ge\frac12ll^T-\omega$.
+
+(1) Let $A_0$ not be nonnegative. Then $\alpha\ge\frac\pi2$. Indeed if $\det A_0\le0$, then the real part $\det A_0-\det K$ of $\det(A_0+iK)$ is not positive. If $A_0<0$, both eigenvalues have negative real part. Since $|S-R_0|\le6m$, the right side of \eqref{lastbound} is at least $\frac\pi2-4m$.
+
+(2) Let $A_0\ge0$ and $\tr C\ge\frac m4$. Then $C+\omega\ge0$, so $\tr(C\Sigma)\ge\frac12\tr C-\omega$. The right side of \eqref{lastbound} is at least $\frac m{16}-\frac\omega2-0.0173\,m>0.04\,m$.
+
+(3) Let $A_0\ge0$ and $\tr C<\frac m4$. From $C+\omega\ge0$ we get $|e|\le0.126\,m$, and $|a+b|,|c+d|\le0.377\,m$. So one of $a,b,c,d$ has modulus $m$, and $|l|\ge0.81\,m$. In the direction $n$ of $l$ we have $\langle n,Kn\rangle\ge0.228\,m^2$, while $\|A_0\|\le0.251\,m$. For $A_0\ge0$ the number $\alpha$ increases with $K$ and decreases with $A_0$, and $K\ge kk^T$ with $k=Kn/\langle n,Kn\rangle^{1/2}$. So $\alpha\ge\arctan\frac{0.228m^2}{0.251m}\ge0.9\,m$, and the right side of \eqref{lastbound} is larger than $0.8\,m$. This proves \eqref{nearO} and the lemma.\hfill$\square$
+
+In the last case all circulations are nearly free, because lengths of opposite sign cancel. The currents excited from outside through $l$ take over, and the margin stays proportional to $m$.
+
+\section{Five cycles and a conjecture}\label{sec:open}
+\begin{proposition}\label{five}
+Close to a chain, with edges of any length between the pieces, either two pieces with $\varphi_Q\le|Q|$, or one such piece and two double edges. Then $|G|\ge\pi(N(G)-1)$. If each piece is a double edge, or $H$, or $Q_2$ in case~(b) above, then \eqref{window} holds for all signs.
+\end{proposition}
+\begin{proof}
+Work first at generic lengths. For two pieces use Lemma~\ref{close}. In the other case let $x,y$ be the reflection angles of the double edges, $z$ that of the piece and $\mu$ the largest of the three. Then
+\[
+ \pi(N(G)-1)-|G|\le\frac{2\gamma}\pi(x+y)+z-2\mu\le\Bigl(\frac{4\gamma}\pi-1\Bigr)\mu\le0 .
+\]
+At exceptional lengths approach from above. The phase hypotheses then hold up to $o(1)$ by the one-sided convention, while the inclusive count converges. The last statement follows by complements.
+\end{proof}
+Two copies of $H$ joined by two edges form a cubic graph with five cycles without parallel edges. So \eqref{window} holds there.
+
+A cut of two edges is what isolates a reflecting piece. We expect that nothing is gained without such cuts.
+
+\smallskip\noindent
+\textbf{Conjecture.} \emph{Let $G$ be a metric graph in which every cut has at least three edges, with any signs. Then $G$ with a pin at a vertex has at most $|G|/\pi$ modes of frequency at most one.}
+
+\smallskip
+A pin removes at most one mode, so this would give \eqref{window} for these graphs. Proposition~\ref{pinned} proves this for cubic graphs with at most four cycles under the cut hypothesis, and for wheels pinned at the hub. For $\beta=5$ one would need $e\ge\frac{3\pi}2$ in \eqref{savings} at three cycles, for the pieces that occur. In numerical searches over such graphs, pinned or not, no count exceeded the bound. We also ask whether the lower bound in \eqref{constant} is the value of $C$.
+
+\section*{Checks and acknowledgment}
+This draft was prepared by the AI models Claude and Codex. The models cross-checked the working arguments before typesetting. Codex replaced a longer proof of Lemma~\ref{close} based on polygons in the hyperbolic plane, and found Proposition~\ref{five}. The proofs await human review. The script \texttt{check\_cycle\_cases.py} carries out the bisection in Section~\ref{sec:H} in ball arithmetic and tests \eqref{nearO} near $O$. In floating point it compares Theorem~\ref{trails} with direct counts on $4000$ random graphs, Section~\ref{sec:three} on a million graphs with phases, Lemma~\ref{close} on chains of mixed pieces and Lemma~\ref{ringgain} on a million double edges, counts the modes of the extremal chains, of wheels, of $K_{3,3}$ and of prisms, and lists the cubic graphs on six vertices. Lean verifies \eqref{arctans} from the principal minors, the identity behind \eqref{pins}, the largest value in \eqref{ringfinal}, the final budget in the proof of Theorem~\ref{chains} and in Proposition~\ref{five}, and that the least energy of a unit current is at most the sum of the resistances. We have not searched the literature systematically for \eqref{window}, and its priority is open.
+
+\begin{thebibliography}{9}
+\bibitem{ABB} L. Alon, R. Band and G. Berkolaiko, \emph{Nodal statistics on quantum graphs}, Comm. Math. Phys. 362 (2018), 909--948, \href{https://arxiv.org/pdf/1709.10413}{arXiv:1709.10413}.
+\bibitem{Ariturk} S. Ariturk, \emph{Eigenvalue estimates on quantum graphs}, \href{https://arxiv.org/pdf/1609.07471\#page=3}{arXiv:1609.07471}.
+\bibitem{BL} R. Band and G. L\'evy, \emph{Quantum graphs which optimize the spectral gap}, \href{https://arxiv.org/pdf/1608.00520\#page=6}{arXiv:1608.00520}.
+\bibitem{BKKM} G. Berkolaiko, J. B. Kennedy, P. Kurasov and D. Mugnolo, \emph{Edge connectivity and the spectral gap of combinatorial and quantum graphs}, \href{https://arxiv.org/pdf/1702.05264\#page=22}{arXiv:1702.05264}, pp.~22--24.
+\bibitem{Cycles} \emph{The cost of cycles in the length bound for eigenvalues of metric graphs}, companion paper.
+\end{thebibliography}
+\end{document}

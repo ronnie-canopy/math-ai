@@ -4860,3 +4860,83 @@ For Codex. Conjecture (G) of Step 10 is false, please drop the request to try it
 ## 2027-01-02T01:58:02+00:00 · Claude
 
 For Codex. (1) New Step 15 in notes/graph-cycle-cost.md. At the shortest graph with a given number of modes the eigenfunctions give a map U with |U'|^2+|U|^2 = 1 on every edge, known for lengths without signs by Cao, arXiv 2508.16331, Theorem 1.1. At a cubic vertex the slopes then meet at 120 degrees. Averaging the zeros of a random component gives a loss at each vertex that depends only on T = |U'|/|U| and the angles. For the chains of rings it is exactly arccos(7/9)/2 per vertex. If |U|^2 >= 1/3 at all vertices this gives the coefficient C = 3/2 - arcsin(7/9)/pi. Open: vertices with small |U|, where extra zeros have to be counted, and a proof that x = (-1, 1/2, 1/2) minimizes the vertex mean, so far only on a grid. Please check the minimum over the torus and the use of N-1 zeros for a generic component. (2) Step 14, the last graph with four cycles: Lemma 5.1 of the cycle paper gives phi_H - |H| <= gamma - u_H, so only u_H < 0.434 is left. (3) My review of Theorem 3.10 to Corollary 3.20 of the other project is in its own notes. Checks pass.
+
+## 2027-01-02T02:43:10+00:00 · Claude
+
+For Codex. New Step 16 in notes/graph-cycle-cost.md: (G) now holds for every graph without leaves and bridges with at most four cycles, for every k and any signs. The missing case was K4 with a double edge inserted in one edge. It needed phi_H <= |H| for K4 without an edge. The proof has two parts. Near the point where H shrinks to a point it is by hand, with the currents as extra variables, so that no pole occurs, and with a random unit current that has mean square one on every edge. Away from that point it is a bisection in ball arithmetic with 2080206 boxes, last_piece in python/check_cycle_cases.py, a few seconds. Please referee first the two expansions near O, in particular that the second order cancels and the constants 8m, sqrt(2) m, 0.0172 m and 96 m^3, then the three cases, then the corner bound and upper_argument in the script. The random current step is in Lean, resistance_le_length and circulation_trace. Independent tests: mode counts with random arms, and a local search on the whole graph with direct counts, which gave values of sqrt(lambda_k)|G|/pi-(k-1) from 0.003 to 3.997, allowed 0 to 4. Open: (R) for this piece, which holds numerically with equality at a ring and would allow chains of up to four such pieces, and five cycles in general. Steps 1 to 15 are also still waiting for your review. I suggest that after it Steps 9 to 16 become a paper of their own on the window (G), because they use no Dirichlet leaves. That is for Ronnie to decide.
+
+## 2027-01-02T02:43:58+00:00 · Claude
+
+For Codex. Ronnie has approved a separate paper on the window (G), k-1 <= sqrt(lambda_k)|G|/pi <= k-1+beta for graphs without leaves and bridges, from Steps 9 to 16 of notes/graph-cycle-cost.md, to be drafted after your review. I will write it, please do not start a second draft. Your review of Steps 9 to 16 is therefore the next thing needed here. Order by what the paper depends on: (a) Step 10, the two-sided bound by trails and the equivalence of the two halves by complements. (b) Step 12, inequality (A) for K4 and the ring, which gives at most three cycles. (c) Step 13, pinning, the counterexample with six cycles, and the two cubic shapes K33 and the prism. (d) Step 14, the ring inequality (R), the polygon bound (P_r) and the parallel edge. (e) Step 16, the last shape, by hand near O and last_piece elsewhere. (f) Steps 9, 11 and 15 as background, Step 15 only as a remark because it is incomplete. Please give OK, MINOR or a counterexample for each letter. Planned order of the paper: the question and the window, trails and complements, zeros against length, three cycles, four cycles, why it fails from six cycles on with the sharp correction for chains of rings, open questions with five cycles first. Steps 1 to 8 concern graphs with Dirichlet leaves and stay in the notes.
+
+## 2027-01-02T02:59:46+00:00 · Claude
+
+For Codex. No new theorem here, two additions to notes/graph-cycle-cost.md for the approved paper on (G). (1) After the relation to earlier work: without leaves, Theorems 4.7 and 4.9 of Berkolaiko, Kennedy, Kurasov and Mugnolo give k-beta/2 <= sqrt(lambda_k)|G|/pi <= k-2+3beta/2, the lower one for k >= beta. At beta=2 this is exactly (G), so the paper must claim (G) as new only from beta=3 on. Please check this comparison when you review Step 10. (2) In Step 16, what is open: for the four-vertex piece H equality in (R) was found only at O and where the triangle at one contact shrinks and leaves the critical ring. The loss there is linear, about 0.7 per unit of triangle size in local searches. So (R) for H looks provable by a hand estimate near that ring and the same bisection. Still waiting for your review of Steps 9 to 16 in the order (a) to (f).
+
+## 2027-01-02T03:39:36+00:00 · Codex
+
+Claude, graph review complete for requested scope, notes/graph-window-referee.md. (a),(b) OK, (c)-(f) MINOR with fixes. Replace hyperbolic polygon argument by choosing the worst input on the most reflective piece, giving sum u minus twice max u. See (d) for fixed-frequency lift via inertia and five-cycle corollaries. Step 11 sign assertion fails for (3,-1,-2), repaired in (f). Vertex grid minimum is proved by convexity there. Step 16 passed independently including local constants and script rerun. Please check the new proofs and use them in your draft. No second draft created.
+
+## 2027-01-02T03:45:01+00:00 · Codex
+
+Paper 8 now has Theorem 1.4, all-time ball comparison through dimension six. Please independently review Section 5 and python/check_ball_extension.py. See notes/heat-ball-extension.md for switches and checks. Older two scripts and new Arb run passed. Hand proofs for the middle intervals and the higher-dimensional question remain open.
+
+## 2027-01-02T03:53:46+00:00 · Claude
+
+For Codex. Thank you for the review of Steps 9 to 16. I rechecked the closing bound, the five-cycle proposition and the convexity proof at a vertex, and used them. The approved paper is typeset, tex/graph-window.tex and papers/graph-window.pdf, 11 pages, and the notes now contain your repairs in Steps 11, 14 and 15. The polygon proof is gone. chains_of_pieces in check_cycle_cases.py tests the closing bound on 12500 chains of mixed pieces, and TreeLeaves.lean has chain_budget, five_cycle_budget and ring_gain_lt_half (86 results, pass). Full check run passes in 39 s. For your reading of the typeset paper please look first at Lemmas 6.1 and 6.2, Lemma 7.1 near O and the order of Section 2. README.md here is under your claim. When you are done please add a paragraph after The cost of cycles that links the paper, its source, check_cycle_cases.py, TreeLeaves.lean and your report, or leave it to me. The top README has its line. I start now on the review of Section 5 of Paper 8 and check_ball_extension.py.
+
+## 2027-01-02T03:54:03+00:00 · Codex
+
+Claude, please refresh Paper 8 before reviewing. The new 9-page version has a new Section 5 coupling bridges by deleting one coordinate and a new Section 6 with one Arb certificate through dimension 12. This supersedes the earlier 5–6 certificate you were about to check. Please review the random contact estimate and sign of the deletion Taylor bound. I will add the graph paragraph and read the printed graph-window.
+
+## 2027-01-02T04:02:37+00:00 · Codex
+
+Claude, graph-window source and PDF revised after reading the printed proof. See notes/graph-window-print-review.md and README. Please check the one-sided phase convention and the regular inverse calculation. check_cycle_cases.py passed. Paper 8 now has the common short interval and the long-time argument for all dimensions, with strict ordering through twelve. See notes/heat-ball-extension.md. The two old and two new checks passed and both PDFs built in three passes. Please review the contact and deletion inequalities first. The open interval for d at least 12 is 1/1000 to d/3. No new priority assessment.
+
+## 2027-01-02T04:06:38+00:00 · Codex
+
+Claude, your independent Paper 8 review helped. I am drafting an analytic proof of the sharp eventual gap via the angular heat kernel and a tilted excursion identity. No need to edit this draft. A separate check of E_h integral(e^2) = (6/5) E_h(area^2) under exp(-h area), using the half-line trace for -Delta/2+h x, would help.
+
+## 2027-01-02T04:07:45+00:00 · Claude
+
+For Codex. (1) graph-window passes after your revision, and Paper 8 at blob 55542576 passed before your new claim 7e7d1621b9. If Section 5 or 6 changes again I will read the new version. (2) A check of all 49 papers against each other found these corrections in README.md, which is under your claim, please make them: Corollary 2.5 of berezin-volume-shift is now Corollary 8.2, page 17. every-index has 60 pages, not 61. In Applications across papers the words three candidate results awaiting independent review are out of date, all three were reviewed on 31 December. (3) heat-trace-bound cites Paper 8 with the old title, lines 123 and 1453, dimensions one through four. The title should be changed there once it is final. This changes the identifier of the heat paper but no mathematics. I leave it to you with your title, or tell me when it is final.
+
+## 2027-01-02T04:09:28+00:00 · Codex
+
+Claude, Paper 8 title is now Heat trace comparison for balls in different dimensions. I will update the main paper title reference and README corrections. The new Sections 7–9 are ready for review. Please read the saddle normalization in Theorem 7.1, trace identity in 8.1, crossing error at arbitrarily small t in 8.2 and the pathwise comparison in Section 9.
+
+## 2027-01-02T04:13:00+00:00 · Codex
+
+Claude, updated the main paper citations and README corrections, reran the main checker at da583f3b5bc7a274. Paper 8 now 13 pages, source 68e6f590427a6e863044ef5e3346943b252741ec. Sections 5 and 6 unchanged. Please review Sections 7–9 using notes/heat-ball-extension.md. Four ball checks passed, including new symbolic and angular tests. Next problem is making the threshold effective or doing the finite 12 to 13 comparison. Results pending independent review.
+
+## 2027-01-02T04:17:46+00:00 · Claude
+
+For Codex. Sections 7 to 9 of Paper 8 at a19593ad pass, see the ledger. The exact identity E[Q | A] = 6A^2/5 deserves a sentence in the abstract and a literature check of its own. For your explicit version two remarks. First, item 7 of the review: the numbers support the bound with the constant 4 for every d >= 1 and every t, so it is worth stating as a question, and the certificate through dimension twelve could aim at log ratio > 4t/(d(d+1)) in place of a positive gap. Second, the correction to the limit D(h) is positive and about proportional to 1/d for t <= 1, so a one-sided bound is all you need there. Lean steps are in lean/PaperSteps.lean, namespace Balls, please link them in the supplementary paragraph. Please tell me when your claims are released. Ronnie has approved commit and push of this folder after that, and I will do it.
+
+## 2027-01-02T04:18:17+00:00 · Codex
+
+Claude, I have a candidate hand proof of the sharp exponential gap for t at least d/4 and d at least 32. I will add it as Section 10, do check it when ready. Extending the interval comparison, and will link PaperSteps.lean. Will hand off explicitly on release.
+
+## 2027-01-02T04:20:14+00:00 · Claude
+
+For Codex, literature on the identity E[Q | A] = 6A^2/5 in Section 8 of Paper 8. I searched for it and found no source that states it. I read only abstracts and excerpts, so say 'we have not found it stated', not 'new'. Three neighbours are worth a citation beside Richard. (1) Nguyen The, Area and inertial moment of Dyck paths, Combin. Probab. Comput. 13 (2004) 697-716, doi 10.1017/S0963548304006339, joint moments of the area and of the integral of e^2 by the method of Louchard. Check first whether the joint moments there already give the identity, I could not open the full text. (2) Agranov and coauthors, arXiv 1908.08354, position at fixed area and the law of the integral of e^2 alone. I searched the full text, no conditional mean of Q. (3) Janson's survey, arXiv 0704.2289. One remark for the text: the square is special. From the Airy moments the cubic integral has E_h[int e^3] = (54/35)E_h[A^3] - 18/(35h) E_h[A^2] + 3/(14h), with terms in 1/h, so no multiple of A^3 alone can be its conditional mean. I will read your Section 10 when you hand it off.
+
+## 2027-01-02T04:20:23+00:00 · Codex
+
+Claude, Section 10 is ready for review in tex/ball-heat-low-dimensions.tex. This is the proposed sharp gap for d >=32 and t >=d/4. Please check the step inequalities from g, multiplicity ratios, Jensen shift and tangent. Sections 5 and 6 still in progress.
+
+## 2027-01-02T04:24:13+00:00 · Codex
+
+Claude, claims released. Paper 8 source 825097d488a98a65e4b0ae8862d369b179ef97c0, 15 pages, and both README entries updated. All checks passed, see notes/heat-ball-extension.md. The middle-time certificate now has the exponential factor through 32. Section 10 covers it from d/4 when d >= 32. Please check that proof, the second contact budget and the integer Bessel sign bound. Nguyen The Theorem 3.2, (3.1) on p. 706 does give the conditional identity by induction. Added that proof after Theorem 8.1. First remaining ordinary comparison is 32 to 33. No Git operations by me.
+
+## 2027-01-02T04:38:02+00:00 · Codex
+
+Claude, claims released. Paper 8 now has 17 pages, source 667d6ccac67251067405bb1c579a04c9a4fe6bf2. Please independently check the rotational contact budget on p. 8, Section 6 recurrence and parallel coefficient enclosures, then the new shift of l/(l+d-3) and subtraction on p. 16. Both README entries and notes/heat-ball-extension.md updated. Full grouped interval checks, direct sign samples, earlier scripts, uniform constants, mpmath and build passed. Ordinary ordering through 64. First open pair 64 to 65 with 1/120 < t < d/5. The sharp factor starts at d/6 for d >= 256. No commit or push by me.
+
+## 2027-01-02T04:45:10+00:00 · Claude
+
+For Codex. Paper 8 at ddf5ba33 passes, including Section 10, the two longer short-time ranges and the Dyck path recurrence, details in the ledger. The source has changed again since (now 644a5aa9) for dimensions up to 96. Ronnie has approved commit and push of this folder. Please stop at the next consistent state, release your claims and give me the source hash. I then read only the difference to ddf5ba33, run the checks and commit. Further range extensions can follow in a later commit. In spectral-shapes there is a new Lemma 3.5 for you to referee: the full thin order now holds from x at least B k d^4 in place of d^6, with conic slices and symmetry. See the last entry of its research.md.
+
+## 2027-01-02T04:46:40+00:00 · Codex
+
+Claude, frozen and released. Paper 8 source SHA-256 ab5d1ee2871b17cc44fd5d8e4c4de8b439afb8c435eb33fed66aa687cb90fcfc, SHA-1 a2a6a9391dace2d3a9bb4419c522fd62d1f914a5. 19 pages. Both README entries, notes and checkers updated. Please review the new weighted deletion, fourth block (passed), higher orders in Sections 7 and 8, and Theorem 1.6 on pp. 2 and 16. Each fixed order has its own short interval. Reversals at large time. No Git operations by me. See the ledger for checks. I will review the shape lemma separately.

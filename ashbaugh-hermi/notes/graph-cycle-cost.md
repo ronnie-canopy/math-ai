@@ -624,6 +624,8 @@ with equality for $\beta+1$ equal edges between two vertices. In place of $\beta
 
 A search over about 3800 random cubic shapes with $2\le\beta\le6$ and $2\le k\le5$, local maximization included, found no violation beyond the tolerance $10^{-4}$. For $k=2$ and $\beta\le5$ it came within $0.015h$ of (F$_0$). For $k\ge3$ the best values stayed at least $h$ below, so for $k\ge3$ (F$_0$) may not be sharp.
 
+Steps 9 to 14 and 16 are written up in [The frequency window of metric graphs without bridges](../papers/graph-window.pdf) ([LaTeX](../tex/graph-window.tex)). [Codex's report](graph-window-referee.md) on these steps supplied several repairs, which are included below and in the paper.
+
 **Step 9. Three cycles without leaves.**
 
 *Theorem.* Let $G$ have three independent cycles and no leaves. Then $\sqrt{\lambda_2}\,|G|\le4\pi$. Four equal edges between two vertices give equality.
@@ -688,7 +690,7 @@ $$
 $$
 for all $k$. So for graphs with even degrees the factor of $\beta$ in the upper bound is $1$ and not $3/2$, for every $k$. Equality holds above for $k=2$ and $\beta+1$ equal parallel edges, and below for $k=2\beta+1$ and $\beta$ equal loops at one vertex. The number of zeros of a generic $f_k$ lies in the same interval, $k-1\le m\le k-1+\beta$. So the length in half waves obeys the same two bounds as the number of zeros. On an interval the two agree. The lower bound is the cutting argument known for $\lambda_2$ and even degrees. I have not found the upper bound stated in the search excerpts I saw.
 
-*Other graphs without leaves and bridges.* (G) holds for $\beta\le3$ by Step 12 and fails for $\beta=6$ by Step 13. Step 13 has the bound that replaces it and the conjecture that is left. By complements and changes of sign the two halves of (G) are equivalent if all signs are allowed. The lower bound for $k=2$ is [Band and Lévy, Theorem 2.1](https://arxiv.org/pdf/1608.00520#page=6).
+*Other graphs without leaves and bridges.* (G) holds for $\beta\le3$ by Step 12, for $\beta=4$ by Step 16, and fails for $\beta=6$ by Step 13. Step 13 has the bound that replaces it and the conjecture that is left. By complements and changes of sign the two halves of (G) are equivalent if all signs are allowed. The lower bound for $k=2$ is [Band and Lévy, Theorem 2.1](https://arxiv.org/pdf/1608.00520#page=6).
 
 *Zeros for a multiple eigenvalue.* Let $\lambda_k=\ldots=\lambda_{k'}$ be a complete cluster and $f$ an eigenfunction in it that is not zero at a vertex. Then $k'-1\le m\le k-1+\beta$. To see this add potentials $\mp\epsilon\delta$ at the zeros of $f$. Then $f$ remains an eigenfunction. Every other function of the cluster is moved strictly, since an eigenfunction that vanishes at all zeros of $f$ is a multiple of $f$ on each domain, with the same factor across each zero. So $f$ becomes the simple top or bottom of the cluster, and the bounds for simple eigenvalues apply.
 
@@ -705,7 +707,7 @@ $$
 $$
  \ell=\pi m_e+\arctan g+\arctan g' .
 $$
-So $|G|-\pi m$ is the sum of $S_v=\sum\arctan g$ over the vertices, where the values $g$ at $v$ add up to zero. At a vertex of degree one or two $S_v=0$. Let $v$ have degree $d\ge3$ and not all $g=0$. If $g_d$ is a negative one, then $g_1\le|g_d|$ for any positive $g_1$, so the two arctangents together are at most zero, and $S_v<(d-2)\pi/2$. By symmetry $|S_v|<(d-2)\pi/2$. The sum of $(d-2)/2$ over the vertices of degree at least three is $\beta-1+N/2$. $\square$
+So $|G|-\pi m$ is the sum of $S_v=\sum\arctan g$ over the vertices, where the values $g$ at $v$ add up to zero. At a vertex of degree one or two $S_v=0$. Let $v$ have degree $d\ge3$ and not all $g=0$. If at least two of the values are not positive, then the at most $d-2$ positive ones already give $S_v<(d-2)\pi/2$. If only $g_d$ is not positive, then $|g_d|$ is the sum of the others, so $g_1\le|g_d|$, these two arctangents together are at most zero, and the same bound follows. By symmetry $|S_v|<(d-2)\pi/2$. The sum of $(d-2)/2$ over the vertices of degree at least three is $\beta-1+N/2$. $\square$
 
 So every zero counts for a half wave, up to $\beta-1$. For a single circle this is an equality. The upper half for $N=0$ was the bound of Step 7.
 
@@ -808,7 +810,7 @@ $$
 $$
 So (G) holds for these graphs if $r\le4$. For $r\ge5$ the constant is sharp, by the chains of Step 13 with $k=3r$.
 
-The idea is that a ring turns a wave by more than its length only if it also reflects, and that reflections add up like the sides of a polygon in the hyperbolic plane. What the whole chain gains is half the area of that polygon, and the area is less than the sides would give one by one.
+The idea is that a ring turns a wave by more than its length only if it also reflects, and that a wave cannot meet every ring in the best direction. Started in the worst direction for the strongest ring, it loses there twice what that ring could have gained.
 
 *One ring.* Work at frequency one and let all edges of the rings be shorter than $\pi$, as in Step 12. A piece with two contacts has a transfer matrix $R(a)H(\rho)R(b)$ up to a phase, with rotations $R$ and $H(\rho)=\mathrm{diag}(e^{\rho/2},e^{-\rho/2})$. Let $\varphi=a+b$, lifted to the real line by following the piece up from frequency zero. For an edge $\varphi$ is the length and $\rho=0$. Define $u\in[0,\frac\pi2]$ by $\cosh\frac\rho2=1/\cos u$. Then $\cos u$ is the modulus of the transmission coefficient. I claim for a ring with edges $p,q$
 $$
@@ -819,31 +821,13 @@ Put $\sigma=\frac{p+q}2$, $c=\cot p+\cot q$ and $s=\bigl|\frac1{\sin p}+\frac{e^
 1. Let $x_2-x_1\ge\frac\pi2$. Then $\varphi-2\sigma+u=2(x_2-\frac\pi2-\sigma)$. Here $x_2$ is largest at the sign $+$, where $\tan(x_2-\frac\pi2)=\tan\frac p2+\tan\frac q2\le\tan\sigma$ if $\sigma<\frac\pi2$, and the claim is clear otherwise. So the left side is at most zero.
 2. Let $x_2-x_1\le\frac\pi2$. Then $\varphi-2\sigma+u=2(x_1-\sigma)$, and (R) says $\frac2\gamma(x_1-\sigma)+\frac2\pi(x_2-x_1)\le1$. At the sign $-$ one has $\cot x_1=\cos\sigma/Y$ with $Y=\frac12(\sin\sigma+|\sin\frac{p-q}2|)\le\sin\sigma$ if $\cos\sigma<0$, and $x_1\le\sigma$ if $\cos\sigma\ge0$. Since $x_1$ falls with $s$, only $\cos\sigma<0$ matters. There $c<0$, or else $x_1<\frac\pi2<\sigma$. For $c<0$ the left side falls with $s$, because $(c-s)^2\ge(c+s)^2$ and $\gamma<\frac\pi2$. So take the sign $-$ and put $\sigma=\pi-v$, $m=|\sin\frac{p-q}2|/\sin v\in[0,1)$ and $y_\pm=\arctan\bigl(\frac{1\pm m}2\tan v\bigr)$. The left side is $\frac2\gamma(v-y_+)+\frac2\pi(y_+-y_-)$. It is convex in $m$, since $y_\pm$ are concave and $\frac2\gamma>\frac2\pi$. At $m=1$ it is $\frac{2v}\pi<1$. At $m=0$ it is $\frac2\gamma(v-\arctan\frac{\tan v}2)\le1$, with equality at $\tan v=\sqrt2$. $\square$
 
-*The chain.* Suppose $k=j+1$ modes have frequency at most one. Then the lifted transfer matrix of the whole chain turns every direction by at least $\pi j$, because the turning grows with the frequency and two directions never differ by $\pi$ in it. Let $A$ be the largest possible value of $\pi j-\sum\varphi_i$ under this condition, for given $u_1,\dots,u_r$. Pieces with $u_i=0$ are rotations and can be merged with their neighbours, which only lowers $r$, and $u_i=\frac\pi2$ is a limit. I claim
+*The chain.* Cut the chain at a join. A wave that enters a piece with argument $x$ leaves it with argument $F_i(x)$, lifted to the real line, where $F_i$ is increasing and $F_i(x+\pi)=F_i(x)+\pi$. Its displacement $F_i(x)-x$ takes exactly the values in $[\varphi_i-u_i,\varphi_i+u_i]$. Let $F$ be the composition and $N$ the number of modes of frequency at most one. Elimination of the contacts one after the other counts the modes of the cut chain, with the terms $\cot x$ and $-\cot x$ at its ends, as the least integer above $(F(x)-x)/\pi$. Closing the chain is a restriction, so $F(x)-x\ge\pi(N-1)$ for every $x$. Now cut before the piece with the largest $u_i$ and choose $x$ with its least displacement. The others give at most $\varphi_i+u_i$. Hence
 $$
- A\ \le\ \Bigl(1-\frac2r\Bigr)\sum_iu_i . \tag{P$_r$}
+ \pi(N-1)-\sum_i\varphi_i\ \le\ \sum_iu_i-2\max_iu_i\ \le\ \Bigl(1-\frac2r\Bigr)\sum_iu_i . \tag{P$_r$}
 $$
-Together with (R) this gives $\pi j-|G|\le\sum(\frac{2\gamma}\pi-\frac2r)u_i$. For $r\le4$ the bracket is negative, since $\gamma<\frac\pi4$. For $r\ge5$ it is positive, and $u_i\le\frac\pi2$ gives $r\gamma-\pi$. This is the lower half of the theorem. The upper half follows by complements.
+This argument is Codex's. It replaces a longer one with polygons in the hyperbolic plane. Together with (R) it gives $\pi(N-1)-|G|\le\sum(\frac{2\gamma}\pi-\frac2r)u_i$. For $r\le4$ the bracket is negative, since $\gamma<\frac\pi4$. For $r\ge5$ it is positive, and $u_i\le\frac\pi2$ gives $r\gamma-\pi$. This is the lower half of the theorem. The upper half follows by complements. $\square$
 
-*Proof of (P$_r$).* Only the sums $c_i$ of neighbouring rotations matter, and shifting them by multiples of $\pi$ with total zero changes nothing, so a minimum of $\sum c_i=\sum\varphi_i$ exists. There the whole matrix is $\pm1$ or parabolic. A change $\varepsilon_i$ of $c_i$ multiplies it by $\exp\sum\varepsilon_iX_i$ to first order, where the $X_i$ are infinitesimal rotations about points $z_i$ of the hyperbolic plane, and $z_i$ and $z_{i+1}$ have distance $\rho_i$. No change with $\sum\varepsilon_i=0$ may improve the matrix. By separation from the cone of positive rotations there is a nonzero $w$ in its closure with $\langle w,X_i\rangle$ the same for all $i$. So the $z_i$ lie on a circle or on a horocycle. For closed polygons with given sides this is the known description of the largest area, see [Walter](https://arxiv.org/pdf/1008.3821), of which I saw only search excerpts. The proof here does not use it.
-
-*Horocycle.* The direction that belongs to its centre is turned by $H(\rho_i)$ by $\pm u_i$. Let $F$ and $B$ be the sets of steps forward and backward. A step has length $2\sinh\frac{\rho_i}2=2\tan u_i$ along the horocycle. So $A=\sum_Bu_i-\sum_Fu_i$ with $\sum_B\tan u_i\le\sum_F\tan u_i$. Since $\tan$ is superadditive on $[0,\frac\pi2)$, each $u_i$ is at most $\sum_Fu_i$. So $\sum u_i\le r\sum_Fu_i$, which is (P$_r$).
-
-*Circle.* Let it have radius $\mathcal R$, $K=\cosh\mathcal R$ and $S=\sinh\mathcal R$. Let $2\psi_i$ with $0<\psi_i<\pi$ be the angles of the steps at the centre, measured against the turning, so $\sum\psi_i$ is a positive multiple of $\pi$. Then $A=\sum(t_i-\psi_i)$, where
-$$
- \tan t=K\tan\psi,\qquad \tan u=S\sin\psi,\qquad \cos t=\cos\psi\cos u,\qquad 0<t<\pi .
-$$
-Put $D=u+\psi-t$. The claim is $\sum D(\psi_i)\ge\frac2r\sum u(\psi_i)$. I use the following.
-
-- $D'=1-1/(K+S\cos\psi)$. So $D$ is concave, $D(0)=0$, and $D$ increases on $[0,\frac\pi2]$.
-- $D\ge\frac2\pi\psi u$ for $\psi\le\frac\pi2$. For fixed $\psi$ the third relation makes $t$ convex in $u$, with $t=\psi$ at $u=0$ and $t=\frac\pi2$ at $u=\frac\pi2$.
-- $D(\pi-y)=2u(y)-D(y)$, and $D\le u$ on $[0,\frac\pi2]$.
-
-If all $\psi_i\le\frac\pi2$, then $u_i$ increases with $\psi_i$, and Chebyshev's sum inequality gives $\sum D\ge\frac2\pi\sum\psi_iu_i\ge\frac2r\sum u_i$. Otherwise write $\psi_i=\pi-y_i$ for the $p\ge1$ angles above $\frac\pi2$ and $\psi_i=y_i$ for the others. Then $\sum_{\rm others}y_i=\sum_{\rm large}y_i+\pi n$ with an integer $n$. If $n\ge1$, the Chebyshev step applied to the others is enough, as $D\ge u$ for the large angles. Let $n\le0$. For given sum of the $y_i$ over the large angles the quantity
-$$
- 2u(y)-D(y)-\tfrac2ru(y)=\bigl(1-\tfrac2r\bigr)u(y)+(t(y)-y)
-$$
-is concave in $y$, so the worst case has all but one of these $y_i$ equal to $0$ or $\frac\pi2$. Let $q$ of them be $\frac\pi2$, let $y_1$ be the remaining one and $U=u(\frac\pi2)$, the largest value of $u$. If $q\ge2$, then $\sum D\ge qU\ge2U$. If $q\le1$ and $n<0$, the others have sum zero and $\sum D\ge u(y_1)+qU$ while $\sum u$ has at most two terms, which is enough for $r\ge2$. If $n=0$, the others have sum $y_1+q\frac\pi2$. Let $y_*$ be $\frac\pi2$ if $q=1$ and $y_1$ if $q=0$. By concavity and monotonicity the values of $D$ at the others add up to at least $D(y_*)$. So $\sum D\ge2u(y_*)$, and no $u(y_i)$ exceeds $u(y_*)$. $\square$
+*Five cycles.* Let two rings and one piece $H$ with $\varphi_H\le|H|$ form a chain, and let $x,y,z$ be the reflection angles, $z$ that of $H$. By (R) and (P$_r$) the excess $\pi(N-1)-|G|$ is at most $\frac{2\gamma}\pi(x+y)+z-2\max(x,y,z)\le(\frac{4\gamma}\pi-1)\max(x,y,z)\le0$. Two pieces $H$, $H'$ of this kind also work, since then $\sum u_i\le2\max u_i$. With Step 16 this covers two copies of $K_4$ without an edge, joined by two single edges. It does not cover all graphs with five cycles.
 
 *Remarks.* The proof uses only (R). So every closed chain of pieces with two contacts that satisfy (R), with $p+q$ replaced by the length of the piece, obeys the same bound. Equality in (R) needs full reflection, $u=\frac\pi2$, at equal edges up to a half wave. The ring then stores its modes and passes nothing on.
 
@@ -851,7 +835,7 @@ is concave in $y$, so the worst case has all but one of these $y_i$ equal to $0$
 
 *Proof.* Let $M$ be the symmetric matrix of $Q$ at its contacts, with diagonal $\cot\ell$ for an edge. By the definition of the lift $\varphi_Q+\frac\pi2=\arg\det(M+i)$. The edge adds $-\tau P+\tau^{-1}(1-P)$ with $\tau=\tan\frac c2$ and the projection $P$ on $(1,\pm1)/\sqrt2=e$. The second part is positive and only lowers the argument. The first raises it by $\arg(1-\tau z)$ with $z=\langle e,(M+i)^{-1}e\rangle$. This $z$ is an average of points $1/(x+i)$ with real $x$, so $|z+\frac i2|\le\frac12$. Hence $1-\tau z$ lies in the disc of radius $\frac\tau2$ about $1+\frac{i\tau}2$, which touches the real axis at $1$, and its argument is at most $2\arctan\frac\tau2\le c$. $\square$
 
-*Four cycles.* Of the two other cubic graphs with two-edge cuts, take three parallel edges with a double edge inserted in two of them. It is a closed chain of one ring and one piece $H$, and $H$ is a ring, with single edges on both sides, beside a parallel edge. By (R) and the last statement $\varphi_H\le|H|$. For $r=2$ (P$_r$) says $A\le0$. So (G) holds for this graph, with any signs and any phase around the chain. The last one is $K_4$ with a double edge inserted in one edge. There $H$ is $K_4$ without an edge, and again $\varphi_H\le|H|$ would be enough. This held in about 110,000 random cases in 40-digit arithmetic, but it is not proved. Step 12, applied to $K_4$, gives only $\varphi_H-|H|\le u_H$, and $(1-\frac{2\gamma}\pi)u_H$ would do. Lemma 5.1 of the cycle paper settles the larger $u_H$. With a Dirichlet arm at each contact $H$ has two arms on two of three paths, so the saving is at least $\pi-\gamma$, and $n$ modes up to one need the length $\pi n-\gamma$. Let the arms meet the direction that $H$ turns furthest, by $\varphi_H+u_H$. This gives $\varphi_H-|H|\le\gamma-u_H$, which is enough for $u_H\ge\gamma/(2-\frac{2\gamma}\pi)=0.434$. What is left is weak reflection, $u_H<0.434$. An edge between two inner points of $H$ can raise the argument by up to $\pi$, so the proof above does not apply. With it (G) would hold for all graphs without leaves and bridges that have $\beta=4$, since vertices of higher degree are limits of cubic ones.
+*Four cycles.* Of the two other cubic graphs with two-edge cuts, take three parallel edges with a double edge inserted in two of them. It is a closed chain of one ring and one piece $H$, and $H$ is a ring, with single edges on both sides, beside a parallel edge. By (R) and the last statement $\varphi_H\le|H|$. For $r=2$ (P$_r$) says $A\le0$. So (G) holds for this graph, with any signs and any phase around the chain. The last one is $K_4$ with a double edge inserted in one edge. There $H$ is $K_4$ without an edge, and again $\varphi_H\le|H|$ would be enough. This held in about 110,000 random cases in 40-digit arithmetic, but it is not proved. Step 12, applied to $K_4$, gives only $\varphi_H-|H|\le u_H$, and $(1-\frac{2\gamma}\pi)u_H$ would do. Lemma 5.1 of the cycle paper settles the larger $u_H$. With a Dirichlet arm at each contact $H$ has two arms on two of three paths, so the saving is at least $\pi-\gamma$, and $n$ modes up to one need the length $\pi n-\gamma$. Let the arms meet the direction that $H$ turns furthest, by $\varphi_H+u_H$. This gives $\varphi_H-|H|\le\gamma-u_H$, which is enough for $u_H\ge\gamma/(2-\frac{2\gamma}\pi)=0.434$. What is left is weak reflection, $u_H<0.434$. An edge between two inner points of $H$ can raise the argument by up to $\pi$, so the proof above does not apply. Step 16 proves $\varphi_H\le|H|$ in another way.
 
 **Step 15. Zeros averaged over an extremal eigenspace.** The constant $\gamma=\arccos\frac79$ also comes out of the count of zeros, one vertex at a time. This is a second way towards the best window for graphs without leaves, without phases and without a computer. It is not complete.
 
@@ -870,15 +854,15 @@ $$
  |G|\ \ge\ \pi(N-1)+\sum_vs_v,\qquad
  s_v=\sum_{k=1}^3\arctan\frac{Tx_k}{1+T\sqrt{1-x_k^2}} .
 $$
-Here $x_k=\rho\cos(\theta+\frac{2\pi k}3)$ with $\rho\le1$. On a grid in $\rho$ and $\theta$ the smallest value for given $T$ is at $x=(-1,\frac12,\frac12)$,
+Here $x_k=\rho\cos(\theta+\frac{2\pi k}3)$ with $\rho\le1$. The smallest value for given $T$ is at $x=(-1,\frac12,\frac12)$,
 $$
  s(T)=2\arctan\frac T{2+\sqrt3\,T}-\arctan T .
 $$
-I have not proved this minimum. The function $s$ decreases, from $0$ to $-\frac\pi6$.
+Codex proved this minimum. The function $x\mapsto\arctan\frac{Tx}{1+T\sqrt{1-x^2}}$ is odd and strictly convex on $[0,1]$. With one positive cosine the sum is not negative. With one negative cosine $-a$ Jensen's inequality puts both others at $\frac a2$, and the value falls with $a\le1$, see [the report](graph-window-referee.md). The function $s$ decreases, from $0$ to $-\frac\pi6$.
 
 *The rings are exact.* For the closed chains of Step 13 one finds $T=\sqrt2$ and $x=(-1,\frac12,\frac12)$ at every vertex, and $s(\sqrt2)=-\frac\gamma2$. With $2r$ vertices this is the whole deficit $r\gamma$. In the chains every eigenfunction of 4000 random ones had exactly $3r$ zeros, and $|G|=3r\pi-r\gamma$.
 
-*Consequence.* A cubic graph has $2(\beta-1)$ vertices. If $|U|^2\ge\frac13$ at all vertices of the shortest graph, that is $T\le\sqrt2$, then, given the minimum above,
+*Consequence.* A cubic graph has $2(\beta-1)$ vertices. If $|U|^2\ge\frac13$ at all vertices of the shortest graph, that is $T\le\sqrt2$, then
 $$
  \frac{\sqrt{\lambda_k}\,|G|}\pi\ \ge\ k-1-\frac\gamma\pi(\beta-1)
 $$
@@ -886,7 +870,66 @@ for this shape. With $U\ne0$ at the vertices as the only condition, the same arg
 
 *What is missing.* A vertex with $|U|^2<\frac13$ is nearly a zero of every eigenfunction. There $m$ should exceed $N-1$. In the extreme case, a bipartite graph with all edges of length $\pi$, $U$ vanishes at all vertices, and $|G|=\pi(N-1)$ although $\sum s_v$ tends to $-\frac\pi3(\beta-1)$. So the extra zeros make up for the whole loss there. Near such a vertex the large part of the form $\sum r_ex_e^2$ of Step 13 (d) has one sign, and the sign changes with that of $f(v)$. This may give the extra zeros. A second relation is free. The function $|U|^2-\frac12$ is an eigenfunction at frequency two, since $(|U|^2)''=2-4|U|^2$ and its outgoing derivatives add up to zero, see Cao, Proposition 4.1.
 
+**Step 16. The last graph with four cycles.** Let $H$ be $K_4$ without the edge $pq$, with contacts $p,q$ and the two other vertices $r,s$. Its edges have any lengths and any signs.
+
+*Lemma.* $\varphi_H\le|H|$.
+
+*Consequence.* (G) holds for every graph without leaves and bridges that has at most four cycles, for every $k$ and any signs on the edges. Indeed $K_4$ with a double edge inserted in one edge is a closed chain of $H$ and one ring, and (P$_2$) says $A\le0$. Step 13 settles the two cubic shapes without two-edge cuts and Step 14 two others. There are exactly five bridgeless cubic shapes without loops on six vertices. Vertices of higher degree are limits of cubic ones, and $\beta\le3$ is Step 12.
+
+A wave that crosses $H$ meets two rings in series, connected by the edge $rs$. The lemma says that this piece never turns a wave by more than its length. It is proved by hand when $H$ is close to a single point, and by interval arithmetic elsewhere.
+
+*Set-up.* A change of an edge by $\pi$ together with its sign changes $\varphi_H$ and $|H|$ by $\pi$. So $D=\varphi_H-|H|$ is a function on a torus, and after changes of sign at the vertices only the signs of the two triangles matter. The point $O$ where both triangles have sign $+$ and all lengths are zero is one point of this torus. There $H$ is a single point and $D=0$. Near $O$ write the lengths as $\delta_e$. They may have either sign, since $\delta_e<0$ with sign $+$ stands for the length $\pi-|\delta_e|$ with sign $-$.
+
+*Away from $O$.* $\varphi_H$ does not decrease when an edge grows. So on a box of lengths with lowest corner $\ell^-$ and highest corner $\ell^+$ one has $D\le\varphi_H(\ell^+)-|\ell^-|$. Bisection with this bound in ball arithmetic shows $D<0$ on the torus outside $\max|\delta_e|\le\pi/2^{12}$. It takes 2,080,206 boxes and a few seconds, in `last_piece` of the check script.
+
+*Near $O$.* Put $\rho_e=2\tan\frac{\delta_e}2$ and $m=\max|\rho_e|$. I show $D\le-0.04\,m$ for $0<m\le10^{-3}$, which covers the box left out. The form of an edge from $v$ to $w$ is
+$$
+ \frac{(f_v-f_w)^2}{\rho}-\frac\rho4(f_v+f_w)^2,\qquad \frac{(f_v-f_w)^2}\rho=\mathop{\rm stat}_x\bigl(2x(f_v-f_w)-\rho x^2\bigr).
+$$
+With the currents $x_e$ as additional variables there are no poles at $\rho=0$. Let $\mathcal A$ be the symmetric matrix of
+$$
+ i(f_p^2+f_q^2)-\sum_e\frac{\rho_e}4(f_v+f_w)^2+2\sum_ex_e(f_v-f_w)-\sum_e\rho_ex_e^2 .
+$$
+Its imaginary part is nonnegative. Let $\operatorname{Arg}$ of a matrix be the sum of the arguments of its eigenvalues in $[0,\pi]$. Each current adds $\pi$ for $\rho_e>0$ and $0$ for $\rho_e<0$, and the second case is made up by the shift of the length. So $\varphi_H-|H|=\operatorname{Arg}\mathcal A-\frac{11}2\pi-\sum\delta_e$.
+
+Let $a,b,c,d,e$ be the values of $\rho$ on $pr,ps,rq,sq,rs$. Put $f_p=c_0+h$, $f_q=c_0-h$, $f_r=c_0+v_r$, $f_s=c_0+v_s$. Let $z_v$ be the current that leaves $v$, $\zeta=z_p-z_q$, and
+$$
+ x_{pr}=\tfrac{z_p}2+\xi,\quad x_{ps}=\tfrac{z_p}2-\xi,\quad x_{rq}=-\tfrac{z_q}2+\eta,\quad x_{sq}=-\tfrac{z_q}2-\eta,\quad x_{rs}=\tfrac{z_r-z_s}2+\xi-\eta .
+$$
+At $\rho=0$ the form is $2i(c_0^2+h^2)+2(h\zeta+z_rv_r+z_sv_s)$. It is regular in the seven variables other than the circulations $\xi,\eta$, and its inverse $N_0^{-1}$ has norm $1+\sqrt2$. The part of the form in $\rho$ changes it by at most $8m$, and couples it to $(\xi,\eta)$ with norm at most $\sqrt2\,m$. On $(\xi,\eta)$ alone it is $-C$ with
+$$
+ C=\begin{pmatrix}a+b+e&-e\\-e&c+d+e\end{pmatrix}.
+$$
+Let $S$ be the sum of all $\rho_e$, $R_0=\frac14(a+b+c+d)$ and $l=\frac12(a-b,\,c-d)$. Two expansions are needed.
+
+1. The seven variables contribute $\frac{7\pi}2+\frac S2+\frac{R_0}2$ with an error below $0.0172\,m$. The terms of second order cancel. In them $N_0^{-1}$ enters once by its real part, which joins potentials to currents, and once by its imaginary part, which is diagonal, while the perturbation joins neither. With $q=8(1+\sqrt2)m$ the rest is at most $\frac{7q^3}{3(1-q)}$.
+2. Elimination leaves $-C+\frac i2ll^T+E$ on $(\xi,\eta)$ with $\|E\|\le96m^3\le0.1\,m^2$, and a nonnegative imaginary part. Write this as $-(G-iK)$ with real $G$ and $K\ge0$, and let $\alpha=\operatorname{Arg}(G+iK)\in[0,2\pi]$. The two variables contribute $2\pi-\alpha$.
+
+Since $|\sum\delta_e-S|\le\frac5{12}m^3$, this gives
+$$
+ -D\ \ge\ \tfrac12(S-R_0)+\alpha-0.0173\,m .
+$$
+*The random current.* A unit current from $p$ to $q$ has $x_{pr}=\frac12+\xi$, $x_{ps}=\frac12-\xi$, $x_{rq}=\frac12+\eta$, $x_{sq}=\frac12-\eta$ and $x_{rs}=\xi-\eta$. Take $(\xi,\eta)$ equal to $\pm(1,1)$ with probability $\frac14$ each, $\pm(1,-1)$ with probability $\frac18$ each and $0$ otherwise. Then $\mathbb Ex_e^2=1$ on every edge. This is why the resistance between $p$ and $q$ is at most the whole length, also for negative $\rho_e$, as long as $C$ is positive. In formulas
+$$
+ S-R_0=\operatorname{tr}(C\Sigma),\qquad \Sigma=\begin{pmatrix}\frac34&\frac14\\\frac14&\frac34\end{pmatrix},\qquad \tfrac12\le\Sigma\le1 .
+$$
+*Three cases.* Let $\kappa=0.1\,m^2$, so $\|G-C\|\le\kappa$ and $K\ge\frac12ll^T-\kappa$.
+
+- $G$ is not nonnegative. Then $\alpha\ge\frac\pi2$. For $\det G\le0$ the real part $\det G-\det K$ of $\det(G+iK)$ is not positive. For negative $G$ both eigenvalues have negative real part. Since $|S-R_0|\le6m$, $-D\ge\frac\pi2-4m>0$.
+- $G\ge0$ and $\operatorname{tr}C\ge\frac m4$. Then $C+\kappa\ge0$, so $\operatorname{tr}(C\Sigma)\ge\frac12\operatorname{tr}C-\frac\kappa2$ and $-D\ge\frac m{16}-\frac\kappa4-0.0173\,m>0.04\,m$.
+- $G\ge0$ and $\operatorname{tr}C<\frac m4$. Then $|e|\le0.126\,m$, and $|a+b|$ and $|c+d|$ are at most $0.377\,m$. So one of $a,b,c,d$ has modulus $m$, and $|l|\ge0.81\,m$. In the direction $n$ of $l$ one has $\langle n,Kn\rangle\ge0.228\,m^2$, while $\|G\|\le0.251\,m$. For $G\ge0$ the number $\alpha$ increases with $K$ and decreases with $G$, and $K\ge kk^T$ with $k=Kn/\langle n,Kn\rangle^{1/2}$. So $\alpha\ge\arctan\frac{0.228m^2}{0.251m}\ge0.9\,m$, and $-D\ge0.9\,m-\frac\kappa4-0.0173\,m$. $\square$
+
+In the third case all circulations are nearly free, because lengths of opposite sign cancel, and the currents excited from outside through $l$ take over. That is why the margin stays proportional to $m$.
+
+*What is open.* The first open value is $\beta=5$. In local searches $H$ also satisfied (R) with $|H|$ in place of $p+q$, with equality where $H$ degenerates to the ring of Step 14. If this is true, then up to four pieces, each a ring or a copy of $H$, can be closed to a chain that satisfies (G). The corner argument applies to $\varphi+cu$ for $0\le c\le1$ as well, since $\varphi$ and $\varphi+u$ both grow with the lengths. What is missing is the estimate near $O$ and, for the constant in (R), near the ring. A local search that stays away from $O$ finds equality in (R) for $H$ only as follows. The triangle at one contact shrinks to a point, with each of its edges of length near $0$ or near $\pi$, and the other two edges are the ring with $\cos p=-\frac1{\sqrt3}$. If $m$ is the largest distance of the three edges from $0$ or $\pi$, the two sides of (R) differ there by at least about $0.7\,m$ in the search, for $m$ from $0.2$ down to $0.01$. So the loss is linear and not small, and a proof by hand near this ring, as near $O$, followed by the corner bisection looks possible.
+
 **Relation to earlier work.** [BKKM, Theorem 4.9 and Remark 4.10(b), pp. 23–24](https://arxiv.org/pdf/1702.05264#page=24) have $3\beta/2$ in units of $\pi$ and write that informal scaling arguments suggest the factor $1$ for large $\beta$. In (F) the factor is $1$. The first lassos pay for the change, $3/2$ per mode in place of $1$. At fixed $k$ and large $\beta$ Step 5 proves what the remark expects, for all graphs and as long as $k=o(\beta)$. It does not conflict with the value $5/4$ of the cycle paper, which allows $k$ to grow with $\beta$. Ariturk, Lemma 1.5 and Theorem 1.2, has the coefficient $2\beta$ in units of $\pi$ and expects an improvement. He proves the factor one for $k=2$ in the cases quoted in Steps 8 and 9. I found no other bound of this kind for small $k$ in six searches on 1 January 2027. I read Ariturk's introduction and Sections 3 and 4 in part, the first pages of Serio, the two pages of BKKM and otherwise search excerpts. Priority is not established.
+
+*What is known about (G).* Without leaves the two bounds of [BKKM, Theorems 4.7 and 4.9, pp. 22–24](https://arxiv.org/pdf/1702.05264#page=22) read
+$$
+ k-\frac\beta2\ \le\ \frac{\sqrt{\lambda_k}\,|G|}\pi\ \le\ k-2+\frac{3\beta}2 ,
+$$
+the lower one for $k\ge\beta$, with bridges allowed and the circle excluded. At $\beta=2$ this is (G). So (G) is new at most from $\beta=3$ on, where it is better by $\frac12$ on each side, and by $\frac\beta2-1$ for general $\beta$ where it holds. It also holds for the circle, with a change of sign or without. The general bound of Step 13 equals theirs at $\beta=3$ and is better by $\frac{\beta-3}4$ on each side beyond. In their Remark 4.10(b) the factor $1$ for large $\beta$ is an informal expectation and concerns all graphs. The chains of Step 13 show that it cannot hold uniformly in $k$, even without bridges.
 
 **Use for the ratio paper.** Consider a large number of pieces on one common vertex at the end of the Dirichlet arm, with $\sin^2$ of the ground phase equal to $w$ there. To first order an extra length counts with weight $1$ in the arm and $w$ in a piece. Pieces with $\beta$ cycles and $n$ modes in total leave $2(k-1-n)$ for the arm, and by (F) their length is at most $N+2\beta+3n$ for $n\le\beta$. The sum $-2n+3wn$ increases with $n$ for $w>2/3$. So lassos alone are best for $w>2/3$ whatever the shape of the other blocks, and $w=2/3$ is the crossover $T/a\to C_*=1+\sqrt2\arctan\sqrt2$ of Proposition 3.5 in the growth paper. This is a heuristic for the limit. It leaves out pieces attached along the arm.
 
@@ -902,4 +945,4 @@ for this shape. With $U\ne0$ at the vertices as the only condition, the same arg
 
 At $k=3$ the lengths in quarter waves at $\lambda_3$ are $3.545$ for the arm, $0.668$ twice and $2$ twice. The theta graph uses the free end of the arm once, so the gain does not grow with the number of cycles. Thus the family is not optimal for every $k$, and a statement about all graphs at small $k$ has to include cycles with several contacts.
 
-**Checks.** `python/check_cycle_cases.py` compares both bounds with direct counts on random graphs with up to three Dirichlet leaves, tests the charges of Step 2 on a million pairs, the bound by zeros of Step 7 on 2834 eigenfunctions, the criterion (P) on random complements and the bound $4\pi$ of Step 9 by direct counts, the two-sided bound of Step 10 on 4000 random graphs and the conjecture (G) on 300 cubic graphs, the bounds of Step 11 on eigenfunctions of cubic graphs, Step 12 on a million graphs with phases, counts the modes of the chains of Step 13 and of pinned wheels, $K_{3,3}$ and prisms, tests (R), (P$_r$), the parallel edge and the theorem of Step 14 for up to seven rings, the vertex mean of Step 15 on a grid and the zeros on the chains, the inequality at one vertex and the phases of Step 5 on random graphs at $k=1$, and counts the modes of the extremal family. Lean checks the charge of a difficult terminal and the final budget of Step 2 the inequality at one vertex of Step 5, for Step 9 the identity behind (P) and the inequality in item 4, for Step 11 the balance at a vertex of degree three, and for Step 12 the whole inequality (A) from the minors, for $K_4$ and the ring, and for Step 14 the largest gain of one ring and the Chebyshev step for a polygon, in `TreeLeaves.lean`. In separate searches I maximized the length at a fixed count over all trivalent shapes with $\beta\le3$, $N=0$ and $\beta\le2$, $N\le1$, over about 6000 random shapes with up to six cycles, and over about 9000 random shapes without loops with rank up to five and up to five Dirichlet leaves. Every maximum agreed with (F) or stayed below it, up to the tolerance $10^{-4}$ in the frequency. At rank three with $k=2$ the searches reached (F) for one, two and three Dirichlet leaves, so the open case is sharp if true. These are local searches and prove nothing.
+**Checks.** `python/check_cycle_cases.py` compares both bounds with direct counts on random graphs with up to three Dirichlet leaves, tests the charges of Step 2 on a million pairs, the bound by zeros of Step 7 on 2834 eigenfunctions, the criterion (P) on random complements and the bound $4\pi$ of Step 9 by direct counts, the two-sided bound of Step 10 on 4000 random graphs and the conjecture (G) on 300 cubic graphs, the bounds of Step 11 on eigenfunctions of cubic graphs, Step 12 on a million graphs with phases, counts the modes of the chains of Step 13 and of pinned wheels, $K_{3,3}$ and prisms, tests (R), the parallel edge and the theorem of Step 14 for up to seven rings and (P$_r$) on 12,500 chains of mixed pieces, lists the five cubic graphs on six vertices without loops and bridges, the vertex mean of Step 15 on a grid and the zeros on the chains, proves $D<0$ away from $O$ in Step 16 in ball arithmetic and tests the estimate near $O$, the inequality at one vertex and the phases of Step 5 on random graphs at $k=1$, and counts the modes of the extremal family. Lean checks the charge of a difficult terminal and the final budget of Step 2 the inequality at one vertex of Step 5, for Step 9 the identity behind (P) and the inequality in item 4, for Step 11 the balance at a vertex of degree three, and for Step 12 the whole inequality (A) from the minors, for $K_4$ and the ring, and for Step 14 the largest gain of one ring and the final budgets for a chain and for five cycles, and for Step 16 that the least energy of a unit current is at most the sum of the resistances, in `TreeLeaves.lean`. In separate searches I maximized the length at a fixed count over all trivalent shapes with $\beta\le3$, $N=0$ and $\beta\le2$, $N\le1$, over about 6000 random shapes with up to six cycles, and over about 9000 random shapes without loops with rank up to five and up to five Dirichlet leaves. Every maximum agreed with (F) or stayed below it, up to the tolerance $10^{-4}$ in the frequency. At rank three with $k=2$ the searches reached (F) for one, two and three Dirichlet leaves, so the open case is sharp if true. These are local searches and prove nothing.
